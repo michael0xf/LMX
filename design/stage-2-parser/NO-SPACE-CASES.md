@@ -604,3 +604,20 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 
 `parser_set_samples.py` writes no reference and fails while records of the set that differ only in spaces read
 differently and one of them names no entry here, or a record names an entry that is not here.
+
+
+## Grammar gaps for the author
+
+### Quoted tokens as heads (Opus, 8 Dec)
+
+- The two sources: `x: "s": 1` and `x: "s"(1)`.
+- The former P0 (`graph_trans-prod.exe 0 entry 0 -- p0`, run 8 Dec from its src folder, exit 0 for both) gives the same tree for both sources:
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=1
+      frame head=""s"" body=structure fields=1
+        atom "1"
+  ```
+- The new parser's trees for these two sources were not run here (the kernel draft is not built on this machine). The parser set has one record with a quoted head, record 118 (`tests/parser/current/string_mark_not_in_head.lmx`, source `"a{b}": c`), expected `frame head=""a{b}"" body=structure fields=1` with the atom `c`. Its authority is the executor's reading: a quoted token in the position of a name is a head, not a string atom, and it has no marks. By that reading the new parser gives the tree of the former P0 for both sources; no record covers `"s"(1)`.
+- The EBNF line (`html/LMX_grammar.en.md`, line 1274): `head_base           ::= bare_identifier | exact_identifier`. No quoted literal is a head base in the author's grammar.
+- Today's parse is kept until the author's review.

@@ -3973,5 +3973,726 @@
     "authority": "grammar 13: whitespace separates fields, and a square with no content has no field (derived; the canonical record is an empty Square with zero fields). Canonical: t233_d17_empty_square_space.",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=0\n",
     "history": "added by Opus, 8 Dec, spacing families"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callcommas_1.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 10: whitespace and commas separate the actuals; a compact call needs ( directly after its head; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callcommas_2.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 10: whitespace and commas separate the actuals; a compact call needs ( directly after its head; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callcommas_3.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 10: whitespace and commas separate the actuals; a compact call needs ( directly after its head; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callcommas_4.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 10: whitespace and commas separate the actuals; a compact call needs ( directly after its head; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callcommas_5.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 10: whitespace and commas separate the actuals; a compact call needs ( directly after its head; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fieldcommas_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10: commas and horizontal whitespace separate the fields of the current tail. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fieldcommas_2.lmx",
+    "exit": 0,
+    "authority": "grammar 10: commas and horizontal whitespace separate the fields of the current tail. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fieldcommas_3.lmx",
+    "exit": 0,
+    "authority": "grammar 10: commas and horizontal whitespace separate the fields of the current tail. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fieldcommas_4.lmx",
+    "exit": 0,
+    "authority": "grammar 10: commas and horizontal whitespace separate the fields of the current tail. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_group_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a bounded group keeps its own Structure; grammar 13: whitespace separates its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_group_2.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a bounded group keeps its own Structure; grammar 13: whitespace separates its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_group_3.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a bounded group keeps its own Structure; grammar 13: whitespace separates its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_group_4.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a bounded group keeps its own Structure; grammar 13: whitespace separates its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_group_5.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a bounded group keeps its own Structure; grammar 13: whitespace separates its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_square_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and the square rule (commit ce68e6434): a bracket after a colon is a Square Structure; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_square_2.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and the square rule (commit ce68e6434): a bracket after a colon is a Square Structure; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_square_3.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and the square rule (commit ce68e6434): a bracket after a colon is a Square Structure; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_square_4.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and the square rule (commit ce68e6434): a bracket after a colon is a Square Structure; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_square_5.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and the square rule (commit ce68e6434): a bracket after a colon is a Square Structure; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mix_1.lmx",
+    "exit": 0,
+    "authority": "grammar 19: {...} is read by the same P0 with its own local root; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mix_2.lmx",
+    "exit": 0,
+    "authority": "grammar 19: {...} is read by the same P0 with its own local root; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mix_3.lmx",
+    "exit": 0,
+    "authority": "grammar 19: {...} is read by the same P0 with its own local root; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mix_4.lmx",
+    "exit": 0,
+    "authority": "grammar 19: {...} is read by the same P0 with its own local root; whitespace and commas separate its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptygroup_1.lmx",
+    "exit": 0,
+    "authority": "grammar 32: f: () contains one field, an empty Structure; spaces and tabs inside the parentheses add none. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptygroup_2.lmx",
+    "exit": 0,
+    "authority": "grammar 32: f: () contains one field, an empty Structure; spaces and tabs inside the parentheses add none. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptygroup_3.lmx",
+    "exit": 0,
+    "authority": "grammar 32: f: () contains one field, an empty Structure; spaces and tabs inside the parentheses add none. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptygroup_4.lmx",
+    "exit": 0,
+    "authority": "grammar 32: f: () contains one field, an empty Structure; spaces and tabs inside the parentheses add none. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_vertical_1.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with a vertical body; the first deeper column creates one level whatever the number of spaces or tabs; trailing spaces add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_vertical_2.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with a vertical body; the first deeper column creates one level whatever the number of spaces or tabs; trailing spaces add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_vertical_3.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with a vertical body; the first deeper column creates one level whatever the number of spaces or tabs; trailing spaces add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_vertical_4.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with a vertical body; the first deeper column creates one level whatever the number of spaces or tabs; trailing spaces add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_vertical_5.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with a vertical body; the first deeper column creates one level whatever the number of spaces or tabs; trailing spaces add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_groupvertical_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a group may span lines; its closer is written at column 0 and its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_groupvertical_2.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a group may span lines; its closer is written at column 0 and its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_groupvertical_3.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a group may span lines; its closer is written at column 0 and its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_groupvertical_4.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a group may span lines; its closer is written at column 0 and its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callvertical_1.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 15: a call may span lines; the body lines are its actuals. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callvertical_2.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 15: a call may span lines; the body lines are its actuals. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callvertical_3.lmx",
+    "exit": 0,
+    "authority": "grammar 13 and 15: a call may span lines; the body lines are its actuals. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_comment_1.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment that leaves no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_comment_2.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment that leaves no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_comment_3.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment that leaves no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_comment_4.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment that leaves no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_comment_5.lmx",
+    "exit": 0,
+    "authority": "grammar 9: # followed by a space, a tab or the line end starts a comment that leaves no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_plus_1.lmx",
+    "exit": 0,
+    "authority": "grammar 21 and 2: + is an operator token; spaces around it separate fields. The P0 keeps each operator as an atom (the shape of operand_depth_designators: a+c.field(b) gives atoms a and +). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_plus_2.lmx",
+    "exit": 0,
+    "authority": "grammar 21 and 2: + is an operator token; spaces around it separate fields. The P0 keeps each operator as an atom (the shape of operand_depth_designators: a+c.field(b) gives atoms a and +). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_plus_3.lmx",
+    "exit": 0,
+    "authority": "grammar 21 and 2: + is an operator token; spaces around it separate fields. The P0 keeps each operator as an atom (the shape of operand_depth_designators: a+c.field(b) gives atoms a and +). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_plus_4.lmx",
+    "exit": 0,
+    "authority": "grammar 21 and 2: + is an operator token; spaces around it separate fields. The P0 keeps each operator as an atom (the shape of operand_depth_designators: a+c.field(b) gives atoms a and +). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_plus_5.lmx",
+    "exit": 0,
+    "authority": "grammar 21 and 2: + is an operator token; spaces around it separate fields. The P0 keeps each operator as an atom (the shape of operand_depth_designators: a+c.field(b) gives atoms a and +). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_and_1.lmx",
+    "exit": 0,
+    "authority": "grammar 21: && is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"&&\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_and_2.lmx",
+    "exit": 0,
+    "authority": "grammar 21: && is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"&&\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_and_3.lmx",
+    "exit": 0,
+    "authority": "grammar 21: && is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"&&\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_and_4.lmx",
+    "exit": 0,
+    "authority": "grammar 21: && is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"&&\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_star_1.lmx",
+    "exit": 0,
+    "authority": "grammar 21: * is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"*\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_star_2.lmx",
+    "exit": 0,
+    "authority": "grammar 21: * is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"*\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_star_3.lmx",
+    "exit": 0,
+    "authority": "grammar 21: * is one operator token; spaces around it separate fields without changing the atoms. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"*\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_decimal_1.lmx",
+    "exit": 0,
+    "authority": "grammar 4: 1.5 is one decimal atom; spaces around it separate nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"1.5\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_decimal_2.lmx",
+    "exit": 0,
+    "authority": "grammar 4: 1.5 is one decimal atom; spaces around it separate nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"1.5\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_decimal_3.lmx",
+    "exit": 0,
+    "authority": "grammar 4: 1.5 is one decimal atom; spaces around it separate nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"1.5\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_decimal_4.lmx",
+    "exit": 0,
+    "authority": "grammar 4: 1.5 is one decimal atom; spaces around it separate nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"1.5\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_twonumbers_1.lmx",
+    "exit": 0,
+    "authority": "grammar 4: whitespace separates neighbouring numeric fields, whatever the number of spaces or tabs. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    atom \"2\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_twonumbers_2.lmx",
+    "exit": 0,
+    "authority": "grammar 4: whitespace separates neighbouring numeric fields, whatever the number of spaces or tabs. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    atom \"2\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_twonumbers_3.lmx",
+    "exit": 0,
+    "authority": "grammar 4: whitespace separates neighbouring numeric fields, whatever the number of spaces or tabs. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    atom \"2\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_twonumbers_4.lmx",
+    "exit": 0,
+    "authority": "grammar 4: whitespace separates neighbouring numeric fields, whatever the number of spaces or tabs. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    atom \"2\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_stringhash_1.lmx",
+    "exit": 0,
+    "authority": "grammar 6 and 9: a # inside an ordinary string is content, not a comment; spaces around the string add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a # b\"\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_stringhash_2.lmx",
+    "exit": 0,
+    "authority": "grammar 6 and 9: a # inside an ordinary string is content, not a comment; spaces around the string add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a # b\"\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_stringhash_3.lmx",
+    "exit": 0,
+    "authority": "grammar 6 and 9: a # inside an ordinary string is content, not a comment; spaces around the string add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a # b\"\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fence_1.lmx",
+    "exit": 0,
+    "authority": "grammar 8 and 1.4.3: a block-text fence starts at column 0 and may be followed only by spaces or tabs; the block is the value of the open item (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"===\na\n===\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fence_2.lmx",
+    "exit": 0,
+    "authority": "grammar 8 and 1.4.3: a block-text fence starts at column 0 and may be followed only by spaces or tabs; the block is the value of the open item (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"===\na\n===\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_fence_3.lmx",
+    "exit": 0,
+    "authority": "grammar 8 and 1.4.3: a block-text fence starts at column 0 and may be followed only by spaces or tabs; the block is the value of the open item (Opus, 8 Dec). Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"===\na\n===\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_semicolon_1.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a semicolon completes the current short form at its scan depth; grammar 13: the whitespace around it adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_semicolon_2.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a semicolon completes the current short form at its scan depth; grammar 13: the whitespace around it adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_semicolon_3.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a semicolon completes the current short form at its scan depth; grammar 13: the whitespace around it adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_semicolon_4.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a semicolon completes the current short form at its scan depth; grammar 13: the whitespace around it adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n  atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_nested_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14: nested bounded groups keep their own Structures; grammar 13: whitespace separates fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n      atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_nested_2.lmx",
+    "exit": 0,
+    "authority": "grammar 14: nested bounded groups keep their own Structures; grammar 13: whitespace separates fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n      atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_nested_3.lmx",
+    "exit": 0,
+    "authority": "grammar 14: nested bounded groups keep their own Structures; grammar 13: whitespace separates fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      structure fields=2\n        atom \"a\"\n        atom \"b\"\n      atom \"c\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_squareingroup_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a square inside a group is a Square Structure with its own fields; whitespace separates the group's fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      Square structure fields=1\n        atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_squareingroup_2.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a square inside a group is a Square Structure with its own fields; whitespace separates the group's fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      Square structure fields=1\n        atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_squareingroup_3.lmx",
+    "exit": 0,
+    "authority": "grammar 14: a square inside a group is a Square Structure with its own fields; whitespace separates the group's fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=2\n      Square structure fields=1\n        atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_backtick_1.lmx",
+    "exit": 0,
+    "authority": "grammar 5: a backtick-delimited name is one exact token; spaces around it separate fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"`a b`\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_backtick_2.lmx",
+    "exit": 0,
+    "authority": "grammar 5: a backtick-delimited name is one exact token; spaces around it separate fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"`a b`\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_backtick_3.lmx",
+    "exit": 0,
+    "authority": "grammar 5: a backtick-delimited name is one exact token; spaces around it separate fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"`a b`\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callbacktick_1.lmx",
+    "exit": 0,
+    "authority": "grammar 5 and 13: an exact name is one actual; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=1\n      atom \"`a b`\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_callbacktick_2.lmx",
+    "exit": 0,
+    "authority": "grammar 5 and 13: an exact name is one actual; spaces inside the parentheses add no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"f\" body=structure fields=1\n      atom \"`a b`\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_trailing_1.lmx",
+    "exit": 0,
+    "authority": "grammar 10: trailing horizontal whitespace after a field adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_trailing_2.lmx",
+    "exit": 0,
+    "authority": "grammar 10: trailing horizontal whitespace after a field adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_trailing_3.lmx",
+    "exit": 0,
+    "authority": "grammar 10: trailing horizontal whitespace after a field adds no field. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mixvertical_1.lmx",
+    "exit": 0,
+    "authority": "grammar 19 and 15: a Mix region may span lines; its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mixvertical_2.lmx",
+    "exit": 0,
+    "authority": "grammar 19 and 15: a Mix region may span lines; its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_mixvertical_3.lmx",
+    "exit": 0,
+    "authority": "grammar 19 and 15: a Mix region may span lines; its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_squarevertical_1.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a square may span lines; its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_squarevertical_2.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a square may span lines; its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_squarevertical_3.lmx",
+    "exit": 0,
+    "authority": "grammar 14 and 15: a square may span lines; its body lines are its fields. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptycolon_1.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with no body has an empty body; trailing spaces and tabs after the colon add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptycolon_2.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with no body has an empty body; trailing spaces and tabs after the colon add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_emptycolon_3.lmx",
+    "exit": 0,
+    "authority": "grammar 15: a colon with no body has an empty body; trailing spaces and tabs after the colon add nothing. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=0\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_nestedvertical_1.lmx",
+    "exit": 0,
+    "authority": "grammar 15: each deeper column is one level; the field y is the body of x, and b returns to the level of y. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"y\" body=structure fields=1\n      atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_nestedvertical_2.lmx",
+    "exit": 0,
+    "authority": "grammar 15: each deeper column is one level; the field y is the body of x, and b returns to the level of y. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"y\" body=structure fields=1\n      atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_nestedvertical_3.lmx",
+    "exit": 0,
+    "authority": "grammar 15: each deeper column is one level; the field y is the body of x, and b returns to the level of y. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"y\" body=structure fields=1\n      atom \"a\"\n    atom \"b\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_commentline_1.lmx",
+    "exit": 0,
+    "authority": "grammar 9: a line holding only # is a comment line that leaves no field and no level. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_commentline_2.lmx",
+    "exit": 0,
+    "authority": "grammar 9: a line holding only # is a comment line that leaves no field and no level. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
+  },
+  {
+    "path": "tests/parser/current/spacing2_commentline_3.lmx",
+    "exit": 0,
+    "authority": "grammar 9: a line holding only # is a comment line that leaves no field and no level. Derived by hand, not run (8 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 8 Dec, spacing families (growth to 100+; trees derived by hand, not run)"
   }
 ]

@@ -8,6 +8,7 @@ tree of the source, its `##` tails dropped and a block text atom written as the 
 end/return/until as trailers) the tree is written here from the grammar (GRAMMAR). It drops comments, so the trees that
 show them are written from the rule of PORT (COMMENTS). OUT_FILE is tests/parser-stream-reference.txt: for each case a
 line `== name source-bytes tree-bytes comments`, the source (\ written \\ and CR written \r) and the expected text.
+parser-stream-long.txt beside it is a file longer than one part of parse_file.
 """
 import pathlib
 import re
@@ -98,7 +99,8 @@ GRAMMAR = {
     "stand_in": ("a(b)\n", "REFUSED 100 1:2 not carried yet: step 3 reads words and name: Frames\n"),
     "stand_in_mix": ("{a}\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
     "stand_in_off": ("% x\n", "REFUSED 100 1:1 not carried yet: Mix and % elements are step 5\n"),
-    # lines that start like a fence and are none, so a part ending inside them reads them as layout lines
+    # Lines that start like a fence and are none: read in parts, the former P0 ends the reading early where a part ends
+    # inside such a line; the grammar decides -- the line is a layout line (the stand-in refuses it here)
     "stand_in_stars": ("a\n** x\n", "REFUSED 100 2:1 not carried yet: step 3 reads words and name: Frames\n"),
     "stand_in_equals": ("== x\n", "REFUSED 100 1:1 not carried yet: step 3 reads words and name: Frames\n"),
 }
@@ -190,6 +192,8 @@ def main(argv: list[str]) -> None:
     parts.extend(case(name, source, expected, 0) for name, (source, expected) in GRAMMAR.items())
     parts.extend(case(name, source, expected, 1) for name, (source, expected) in COMMENTS.items())
     out.write_bytes(b"".join(parts))
+    # 600 Frames in 5400 bytes, which parse_file reads in parts
+    out.with_name("parser-stream-long.txt").write_bytes(b"a:\n    b\n" * 600)
 
 
 if __name__ == "__main__":

@@ -160,6 +160,15 @@ Retention:
                         if: scratch_owner_records_pointers_target\admit(scratch, owner, records, pointers, (cast: (@byte) \target)) != 0
                             return: 0
                         ---
+                    # the characters of a string record are held with it
+                    if: type\family = Types\arena_to_ref_lmx\string_literal(owner)
+                        @@: first (cast: (@@) value)
+                        size_t: held Types\item\string_bytes(description)
+                        if: \first != 0 && arena_address_count\inside(owner, (cast: (@byte) \first), held) = 0
+                            return: 0
+                        if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) \first), 0, held) != 0
+                            return: 0
+                        ---
                     if: type\family = Types\arena_to_ref_lmx\structure(owner) || type\family = Types\arena_to_ref_lmx\characters(owner)
                         @lmx: item (cast: (@lmx) value)
                         if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) parent(item))) != 0
@@ -296,6 +305,7 @@ Retention:
                         return: 1
                     index += 1U
                 return: 0
+            ---
         check:
             if: arena = 0 || arena\root = 0 || branch = 0
                 return: 1

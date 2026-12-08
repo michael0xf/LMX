@@ -36,6 +36,8 @@ layout:
         @lmx: hex
         @lmx: octal
         @lmx: quoted
+        # the literal family of a string given to a pointer
+        @lmx: string_literal
         @lmx: signed_class
         @lmx: unsigned_class
         @lmx: logical_class

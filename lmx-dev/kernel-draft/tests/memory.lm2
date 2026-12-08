@@ -35,6 +35,9 @@ MemoryCheck:
         result := canonical_to_int\index(canonical)
         if: result != 0
             return: result
+        result := canonical_to_int\strings(canonical)
+        if: result != 0
+            return: result
         if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 4
         Platform\text\line("kernel memory: PASS")
@@ -82,6 +85,56 @@ MemoryCheck:
                 return: 90
             if: Ownership\arena\release(other) != 0 || Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0
                 return: 91
+            return: 0
+        # A string record keeps its characters, which carry no TYPE of their own, through a collection; a copy takes them
+        # along, a pointer into them following; and a branch that holds the record holds them
+        strings:
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical 1024U)
+            @KernelArena: other Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0
+                return: 95
+            @lmx: graph Graph\arena_parent_count\create(arena 0 2U)
+            if: Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0
+                return: 96
+            # 3000 characters take chunks of their own
+            @char: text (cast: (@char) Memory\count_size\allocate(3000U 1U))
+            if: text = 0
+                return: 97
+            Memory\destination_value_count\fill(text 'q' 3000U)
+            @byte: string Literal\arena_bytes_count\text(arena text 3000U)
+            @lmx: pointer Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+            @byte: record Admission\arena_type_literal_negate\record(arena pointer string 0)
+            Memory\address\free(text)
+            if: string = 0 || record = 0
+                return: 98
+            @@: first (cast: (@@) record)
+            @: characters \first
+            @byte: inner (cast: (@byte) characters) + 1000U
+            @byte: into Records\arena_description_source\write(arena pointer @inner)
+            if: into = 0 || Graph\arena_owner_index_value\put(arena graph 0U record) != 0 || Graph\arena_owner_index_value\put(arena graph 1U into) != 0
+                return: 99
+            @lmx: copied GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0)
+            if: copied = 0
+                return: 100
+            @@: slots (cast: (@@) copied\storage)
+            @byte: moved (cast: (@byte) slots[0])
+            @@: moved_first (cast: (@@) moved)
+            @@: moved_inner (cast: (@@) slots[1])
+            @byte: bytes (cast: (@byte) \moved_first)
+            if: bytes = (cast: (@byte) characters) || Arena\arena_address\held_address(other bytes) != 1 || bytes[0] != 'q' || bytes[2999] != 'q' || bytes[3000] != 0 || (cast: (@byte) \moved_inner) != bytes + 1000U
+                return: 101
+            @KernelArena: scratch Message\canonical_chunk_size\open(canonical 1024U)
+            if: scratch = 0 || Message\arena_graph\plain(scratch scratch\root) = 0 || Retention\scratch_owner_branch\collect(scratch arena graph) = 0
+                return: 102
+            # a collection judges the record's own pointer; the plain one into the characters leaves the graph first, as a
+            # collection takes every pointer's target for a record
+            if: Graph\arena_owner_index_value\put(arena graph 1U record) != 0 || Collection\arena_thread\collect(arena 0) != 0
+                return: 103
+            bytes := (cast: (@byte) characters)
+            if: Arena\arena_address\held_address(arena bytes) != 1 || bytes[0] != 'q' || bytes[2999] != 'q' || bytes[3000] != 0
+                return: 104
+            if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0
+                return: 105
             return: 0
         ---
     canonical_arena_scratch_graph:

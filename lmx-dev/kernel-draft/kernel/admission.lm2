@@ -1,0 +1,265 @@
+include: "<stddef.h>"
+
+# The translator's admission of what a declaration writes into its TYPE (design stage-2-parser, PORT: the record rule is
+# compilability). A declaration is a record only where the translator would admit its value: the builder of the clean
+# graph and the translator at reception call these same functions, one for each family. Each answers the record, or 0
+# where the value is not admitted or where the record could not be told apart from another way of writing the
+# declaration; the declaration then stays its tree, which is no error.
+Admission:
+    arena_type_literal_negate:
+        @KernelArena: arena
+        @lmx: type
+        @byte: literal
+        int: negate
+        return: @byte
+        # a number or a character constant, after one minus where negate, or a string
+        record:
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            int: pointer type_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+            if: Admission\arena_value\string(arena literal) != 0
+                if: negate != 0
+                    return: 0
+                if: pointer != 0
+                    return: pointer_string()
+                if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    return: array_string()
+                return: 0
+            if: Admission\arena_value\number(arena literal) = 0
+                return: 0
+            if: pointer != 0
+                return: address()
+            return: number()
+        # exactly a value of a numeric TYPE (R137)
+        number:
+            return: Types\arena_type_record_negate\exact(arena type literal negate)
+        # a non-negative integer literal that fits the bytes of the pointer is its address (decision 7)
+        address:
+            @lmx: written Records\value\type_of(literal)
+            @KernelTypeFields: written_fields (cast: (@KernelTypeFields) written\storage)
+            if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \written_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: 0
+            @byte: whole Types\arena_type_record_negate\exact(arena, Literal\arena_spelled\system(arena "ulonglong"), literal, negate)
+            if: whole = 0
+                return: 0
+            ulonglong: address \(cast: (@ulonglong) whole)
+            size_t: bytes Types\item\bytes(type)
+            if: bytes < sizeof(ulonglong) && (address >> (8U * bytes)) != 0ULL
+                return: 0
+            uint: narrow (cast: (uint) address)
+            @: source @address
+            if: bytes = sizeof(uint)
+                source := @narrow
+            return: Records\arena_description_source\write(arena type source)
+        # a string for a pointer to its characters: the string's Array of fixed extent is made in the arena, one NUL past
+        # the extent for the C door, and the record, typed «string of n characters» over the pointer, holds the address of
+        # its first character
+        pointer_string:
+            @lmx: written Records\value\type_of(literal)
+            @lmx: character Arrays\arena_description\dense(arena written)
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: character = 0 || (cast: (@lmx) \type_fields\target) != character
+                return: 0
+            @lmx: string (cast: (@lmx) literal)
+            size_t: count length(string)
+            @lmx: made Admission\arena_element_count\terminated(arena character count)
+            @lmx: described Types\arena_target_count\string_literal(arena type count)
+            if: made = 0 || described = 0
+                return: 0
+            if: count != 0U
+                Memory\destination_source_count\copy(made\storage, string\storage, count * Types\item\bytes(character))
+            @: first made\storage
+            return: Records\arena_description_source\write(arena described @first)
+        # a string for an Array of its own characters, as many as the extents admit: equal for a fixed extent, any for a
+        # dynamic one
+        array_string:
+            @lmx: written Records\value\type_of(literal)
+            @lmx: string (cast: (@lmx) literal)
+            if: Arrays\arena_description\dense(arena type) != Arrays\arena_description\dense(arena written) || Arrays\arena_description_count\admits(arena type length(string)) = 0
+                return: 0
+            if: Admission\arena_type_count_storage\defaulted(arena type length(string) string\storage) != 0
+                return: 0
+            if: written = type
+                return: literal
+            return: (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena type 0 length(string) string\storage))
+    ---
+    arena_type_square:
+        @KernelArena: arena
+        @lmx: type
+        @lmx: square
+        return: @byte
+        # the [...] of an Array's elements: each a number or a character constant after one minus at most, admitted into
+        # the element TYPE, as many as the extents admit. An Array of characters is written as a string, so its [...] stays
+        # a tree
+        elements:
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: type_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @lmx: element Arrays\arena_description\dense(arena type)
+            if: element = 0 || element = Types\arena_to_ref_lmx\character(arena) || element = Literal\arena_spelled\system(arena "wchar_t")
+                return: 0
+            size_t: count sizes\counted()
+            if: count = (cast: (size_t) -1) || Arrays\arena_description_count\admits(arena type count) = 0
+                return: 0
+            @lmx: made Arrays\arena_description_parent_count_source\create(arena type 0 count 0)
+            if: made = 0 || filled\put(made element) != 0
+                return: 0
+            if: Admission\arena_type_count_storage\defaulted(arena type count made\storage) != 0
+                return: 0
+            return: (cast: (@byte) made)
+        sizes:
+            return: size_t
+            # the elements written, a minus standing before its own; (size_t) -1 where a minus has none
+            counted:
+                @@: slots (cast: (@@) square\storage)
+                size_t: count 0U
+                size_t: i 0U
+                while: i < length(square)
+                    if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i])) != 0
+                        i := i + 1U
+                        if: i = length(square)
+                            return: (cast: (size_t) -1)
+                        ---
+                    count := count + 1U
+                    i := i + 1U
+                return: count
+            ---
+        filled:
+            @lmx: made
+            @lmx: element
+            return: int
+            # each element's record admitted into element, its value copied into the Array
+            put:
+                @@: slots (cast: (@@) square\storage)
+                @byte: values (cast: (@byte) made\storage)
+                size_t: bytes Types\item\bytes(element)
+                size_t: at 0U
+                size_t: i 0U
+                while: i < length(square)
+                    int: negate Admission\arena_value_name\minus(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i]))
+                    if: negate != 0
+                        i := i + 1U
+                    @byte: written (cast: (@byte) slots[i])
+                    if: Names\arena_slot\lookup(arena @slots[i]) != 0 || Admission\arena_value\number(arena written) = 0
+                        return: 1
+                    @byte: admitted Admission\arena_type_literal_negate\record(arena element written negate)
+                    if: admitted = 0
+                        return: 1
+                    Memory\destination_source_count\copy(values + at * bytes, admitted, bytes)
+                    at := at + 1U
+                    i := i + 1U
+                return: 0
+    ---
+    arena_type:
+        @KernelArena: arena
+        @lmx: type
+        return: @byte
+        # a declaration without a value: {uninit:T}; an Array is its instance, its elements zero, empty where an extent is
+        # unwritten
+        uninitialized:
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: type_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                @lmx: absent Types\arena_item\absent(arena type)
+                if: absent = 0
+                    return: 0
+                return: Records\arena_description\intern(arena absent)
+            @lmx: element Arrays\arena_description\dense(arena type)
+            size_t: count 0U
+            if: element = 0 || Admission\arena_type_out_count\extent(arena type @count) != 0
+                return: 0
+            @lmx: made Arrays\arena_description_parent_count_source\create(arena type 0 count 0)
+            if: made = 0
+                return: 0
+            if: count != 0U
+                Memory\destination_value_count\fill(made\storage, 0, count * Types\item\bytes(element))
+            return: (cast: (@byte) made)
+    ---
+    arena_type_out_count:
+        @KernelArena: arena
+        @lmx: type
+        @size_t: out_count
+        return: int
+        # the elements of an Array a declaration gives no value: the product of its extents, or 0 where one is unwritten
+        extent:
+            size_t: product 0U
+            size_t: unknown 0U
+            if: Arrays\arena_description_product_unknown\read(arena type @product @unknown) != 0
+                return: 1
+            if: unknown != 0U
+                product := 0U
+            \out_count := product
+            return: 0
+    ---
+    arena_type_count_storage:
+        @KernelArena: arena
+        @lmx: type
+        size_t: count
+        @: storage
+        return: int
+        # whether an Array of count elements at storage is the one a declaration of type without a value makes
+        defaulted:
+            size_t: extent 0U
+            if: Admission\arena_type_out_count\extent(arena type @extent) != 0 || count != extent
+                return: 0
+            size_t: bytes count * Types\item\bytes(Arrays\arena_description\dense(arena type))
+            @byte: values (cast: (@byte) storage)
+            size_t: i 0U
+            while: i < bytes
+                if: values[i] != 0
+                    return: 0
+                i := i + 1U
+            return: 1
+    ---
+    arena_element_count:
+        @KernelArena: arena
+        @lmx: element
+        size_t: count
+        return: @lmx
+        # an Array of count elements of fixed extent, whose storage holds one more element, zero, past the extent
+        terminated:
+            @lmx: axes Graph\arena_parent_count\create(arena 0 1U)
+            if: axes = 0
+                return: 0
+            @@: extents (cast: (@@) axes\storage)
+            extents[0] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), @count)
+            if: extents[0] = 0
+                return: 0
+            @lmx: type Types\arena_element_axes\intern(arena element axes)
+            if: type = 0
+                return: 0
+            @lmx: made Records\arena_description_parent_count\create(arena, type, 0, count + 1U)
+            if: made = 0
+                return: 0
+            made\length := count
+            size_t: bytes Types\item\bytes(element)
+            Memory\destination_value_count\fill((cast: (@byte) made\storage) + count * bytes, 0, bytes)
+            return: made
+    ---
+    arena_value:
+        @KernelArena: arena
+        @byte: value
+        return: int
+        # a number or a character constant
+        number:
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            @lmx: family type_fields\family
+            return: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+        # the Array of a string: of char, or of wchar_t
+        string:
+            @lmx: type Records\value\type_of(value)
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: type_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @lmx: element Arrays\arena_description\dense(arena type)
+            return: element = Types\arena_to_ref_lmx\character(arena) || element = Literal\arena_spelled\system(arena "wchar_t")
+    ---
+    arena_value_name:
+        @KernelArena: arena
+        @byte: value
+        @lmx: name
+        return: int
+        # the atom of a minus
+        minus:
+            if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: length(name) = 1U && \(cast: (@char) name\storage) = '-'

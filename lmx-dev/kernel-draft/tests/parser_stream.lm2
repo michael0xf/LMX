@@ -231,39 +231,30 @@ ParserStreamCheck:
         return: int
         # a file of the repository, a file that is absent, and a file longer than one part
         files:
-            size_t: left Memory\text\measure(root)
-            @char: relative "/tests/parser/current/standalone_fence.lmx"
-            size_t: right Memory\text\measure(relative)
-            @char: path (cast: (@char) Memory\count_size\allocate(left + right + 1U, 1U))
-            if: path = 0
-                return: 80
-            Memory\destination_source_count\copy(path root left)
-            Memory\destination_source_count\copy(path + left, relative, right + 1U)
-            @P0Document: fence Parser\arena_path_to_ref_P0Document\parse_file(arena path)
-            Memory\address\free(path)
+            @P0Document: fence relative\parsed("/tests/parser/current/standalone_fence.lmx")
             if: fence = 0 || fence\code != 0 || length(fence\root) != 0U
                 return: 81
             Parser\document\close(fence)
             if: Parser\arena_path_to_ref_P0Document\parse_file(arena "parser-stream-absent.lm2") != 0
                 return: 82
-            return: long_file()
-        # 600 Frames in 5400 bytes, read in parts of 4096
-        long_file:
-            size_t: size 5400U
-            @char: bytes (cast: (@char) Memory\count_size\allocate(size 1U))
-            if: bytes = 0
+            # 600 Frames in 5400 bytes, read in parts of 4096
+            @P0Document: parted relative\parsed("/lmx-dev/kernel-draft/tests/parser-stream-long.txt")
+            if: parted = 0 || parted\code != 0 || length(parted\root) != 600U || parted\source_length != 5400U
                 return: 83
-            size_t: i 0U
-            while: i < size
-                Memory\destination_source_count\copy(bytes + i, "a:\n    b\n", 9U)
-                i := i + 9U
-            @: stream Platform\path_mode\open("parser-stream-parts.lm2" "wb")
-            if: stream = 0 || Platform\stream_bytes_count\write(stream bytes size) != size
-                return: 84
-            Platform\stream\close(stream)
-            Memory\address\free(bytes)
-            @P0Document: parted Parser\arena_path_to_ref_P0Document\parse_file(arena "parser-stream-parts.lm2")
-            if: parted = 0 || parted\code != 0 || length(parted\root) != 600U || parted\source_length != size
-                return: 85
             Parser\document\close(parted)
             return: 0
+        relative:
+            @char: relative
+            return: @P0Document
+            # a file of the repository parsed; 0 where it cannot be read
+            parsed:
+                size_t: left Memory\text\measure(root)
+                size_t: right Memory\text\measure(relative)
+                @char: path (cast: (@char) Memory\count_size\allocate(left + right + 1U, 1U))
+                if: path = 0
+                    return: 0
+                Memory\destination_source_count\copy(path root left)
+                Memory\destination_source_count\copy(path + left, relative, right + 1U)
+                @P0Document: document Parser\arena_path_to_ref_P0Document\parse_file(arena path)
+                Memory\address\free(path)
+                return: document

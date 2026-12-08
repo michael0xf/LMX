@@ -224,6 +224,7 @@ Collection:
                         item := next
                     if: tail != 0
                         \tail\next := 0
+                ---
             drain:
                 @CollectionFields: context (cast: (@CollectionFields) state\storage)
                 @KernelArena: scratch (cast: (@KernelArena) \context\scratch)
@@ -576,6 +577,10 @@ Collection:
             if: family = Types\arena_to_ref_lmx\pointer(arena)
                 @@: pointer (cast: (@@) value)
                 return: state_value_ref_to_int\push(state, \pointer)
+            # the characters a string record points at stay; they carry no TYPE of their own
+            if: family = Types\arena_to_ref_lmx\string_literal(arena)
+                @@: first (cast: (@@) value)
+                return: state_address_count\keep(state, (cast: (@byte) \first), Types\item\string_bytes(type))
             if: family = Types\arena_to_ref_lmx\structure(arena) || family = Types\arena_to_ref_lmx\meta(arena) || family = Types\arena_to_ref_lmx\characters(arena)
                 return: state_item_family\scan(state, (cast: (@lmx) value), family)
             # any other record is a leaf: by its family its bytes hold no reference

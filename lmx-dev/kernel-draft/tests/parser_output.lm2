@@ -208,12 +208,21 @@ ParserOutputCheck:
             []@char: shapes ["int{ n 5 6 }" "int{ 5 }" "int{ }" "int{ < a \\ b > 5 }" "%int{ x }"]
             # a value that is not exactly one of the TYPE, or a TYPE whose value is not written as a literal
             []@char: values ["short{ s 32768 }" "int{ n 0x80000000 }" "float{ f 0.1 }" "int{ n \"a\" }" "lmx{ m 0 }" "void{ v }"]
-            []@char: addresses ["< @ int >{ p - 1 }" "< @ int >{ p 1.5 }" "< @ int >{ p x }" "< @ int >{ p < @ i > }" "< @ char >{ s \"ab\" }"]
+            []@char: addresses ["< @ int >{ p - 1 }" "< @ int >{ p 1.5 }" "< @ int >{ p x }" "< @ int >{ p < @ i > }" "< @ int >{ p \"ab\" }" "< @ char >{ s L\"ab\" }" "@{ q \"ab\" }"]
             # an extent that is no integer literal, an element no Array holds, a string of another length or element
             []@char: extents ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ 2.0 ] int >{ k }" "< [ ] void >{ z }"]
-            []@char: strings ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }"]
-            if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0
+            []@char: strings ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }" "< [ ] char >{ s \"\" }" "< [ 2 ] char >{ z \"\\0\\0\" }"]
+            # elements that are no admitted literals, too few or many, a [...] of characters, and the Array a declaration
+            # without a value already makes
+            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] char >{ s [ 'a' ] }" "< [ ] @ char >{ s [ \"a\" ] }" "< [ 2 ] int >{ a [ 0 0 ] }" "< [ ] int >{ a [ ] }" "int{ a [ 1 ] }"]
+            if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
                 return: 51
+            if: string_text\is("< @ char >{ s \"ab\" }" "ab" 2U) = 0 || string_text\is("< @ char >{ s \"\" }" "" 0U) = 0
+                return: 55
+            []int: signed [1, -2, 3, 4]
+            []int: nothing [0]
+            if: values_text\are("< [ ] int >{ a [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ 1 - 2 3 4 ] }", signed, 4U) = 0 || values_text\are("< [ ] int >{ z [ 0 ] }", nothing, 1U) = 0
+                return: 56
             # a non-negative integer literal is the address of a pointer
             if: address_text\is("@{ q 16384 }" 16384ULL) = 0 || address_text\is("< @ int >{ p 0 }" 0ULL) = 0 || address_text\is("< @@ int >{ pp 'a' }" 97ULL) = 0
                 return: 54
@@ -438,6 +447,44 @@ ParserOutputCheck:
             is:
                 @byte: value slot_text\first(text)
                 return: value != 0 && Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
+        ---
+        # a string record over @char: the address of its characters, the NUL past them
+        string_text:
+            @char: text
+            @char: characters
+            size_t: count
+            return: int
+            is:
+                @byte: value slot_text\first(text)
+                if: value = 0
+                    return: 0
+                @lmx: type Records\value\type_of(value)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                if: type_fields\family != Types\arena_to_ref_lmx\string_literal(arena) || \type_fields\target != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+                    return: 0
+                @@: first (cast: (@@) value)
+                return: Types\item\string_bytes(type) = count + 1U && Memory\left_right_count\compare(\first, characters, count + 1U) = 0
+        ---
+        values_text:
+            @char: text
+            []int: expected
+            size_t: count
+            return: int
+            are:
+                @byte: value slot_text\first(text)
+                if: value = 0
+                    return: 0
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) Records\value\type_of(value)\storage)
+                @lmx: array (cast: (@lmx) value)
+                if: type_fields\family != Types\arena_to_ref_lmx\characters(arena) || length(array) != count
+                    return: 0
+                @int: values (cast: (@int) array\storage)
+                size_t: i 0U
+                while: i < count
+                    if: values[i] != expected[i]
+                        return: 0
+                    i := i + 1U
+                return: 1
         ---
         array_text:
             @char: text

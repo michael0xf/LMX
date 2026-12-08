@@ -225,14 +225,13 @@ GraphDump:
             declaration:
                 @lmx: type Records\value\type_of(value)
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
-                int: absent type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
+                @lmx: head type
+                if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena) || type_fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                    head := (cast: (@lmx) \type_fields\target)
                 size_t: atoms written\values(value)
                 indent\add(\indent_at)
                 word\add("frame head=\"")
-                if: absent != 0
-                    type_text\add((cast: (@lmx) \type_fields\target))
-                else:
-                    type_text\add(type)
+                type_text\add(head)
                 word\add("\" body=structure fields=")
                 decimal\add((cast: (ulonglong) (1U + atoms)))
                 word\add("\n")
@@ -244,13 +243,17 @@ GraphDump:
                     indent\add(\indent_at + 1U)
                     word\add("atom \"-\"\n")
                 if: atoms != 0U
-                    indent\add(\indent_at + 1U)
-                    word\add("atom \"")
-                    literal\declared(value)
-                    word\add("\"\n")
+                    if: written\square(value) != 0U
+                        array_indent\square((cast: (@lmx) value), \indent_at + 1U)
+                    else:
+                        indent\add(\indent_at + 1U)
+                        word\add("atom \"")
+                        literal\declared(value)
+                        word\add("\"\n")
+                    ---
                 return: 0
         ---
-        # the atoms the value of a declaration record writes: none, one, or two for a negative number
+        # the atoms the value of a declaration record writes: none, one (a [...] is one), or two for a negative number
         written:
             @byte: written
             return: size_t
@@ -259,20 +262,91 @@ GraphDump:
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
                     return: 0U
+                if: type_fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                    return: 1U
                 if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
-                    # an Array of zeros was written without a value
                     @lmx: array (cast: (@lmx) written)
-                    @byte: elements (cast: (@byte) array\storage)
-                    size_t: count length(array) * Types\item\bytes(Arrays\arena_description\dense(arena type))
-                    size_t: i 0U
-                    while: i < count
-                        if: elements[i] != 0
-                            return: 1U
-                        i := i + 1U
-                    return: 0U
+                    if: Admission\arena_type_count_storage\defaulted(arena type length(array) array\storage) != 0
+                        return: 0U
+                    return: 1U
                 if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(written, Types\item\bytes(type)) != 0
                     return: 2U
                 return: 1U
+            # whether the value is written as the [...] of an Array's elements rather than as one literal
+            square:
+                @lmx: type Records\value\type_of(written)
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                if: type_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0U
+                @lmx: element Arrays\arena_description\dense(arena type)
+                return: element != Types\arena_to_ref_lmx\character(arena) && element != Literal\arena_spelled\system(arena "wchar_t")
+        ---
+        array_indent:
+            @lmx: array
+            size_t: at_indent
+            # the elements of an Array record as the [...] that writes them
+            square:
+                @lmx: element Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) array)))
+                size_t: width Types\item\bytes(element)
+                @byte: values (cast: (@byte) array\storage)
+                int: signed_element Types\item_to_ref_lmx\numeric(element) = Types\arena_to_ref_lmx\signed_class(arena)
+                size_t: fields length(array)
+                size_t: i 0U
+                while: i < length(array)
+                    if: signed_element != 0 && record_width\negative(values + i * width, width) != 0
+                        fields := fields + 1U
+                    i := i + 1U
+                indent\add(at_indent)
+                word\add("Square structure fields=")
+                decimal\add((cast: (ulonglong) fields))
+                word\add("\n")
+                i := 0U
+                while: i < length(array)
+                    if: signed_element != 0 && record_width\negative(values + i * width, width) != 0
+                        indent\add(at_indent + 1U)
+                        word\add("atom \"-\"\n")
+                    indent\add(at_indent + 1U)
+                    word\add("atom \"")
+                    typed_value\add(element, values + i * width)
+                    word\add("\"\n")
+                    i := i + 1U
+        ---
+        # the characters of a string: count units of element at first, L before a wide one
+        string_count_element:
+            @byte: first
+            size_t: count
+            @lmx: element
+            add:
+                size_t: width Types\item\bytes(element)
+                if: element != Types\arena_to_ref_lmx\character(arena)
+                    word\add("L")
+                word\add("\"")
+                size_t: i 0U
+                while: i < count
+                    quoted\add((cast: (long) source_width\read(first + i * width, width)))
+                    i := i + 1U
+                word\add("\"")
+        ---
+        # a value of a scalar or pointer TYPE as a declaration writes it: a character of char quoted, a negative number
+        # without its minus, an address in decimal
+        typed_value:
+            @lmx: typed
+            @byte: place
+            add:
+                if: typed = Types\arena_to_ref_lmx\character(arena)
+                    word\add("'")
+                    quoted\add((cast: (long) \(cast: (@char) place)))
+                    word\add("'")
+                    return
+                size_t: width Types\item\bytes(typed)
+                if: Types\item_to_ref_lmx\numeric(typed) = Types\arena_to_ref_lmx\floating_class(arena)
+                    floating_width\add(place width)
+                    return
+                ulonglong: magnitude source_width\read(place width)
+                if: Types\item_to_ref_lmx\numeric(typed) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(place width) != 0
+                    ulonglong: all (cast: (ulonglong) -1) >> (64U - 8U * width)
+                    magnitude := ((cast: (ulonglong) 0) - magnitude) & all
+                decimal\add(magnitude)
         ---
         record_width:
             @byte: record
@@ -336,13 +410,7 @@ GraphDump:
                 @lmx: family type_fields\family
                 if: family = Types\arena_to_ref_lmx\characters(arena)
                     @lmx: array (cast: (@lmx) literal)
-                    @char: bytes (cast: (@char) array\storage)
-                    word\add("\"")
-                    size_t: i 0U
-                    while: i < length(array)
-                        quoted\add((cast: (long) bytes[i]))
-                        i := i + 1U
-                    word\add("\"")
+                    string_count_element\add((cast: (@byte) array\storage), length(array), Arrays\arena_description\dense(arena type))
                     return
                 @lmx: target (cast: (@lmx) \type_fields\target)
                 if: family = Types\arena_to_ref_lmx\quoted(arena)
@@ -386,27 +454,22 @@ GraphDump:
                 if: name_word\equals(spelling "ulonglong")
                     word\add("ULL")
                 ---
-            # the value of a declaration record: a character of char quoted, a negative number without its minus
+            # the value of a declaration record: a string, of an Array or of a string record, or a scalar
             declared:
                 @lmx: type Records\value\type_of(literal)
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                     add()
                     return
-                if: type = Types\arena_to_ref_lmx\character(arena)
-                    word\add("'")
-                    quoted\add((cast: (long) \(cast: (@char) literal)))
-                    word\add("'")
+                if: type_fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                    @lmx: shape (cast: (@lmx) \type_fields\axes)
+                    @@: extents (cast: (@@) shape\storage)
+                    @lmx: pointer (cast: (@lmx) \type_fields\target)
+                    @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
+                    @@: first (cast: (@@) literal)
+                    string_count_element\add((cast: (@byte) \first), \(cast: (@size_t) extents[0]), (cast: (@lmx) \pointer_fields\target))
                     return
-                size_t: width Types\item\bytes(type)
-                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
-                    floating_width\add(literal width)
-                    return
-                ulonglong: magnitude source_width\read(literal width)
-                if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\signed_class(arena) && record_width\negative(literal width) != 0
-                    ulonglong: all (cast: (ulonglong) -1) >> (64U - 8U * width)
-                    magnitude := ((cast: (ulonglong) 0) - magnitude) & all
-                decimal\add(magnitude)
+                typed_value\add(type literal)
         ---
         # a TYPE as a head writes it: its prefixes from the outside, then the name
         type_text:

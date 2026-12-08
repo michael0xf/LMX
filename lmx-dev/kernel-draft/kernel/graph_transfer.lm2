@@ -210,6 +210,38 @@ GraphTransfer:
                     return: context_value\copy(context target)
                 return: target
             ---
+        context_characters:
+            @lmx: context
+            @byte: first
+            size_t: bytes
+            return: @byte
+            # the characters of a string record, copied once; other pointers into them follow the copy. A value that is no
+            # address in the source is refused as a pointer's is
+            copy:
+                if: first = 0
+                    return: 0
+                @byte: mapped context_source\find(context first)
+                if: mapped != 0
+                    return: mapped
+                @TransferFields: fields (cast: (@TransferFields) context\storage)
+                @KernelArena: owner arena_address\find((cast: (@KernelArena) \fields\source), first)
+                if: owner = 0 || Retention\arena_address_count\inside(owner first bytes) = 0
+                    \fields\error := 3
+                    return: 0
+                @KernelArena: destination (cast: (@KernelArena) \fields\destination)
+                int: sealed (cast: (int) (\fields\materialize != 0))
+                if: sealed != 0
+                    Retention\arena_to_int\open(destination)
+                @byte: made Arena\arena_count_alignment\allocate(destination bytes sys\alignof(@))
+                if: sealed != 0
+                    Retention\arena_to_int\close(destination)
+                if: made = 0
+                    return: 0
+                Memory\destination_source_count\copy(made first bytes)
+                if: context_source_value_description_bytes\append(context first made 0 bytes) != 0
+                    return: 0
+                return: made
+            ---
         # with materialize set, a copy may read a source whose Thread runs (an external preparation, queued:
         # HANDOFF.md#external-copy)
         copy:
@@ -342,6 +374,15 @@ GraphTransfer:
                 @@: before (cast: (@@) source)
                 @@: after (cast: (@@) copied)
                 \after := context_target\copy(session, (cast: (@byte) \before))
+            if: family = Types\arena_to_ref_lmx\string_literal(source_arena)
+                @@: before (cast: (@@) source)
+                @@: after (cast: (@@) copied)
+                \after := context_characters\copy(session, (cast: (@byte) \before), Types\item\string_bytes(description))
+                if: \before != 0 && \after = 0
+                    if: \fields\error = 0
+                        \fields\error := 1
+                    return: 0
+                ---
             return: copied
         ---
     context:

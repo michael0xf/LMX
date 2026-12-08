@@ -2,6 +2,8 @@ tests/parser/current/empty_end_other_target.lmx	40	R	['structure fields=2'] | ['
 tests/parser/current/blank_01_factory.lmx	132	A	['      frame head="small" body=structure fields=4'] | ['      frame head="small" body=structure fields=2']
 tests/parser/current/blank_16_level_jump_without_blank.lmx	157	V	
 tests/parser/current/double_colon_assign_kept.lmx	168	A	['structure fields=6'] | ['structure fields=4']
+tests/parser/current/value_return_two_level_drop.lmx	182	V	
+tests/parser/current/value_return_two_level_while.lmx	184	V	
 tests/parser/current/t236_c04_cast_bare.lmx	247	B	['          frame head="@" body=structure fields=1'] | ['          atom "@"']
 tests/parser/current/t236_i03_sizeof_bare.lmx	259	B	['      frame head="@" body=structure fields=1'] | ['      atom "@"']
 tests/parser/current/t236_i04_const_bare.lmx	260	B	['            frame head="@" body=structure fields=1'] | ['            atom "@"']

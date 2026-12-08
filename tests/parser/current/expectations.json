@@ -20,11 +20,13 @@
   {
     "path": "tests/parser/current/empty_vertical_comment.lmx",
     "exit": 0,
+    "authority": "html/LMX_grammar.en.md line 317 (#empty-colon, section 2.2): an empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`; line 533 (section 2.7): comments remain in the retained graph for source printing; the tree lists the written body fields, so the comment adds none here (a reading of this line, flagged to the lead); line 452 (section 2.6.1): a fence may be followed by a `#` comment; line 441 (section 2.6): a `---` fence completes the open tail. Tree: receiver with no fields.",
     "stdout_exact": "structure fields=1\n  frame head=\"receiver\" body=structure fields=0\n"
   },
   {
     "path": "tests/parser/current/empty_vertical_nested.lmx",
     "exit": 0,
+    "authority": "html/LMX_grammar.en.md line 317 (#empty-colon, section 2.2): `receiver:` with no children is the empty Frame; line 441 (section 2.6): the `---` fence at level 0 completes the open tail down to its level, which closes `outer`; line 450 (section 2.6.1): a level marker opens an anonymous Structure only when children at K + 1 follow. Tree: outer with one field, receiver with no fields.",
     "stdout_exact": "structure fields=1\n  frame head=\"outer\" body=structure fields=1\n    frame head=\"receiver\" body=structure fields=0\n"
   },
   {
@@ -54,11 +56,13 @@
   {
     "path": "tests/parser/current/compact_no_arguments.lmx",
     "exit": 0,
+    "authority": "html/LMX_grammar.en.md line 310 (section 2.2 table: `f()` | No fields) and line 317 (#empty-colon): the empty Frame of `f()`. Tree: receiver with no fields.",
     "stdout_exact": "structure fields=1\n  frame head=\"receiver\" body=structure fields=0\n"
   },
   {
     "path": "tests/parser/current/standalone_fence.lmx",
     "exit": 0,
+    "authority": "html/LMX_grammar.en.md line 450 (section 2.6.1): a level marker opens an anonymous Structure at K only when children at K + 1 follow, otherwise it separates or closes a section; line 452: a `---` fence serves the same purpose; line 441 (section 2.6): the fence completes the open tail, none here; line 1445 (section 8.2): SourceFile ::= RootBlock, which here has no fields. Tree: structure with no fields.",
     "stdout_exact": "structure fields=0\n"
   },
   {
@@ -1089,9 +1093,10 @@
   },
   {
     "path": "tests/parser/current/value_return_two_level_drop.lmx",
-    "exit": 1,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; post is a receiver: a call, not capturable; a two-level drop needs a cutter (the author's example 087 as written): error 13, today and after",
-    "diagnostic": "13@6:5"
+    "exit": 0,
+    "authority": "AGENTS.md line 9 and work_plan.md anchor parser-semantic-closure-20261206 (line 208), the author's order of 6 December: «Indentation completes any number of levels in DATA and CODE; explicit closing markers are optional everywhere.» html/LMX_grammar.en.md line 434 (section 2.6): a decrease to an established level is sufficient in DATA and CODE, and the parser retains written return forms as fields. The tree is that of value_return_two_level_drop_with_cutter (record 183): its `---` fence adds no field (html/LMX_grammar.en.md line 450).",
+    "stdout_exact": "structure fields=1\n  frame head=\"offer\" body=structure fields=3\n    frame head=\"size_t\" body=structure fields=2\n      atom \"credit\"\n      atom \"1U\"\n    frame head=\"post\" body=structure fields=1\n      frame head=\"ask\" body=structure fields=1\n        frame head=\"size_t\" body=structure fields=2\n          atom \"v\"\n          atom \"2U\"\n    frame head=\"return\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "Before the 6 December order: exit 1; diagnostic 13@6:5 (P0 parse error 13: source level decrease must be one step unless a tail cutter is used). Authority then: ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; post is a receiver: a call, not capturable; a two-level drop needs a cutter (the author's example 087 as written): error 13, today and after"
   },
   {
     "path": "tests/parser/current/value_return_two_level_drop_with_cutter.lmx",
@@ -1101,9 +1106,10 @@
   },
   {
     "path": "tests/parser/current/value_return_two_level_while.lmx",
-    "exit": 1,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the shape of the author's example 097_retry_library_implementation (while / if, then the return two levels up): a control Frame is never closed by a return, so N and R keep today's error 13.",
-    "diagnostic": "13@6:5"
+    "exit": 0,
+    "authority": "AGENTS.md line 9 and work_plan.md anchor parser-semantic-closure-20261206 (line 208), the author's order of 6 December: «Indentation completes any number of levels in DATA and CODE; explicit closing markers are optional everywhere.» html/LMX_grammar.en.md line 434 (section 2.6): a decrease to an established level is sufficient in DATA and CODE, and the parser retains written return forms as fields. The tree is the former P0 tree of this source with a `---` fence before `return: 1`; the fence adds no field (html/LMX_grammar.en.md line 450).",
+    "stdout_exact": "structure fields=1\n  frame head=\"use\" body=structure fields=3\n    frame head=\"size_t\" body=structure fields=2\n      atom \"a\"\n      atom \"1U\"\n    frame head=\"while\" body=structure fields=2\n      atom \"a\"\n      structure fields=1\n        frame head=\"if\" body=structure fields=2\n          atom \"a\"\n          structure fields=1\n            frame head=\"size_t\" body=structure fields=2\n              atom \"v\"\n              atom \"2U\"\n    frame head=\"return\" body=structure fields=1\n      atom \"1\"\n",
+    "history": "Before the 6 December order: exit 1; diagnostic 13@6:5 (P0 parse error 13: source level decrease must be one step unless a tail cutter is used). Authority then: ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the shape of the author's example 097_retry_library_implementation (while / if, then the return two levels up): a control Frame is never closed by a return, so N and R keep today's error 13."
   },
   {
     "path": "tests/parser/current/value_return_flyweight_demo.lmx",

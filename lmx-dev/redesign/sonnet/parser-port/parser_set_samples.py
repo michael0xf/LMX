@@ -29,7 +29,6 @@ AWAITING: dict[int, str] = dict.fromkeys(
     (671, 672, 673, 674), "open, for the author: after a short form its ; closed, a field opens a headless group (grammar 10)")
 AWAITING.update(dict.fromkeys(
     (689, 690, 691), "open, for the author: lines indented inside a mark open a level there (levels from zero)"))
-AWAITING.update(dict.fromkeys((238, 241), "@ is a word byte: @@y and 1@ are one word each (sent to Haiku)"))
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}

@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import * as highlighting from '../highlight.mjs';
 import * as cHighlighting from '../../../html/c-highlight.mjs';
+import * as codeLanguages from '../../../html/code-languages.mjs';
+import * as sourceLinks from '../../../html/source-links.mjs';
 
 // DOM-adapter regression: exercise the actual viewer functions without browser
 // dependencies. Layout, native clipboard and browser selection remain separate
@@ -229,6 +231,11 @@ function readerFixture() {
   const main = document.createElement('main');
   main.append(section);
   const robots = document.createElement('meta');
+  const githubRows = [document.createElement('span'), document.createElement('span')];
+  document.querySelectorAll = selector => {
+    if (selector === '.github-source-row') return githubRows;
+    throw new Error(`Unexpected document selector: ${selector}`);
+  };
   document.querySelector = (selector) => {
     if (selector === 'main') return main;
     if (selector === 'meta[name="robots"]') return robots;
@@ -236,6 +243,7 @@ function readerFixture() {
   };
   let frames = 0;
   let navigationCalls = 0;
+  const navigationGithubSources = [];
   const api = runInNewContext(
     between(readerSource, '  const sourceExtensions =', '  let patternDocuments =')
       + between(readerSource, '  function sourceLanguage(', '  function projectText(')
@@ -246,9 +254,14 @@ function readerFixture() {
       htmlDir: new URL('https://example.test/LMX/html/'),
       lang: 'en', time: document.createElement('time'), t: en => en,
       updateSearchMetadata() {},
-      startNavigation(root) { assert.equal(root, main); navigationCalls++; },
+      startNavigation(root) {
+        assert.equal(root, main); navigationCalls++;
+        navigationGithubSources.push(section.dataset.githubSourceUrl);
+      },
       loadHighlighting: () => Promise.resolve(highlighting),
       loadCHighlighting: () => Promise.resolve(cHighlighting),
+      loadCodeLanguages: () => Promise.resolve(codeLanguages),
+      loadSourceLinks: () => Promise.resolve(sourceLinks),
       window: { requestAnimationFrame(callback) { frames++; queueMicrotask(callback); } },
     },
   );
@@ -266,7 +279,8 @@ function readerFixture() {
     section.append(element);
     return element;
   };
-  return { ...api, document, section, pre, frames: () => frames, navigationCalls: () => navigationCalls };
+  return { ...api, document, section, pre, githubRows, navigationGithubSources,
+    frames: () => frames, navigationCalls: () => navigationCalls };
 }
 
 function element(document, name, ...children) {
@@ -367,11 +381,10 @@ test('DOM adapter: source and fenced LMX language tags survive row rendering cas
   }
 });
 
-test('DOM adapter: explicit other languages use one terminal class without LMX tokens or row colors', async () => {
+test('DOM adapter: unknown languages retain terminal green without invented tokens or row colors', async () => {
   const text = 'return: c.f(42)\r\n\t<script>literal</script>\r\n';
   for (const [language, normalized] of [
-    ['py', 'py'], ['Python', 'python'], ['.py', 'py'], ['CPP', 'cpp'],
-    ['js', 'js'], ['javascript', 'javascript'], ['unknownLanguage', 'unknownlanguage'], ['lm1', 'lm1'],
+    ['unknownLanguage', 'unknownlanguage'], ['lm1', 'lm1'],
   ]) {
     for (const fenced of [false, true]) {
       const fixture = readerFixture();
@@ -392,8 +405,28 @@ test('DOM adapter: explicit other languages use one terminal class without LMX t
   }
 });
 
-test('DOM adapter: C and C99 source uses separate tokens and retains exact text', async () => {
-  for (const language of ['c', '.C', 'h', '.H', 'C99', 'inc', 'inl']) {
+test('DOM adapter: other supported languages share Prism role classes and retain exact text', async () => {
+  const text = 'return f(42, "<script>😀</script>")\r\n';
+  for (const language of ['py', 'Python', '.py', 'js', 'javascript', 'ts', 'csharp', 'cs', 'java', 'go', 'rust']) {
+    for (const fenced of [false, true]) {
+      const fixture = readerFixture();
+      const pre = fixture.pre(text, language, fenced);
+      await fixture.numberRows();
+      assert.equal(pre.textContent, text);
+      assert.ok(pre.classList.contains('prism-highlight'));
+      for (const value of ['c-highlight', 'lmx-highlight', 'terminal-source']) assert.equal(pre.classList.contains(value), false);
+      assert.ok(pre.querySelector('.prism-token-number'));
+      assert.ok(pre.querySelector('.prism-token-string'));
+      assert.equal(pre.querySelector('script'), null);
+      for (const row of pre.querySelectorAll('.line-row')) {
+        assert.equal([...row.classList].some(name => name.startsWith('line-row-color-')), false);
+      }
+    }
+  }
+});
+
+test('DOM adapter: C, C99 and C++ source share token classes and retain exact text', async () => {
+  for (const language of ['c', '.C', 'h', '.H', 'C99', 'inc', 'inl', 'CPP', 'c++', 'cxx', 'cc', 'hpp', 'h++', 'hxx', 'hh']) {
     const fixture = readerFixture();
     const text = 'int f(char *restrict s) { return 42; } // 😀\r\n';
     const pre = fixture.pre(text, language, true);
@@ -409,7 +442,7 @@ test('DOM adapter: C and C99 source uses separate tokens and retains exact text'
   }
 });
 
-test('DOM adapter: plain-text markers and untagged blocks keep ordinary rendering', async () => {
+test('DOM adapter: plain-text markers and untagged blocks keep exact terminal-green text', async () => {
   const text = 'return: c.f(42)\r\n\t<script>literal</script>\r\n';
   for (const language of ['', 'text', 'txt', '.TXT', 'plain', 'plaintext', 'text/plain', 'unparsed']) {
     for (const fenced of [false, true]) {
@@ -418,9 +451,9 @@ test('DOM adapter: plain-text markers and untagged blocks keep ordinary renderin
       await fixture.numberRows();
       assert.equal(pre.textContent, text);
       assert.equal(pre.classList.contains('lmx-highlight'), false);
-      assert.equal(pre.classList.contains('terminal-source'), false);
+      assert.equal(pre.classList.contains('terminal-source'), true);
       assert.equal(pre.querySelector('.lmx-token'), null);
-      assert.ok(pre.querySelector('.line-row').classList.contains('line-row-color-1'));
+      assert.equal([...pre.querySelector('.line-row').classList].some(name => name.startsWith('line-row-color-')), false);
       assert.equal(pre.querySelector('script'), null);
     }
   }
@@ -618,11 +651,12 @@ test('DOM adapter: source blocks inside table cells retain highlighting, source 
 
 test('DOM adapter: local file selection determines the source language from file.name', async () => {
   for (const [name, language, mode] of [
-    ['example.PY', 'py', 'terminal-source'], ['example.cpp', 'cpp', 'terminal-source'],
+    ['example.PY', 'py', 'prism-highlight'], ['example.cpp', 'cpp', 'c-highlight'],
+    ['example.c++', 'c++', 'c-highlight'], ['example.hxx', 'hxx', 'c-highlight'],
     ['example.C', 'c', 'c-highlight'], ['example.H', 'h', 'c-highlight'],
     ['example.h.in', 'h', 'c-highlight'], ['example.h.generic', 'h', 'c-highlight'],
     ['example.inc', 'inc', 'c-highlight'], ['example.inl', 'inl', 'c-highlight'],
-    ['example.LM2', 'lm2', 'lmx-highlight'], ['example.txt', 'txt', null], ['README', '', null],
+    ['example.LM2', 'lm2', 'lmx-highlight'], ['example.txt', 'txt', 'terminal-source'], ['README', '', 'terminal-source'],
   ]) {
     const fixture = readerFixture();
     fixture.filePicker();
@@ -637,9 +671,36 @@ test('DOM adapter: local file selection determines the source language from file
     assert.equal(pre.classList.contains('terminal-source'), mode === 'terminal-source');
     assert.equal(pre.classList.contains('lmx-highlight'), mode === 'lmx-highlight');
     assert.equal(pre.classList.contains('c-highlight'), mode === 'c-highlight');
+    assert.equal(pre.classList.contains('prism-highlight'), mode === 'prism-highlight');
     assert.equal(fixture.document.title, `${name} · LMX`);
     assert.equal(fixture.navigationCalls(), 1);
   }
+});
+
+test('DOM adapter: repository C-family and LMX sources supply the exact git URL before navigation', async () => {
+  for (const suffix of ['c', 'h', 'cpp', 'c++', 'cc', 'cxx', 'hpp', 'h.in', 'h.generic', 'lmx', 'lm1', 'lm2', 'lm3']) {
+    const fixture = readerFixture();
+    const path = 'third_party/source.' + suffix;
+    const source = new URL(path, 'https://example.test/LMX/');
+    const github = 'https://github.com/michael0xf/LMX/blob/' + 'a'.repeat(40) + '/' + path;
+    await fixture.show('value\r\n\r\nlast\r\n', source, null, false, null, null, path, github);
+    assert.equal(fixture.section.dataset.githubSourceUrl, github, suffix);
+    assert.deepEqual(fixture.navigationGithubSources, [github]);
+    assert.equal(fixture.section.textContent, 'value\r\n\r\nlast\r\n');
+    for (const row of fixture.githubRows) row.hidden = false;
+    fixture.filePicker();
+    assert.equal(fixture.section.dataset.githubSourceUrl, undefined);
+    assert.ok(fixture.githubRows.every(row => row.hidden));
+  }
+});
+
+test('DOM adapter: unknown local files and other source languages never invent a git target', async () => {
+  const fixture = readerFixture();
+  const source = new URL('https://example.test/LMX/local.c');
+  await fixture.show('int x;\n', source, null, false);
+  assert.equal(fixture.section.dataset.githubSourceUrl, undefined);
+  await fixture.show('print(42)\n', new URL('other.py', source), null, false, null, null, 'other.py', 'https://github.com/michael0xf/LMX/blob/main/other.py');
+  assert.equal(fixture.section.dataset.githubSourceUrl, undefined);
 });
 
 test('reader URLs preserve project source paths and line anchors through the reader', () => {
@@ -650,14 +711,14 @@ test('reader URLs preserve project source paths and line anchors through the rea
       + between(readerSource, '  function documentUrl(', '  function operatorPath(')
       + between(readerSource, '  function sourceLanguage(', '  const searchDescriptions =')
       + '\n({ documentUrl, projectText, textReaderUrl });',
-    { site, htmlDir, URL },
+    { site, htmlDir, URL, sourceLinks, address: new URL('read.html', htmlDir) },
   );
   for (const [path, documentParameter] of [
-    ['example.py', '/LMX/example.py'],
+    ['example.py', 'example.py'],
     ['docs/example.py', 'docs/example.py'],
     ['docs/spec/example.CPP', 'docs/spec/example.CPP'],
-    ['html/example.py', 'example.py'],
-    ['lmx-dev/anyfile.js', '/LMX/lmx-dev/anyfile.js'],
+    ['html/example.py', 'html/example.py'],
+    ['lmx-dev/anyfile.js', 'lmx-dev/anyfile.js'],
   ]) {
     const source = new URL(path + '#L27-L31', site);
     assert.equal(api.projectText(source), true);
@@ -728,11 +789,13 @@ function methodHelpFixture(lang, requested) {
     between(readerSource, '  const sourceExtensions =', '  let patternDocuments =')
       + between(readerSource, '  function documentUrl(', '  function operatorPath(')
       + between(readerSource, '  function methodHelpPath(', '  const searchDescriptions =')
-      + between(readerSource, '  function linkUrl(', '  let highlighting;')
+      + between(readerSource, '  function linkUrl(', '  let sourceLinks')
       + between(readerSource, '  async function load(', '  load().catch(')
       + '\n({ methodHelpPath, methodHelpSource, methodHelpReaderUrl, linkUrl, load });',
     {
       URL, site, htmlDir, methodHelpDir, lang, requested, known: false, key: requested,
+      page: 'reader', address: new URL('read.html', htmlDir), sourceLinks,
+      loadSourceLinks: () => Promise.resolve(sourceLinks),
       entries: {}, document: {}, patternsDir: new URL('docs/spec/patterns/', site),
       patternPath: () => null, operatorPath: () => null,
       fetch: async source => {

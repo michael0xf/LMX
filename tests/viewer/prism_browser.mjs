@@ -19,6 +19,9 @@ catch (error) {
 }
 const outputIndex = process.argv.indexOf("--output-dir");
 const output = outputIndex < 0 ? null : resolve(process.argv[outputIndex + 1]);
+const engineIndex = process.argv.indexOf("--browser");
+const engine = engineIndex < 0 ? "chromium" : process.argv[engineIndex + 1];
+assert.ok(["chromium", "firefox"].includes(engine), "Supported test browsers: chromium, firefox");
 if (output) await mkdir(output, { recursive: true });
 const source = [
   "#include <stdint.h>",
@@ -37,11 +40,13 @@ const source = [
   "",
 ].join("\r\n");
 const lmx = 'root:\n    int: x 42\n    run:\n        return: c.f(x) # note\n';
-const other = 'return: c.f(42) # still literal\n';
+const other = 'first = "literal <script>"\n\n    second = 42\nlast = "😀"\n';
+const cpp = '#include <functional>\nstruct Stop {};\nstruct Numbers {\n    int position = 0;\n    int next() {\n        if (position >= 3) throw Stop{};\n        return ++position;\n    }\n};\nint demo() { Numbers numbers; return numbers.next(); }\n';
 const markdown = "# Viewer regression\n\n```C99\n" + source.replaceAll("\r\n", "\n")
   + "```\n\n```lm2\n" + lmx + "```\n\n```python\n" + other
-  + "```\n\n```js\n" + other + "```\n\n```cpp\n" + other + "```\n";
-const fixtures = new Map([["html/prism-test.md", markdown], ["html/foreign.py", other]]);
+  + "```\n\n```js\n" + other + "```\n\n```cpp\n" + cpp
+  + "```\n\n```text\n" + other + "```\n";
+const fixtures = new Map([["html/prism-test.md", markdown], ["html/foreign.txt", other]]);
 const chunkComment = '/* ' + 'x'.repeat(1000) + ' */\r\n';
 const chunkFunction = 'int needleFunction(void) { return 42; }\r\n';
 const chunkedSource = chunkComment.repeat(1000) + chunkFunction + '// final\r\n';
@@ -83,21 +88,35 @@ async function exactText(page, expected, selector = ".doc-page pre") {
 }
 
 try {
-  const launch = { headless: true, args: ["--no-sandbox", "--enable-precise-memory-info"] };
-  if (process.env.CHROMIUM_EXECUTABLE) launch.executablePath = process.env.CHROMIUM_EXECUTABLE;
-  browser = await playwright.chromium.launch(launch);
-  const context = await browser.newContext({ viewport: { width: 1280, height: 1080 }, permissions: ["clipboard-read", "clipboard-write"] });
+  const launch = engine === "chromium"
+    ? { headless: true, args: ["--no-sandbox", "--enable-precise-memory-info"] }
+    : { headless: true, firefoxUserPrefs: { "dom.events.testing.asyncClipboard": true } };
+  const executable = engine === "chromium" ? process.env.CHROMIUM_EXECUTABLE : process.env.FIREFOX_EXECUTABLE;
+  if (executable) launch.executablePath = executable;
+  browser = await playwright[engine].launch(launch);
+  const context = await browser.newContext({ viewport: { width: 1280, height: 1080 },
+    ...(engine === "chromium" ? { permissions: ["clipboard-read", "clipboard-write"] } : {}) });
   const page = await context.newPage();
   const errors = [];
   const requests = [];
   page.on("pageerror", error => errors.push(error.message));
   page.on("request", request => requests.push(request.url()));
 
-  await loaded(page, "html/foreign.py");
+  await loaded(page, "html/foreign.txt");
   await exactText(page, other);
   assert.equal(await page.locator("pre.terminal-source").count(), 1);
   assert.equal(requests.some(url => /c-highlight|prism-1\.30\.0/.test(url)), false);
-  checks.push("Prism stays unloaded for a non-C source file");
+  checks.push("Prism stays unloaded for a plain-text source file");
+  await page.evaluate(() => {
+    const range = document.createRange(); range.selectNodeContents(document.querySelector("pre"));
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.press("Control+C");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), other);
+  await page.keyboard.press("Control+A");
+  await page.keyboard.press("Control+C");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), other);
+  checks.push("Green raw-source fragment and page Select All copy preserve blank lines, indentation and final newline");
 
   await loaded(page, "third_party/prism-reader-test/palette.C", "#line-12");
   await exactText(page, source);
@@ -106,11 +125,11 @@ try {
   assert.equal(await page.locator("#line-12 .line-content").textContent(), "    return helper(SCALE(3));\r\n");
   assert.equal(await page.evaluate(() => Object.hasOwn(window, "Prism")), false);
   const colours = {
-    ".line-content": "rgb(86, 156, 214)", ".c-token-punctuation": "rgb(86, 156, 214)",
-    ".c-token-number": "rgb(197, 134, 192)", ".c-token-function": "rgb(181, 206, 168)",
-    ".c-token-keyword": "rgb(220, 220, 170)", ".c-token-type": "rgb(78, 201, 176)",
-    ".c-token-comment": "rgb(206, 145, 120)", ".c-token-preprocessor": "rgb(106, 153, 85)",
-    ".c-token-string": "rgb(212, 212, 212)",
+    ".line-content": "rgb(85, 255, 85)", ".c-token-punctuation": "rgb(85, 255, 85)",
+    ".c-token-number": "rgb(255, 85, 255)", ".c-token-function": "rgb(85, 170, 255)",
+    ".c-token-keyword": "rgb(255, 255, 85)", ".c-token-type": "rgb(85, 255, 255)",
+    ".c-token-comment": "rgb(255, 170, 0)", ".c-token-preprocessor": "rgb(0, 255, 0)",
+    ".c-token-string": "rgb(255, 255, 255)",
   };
   for (const [selector, expected] of Object.entries(colours)) {
     assert.equal(await page.locator("pre.c-highlight " + selector).first().evaluate(node => getComputedStyle(node).color), expected, selector);
@@ -152,16 +171,39 @@ try {
 
   await loaded(page, "html/prism-test.md");
   const blocks = page.locator(".doc-page pre");
-  assert.equal(await blocks.count(), 5);
+  assert.equal(await blocks.count(), 6);
   assert.equal(await blocks.nth(0).textContent(), source.replaceAll("\r\n", "\n"));
   assert.equal(await blocks.nth(1).textContent(), lmx);
   assert.equal(await blocks.nth(1).getAttribute("class"), "lmx-highlight");
   assert.equal(await blocks.nth(1).locator(".lmx-token-head").first().evaluate(node => getComputedStyle(node).color), "rgb(175, 224, 255)");
-  for (let i = 2; i < 5; i++) {
+  for (let i = 2; i < 4; i++) {
     assert.equal(await blocks.nth(i).textContent(), other);
-    assert.equal(await blocks.nth(i).getAttribute("class"), "terminal-source");
-    assert.equal(await blocks.nth(i).locator(".line-content").first().evaluate(node => getComputedStyle(node).color), "rgb(80, 255, 102)");
+    assert.equal(await blocks.nth(i).getAttribute("class"), "prism-highlight");
+    assert.equal(await blocks.nth(i).locator(".line-content").first().evaluate(node => getComputedStyle(node).color), "rgb(85, 255, 85)");
+    assert.equal(await blocks.nth(i).locator(".prism-token-number").first().evaluate(node => getComputedStyle(node).color), "rgb(255, 85, 255)");
+    assert.equal(await blocks.nth(i).locator(".prism-token-string").first().evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 255)");
+    await blocks.nth(i).evaluate(pre => {
+      document.activeElement.blur();
+      const range = document.createRange(); range.selectNodeContents(pre);
+      const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+    });
+    await page.keyboard.press("Control+C");
+    assert.equal(await page.evaluate(() => navigator.clipboard.readText()), other);
   }
+  assert.equal(await blocks.nth(4).textContent(), cpp);
+  assert.equal(await blocks.nth(4).getAttribute("class"), "c-highlight");
+  assert.equal(await blocks.nth(4).locator(".c-token-keyword").filter({hasText: /^throw$/}).count(), 1);
+  assert.equal(await blocks.nth(4).locator(".c-token-type").filter({hasText: /^Stop$/}).count() > 0, true);
+  assert.equal(await blocks.nth(5).textContent(), other);
+  assert.equal(await blocks.nth(5).getAttribute("class"), "terminal-source");
+  assert.equal(await blocks.nth(5).locator(".line-content").first().evaluate(node => getComputedStyle(node).color), "rgb(80, 255, 102)");
+  await blocks.nth(5).evaluate(pre => {
+    document.activeElement.blur();
+    const range = document.createRange(); range.selectNodeContents(pre);
+    const selection = getSelection(); selection.removeAllRanges(); selection.addRange(range);
+  });
+  await page.keyboard.press("Control+C");
+  assert.equal(await page.evaluate(() => navigator.clipboard.readText()), other);
   await blocks.nth(1).evaluate(pre => {
     document.activeElement.blur();
     const range = document.createRange(); range.selectNodeContents(pre);
@@ -195,7 +237,8 @@ try {
     return results;
   });
   assert.deepEqual(ignoredSelections, [false, false, false, false]);
-  checks.push("Markdown C99 fences, unchanged LMX palette, and Python/JS/C++ terminal green");
+  checks.push("C99, C++, Python and JavaScript fences share the EGA meanings; LMX retains its palette");
+  checks.push("Prism and green text listings copy exact multiline text with blank and final lines");
   checks.push("LMX source copy stays exact; prose, multiple blocks, textarea and contenteditable retain native copy handling");
 
   for (const name of ["local.C", "local.H"]) {
@@ -240,7 +283,7 @@ try {
 
   for (const failure of ["load", "tokenize"]) {
     const failed = await browser.newContext();
-    await failed.route("**/c-highlight.mjs", route => failure === "load" ? route.abort() : route.fulfill({
+    await failed.route(/\/c-highlight\.mjs(?:\?.*)?$/, route => failure === "load" ? route.abort() : route.fulfill({
       contentType: "text/javascript", body: 'export function highlightSource() { throw new Error("test tokenizer failure"); }',
     }));
     const fallback = await failed.newPage();
@@ -262,9 +305,11 @@ try {
       readerPerformance.longestGapMs = Math.max(readerPerformance.longestGapMs, now - previous);
       readerPerformance.ticks++; previous = now;
     }, 16);
-    new PerformanceObserver(list => {
-      for (const entry of list.getEntries()) readerPerformance.longTasks.push(entry.duration);
-    }).observe({ type: "longtask", buffered: true });
+    if (PerformanceObserver.supportedEntryTypes.includes("longtask")) {
+      new PerformanceObserver(list => {
+        for (const entry of list.getEntries()) readerPerformance.longTasks.push(entry.duration);
+      }).observe({ type: "longtask", buffered: true });
+    }
   });
   const started = performance.now();
   await loaded(largePage, largePath);
@@ -277,9 +322,12 @@ try {
   }));
   assert.ok(measurement.ticks > 1, "Large-source rendering must yield to the browser");
   assert.ok(measurement.longestGapMs < 5000, "Large-source rendering blocked the browser for five seconds");
-  const cdp = await context.newCDPSession(largePage);
-  const dom = await cdp.send("Memory.getDOMCounters");
-  await cdp.detach();
+  let dom = null;
+  if (engine === "chromium") {
+    const cdp = await context.newCDPSession(largePage);
+    dom = await cdp.send("Memory.getDOMCounters");
+    await cdp.detach();
+  }
   const perf = { path: largePath, bytes: Buffer.byteLength(large), sha256: createHash("sha256").update(large).digest("hex"),
     elapsedMs: Math.round(elapsed), ...measurement, dom };
   await largePage.close();
@@ -294,7 +342,7 @@ try {
   checks.push("Actual upstream Genann C example renders all requested token categories");
   assert.deepEqual(errors, []);
   assert.equal(requests.some(url => !url.startsWith(origin + "/")), false, "Reader must not fetch a CDN");
-  const report = { result: "PASS", browser: await browser.version(), checks, palette: colours,
+  const report = { result: "PASS", engine, browser: await browser.version(), checks, palette: colours,
     performance: perf, screenshot, screenshotSource, sourceExecution: "NOT_RUN",
     clipboard: { rawDOMExact: true, sourceCopyIncludingCRLFAndFinalNewlineExact: true },
     network: "Local HTTP only; no CDN", pageErrors: errors };

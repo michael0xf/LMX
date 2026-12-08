@@ -1,17 +1,66 @@
-# Prism 1.30.0 for C source in the document reader
+# Prism 1.30.0 for comparison languages in the document reader
 
-Lingvamyxa (LMX) uses this local, pinned Prism build for C examples and `.c` / `.h`
-files. It contains only the upstream **core**, **clike** and **c** components.
-The browser loads it through `html/c-highlight.mjs` when it encounters C source;
-there is no CDN request, npm installation or runtime build step.
+The reader uses a local, pinned Prism bundle for the **18 foreign languages**
+present in the project comparisons and grammar examples. **C and C++ have
+separate grammars**: C labels and `.c`/`.h` files use `Prism.languages.c`;
+C++ labels and `.cpp`/`.hpp` files use `Prism.languages.cpp`. Their visual
+roles share the same EGA-like palette with the other comparison languages.
+LMX continues to use its own renderer and palette.
+
+`prism-languages.mjs` contains 20 unmodified upstream components, including
+the required `core` and `clike` dependencies, in dependency order. It is
+**52,318 bytes** before compression. The small `html/code-languages.mjs`
+registry recognizes labels and file extensions. The browser then loads
+the bundle through the compatible `html/c-highlight.mjs` adapter only when
+a supported code block is encountered. Plain or unsupported text does not
+load the grammar bundle. There is no CDN request, npm installation or
+runtime build step.
 
 Upstream: <https://github.com/PrismJS/prism/tree/v1.30.0>.
-The [MIT licence](LICENSE) is included. [UPSTREAM.json](UPSTREAM.json) records the
+The [MIT licence](LICENSE) is included. [LANGUAGES.json](LANGUAGES.json) records the
 release commit, original URLs, byte lengths and SHA-256 hashes of the unmodified
-minified components, their exact offsets inside `prism-c.mjs`, and the bundle hash.
+minified components, their exact offsets inside `prism-languages.mjs`, required
+dependencies, upstream aliases and the bundle hash. The earlier C/C++-only
+`prism-c.mjs` and its [UPSTREAM.json](UPSTREAM.json) remain unchanged as a
+compatibility artifact; the active reader uses the new bundle.
 The wrapper places Prism in a private browser-like object with `manual: true`
 and `disableWorkerMessageHandler: true`. It exposes no global `Prism`, DOM
 auto-highlighting, worker message handler or CommonJS side effect.
+The reader imports the adapter and registry with `?v=46`; the new bundle has a
+distinct URL, so it cannot accidentally reuse a cached C/C++-only bundle.
+
+## Languages and routing
+
+Labels are case-insensitive and may have one leading dot. The same registry
+handles fenced labels and the extensions of raw comparison files. It never
+guesses a language from source contents.
+
+| Grammar | Accepted labels and raw-file aliases |
+| --- | --- |
+| C | `c`, `c99`, `h`, `inc`, `inl` |
+| C++ | `cpp`, `c++`, `cc`, `cxx`, `hh`, `hpp`, `h++`, `hxx` |
+| C# | `csharp`, `c#`, `cs`, `dotnet` |
+| Java | `java` |
+| Python | `python`, `py`, `py3` |
+| JavaScript | `javascript`, `js`, `mjs`, `cjs` |
+| TypeScript | `typescript`, `ts`, `mts`, `cts` |
+| Go | `go` |
+| Rust | `rust`, `rs` |
+| Haskell | `haskell`, `hs` |
+| Scala | `scala`, `sc` |
+| Erlang | `erlang`, `erl`, `hrl` |
+| JSON | `json`, `webmanifest` |
+| Lisp | `lisp`, `common-lisp`, `commonlisp`, `cl`, `lsp`, `elisp`, `emacs`, `emacs-lisp` |
+| Perl | `perl`, `pl`, `pm` |
+| Julia | `julia`, `jl` |
+| Shell | `bash`, `sh`, `shell` |
+| EBNF | `ebnf` |
+
+Header templates ending in `.h.in` or `.h.generic` use C. `.C` and `.H` retain
+the reader's case-insensitive C routing. Plain, untagged and unsupported blocks
+remain terminal green with exact source text and copying. JSX/TSX are not in the
+comparison corpus and are not silently treated as ordinary JavaScript or
+TypeScript.
 
 ## Reader adapter
 
@@ -23,10 +72,12 @@ spaces, CRLF, a final newline, strings containing HTML and non-BMP characters.
 Line numbers remain CSS decoration outside copied source text. Copying a selection
 inside one source block uses its original DOM text, retaining CRLF and a final
 newline that browser-rendered selection text can otherwise omit. Input controls
-and selections outside source blocks keep their normal copy behavior. Search
-continues across token boundaries.
+and selections outside source blocks keep their normal copy behavior. On a raw
+source page, Select All followed by Copy copies the fully selected source without
+the viewer's navigation. This also applies to terminal-green fallback text.
+Search continues across token boundaries.
 
-Source rows are built in detached batches before insertion. For C text over one
+Source rows are built in detached batches before insertion. For Prism source over one
 million UTF-16 code units, groups of 1,000 rows use CSS `content-visibility: auto`
 to defer offscreen layout. Every source line remains in the DOM; this does not
 truncate the file or replace text with placeholders. Line anchors and source
@@ -34,44 +85,69 @@ search still address the original physical lines. Printing lays out all groups.
 Raw-source navigation uses direct line IDs and a binary viewport lookup so an
 anchor deep in a large amalgamation does not measure every preceding row.
 
-Recognized tags are `c`, `h`, `c99`, `inc`, `inl`, case-insensitively, with an optional
-leading dot. This includes `.C` / `.H` source filenames. Header templates ending
-in `.h.in` or `.h.generic` also use C highlighting; arbitrary `.in` files do not.
-LMX highlighting retains its
-existing palette. Other explicitly labelled languages retain terminal green.
-
-The small local grammar adjustments give built-in C type words their
-own category, recognize C99 `restrict`, keep the `L` prefix inside wide string and
-character literals, and colour a tag following `union` like Prism's existing
-`struct` / `enum` tags. Prism's `_t` name convention remains a
-visual heuristic. Arbitrary typedefs are not resolved and source validity is not
-checked. The upstream grammar also recognizes some post-C99 words; colouring is
+The local grammar adjustments give built-in scalar types and explicit standard
+C type names (`size_t`, `ptrdiff_t`, the standard integer typedefs and the other
+standard-library names listed in the adapter) their own category. They recognize
+C99 `restrict`, preserve encoding prefixes and C++ raw literals as complete
+string ranges, and include `union` tags. C++ class/enum declarations, template
+calls and a bounded list of qualified standard-library types such as
+`std::function` retain their own categories. An arbitrary name ending in `_t`
+does not establish a type. General typedef or scope resolution is not performed,
+and source validity is not checked. The upstream grammar also recognizes some post-C99 words; colouring is
 not a claim that those words belong to C99. No preprocessing or source execution
 occurs. A source tree and code folding are outside this adapter's scope.
+
+Other languages use the same role mapping for keywords, functions, types,
+numbers, strings, comments and punctuation. Explicit primitive types receive
+the type colour even when an upstream grammar calls them keywords or built-ins.
+Built-in functions such as Python `len`, Go `append` and shell `printf` remain
+functions; TypeScript `console` remains an ordinary object name. Small lexical
+rules cover Julia/Scala declarations, Common Lisp definitions and simple
+Haskell function definitions. A Haskell value's type signature alone does not
+establish that the value is a function. General scope or type inference is not
+performed. These are display grammars, not compilers or language validators.
 
 ## Colours
 
 | Category | CSS colour |
 | --- | --- |
-| Numbers | `#C586C0` |
-| Functions, including function-like macro names | `#B5CEA8` |
-| Ordinary names, operators and punctuation | `#569CD6` |
-| Keywords | `#DCDCAA` |
-| Types | `#4EC9B0` |
-| Comments | `#CE9178` |
-| Preprocessor directive words and `#` | `#6A9955` |
-| Strings, character literals and include paths | `#D4D4D4` |
+| Numbers | `#FF55FF` |
+| Functions, including function-like macro names | `#55AAFF` |
+| Ordinary names, operators and punctuation | `#55FF55` |
+| Keywords | `#FFFF55` |
+| Types | `#55FFFF` |
+| Comments | `#FFAA00` |
+| Preprocessor directive words and `#` | `#00FF00` |
+| Strings, character literals and include paths | `#FFFFFF` |
 
-Nested tokens inside macros keep their categories. In print, source text is
-black. All C colour rules are separate from the LMX classes.
+These saturated, EGA-like colours are shared by all 18 Prism languages. Nested
+expressions inside macros and interpolated strings retain their own token
+categories. C/C++ keep the existing `c-highlight` / `c-token-*` classes; other
+languages use `prism-highlight` / `prism-token-*` with the same role names. In
+print, source text is black. Both sets are separate from the LMX classes.
+
+## Reproduce the bundle
+
+Use an offline checkout of the official `v1.30.0` tag at commit
+`76dde18a575831c91491895193f56081ac08b0c5`:
+
+```sh
+python3 html/vendor/prism-1.30.0/build_bundle.py --source-dir /path/to/prism-1.30.0 --check
+```
+
+The check verifies the upstream dependency registry, licence and every component
+against their recorded SHA-256 hashes, then reconstructs the wrapper and exact
+bundle bytes. `--generate` writes that same verified bundle. Neither mode
+downloads anything or accepts unrecorded component changes.
 
 ## Verification
 
 From the repository root:
 
 ```sh
-node --test tests/viewer/prism_c.test.mjs tests/viewer/navigation_large_source.test.mjs
+node --test tests/viewer/prism_c.test.mjs tests/viewer/prism_languages.test.mjs tests/viewer/reader_tables.test.mjs tests/viewer/reader_routing.test.mjs lmx-dev/js-parser/tests/viewer.test.mjs tests/viewer/navigation_large_source.test.mjs
 node tests/viewer/prism_browser.mjs
+node tests/viewer/languages_browser.mjs --browser chromium --output-dir build2/viewer-languages-chromium
 ```
 
 The browser test uses Playwright, supplied by the test environment. It starts

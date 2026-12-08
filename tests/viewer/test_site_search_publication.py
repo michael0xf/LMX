@@ -1,0 +1,79 @@
+"""Publication and exact Git provenance for the full-site search surface."""
+import hashlib
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+MODULE = Path(__file__).resolve().parents[2] / "tools/build_site_index.py"
+SPEC = importlib.util.spec_from_file_location("site_index", MODULE)
+site = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(site)
+
+
+class SearchPublicationTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def put(self, path, data):
+        destination = self.root / path
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        destination.write_bytes(data)
+        return Path(path)
+
+    def test_full_pages_rules_include_allowed_siblings_and_explicit_binary_exclusions(self):
+        paths = [self.put("docs/a.md", b"# Full prose"), self.put("docs/other.md", b"# Sibling"),
+                 self.put("docs/private.txt", b"excluded"), self.put("image.png", b"PNG"),
+                 self.put("html/reader.js", b"const searchableBody = 42;"),
+                 self.put("html/search-index/generated.json", b"must not recursively index"),
+                 self.put("html/source-files.json", b"provenance metadata")]
+        filters = {"include": ["docs", "*.md"], "exclude": ["docs"]}
+        inputs = site.search_publication_inputs(self.root, filters, paths)
+        self.assertEqual(inputs["paths"], ["docs/a.md", "docs/other.md", "html/reader.js"])
+        reasons = {row["path"]: row["reason"] for row in inputs["exclusions"]}
+        self.assertEqual(reasons["image.png"], "binary_download_or_image")
+        self.assertEqual(reasons["html/source-files.json"], "generated_navigation_or_source_provenance")
+
+    def test_current_git_blob_proof_pins_lmx_but_never_guesses_changed_content(self):
+        body = b"root:\n    int: x 42\n"
+        names = [self.put("examples/exact.lmx", body), self.put("examples/changed.lm2", body + b"# changed\n")]
+        blob = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+        document, unpinned = site.source_files_document(self.root, {"entries": {}, "source_files": {}}, names,
+                                                       "a" * 40, {name.as_posix(): blob for name in names})
+        self.assertEqual(document["files"]["examples/exact.lmx"]["revision"], "a" * 40)
+        self.assertNotIn("examples/changed.lm2", document["files"])
+        self.assertEqual(unpinned, ["examples/changed.lm2"])
+
+    def test_existing_verified_revision_is_preserved_and_unverified_ref_is_ignored(self):
+        body = b"int f(void) {return 1;}\n"
+        path = self.put("vendor/a.c", body)
+        sha = hashlib.sha256(body).hexdigest()
+        blob = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+        base = {"path": str(path), "sha256": sha, "revision": "b" * 40, "provenance": "git_blob_verified"}
+        index = {"source_files": {str(path): sha}, "entries": {"f": [base, {**base, "revision": "c" * 40, "provenance": "worktree_sha256"}]}}
+        document, _ = site.source_files_document(self.root, index, [path], "a" * 40, {str(path): blob},
+                                                 trees={"b" * 40: {str(path): blob}})
+        self.assertEqual(document["files"][str(path)], {"sha256": sha, "revision": "b" * 40})
+        (self.root / path).write_bytes(b"different")
+        with self.assertRaisesRegex(ValueError, "changed"):
+            site.source_files_document(self.root, index, [path], "a" * 40, {str(path): blob})
+
+    def test_head_advance_keeps_identical_source_manifest_and_rejects_unproven_old_pin(self):
+        body = b"root:\n    int: value 42\n"
+        path = self.put("examples/demo.lm2", body)
+        blob = hashlib.sha1(b"blob " + str(len(body)).encode() + b"\0" + body).hexdigest()
+        empty = {"entries": {}, "source_files": {}}
+        first, _ = site.source_files_document(self.root, empty, [path], "a" * 40, {str(path): blob})
+        advanced, _ = site.source_files_document(self.root, empty, [path], "b" * 40, {str(path): blob},
+                                                 previous=first, trees={"a" * 40: {str(path): blob}})
+        self.assertEqual(advanced, first, "Committing the manifest must not require another manifest commit")
+        forged = {**first, "files": {str(path): {**first["files"][str(path)], "revision": "c" * 40}}}
+        checked, _ = site.source_files_document(self.root, empty, [path], "b" * 40, {str(path): blob},
+                                                previous=forged, trees={"c" * 40: {str(path): "0" * 40}})
+        self.assertEqual(checked["files"][str(path)]["revision"], "b" * 40)
+
+
+if __name__ == "__main__":
+    unittest.main()

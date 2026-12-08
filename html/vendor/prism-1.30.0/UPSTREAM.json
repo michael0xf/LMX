@@ -7,35 +7,44 @@
   "components": [
     "core",
     "clike",
-    "c"
+    "c",
+    "cpp"
   ],
   "bundle": "prism-c.mjs",
-  "bundle_sha256": "5c806ee5fbd0fa7c41281bb81c69852aa0a846a9c132e3c2918f7e6303450382",
-  "bundle_bytes": 10646,
+  "bundle_sha256": "0ee8f5fa3b428b7b49aa4f50b1286b9c00365a5dc0beee8f31fed46277a3d2dd",
+  "bundle_bytes": 13295,
   "embedded_sources": [
     {
       "path": "components/prism-core.min.js",
       "url": "https://raw.githubusercontent.com/PrismJS/prism/v1.30.0/components/prism-core.min.js",
       "sha256": "6caad316dd991f24f8004e0b9c19c055cb5829ff65e973fbee406f96d81b8e7e",
       "bytes": 7461,
-      "bundle_start": 444,
-      "bundle_end": 7905
+      "bundle_start": 450,
+      "bundle_end": 7911
     },
     {
       "path": "components/prism-clike.min.js",
       "url": "https://raw.githubusercontent.com/PrismJS/prism/v1.30.0/components/prism-clike.min.js",
       "sha256": "c76ba4e240932bdc75546be30e550f5ba5e13815ff71511c76e9e27ac3072444",
       "bytes": 708,
-      "bundle_start": 7954,
-      "bundle_end": 8662
+      "bundle_start": 7960,
+      "bundle_end": 8668
     },
     {
       "path": "components/prism-c.min.js",
       "url": "https://raw.githubusercontent.com/PrismJS/prism/v1.30.0/components/prism-c.min.js",
       "sha256": "9e05cf21207bff46afbf80cb8f43bb58bc4a4a87b68f28bc0470342f69345209",
       "bytes": 1893,
-      "bundle_start": 8707,
-      "bundle_end": 10600
+      "bundle_start": 8713,
+      "bundle_end": 10606
+    },
+    {
+      "path": "components/prism-cpp.min.js",
+      "url": "https://raw.githubusercontent.com/PrismJS/prism/v1.30.0/components/prism-cpp.min.js",
+      "sha256": "12077d9ea67882c149066e94843a6ede9036994b3724bfc45b31d97619328e14",
+      "bytes": 2596,
+      "bundle_start": 10653,
+      "bundle_end": 13249
     }
   ],
   "license": {

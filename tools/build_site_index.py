@@ -4,6 +4,7 @@ import argparse
 from bisect import bisect_left, bisect_right
 from collections import defaultdict
 from fnmatch import fnmatchcase
+from functools import lru_cache
 import gzip
 import hashlib
 import json
@@ -13,6 +14,8 @@ import re
 import shlex
 import shutil
 import sys
+import subprocess
+import tempfile
 from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
@@ -37,8 +40,14 @@ BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_gui
 READER_MODULES = tuple(Path("lmx-dev/js-parser") / name
                        for name in ("highlight.mjs", "lexer.mjs", "model.mjs"))
 C_READER_ASSETS = tuple(Path("html") / name for name in (
-    "c-highlight.mjs", "vendor/prism-1.30.0/prism-c.mjs", "vendor/prism-1.30.0/LICENSE",
+    "c-highlight.mjs", "code-languages.mjs", "vendor/prism-1.30.0/prism-c.mjs",
+    "vendor/prism-1.30.0/prism-languages.mjs", "vendor/prism-1.30.0/LANGUAGES.json", "vendor/prism-1.30.0/LICENSE",
     "vendor/prism-1.30.0/README.md", "vendor/prism-1.30.0/UPSTREAM.json"))
+SEARCH_ASSETS = tuple(Path("html") / name for name in (
+    "site-search.mjs", "site-search-core.mjs", "site-search-worker.mjs"))
+SOURCE_LINK_ASSETS = (Path("html/source-links.mjs"), Path("html/source-files.json"))
+SOURCE_FILES_MANIFEST = Path("html/source-files.json")
+SEARCH_INDEX = Path("html/search-index")
 METHOD_HELP_DIR = Path("docs/core_catalog/bindings/help")
 IMPLEMENTATION_INCLUDE_START = "  # BEGIN native implementation publication (generated)"
 IMPLEMENTATION_INCLUDE_END = "  # END native implementation publication (generated)"
@@ -97,7 +106,8 @@ def reader_document(doc, base, lang="en"):
     """Map read.html?doc= to a repository path; site docs avoid html-relative ../."""
     if doc in BOOKS:
         return f"docs/spec/LMX_{BOOKS[doc]}.{lang}.md"
-    if not doc.startswith(("docs/", "html/", "third_party/", "lmx-dev/")):
+    html_aliases = {p.name for p in (ROOT / "html").iterdir() if p.is_file()}
+    if doc.startswith(("../", "./", "operators/")) or doc in html_aliases:
         # Legacy html-relative values such as ../docs/... or operators/....md.
         doc = urlsplit(urljoin(base + "html/", doc)).path[len(urlsplit(base).path):]
     return method_help_document(doc, lang).as_posix()
@@ -207,7 +217,7 @@ def check_reader_modules():
     """Check the reader's canonical JS dependencies outside html/."""
     filters = jekyll_filters()
     errors = {}
-    for relative in (*READER_MODULES, *C_READER_ASSETS):
+    for relative in (*READER_MODULES, *C_READER_ASSETS, *SEARCH_ASSETS, *SOURCE_LINK_ASSETS):
         if not (ROOT / relative).is_file():
             errors[relative] = "module does not exist"
         elif blocked := jekyll_blocked_at(relative, filters):
@@ -215,7 +225,185 @@ def check_reader_modules():
     if errors:
         details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
         raise ValueError("GitHub Pages cannot publish the reader modules:\n" + details)
-    return len(READER_MODULES) + len(C_READER_ASSETS)
+    return len(READER_MODULES) + len(C_READER_ASSETS) + len(SEARCH_ASSETS) + len(SOURCE_LINK_ASSETS)
+
+
+def published_git_files(root=None, filters=None, candidates=None):
+    """Actual Pages eligibility, without ignored local build trees.
+
+    Basename overrides can expose more files than the hand-picked staging set.
+    Search and staging use this same superset rather than silently omitting it.
+    """
+    root = Path(root or ROOT)
+    filters = filters if filters is not None else jekyll_filters()
+    if candidates is None:
+        listing = subprocess.check_output(
+            ["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard"], cwd=root)
+        candidates = [Path(value.decode("utf-8")) for value in listing.split(b"\0") if value]
+
+    def matches(patterns, name):
+        return any(name.startswith(pattern) or
+                   (not name.startswith(".") or pattern.startswith(".")) and fnmatchcase(name, pattern)
+                   for pattern in patterns)
+
+    @lru_cache(maxsize=None)
+    def included(name):
+        return matches(filters["include"], name)
+
+    @lru_cache(maxsize=None)
+    def allowed(name):
+        if name == Path("."):
+            return True
+        if not allowed(name.parent):
+            return False
+        entry = name.name
+        if included(entry):
+            return True
+        return not (entry.startswith((".", "_", "#", "~")) or entry.endswith("~")
+                    or matches(filters["exclude"], name.as_posix()))
+
+    return sorted({Path(name) for name in candidates
+                   if not Path(name).is_absolute() and ".." not in Path(name).parts
+                   and allowed(Path(name)) and (root / name).is_file() and not (root / name).is_symlink()})
+
+
+def search_publication_inputs(root=None, filters=None, candidates=None):
+    """All published text, with a complete explicit exclusion inventory."""
+    root = Path(root or ROOT)
+    paths, exclusions = [], []
+    binary = IMAGE_SUFFIXES | DOWNLOAD_SUFFIXES | {
+        ".gz", ".zip", ".7z", ".bz2", ".xz", ".woff", ".woff2", ".ttf", ".ico",
+        ".mp3", ".mp4", ".wav", ".ogg", ".webm", ".exe", ".dll", ".so", ".a", ".o", ".wasm", ".bin",
+    }
+    for name in published_git_files(root, filters, candidates):
+        if name.is_relative_to(SEARCH_INDEX):
+            continue  # An index must never index its own changing generated bytes.
+        reason = None
+        if name == SOURCE_FILES_MANIFEST or name == Path("sitemap.xml"):
+            reason = "generated_navigation_or_source_provenance"
+        elif name.suffix.lower() in binary:
+            reason = "binary_download_or_image"
+        else:
+            with (root / name).open("rb") as stream:
+                if b"\0" in stream.read(8192):
+                    reason = "binary_content"
+        if reason:
+            exclusions.append({"path": name.as_posix(), "bytes": (root / name).stat().st_size, "reason": reason})
+        else:
+            paths.append(name.as_posix())
+    return {"paths": paths, "exclusions": exclusions,
+            "controls": ["_config.yml", "tools/build_site_index.py", "html/source-links.mjs",
+                         "docs/core_catalog/bindings/help/implementations.json.gz"]}
+
+
+def source_files_document(root=None, implementation=None, published=None, head=None, tree=None, previous=None, trees=None):
+    """Pin available source bytes to proven commits; never guess a main ref."""
+    root = Path(root or ROOT)
+    if implementation is None:
+        implementation = json.loads(gzip.decompress((root / "docs/core_catalog/bindings/help/implementations.json.gz").read_bytes()))
+    head = head or subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+    if not re.fullmatch(r"[0-9a-f]{40}", head):
+        raise ValueError("Source file manifest requires an exact SHA-1 Git commit")
+    trees = dict(trees or {})
+    if tree is not None:
+        trees[head] = tree
+
+    def revision_tree(revision):
+        if revision in trees:
+            return trees[revision]
+        result = {}
+        try:
+            listing = subprocess.check_output(["git", "ls-tree", "-r", "-z", revision], cwd=root, stderr=subprocess.DEVNULL)
+        except subprocess.CalledProcessError:
+            trees[revision] = result
+            return result
+        for entry in listing.split(b"\0"):
+            if not entry:
+                continue
+            metadata, path = entry.split(b"\t", 1)
+            mode, kind, oid = metadata.split()
+            if kind == b"blob" and mode != b"120000":
+                result[path.decode("utf-8")] = oid.decode("ascii")
+        trees[revision] = result
+        return result
+
+    if previous is None:
+        previous_path = root / SOURCE_FILES_MANIFEST
+        previous = json.loads(previous_path.read_bytes()) if previous_path.is_file() else {}
+    retained = previous.get("files", {}) if previous.get("format") == "lmx.source-files.v1" and previous.get("repository") == "michael0xf/LMX" else {}
+    known = defaultdict(list)
+    for locations in implementation["entries"].values():
+        for location in locations:
+            for proof in [location, *location.get("evidence", [])]:
+                if (proof.get("provenance") == "git_blob_verified"
+                        and re.fullmatch(r"[0-9a-f]{40}", proof.get("revision") or "")):
+                    known[proof["path"]].append((proof.get("sha256"), proof["revision"]))
+    names = set(implementation["source_files"])
+    published = published if published is not None else published_git_files(root)
+    for name in published:
+        if (Path(name).suffix.lower() in LMX_SUFFIXES | {".c", ".h", ".cc", ".cpp", ".cxx", ".hh", ".hpp", ".hxx", ".inc", ".inl"}
+                or str(name).lower().endswith((".h.in", ".h.generic"))):
+            names.add(str(name))
+    files, unpinned = {}, []
+    for name in sorted(names):
+        relative = Path(name)
+        if relative.is_absolute() or ".." in relative.parts or (root / relative).is_symlink():
+            raise ValueError("Invalid source provenance path: " + name)
+        content = (root / relative).read_bytes()
+        sha256 = hashlib.sha256(content).hexdigest()
+        if name in implementation["source_files"] and implementation["source_files"][name] != sha256:
+            raise ValueError("Native source manifest changed: " + name)
+        blob = hashlib.sha1(b"blob " + str(len(content)).encode("ascii") + b"\0" + content).hexdigest()
+        old = retained.get(name, {})
+        candidates = ([old.get("revision"), *old.get("revisions", [])] if old.get("sha256") == sha256 else [])
+        candidates += [revision for expected, revision in known.get(name, []) if expected == sha256]
+        revisions = []
+        for revision in dict.fromkeys(candidates):
+            if (isinstance(revision, str) and re.fullmatch(r"[0-9a-f]{40}", revision)
+                    and revision_tree(revision).get(name) == blob):
+                revisions.append(revision)
+        # A source commit is not a delivery commit. Adding each newer HEAD
+        # would make a committed manifest immediately stale after its own commit.
+        if not revisions and revision_tree(head).get(name) == blob:
+            revisions.append(head)
+        if not revisions:
+            unpinned.append(name)
+            continue
+        files[name] = {"sha256": sha256, "revision": revisions[0]}
+        if len(revisions) > 1:
+            files[name]["revisions"] = revisions[1:]
+    return {"format": "lmx.source-files.v1", "repository": "michael0xf/LMX", "files": files}, unpinned
+
+
+def refresh_source_files(check=False):
+    document, unpinned = source_files_document()
+    path = ROOT / SOURCE_FILES_MANIFEST
+    content = (json.dumps(document, ensure_ascii=False, sort_keys=True, separators=(",", ":")) + "\n").encode("utf-8")
+    old = path.read_bytes() if path.is_file() else None
+    if check and old != content:
+        raise ValueError("Source file provenance is stale; run --refresh-source-files")
+    if not check and old != content:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(content)
+    return {"result": "PASS", "files": len(document["files"]), "unpinned": unpinned,
+            "sha256": hashlib.sha256(content).hexdigest(), "bytes": len(content), "changed": old != content}
+
+
+def run_site_search(check=False, report=None, inputs=None):
+    inputs = inputs if inputs is not None else search_publication_inputs()
+    with tempfile.TemporaryDirectory(prefix="lmx-site-search-") as temporary:
+        path = Path(temporary) / "inputs.json"
+        path.write_text(json.dumps(inputs, ensure_ascii=False), encoding="utf-8")
+        command = ["node", str(ROOT / "tools/build_site_search.mjs"), "--root", str(ROOT),
+                   "--output", str(ROOT / SEARCH_INDEX), "--inputs", str(path)]
+        if check:
+            command.append("--check")
+        if report:
+            command += ["--report", str(report)]
+        result = subprocess.run(command, cwd=ROOT, text=True, capture_output=True)
+        if result.returncode:
+            raise ValueError(result.stderr.strip() or result.stdout.strip())
+        return json.loads(result.stdout)
 
 
 def implementation_publication():
@@ -941,9 +1129,28 @@ def main():
     mode.add_argument("--refresh-adapter-help", action="store_true", help="refresh sourced method help after argument blocks and source links")
     mode.add_argument("--refresh-implementation-publication", action="store_true",
                       help="refresh the exact Jekyll ancestor allowlist for recorded source implementations and notices")
+    mode.add_argument("--refresh-source-files", action="store_true", help="generate exact-revision source provenance for the reader")
+    mode.add_argument("--check-source-files", action="store_true", help="check source provenance without changing files")
+    mode.add_argument("--refresh-search-index", action="store_true", help="build or incrementally update the published full-text index")
+    mode.add_argument("--check-search-index", action="store_true", help="verify search input/output hashes without reparsing documents")
+    parser.add_argument("--search-report", type=Path)
+    parser.add_argument("--source-files-report", type=Path)
     parser.add_argument("--implementation-report", type=Path,
                         help="write source coverage, physical-line and publication checks as JSON")
     args = parser.parse_args()
+    if args.refresh_source_files or args.check_source_files:
+        report = refresh_source_files(check=args.check_source_files)
+        if args.source_files_report:
+            args.source_files_report.parent.mkdir(parents=True, exist_ok=True)
+            args.source_files_report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(report, ensure_ascii=False))
+        return
+    if args.refresh_search_index or args.check_search_index:
+        if not (ROOT / SOURCE_FILES_MANIFEST).is_file():
+            raise ValueError("Generate --refresh-source-files before the search index")
+        report = run_site_search(check=args.check_search_index, report=args.search_report)
+        print(json.dumps({key: value for key, value in report.items() if key != "written"}, ensure_ascii=False))
+        return
     output = args.publish_to
     sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
                     if line.startswith("Sitemap: ")]
@@ -981,6 +1188,9 @@ def main():
     # Validate every project-tree rebuild and staged copy against the same allowlist.
     count = check_jekyll_links(base)
     if args.check or args.refresh_adapter_links or args.refresh_adapter_help:
+        if args.check:
+            refresh_source_files(check=True)
+            run_site_search(check=True, report=args.search_report)
         print(f"PASS: {count} linked files exist and are allowed by _config.yml")
         print(f"PASS: {module_count} reader modules exist and are allowed by _config.yml")
         print(f"PASS: {help_count} full method references have complete anchors and are allowed by _config.yml")
@@ -1046,6 +1256,9 @@ def main():
         source = ROOT / name
         if not source.is_file():
             raise FileNotFoundError(source)
+    refresh_source_files()
+    search_inputs = search_publication_inputs()
+    run_site_search(report=args.search_report, inputs=search_inputs)
     if output:
         # Keep the normal site tree and explicitly add recorded native source
         # bodies with their license notices. Other project trees stay outside.
@@ -1071,11 +1284,22 @@ def main():
                 dest = target / name
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy2(path, dest)
+                published.add(name)
         for name in READER_MODULES:
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dest)
         publish_implementation_files(target, implementation_sources, implementation_licenses)
+        published.update(implementation_sources | implementation_licenses)
+        # Match the actual Pages text surface, including allowed sibling sources.
+        # Search must not produce local links that this staged publication omits.
+        for value in search_inputs["paths"]:
+            name = Path(value)
+            if name.parts[0] == "html" or name in published:
+                continue
+            dest = target / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(ROOT / name, dest)
         for name in ("index.html", "404.html", "robots.txt"):
             shutil.copy2(ROOT / name, target / name)
         shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))

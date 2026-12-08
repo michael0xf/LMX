@@ -8,8 +8,8 @@ import { highlightSource, isCLanguage } from "../../html/c-highlight.mjs";
 const sha = value => createHash("sha256").update(value).digest("hex");
 const vendor = new URL("../../html/vendor/prism-1.30.0/", import.meta.url);
 
-function checked(source) {
-  const spans = highlightSource(source);
+function checked(source, language = "c") {
+  const spans = highlightSource(source, language);
   let offset = 0;
   for (const span of spans) {
     assert.equal(span.start, offset);
@@ -29,12 +29,12 @@ function kindAt(source, spans, spelling, skip = 0) {
   return spans.find(span => span.start <= position && span.end > position)?.kind;
 }
 
-test("the local bundle contains exact Prism 1.30.0 core/clike/c bytes and MIT licence", () => {
+test("the local bundle contains exact Prism 1.30.0 core/clike/c/cpp bytes and MIT licence", () => {
   const manifest = JSON.parse(readFileSync(new URL("UPSTREAM.json", vendor), "utf8"));
   const bundle = readFileSync(new URL(manifest.bundle, vendor));
   assert.equal(manifest.version, "1.30.0");
   assert.equal(manifest.revision, "76dde18a575831c91491895193f56081ac08b0c5");
-  assert.deepEqual(manifest.components, ["core", "clike", "c"]);
+  assert.deepEqual(manifest.components, ["core", "clike", "c", "cpp"]);
   assert.equal(sha(bundle), manifest.bundle_sha256);
   for (const source of manifest.embedded_sources) {
     const embedded = bundle.subarray(source.bundle_start, source.bundle_end);
@@ -58,16 +58,16 @@ test("loading Prism does not touch the real DOM, globals or worker listeners", (
     assert.equal(globalThis.Prism, original);
     assert.equal(prism.manual, true);
     assert.equal(prism.disableWorkerMessageHandler, true);
-    assert.ok(prism.languages.c && prism.languages.clike);
+    assert.ok(prism.languages.c && prism.languages.cpp && prism.languages.clike);
     assert.equal(prism.languages.javascript, undefined);
     assert.equal(prism.languages.markup, undefined);
   `;
   execFileSync(process.execPath, ["--input-type=module", "-e", probe], { stdio: "pipe" });
 });
 
-test("only the supported C labels use this adapter", () => {
-  for (const label of ["c", "C", ".C", "h", ".H", "C99", " inc ", "INL"]) assert.ok(isCLanguage(label), label);
-  for (const label of ["cpp", "c++", "javascript", "js", "lmx", "lm2", "clike", "in", "generic", "", null]) {
+test("C and C++ labels and raw extensions share the source palette", () => {
+  for (const label of ["c", "C", ".C", "h", ".H", "C99", " inc ", "INL", "cpp", "C++", ".cxx", "CC", "hh", "hpp", "HXX"]) assert.ok(isCLanguage(label), label);
+  for (const label of ["javascript", "js", "lmx", "lm2", "clike", "in", "generic", "", null]) {
     assert.equal(isCLanguage(label), false, String(label));
   }
 });
@@ -106,12 +106,46 @@ test("comments and escaped literals shield source-looking contents", () => {
   assert.equal(kindAt(source, spans, "😀"), "string");
 });
 
-test("type-name hints do not claim general typedef or name resolution", () => {
-  const source = "struct Node; union Packet; enum Mode; size_t n; typedef int Custom; Custom x; ordinary_name();";
+test("standard type names and declared tags do not colour arbitrary suffixes as typedefs", () => {
+  const source = "struct Node; union Packet; enum Mode; size_t n; ptrdiff_t d; uint_fast32_t u; intmax_t m; intptr_t p; typedef int Custom; Custom x; invented_t y; ordinary_name();";
   const spans = checked(source);
-  for (const value of ["Node", "Packet", "Mode", "size_t"]) assert.equal(kindAt(source, spans, value), "type", value);
+  for (const value of ["Node", "Packet", "Mode", "size_t", "ptrdiff_t", "uint_fast32_t", "intmax_t", "intptr_t"]) assert.equal(kindAt(source, spans, value), "type", value);
   assert.equal(kindAt(source, spans, "Custom", 0), "name");
   assert.equal(kindAt(source, spans, "Custom", 1), "name");
+  assert.equal(kindAt(source, spans, "invented_t"), "name");
+});
+
+test("the real Stroud prototype has type and function ranges in every C/C++ spelling", () => {
+  const source = "void lmx_stroud_cn_geg_01_1 ( int n , double alpha , int o , double x [ ] , double w [ ] )\n";
+  for (const language of ["c", "cpp", "c++", "cxx", "cc"]) {
+    const spans = checked(source, language);
+    for (const value of ["void", "int", "double"]) assert.equal(kindAt(source, spans, value), "type", language + ":" + value);
+    assert.equal(kindAt(source, spans, "lmx_stroud_cn_geg_01_1"), "function", language);
+    assert.equal(kindAt(source, spans, "alpha"), "name", language);
+  }
+});
+
+test("C++ class, enum, standard function, raw strings and literals retain their own ranges", () => {
+  const source = 'class Stop final {}; enum class Numbers { one = 1 };\r\n'
+    + 'std::function<void()> callback; bool enabled = true;\r\n'
+    + 'const char *text = u8R"tag(first\r\n\"<b>return 42</b>\"\r\nlast)tag";\r\n'
+    + 'auto value = helper<Numbers>(0b1010\'0101); char16_t c = u\'x\';\r\n';
+  const spans = checked(source, "cpp");
+  for (const value of ["Stop", "Numbers", "function", "void", "bool", "char16_t"]) assert.equal(kindAt(source, spans, value), "type", value);
+  for (const value of ["class", "final", "enum", "true", "const", "auto"]) assert.equal(kindAt(source, spans, value), "keyword", value);
+  assert.equal(kindAt(source, spans, "helper"), "function");
+  assert.equal(kindAt(source, spans, "0b1010'0101"), "number");
+  for (const value of ["u8R", "<b>return 42</b>", "last", "u'x'"]) assert.equal(kindAt(source, spans, value), "string", value);
+  assert.equal(kindAt(source, spans, "::"), "punctuation");
+});
+
+test("C++ macro expressions share the ordinary adapted token palette", () => {
+  const source = '#define VALUE() std::function<void()>()\n#define LITERAL() u8R"(int return 42)"\n';
+  const spans = checked(source, "c++");
+  assert.equal(kindAt(source, spans, "VALUE"), "function");
+  assert.equal(kindAt(source, spans, "function"), "type");
+  assert.equal(kindAt(source, spans, "void"), "type");
+  assert.equal(kindAt(source, spans, "return"), "string");
 });
 
 test("wide C99 literal prefixes belong to the whole string or character token", () => {

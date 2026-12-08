@@ -8,7 +8,7 @@
   const methodHelpDir = new URL("docs/core_catalog/bindings/help/", site);
   const operatorsDir = new URL("operators/", htmlDir);
   const sourceExtensions = new Set([
-    "lmx", "lm2", "lm3", "lm1", "c", "h", "inc", "inl", "cc", "cpp", "cxx", "hh", "hpp", "hxx",
+    "lmx", "lm2", "lm3", "lm1", "c", "h", "inc", "inl", "cc", "cpp", "c++", "cxx", "hh", "hpp", "h++", "hxx",
     "cs", "erl", "hrl", "go", "hs", "lhs", "java", "js", "mjs", "cjs", "jsx", "json",
     "jl", "lisp", "cl", "lsp", "pl", "pm", "py", "py3", "rs", "scala", "sc",
     "sh", "bash", "zsh", "ts", "mts", "cts", "tsx", "ebnf", "bnf"
@@ -62,17 +62,19 @@
         <button type="button" data-prev-page>⎗</button>
         <button type="button" data-half-page-up>↑▭</button>
         <button type="button" data-find-up>↑🔍</button>
+        <button type="button" data-search-all>all</button>
         <input data-find-input type="search" autocomplete="off" spellcheck="false">
         <button type="submit" data-find-down>🔎↓</button>
         <button type="button" data-half-page-down>▭↓</button>
         <button type="button" data-next-page>⎘</button>
-      </form></div>
+      </form>
+        <nav class="site-footer">${footerLinks}<span class="viewer-version">v46</span><span class="github-source-row" hidden><a class="github-source-link">Git</a></span></nav>
+      </div>
       <div class="document-scroll">
-        <nav class="site-footer">${footerLinks}<span class="viewer-version">v45</span></nav>
         <main data-pages-root><section class="doc-page" id="page-1" data-page="1" aria-busy="true"></section></main>
         <time class="document-modified" hidden></time>
-        <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v45</span></nav>
       </div>
+      <nav class="site-footer site-footer-bottom">${footerLinks}<span class="viewer-version">v46</span><span class="github-source-row" hidden><a class="github-source-link">Git</a></span></nav>
     </div>`);
   for (const link of document.querySelectorAll(".catalog-link")) {
     const introduction = new URL("introduction.html", htmlDir);
@@ -104,11 +106,15 @@
   }
   const controls = document.querySelector(".find-bar");
   const labels = [t("Previous page", "Предыдущая страница"), t("Scroll up", "Прокрутить вверх"),
-    t("Find previous", "Найти выше"), t("Search this document", "Поиск по документу"),
+    t("Find previous", "Найти выше"), t("Search all project files", "Поиск по всем файлам проекта"), t("Search this document", "Поиск по документу"),
     t("Find next", "Найти ниже"), t("Scroll down", "Прокрутить вниз"), t("Next page", "Следующая страница")];
   [...controls.querySelectorAll("input,button")].forEach((el, i) => {
     el.setAttribute("aria-label", labels[i]);
     el.title = labels[i];
+  });
+  controls.querySelector("[data-search-all]").addEventListener("click", async () => {
+    const { searchPageUrl } = await import(new URL("site-search.mjs", htmlDir).href);
+    location.href = searchPageUrl(controls.querySelector("[data-find-input]").value, { htmlDir, language: lang }).href;
   });
   const languages = controls.querySelector(".language-switch");
   let patternRequest = false;
@@ -116,13 +122,13 @@
   try {
     const requestedUrl = documentUrl(requested);
     patternRequest = !!requestedUrl && requestedUrl.href.startsWith(patternsDir.href);
-    methodHelpRequest = requestedUrl && methodHelpPath(requestedUrl);
+    methodHelpRequest = !address.searchParams.has("ref") && requestedUrl && methodHelpPath(requestedUrl);
   } catch {}
   for (const code of ["ru", "en"]) {
     const link = document.createElement("a");
     const url = methodHelpRequest ? methodHelpReaderUrl(methodHelpRequest, code, address.hash) : new URL(address);
     url.searchParams.set("lang", code);
-    if (!known && !patternRequest && !methodHelpRequest && /\.(en|ru)\.md$/i.test(requested)) {
+    if (!known && !patternRequest && !methodHelpRequest && !address.searchParams.has("ref") && /\.(en|ru)\.md$/i.test(requested)) {
       url.searchParams.set("doc", requested.replace(/\.(en|ru)\.md$/i, "." + code + ".md"));
     }
     link.href = url;
@@ -138,7 +144,45 @@
   const section = document.querySelector(".doc-page");
   const time = document.querySelector("time");
   section.textContent = t("Loading document…", "Загрузка документа…");
+
+  function installBorderedTables(parser) {
+    // Native API comments sometimes contain an ASCII border above and below
+    // an otherwise ordinary Markdown pipe table. Work on parsed block tokens:
+    // code fences, isolated pipe text and ordinary Markdown tables stay literal.
+    parser.core.ruler.after("block", "lmx_bordered_tables", state => {
+      const tokens = state.tokens;
+      for (let i = 3; i < tokens.length; i++) {
+        const table = tokens[i];
+        const before = tokens.slice(i - 3, i);
+        if (table.type !== "table_open" || before[0].type !== "paragraph_open"
+            || before[1].type !== "inline" || before[2].type !== "paragraph_close"
+            || before[0].level !== table.level || before[0].map?.[1] !== table.map?.[0]) continue;
+        const border = /^\s*\|((?:\s*:?-{3,}:?\s*\|)+)\s*$/.exec(before[1].content);
+        if (!border) continue;
+        const borderCells = border[1].split("|").slice(0, -1).map(value => value.trim());
+        let end = i + 1;
+        while (end < tokens.length && tokens[end].type !== "table_close") end++;
+        if (end === tokens.length) continue;
+        const contents = tokens.slice(i + 1, end);
+        if (contents.filter(token => token.type === "th_open").length !== borderCells.length) continue;
+        // A final matching border is decoration, not a row of dash values.
+        let rowStart = end - 1;
+        while (rowStart > i && tokens[rowStart].type !== "tr_open") rowStart--;
+        const lastRow = tokens.slice(rowStart, end);
+        const cells = lastRow.filter(token => token.type === "inline").map(token => token.content.trim());
+        if (lastRow.some(token => token.type === "td_open")
+            && cells.length === borderCells.length && cells.every((value, n) => value === borderCells[n])) {
+          const rowEnd = tokens.findIndex((token, index) => index > rowStart && token.type === "tr_close");
+          if (rowEnd > rowStart) tokens.splice(rowStart, rowEnd - rowStart + 1);
+        }
+        tokens.splice(i - 3, 3);
+        i -= 3;
+      }
+    });
+  }
+
   const md = window.markdownit({ html: false });
+  installBorderedTables(md);
   // Document editions and translations share explicit ASCII anchors.
   md.inline.ruler.before("html_inline", "lmx_anchor", (state, silent) => {
     if (state.src[state.pos] !== "<") return false;
@@ -190,9 +234,12 @@
 
   function documentUrl(doc) {
     if (!doc) return null;
-    if (/^(?:docs|html|third_party|lmx-dev)\//.test(doc)) return new URL(doc, site);
-    // Legacy share URLs kept html-relative values such as ../docs/...
-    return new URL(doc, htmlDir);
+    // Canonical links/search results carry repository paths, including root
+    // README files. Keep the explicit old html-relative routes working too.
+    if (/^(?:\.{1,2}\/|\/|[a-z][a-z0-9+.-]*:)/i.test(doc)) return new URL(doc, htmlDir);
+    const legacyName = /^(introduction|catalog|patterns|examples|operators|LMX_semantics|LMX_grammar|LMX_semantics_guide)\.(?:en|ru)\.md$/i.test(doc);
+    if (!address.searchParams.has("ref") && (doc.startsWith("operators/") || legacyName)) return new URL(doc, htmlDir);
+    return new URL(doc, site);
   }
 
   function operatorPath(url) {
@@ -234,22 +281,20 @@
 
   function sourceLanguage(name) {
     if (/\.h\.(?:in|generic)$/i.test(name)) return "h";
-    return /\.([a-z0-9]+)$/i.exec(name)?.[1].toLowerCase() || "";
+    return /\.([a-z0-9+]+)$/i.exec(name)?.[1].toLowerCase() || "";
   }
 
   function projectText(url) {
     const extension = sourceLanguage(url.pathname);
-    return url.origin === site.origin && url.pathname.startsWith(site.pathname)
-      && (extension === "md" || extension === "txt" || sourceExtensions.has(extension));
+    if (url.origin !== site.origin || !url.pathname.startsWith(site.pathname)) return false;
+    return extension === "md" || extension === "txt" || sourceExtensions.has(extension)
+      || !!sourceLinks?.parseRepositorySource(url, { siteUrl: site });
   }
 
   function textReaderUrl(source, language) {
     const url = new URL("read.html", htmlDir);
-    const path = source.pathname.startsWith(htmlDir.pathname)
-      ? source.pathname.slice(htmlDir.pathname.length)
-      : source.pathname.startsWith(new URL("docs/", site).pathname)
-        ? source.pathname.slice(site.pathname.length)
-        : source.pathname;
+    const path = source.pathname.startsWith(site.pathname)
+      ? source.pathname.slice(site.pathname.length) : source.pathname;
     url.searchParams.set("doc", path);
     url.searchParams.set("lang", language);
     // Repository-style source references use the same numbered lines in the reader.
@@ -335,6 +380,12 @@
   function linkUrl(href, source) {
     if (href.startsWith("#")) return href;
     const url = new URL(href, source);
+    const reference = sourceLinks?.parseRepositorySource(url, { siteUrl: site });
+    // Large source files cannot rely on GitHub's blob-page renderer. Preserve
+    // the exact repository ref and line in our literal-source reader instead.
+    if (reference?.origin === "github") {
+      return sourceLinks.sourceReaderUrl(reference, { htmlUrl: htmlDir, language: lang }).href;
+    }
     if (!url.href.startsWith(site.href)) return url.href;
     for (const [name, entry] of Object.entries(entries)) {
       for (const language of ["en", "ru"]) {
@@ -352,10 +403,22 @@
     if (operator) return operatorReaderUrl(operator, lang, url.hash).href;
     const methodHelp = methodHelpPath(url);
     if (methodHelp) return methodHelpReaderUrl(methodHelp, lang, url.hash).href;
-    if (projectText(url)) return textReaderUrl(url, lang).href;
+    if (projectText(url) && !/\.html?$/i.test(url.pathname)) {
+      if (reference && !/\.md$/i.test(reference.path)) {
+        return sourceLinks.sourceReaderUrl(reference, { htmlUrl: htmlDir, language: lang }).href;
+      }
+      return textReaderUrl(url, lang).href;
+    }
     if (url.href.startsWith(htmlDir.href) || url.pathname === new URL("index.html", site).pathname) return url.href;
     // Other project files retain their canonical repository links.
     return "https://github.com/michael0xf/LMX/blob/main/" + url.href.slice(site.href.length);
+  }
+
+  let sourceLinks, sourceLinksRequest;
+  function loadSourceLinks() {
+    if (!sourceLinksRequest) sourceLinksRequest = import(new URL("source-links.mjs", htmlDir).href)
+      .then(module => (sourceLinks = module));
+    return sourceLinksRequest;
   }
 
   let highlighting;
@@ -372,12 +435,23 @@
   let cHighlighting;
   function loadCHighlighting() {
     if (!cHighlighting) {
-      cHighlighting = import(new URL("c-highlight.mjs", htmlDir).href).catch(error => {
-        console.warn("C highlighting could not be loaded", error);
+      cHighlighting = import(new URL("c-highlight.mjs?v=46", htmlDir).href).catch(error => {
+        console.warn("Source highlighting could not be loaded", error);
         return null;
       });
     }
     return cHighlighting;
+  }
+
+  let codeLanguages;
+  function loadCodeLanguages() {
+    if (!codeLanguages) {
+      codeLanguages = import(new URL("code-languages.mjs?v=46", htmlDir).href).catch(error => {
+        console.warn("Source-language routing could not be loaded", error);
+        return null;
+      });
+    }
+    return codeLanguages;
   }
 
   document.addEventListener("copy", copySourceSelection);
@@ -424,12 +498,24 @@
     const range = selection.getRangeAt(0);
     const ancestor = range.commonAncestorContainer;
     const element = ancestor.nodeType === Node.ELEMENT_NODE ? ancestor : ancestor.parentElement;
-    const pre = element?.closest("pre");
-    if (!pre || !section.contains(pre)) return;
+    let pre = element?.closest("pre");
+    let text;
+    if (pre && section.contains(pre)) text = range.toString();
+    else if (section.dataset.rawSource === "true") {
+      // Select All on a raw-source page includes the viewer's navigation too.
+      // Copy the fully selected source, not browser-rendered grid rows or UI.
+      pre = section.querySelector("pre");
+      if (!pre) return;
+      const contents = document.createRange();
+      contents.selectNodeContents(pre);
+      if (range.compareBoundaryPoints(Range.START_TO_START, contents) > 0
+          || range.compareBoundaryPoints(Range.END_TO_END, contents) < 0) return;
+      text = pre.textContent;
+    } else return;
     // Browser-rendered selection text can discard a final LF or normalize CRLF.
     // Range's stringifier reads the exact text without cloning a large source
     // tree. Unlike rendered Selection text, it keeps the original separators.
-    event.clipboardData.setData("text/plain", range.toString());
+    event.clipboardData.setData("text/plain", text);
     event.preventDefault();
   }
 
@@ -462,25 +548,29 @@
       if (el.tagName === "PRE") {
         const language = codeLanguage(el);
         const lmxSyntax = /^(lmx|lm2|lm3)$/.test(language);
-        const cSyntax = /^(c|h|c99|inc|inl)$/.test(language);
-        const syntax = lmxSyntax || cSyntax;
-        const terminal = !!language && !syntax && !/^(text|txt|plain|plaintext|text\/plain|unparsed)$/.test(language);
+        const plain = !language || /^(text|txt|plain|plaintext|text\/plain|unparsed)$/.test(language);
+        const routing = !lmxSyntax && !plain ? await loadCodeLanguages() : null;
+        const prismSyntax = !!routing?.isPrismLanguage(language);
+        const cSyntax = prismSyntax && routing.isCLanguage(language);
+        const syntax = lmxSyntax || prismSyntax;
+        const terminal = !syntax;
         const text = el.textContent;
-        const highlighter = lmxSyntax ? await loadHighlighting() : cSyntax ? await loadCHighlighting() : null;
+        const highlighter = lmxSyntax ? await loadHighlighting() : prismSyntax ? await loadCHighlighting() : null;
         let spans = [];
         if (highlighter) {
-          try { spans = highlighter.highlightSource(text); }
+          try { spans = highlighter.highlightSource(text, language); }
           catch (error) { console.warn("Source highlighting failed; showing original text", error); }
         }
         el.classList.toggle("lmx-highlight", lmxSyntax);
         el.classList.toggle("c-highlight", cSyntax);
+        el.classList.toggle("prism-highlight", prismSyntax && !cSyntax);
         el.classList.toggle("terminal-source", terminal);
         if (language) el.dataset.language = language;
         // Keep the actual separators, including blank lines and a final LF.
         // Grid rows alone do not supply reliable plain-text clipboard breaks.
         const lines = text.matchAll(/[^\r\n]*(?:\r\n|\r|\n)|[^\r\n]+$/g);
         const rows = document.createDocumentFragment();
-        const chunked = cSyntax && text.length > 1000000;
+        const chunked = prismSyntax && text.length > 1000000;
         let chunkRows = document.createDocumentFragment();
         let chunkLines = 0;
         function finishChunk() {
@@ -496,7 +586,8 @@
         const cursor = { index: 0 };
         let lineCount = 0;
         for (const line of lines) {
-          const content = syntax ? sourceLine(text, line.index, line.index + line[0].length, spans, cursor, cSyntax ? "c" : "lmx") : line[0];
+          const content = syntax ? sourceLine(text, line.index, line.index + line[0].length, spans, cursor,
+            cSyntax ? "c" : prismSyntax ? "prism" : "lmx") : line[0];
           (chunked ? chunkRows : rows).append(row([content], syntax || terminal));
           lineCount++;
           chunkLines++;
@@ -548,9 +639,20 @@
     }
   }
 
-  async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname) {
+  function setGithubSource(url) {
+    if (url) section.dataset.githubSourceUrl = url;
+    else delete section.dataset.githubSourceUrl;
+    // Navigation supplies the current physical line after the new rows exist.
+    for (const row of document.querySelectorAll(".github-source-row")) row.hidden = true;
+  }
+
+  async function show(text, source, modified, markdown = true, pattern = null, operator = null, sourceName = source.pathname, githubSourceUrl = null) {
     section.dataset.rawSource = String(!markdown);
+    const language = sourceLanguage(sourceName);
+    const linkedSource = !markdown && /^(c|h|c99|inc|inl|cc|cpp|c\+\+|cxx|hh|hpp|h\+\+|hxx|lmx|lm1|lm2|lm3)$/.test(language);
+    setGithubSource(linkedSource ? githubSourceUrl : null);
     if (markdown) {
+      await loadSourceLinks();
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
       for (const image of section.querySelectorAll("img")) image.src = new URL(image.getAttribute("src"), source);
@@ -581,6 +683,7 @@
   }
 
   function filePicker(message) {
+    setGithubSource(null);
     document.querySelector('meta[name="robots"]').content = "noindex, follow";
     section.textContent = "";
     section.setAttribute("aria-busy", "false");
@@ -601,10 +704,40 @@
   }
 
   async function load() {
+    if (page === "reader" && requested === "search") {
+      const { mountSiteSearch } = await import(new URL("site-search.mjs", htmlDir).href);
+      const query = address.searchParams.get("q") || "";
+      controls.querySelector("[data-find-input]").value = query;
+      document.title = t("Search all project files", "Поиск по всем файлам проекта") + " · LMX";
+      document.querySelector('meta[name="robots"]').content = "noindex, follow";
+      section.replaceChildren();
+      const search = mountSiteSearch({ container: section, query, language: lang, htmlDir });
+      window.addEventListener("pagehide", () => search.cancel(), { once: true });
+      section.setAttribute("aria-busy", "false");
+      startNavigation(document.querySelector("main"));
+      search.finished.catch(error => console.warn("Site search failed", error));
+      return;
+    }
     if (!known && !requested) return filePicker();
     let source = known
       ? new URL(entries[key][1] + "." + lang + ".md", site)
       : documentUrl(requested);
+    const links = await loadSourceLinks();
+    const pinned = address.searchParams.get("ref");
+    const reference = !known && links.parseRepositorySource(source, { siteUrl: site, revision: pinned });
+    if (pinned && !reference) throw new Error("Invalid repository source or revision");
+    if (reference && (pinned || reference.origin === "github" || !/\.md$/i.test(reference.path))) {
+      const loaded = await links.loadRepositorySource({ ...reference, hash: address.hash || reference.hash }, { siteUrl: site });
+      document.title = reference.path.split("/").pop() + " · LMX";
+      if (loaded.reference.hash && loaded.reference.hash !== address.hash) {
+        const normalized = new URL(location.href);
+        normalized.hash = loaded.reference.hash;
+        history.replaceState(null, "", normalized);
+      }
+      const github = links.sourceGitHubUrl(loaded.reference);
+      await show(loaded.text, loaded.url, loaded.modified, /\.md$/i.test(reference.path), null, null, reference.path, github?.href);
+      return;
+    }
     if (key === "patterns" || (/\.md$/i.test(source.pathname) && source.href.startsWith(patternsDir.href))) {
       const manifest = await fetch(new URL("patterns-documents.json", htmlDir), {cache: "no-cache"});
       if (!manifest.ok) throw new Error("HTTP " + manifest.status);
@@ -632,5 +765,5 @@
     if (!known) document.title = decodeURIComponent(source.pathname.split("/").pop()) + " · LMX";
     await show(await response.text(), source, response.headers.get("last-modified"), /\.md$/i.test(source.pathname), pattern, operator);
   }
-  load().catch(error => filePicker(t("Could not load the document. Open a local file", "Не удалось загрузить документ. Откройте локальный файл") + " (" + error.message + ")"));
+  load().catch(error => filePicker(t("Could not load the document. Open a local file", "Не удалось загрузить документ. Откройте локальный файл") + " (" + (lang === "ru" && error.messageRu || error.message) + ")"));
 })();

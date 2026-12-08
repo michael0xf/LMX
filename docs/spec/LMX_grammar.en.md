@@ -1524,7 +1524,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                             including its optional L prefix and escapes ?
     character_literal   ::= ? a C99 single-quoted character constant,
                             including its optional L prefix and escapes ?
-    bare_identifier     ::= ? an unquoted identifier under the name rules ?
+    bare_identifier     ::= ? an unquoted identifier under the name rules: a run of
+                            bytes outside the parser's forbidden set; a dot inside
+                            it is a byte of the word (7.3) ?
     exact_identifier    ::= ? a complete backtick-delimited identifier ?
     symbolic_head       ::= ? a complete symbolic token under the lexical rules ?
     name                ::= bare_identifier | exact_identifier
@@ -1629,12 +1631,10 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | prefix_form { prefix_form }
                           | common_composed_head
 
-    head_base           ::= bare_identifier | exact_identifier | foreign_head
+    head_base           ::= bare_identifier | exact_identifier
                           | symbolic_head | square_form
                           | bounded_structure
 
-    foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX lexical boundary ?
 
     prefix_form         ::= square_prefix | attached_square_prefix
                           | at_prefix | attached_at_prefix

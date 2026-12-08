@@ -1026,16 +1026,16 @@ Structured:
 In `Plain`, the name `value` is linked to the pair `{int 5}`: the written `int` remains part of the data. `Structured` contains a complete Frame headed by `int`, with two fields, `value` and `other`. In both cases the graph retains the complete structure, and `sys\toLmx` prints it in the standard formatting.
 
 <a id="foreign"></a>
-### 7.3 Compact heads with dots
+### 7.3 Dots inside a word
 
-In heads beginning with `c.` or `py.`, internal dots remain within one token. That token continues until horizontal whitespace, newline, `,`, `;`, `(`, `)`, `:`, comment start or item end:
+A dot inside a word is a byte of the word, like a letter: the parser keeps the whole word as one token whatever it begins with, and knows no prefix such as `c.` or `py.`. The word ends at horizontal whitespace, newline, `,`, `;`, a bracket, `:`, a sign, comment start or item end:
 
 ```lmx
 c.sqrt(9)
 py.math.sqrt(9)
 ```
 
-The first head is `c.sqrt`, the second is `py.math.sqrt`; each has one body containing the atom `9`. The dots remain part of the complete head. Brackets following it use the ordinary Frame and suffix rules.
+The first head is `c.sqrt`, the second is `py.math.sqrt`; each has one body containing the atom `9`. `file.txt` and `a.b` are single words in the same way. The meaning of such a word is semantics: whether `c.` and `py.` heads reach an external environment, and that a dotted path is refused inside the tree of compiled methods, is decided at compilation, not by the parser. Brackets following a word use the ordinary Frame and suffix rules.
 
 Exact `` `py.abs` `` is an ordinary exact identifier, including its backticks. Its dot belongs to the protected token. The use of `c.` and `py.` heads for external environments is explained in the semantics of [C](LMX_semantics.en.md#c-boundary) and [Python](LMX_semantics.en.md#python-gateway).
 
@@ -1163,7 +1163,9 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                             including its optional L prefix and escapes ?
     character_literal   ::= ? a C99 single-quoted character constant,
                             including its optional L prefix and escapes ?
-    bare_identifier     ::= ? an unquoted identifier under the name rules ?
+    bare_identifier     ::= ? an unquoted identifier under the name rules: a run of
+                            bytes outside the parser's forbidden set; a dot inside
+                            it is a byte of the word (7.3) ?
     exact_identifier    ::= ? a complete backtick-delimited identifier ?
     symbolic_head       ::= ? a complete symbolic token under the lexical rules ?
     name                ::= bare_identifier | exact_identifier
@@ -1269,12 +1271,10 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                           | prefix_form { prefix_form }
                           | common_composed_head
 
-    head_base           ::= bare_identifier | exact_identifier | foreign_head
+    head_base           ::= bare_identifier | exact_identifier
                           | symbolic_head | square_form
                           | bounded_structure
 
-    foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? nonempty foreign spelling up to the common LMX lexical boundary ?
 
     prefix_form         ::= square_prefix | attached_square_prefix
                           | at_prefix | attached_at_prefix

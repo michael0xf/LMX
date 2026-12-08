@@ -1515,7 +1515,9 @@ EBNF компактно записывает описанные выше фор�
                             включая необязательный префикс L и escape-последовательности ?
     character_literal   ::= ? символьная константа C99 в одинарных кавычках,
                             включая необязательный префикс L и escape-последовательности ?
-    bare_identifier     ::= ? идентификатор без кавычек по правилам имён ?
+    bare_identifier     ::= ? идентификатор без кавычек по правилам имён: серия
+                            байтов вне запрещённого набора парсера; точка внутри —
+                            байт слова (7.3) ?
     exact_identifier    ::= ? целый идентификатор в обратных кавычках ?
     symbolic_head       ::= ? целый знаковый токен по лексическим правилам ?
     name                ::= bare_identifier | exact_identifier
@@ -1619,12 +1621,10 @@ EBNF компактно записывает описанные выше фор�
                           | prefix_form { prefix_form }
                           | common_composed_head
 
-    head_base           ::= bare_identifier | exact_identifier | foreign_head
+    head_base           ::= bare_identifier | exact_identifier
                           | symbolic_head | square_form
                           | bounded_structure
 
-    foreign_head        ::= ("c." | "py.") compact_foreign_tail
-    compact_foreign_tail ::= ? непустая запись внешнего имени до общей лексической границы LMX ?
 
     prefix_form         ::= square_prefix | attached_square_prefix
                           | at_prefix | attached_at_prefix

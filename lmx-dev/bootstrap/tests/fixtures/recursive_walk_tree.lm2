@@ -1,0 +1,82 @@
+probe:
+    Node:
+        @Node: left 0
+        @Node: right 0
+    tree:
+        item:
+            @Node: item
+            return: int
+            count:
+                @Node: here item
+                int: total 1
+                if: here\left != 0
+                    total := total + count(here\left)
+                if: here\right != 0
+                    total := total + count(here\right)
+                return: total
+    ---
+    Node: n1
+    Node: n2
+    Node: n3
+    Node: n4
+    Node: n5
+    Node: n6
+    Node: n7
+    Node: n8
+    Node: n9
+    Node: n10
+    Node: n11
+    Node: n12
+    Node: n13
+    Node: n14
+    Node: n15
+    Node: n16
+    Node: n17
+    Node: n18
+    Node: n19
+    Node: n20
+    Node: n21
+    Node: n22
+    Node: n23
+    Node: n24
+    Node: n25
+    Node: n26
+    Node: n27
+    Node: n28
+    Node: n29
+    Node: n30
+    Node: n31
+    Seen:
+        int: total 0
+    run:
+        n1\left := @n2
+        n1\right := @n3
+        n2\left := @n4
+        n2\right := @n5
+        n3\left := @n6
+        n3\right := @n7
+        n4\left := @n8
+        n4\right := @n9
+        n5\left := @n10
+        n5\right := @n11
+        n6\left := @n12
+        n6\right := @n13
+        n7\left := @n14
+        n7\right := @n15
+        n8\left := @n16
+        n8\right := @n17
+        n9\left := @n18
+        n9\right := @n19
+        n10\left := @n20
+        n10\right := @n21
+        n11\left := @n22
+        n11\right := @n23
+        n12\left := @n24
+        n12\right := @n25
+        n13\left := @n26
+        n13\right := @n27
+        n14\left := @n28
+        n14\right := @n29
+        n15\left := @n30
+        n15\right := @n31
+        Seen\total := tree\item\count(@n1)

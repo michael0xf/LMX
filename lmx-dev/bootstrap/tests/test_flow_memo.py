@@ -3,6 +3,10 @@
 Each fixture is analysed three ways: memo off, memo on, and memo on with the verify mode, which runs the full
 analysis on every hit and compares it with the replayed result. Verdicts must agree; verify must report no
 mismatch; a repeated call must hit; a recursive callee must not be memoized across its back edge.
+
+A recursive region is reused too: it records the call states it tests against the call stack that lie outside it,
+and it replays only where those outer states are on the stack again (and the others are not). So a recursion with
+branching is analysed once per call state, not once per path.
 """
 
 import os
@@ -58,6 +62,50 @@ RECURSIVE = """Probe:
         return: loop\\step()
 """
 
+MUTUAL = """Probe:
+    pair:
+        int: depth 4
+        int: g0
+        int: g1
+        return: int
+        first:
+            if: depth = 0
+                return: 0
+            if: depth > 0
+                g0 := 1
+                return: second(depth - 1) + 1
+            return: 0
+        second:
+            if: depth = 0
+                return: 0
+            if: depth > 0
+                g1 := 1
+                return: first(depth - 1) + 2
+            return: 0
+    ---
+    Seen:
+        int: total 0
+    run:
+        Seen\\total := pair\\first()
+"""
+
+
+def flags(count: int, refused: bool = False) -> str:
+    """`count` flags that start uninitialized. Each branch of step writes one flag and calls step again, so the recursion
+    reaches every sequence of distinct flags: count! paths, but only 2^count call states. A reused region covers them.
+    The refused variant reads a flag that nothing writes, on the path that does not recurse."""
+    lines = ["Probe:", "    walk:", "        int: n 1"]
+    lines += [f"        int: f{j}" for j in range(count)]
+    if refused:
+        lines.append("        int: never")
+    lines += ["        return: int", "        step:"]
+    for j in range(count):
+        lines += ["            if: n > 0", f"                f{j} := 1", "                return: step()"]
+    lines.append("            return: never" if refused else "            return: 0")
+    lines += ["    run:", "        return: walk\\step()", ""]
+    return "\n".join(lines)
+
+
 MEMO_OFF = {"LMX_BOOTSTRAP_FLOW_MEMO": "0", "LMX_BOOTSTRAP_FLOW_MEMO_VERIFY": "0"}
 MEMO_ON = {"LMX_BOOTSTRAP_FLOW_MEMO": "1", "LMX_BOOTSTRAP_FLOW_MEMO_VERIFY": "0"}
 MEMO_VERIFY = {"LMX_BOOTSTRAP_FLOW_MEMO": "1", "LMX_BOOTSTRAP_FLOW_MEMO_VERIFY": "1"}
@@ -82,6 +130,21 @@ class FlowMemo(unittest.TestCase):
                     os.environ.pop(name, None)
                 else:
                     os.environ[name] = value
+
+    def count_calls(self, source: str, env: dict):
+        original = flow._Analysis.call
+        counter = {"calls": 0}
+
+        def counting(analysis, *args, **kwargs):
+            counter["calls"] += 1
+            return original(analysis, *args, **kwargs)
+
+        flow._Analysis.call = counting
+        try:
+            verdict, stats = self.outcome(source, env)
+        finally:
+            flow._Analysis.call = original
+        return counter["calls"], verdict, stats
 
     def test_repeated_call_hits_and_agrees_with_the_full_analysis(self):
         off, _ = self.outcome(REPEATED, MEMO_OFF)
@@ -111,6 +174,40 @@ class FlowMemo(unittest.TestCase):
         self.assertEqual(on, off)
         self.assertEqual(verify, off)
         self.assertGreater(stats["backedges"], 0)
+        self.assertEqual(checked["mismatches"], 0, checked.get("mismatchLog"))
+
+    def test_branching_recursion_reuses_regions_and_agrees(self):
+        source = flags(6)
+        off_calls, off, _ = self.count_calls(source, MEMO_OFF)
+        on_calls, on, stats = self.count_calls(source, MEMO_ON)
+        verify, checked = self.outcome(source, MEMO_VERIFY)
+        self.assertEqual(off, ("accepted", None))
+        self.assertEqual(on, off)
+        self.assertEqual(verify, off)
+        self.assertGreater(stats["hits"], 0)
+        self.assertLess(on_calls * 5, off_calls, (on_calls, off_calls))
+        self.assertGreater(checked["verified"], 0)
+        self.assertEqual(checked["mismatches"], 0, checked.get("mismatchLog"))
+
+    def test_mutual_recursion_is_analysed_the_same_way(self):
+        off, _ = self.outcome(MUTUAL, MEMO_OFF)
+        on, stats = self.outcome(MUTUAL, MEMO_ON)
+        verify, checked = self.outcome(MUTUAL, MEMO_VERIFY)
+        self.assertEqual(off, ("accepted", None))
+        self.assertEqual(on, off)
+        self.assertEqual(verify, off)
+        self.assertGreater(stats["backedges"], 0)
+        self.assertEqual(checked["mismatches"], 0, checked.get("mismatchLog"))
+
+    def test_refused_recursion_stays_refused(self):
+        source = flags(4, refused=True)
+        off, _ = self.outcome(source, MEMO_OFF)
+        on, _ = self.outcome(source, MEMO_ON)
+        verify, checked = self.outcome(source, MEMO_VERIFY)
+        self.assertEqual(off[0], "refused")
+        self.assertIn("uninitialized", off[1])
+        self.assertEqual(on, off)
+        self.assertEqual(verify, off)
         self.assertEqual(checked["mismatches"], 0, checked.get("mismatchLog"))
 
     def test_switch_off_runs_no_memo_region(self):

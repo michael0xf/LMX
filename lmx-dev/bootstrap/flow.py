@@ -88,16 +88,21 @@ MEMO_REPORT: dict = {}
 
 @dataclass
 class _Recorder:
-    """The footprint of one callee region being analysed: pre-states at first touch and the callees it executes."""
+    """The footprint of one callee region being analysed: pre-states at first touch and the call states it tests.
+
+    deps records, for each call state the region tests against the call stack, whether that state was on the stack
+    outside the region. A state whose every occurrence lies inside the region is fixed by the region and is not recorded.
+    """
 
     target: Scope
     serial0: int
     table: dict
     callbacks: int
+    key: tuple = ()
+    depth: int = 0
+    deps: dict = field(default_factory=dict)
     pre: dict = field(default_factory=dict)
     owners: dict = field(default_factory=dict)
-    guard: set = field(default_factory=set)
-    invalid: bool = False
     snapshot: dict = field(default_factory=dict)
     active_snapshot: dict = field(default_factory=dict)
 
@@ -113,7 +118,8 @@ class _Memo:
     returned: tuple
     had_exits: bool
     width: int
-    guard: frozenset
+    deps: tuple
+    entry: tuple
 
 
 def _number_table(state: State, context: Context) -> dict:
@@ -244,6 +250,7 @@ class _Analysis:
         self.program = program
         self.serial = 0
         self.calls: list[tuple] = []
+        self.call_positions: dict[tuple, list[int]] = {}
         self.contexts: list[Context] = []
         self.initializing: set[Place] = set()
         self.leaf_inputs: dict[Scope, set[Field] | None] = {}
@@ -257,7 +264,7 @@ class _Analysis:
         self.started = time.monotonic() if diagnostics else 0.0
         self.next_progress = self.started
         self.recorders: list[_Recorder] = []
-        self.memo: dict[Scope, list[_Memo]] = {}
+        self.memo: dict[Scope, dict[tuple, list[_Memo]]] = {}
         self.memo_enabled = os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO", "1") != "0"
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
@@ -278,21 +285,35 @@ class _Analysis:
 
     def _mark_backedge(self) -> None:
         self.backedges += 1
-        for recorder in self.recorders:
-            recorder.invalid = True
 
-    def _memo_begin(self, target: Scope, context: Context, state: State) -> _Recorder:
+    def _stack_query(self, key: tuple) -> bool:
+        """Whether a call state is on the call stack. Each enclosing region records the dependency this query has on the
+        stack outside itself, so a recorded region can be replayed only where the same call states are on the stack."""
+        positions = self.call_positions.get(key)
+        for recorder in self.recorders:
+            if positions and positions[0] >= recorder.depth:
+                continue
+            recorder.deps.setdefault(key, bool(positions))
+        return bool(positions)
+
+    def _pop_position(self, key: tuple) -> None:
+        positions = self.call_positions[key]
+        positions.pop()
+        if not positions:
+            del self.call_positions[key]
+
+    def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
+                         key=key, depth=len(self.calls),
                          snapshot=dict(state.cells), active_snapshot=dict(state.active))
 
-    def _memo_find(self, target: Scope, context: Context, state: State):
-        entries = self.memo.get(target)
+    def _memo_find(self, target: Scope, context: Context, state: State, call_state: tuple):
+        entries = self.memo.get(target, {}).get(call_state)
         if not entries:
             return None
         table = _number_table(state, context)
-        stack = {frame[0] for frame in self.calls}
         for memo in entries:
-            if not memo.guard.isdisjoint(stack):
+            if any(bool(self.call_positions.get(key)) != on_stack for key, on_stack in memo.deps):
                 continue
             if self._memo_matches(memo, state, context, table):
                 return memo
@@ -341,12 +362,12 @@ class _Analysis:
 
     def _memo_note(self, memo: _Memo) -> None:
         self.memo_stats["hits"] += 1
-        for recorder in self.recorders:
-            recorder.guard.update(memo.guard)
+        for key, _ in memo.deps:
+            self._stack_query(key)
 
     def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
         self.memo_stats["regions"] += 1
-        if recorder.invalid or recorder.callbacks != self.callback_touches:
+        if recorder.callbacks != self.callback_touches:
             self.memo_stats["invalid"] += 1
             return
         for place in set(recorder.snapshot) | set(state.cells):
@@ -382,10 +403,10 @@ class _Analysis:
             owner_footprint.append((owner, None if pre is None else _sym_number(pre, table, serial0, serial_end)))
             if post is not None:
                 owner_effects.append((owner, _sym_number(post, table, serial0, serial_end)))
-        self.memo.setdefault(recorder.target, []).append(_Memo(
+        self.memo.setdefault(recorder.target, {}).setdefault(recorder.key, []).append(_Memo(
             tuple(footprint), tuple(owner_footprint), tuple(effects), tuple(owner_effects),
             _sym_value(returned, table, serial0, serial_end), had_exits, serial_end - serial0,
-            frozenset(recorder.guard)))
+            tuple(recorder.deps.items()), recorder.key))
         self.memo_stats["stored"] += 1
 
     def _memo_verify(self, target: Scope, shadow: State, shadow_returned: Value, shadow_exits: bool,
@@ -1047,10 +1068,14 @@ class _Analysis:
                 returned = self.leaf_summaries[target]
                 cached = True
                 return returned
+            call_state = self.call_state(target, state)
+            if self._stack_query(call_state):
+                self._mark_backedge()
+                return Value()
             recording = self.memo_enabled and not self.initializing
             shadow = None
             if recording:
-                match = self._memo_find(target, context, state)
+                match = self._memo_find(target, context, state, call_state)
                 if match is not None:
                     if not self.memo_verify:
                         returned, had_exits = self._memo_apply(match, context, state, advance=True)
@@ -1061,22 +1086,18 @@ class _Analysis:
                     shadow_state = State(dict(state.active), dict(state.cells))
                     shadow_returned, shadow_exits = self._memo_apply(match, context, shadow_state, advance=False)
                     shadow = (shadow_state, shadow_returned, shadow_exits)
-            call_state = self.call_state(target, state)
-            if call_state in self.calls:
-                self._mark_backedge()
-                return Value()
-            recorder = self._memo_begin(target, context, state) if recording else None
+            recorder = self._memo_begin(target, context, state, call_state) if recording else None
             if recorder is not None:
                 self.recorders.append(recorder)
-            for active in self.recorders:
-                active.guard.add(target)
             try:
                 self.calls.append(call_state)
+                self.call_positions.setdefault(call_state, []).append(len(self.calls) - 1)
                 self.contexts.append(context)
                 try:
                     exits = self.block(target.statements, self.contexts[-1], state)
                 finally:
                     self.contexts.pop()
+                    self._pop_position(call_state)
                     self.calls.pop()
                 if any(out.kind in {"break", "continue"} for out in exits):
                     raise BootstrapError("loop control outside a loop", target.node.tokens[0])

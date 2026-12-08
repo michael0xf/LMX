@@ -10,9 +10,9 @@ steps.tsv beside this script and prints the counts and the records that no rule 
 The rules (lead's decisions of 7 December; steps.tsv column reason):
 
 - A record that expects a tree is at the latest step of the constructs in its source (CONSTRUCT_STEP).
-- A record that differs is at the step that resolves its cause (CAUSE_STEP).
-- A V record is at the latest of the step that resolves its cause and the latest step of its constructs (the
-  latest-step rule of the lead, 8 December); its grounding keeps the cause step.
+- A record that differs or is V is at the latest of the step that resolves its cause (CAUSE_STEP) and the latest step
+  of its constructs (the latest-step rule of the lead, 8 December). When that step is later than the cause step, the
+  grounding says which step resolves the cause.
 - A refusal record is at the later of two steps (rule R):
   (a) the step of the definition that emits its expected diagnostic: the former call sites with the code and the
       former message (diagnostics-calls.tsv). One call site gives its step. Several call sites: when they give the same
@@ -365,12 +365,12 @@ def main(root):
             else:
                 causes = [label for label in labels.split("+") if label in ("A", "B", "P", "R", "C")]
             steps_cause = [CAUSE_STEP[c][0] for c in causes if c in CAUSE_STEP]
-            if comparison == "V" and steps_cause:
-                # the latest-step rule of the lead (8 December): a V record is at the latest step it needs
-                step = str(max(max(steps_cause), latest))
-            else:
-                step = str(max(steps_cause)) if steps_cause else "unclear"
+            cause_step = max(steps_cause) if steps_cause else None
+            # the latest-step rule of the lead (8 December): a record is at the latest step it needs
+            step = str(max(cause_step, latest)) if cause_step is not None else "unclear"
             grounding = "; ".join(f"{c}: {CAUSE_STEP[c][1]}" for c in causes if c in CAUSE_STEP)
+            if cause_step is not None and int(step) > cause_step:
+                grounding = f"step {cause_step} resolves the cause ({'+'.join(causes)}); " + grounding
             reason = "cause " + "+".join(causes)
             if "C" in causes:
                 reason += " (comma record: waiting for the author)"

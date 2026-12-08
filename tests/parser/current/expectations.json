@@ -3667,38 +3667,52 @@
     "stdout_exact": "structure fields=30 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"+\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"Lib\" ##\n  atom \"\\\" ##\n  atom \"op\" ##\n  atom \"b\" ##\n  frame head=\".\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"+\" ##\n  atom \"2\" ##\n"
   },
   {
-    "path": "tests/parser/current/percent_glued_composite_name.lmx",
+    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule 2c3a040b9 (html/LMX_grammar.en.md:540, section 2.7): a # written immediately before a structure disables it and its name becomes #name. The composite name a\\b is one head text, printed with one backslash (blank_01_factory.tree).",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The composite name a\\b is one head text, printed with one backslash as in blank_01_factory.tree (product\\read). Printer form as stated by Sonnet.",
-    "history": "added by Opus, 8 Dec, rule b5b193f56",
-    "stdout_exact": "structure fields=1\n  frame head=\"%a\\b\" body=structure fields=1\n    atom \"1\"\n"
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/hash_glued_composite_name.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"#a\\b\" body=structure fields=1\n    atom \"1\"\n"
   },
   {
-    "path": "tests/parser/current/percent_glued_draft_body.lmx",
+    "authority": "DERIVED by hand, not run. Rule 2c3a040b9 (html/LMX_grammar.en.md:540): a # glued before a Frame head disables the Frame structure; its name #Draft is printed as the head text (printer form, Sonnet).",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (the translator is not yet fixed). Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The glued Frame head %Draft is printed as the head text, as the printer prints any named Structure (Sonnet).",
-    "history": "added by Opus, 8 Dec, rule b5b193f56",
-    "stdout_exact": "structure fields=1\n  frame head=\"%Draft\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n"
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/hash_glued_draft_body.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"#Draft\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n"
   },
   {
-    "path": "tests/parser/current/percent_glued_group.lmx",
+    "authority": "DERIVED by hand, not run. Rule 2c3a040b9 (html/LMX_grammar.en.md:540): a # glued before an opening bracket disables the group; its name # is printed as the head #, as f(a b) prints with head f.",
     "exit": 0,
-    "authority": "DERIVED by hand, not run. Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). A glued % before an opening bracket names the group %; printed as the head %, like f(a b) with head f (Opus, Sonnet).",
-    "history": "added by Opus, 8 Dec, rule b5b193f56",
-    "stdout_exact": "structure fields=1\n  frame head=\"%\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n"
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/hash_glued_group.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"#\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n"
   },
   {
-    "path": "tests/parser/current/percent_glued_after_comma.lmx",
+    "authority": "DERIVED by hand, not run. Rule 2c3a040b9: the comma is decoration; the glued # after it disables the group (b c).",
     "exit": 0,
-    "authority": "DERIVED by hand, not run. Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The comma is decoration; the glued % after it disables the group (b c).",
-    "history": "added by Opus, 8 Dec, rule b5b193f56",
-    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    frame head=\"%\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n"
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/hash_glued_after_comma.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    frame head=\"#\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n"
   },
   {
-    "path": "tests/parser/current/percent_glued_after_paren.lmx",
+    "authority": "DERIVED by hand, not run. Rule 2c3a040b9: the glued # right after the opening bracket of f( disables the group (b c).",
     "exit": 0,
-    "authority": "DERIVED by hand, not run. Rule b5b193f56: a % written immediately before a structure disables it and its name becomes %name (html/LMX_grammar.en.md:540, section 2.7). The glued % right after the opening bracket of f( disables the group (b c).",
-    "history": "added by Opus, 8 Dec, rule b5b193f56",
-    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    frame head=\"%\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n"
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/hash_glued_after_paren.lmx",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    frame head=\"#\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n"
+  },
+  {
+    "authority": "DERIVED by hand, not run. Commit 2c3a040b9 (grammar 2.7): % is only the remainder sign; between two operands it is an atom and the operands are ordinary fields.",
+    "exit": 0,
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/remainder_percent_between.lmx",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"%\"\n  atom \"b\"\n"
+  },
+  {
+    "authority": "DERIVED by hand, not run. Commit 2c3a040b9 (grammar 2.7): % after an operand is the remainder sign, an atom between operands; the parenthesized group after it is an ordinary structure.",
+    "exit": 0,
+    "history": "rule 2c3a040b9",
+    "path": "tests/parser/current/remainder_percent_group.lmx",
+    "stdout_exact": "structure fields=3\n  atom \"x\"\n  atom \"%\"\n  structure fields=3\n    atom \"y\"\n    atom \"+\"\n    atom \"1\"\n"
   }
 ]

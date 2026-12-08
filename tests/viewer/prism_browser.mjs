@@ -127,9 +127,9 @@ try {
   assert.equal(await page.locator("#line-12 .line-content").textContent(), "    return helper(SCALE(3));\r\n");
   assert.equal(await page.evaluate(() => Object.hasOwn(window, "Prism")), false);
   const colours = {
-    ".line-content": "rgb(255, 255, 85)", ".c-token-punctuation": "rgb(255, 85, 255)",
-    ".c-token-operator": "rgb(255, 255, 255)", ".c-token-constant": "rgb(170, 170, 255)",
-    ".c-token-number": "rgb(255, 85, 85)", ".c-token-function": "rgb(85, 255, 255)",
+    ".line-content": "rgb(255, 255, 85)", ".c-token-punctuation": "rgb(255, 255, 255)",
+    ".c-token-operator": "rgb(255, 85, 85)", ".c-token-constant": "rgb(170, 170, 255)",
+    ".c-token-number": "rgb(255, 85, 255)", ".c-token-function": "rgb(85, 255, 255)",
     ".c-token-keyword": "rgb(85, 170, 255)", ".c-token-type": "rgb(85, 255, 85)",
     ".c-token-comment": "rgb(170, 170, 170)", ".c-token-preprocessor": "rgb(170, 85, 255)",
     ".c-token-string": "rgb(255, 170, 0)",
@@ -203,7 +203,7 @@ try {
     assert.equal(await blocks.nth(i).textContent(), other);
     assert.equal(await blocks.nth(i).getAttribute("class"), "prism-highlight");
     assert.equal(await blocks.nth(i).locator(".line-content").first().evaluate(node => getComputedStyle(node).color), "rgb(255, 255, 85)");
-    assert.equal(await blocks.nth(i).locator(".prism-token-number").first().evaluate(node => getComputedStyle(node).color), "rgb(255, 85, 85)");
+    assert.equal(await blocks.nth(i).locator(".prism-token-number").first().evaluate(node => getComputedStyle(node).color), "rgb(255, 85, 255)");
     assert.equal(await blocks.nth(i).locator(".prism-token-string").first().evaluate(node => getComputedStyle(node).color), "rgb(255, 170, 0)");
     await blocks.nth(i).evaluate(pre => {
       document.activeElement.blur();

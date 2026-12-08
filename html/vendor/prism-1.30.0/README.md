@@ -128,11 +128,11 @@ missing semantic information.
 
 | Category | CSS colour |
 | --- | --- |
-| Numbers | `#FF5555` |
+| Numbers | `#FF55FF` |
 | Functions, including function-like macro names | `#55FFFF` |
 | Ordinary names | `#FFFF55` |
-| Operators | `#FFFFFF` |
-| Punctuation | `#FF55FF` |
+| Operators | `#FF5555` |
+| Punctuation | `#FFFFFF` |
 | Recognized symbolic constants, literal values and object-like macro names | `#AAAAFF` |
 | Keywords | `#55AAFF` |
 | Types | `#55FF55` |
@@ -157,11 +157,11 @@ calls, numbers, strings, comments, operators and punctuation:
 | --- | --- | --- |
 | `name` | Ordinary name | `#FFFF55` |
 | `call` | Name followed by `(` on the same line, with optional horizontal whitespace | `#55FFFF` |
-| `number` | Numeric literal | `#FF5555` |
+| `number` | Numeric literal | `#FF55FF` |
 | `string` | String or character literal | `#FFAA00` |
 | `comment` | Comment text | `#AAAAAA` |
-| `operator` | Operator spelling | `#FFFFFF` |
-| `punctuation` | Structural punctuation | `#FF55FF` |
+| `operator` | Operator spelling | `#FF5555` |
+| `punctuation` | Structural punctuation | `#FFFFFF` |
 | `head` | Name followed by a single `:` on the same line, with optional horizontal whitespace | `#55FF55` |
 | `door` | Qualified foreign spelling starting with `c.` or `py.` | `#AA55FF` |
 

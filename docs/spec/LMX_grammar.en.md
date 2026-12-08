@@ -1052,7 +1052,7 @@ The [unified contract](CORE_SEQUENCES_REGEX.en.md#types) supplies NAME/TYPE/VALU
 
 ## 28. Conditional expressions, slices, depth and square operations
 
-These are source forms of the existing Expression/method mechanism. The [bracket contract](BRACKET_SUBPARSER.en.md) describes how the clean-graph builder resolves a square structure that the general parser has already read. The [tensor contracts](TENSOR_EXPRESSIONS.md) determine arithmetic, assignment, axis rules and execution after parsing. Production support remains **NOT_RUN**.
+These are source forms of the existing Expression/method mechanism. The [bracket contract](BRACKET_SUBPARSER.en.md) describes how the semantic analysis at compilation or interpretation resolves a square structure that the general parser has already read. The [tensor contracts](TENSOR_EXPRESSIONS.md) determine arithmetic, assignment, axis rules and execution after parsing. Production support remains **NOT_RUN**.
 
 ### Paired conditional and slice boundaries
 
@@ -1060,7 +1060,7 @@ These are source forms of the existing Expression/method mechanism. The [bracket
 
 The conditional precedence is below `||` and above assignments, with right association. Each chosen region retains its live context and ordinary demand rules. `` `?:`(a b c) `` uses the same lazy body, not eager argument evaluation. Examples and complete contracts: [conditional](TERNARY_AND_SLICES.en.md#conditional).
 
-The general parser reads a suffix like any region: a colon with no head on its left is an atom, and a number is never a head. The builder of the clean graph reads an INDEX suffix that names no matrix operation as a slice: one or two current-level colons not owned by a conditional divide start/stop/step, and `::` counts as two separators, so `a[::2]` has two slice separators. `:=` and `.:` remain complete tokens and never become slice separators.
+The general parser reads a suffix like any region: a colon with no head on its left is an atom, and a number is never a head. The semantic analysis at compilation or interpretation reads a square region that names no matrix operation as an index or a slice of the item before it, with or without a space between them; as a slice: one or two current-level colons not owned by a conditional divide start/stop/step, and `::` counts as two separators, so `a[::2]` has two slice separators. `:=` and `.:` remain complete tokens and never become slice separators.
 
 ```lmx
 values[lo():hi():step()]
@@ -1111,7 +1111,7 @@ Backticks preserve one exact token with all its bytes. The bare operation `+` ha
 
 ### Square whole and indexed operations
 
-Every structural `[` is read by the general parser as an ordinary square structure. The clean-graph builder resolves the operation first: a single atom `[op]`, or a Frame `[op: args]` whose head is a matrix operator; any other bracket is an index or a slice. A spaced `[ op]` gives the same structure with the same fields. The builder checks the position: for example, `A [*: 1:0] B` is admissible, while `[*: 1:0]int: a` is rejected as an operation in TYPE. This resolution order is distinct from the operand's priority in an Expression. The [rejection classes](BRACKET_SUBPARSER.en.md#square-rejections) cover position, body and delimiter errors.
+Every structural `[` is read by the general parser as an ordinary square structure. The semantic analysis at compilation or interpretation resolves the operation first, from the graph; building the clean graph does not resolve it: a single atom `[op]`, or a Frame `[op: args]` whose head is a matrix operator; any other bracket is an index or a slice. A spaced `[ op]` gives the same structure with the same fields. The same analysis checks the position: for example, `A [*: 1:0] B` is admissible, while `[*: 1:0]int: a` is rejected as an operation in TYPE. This resolution order is distinct from the operand's priority in an Expression. The [rejection classes](BRACKET_SUBPARSER.en.md#square-rejections) cover position, body and delimiter errors.
 
 Bracket notation and an [explicit call of the exact method `` `[]` ``](BRACKET_SUBPARSER.en.md#square-receiver) use ordinary resolution and the same argument preparation for the contract. The explicit name is one token with key `60 5B 5D 60`. Configuration is retained as ordinary Structures and method references.
 
@@ -1134,7 +1134,7 @@ Outside protected lexical modes, the immediate pair `.(` always starts a modifie
 
 Decimals `1.5`, `.5`, `1.` and `1.+2` retain their numeric reading; the last contains `1.` followed by +, not a dotted operation. Strings, comments and exact names are protected. Type prefixes `[](N)int`/`@(N)int`, square values and index/slice suffixes keep their distinct contexts.
 
-Square brackets in an expression are read by the same parser; source parsing is finished before the pure-graph Expression grouper runs, and the builder receives the square structure already parsed ([bracket contract](BRACKET_SUBPARSER.en.md)).
+Square brackets in an expression are read by the same parser; source parsing is finished before the pure-graph Expression grouper runs, and the semantic analysis receives the square structure already parsed ([bracket contract](BRACKET_SUBPARSER.en.md)).
 
 `fuse(expression)` is an ordinary RAW method. The source parser does not decide eligibility. The required initial executor profile is Scalar/Map with a fresh result; reductions, contractions and merged stores require explicitly supported additional profiles.
 
@@ -1738,10 +1738,10 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // The general parser reads a square region like any bounded region;
     // there is no separate square parser. A colon right after a name or a
     // sign heads a Frame; a colon with no head on its left is an atom, and a
-    // number is never a head. The builder of the clean graph decides what
-    // the square Structure is from its position and contents: a head
+    // number is never a head. What the square Structure means, a head
     // prefix, a group, an index, a slice, an occurrence or a matrix
-    // operation (5.5.1, 5.7).
+    // operation, is decided from the graph by the semantic analysis at
+    // compilation or interpretation (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure
                             ? a field of its own: a Frame headed by "."

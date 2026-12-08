@@ -426,7 +426,7 @@ Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()
 
 A closing bracket without an opener is an error. A bracket inside Mix cannot close an outer pair: `x: a {)} b` is invalid. Protected literal and raw-comment contents do not supply structural brackets. The [blank-line rule](#blank-line-boundary) also applies inside a bounded form and reports a missing internal closer at that boundary.
 
-A square region can stand alone, precede a head or follow another item. Parsing preserves its position and attachment. These forms are described under [composite heads](#paths) and [square regions](#array-rank-and-values).
+A square region can stand alone, precede a head or follow another item. Parsing keeps its place in the field sequence; a space before or after it is formatting, so `arr[index]` and `arr [index]` give the same graph. These forms are described under [composite heads](#paths) and [square regions](#array-rank-and-values).
 
 <a id="trailers"></a>
 ### 2.6 Structural boundaries
@@ -787,7 +787,7 @@ Square brackets bound their own source region:
 [arr2]
 ```
 
-The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains the contents as a Structure headed `[`. Inside square brackets the general parser runs, as inside parentheses; there is no separate parser for square regions. What a square Structure is, a group, a prefix of a head, an index, a slice or a matrix operation, the builder of the clean graph decides from its position and contents (5.5.1, 5.7).
+The first group contains three fields, the second is empty and the third contains one atom, `arr2`. Nested forms inside square brackets follow the common rules for levels, literals and separators. The graph retains the contents as a Structure headed `[`. Inside square brackets the general parser runs, as inside parentheses; there is no separate parser for square regions. The name `[` is all the parser needs. What a square Structure means, a group, a prefix of a head, an index, a slice or a matrix operation, is decided from the graph by the semantic analysis at compilation or interpretation, not when the clean graph is built (5.5.1, 5.7).
 
 <a id="sized-array-postfix"></a>
 ### 5.2 Square prefixes
@@ -876,7 +876,7 @@ In the last line the bounded region contains an `index` Frame with an empty body
 
 The general parser reads colons inside a suffix as anywhere else. A colon right after a name heads a Frame; a colon with no head on its left, after a number, after another colon or at the start of the region, is an atom. A number, signed or not, is never a head. So `values[-1:1:0]` and `values[-1 : 1 : 0]` give the same atoms, and `values[lo:hi]` gives a Frame `lo` with the body `hi`.
 
-The builder of the clean graph reads a suffix that names no matrix operation (5.7) as slice notation: one or two colons separate start, stop and step, and any of these can be omitted:
+The semantic analysis at compilation or interpretation reads a square region that names no matrix operation (5.7) as an index or a slice of the item before it, with or without a space between them. In slice notation one or two colons separate start, stop and step, and any of these can be omitted:
 
 ```lmx
 values[lo():hi():step()]
@@ -888,7 +888,7 @@ values[(flag ? 1 : 2):6]
 
 In the slice it builds every present field keeps its expression. `values[::2]` has two omissions before `2`; `values[0::2]` has an explicit `0` in the first position and one omission in the second. An empty group, as in `a[()]`, is a written field.
 
-The builder pairs a colon with a pending `?` in the same region first and reads `::` as two slice separators. `:=` and `.:` stay whole.
+The analysis pairs a colon with a pending `?` in the same region first and reads `::` as two slice separators. `:=` and `.:` stay whole.
 
 <a id="operation-depth"></a>
 ### 5.6 The depth modifier
@@ -909,7 +909,7 @@ The grouper gives the item immediately after the modifier, an operation or a cal
 
 A matrix operation is named in square brackets. Without arguments the bracket closes at once: `a [-] b`. Arguments follow a colon right after the operation: `a [*: 1:0] b`. The general parser reads the brackets; there is no separate parser:
 
-| Source | General parser | Builder of the clean graph |
+| Source | General parser | Semantic analysis (compilation or interpretation) |
 |---|---|---|
 | `A [*] B` | Structure `[` with the atom `*` | the atom `[*]`: the operation without arguments |
 | `A [*: -> 1 0] B` | Frame `*` with the body `-> 1 0` | the operation with the output part `-> 1 0` |
@@ -923,7 +923,7 @@ A matrix operation is named in square brackets. Without arguments the bracket cl
 
 `op:` is the ordinary head form: a sign or a name with a colon right after it heads a Frame. Arguments are everything after the colon up to `]`.
 
-The builder decides what a square Structure is. The bracket means that a slice, an index or a matrix operation is expected, and the builder first decides whether the bracket names an operation. A single operation atom is the operation without arguments. A Frame `op: …` is the operation `op` with arguments when `op` names a matrix operation, and the start of a slice otherwise. Operators and other names share one namespace, so in a given scope `op` is one of the two: `[op: a : b]` is the operation `op` with the arguments `a : b` if `op` is a matrix operator, and the slice `op : a : b` if `op` is a value. `[-1:1:0]` is a slice, because `-` is followed by `1`, not by a colon; the operation `-` with arguments takes a colon right after it, as in `[-: 1:0]`. Only a bracket that names no operation is an index or a slice, attached to the item on its left. The operation's arguments are read by one templated LMX method under the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template); a slice or an index goes to the expression grouper.
+The parser needs only the name `[`; everything else is semantics, and not of building the clean graph but of compilation or interpretation. The parser reads the region by the same rules as anywhere: no separate branch, no expectation of an index or a slice, nothing remembered about how a field was spelled, and no expression grouper inside the region. The semantic analysis then reads the graph. The bracket tells it that an index or a slice of an array, or a matrix operation, is expected; a sign right after `[` narrows this to a slice or an operation. It first decides whether the region names an operation. A single operation atom is the operation without arguments. A Frame `op: …` is the operation `op` with arguments when `op` names a matrix operation, and the start of a slice otherwise. Operators and other names share one namespace, so in a given scope `op` is one of the two: `[op: a : b]` is the operation `op` with the arguments `a : b` if `op` is a matrix operator, and the slice `op : a : b` if `op` is a value. `[-1:1:0]` is a slice, because `-` is followed by `1`, not by a colon; the operation `-` with arguments takes a colon right after it, as in `[-: 1:0]`. Only a region that names no operation is an index or a slice, of the item before it. A space between them changes nothing: `arr[index] := 0` and `arr [index] := 0` are the same, and `STRUCT\[index] field` is just as unambiguous. The index and every part of a slice is any expression. Forms that give the same graph mean the same: `f(x)` and `f: x` are one Frame, so `[f(x)]` and `[f: x]` are both the operation `f` with the arguments `x` when `f` is a matrix operator, and both the slice `f : x` otherwise; `a[i()]` is the slice `a[i:]`. An index computed by a call is written as a group: `a[(f(x))]`. The operation's arguments are read by one templated LMX method under the [matrix operator template](../docs/spec/TENSOR_EXPRESSIONS.md#matrix-operator-template); an index or a slice goes to the expression grouper.
 
 An empty group `()` and an absent group are retained separately. An output part `->` or setting field does not supply an empty group in place of an absent one.
 
@@ -1378,10 +1378,10 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
     // The general parser reads a square region like any bounded region;
     // there is no separate square parser. A colon right after a name or a
     // sign heads a Frame; a colon with no head on its left is an atom, and a
-    // number is never a head. The builder of the clean graph decides what
-    // the square Structure is from its position and contents: a head
+    // number is never a head. What the square Structure means, a head
     // prefix, a group, an index, a slice, an occurrence or a matrix
-    // operation (5.5.1, 5.7).
+    // operation, is decided from the graph by the semantic analysis at
+    // compilation or interpretation (5.5.1, 5.7).
 
     depth_modifier      ::= "." bounded_structure
                             ? a field of its own: a Frame headed by "."

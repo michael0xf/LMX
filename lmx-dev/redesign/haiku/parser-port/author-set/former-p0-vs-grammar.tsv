@@ -1,4 +1,5 @@
 tests/parser/current/empty_end_other_target.lmx	40	R	['structure fields=2'] | ['structure fields=1']
+tests/parser/imported/01-old-worked/tests/test3.lmx	130	V	
 tests/parser/current/blank_01_factory.lmx	132	A	['      frame head="small" body=structure fields=4'] | ['      frame head="small" body=structure fields=2']
 tests/parser/current/blank_16_level_jump_without_blank.lmx	157	V	
 tests/parser/current/double_colon_assign_kept.lmx	168	A	['structure fields=6'] | ['structure fields=4']

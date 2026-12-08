@@ -780,10 +780,11 @@
     "stdout_file": "tests/parser/previous-l1/goldens/test4.stdout"
   },
   {
+    "authority": "AGENTS.md line 9 and work_plan.md anchor parser-semantic-closure-20261206 (line 208), the author's order of 6 December: «Indentation completes any number of levels in DATA and CODE; explicit closing markers are optional everywhere.» html/LMX_grammar.en.md line 434 (section 2.6): a decrease to an established level is sufficient in DATA and CODE, and the parser retains written return forms as fields. The tree is that of this source with one fence line `. ---` inserted before line 26 (the level-1 line `. print`): the former P0 accepts the fenced source entirely, and the fence adds no field (html/LMX_grammar.en.md line 450), the same method as record 182 with record 183. So the two-level drop at line 26 is the only refusal of the former P0.",
+    "exit": 0,
+    "history": "Before the 6 December order: exit 1; diagnostic 13@26:3 (P0 parse error 13: source level decrease must be one step unless a tail cutter is used). Authority then: One parser in every block: the saved historical case drops two levels without a cutter inside parentheses.",
     "path": "tests/parser/imported/01-old-worked/tests/test3.lmx",
-    "exit": 1,
-    "authority": "One parser in every block: the saved historical case drops two levels without a cutter inside parentheses.",
-    "diagnostic": "13@26:3"
+    "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=9\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n    atom \"d\"\n    frame head=\"e\" body=structure fields=2\n      atom \"hello\"\n      atom \"world\"\n    frame head=\"print\" body=structure fields=2\n      atom \"test1\"\n      atom \"test2\"\n    atom \"print\"\n    atom \"prijt\"\n    atom \"f\"\n  frame head=\"f3\" body=structure fields=9\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n    atom \"d\"\n    frame head=\"e\" body=structure fields=2\n      atom \"hello\"\n      atom \"world\"\n    frame head=\"print\" body=structure fields=2\n      atom \"test1\"\n      atom \"test2\"\n    atom \"print\"\n    atom \"prijt\"\n    atom \"f\"\n  frame head=\"f2\" body=structure fields=8\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n    atom \"d\"\n    frame head=\"e\" body=structure fields=3\n      atom \"hello\"\n      atom \"world\"\n      structure fields=1\n        frame head=\"print\" body=structure fields=2\n          atom \"test1\"\n          atom \"test2\"\n    atom \"print\"\n    atom \"prijt\"\n    atom \"f\"\n"
   },
   {
     "path": "tests/parser/current/preserved_groups.lmx",

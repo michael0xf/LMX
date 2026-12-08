@@ -129,435 +129,435 @@ tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx	126	759	
 tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx	127	765	0	equal	P0	5	5	closure_word,colon,indent,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
 tests/parser/imported/01-old-worked/tests/t0.lmx	128	771	0	equal	P0	5	5	backquote,blank,closure_word,colon,dash_fence,indent,mix,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
 tests/parser/imported/01-old-worked/tests/test4.lmx	129	777	0	equal	P0	5	5	backquote,blank,closure_word,colon,dash_fence,indent,mix,operator,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/imported/01-old-worked/tests/test3.lmx	130	783	1	refused-ok	empty	4	4	blank,colon,indent,paren,separator		every call site of code 13 with this former message gives the same final step (D107 lm_p0_parse_stream_step (step 3)); latest construct before the error: step 4 (separator); rule R gives 4	refusal placed by rule R
-tests/parser/current/preserved_groups.lmx	131	789	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/blank_01_factory.lmx	132	795	0	differs	P0	4	4	at,backslash,blank,closure_word,colon,indent,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/blank_02_deep_then_root_declaration.lmx	133	801	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_02b_root_dash_before_blank.lmx	134	807	0	equal	P0	4	4	blank,colon,dash_fence,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_03_blank_is_spaces_and_tabs.lmx	135	813	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_04_many_blanks_start_inside_end.lmx	136	819	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
-tests/parser/current/blank_05_single_newline_continues.lmx	137	825	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_06a_indent_after_blank_one_level.lmx	138	831	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_06b_same_text_at_start_one_level.lmx	139	837	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_06c_indent_after_blank_two_levels.lmx	140	843	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_06d_same_text_at_start_two_levels.lmx	141	849	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_06e_indent_after_blank_three_levels.lmx	142	855	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_06f_same_text_at_start_three_levels.lmx	143	861	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_07_comment_line_is_not_blank.lmx	144	867	0	equal	P0	4	4	colon,comment,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_08a_blank_inside_block_text.lmx	145	873	0	equal	P0	4	4	blank,block_text,closure_word,colon,indent,operator		3.1 head_ends_operator	
-tests/parser/current/blank_08b_blank_inside_raw_comment.lmx	146	879	0	equal	P0	4	4	blank,colon,operator,raw_comment		3.1 head_ends_operator	
-tests/parser/current/blank_09a_blank_with_open_paren_refused.lmx	147	885	1	refused-ok	empty	4	4	blank,colon,paren		every call site of code 5 with this former message gives the same final step (S001 lm_p0_stream_apply_blank (step 3)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/blank_09b_blank_with_open_bracket_refused.lmx	148	891	1	refused-ok	empty	4	4	blank,bracket,colon		every call site of code 5 with this former message gives the same final step (S001 lm_p0_stream_apply_blank (step 3)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/blank_10_mix_two_blocks.lmx	149	897	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/blank_11a_eof_with_final_lf.lmx	150	903	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_11b_eof_without_final_lf.lmx	151	909	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_12a_crlf.lmx	152	915	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_12b_cr.lmx	153	921	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_12c_lf.lmx	154	927	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/blank_14_mix_only_then_blank_then_declaration.lmx	155	933	0	equal	P0	5	5	blank,colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/blank_15_empty_colon_then_blank.lmx	156	939	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
-tests/parser/current/blank_16_level_jump_without_blank.lmx	157	945	0	V	P0	3	4	colon,indent	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
-tests/parser/current/blank_17_dots_layout_then_blank.lmx	158	951	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
-tests/parser/current/blank_10b_mix_two_blocks_at_column_zero.lmx	159	957	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/blank_14b_pending_mix_then_blank_then_indent.lmx	160	963	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/blank_18b_dashes_closer_then_blank_then_deeper.lmx	161	969	0	equal	P0	4	4	blank,colon,dash_fence,indent		3.2 find_colon, scan_head	
-tests/parser/current/double_colon_two_right.lmx	162	975	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/double_colon_one_group.lmx	163	981	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/double_colon_data.lmx	164	987	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/double_colon_reference.lmx	165	993	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/double_colon_compact.lmx	166	999	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/double_colon_three_refused.lmx	167	1005	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D066 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/double_colon_assign_kept.lmx	168	1011	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/value_return_second_is_item.lmx	169	1017	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_after_neighbour_is_item.lmx	170	1023	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_inside_body_is_item.lmx	171	1029	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_after_blank_is_item.lmx	172	1035	0	equal	P0	4	4	blank,closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_indented_after_blank_is_item.lmx	173	1041	0	equal	P0	4	4	blank,closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_after_end_is_item.lmx	174	1047	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_not_after_control_head.lmx	175	1053	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_not_after_inline_body.lmx	176	1059	0	equal	P0	4	4	closure_word,colon,paren		3.3 find_matching_paren	
-tests/parser/current/value_return_in_group_closes_block.lmx	177	1065	0	equal	P0	4	4	closure_word,colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/value_return_after_end_inside_named.lmx	178	1071	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_closes_nested_named.lmx	179	1077	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_args_in_prepared.lmx	180	1083	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_one_level_after_block.lmx	181	1089	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_two_level_drop.lmx	182	1095	0	V	P0	3	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
-tests/parser/current/value_return_two_level_drop_with_cutter.lmx	183	1102	0	equal	P0	4	4	closure_word,colon,dash_fence,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_two_level_while.lmx	184	1108	0	V	P0	3	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
-tests/parser/current/value_return_flyweight_demo.lmx	185	1115	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/receiver_head_bare_return_is_item.lmx	186	1121	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/path_head_value_return_is_item.lmx	187	1127	0	equal	P0	4	4	backslash,closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/path_head_bare_return_is_item.lmx	188	1133	0	equal	P0	4	4	backslash,closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_after_repeated_name_is_declaration.lmx	189	1139	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/receiver_head_merge_bare_return_is_item.lmx	190	1145	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/value_return_after_receiver_prefix_name_closes.lmx	191	1151	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/primitive_head_bare_return_is_item.lmx	192	1157	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/primitive_head_value_return_is_item.lmx	193	1163	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/primitive_name_without_cell_bare_return_closes.lmx	194	1169	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/iterate_inline_value_return_is_item.lmx	195	1175	0	equal	P0	4	4	backslash,closure_word,colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/iterate_inline_bare_return_is_item.lmx	196	1181	0	equal	P0	4	4	backslash,closure_word,colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/while_then_bare_return_is_item.lmx	197	1187	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/for_then_bare_return_is_item.lmx	198	1193	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/exact_name_value_return_closes_declaration.lmx	199	1199	0	equal	P0	4	4	backquote,closure_word,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/t233_a05_generic_anonymous.lmx	200	1205	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a09_refarray.lmx	201	1211	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a10_generic_uninit.lmx	202	1217	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a11_any_ref.lmx	203	1223	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a12_any_any.lmx	204	1229	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a17_universal_ref.lmx	205	1235	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a18_universal_depth2.lmx	206	1241	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a26_compact_ref.lmx	207	1247	0	equal	P0	4	4	at,paren		3.3 find_matching_paren	
-tests/parser/current/t233_a27_compact_array.lmx	208	1253	0	equal	P0	4	4	bracket,paren		3.3 find_matching_paren	
-tests/parser/current/t233_a28_compact_ref2.lmx	209	1259	0	equal	P0	4	4	at,paren		3.3 find_matching_paren	
-tests/parser/current/t233_a29_square_base_ref.lmx	210	1265	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_a30_square_base_plain.lmx	211	1271	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_b15_group_no_suffix.lmx	212	1277	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_b16_group_two_atoms_plain.lmx	213	1283	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_b18_empty_group_head.lmx	214	1289	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_d01_standalone.lmx	215	1295	0	equal	P0	4	4	bracket		3.4 index_content, type_head	
-tests/parser/current/t233_d02_standalone_empty.lmx	216	1301	0	equal	P0	4	4	bracket		3.4 index_content, type_head	
-tests/parser/current/t233_d03_value.lmx	217	1307	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_d04_nested_square.lmx	218	1313	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_d05_square_of_round.lmx	219	1319	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_d06_round_of_square.lmx	220	1325	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_d07_argument.lmx	221	1331	0	equal	P0	4	4	bracket,paren		3.3 find_matching_paren	
-tests/parser/current/t233_d08_argument_empty.lmx	222	1337	0	equal	P0	4	4	bracket,paren		3.3 find_matching_paren	
-tests/parser/current/t233_d09_multiline.lmx	223	1343	0	equal	P0	4	4	bracket,colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/t233_d11_round_control.lmx	224	1349	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_d12_index_control.lmx	225	1355	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_d13_two_groups.lmx	226	1361	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_d14_group_with_mix.lmx	227	1367	0	equal	P0	5	5	bracket,colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/t233_d15_group_with_comment.lmx	228	1373	0	equal	P0	4	4	bracket,colon,comment,indent		3.2 find_colon, scan_head	
-tests/parser/current/t233_d17_empty_square_space.lmx	229	1379	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_e02_index_empty_group.lmx	230	1385	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_e05_index_copy.lmx	231	1391	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_e06_index_name.lmx	232	1397	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_e09_separate_arrays_path.lmx	233	1403	0	equal	P0	4	4	backslash,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_e11_two_indexes.lmx	234	1409	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_e12_index_two_fields.lmx	235	1415	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_f03_prefix_name.lmx	236	1421	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_f06_prefix_space_before.lmx	237	1427	0	equal	P0	4	4	at,paren		3.3 find_matching_paren	
-tests/parser/current/t233_f09_prefix_series.lmx	238	1433	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_f13_after_index.lmx	239	1439	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_f14_spaced_both_sides.lmx	240	1445	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_f15_after_number.lmx	241	1451	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_f16_after_operator.lmx	242	1457	0	equal	P0	4	4	at,colon,operator		3.1 head_ends_operator	
-tests/parser/current/t233_g02_address_group.lmx	243	1463	0	equal	P0	4	4	at,backslash,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_g03_address_path.lmx	244	1469	0	equal	P0	4	4	at,backslash,colon		3.2 find_colon, scan_head	
-tests/parser/current/t233_g04_address_compact.lmx	245	1475	0	equal	P0	4	4	at,backslash,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t233_g05_empty_group_assign.lmx	246	1481	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/t236_c04_cast_bare.lmx	247	1488	0	differs	P0	4	4	at,colon,paren	B	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body	cause B
-tests/parser/current/t236_d04_primitive_head.lmx	248	1495	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/t236_d05_address_prefix.lmx	249	1502	0	equal	P0	4	4	at,colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/t236_q01_c_call.lmx	250	1509	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
-tests/parser/current/t236_q02_c_path.lmx	251	1515	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
-tests/parser/current/t236_q03_c_index.lmx	252	1521	0	equal	P0	4	4	bracket,colon,dot		3.1 dot_operator_at	
-tests/parser/current/t236_q04_c_name.lmx	253	1527	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
-tests/parser/current/t236_q06_c_at_in_brackets.lmx	254	1533	0	equal	P0	4	4	at,bracket,colon,dot		3.1 dot_operator_at	
-tests/parser/current/t236_q07_c_arrow.lmx	255	1539	0	equal	P0	4	4	colon,dot,operator		3.1 head_ends_operator	
-tests/parser/current/t236_q09_string_postfix.lmx	256	1545	1	refused-ok	empty	4	4	at,colon,quote		every call site of code 18 with this former message gives the same final step (D045 lm_p0_require_quoted_token_boundary (step 4)); latest construct before the error: step 4 (quote); rule R gives 4	refusal placed by rule R
-tests/parser/current/t236_g08_index_base.lmx	257	1551	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t236_g09_path_index_base.lmx	258	1558	0	equal	P0	4	4	at,backslash,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/t236_i03_sizeof_bare.lmx	259	1565	0	differs	P0	4	4	at,colon,paren	B	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body	cause B
-tests/parser/current/t236_i04_const_bare.lmx	260	1572	0	differs	P0	4	4	at,colon,paren	B	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body	cause B
-tests/parser/current/t236_i07_address_prefix_in_sizeof.lmx	261	1579	0	equal	P0	4	4	at,colon,paren		3.3 find_matching_paren	
-tests/parser/current/t237_a03_flags_assign.lmx	262	1586	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/t237_a07_flags_square_group.lmx	263	1593	0	equal	P0	4	4	bracket		3.4 index_content, type_head	
-tests/parser/current/t237_a09_flags_compact.lmx	264	1600	0	equal	P0	4	4	paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/t237_a14_flags_mark.lmx	265	1607	0	equal	P0	5	5	mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/operand_depth_one_tokens.lmx	266	1614	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/operand_depth_designators.lmx	267	1621	0	equal	P0	4	4	at,backquote,backslash,bracket,colon,depth,dot,operator,paren		3.3 find_matching_paren	
-tests/parser/current/operand_depth_missing_designator.lmx	268	1628	1	refused-ok	empty	4	4	depth,paren		every call site of code 6 with this former message gives the same final step (D050 lm_p0_depth_designator (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/conditional_fields.lmx	269	1634	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
-tests/parser/current/conditional_missing_colon.lmx	270	1640	1	refused-ok	empty	4	4	closure_word,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/conditional_missing_then.lmx	271	1646	1	refused-ok	empty	4	4	closure_word,colon,question		every call site of code 6 with this former message gives the same final step (D111 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
-tests/parser/current/conditional_missing_else.lmx	272	1652	1	refused-ok	empty	4	4	closure_word,colon,question		every call site of code 6 with this former message gives the same final step (D114 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
-tests/parser/current/slice_fields.lmx	273	1658	0	equal	P0	4	4	backquote,bracket,colon,paren,question,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/slice_omissions_spans.lmx	274	1665	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/slice_too_many_separators.lmx	275	1672	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D037 lm_p0_index_content (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/slice_cannot_close_outer_conditional.lmx	276	1678	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/slice_cannot_close_inner_conditional.lmx	277	1684	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
-tests/parser/current/slice_cannot_supply_conditional_else.lmx	278	1690	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D109 lm_p0_check_conditionals_structure (step 4); D112 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
-tests/parser/current/slice_double_separator_cannot_close_conditional.lmx	279	1696	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/slice_multiline.lmx	280	1702	0	equal	P0	4	4	bracket,colon,indent,question		3.2 source_has_question, check_conditionals_structure	
-tests/parser/current/slice_dotted_document.lmx	281	1709	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/conditional_multiline_group.lmx	282	1716	0	equal	P0	4	4	colon,indent,paren,question		3.2 source_has_question, check_conditionals_structure	
-tests/parser/current/prefix_type_grouped_heads.lmx	283	1723	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_exact_heads.lmx	284	1730	0	equal	P0	4	4	at,backquote,bracket,closure_word,colon		3.2 find_colon, scan_head	
-tests/parser/current/prefix_type_array_axes.lmx	285	1737	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/prefix_type_pointer_lowering.lmx	286	1744	0	differs	P0	4	4	at,closure_word,colon	P	P: lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay	cause P
-tests/parser/current/prefix_type_literal_count_heads.lmx	287	1752	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_literal_count_named.lmx	288	1759	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_pointer_cast.lmx	289	1766	0	differs	P0	4	4	at,closure_word,colon,paren	B+P	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body; P: lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay	cause B+P
-tests/parser/current/prefix_type_counted_group_base.lmx	290	1774	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_count_operand_scope.lmx	291	1781	0	equal	P0	4	4	at,bracket,closure_word,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_literal_count_operands.lmx	292	1788	0	equal	P0	4	4	at,bracket,closure_word,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_reference_arrays.lmx	293	1795	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/prefix_type_literal_count_lowering.lmx	294	1802	0	differs	P0	4	4	at,colon,paren	P	P: lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay	cause P
-tests/parser/current/prefix_type_and_index_roles.lmx	295	1810	0	differs	P0	4	4	backslash,bracket,colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/semicolon_anonymous_segments.lmx	296	1817	0	equal	P0	4	4	paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/semicolon_call_groups.lmx	297	1824	0	equal	P0	4	4	bracket,colon,indent,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/semicolon_short_tail.lmx	298	1831	0	equal	P0	4	4	colon,indent,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/semicolon_nested_segments.lmx	299	1838	0	equal	P0	4	4	bracket,colon,indent,paren,quote,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/semicolon_vertical_tail.lmx	300	1845	0	equal	P0	4	4	backslash,blank,colon,indent,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/call_line_nested_call.lmx	301	1852	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_string_with_paren.lmx	302	1859	0	equal	P0	4	4	colon,paren,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/call_line_backquote_with_paren.lmx	303	1866	0	equal	P0	4	4	backquote,colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_bracket_inside_refused.lmx	304	1873	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/call_line_comment_after_call.lmx	305	1879	0	equal	P0	4	4	colon,comment,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_unclosed_refused.lmx	306	1886	1	refused-ok	empty	4	4	colon,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
-tests/parser/current/call_line_comment_swallows_close_refused.lmx	307	1892	1	refused-ok	empty	4	4	colon,comment,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
-tests/parser/current/call_line_empty_then_token.lmx	308	1898	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_in_group.lmx	309	1905	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_in_index.lmx	310	1912	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_index_inside.lmx	311	1919	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_trailing_comma.lmx	312	1926	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/call_line_two_statements.lmx	313	1933	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/call_line_semicolon_inside.lmx	314	1940	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/call_line_then_index.lmx	315	1947	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_token_after.lmx	316	1954	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_frame_inside.lmx	317	1961	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_nested_bracket_refused.lmx	318	1968	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/call_line_bracket_only_refused.lmx	319	1974	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/call_line_two_calls.lmx	320	1980	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/call_line_bracket_in_string.lmx	321	1987	0	equal	P0	4	4	colon,paren,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/call_line_bracket_no_close_refused.lmx	322	1994	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/call_line_group_bad_paren_refused.lmx	323	2000	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D067 lm_p0_parse_fields_until_with_layout (step 4); D090 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/call_line_inner_bad_bracket_refused.lmx	324	2006	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/call_line_inner_unclosed_bracket_refused.lmx	325	2012	1	refused-ok	empty	4	4	bracket,colon,paren		every call site of code 5 with this former message gives the same final step (D047 lm_p0_find_matching_bracket (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '[' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
-tests/parser/current/group_line_in_index.lmx	326	2018	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/group_line_in_index_two.lmx	327	2025	0	equal	P0	4	4	bracket,colon,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/group_line_in_index_slice.lmx	328	2032	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/group_line_in_index_empty.lmx	329	2039	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/group_line_in_index_nested.lmx	330	2046	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
-tests/parser/current/group_line_in_index_unclosed_refused.lmx	331	2053	1	refused-ok	empty	4	4	bracket,colon,paren		every call site of code 5 with this former message gives the same final step (D047 lm_p0_find_matching_bracket (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '[' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
-tests/parser/current/group_line_under_question.lmx	332	2059	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
-tests/parser/current/group_line_under_question_two.lmx	333	2066	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
-tests/parser/current/group_line_under_question_nested.lmx	334	2073	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
-tests/parser/current/group_line_nested.lmx	335	2080	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/group_line_break_in_string.lmx	336	2087	0	equal	P0	4	4	colon,paren,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/group_line_inside_and_after.lmx	337	2094	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/group_line_multiline.lmx	338	2101	0	equal	P0	4	4	colon,indent,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/group_line_square.lmx	339	2108	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/call_line_multiline.lmx	340	2115	0	equal	P0	4	4	colon,indent,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/depth_short_plus_refused.lmx	341	2122	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_power_refused.lmx	342	2128	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_power_assign_refused.lmx	343	2134	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_double_colon_refused.lmx	344	2140	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_path_refused.lmx	345	2146	1	refused-ok	empty	4	4	backslash		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_path_exact_refused.lmx	346	2152	1	refused-ok	empty	4	4	backquote,backslash		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_equal_refused.lmx	347	2158	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_equal_glued_refused.lmx	348	2164	1	refused-ok	empty	4	4	operator,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_square_group_refused.lmx	349	2170	1	refused-ok	empty	4	4	bracket,colon,operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_name_refused.lmx	350	2176	1	refused-ok	empty	4	4	colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_path_refused.lmx	351	2182	1	refused-ok	empty	4	4	colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_operator_refused.lmx	352	2188	1	refused-ok	empty	4	4	backquote,colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_double_colon_refused.lmx	353	2194	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_group_refused.lmx	354	2200	1	refused-ok	empty	4	4	colon,operator,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_call_refused.lmx	355	2206	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_index_refused.lmx	356	2212	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_call_head_refused.lmx	357	2218	1	refused-ok	empty	4	4	colon,dot,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_number_tail_refused.lmx	358	2224	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_hex_tail_refused.lmx	359	2230	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_left_space_refused.lmx	360	2236	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_joined_lib_path_refused.lmx	361	2242	1	refused-ok	empty	4	4	backslash,colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_field_start_refused.lmx	362	2248	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_short_after_indent_refused.lmx	363	2254	1	refused-ok	empty	4	4	colon,indent		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_dotted_head_refused.lmx	364	2260	1	refused-ok	empty	4	4	colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_root_joined_refused.lmx	365	2266	1	refused-ok	empty	4	4	dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_mix_mark_dotted_refused.lmx	366	2272	1	refused-ok	empty	5	5	colon,dot,mix		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 5 (mix); rule R gives 5	refusal placed by rule R
-tests/parser/current/depth_kept_c_surface_chain.lmx	367	2278	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
-tests/parser/current/depth_kept_lone_dot_end.lmx	368	2285	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_dot_then_space.lmx	369	2292	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_dot_then_digit.lmx	370	2299	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_dot_then_index.lmx	371	2306	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_dot_in_group.lmx	372	2313	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/depth_kept_dot_with_spaces.lmx	373	2320	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_two_dots.lmx	374	2327	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_number_dot_plus.lmx	375	2334	0	equal	P0	4	4	colon,operator		3.1 head_ends_operator	
-tests/parser/current/depth_kept_number_dot_digit.lmx	376	2341	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_number_dot_assign.lmx	377	2348	0	equal	P0	4	4	colon,operator		3.1 head_ends_operator	
-tests/parser/current/depth_kept_exact_name_with_dots.lmx	378	2355	0	equal	P0	4	4	backquote,colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_string_with_dots.lmx	379	2362	0	equal	P0	4	4	colon,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/depth_kept_comment_with_dots.lmx	380	2369	0	equal	P0	4	4	colon,comment		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_dot_layout_after_indent.lmx	381	2376	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_c_surface_head.lmx	382	2383	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
-tests/parser/current/depth_kept_explicit_custom_operand.lmx	383	2390	0	equal	P0	4	4	colon,depth,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/depth_kept_explicit_after_number.lmx	384	2397	0	equal	P0	4	4	colon,depth,operator,paren		3.3 find_matching_paren	
-tests/parser/current/depth_kept_explicit_multiline_group.lmx	385	2404	0	equal	P0	4	4	bracket,colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/depth_kept_head_c_surface_call.lmx	386	2411	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
-tests/parser/current/depth_kept_dot_colon_head.lmx	387	2418	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_dot_colon_glued.lmx	388	2425	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/depth_kept_exact_operator.lmx	389	2432	0	equal	P0	4	4	backquote		3.1 scan_quoted, require_quoted_token_boundary	
-tests/parser/current/depth_kept_mix_in_string.lmx	390	2439	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/depth_kept_mix_plain.lmx	391	2446	0	equal	P0	5	5	colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/depth_mix_in_string_dotted_kept.lmx	392	2453	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/depth_mix_in_string_neighbors_kept.lmx	393	2460	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/assign_group_call_spaced.lmx	394	2467	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_group_call_glued.lmx	395	2474	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_group_two_groups.lmx	396	2481	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_group_call_semicolon.lmx	397	2488	0	equal	P0	4	4	colon,operator,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/assign_token_first_in_group.lmx	398	2495	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_token_bare.lmx	399	2502	0	equal	P0	4	4	colon,operator		3.1 head_ends_operator	
-tests/parser/current/assign_group_in_field.lmx	400	2509	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_group_after_indent.lmx	401	2516	0	equal	P0	4	4	colon,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_group_token_end.lmx	402	2523	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
-tests/parser/current/assign_kept_frame_spaced.lmx	403	2530	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_frame_glued.lmx	404	2537	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_in_call.lmx	405	2544	0	differs	P0	4	4	colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_in_group.lmx	406	2551	0	differs	P0	4	4	colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_in_index.lmx	407	2558	0	differs	P0	4	4	bracket,colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_two_names.lmx	408	2565	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_no_value.lmx	409	2572	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_kept_head_group_colon.lmx	410	2579	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/assign_kept_double_colon_call.lmx	411	2586	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/assign_kept_head_double_colon.lmx	412	2593	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
-tests/parser/current/assign_kept_slice.lmx	413	2600	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
-tests/parser/current/assign_kept_index_group_assign.lmx	414	2607	0	differs	P0	4	4	bracket,colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_colon_space_equal_refused.lmx	415	2614	1	refused-ok	empty	4	4	colon,operator,paren		every call site of code 6 with this former message gives the same final step (D066 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_line_exact_with_spaces.lmx	416	2620	0	equal	P0	4	4	backquote,backslash,colon,depth,paren		3.3 find_matching_paren	
-tests/parser/current/depth_line_custom_operand_kept.lmx	417	2627	0	equal	P0	4	4	colon,depth,paren,separator		3.7 group_segments, segment_standalone	
-tests/parser/current/depth_line_multiline_kept.lmx	418	2634	0	equal	P0	4	4	colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/depth_line_next_line_kept.lmx	419	2641	0	equal	P0	4	4	colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/depth_line_quiet_call_control.lmx	420	2648	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/depth_line_quiet_depth_mark.lmx	421	2655	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/depth_line_bracket_unclosed_refused.lmx	422	2662	1	refused-ok	empty	4	4	bracket,colon,depth,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_line_bracket_then_close_refused.lmx	423	2668	1	refused-ok	empty	4	4	bracket,colon,depth,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/depth_line_unclosed_kept.lmx	424	2674	1	refused-ok	empty	4	4	colon,depth,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (depth); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
-tests/parser/current/depth_line_bracket_group_kept.lmx	425	2680	1	refused-ok	empty	4	4	bracket,colon,depth,operator,paren		every call site of code 6 with this former message gives the same final step (D050 lm_p0_depth_designator (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/parts_constructs.lmx	426	2686	0	equal	P0	5	5	backquote,blank,block_text,bracket,closure_word,colon,dash_fence,disabled,indent,mix,operator,paren,quote,raw_comment,separator		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_constructs.lmx	427	2693	0	equal	P0	5	5	backquote,blank,block_text,bracket,closure_word,colon,dash_fence,disabled,indent,mix,operator,paren,quote,raw_comment,separator		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_constructs.lmx	428	2700	0	equal	P0	5	5	backquote,blank,block_text,bracket,closure_word,colon,dash_fence,disabled,indent,mix,operator,paren,quote,raw_comment,separator		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_tokens.lmx	429	2707	0	equal	P0	5	5	backquote,colon,indent,mix,paren,quote,raw_quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_tokens.lmx	430	2714	0	equal	P0	5	5	backquote,colon,indent,mix,paren,quote,raw_quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_marks_multiline.lmx	431	2721	0	equal	P0	5	5	colon,indent,mix,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_marks_multiline.lmx	432	2728	0	equal	P0	5	5	colon,indent,mix,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_dotted_prefix.lmx	433	2735	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/parts_crlf.lmx	434	2742	0	equal	P0	5	5	backquote,blank,colon,indent,mix,operator,paren,raw_comment		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_crlf.lmx	435	2749	0	equal	P0	5	5	backquote,blank,colon,indent,mix,operator,paren,raw_comment		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_mix_pending.lmx	436	2756	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
-tests/parser/current/parts_disabled_long.lmx	437	2763	0	equal	P0	5	5	bracket,colon,disabled,indent,paren,separator		3.5 disabled_scan_run, disabled_state_accept_event	
-tests/parser/current/parts_unclosed_paren.lmx	438	2770	0	not-p0	PARTS	4	4	bracket,colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_unclosed_paren.lmx	439	2778	0	not-p0	PARTS	4	4	bracket,colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_split_dotted_prefix.lmx	440	2786	0	not-p0	PARTS	4	4	closure_word,colon,depth,operator,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_split_dotted_prefix.lmx	441	2794	0	not-p0	PARTS	4	4	closure_word,colon,depth,operator,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_newline_in_string.lmx	442	2802	0	not-p0	PARTS	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_newline_in_string.lmx	443	2810	0	not-p0	PARTS	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_unterminated_fence.lmx	444	2818	0	not-p0	PARTS	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_unterminated_disabled.lmx	445	2826	0	not-p0	PARTS	5	5	bracket,colon,disabled,indent,paren,separator		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 5 (disabled)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_unterminated_disabled.lmx	446	2834	0	not-p0	PARTS	5	5	bracket,colon,disabled,indent,paren,separator		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 5 (disabled)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_empty.lmx	447	2842	0	equal	P0	2	2				
-tests/parser/current/parts_empty.lmx	448	2849	0	equal	P0	2	2				
-tests/parser/current/parts_disabled_long.lmx	449	2856	0	equal	P0	5	5	bracket,colon,disabled,indent,paren,separator		3.5 disabled_scan_run, disabled_state_accept_event	
-tests/parser/current/parts_unclosed_paren.lmx	450	2863	0	not-p0	PARTS	4	4	bracket,colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_split_dotted_prefix.lmx	451	2871	0	not-p0	PARTS	4	4	closure_word,colon,depth,operator,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/parts_newline_in_string.lmx	452	2879	0	not-p0	PARTS	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_ab.lmx	453	2887	1	refused-ok	empty	4	4	colon,dot,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_alone.lmx	454	2893	0	equal	P0	4	4	backquote,colon,paren		3.3 find_matching_paren	
-tests/parser/current/foreign_empty_eof_c.lmx	455	2899	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_eof_py.lmx	456	2905	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_group_c.lmx	457	2911	1	refused-ok	empty	4	4	colon,paren,separator		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_group_py.lmx	458	2917	1	refused-ok	empty	4	4	colon,paren,separator		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_head_c.lmx	459	2923	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_head_py.lmx	460	2929	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_index_c.lmx	461	2935	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_index_py.lmx	462	2941	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_paren_c.lmx	463	2947	1	refused-ok	empty	4	4	colon,depth,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (depth); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_paren_py.lmx	464	2953	1	refused-ok	empty	4	4	colon,depth,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (depth); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_space_c.lmx	465	2959	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_space_dot_c.lmx	466	2965	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_space_dot_py.lmx	467	2971	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_empty_space_py.lmx	468	2977	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_mixed_c.lmx	469	2983	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
-tests/parser/current/foreign_not_prefix.lmx	470	2989	1	refused-ok	empty	4	4	colon,dot,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/foreign_mixed_py.lmx	471	2995	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
-tests/parser/current/foreign_mixed_py.lmx	472	3001	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
-tests/parser/current/foreign_alone.lmx	473	3008	0	equal	P0	4	4	backquote,colon,paren		3.3 find_matching_paren	
-tests/parser/current/foreign_empty_eof_py.lmx	474	3015	0	not-p0	PARTS	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_empty_eof_py.lmx	475	3023	0	not-p0	PARTS	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_empty_paren_py.lmx	476	3031	0	not-p0	PARTS	4	4	colon,depth,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_empty_head_py.lmx	477	3039	0	not-p0	PARTS	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_empty_index_c.lmx	478	3047	0	not-p0	PARTS	4	4	bracket,colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_empty_group_py.lmx	479	3055	0	not-p0	PARTS	4	4	colon,paren,separator		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (separator)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/foreign_empty_space_dot_py.lmx	480	3063	0	not-p0	PARTS	4	4	colon,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
-tests/parser/current/resume_chunk_cr.lmx	481	3071	0	not-p0	WAIT	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_empty_line.lmx	482	3078	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_empty_line.lmx	483	3085	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_empty_line_crlf.lmx	484	3092	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_empty_line_crlf.lmx	485	3099	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_nested.lmx	486	3106	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_nested.lmx	487	3113	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_escaped_crlf.lmx	488	3120	0	equal	P0	4	4	colon,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/resume_fence_crlf.lmx	489	3127	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
-tests/parser/current/resume_long_prefix.lmx	490	3134	0	equal	P0	4	4	closure_word,colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_long_depth.lmx	491	3141	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/resume_split_depth.lmx	492	3148	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/resume_chunk_crlf.lmx	493	3155	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/resume_chunk_cr.lmx	494	3162	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
-tests/parser/current/resume_chunk_crlf.lmx	495	3169	0	not-p0	WAIT	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_empty_line.lmx	496	3176	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_empty_line.lmx	497	3183	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_empty_line.lmx	498	3190	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_nested.lmx	499	3197	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_nested.lmx	500	3204	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_nested.lmx	501	3211	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_nested.lmx	502	3218	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_nested.lmx	503	3225	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_escaped_crlf.lmx	504	3232	0	not-p0	WAIT	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_escaped_crlf.lmx	505	3239	0	not-p0	WAIT	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_fence_crlf.lmx	506	3246	0	not-p0	WAIT	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_fence_crlf.lmx	507	3253	0	not-p0	WAIT	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_fence_crlf.lmx	508	3260	0	not-p0	WAIT	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_long_prefix.lmx	509	3267	0	equal	P0	4	4	closure_word,colon,indent,paren		3.3 find_matching_paren	
-tests/parser/current/resume_long_depth.lmx	510	3274	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/resume_split_depth.lmx	511	3281	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
-tests/parser/current/resume_empty_line_crlf.lmx	512	3288	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/resume_empty_line_crlf.lmx	513	3295	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
-tests/parser/current/graph_mix_nested.lmx	514	3302	0	not-p0	GRAPH-BEFORE-BEGIN	6	5	colon,indent,mix,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_mix_nested.lmx	515	3309	0	not-p0	GRAPH-BEFORE-BEGIN	6	5	colon,indent,mix,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_nested_l2.lm2	516	3316	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_nested_l2.lm2	517	3323	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_nested_square_call.lmx	518	3330	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_nested_square_call.lmx	519	3337	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_nested_square_call.lmx	520	3344	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_nested_square_call.lmx	521	3351	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_refused_unclosed.lmx	522	3358	0	not-p0	GRAPH-PARTS	6	4	colon,indent,paren			output mode GRAPH-PARTS, not a P0 tree
-tests/parser/current/graph_refused_unclosed.lmx	523	3365	0	not-p0	GRAPH-PARTS	6	4	colon,indent,paren			output mode GRAPH-PARTS, not a P0 tree
-tests/parser/current/graph_square_lines.lmx	524	3372	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_square_lines.lmx	525	3379	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/graph_square_lines.lmx	526	3386	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
-tests/parser/current/mix_mark_plain.lmx	527	3393	0	not-p0	MIX	5	5	colon,indent,mix,paren			output mode MIX, not a P0 tree
-tests/parser/current/mix_mark_plain.lmx	528	3400	0	not-p0	MIX	5	5	colon,indent,mix,paren			output mode MIX, not a P0 tree
-tests/parser/current/mix_marks_chars.lmx	529	3407	0	not-p0	MIX	5	5	colon,mix,quote			output mode MIX, not a P0 tree
-tests/parser/current/mix_marks_chars.lmx	530	3414	0	not-p0	MIX	5	5	colon,mix,quote			output mode MIX, not a P0 tree
-tests/parser/current/mix_marks_chars.lmx	531	3421	0	not-p0	MIX	5	5	colon,mix,quote			output mode MIX, not a P0 tree
-tests/parser/current/quotes_n3.lmx	532	3428	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_n4.lmx	533	3434	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_n80.lmx	534	3440	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_inner_n3.lmx	535	3446	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_inner_n4.lmx	536	3452	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_inner_n80.lmx	537	3458	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_81_double_refused.lmx	538	3464	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 23 with this former message gives the same final step (D013 lm_p0_layout_scan_run (step 3); D040 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/quotes_81_single_refused.lmx	539	3470	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 23 with this former message gives the same final step (D013 lm_p0_layout_scan_run (step 3); D040 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/quotes_unclosed_double_refused.lmx	540	3476	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 4 with this former message gives the same final step (D041 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/quotes_unclosed_single_refused.lmx	541	3482	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 4 with this former message gives the same final step (D041 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/quotes_unclosed_n80_refused.lmx	542	3488	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 4 with this former message gives the same final step (D041 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/quotes_table_examples.lmx	543	3494	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_adjacent_separate.lmx	544	3500	0	equal	P0	4	4	colon,quote		3.1 scan_quoted, scan_python_string (value)	
-tests/parser/current/quotes_backslash.lmx	545	3506	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_nul.lmx	546	3512	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_field_and_nested.lmx	547	3518	0	equal	P0	4	4	colon,indent,paren,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
-tests/parser/current/quotes_block_n3.lmx	548	3524	0	equal	P0	4	4	block_text,closure_word,colon,operator		3.1 head_ends_operator	
-tests/parser/current/quotes_block_n4.lmx	549	3530	0	equal	P0	4	4	block_text,closure_word,colon,operator		3.1 head_ends_operator	
-tests/parser/current/quotes_block_n80.lmx	550	3536	0	equal	P0	4	4	block_text,closure_word,colon,operator		3.1 head_ends_operator	
-tests/parser/current/quotes_raw_n3.lmx	551	3542	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
-tests/parser/current/quotes_raw_n4.lmx	552	3548	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
-tests/parser/current/quotes_raw_n80.lmx	553	3554	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
-tests/parser/current/quotes_dash_lengths.lmx	554	3560	0	equal	P0	4	4	colon,dash_fence,indent,paren		3.3 find_matching_paren	
-tests/parser/current/quotes_dash_81_refused.lmx	555	3566	1	refused-ok	empty	4	4	colon		every call site of code 25 with this former message gives the same final step (D005 lm_p0_validate_dash_fence_line (step 3)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
-tests/parser/current/graph_refused_unclosed.lmx	556	3572	1	refused-ok	empty	4	4	colon,indent,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
-tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx	557	3578	1	refused-ok	empty	4	4	at,backslash,block_text,bracket,closure_word,colon,dash_fence,indent,operator,paren,quote,raw_quote,separator		every call site of code 17 with this former message gives the same final step (D012 lm_p0_indent_level_from_column (step 3); D038 lm_p0_relaxed_level_from_column (step 3)); latest construct before the error: step 4 (separator); rule R gives 4	refusal placed by rule R
-tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__invalid_deref_target.lmx	558	3584	0	differs	P0	3	4	backslash,closure_word,colon,indent	R	R: lm_p0_trailer_role (step 3, rewritten): trailer roles removed, end and return are ordinary nodes	cause R
-tests/parser/current/assign_call_spaced_fields.lmx	559	3591	0	differs	P0	4	4	colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
-tests/parser/current/assign_call_comma_fields.lmx	560	3598	0	differs	P0	4	4	colon,operator,paren,separator	A+C	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1); C: 3.7 separators (step 4): a comma separates expressions; the author decides the grouping	cause A+C (comma record: waiting for the author)
-tests/parser/current/assign_call_semicolon_segments.lmx	561	3605	0	differs	P0	4	4	colon,operator,paren,separator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/imported/01-old-worked/tests/test3.lmx	130	786	0	V	P0	3	4	blank,colon,indent,paren,separator	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
+tests/parser/current/preserved_groups.lmx	131	790	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/blank_01_factory.lmx	132	796	0	differs	P0	4	4	at,backslash,blank,closure_word,colon,indent,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/blank_02_deep_then_root_declaration.lmx	133	802	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_02b_root_dash_before_blank.lmx	134	808	0	equal	P0	4	4	blank,colon,dash_fence,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_03_blank_is_spaces_and_tabs.lmx	135	814	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_04_many_blanks_start_inside_end.lmx	136	820	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
+tests/parser/current/blank_05_single_newline_continues.lmx	137	826	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_06a_indent_after_blank_one_level.lmx	138	832	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_06b_same_text_at_start_one_level.lmx	139	838	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_06c_indent_after_blank_two_levels.lmx	140	844	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_06d_same_text_at_start_two_levels.lmx	141	850	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_06e_indent_after_blank_three_levels.lmx	142	856	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_06f_same_text_at_start_three_levels.lmx	143	862	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_07_comment_line_is_not_blank.lmx	144	868	0	equal	P0	4	4	colon,comment,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_08a_blank_inside_block_text.lmx	145	874	0	equal	P0	4	4	blank,block_text,closure_word,colon,indent,operator		3.1 head_ends_operator	
+tests/parser/current/blank_08b_blank_inside_raw_comment.lmx	146	880	0	equal	P0	4	4	blank,colon,operator,raw_comment		3.1 head_ends_operator	
+tests/parser/current/blank_09a_blank_with_open_paren_refused.lmx	147	886	1	refused-ok	empty	4	4	blank,colon,paren		every call site of code 5 with this former message gives the same final step (S001 lm_p0_stream_apply_blank (step 3)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/blank_09b_blank_with_open_bracket_refused.lmx	148	892	1	refused-ok	empty	4	4	blank,bracket,colon		every call site of code 5 with this former message gives the same final step (S001 lm_p0_stream_apply_blank (step 3)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/blank_10_mix_two_blocks.lmx	149	898	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/blank_11a_eof_with_final_lf.lmx	150	904	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_11b_eof_without_final_lf.lmx	151	910	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_12a_crlf.lmx	152	916	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_12b_cr.lmx	153	922	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_12c_lf.lmx	154	928	0	equal	P0	4	4	blank,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/blank_14_mix_only_then_blank_then_declaration.lmx	155	934	0	equal	P0	5	5	blank,colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/blank_15_empty_colon_then_blank.lmx	156	940	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
+tests/parser/current/blank_16_level_jump_without_blank.lmx	157	946	0	V	P0	3	4	colon,indent	V	V13A: D107 lm_p0_parse_stream_step (step 3, rewritten): a level decrease needs no tail cutter	cause V13A
+tests/parser/current/blank_17_dots_layout_then_blank.lmx	158	952	0	equal	P0	4	4	blank,colon		3.2 find_colon, scan_head	
+tests/parser/current/blank_10b_mix_two_blocks_at_column_zero.lmx	159	958	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/blank_14b_pending_mix_then_blank_then_indent.lmx	160	964	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/blank_18b_dashes_closer_then_blank_then_deeper.lmx	161	970	0	equal	P0	4	4	blank,colon,dash_fence,indent		3.2 find_colon, scan_head	
+tests/parser/current/double_colon_two_right.lmx	162	976	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/double_colon_one_group.lmx	163	982	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/double_colon_data.lmx	164	988	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/double_colon_reference.lmx	165	994	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/double_colon_compact.lmx	166	1000	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/double_colon_three_refused.lmx	167	1006	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D066 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/double_colon_assign_kept.lmx	168	1012	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/value_return_second_is_item.lmx	169	1018	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_after_neighbour_is_item.lmx	170	1024	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_inside_body_is_item.lmx	171	1030	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_after_blank_is_item.lmx	172	1036	0	equal	P0	4	4	blank,closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_indented_after_blank_is_item.lmx	173	1042	0	equal	P0	4	4	blank,closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_after_end_is_item.lmx	174	1048	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_not_after_control_head.lmx	175	1054	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_not_after_inline_body.lmx	176	1060	0	equal	P0	4	4	closure_word,colon,paren		3.3 find_matching_paren	
+tests/parser/current/value_return_in_group_closes_block.lmx	177	1066	0	equal	P0	4	4	closure_word,colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/value_return_after_end_inside_named.lmx	178	1072	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_closes_nested_named.lmx	179	1078	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_args_in_prepared.lmx	180	1084	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_one_level_after_block.lmx	181	1090	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_two_level_drop.lmx	182	1096	0	V	P0	3	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
+tests/parser/current/value_return_two_level_drop_with_cutter.lmx	183	1103	0	equal	P0	4	4	closure_word,colon,dash_fence,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_two_level_while.lmx	184	1109	0	V	P0	3	4	closure_word,colon,indent	V	V13B: D083 lm_p0_stream_apply_item_event (step 3, rewritten): the tail-cutter target rule is dropped	cause V13B
+tests/parser/current/value_return_flyweight_demo.lmx	185	1116	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/receiver_head_bare_return_is_item.lmx	186	1122	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/path_head_value_return_is_item.lmx	187	1128	0	equal	P0	4	4	backslash,closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/path_head_bare_return_is_item.lmx	188	1134	0	equal	P0	4	4	backslash,closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_after_repeated_name_is_declaration.lmx	189	1140	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/receiver_head_merge_bare_return_is_item.lmx	190	1146	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/value_return_after_receiver_prefix_name_closes.lmx	191	1152	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/primitive_head_bare_return_is_item.lmx	192	1158	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/primitive_head_value_return_is_item.lmx	193	1164	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/primitive_name_without_cell_bare_return_closes.lmx	194	1170	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/iterate_inline_value_return_is_item.lmx	195	1176	0	equal	P0	4	4	backslash,closure_word,colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/iterate_inline_bare_return_is_item.lmx	196	1182	0	equal	P0	4	4	backslash,closure_word,colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/while_then_bare_return_is_item.lmx	197	1188	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/for_then_bare_return_is_item.lmx	198	1194	0	equal	P0	4	4	closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/exact_name_value_return_closes_declaration.lmx	199	1200	0	equal	P0	4	4	backquote,closure_word,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/t233_a05_generic_anonymous.lmx	200	1206	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a09_refarray.lmx	201	1212	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a10_generic_uninit.lmx	202	1218	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a11_any_ref.lmx	203	1224	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a12_any_any.lmx	204	1230	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a17_universal_ref.lmx	205	1236	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a18_universal_depth2.lmx	206	1242	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a26_compact_ref.lmx	207	1248	0	equal	P0	4	4	at,paren		3.3 find_matching_paren	
+tests/parser/current/t233_a27_compact_array.lmx	208	1254	0	equal	P0	4	4	bracket,paren		3.3 find_matching_paren	
+tests/parser/current/t233_a28_compact_ref2.lmx	209	1260	0	equal	P0	4	4	at,paren		3.3 find_matching_paren	
+tests/parser/current/t233_a29_square_base_ref.lmx	210	1266	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_a30_square_base_plain.lmx	211	1272	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_b15_group_no_suffix.lmx	212	1278	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_b16_group_two_atoms_plain.lmx	213	1284	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_b18_empty_group_head.lmx	214	1290	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_d01_standalone.lmx	215	1296	0	equal	P0	4	4	bracket		3.4 index_content, type_head	
+tests/parser/current/t233_d02_standalone_empty.lmx	216	1302	0	equal	P0	4	4	bracket		3.4 index_content, type_head	
+tests/parser/current/t233_d03_value.lmx	217	1308	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_d04_nested_square.lmx	218	1314	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_d05_square_of_round.lmx	219	1320	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_d06_round_of_square.lmx	220	1326	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_d07_argument.lmx	221	1332	0	equal	P0	4	4	bracket,paren		3.3 find_matching_paren	
+tests/parser/current/t233_d08_argument_empty.lmx	222	1338	0	equal	P0	4	4	bracket,paren		3.3 find_matching_paren	
+tests/parser/current/t233_d09_multiline.lmx	223	1344	0	equal	P0	4	4	bracket,colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/t233_d11_round_control.lmx	224	1350	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_d12_index_control.lmx	225	1356	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_d13_two_groups.lmx	226	1362	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_d14_group_with_mix.lmx	227	1368	0	equal	P0	5	5	bracket,colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/t233_d15_group_with_comment.lmx	228	1374	0	equal	P0	4	4	bracket,colon,comment,indent		3.2 find_colon, scan_head	
+tests/parser/current/t233_d17_empty_square_space.lmx	229	1380	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_e02_index_empty_group.lmx	230	1386	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_e05_index_copy.lmx	231	1392	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_e06_index_name.lmx	232	1398	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_e09_separate_arrays_path.lmx	233	1404	0	equal	P0	4	4	backslash,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_e11_two_indexes.lmx	234	1410	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_e12_index_two_fields.lmx	235	1416	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_f03_prefix_name.lmx	236	1422	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_f06_prefix_space_before.lmx	237	1428	0	equal	P0	4	4	at,paren		3.3 find_matching_paren	
+tests/parser/current/t233_f09_prefix_series.lmx	238	1434	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_f13_after_index.lmx	239	1440	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_f14_spaced_both_sides.lmx	240	1446	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_f15_after_number.lmx	241	1452	0	equal	P0	4	4	at,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_f16_after_operator.lmx	242	1458	0	equal	P0	4	4	at,colon,operator		3.1 head_ends_operator	
+tests/parser/current/t233_g02_address_group.lmx	243	1464	0	equal	P0	4	4	at,backslash,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_g03_address_path.lmx	244	1470	0	equal	P0	4	4	at,backslash,colon		3.2 find_colon, scan_head	
+tests/parser/current/t233_g04_address_compact.lmx	245	1476	0	equal	P0	4	4	at,backslash,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t233_g05_empty_group_assign.lmx	246	1482	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/t236_c04_cast_bare.lmx	247	1489	0	differs	P0	4	4	at,colon,paren	B	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body	cause B
+tests/parser/current/t236_d04_primitive_head.lmx	248	1496	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/t236_d05_address_prefix.lmx	249	1503	0	equal	P0	4	4	at,colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/t236_q01_c_call.lmx	250	1510	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
+tests/parser/current/t236_q02_c_path.lmx	251	1516	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
+tests/parser/current/t236_q03_c_index.lmx	252	1522	0	equal	P0	4	4	bracket,colon,dot		3.1 dot_operator_at	
+tests/parser/current/t236_q04_c_name.lmx	253	1528	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
+tests/parser/current/t236_q06_c_at_in_brackets.lmx	254	1534	0	equal	P0	4	4	at,bracket,colon,dot		3.1 dot_operator_at	
+tests/parser/current/t236_q07_c_arrow.lmx	255	1540	0	equal	P0	4	4	colon,dot,operator		3.1 head_ends_operator	
+tests/parser/current/t236_q09_string_postfix.lmx	256	1546	1	refused-ok	empty	4	4	at,colon,quote		every call site of code 18 with this former message gives the same final step (D045 lm_p0_require_quoted_token_boundary (step 4)); latest construct before the error: step 4 (quote); rule R gives 4	refusal placed by rule R
+tests/parser/current/t236_g08_index_base.lmx	257	1552	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t236_g09_path_index_base.lmx	258	1559	0	equal	P0	4	4	at,backslash,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/t236_i03_sizeof_bare.lmx	259	1566	0	differs	P0	4	4	at,colon,paren	B	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body	cause B
+tests/parser/current/t236_i04_const_bare.lmx	260	1573	0	differs	P0	4	4	at,colon,paren	B	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body	cause B
+tests/parser/current/t236_i07_address_prefix_in_sizeof.lmx	261	1580	0	equal	P0	4	4	at,colon,paren		3.3 find_matching_paren	
+tests/parser/current/t237_a03_flags_assign.lmx	262	1587	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/t237_a07_flags_square_group.lmx	263	1594	0	equal	P0	4	4	bracket		3.4 index_content, type_head	
+tests/parser/current/t237_a09_flags_compact.lmx	264	1601	0	equal	P0	4	4	paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/t237_a14_flags_mark.lmx	265	1608	0	equal	P0	5	5	mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/operand_depth_one_tokens.lmx	266	1615	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/operand_depth_designators.lmx	267	1622	0	equal	P0	4	4	at,backquote,backslash,bracket,colon,depth,dot,operator,paren		3.3 find_matching_paren	
+tests/parser/current/operand_depth_missing_designator.lmx	268	1629	1	refused-ok	empty	4	4	depth,paren		every call site of code 6 with this former message gives the same final step (D050 lm_p0_depth_designator (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/conditional_fields.lmx	269	1635	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
+tests/parser/current/conditional_missing_colon.lmx	270	1641	1	refused-ok	empty	4	4	closure_word,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/conditional_missing_then.lmx	271	1647	1	refused-ok	empty	4	4	closure_word,colon,question		every call site of code 6 with this former message gives the same final step (D111 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
+tests/parser/current/conditional_missing_else.lmx	272	1653	1	refused-ok	empty	4	4	closure_word,colon,question		every call site of code 6 with this former message gives the same final step (D114 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
+tests/parser/current/slice_fields.lmx	273	1659	0	equal	P0	4	4	backquote,bracket,colon,paren,question,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/slice_omissions_spans.lmx	274	1666	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/slice_too_many_separators.lmx	275	1673	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D037 lm_p0_index_content (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/slice_cannot_close_outer_conditional.lmx	276	1679	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/slice_cannot_close_inner_conditional.lmx	277	1685	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
+tests/parser/current/slice_cannot_supply_conditional_else.lmx	278	1691	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D109 lm_p0_check_conditionals_structure (step 4); D112 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (question); rule R gives 4	refusal placed by rule R
+tests/parser/current/slice_double_separator_cannot_close_conditional.lmx	279	1697	1	refused-ok	empty	4	4	bracket,colon,question		every call site of code 6 with this former message gives the same final step (D115 lm_p0_check_conditionals_structure (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/slice_multiline.lmx	280	1703	0	equal	P0	4	4	bracket,colon,indent,question		3.2 source_has_question, check_conditionals_structure	
+tests/parser/current/slice_dotted_document.lmx	281	1710	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/conditional_multiline_group.lmx	282	1717	0	equal	P0	4	4	colon,indent,paren,question		3.2 source_has_question, check_conditionals_structure	
+tests/parser/current/prefix_type_grouped_heads.lmx	283	1724	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_exact_heads.lmx	284	1731	0	equal	P0	4	4	at,backquote,bracket,closure_word,colon		3.2 find_colon, scan_head	
+tests/parser/current/prefix_type_array_axes.lmx	285	1738	0	equal	P0	4	4	at,bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/prefix_type_pointer_lowering.lmx	286	1745	0	differs	P0	4	4	at,closure_word,colon	P	P: lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay	cause P
+tests/parser/current/prefix_type_literal_count_heads.lmx	287	1753	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_literal_count_named.lmx	288	1760	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_pointer_cast.lmx	289	1767	0	differs	P0	4	4	at,closure_word,colon,paren	B+P	B: 3.4 type_head, type_base_follows (step 4): a bare @ is read as the head @ with its body; P: lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay	cause B+P
+tests/parser/current/prefix_type_counted_group_base.lmx	290	1775	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_count_operand_scope.lmx	291	1782	0	equal	P0	4	4	at,bracket,closure_word,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_literal_count_operands.lmx	292	1789	0	equal	P0	4	4	at,bracket,closure_word,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_reference_arrays.lmx	293	1796	0	equal	P0	4	4	at,bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/prefix_type_literal_count_lowering.lmx	294	1803	0	differs	P0	4	4	at,colon,paren	P	P: lm_p0_lower_types* (deleted, step -): the former lowering is not ported; the written head @ and int stay	cause P
+tests/parser/current/prefix_type_and_index_roles.lmx	295	1811	0	differs	P0	4	4	backslash,bracket,colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/semicolon_anonymous_segments.lmx	296	1818	0	equal	P0	4	4	paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/semicolon_call_groups.lmx	297	1825	0	equal	P0	4	4	bracket,colon,indent,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/semicolon_short_tail.lmx	298	1832	0	equal	P0	4	4	colon,indent,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/semicolon_nested_segments.lmx	299	1839	0	equal	P0	4	4	bracket,colon,indent,paren,quote,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/semicolon_vertical_tail.lmx	300	1846	0	equal	P0	4	4	backslash,blank,colon,indent,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/call_line_nested_call.lmx	301	1853	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_string_with_paren.lmx	302	1860	0	equal	P0	4	4	colon,paren,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/call_line_backquote_with_paren.lmx	303	1867	0	equal	P0	4	4	backquote,colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_bracket_inside_refused.lmx	304	1874	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/call_line_comment_after_call.lmx	305	1880	0	equal	P0	4	4	colon,comment,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_unclosed_refused.lmx	306	1887	1	refused-ok	empty	4	4	colon,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
+tests/parser/current/call_line_comment_swallows_close_refused.lmx	307	1893	1	refused-ok	empty	4	4	colon,comment,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
+tests/parser/current/call_line_empty_then_token.lmx	308	1899	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_in_group.lmx	309	1906	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_in_index.lmx	310	1913	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_index_inside.lmx	311	1920	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_trailing_comma.lmx	312	1927	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/call_line_two_statements.lmx	313	1934	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/call_line_semicolon_inside.lmx	314	1941	0	equal	P0	4	4	colon,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/call_line_then_index.lmx	315	1948	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_token_after.lmx	316	1955	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_frame_inside.lmx	317	1962	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_nested_bracket_refused.lmx	318	1969	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/call_line_bracket_only_refused.lmx	319	1975	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/call_line_two_calls.lmx	320	1981	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/call_line_bracket_in_string.lmx	321	1988	0	equal	P0	4	4	colon,paren,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/call_line_bracket_no_close_refused.lmx	322	1995	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/call_line_group_bad_paren_refused.lmx	323	2001	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D067 lm_p0_parse_fields_until_with_layout (step 4); D090 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/call_line_inner_bad_bracket_refused.lmx	324	2007	1	refused-ok	empty	4	4	bracket,colon,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/call_line_inner_unclosed_bracket_refused.lmx	325	2013	1	refused-ok	empty	4	4	bracket,colon,paren		every call site of code 5 with this former message gives the same final step (D047 lm_p0_find_matching_bracket (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '[' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
+tests/parser/current/group_line_in_index.lmx	326	2019	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/group_line_in_index_two.lmx	327	2026	0	equal	P0	4	4	bracket,colon,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/group_line_in_index_slice.lmx	328	2033	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/group_line_in_index_empty.lmx	329	2040	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/group_line_in_index_nested.lmx	330	2047	0	equal	P0	4	4	bracket,colon,paren		3.3 find_matching_paren	
+tests/parser/current/group_line_in_index_unclosed_refused.lmx	331	2054	1	refused-ok	empty	4	4	bracket,colon,paren		every call site of code 5 with this former message gives the same final step (D047 lm_p0_find_matching_bracket (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '[' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
+tests/parser/current/group_line_under_question.lmx	332	2060	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
+tests/parser/current/group_line_under_question_two.lmx	333	2067	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
+tests/parser/current/group_line_under_question_nested.lmx	334	2074	0	equal	P0	4	4	colon,paren,question		3.2 source_has_question, check_conditionals_structure	
+tests/parser/current/group_line_nested.lmx	335	2081	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/group_line_break_in_string.lmx	336	2088	0	equal	P0	4	4	colon,paren,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/group_line_inside_and_after.lmx	337	2095	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/group_line_multiline.lmx	338	2102	0	equal	P0	4	4	colon,indent,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/group_line_square.lmx	339	2109	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/call_line_multiline.lmx	340	2116	0	equal	P0	4	4	colon,indent,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/depth_short_plus_refused.lmx	341	2123	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_power_refused.lmx	342	2129	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_power_assign_refused.lmx	343	2135	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_double_colon_refused.lmx	344	2141	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_path_refused.lmx	345	2147	1	refused-ok	empty	4	4	backslash		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_path_exact_refused.lmx	346	2153	1	refused-ok	empty	4	4	backquote,backslash		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_equal_refused.lmx	347	2159	1	refused-ok	empty	4	4	operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_equal_glued_refused.lmx	348	2165	1	refused-ok	empty	4	4	operator,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_square_group_refused.lmx	349	2171	1	refused-ok	empty	4	4	bracket,colon,operator		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_name_refused.lmx	350	2177	1	refused-ok	empty	4	4	colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_path_refused.lmx	351	2183	1	refused-ok	empty	4	4	colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_operator_refused.lmx	352	2189	1	refused-ok	empty	4	4	backquote,colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_double_colon_refused.lmx	353	2195	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_group_refused.lmx	354	2201	1	refused-ok	empty	4	4	colon,operator,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_call_refused.lmx	355	2207	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_index_refused.lmx	356	2213	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_call_head_refused.lmx	357	2219	1	refused-ok	empty	4	4	colon,dot,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_number_tail_refused.lmx	358	2225	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_hex_tail_refused.lmx	359	2231	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_left_space_refused.lmx	360	2237	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_joined_lib_path_refused.lmx	361	2243	1	refused-ok	empty	4	4	backslash,colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_field_start_refused.lmx	362	2249	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_short_after_indent_refused.lmx	363	2255	1	refused-ok	empty	4	4	colon,indent		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_dotted_head_refused.lmx	364	2261	1	refused-ok	empty	4	4	colon,dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_root_joined_refused.lmx	365	2267	1	refused-ok	empty	4	4	dot		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_mix_mark_dotted_refused.lmx	366	2273	1	refused-ok	empty	5	5	colon,dot,mix		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 5 (mix); rule R gives 5	refusal placed by rule R
+tests/parser/current/depth_kept_c_surface_chain.lmx	367	2279	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
+tests/parser/current/depth_kept_lone_dot_end.lmx	368	2286	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_dot_then_space.lmx	369	2293	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_dot_then_digit.lmx	370	2300	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_dot_then_index.lmx	371	2307	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_dot_in_group.lmx	372	2314	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/depth_kept_dot_with_spaces.lmx	373	2321	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_two_dots.lmx	374	2328	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_number_dot_plus.lmx	375	2335	0	equal	P0	4	4	colon,operator		3.1 head_ends_operator	
+tests/parser/current/depth_kept_number_dot_digit.lmx	376	2342	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_number_dot_assign.lmx	377	2349	0	equal	P0	4	4	colon,operator		3.1 head_ends_operator	
+tests/parser/current/depth_kept_exact_name_with_dots.lmx	378	2356	0	equal	P0	4	4	backquote,colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_string_with_dots.lmx	379	2363	0	equal	P0	4	4	colon,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/depth_kept_comment_with_dots.lmx	380	2370	0	equal	P0	4	4	colon,comment		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_dot_layout_after_indent.lmx	381	2377	0	equal	P0	4	4	colon,indent		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_c_surface_head.lmx	382	2384	0	equal	P0	4	4	colon,dot		3.1 dot_operator_at	
+tests/parser/current/depth_kept_explicit_custom_operand.lmx	383	2391	0	equal	P0	4	4	colon,depth,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/depth_kept_explicit_after_number.lmx	384	2398	0	equal	P0	4	4	colon,depth,operator,paren		3.3 find_matching_paren	
+tests/parser/current/depth_kept_explicit_multiline_group.lmx	385	2405	0	equal	P0	4	4	bracket,colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/depth_kept_head_c_surface_call.lmx	386	2412	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
+tests/parser/current/depth_kept_dot_colon_head.lmx	387	2419	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_dot_colon_glued.lmx	388	2426	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/depth_kept_exact_operator.lmx	389	2433	0	equal	P0	4	4	backquote		3.1 scan_quoted, require_quoted_token_boundary	
+tests/parser/current/depth_kept_mix_in_string.lmx	390	2440	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/depth_kept_mix_plain.lmx	391	2447	0	equal	P0	5	5	colon,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/depth_mix_in_string_dotted_kept.lmx	392	2454	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/depth_mix_in_string_neighbors_kept.lmx	393	2461	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/assign_group_call_spaced.lmx	394	2468	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_group_call_glued.lmx	395	2475	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_group_two_groups.lmx	396	2482	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_group_call_semicolon.lmx	397	2489	0	equal	P0	4	4	colon,operator,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/assign_token_first_in_group.lmx	398	2496	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_token_bare.lmx	399	2503	0	equal	P0	4	4	colon,operator		3.1 head_ends_operator	
+tests/parser/current/assign_group_in_field.lmx	400	2510	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_group_after_indent.lmx	401	2517	0	equal	P0	4	4	colon,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_group_token_end.lmx	402	2524	0	equal	P0	4	4	colon,operator,paren		3.3 find_matching_paren	
+tests/parser/current/assign_kept_frame_spaced.lmx	403	2531	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_frame_glued.lmx	404	2538	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_in_call.lmx	405	2545	0	differs	P0	4	4	colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_in_group.lmx	406	2552	0	differs	P0	4	4	colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_in_index.lmx	407	2559	0	differs	P0	4	4	bracket,colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_two_names.lmx	408	2566	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_no_value.lmx	409	2573	0	differs	P0	4	4	colon,operator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_kept_head_group_colon.lmx	410	2580	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/assign_kept_double_colon_call.lmx	411	2587	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/assign_kept_head_double_colon.lmx	412	2594	0	equal	P0	4	4	colon,paren		3.3 find_matching_paren	
+tests/parser/current/assign_kept_slice.lmx	413	2601	0	equal	P0	4	4	bracket,colon		3.2 find_colon, scan_head	
+tests/parser/current/assign_kept_index_group_assign.lmx	414	2608	0	differs	P0	4	4	bracket,colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_colon_space_equal_refused.lmx	415	2615	1	refused-ok	empty	4	4	colon,operator,paren		every call site of code 6 with this former message gives the same final step (D066 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_line_exact_with_spaces.lmx	416	2621	0	equal	P0	4	4	backquote,backslash,colon,depth,paren		3.3 find_matching_paren	
+tests/parser/current/depth_line_custom_operand_kept.lmx	417	2628	0	equal	P0	4	4	colon,depth,paren,separator		3.7 group_segments, segment_standalone	
+tests/parser/current/depth_line_multiline_kept.lmx	418	2635	0	equal	P0	4	4	colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/depth_line_next_line_kept.lmx	419	2642	0	equal	P0	4	4	colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/depth_line_quiet_call_control.lmx	420	2649	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/depth_line_quiet_depth_mark.lmx	421	2656	0	equal	P0	5	5	colon,mix,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/depth_line_bracket_unclosed_refused.lmx	422	2663	1	refused-ok	empty	4	4	bracket,colon,depth,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_line_bracket_then_close_refused.lmx	423	2669	1	refused-ok	empty	4	4	bracket,colon,depth,paren		the error is in enabled text, which chooses lm_p0_parse_fields_until_with_layout (D064 lm_p0_parse_fields_until_with_layout (step 4); D091 lm_p0_validate_disabled_item_text (step 5)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/depth_line_unclosed_kept.lmx	424	2675	1	refused-ok	empty	4	4	colon,depth,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (depth); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
+tests/parser/current/depth_line_bracket_group_kept.lmx	425	2681	1	refused-ok	empty	4	4	bracket,colon,depth,operator,paren		every call site of code 6 with this former message gives the same final step (D050 lm_p0_depth_designator (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/parts_constructs.lmx	426	2687	0	equal	P0	5	5	backquote,blank,block_text,bracket,closure_word,colon,dash_fence,disabled,indent,mix,operator,paren,quote,raw_comment,separator		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_constructs.lmx	427	2694	0	equal	P0	5	5	backquote,blank,block_text,bracket,closure_word,colon,dash_fence,disabled,indent,mix,operator,paren,quote,raw_comment,separator		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_constructs.lmx	428	2701	0	equal	P0	5	5	backquote,blank,block_text,bracket,closure_word,colon,dash_fence,disabled,indent,mix,operator,paren,quote,raw_comment,separator		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_tokens.lmx	429	2708	0	equal	P0	5	5	backquote,colon,indent,mix,paren,quote,raw_quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_tokens.lmx	430	2715	0	equal	P0	5	5	backquote,colon,indent,mix,paren,quote,raw_quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_marks_multiline.lmx	431	2722	0	equal	P0	5	5	colon,indent,mix,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_marks_multiline.lmx	432	2729	0	equal	P0	5	5	colon,indent,mix,paren,quote		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_dotted_prefix.lmx	433	2736	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/parts_crlf.lmx	434	2743	0	equal	P0	5	5	backquote,blank,colon,indent,mix,operator,paren,raw_comment		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_crlf.lmx	435	2750	0	equal	P0	5	5	backquote,blank,colon,indent,mix,operator,paren,raw_comment		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_mix_pending.lmx	436	2757	0	equal	P0	5	5	blank,colon,indent,mix		3.3 parse_nested, mark_document_fields; 3.5 scan_brace_mark_unchecked, scan_string_marks	
+tests/parser/current/parts_disabled_long.lmx	437	2764	0	equal	P0	5	5	bracket,colon,disabled,indent,paren,separator		3.5 disabled_scan_run, disabled_state_accept_event	
+tests/parser/current/parts_unclosed_paren.lmx	438	2771	0	not-p0	PARTS	4	4	bracket,colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_unclosed_paren.lmx	439	2779	0	not-p0	PARTS	4	4	bracket,colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_split_dotted_prefix.lmx	440	2787	0	not-p0	PARTS	4	4	closure_word,colon,depth,operator,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_split_dotted_prefix.lmx	441	2795	0	not-p0	PARTS	4	4	closure_word,colon,depth,operator,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_newline_in_string.lmx	442	2803	0	not-p0	PARTS	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_newline_in_string.lmx	443	2811	0	not-p0	PARTS	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_unterminated_fence.lmx	444	2819	0	not-p0	PARTS	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_unterminated_disabled.lmx	445	2827	0	not-p0	PARTS	5	5	bracket,colon,disabled,indent,paren,separator		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 5 (disabled)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_unterminated_disabled.lmx	446	2835	0	not-p0	PARTS	5	5	bracket,colon,disabled,indent,paren,separator		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 5 (disabled)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_empty.lmx	447	2843	0	equal	P0	2	2				
+tests/parser/current/parts_empty.lmx	448	2850	0	equal	P0	2	2				
+tests/parser/current/parts_disabled_long.lmx	449	2857	0	equal	P0	5	5	bracket,colon,disabled,indent,paren,separator		3.5 disabled_scan_run, disabled_state_accept_event	
+tests/parser/current/parts_unclosed_paren.lmx	450	2864	0	not-p0	PARTS	4	4	bracket,colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_split_dotted_prefix.lmx	451	2872	0	not-p0	PARTS	4	4	closure_word,colon,depth,operator,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/parts_newline_in_string.lmx	452	2880	0	not-p0	PARTS	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_ab.lmx	453	2888	1	refused-ok	empty	4	4	colon,dot,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_alone.lmx	454	2894	0	equal	P0	4	4	backquote,colon,paren		3.3 find_matching_paren	
+tests/parser/current/foreign_empty_eof_c.lmx	455	2900	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_eof_py.lmx	456	2906	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_group_c.lmx	457	2912	1	refused-ok	empty	4	4	colon,paren,separator		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_group_py.lmx	458	2918	1	refused-ok	empty	4	4	colon,paren,separator		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (paren); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_head_c.lmx	459	2924	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_head_py.lmx	460	2930	1	refused-ok	empty	4	4	colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 2; rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_index_c.lmx	461	2936	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_index_py.lmx	462	2942	1	refused-ok	empty	4	4	bracket,colon		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_paren_c.lmx	463	2948	1	refused-ok	empty	4	4	colon,depth,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (depth); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_paren_py.lmx	464	2954	1	refused-ok	empty	4	4	colon,depth,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (depth); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_space_c.lmx	465	2960	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_space_dot_c.lmx	466	2966	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_space_dot_py.lmx	467	2972	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_empty_space_py.lmx	468	2978	1	refused-ok	empty	4	4	colon,paren		every call site of code 6 with this former message gives the same final step (D036 lm_p0_surface_tail_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_mixed_c.lmx	469	2984	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
+tests/parser/current/foreign_not_prefix.lmx	470	2990	1	refused-ok	empty	4	4	colon,dot,paren		every call site of code 6 with this former message gives the same final step (D049 lm_p0_joined_dot_refused (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/foreign_mixed_py.lmx	471	2996	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
+tests/parser/current/foreign_mixed_py.lmx	472	3002	0	equal	P0	4	4	colon,dot,paren		3.3 find_matching_paren	
+tests/parser/current/foreign_alone.lmx	473	3009	0	equal	P0	4	4	backquote,colon,paren		3.3 find_matching_paren	
+tests/parser/current/foreign_empty_eof_py.lmx	474	3016	0	not-p0	PARTS	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_empty_eof_py.lmx	475	3024	0	not-p0	PARTS	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_empty_paren_py.lmx	476	3032	0	not-p0	PARTS	4	4	colon,depth,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_empty_head_py.lmx	477	3040	0	not-p0	PARTS	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_empty_index_c.lmx	478	3048	0	not-p0	PARTS	4	4	bracket,colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_empty_group_py.lmx	479	3056	0	not-p0	PARTS	4	4	colon,paren,separator		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (separator)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/foreign_empty_space_dot_py.lmx	480	3064	0	not-p0	PARTS	4	4	colon,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode PARTS: reading in parts; the latest-step rule
+tests/parser/current/resume_chunk_cr.lmx	481	3072	0	not-p0	WAIT	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_empty_line.lmx	482	3079	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_empty_line.lmx	483	3086	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_empty_line_crlf.lmx	484	3093	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_empty_line_crlf.lmx	485	3100	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_nested.lmx	486	3107	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_nested.lmx	487	3114	0	equal	P0	4	4	colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_escaped_crlf.lmx	488	3121	0	equal	P0	4	4	colon,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/resume_fence_crlf.lmx	489	3128	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
+tests/parser/current/resume_long_prefix.lmx	490	3135	0	equal	P0	4	4	closure_word,colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_long_depth.lmx	491	3142	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/resume_split_depth.lmx	492	3149	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/resume_chunk_crlf.lmx	493	3156	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/resume_chunk_cr.lmx	494	3163	0	equal	P0	4	4	colon		3.2 find_colon, scan_head	
+tests/parser/current/resume_chunk_crlf.lmx	495	3170	0	not-p0	WAIT	4	4	colon		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (colon)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_empty_line.lmx	496	3177	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_empty_line.lmx	497	3184	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_empty_line.lmx	498	3191	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_nested.lmx	499	3198	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_nested.lmx	500	3205	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_nested.lmx	501	3212	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_nested.lmx	502	3219	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_nested.lmx	503	3226	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_escaped_crlf.lmx	504	3233	0	not-p0	WAIT	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_escaped_crlf.lmx	505	3240	0	not-p0	WAIT	4	4	colon,quote		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (quote)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_fence_crlf.lmx	506	3247	0	not-p0	WAIT	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_fence_crlf.lmx	507	3254	0	not-p0	WAIT	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_fence_crlf.lmx	508	3261	0	not-p0	WAIT	4	4	colon,operator,raw_comment		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (operator)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_long_prefix.lmx	509	3268	0	equal	P0	4	4	closure_word,colon,indent,paren		3.3 find_matching_paren	
+tests/parser/current/resume_long_depth.lmx	510	3275	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/resume_split_depth.lmx	511	3282	0	equal	P0	4	4	closure_word,colon,depth,indent,operator,paren		3.3 find_matching_paren	
+tests/parser/current/resume_empty_line_crlf.lmx	512	3289	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/resume_empty_line_crlf.lmx	513	3296	0	not-p0	WAIT	4	4	colon,indent,paren		reading in parts is step 3 (STEP2-PLAN section 6); the latest construct of the source is step 4 (paren)	output mode WAIT: reading in parts; the latest-step rule
+tests/parser/current/graph_mix_nested.lmx	514	3303	0	not-p0	GRAPH-BEFORE-BEGIN	6	5	colon,indent,mix,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_mix_nested.lmx	515	3310	0	not-p0	GRAPH-BEFORE-BEGIN	6	5	colon,indent,mix,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_nested_l2.lm2	516	3317	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_nested_l2.lm2	517	3324	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_nested_square_call.lmx	518	3331	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_nested_square_call.lmx	519	3338	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_nested_square_call.lmx	520	3345	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_nested_square_call.lmx	521	3352	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_refused_unclosed.lmx	522	3359	0	not-p0	GRAPH-PARTS	6	4	colon,indent,paren			output mode GRAPH-PARTS, not a P0 tree
+tests/parser/current/graph_refused_unclosed.lmx	523	3366	0	not-p0	GRAPH-PARTS	6	4	colon,indent,paren			output mode GRAPH-PARTS, not a P0 tree
+tests/parser/current/graph_square_lines.lmx	524	3373	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_square_lines.lmx	525	3380	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/graph_square_lines.lmx	526	3387	0	not-p0	GRAPH-BEFORE-BEGIN	6	4	bracket,colon,indent,paren			output mode GRAPH-BEFORE-BEGIN, not a P0 tree
+tests/parser/current/mix_mark_plain.lmx	527	3394	0	not-p0	MIX	5	5	colon,indent,mix,paren			output mode MIX, not a P0 tree
+tests/parser/current/mix_mark_plain.lmx	528	3401	0	not-p0	MIX	5	5	colon,indent,mix,paren			output mode MIX, not a P0 tree
+tests/parser/current/mix_marks_chars.lmx	529	3408	0	not-p0	MIX	5	5	colon,mix,quote			output mode MIX, not a P0 tree
+tests/parser/current/mix_marks_chars.lmx	530	3415	0	not-p0	MIX	5	5	colon,mix,quote			output mode MIX, not a P0 tree
+tests/parser/current/mix_marks_chars.lmx	531	3422	0	not-p0	MIX	5	5	colon,mix,quote			output mode MIX, not a P0 tree
+tests/parser/current/quotes_n3.lmx	532	3429	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_n4.lmx	533	3435	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_n80.lmx	534	3441	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_inner_n3.lmx	535	3447	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_inner_n4.lmx	536	3453	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_inner_n80.lmx	537	3459	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_81_double_refused.lmx	538	3465	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 23 with this former message gives the same final step (D013 lm_p0_layout_scan_run (step 3); D040 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/quotes_81_single_refused.lmx	539	3471	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 23 with this former message gives the same final step (D013 lm_p0_layout_scan_run (step 3); D040 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/quotes_unclosed_double_refused.lmx	540	3477	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 4 with this former message gives the same final step (D041 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/quotes_unclosed_single_refused.lmx	541	3483	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 4 with this former message gives the same final step (D041 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/quotes_unclosed_n80_refused.lmx	542	3489	1	refused-ok	empty	4	4	colon,raw_quote		every call site of code 4 with this former message gives the same final step (D041 lm_p0_scan_python_string (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/quotes_table_examples.lmx	543	3495	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_adjacent_separate.lmx	544	3501	0	equal	P0	4	4	colon,quote		3.1 scan_quoted, scan_python_string (value)	
+tests/parser/current/quotes_backslash.lmx	545	3507	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_nul.lmx	546	3513	0	equal	P0	4	4	colon,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_field_and_nested.lmx	547	3519	0	equal	P0	4	4	colon,indent,paren,raw_quote		3.1 scan_python_string (value); find_python_string_end, quote_run (step 3 skip)	
+tests/parser/current/quotes_block_n3.lmx	548	3525	0	equal	P0	4	4	block_text,closure_word,colon,operator		3.1 head_ends_operator	
+tests/parser/current/quotes_block_n4.lmx	549	3531	0	equal	P0	4	4	block_text,closure_word,colon,operator		3.1 head_ends_operator	
+tests/parser/current/quotes_block_n80.lmx	550	3537	0	equal	P0	4	4	block_text,closure_word,colon,operator		3.1 head_ends_operator	
+tests/parser/current/quotes_raw_n3.lmx	551	3543	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
+tests/parser/current/quotes_raw_n4.lmx	552	3549	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
+tests/parser/current/quotes_raw_n80.lmx	553	3555	0	equal	P0	4	4	colon,operator,raw_comment		3.1 head_ends_operator	
+tests/parser/current/quotes_dash_lengths.lmx	554	3561	0	equal	P0	4	4	colon,dash_fence,indent,paren		3.3 find_matching_paren	
+tests/parser/current/quotes_dash_81_refused.lmx	555	3567	1	refused-ok	empty	4	4	colon		every call site of code 25 with this former message gives the same final step (D005 lm_p0_validate_dash_fence_line (step 3)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R
+tests/parser/current/graph_refused_unclosed.lmx	556	3573	1	refused-ok	empty	4	4	colon,indent,paren		every call site of code 5 with this former message gives the same final step (D046 lm_p0_find_matching_paren (step 4); D068 lm_p0_parse_fields_until_with_layout (step 4)); latest construct before the error: step 4 (colon); rule R gives 4	refusal placed by rule R; premise doubtful: the error is at the opener '(' of an unclosed form, which the former parse read to the end of the source; with the constructs to the end the step would be 4
+tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx	557	3579	1	refused-ok	empty	4	4	at,backslash,block_text,bracket,closure_word,colon,dash_fence,indent,operator,paren,quote,raw_quote,separator		every call site of code 17 with this former message gives the same final step (D012 lm_p0_indent_level_from_column (step 3); D038 lm_p0_relaxed_level_from_column (step 3)); latest construct before the error: step 4 (separator); rule R gives 4	refusal placed by rule R
+tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__invalid_deref_target.lmx	558	3585	0	differs	P0	3	4	backslash,closure_word,colon,indent	R	R: lm_p0_trailer_role (step 3, rewritten): trailer roles removed, end and return are ordinary nodes	cause R
+tests/parser/current/assign_call_spaced_fields.lmx	559	3592	0	differs	P0	4	4	colon,operator,paren	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A
+tests/parser/current/assign_call_comma_fields.lmx	560	3599	0	differs	P0	4	4	colon,operator,paren,separator	A+C	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1); C: 3.7 separators (step 4): a comma separates expressions; the author decides the grouping	cause A+C (comma record: waiting for the author)
+tests/parser/current/assign_call_semicolon_segments.lmx	561	3606	0	differs	P0	4	4	colon,operator,paren,separator	A	A: lm_p0_parse_fields_until_with_layout (step 4, rewritten): sets LM_P0_FRAME_ASSIGN; := is an atom (PORT decision 1)	cause A

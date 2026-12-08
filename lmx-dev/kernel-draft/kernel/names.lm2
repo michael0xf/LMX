@@ -72,6 +72,28 @@ Names:
                 entry := (cast: (@lmx) \fields\next)
             return: 0
     ---
+    # the field of a Structure that holds name, the one at index among fields of the same name (kernel, named field
+    # lookup: it follows the slot's name row)
+    arena_structure_name_index:
+        @KernelArena: arena
+        @lmx: structure
+        @lmx: name
+        size_t: index
+        return: @@
+        field:
+            if: arena = 0 || structure = 0 || name = 0
+                return: 0
+            @@: slots (cast: (@@) structure\storage)
+            size_t: passed 0U
+            size_t: i 0U
+            while: i < length(structure)
+                if: Names\arena_slot\lookup(arena @slots[i]) = name
+                    if: passed = index
+                        return: @slots[i]
+                    passed := passed + 1U
+                i := i + 1U
+            return: 0
+    ---
     arena_slot_bytes_count:
         @KernelArena: arena
         @@: slot

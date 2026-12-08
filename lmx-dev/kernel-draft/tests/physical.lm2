@@ -200,6 +200,67 @@ PhysicalCheck:
             if: Records\value\type_of((cast: (@byte) first)) != int_type || Records\value\type_of((cast: (@byte) second)) != real_type
                 return: 66
             return: 0
+        # the namespace of system TYPEs, the absences, the name atom and the literal TYPEs
+        system:
+            @lmx: int_type spelled\system("int")
+            @lmx: uchar_type spelled\system("uchar")
+            if: int_type != Types\arena_to_ref_lmx\integer(arena) || uchar_type = 0 || spelled\system("byte") != uchar_type
+                return: 80
+            if: spelled\system("int32_t") = int_type || spelled\system("lmx") != Types\arena_to_ref_lmx\structure(arena) || spelled\system("Model") != 0
+                return: 81
+            @lmx: float_type spelled\system("float")
+            if: Types\item\bytes(float_type) != sizeof(float) || Types\item\bytes(spelled\system("longlong")) != sizeof(longlong) || Types\item\bytes(spelled\system("wchar_t")) != sizeof(wchar_t)
+                return: 82
+            @lmx: uchar_name Names\arena_bytes_count\intern(arena "uchar" 5U)
+            if: Types\arena_type_to_ref_lmx\system_name(arena uchar_type) != uchar_name || Types\arena_type_to_ref_lmx\system_name(arena int_type) != Names\arena_bytes_count\intern(arena "int" 3U)
+                return: 83
+            @lmx: absent_float Types\arena_item\absent(arena float_type)
+            @lmx: absent_lmx Types\arena_item\absent(arena Types\arena_to_ref_lmx\structure(arena))
+            if: absent_float = 0 || absent_lmx = 0 || Types\arena_item\absent(arena Types\arena_to_ref_lmx\characters(arena)) != 0
+                return: 84
+            @lmx: name_type Types\arena_to_ref_lmx\name(arena)
+            @byte: atom Records\arena_description\intern(arena name_type)
+            if: atom = 0 || atom != Records\arena_description\intern(arena name_type) || Records\value\type_of(atom) != name_type
+                return: 85
+            @lmx: decimal_family Types\arena_to_ref_lmx\decimal(arena)
+            @lmx: decimal_int Types\arena_family_target\literal(arena decimal_family int_type)
+            @lmx: hex_int Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\hex(arena) int_type)
+            if: decimal_int = 0 || decimal_int = hex_int || decimal_int != Types\arena_family_target\literal(arena decimal_family int_type) || Types\item\bytes(decimal_int) != sizeof(int)
+                return: 86
+            if: Types\arena_family_target\literal(arena decimal_family Types\arena_to_ref_lmx\structure(arena)) != 0
+                return: 87
+            @KernelTypeFields: characters_fields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
+            @lmx: floats Types\arena_element_axes\intern(arena, float_type, (cast: (@lmx) \characters_fields\axes))
+            if: floats = 0 || Arrays\arena_description\dense(arena floats) != float_type
+                return: 88
+            # the collector knows a leaf by its description: it keeps these and finds nothing in them
+            @KernelArena: child Arena\chunk_size\create(256U)
+            if: child = 0 || Types\arena_canonical\start(child arena) != 0
+                return: 89
+            @lmx: graph Graph\arena_parent_count\create(child 0 3U)
+            float: tenth 0.1
+            int: five 5
+            @byte: real Records\arena_description_source\write(child float_type @tenth)
+            @byte: literal Records\arena_description_source\write(child decimal_int @five)
+            @byte: named Records\arena_description\intern(child name_type)
+            if: graph = 0 || real = 0 || literal = 0 || named = 0 || Graph\arena_owner_index_value\put(child graph 0U real) != 0 || Graph\arena_owner_index_value\put(child graph 1U literal) != 0 || Graph\arena_owner_index_value\put(child graph 2U named) != 0
+                return: 89
+            @lmx: token ExecutionRoots\arena_value\retain(child, (cast: (@byte) graph))
+            if: token = 0 || Collection\arena_thread\collect(child 0) != 0
+                return: 78
+            if: Arena\arena_address\owns_value(child, real) = 0 || Arena\arena_address\owns_value(child, literal) = 0 || Arena\arena_address\owns_value(child, named) = 0 || \(cast: (@int) literal) != 5
+                return: 79
+            if: ExecutionRoots\arena_token\release(child token) != 0
+                return: 79
+            Arena\arena\release(child)
+            return: 0
+        spelled:
+            @char: spelled
+            return: @lmx
+            system:
+                @lmx: spelling Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled))
+                return: Types\arena_spelling\system(arena spelling)
+        ---
         check:
             int: result primary()
             if: result != 0
@@ -207,7 +268,10 @@ PhysicalCheck:
             result := value_records()
             if: result != 0
                 return: result
-            return: growth()
+            result := growth()
+            if: result != 0
+                return: result
+            return: system()
     ---
     order:
         return: int

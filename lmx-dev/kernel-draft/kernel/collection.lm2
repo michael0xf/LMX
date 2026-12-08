@@ -573,16 +573,13 @@ Collection:
             @lmx: type Records\value\type_of(value)
             @KernelTypeFields: shape (cast: (@KernelTypeFields) type\storage)
             @lmx: family shape\family
-            if: family = Types\arena_to_ref_lmx\absent_size(arena)
-                return: 0
             if: family = Types\arena_to_ref_lmx\pointer(arena)
                 @@: pointer (cast: (@@) value)
                 return: state_value_ref_to_int\push(state, \pointer)
             if: family = Types\arena_to_ref_lmx\structure(arena) || family = Types\arena_to_ref_lmx\meta(arena) || family = Types\arena_to_ref_lmx\characters(arena)
                 return: state_item_family\scan(state, (cast: (@lmx) value), family)
-            if: family = Types\arena_to_ref_lmx\size(arena) || family = Types\arena_to_ref_lmx\character(arena) || family = Types\arena_to_ref_lmx\integer(arena) || family = Types\arena_to_ref_lmx\unsigned_integer(arena) || family = Types\arena_to_ref_lmx\long_integer(arena) || family = Types\arena_to_ref_lmx\real(arena)
-                return: 0
-            return: 1
+            # any other record is a leaf: by its family its bytes hold no reference
+            return: 0
         ---
     state_item_width:
         @lmx: state

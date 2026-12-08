@@ -30,6 +30,12 @@ layout:
         @lmx: message_pointer
         @lmx: absent_pointer
         @lmx: pointer_array
+        @lmx: name
+        @lmx: decimal
+        @lmx: hex
+        @lmx: octal
+        @lmx: quoted
+        @lmx: types
         @@: type_rows
         @@: names
         @@: slot_names

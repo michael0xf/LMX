@@ -1,4 +1,6 @@
 include: "<string.h>"
+include: "<stddef.h>"
+include: "<stdint.h>"
 
 Types:
     arena_to_int:
@@ -244,7 +246,209 @@ Types:
             roots\pointer_array := Types\arena_element_axes\intern(arena pointer axes)
             if: roots\pointer_array = 0
                 return: 1
+            return: system()
+        # name, the literal families and the closed set of system TYPEs (core catalogue: the machine types, the dev
+        # profiles and aliases; and lmx), each description named by its slot's row in one namespace Structure
+        system:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            roots\name := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\decimal := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
+                return: 1
+            []@char: spellings ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t" "lmx"]
+            roots\types := Graph\arena_parent_count\create(arena arena\root length(spellings))
+            if: roots\types = 0
+                return: 1
+            @@: slots (cast: (@@) roots\types\storage)
+            size_t: i 0U
+            while: i < length(spellings)
+                @char: spelled spellings[i]
+                if: Names\arena_slot_bytes_count\bind(arena @slots[i] spelled Memory\text\measure(spelled)) != 0
+                    return: 1
+                i := i + 1U
+            spelled_bytes_alignment\own("void" 0U 1U)
+            spelled_bytes_alignment\own("bool" sizeof(bool) sys\alignof(bool))
+            spelled_description\put("char" roots\character)
+            spelled_bytes_alignment\own("schar" sizeof(schar) sys\alignof(schar))
+            spelled_bytes_alignment\own("uchar" sizeof(uchar) sys\alignof(uchar))
+            spelled_bytes_alignment\own("short" sizeof(short) sys\alignof(short))
+            spelled_bytes_alignment\own("ushort" sizeof(ushort) sys\alignof(ushort))
+            spelled_description\put("int" roots\integer)
+            spelled_description\put("uint" roots\unsigned_integer)
+            spelled_bytes_alignment\own("long" sizeof(long) sys\alignof(long))
+            spelled_description\put("ulong" roots\long_integer)
+            spelled_bytes_alignment\own("longlong" sizeof(longlong) sys\alignof(longlong))
+            spelled_bytes_alignment\own("ulonglong" sizeof(ulonglong) sys\alignof(ulonglong))
+            spelled_bytes_alignment\own("float" sizeof(float) sys\alignof(float))
+            spelled_description\put("double" roots\real)
+            spelled_bytes_alignment\own("ldouble" sizeof(ldouble) sys\alignof(ldouble))
+            spelled_description\put("size_t" roots\size)
+            spelled_bytes_alignment\own("ptrdiff_t" sizeof(ptrdiff_t) sys\alignof(ptrdiff_t))
+            spelled_bytes_alignment\own("intptr_t" sizeof(intptr_t) sys\alignof(intptr_t))
+            spelled_bytes_alignment\own("uintptr_t" sizeof(uintptr_t) sys\alignof(uintptr_t))
+            spelled_bytes_alignment\own("wchar_t" sizeof(wchar_t) sys\alignof(wchar_t))
+            spelled_bytes_alignment\own("int8_t" sizeof(int8_t) sys\alignof(int8_t))
+            spelled_bytes_alignment\own("uint8_t" sizeof(uint8_t) sys\alignof(uint8_t))
+            spelled_bytes_alignment\own("int16_t" sizeof(int16_t) sys\alignof(int16_t))
+            spelled_bytes_alignment\own("uint16_t" sizeof(uint16_t) sys\alignof(uint16_t))
+            spelled_bytes_alignment\own("int32_t" sizeof(int32_t) sys\alignof(int32_t))
+            spelled_bytes_alignment\own("uint32_t" sizeof(uint32_t) sys\alignof(uint32_t))
+            spelled_bytes_alignment\own("int64_t" sizeof(int64_t) sys\alignof(int64_t))
+            spelled_bytes_alignment\own("uint64_t" sizeof(uint64_t) sys\alignof(uint64_t))
+            spelled_other\alias("byte" "uchar")
+            spelled_other\alias("sbyte" "schar")
+            spelled_other\alias("ssize_t" "ptrdiff_t")
+            spelled_description\put("lmx" roots\structure)
+            # every name of the set holds its description
+            i := 0U
+            while: i < length(spellings)
+                if: Records\value\type_of((cast: (@byte) slots[i])) != roots\meta
+                    return: 1
+                i := i + 1U
             return: 0
+        spelled_bytes_alignment:
+            @char: spelled
+            size_t: bytes
+            size_t: alignment
+            own:
+                @lmx: description Types\arena_bytes_alignment\primary(arena bytes alignment)
+                spelled_description\put(spelled description)
+        ---
+        spelled_description:
+            @char: spelled
+            @lmx: description
+            put:
+                if: description != 0
+                    @@: slot Types\arena_spelled\slot(arena spelled)
+                    if: slot != 0
+                        \slot := description
+        ---
+        spelled_other:
+            @char: spelled
+            @char: other
+            alias:
+                @@: slot Types\arena_spelled\slot(arena other)
+                if: slot != 0
+                    spelled_description\put(spelled, (cast: (@lmx) \slot))
+    ---
+    # a primary description, of its own family
+    arena_bytes_alignment:
+        @KernelArena: arena
+        size_t: bytes
+        size_t: alignment
+        return: @lmx
+        primary:
+            @lmx: item Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\meta(arena), arena\root, sizeof(KernelTypeFields) / sizeof(@))
+            if: item = 0 || Types\arena_item_family_bytes_alignment_target_axes\link(arena item item bytes alignment 0 0) != 0
+                return: 0
+            return: item
+        ---
+    # the fields of a new description and its link in type_rows
+    arena_item_family_bytes_alignment_target_axes:
+        @KernelArena: arena
+        @lmx: item
+        @lmx: family
+        size_t: bytes
+        size_t: alignment
+        @lmx: target
+        @lmx: axes
+        return: int
+        link:
+            @lmx: size_type Types\arena_to_ref_lmx\size(arena)
+            @lmx: pointer_type Types\arena_to_ref_lmx\pointer(arena)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
+            fields\family := family
+            fields\bytes := (cast: (@size_t) Records\arena_description_source\write(arena size_type @bytes))
+            fields\alignment := (cast: (@size_t) Records\arena_description_source\write(arena size_type @alignment))
+            @: target_address target
+            @: axes_address axes
+            @: empty 0
+            fields\target := (cast: (@@) Records\arena_description_source\write(arena pointer_type @target_address))
+            fields\axes := (cast: (@@) Records\arena_description_source\write(arena pointer_type @axes_address))
+            fields\requirements := (cast: (@@) Records\arena_description_source\write(arena pointer_type @empty))
+            if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0
+                return: 1
+            @lmx: row Records\arena_description_parent_count\create(arena, Types\arena_to_ref_lmx\structure(arena), arena\root, sizeof(KernelLinkFields) / sizeof(@))
+            if: row = 0
+                return: 1
+            @KernelLinkFields: links (cast: (@KernelLinkFields) row\storage)
+            links\value := item
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @: previous \roots\type_rows
+            links\next := (cast: (@@) Records\arena_description_source\write(arena pointer_type @previous))
+            if: links\next = 0
+                return: 1
+            \roots\type_rows := row
+            return: 0
+        ---
+    # the slot of the system TYPE namespace named by the bytes of spelled, in the canonical arena
+    arena_spelled:
+        @KernelArena: arena
+        @char: spelled
+        return: @@
+        slot:
+            @lmx: spelling Names\arena_bytes_count\intern(arena spelled Memory\text\measure(spelled))
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: Names\arena_structure_name_index\field(arena roots\types spelling 0U)
+        ---
+    # the system TYPE the canonical string spelling names; 0 where it names none
+    arena_spelling:
+        @KernelArena: arena
+        @lmx: spelling
+        return: @lmx
+        system:
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0 || spelling = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) canonical\root\storage)
+            @@: slot Names\arena_structure_name_index\field(canonical roots\types spelling 0U)
+            if: slot = 0
+                return: 0
+            return: (cast: (@lmx) \slot)
+        ---
+    arena_type_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: type
+        return: @lmx
+        # the spelling of a system TYPE: that of the first field of the namespace that holds it, a name before its alias
+        system_name:
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0 || type = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) canonical\root\storage)
+            @@: slots (cast: (@@) roots\types\storage)
+            size_t: i 0U
+            while: i < length(roots\types)
+                if: (cast: (@lmx) slots[i]) = type
+                    return: Names\arena_slot\lookup(canonical @slots[i])
+                i := i + 1U
+            return: 0
+        ---
+    arena_type_to_int:
+        @KernelArena: arena
+        @lmx: type
+        return: int
+        # a scalar holds its value in its bytes: a primary of its own family, neither a Structure family nor a pointer;
+        # name, void and the literal families have no bytes
+        scalar:
+            if: type = 0
+                return: 0
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            return: fields\family = type && \fields\bytes != 0U && type != Types\arena_to_ref_lmx\meta(arena) && type != Types\arena_to_ref_lmx\structure(arena) && type != Types\arena_to_ref_lmx\characters(arena) && type != Types\arena_to_ref_lmx\pointer(arena)
+        ---
+    # a literal TYPE: how a number or a character is written (decimal, hex, octal, quoted) over its C type
+    arena_family_target:
+        @KernelArena: arena
+        @lmx: family
+        @lmx: target
+        return: @lmx
+        literal:
+            size_t: bytes Types\item\bytes(target)
+            size_t: alignment Types\item\alignment(target)
+            return: Types\arena_family_bytes_alignment_target_shape_requirements\intern(arena family bytes alignment target 0 0)
         ---
     arena_canonical:
         @KernelArena: arena
@@ -362,6 +566,21 @@ Types:
         pointer_array:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\pointer_array
+        name:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\name
+        decimal:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\decimal
+        hex:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\hex
+        octal:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\octal
+        quoted:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\quoted
         ---
     item:
         @lmx: item
@@ -461,18 +680,23 @@ Types:
             intern:
                 if: requirements != 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                     return: 0
-                if: family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
+                int: literal family = arena_to_ref_lmx\decimal(canonical) || family = arena_to_ref_lmx\hex(canonical) || family = arena_to_ref_lmx\octal(canonical) || family = arena_to_ref_lmx\quoted(canonical)
+                if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
                     return: 0
+                if: literal != 0
+                    if: Types\arena_type_to_int\scalar(canonical target) = 0 || bytes != Types\item\bytes(target) || alignment != Types\item\alignment(target) || shape != 0
+                        return: 0
+                    ---
                 if: family = arena_to_ref_lmx\pointer(canonical) && (bytes != sizeof(@) || alignment != sys\alignof(@) || shape != 0)
                     return: 0
                 if: family = arena_to_ref_lmx\characters(canonical) && (target = 0 || shape = 0 || length(shape) = 0U || bytes != sizeof(lmx) || alignment != sys\alignof(lmx))
                     return: 0
+                # absence of a value: of a scalar, a pointer or a reference to a Structure
                 if: family = arena_to_ref_lmx\absent_size(canonical)
                     if: target = 0 || bytes != 0U || alignment != 1U || shape != 0
                         return: 0
                     @KernelTypeFields: target_fields (cast: (@KernelTypeFields) target\storage)
-                    int: scalar target = arena_to_ref_lmx\size(canonical) || target = arena_to_ref_lmx\character(canonical) || target = arena_to_ref_lmx\integer(canonical) || target = arena_to_ref_lmx\unsigned_integer(canonical) || target = arena_to_ref_lmx\long_integer(canonical) || target = arena_to_ref_lmx\real(canonical)
-                    if: scalar = 0 && target_fields\family != arena_to_ref_lmx\pointer(canonical)
+                    if: Types\arena_type_to_int\scalar(canonical target) = 0 && target_fields\family != arena_to_ref_lmx\pointer(canonical) && target_fields\family != arena_to_ref_lmx\structure(canonical)
                         return: 0
                     ---
                 @KernelRootFields: roots (cast: (@KernelRootFields) canonical\root\storage)
@@ -495,26 +719,6 @@ Types:
                     if: saved_shape = 0
                         return: 0
                     ---
-                @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
-                fields\family := family
-                fields\bytes := (cast: (@size_t) Records\arena_description_source\write(canonical arena_to_ref_lmx\size(canonical) @bytes))
-                fields\alignment := (cast: (@size_t) Records\arena_description_source\write(canonical arena_to_ref_lmx\size(canonical) @alignment))
-                @: target_address target
-                @: shape_address saved_shape
-                @: empty 0
-                fields\target := (cast: (@@) Records\arena_description_source\write(canonical arena_to_ref_lmx\pointer(canonical) @target_address))
-                fields\axes := (cast: (@@) Records\arena_description_source\write(canonical arena_to_ref_lmx\pointer(canonical) @shape_address))
-                fields\requirements := (cast: (@@) Records\arena_description_source\write(canonical arena_to_ref_lmx\pointer(canonical) @empty))
-                if: fields\bytes = 0 || fields\alignment = 0 || fields\target = 0 || fields\axes = 0 || fields\requirements = 0
+                if: Types\arena_item_family_bytes_alignment_target_axes\link(canonical item family bytes alignment target saved_shape) != 0
                     return: 0
-                @lmx: link Records\arena_description_parent_count\create(canonical, arena_to_ref_lmx\structure(canonical), canonical\root, sizeof(KernelLinkFields) / sizeof(@))
-                if: link = 0
-                    return: 0
-                @KernelLinkFields: links (cast: (@KernelLinkFields) link\storage)
-                links\value := item
-                @: previous \roots\type_rows
-                links\next := (cast: (@@) Records\arena_description_source\write(canonical arena_to_ref_lmx\pointer(canonical) @previous))
-                if: links\next = 0
-                    return: 0
-                \roots\type_rows := link
                 return: item

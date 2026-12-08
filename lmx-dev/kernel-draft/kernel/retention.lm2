@@ -288,11 +288,11 @@ Retention:
                     @lmx: row (cast: (@lmx) rows[index])
                     @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
                     @lmx: description (cast: (@lmx) \fields\description)
-                    int: absent 0
+                    # a record without payload is the arena's one record of its description, made outside any branch
+                    int: shared 0
                     if: description != 0
-                        @KernelTypeFields: type (cast: (@KernelTypeFields) description\storage)
-                        absent := (cast: (int) (type\family = Types\arena_to_ref_lmx\absent_size(arena)))
-                    if: absent = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) \fields\value), 1U) != 0
+                        shared := (cast: (int) (Types\item\bytes(description) = 0U))
+                    if: shared = 0 && Collection\arena_address_count\find(arena, (cast: (@byte) \fields\value), 1U) != 0
                         return: 1
                     index += 1U
                 return: 0

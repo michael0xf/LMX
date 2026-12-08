@@ -246,7 +246,7 @@ GraphTransfer:
                 return: source
             @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
             @lmx: family type_fields\family
-            if: family = Types\arena_to_ref_lmx\absent_size(source_arena)
+            if: Types\item\bytes(description) = 0U
                 @byte: absent Records\arena_description\intern(destination description)
                 if: absent = 0 || context_source_value_description_bytes\append(session source absent description 0U) != 0
                     \fields\error := 1

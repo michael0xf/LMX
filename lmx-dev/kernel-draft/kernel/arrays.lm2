@@ -75,7 +75,7 @@ Arrays:
             @lmx: target (cast: (@lmx) \type_fields\target)
             if: target = 0
                 return: 0
-            if: target = Types\arena_to_ref_lmx\character(arena) || target = Types\arena_to_ref_lmx\integer(arena) || target = Types\arena_to_ref_lmx\unsigned_integer(arena) || target = Types\arena_to_ref_lmx\long_integer(arena) || target = Types\arena_to_ref_lmx\size(arena) || target = Types\arena_to_ref_lmx\real(arena)
+            if: Types\arena_type_to_int\scalar(arena target) != 0
                 return: target
             @KernelTypeFields: target_fields (cast: (@KernelTypeFields) target\storage)
             if: target_fields\family = Types\arena_to_ref_lmx\pointer(arena)

@@ -138,9 +138,9 @@ Records:
         @KernelArena: arena
         @lmx: description
         return: @byte
+        # a record without payload (an absence, a name atom) is one per description in an arena
         intern:
-            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
-            if: type_fields\family != Types\arena_to_ref_lmx\absent_size(arena)
+            if: Types\item\bytes(description) != 0U
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @lmx: row (cast: (@lmx) \roots\absents)

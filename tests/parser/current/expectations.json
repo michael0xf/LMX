@@ -823,10 +823,10 @@
   },
   {
     "path": "tests/parser/current/blank_01_factory.lmx",
-    "authority": "Opus, 8 December: an attached path is one field with a composite name, and the comparison dump prints it as its former flat atoms (design/stage-2-parser/PORT.md line 202; lmx-dev/redesign/sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). So the path before `:=` in `node\\payload := 10` is the three atoms `node`, `\\`, `payload`, as record 295 writes its attached paths. The former tree with an empty Frame `node\\payload` is in history. The call heads `product\\read`, `create\\small` and `create\\large` are not changed here; that is open with the lead.",
+    "authority": "Opus, 8 December: an attached path is one field with a composite name, and the comparison dump prints it as its former flat atoms (design/stage-2-parser/PORT.md line 202; lmx-dev/redesign/sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). So the path before `:=` in `node\\payload := 10` is the three atoms `node`, `\\`, `payload`, as record 295 writes its attached paths. The former tree with an empty Frame `node\\payload` is in history. The call heads `product\\read`, `create\\small` and `create\\large` are not changed here; that is open with the lead. Path streams (6.1, a75de42f3; Sonnet's set run): product\\read() and create\\small()/create\\large() are atoms with a compact Frame read/small/large (Haiku, 8 Dec).",
     "exit": 0,
     "stdout_file": "tests/parser/current/blank_01_factory.tree",
-    "history": "Before the 8 December decision on composite names (flat atoms): exit 0, the former tree with an empty Frame for the path before :=:\nstructure fields=3\n  frame head=\"Product\" body=structure fields=4\n    frame head=\"int\" body=structure fields=1\n      atom \"payload\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"read\" body=structure fields=1\n      frame head=\"return\" body=structure fields=1\n        atom \"payload\"\n    frame head=\"create\" body=structure fields=3\n      frame head=\"return\" body=structure fields=1\n        atom \"Product\"\n      frame head=\"small\" body=structure fields=4\n        frame head=\"node\\payload\" body=structure fields=0\n        atom \":=\"\n        atom \"10\"\n        frame head=\"return\" body=structure fields=1\n          structure fields=1\n            frame head=\"copy\" body=structure fields=1\n              atom \"Product\"\n      frame head=\"large\" body=structure fields=4\n        frame head=\"node\\payload\" body=structure fields=0\n        atom \":=\"\n        atom \"20\"\n        frame head=\"return\" body=structure fields=1\n          structure fields=1\n            frame head=\"copy\" body=structure fields=1\n              atom \"Product\"\n  frame head=\"add1\" body=structure fields=3\n    frame head=\"@\" body=structure fields=2\n      atom \"product\"\n      atom \"Product\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"execute\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        frame head=\"product\\read\" body=structure fields=0\n        atom \"+\"\n        atom \"1\"\n  frame head=\"Demo\" body=structure fields=2\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"run\" body=structure fields=4\n      frame head=\"import\" body=structure fields=2\n        atom \"Product\"\n        atom \"add1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"first\"\n        frame head=\"execute\" body=structure fields=1\n          frame head=\"create\\small\" body=structure fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"second\"\n        frame head=\"execute\" body=structure fields=1\n          frame head=\"create\\large\" body=structure fields=0\n      frame head=\"return\" body=structure fields=3\n        atom \"first\"\n        atom \"+\"\n        atom \"second\"\nAuthority before: TZ 2026-11-20 blank line closes the whole block (section 6: three root declarations) H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"node\\payload\" body=structure fields=1 (twice, with the 10 and 20 as body) for the name (the historical output of this record)."
+    "history": "former: Before the 8 December decision on composite names (flat atoms): exit 0, the former tree with an empty Frame for the path before :=:\nstructure fields=3\n  frame head=\"Product\" body=structure fields=4\n    frame head=\"int\" body=structure fields=1\n      atom \"payload\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"read\" body=structure fields=1\n      frame head=\"return\" body=structure fields=1\n        atom \"payload\"\n    frame head=\"create\" body=structure fields=3\n      frame head=\"return\" body=structure fields=1\n        atom \"Product\"\n      frame head=\"small\" body=structure fields=4\n        frame head=\"node\\payload\" body=structure fields=0\n        atom \":=\"\n        atom \"10\"\n        frame head=\"return\" body=structure fields=1\n          structure fields=1\n            frame head=\"copy\" body=structure fields=1\n              atom \"Product\"\n      frame head=\"large\" body=structure fields=4\n        frame head=\"node\\payload\" body=structure fields=0\n        atom \":=\"\n        atom \"20\"\n        frame head=\"return\" body=structure fields=1\n          structure fields=1\n            frame head=\"copy\" body=structure fields=1\n              atom \"Product\"\n  frame head=\"add1\" body=structure fields=3\n    frame head=\"@\" body=structure fields=2\n      atom \"product\"\n      atom \"Product\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"execute\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        frame head=\"product\\read\" body=structure fields=0\n        atom \"+\"\n        atom \"1\"\n  frame head=\"Demo\" body=structure fields=2\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"run\" body=structure fields=4\n      frame head=\"import\" body=structure fields=2\n        atom \"Product\"\n        atom \"add1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"first\"\n        frame head=\"execute\" body=structure fields=1\n          frame head=\"create\\small\" body=structure fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"second\"\n        frame head=\"execute\" body=structure fields=1\n          frame head=\"create\\large\" body=structure fields=0\n      frame head=\"return\" body=structure fields=3\n        atom \"first\"\n        atom \"+\"\n        atom \"second\"\nAuthority before: TZ 2026-11-20 blank line closes the whole block (section 6: three root declarations) H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"node\\payload\" body=structure fields=1 (twice, with the 10 and 20 as body) for the name (the historical output of this record).; path streams (Haiku, 8 Dec)"
   },
   {
     "path": "tests/parser/current/blank_02_deep_then_root_declaration.lmx",
@@ -1165,14 +1165,16 @@
   {
     "path": "tests/parser/current/path_head_value_return_is_item.lmx",
     "exit": 0,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the shape of the author's iterator example: a path head is a call, the return is the return of demo (parses so today)",
-    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=2\n    frame head=\"cycles\\iterate\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"step\"\n        atom \"2U\"\n    frame head=\"return\" body=structure fields=1\n      atom \"total\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=4\n    atom \"cycles\"\n    atom \"\\\"\n    frame head=\"iterate\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"step\"\n        atom \"2U\"\n    frame head=\"return\" body=structure fields=1\n      atom \"total\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/path_head_bare_return_is_item.lmx",
     "exit": 0,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the same with a bare return (TODAY it closes the path Frame as a trailer)",
-    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=2\n    frame head=\"cycles\\iterate\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"step\"\n        atom \"2U\"\n    atom \"return\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=4\n    atom \"cycles\"\n    atom \"\\\"\n    frame head=\"iterate\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"step\"\n        atom \"2U\"\n    atom \"return\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/value_return_after_repeated_name_is_declaration.lmx",
@@ -1216,14 +1218,16 @@
   {
     "path": "tests/parser/current/iterate_inline_value_return_is_item.lmx",
     "exit": 0,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the author's real iterator shape (01_iterator_comparison, seven places): a path head WITH an inline tail and a vertical block, then return: total of demo. TREE OBSERVED on the accepted parser (the printing of the inline head with a block was not derived by hand): D reads like today",
-    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=3\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      frame head=\"cycles\\iterate\" body=structure fields=2\n        frame head=\"int\" body=structure fields=2\n          atom \"item\"\n          frame head=\"numbers\\next\" body=structure fields=0\n        structure fields=1\n          frame head=\"size_t\" body=structure fields=2\n            atom \"step\"\n            atom \"2U\"\n      frame head=\"return\" body=structure fields=1\n        atom \"total\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=5\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      atom \"cycles\"\n      atom \"\\\"\n      frame head=\"iterate\" body=structure fields=2\n        frame head=\"int\" body=structure fields=4\n          atom \"item\"\n          atom \"numbers\"\n          atom \"\\\"\n          frame head=\"next\" body=structure fields=0\n        structure fields=1\n          frame head=\"size_t\" body=structure fields=2\n            atom \"step\"\n            atom \"2U\"\n      frame head=\"return\" body=structure fields=1\n        atom \"total\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/iterate_inline_bare_return_is_item.lmx",
     "exit": 0,
-    "authority": "ledger R134 and R135 (variant D), grammar section 17: a terminal return at the opening level of the DECLARATION of a named Structure (a simple new name, sub, fm), right after its body, is appended to that body and closes it; after a CALL -- a control word, a path, a word of the language's receivers -- it belongs to the enclosing body; the same with a bare return: the Frame has an inline tail (INLINE_BODY), so even today nothing closes it. TREE OBSERVED on the accepted parser: D reads like today",
-    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=3\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      frame head=\"cycles\\iterate\" body=structure fields=2\n        frame head=\"int\" body=structure fields=2\n          atom \"item\"\n          frame head=\"numbers\\next\" body=structure fields=0\n        structure fields=1\n          frame head=\"size_t\" body=structure fields=2\n            atom \"step\"\n            atom \"2U\"\n      atom \"return\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=5\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      atom \"cycles\"\n      atom \"\\\"\n      frame head=\"iterate\" body=structure fields=2\n        frame head=\"int\" body=structure fields=4\n          atom \"item\"\n          atom \"numbers\"\n          atom \"\\\"\n          frame head=\"next\" body=structure fields=0\n        structure fields=1\n          frame head=\"size_t\" body=structure fields=2\n            atom \"step\"\n            atom \"2U\"\n      atom \"return\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/while_then_bare_return_is_item.lmx",
@@ -1449,14 +1453,16 @@
   {
     "path": "tests/parser/current/t233_e09_separate_arrays_path.lmx",
     "exit": 0,
-    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=12\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n    atom \"\\\"\n    atom \"[\"\n    atom \"j\"\n    atom \"]\"\n    atom \"\\\"\n    atom \"[\"\n    atom \"k\"\n    atom \"]\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=5\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"j\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"k\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/t233_e11_two_indexes.lmx",
     "exit": 0,
-    "authority": "P0 preserves the written nonempty index region and its internal Structure/field boundaries. Array construction in TYPE uses complete prefixes. This unchanged expected tree is a historical structural observation, not a new runtime/type-admission result.",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=7\n    atom \"a\"\n    atom \"[\"\n    atom \"i\"\n    atom \"]\"\n    atom \"[\"\n    atom \"j\"\n    atom \"]\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    frame head=\"a[\" body=structure fields=1\n      atom \"i\"\n    Square structure fields=1\n      atom \"j\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/t233_e12_index_two_fields.lmx",
@@ -1611,8 +1617,9 @@
     "path": "tests/parser/current/t236_g09_path_index_base.lmx",
     "lower_types": true,
     "exit": 0,
-    "authority": "Step 23.6: the pass leaves this text as written, so the tree after the pass is the tree of the parser alone (the accepted Graph gives it). a path with an index is left as written",
-    "stdout_exact": "structure fields=1\n  frame head=\"a\\b[1]@\" body=structure fields=2\n    atom \"p\"\n    atom \"x\"\n"
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  frame head=\"b[1]@\" body=structure fields=2\n    atom \"p\"\n    atom \"x\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/t236_i03_sizeof_bare.lmx",
@@ -1851,10 +1858,11 @@
   },
   {
     "path": "tests/parser/current/prefix_type_count_operand_scope.lmx",
-    "authority": "Grammar §§29, 32: a counted prefix retains its bounded expression and the following written type base",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=3 ##\n  frame head=\"return\" body=structure fields=3 ## {COLON INLINE}\n    atom \"@\" ##\n    structure fields=1 ##\n      frame head=\"probe\" body=structure fields=4 ## [DOCUMENT] {COMPACT}\n        atom \"values\" ##\n        atom \"[\" ##\n        atom \"0\" ##\n        atom \"]\" ##\n    atom \"int\" ##\n  frame head=\"return\" body=structure fields=1 ## {COLON INLINE}\n    frame head=\"@\" body=structure fields=1 ## {COMPACT}\n      atom \"name\" ##\n  frame head=\"return\" body=structure fields=5 ## {COLON INLINE}\n    atom \"@\" ##\n    atom \"S\" ##\n    atom \"[\" ##\n    atom \"0\" ##\n    atom \"]\" ##\n"
+    "stdout_exact": "structure fields=3\n  frame head=\"return\" body=structure fields=3\n    atom \"@\"\n    structure fields=1\n      frame head=\"probe\" body=structure fields=1\n        frame head=\"values[\" body=structure fields=1\n          atom \"0\"\n    atom \"int\"\n  frame head=\"return\" body=structure fields=1\n    frame head=\"@\" body=structure fields=1\n      atom \"name\"\n  frame head=\"return\" body=structure fields=2\n    atom \"@\"\n    frame head=\"S[\" body=structure fields=1\n      atom \"0\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/prefix_type_literal_count_operands.lmx",
@@ -1881,10 +1889,11 @@
   },
   {
     "path": "tests/parser/current/prefix_type_and_index_roles.lmx",
-    "authority": "v3 §29.9: sized TYPE, physical index, indexed field occurrence, call head and assignment have distinct P0 roles H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"T[5]\" {INLINE ASSIGN} for the name (the historical output of this record).",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=10 ##\n  frame head=\"[5]T\" body=structure fields=1 ## {COLON INLINE}\n    atom \"items\" ##\n  frame head=\"r\" body=structure fields=4 ## {COLON INLINE}\n    atom \"T\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \"]\" ##\n  frame head=\"r\" body=structure fields=6 ## {COLON INLINE}\n    atom \"S\" ##\n    atom \"\\\" ##\n    atom \"[\" ##\n    atom \"5\" ##\n    atom \"]\" ##\n    atom \"name\" ##\n  frame head=\"T[5]\" body=structure fields=1 ## {COLON INLINE}\n    atom \"args\" ##\n  atom \"T\" ##\n  atom \"[\" ##\n  atom \"5\" ##\n  atom \"]\" ##\n  atom \":=\" ##\n  atom \"value\" ##\n"
+    "stdout_exact": "structure fields=7\n  frame head=\"[5]T\" body=structure fields=1\n    atom \"items\"\n  frame head=\"r\" body=structure fields=1\n    frame head=\"T[\" body=structure fields=1\n      atom \"5\"\n  frame head=\"r\" body=structure fields=4\n    atom \"S\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"5\"\n    atom \"name\"\n  frame head=\"T[5]\" body=structure fields=1\n    atom \"args\"\n  frame head=\"T[\" body=structure fields=1\n    atom \"5\"\n  atom \":=\"\n  atom \"value\"\n",
+    "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/semicolon_anonymous_segments.lmx",

@@ -1,6 +1,7 @@
 include: "<stddef.h>"
 
-# The six rows of the form gate (coding instruction 0.8), judged on the tokens of one source. A head is a word with a
+# The six rows of the form gate (coding instruction 0.8) and the gate's own row 7 (the process-global arena), judged on the
+# tokens of one source. A head is a word with a
 # colon or a parenthesis after it on its line; a word after a path step or in a conditional arm heads nothing.
 Rules:
     source:
@@ -22,6 +23,12 @@ Rules:
             words:
                 size_t: here token
                 carriers()
+                # row 7: a line that starts with @KernelArena declares the process-global arena
+                if: here > 0U && index_text\is(here "KernelArena") != 0
+                    size_t: prior here - 1U
+                    size_t: sign_at source\tokens[prior]\at
+                    if: index_text\is(prior "@") != 0 && (sign_at = 0U || Lexer\symbol\ending(source\text[sign_at - 1U]) != 0)
+                        line_rule_detail\report(source\tokens[here]\line, "gate row 7: a root-level declaration of KernelArena (a process-global arena)", "")
                 if: index_text\is(here "fncall") != 0 && index\path_step(here) = 0
                     line_rule_detail\report(source\tokens[here]\line, "0.8 row 1: the call word fncall", "")
                 if: index_text\is(here "data") != 0 && declared = 0 && at\launch_step(here) != 0

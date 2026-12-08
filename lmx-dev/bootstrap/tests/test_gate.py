@@ -30,6 +30,7 @@ PREDEF = "0.8 row 4: a predef of a header"
 GENERATED = "0.8 row 4: a .lm1, .c or .h file"
 CARRIER = "0.8 row 5: a carrier of the ban list: "
 FIXED = "0.8 row 6: a fixed extent without a # fixed: reason"
+ROOT_ARENA = "gate row 7: a root-level declaration of KernelArena (a process-global arena)"
 
 REFUSED = {
     "row1_definitions.lm2": [
@@ -44,6 +45,7 @@ REFUSED = {
         (4, CARRIER + "lmx_ids"), (5, CARRIER + "lmx_code_load"), (6, CARRIER + "LMX_WALK_OP_CALL"),
         (7, CARRIER + "reset_gen"), (8, CARRIER + "LmxOp")],
     "row6_extents.lm2": [(4, FIXED), (5, FIXED), (6, FIXED), (7, FIXED), (8, FIXED)],
+    "row7_root_arena.lm2": [(6, ROOT_ARENA)],
 }
 
 

@@ -213,7 +213,7 @@ ParserRandomCheck:
                     if: st_root[top] = 1U
                         text_str\add("\n")
                     if: current_family = 8U && st_root[top] = 1U
-                        family8_text\add(pick\value(11U))
+                        family8_text\add(pick\value(8U))
                     if: st_mode[top] = 1U
                         popped := 1U
                     closed_by := st_closer[top]
@@ -297,6 +297,10 @@ ParserRandomCheck:
                     kind := 10U
                 if: kind >= 12U && kind <= 13U && current_family != 1U
                     kind := 0U
+                # 2.3 and 6.1: in family 7 a plain field of an inline body may be a segment that starts with a sign after a comma;
+                # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
+                if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && pick\value(3U) = 0U
+                    kind := 16U
                 if: kind = 13U
                     family_mark\add(1U)
                     st_left[top] := st_left[top] - 1U
@@ -360,7 +364,18 @@ ParserRandomCheck:
                     glued := 1U
                 if: depth_next = 1U && glue_depth = 0U && prev_word = 1U
                     glued := 1U
-                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                if: kind = 16U
+                    glued := 1U
+                # 6.1: inside a path the separator is a space: a comma before the sign would make the sign a segment (kind 16)
+                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 1U
+                    size_t: path_space pick\value(3U)
+                    if: path_space = 0U
+                        text_str\add(" ")
+                    if: path_space = 1U
+                        text_str\add("  ")
+                    if: path_space = 2U
+                        text_str\add("\t")
+                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U
                     separator\run()
                 popped := 0U
                 st_first[top] := 1U
@@ -391,6 +406,39 @@ ParserRandomCheck:
                     text_str\add("\\")
                     dump_indent\add(depth)
                     dump_str\add("atom \"\\\"\n")
+                    return
+                # 2.3 and 6.1: a segment of family 7 that starts with a sign after a comma is one anonymous Structure, whose
+                # header is at this depth and whose two fields, the sign and its name, are one level below
+                if: kind = 16U
+                    family_mark\add(7U)
+                    size_t: comma_pick pick\value(3U)
+                    if: comma_pick = 0U
+                        text_str\add(",")
+                    if: comma_pick = 1U
+                        text_str\add(", ")
+                    if: comma_pick = 2U
+                        text_str\add(" , ")
+                    dump_indent\add(depth)
+                    dump_str\add("structure fields=2\n")
+                    text_str\add("\\")
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"\\\"\n")
+                    size_t: sign_glue pick\value(2U)
+                    if: sign_glue = 1U
+                        text_str\add(" ")
+                    size_t: name_at text_used
+                    size_t: name_ats 0U
+                    if: pick\value(2U) = 0U
+                        name_ats := 1U + pick\value(3U)
+                    size_t: name_k 0U
+                    while: name_k < name_ats
+                        text_str\add("@")
+                        name_k := name_k + 1U
+                    word\run(1U)
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(name_at, text_used - name_at)
+                    dump_str\add("\"\n")
                     return
                 # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
                 if: kind = 12U
@@ -720,6 +768,9 @@ ParserRandomCheck:
                 # 1.3: a literal no TYPE can hold stays a literal spelling leaf, printed as written: now and then one is written
                 if: pick\value(10U) = 0U
                     form := 8U + pick\value(2U)
+                # 1.3: a spelling that names no number is one field, kept as its spelling and printed as written
+                if: pick\value(12U) = 0U
+                    form := 10U + pick\value(3U)
                 if: form = 0U
                     size_t: plain pick\value(10000U)
                     if: pick\value(8U) = 0U
@@ -863,6 +914,19 @@ ParserRandomCheck:
                     if: over_suffix != 0U
                         text_str\add("f")
                     dump_slice\add(over_at, text_used - over_at)
+                # 1.3: 08 names no octal number, 0x no hexadecimal one and 1e no floating one: each is one spelling field
+                if: form = 10U
+                    size_t: spell_08 text_used
+                    text_str\add("08")
+                    dump_slice\add(spell_08, text_used - spell_08)
+                if: form = 11U
+                    size_t: spell_0x text_used
+                    text_str\add("0x")
+                    dump_slice\add(spell_0x, text_used - spell_0x)
+                if: form = 12U
+                    size_t: spell_1e text_used
+                    text_str\add("1e")
+                    dump_slice\add(spell_1e, text_used - spell_1e)
                 if: form = 9U
                     # an integer beyond ulonglong: twenty-one to twenty-four digits and no suffix, its spelling printed as written
                     size_t: wide_at text_used
@@ -1576,21 +1640,14 @@ ParserRandomCheck:
                     text_str\add("x \"\"\"open")
                 if: which = 4U
                     text_str\add("x \"ab\ncd\"")
-                # 1.3 (ANSI C/C99 model): an octal integer has digits 0 to 7, a hexadecimal one needs digits, an exponent needs digits
-                if: which = 5U
-                    text_str\add("x 08")
-                if: which = 6U
-                    text_str\add("x 0x")
-                if: which = 7U
-                    text_str\add("x 1e")
                 # 2.6.1: a marker two or more levels below the deepest open level is refused: a level cannot be skipped
-                if: which = 8U
+                if: which = 5U
                     text_str\add("a\n. .")
                 # 2.5: a closing bracket without an opener is an error
-                if: which = 9U
+                if: which = 6U
                     text_str\add(")")
                 # 2.5: a different closing device cannot supply a missing bracket
-                if: which = 10U
+                if: which = 7U
                     text_str\add("(a]")
         ---
         # the grammar family (1 to 6) of a construct written into the current source, for the report of its mismatch

@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+# Check of the phase P2 graph reader (L1Graph, kernel/l1_graph.lm2) on the clean graph of a small L1 text: the cells and
+# their names, the test of a disabled cell, the active fields, the pointer depth and the head of two typed declarations
+# give what the former L1 writer read through P0. Each failed check returns its own code.
+L1GraphCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1GraphCheck\arena_root\read(arena "int: x 5\n@int: p 0\nA\n")
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_graph: PASS")
+        return: result
+    arena_root:
+        @KernelArena: arena
+        @char: source
+        return: int
+        read:
+            @lmx: text PrinterCheck\arena_text\made(arena source)
+            if: text = 0
+                return: 6
+            @lmx: root L1Graph\read\source(text)
+            if: root = 0
+                return: 17
+            if: L1Graph\slots\count(root) != 3U
+                return: 18
+            @@: first L1Graph\slot_at\address(root 0U)
+            @@: second L1Graph\slot_at\address(root 1U)
+            @@: third L1Graph\slot_at\address(root 2U)
+            if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena first) "x") = 0
+                return: 19
+            if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena second) "p") = 0
+                return: 20
+            @lmx: first_type L1Graph\declaration_type\record(arena first)
+            if: first_type = 0 || L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena first_type) "int") = 0
+                return: 21
+            @lmx: second_type L1Graph\declaration_type\record(arena second)
+            if: second_type = 0 || L1Graph\type_pointer_depth\steps(arena second_type) != 1U
+                return: 22
+            if: L1Graph\head_equals\same(arena Types\arena_type_to_ref_lmx\system_name(arena L1Graph\type_base\steps(arena second_type)) "int") = 0
+                return: 26
+            if: L1Graph\disabled\named(arena first) != 0 || L1Graph\disabled\named(arena second) != 0
+                return: 23
+            @@: none (cast: (@@) 0)
+            if: L1Graph\disabled\named(arena none) != 1
+                return: 27
+            if: L1Graph\first_active\index(arena root 0U) != 0U
+                return: 24
+            if: L1Graph\last_active\plus_one(arena root) != 3U
+                return: 25
+            return: 0
+    ---

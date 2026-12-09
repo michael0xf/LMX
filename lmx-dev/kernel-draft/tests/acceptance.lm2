@@ -52,4 +52,6 @@ DraftAcceptance:
             return: RunningCheck\expired()
         if: Memory\left_right\compare(selected "c_call_one_actual") = 0
             return: CDoorProbe\run()
+        if: Memory\left_right\compare(selected "l1_graph") = 0
+            return: L1GraphCheck\run()
         return: 251

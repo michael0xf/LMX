@@ -65,6 +65,7 @@ CASES = {
     "executor_mail": "ExecutorMailCheck\\run",
     "deadline_expiry": "RunningCheck\\expired",
     "c_call_one_actual": "CDoorProbe\\run",
+    "l1_graph": "L1GraphCheck\\run",
 }
 
 # Exit status a case must end with, by the target OS; a case not listed ends normally with 0.  abort() is SIGABRT on

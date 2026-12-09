@@ -1,0 +1,153 @@
+# The reader of the L1 text's clean graph for phase P2 of stage 3. The former L1 writer reached its nodes through P0
+# (c.LmP0Node, c.LmP0Field); here the nodes are the cells of the clean graph that sys\fromLmx reads. A cell is the
+# address of an element of a Structure's storage; its record is a {type value}; its name comes from the name rows
+# (Names\arena_slot\lookup). A name that begins with # marks a disabled Structure, which the translator ignores
+# (html/LMX_grammar.en.md#comments, "2.7 Comments and disabled source"). A head written @type is a pointer: its depth is
+# the number of leading @ signs, and the type is the rest. The graph keeps no spacing and no spelling of a string, so the
+# former tests of adjacent spans and of raw or block strings have no counterpart here: a string is its value.
+L1Graph:
+    read:
+        @lmx: text
+        return: @lmx
+        source:
+            return: sys\fromLmx(text)
+    ---
+    cell_name:
+        @KernelArena: arena
+        @@: cell
+        return: @lmx
+        lookup:
+            return: Names\arena_slot\lookup(arena cell)
+    ---
+    # 1 for an absent cell and for a cell whose name begins with #; the translator ignores both
+    disabled:
+        @KernelArena: arena
+        @@: cell
+        return: int
+        named:
+            if: cell = 0
+                return: 1
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            if: length(name) = 0U
+                return: 0
+            @char: bytes (cast: (@char) name\storage)
+            return: bytes[0] = '#'
+    ---
+    slots:
+        @lmx: structure
+        return: size_t
+        count:
+            if: structure = 0
+                return: 0U
+            return: length(structure)
+    ---
+    slot_at:
+        @lmx: structure
+        size_t: index
+        return: @@
+        address:
+            @@: cells (cast: (@@) structure\storage)
+            return: cells + index
+    ---
+    # the index of the first cell from `from` that is not disabled, or the count of cells when none is
+    first_active:
+        @KernelArena: arena
+        @lmx: structure
+        size_t: from
+        return: size_t
+        index:
+            size_t: count L1Graph\slots\count(structure)
+            size_t: i from
+            while: i < count && L1Graph\disabled\named(arena L1Graph\slot_at\address(structure i)) != 0
+                i := i + 1U
+            return: i
+    ---
+    # one more than the index of the last cell that is not disabled, or 0 when none is
+    last_active:
+        @KernelArena: arena
+        @lmx: structure
+        return: size_t
+        plus_one:
+            size_t: count L1Graph\slots\count(structure)
+            size_t: last 0U
+            size_t: i 0U
+            while: i < count
+                if: L1Graph\disabled\named(arena L1Graph\slot_at\address(structure i)) = 0
+                    last := i + 1U
+                ---
+                i := i + 1U
+            return: last
+    ---
+    # the number of leading @ signs of a head text; 0 for a head that is not a text
+    pointer_depth:
+        @KernelArena: arena
+        @lmx: head
+        return: size_t
+        leading:
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0U
+            @char: bytes (cast: (@char) head\storage)
+            size_t: count length(head)
+            size_t: depth 0U
+            while: depth < count && bytes[depth] = '@'
+                depth := depth + 1U
+            return: depth
+    ---
+    head_equals:
+        @KernelArena: arena
+        @lmx: head
+        @char: word
+        return: int
+        same:
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            size_t: count Memory\text\measure(word)
+            return: length(head) = count && Memory\left_right_count\compare(head\storage word count) = 0
+    ---
+    # the TYPE of a typed record (a declaration such as int: x 5), or 0 for a cell that holds a Structure, a text or a
+    # literal spelling; the writer spells the type (a pointer is its @ and its target, a primitive its system name)
+    declaration_type:
+        @KernelArena: arena
+        @@: cell
+        return: @lmx
+        record:
+            if: cell = 0 || \cell = 0
+                return: 0
+            @lmx: value \cell
+            @lmx: type Records\value\type_of((cast: (@byte) value))
+            if: Types\arena_to_ref_lmx\structure(arena) = type || Types\arena_to_ref_lmx\characters(arena) = type || Types\arena_to_ref_lmx\literal_spelling(arena) = type
+                return: 0
+            return: type
+    ---
+    # the number of pointer steps of a TYPE: 1 for @int, 0 for int
+    type_pointer_depth:
+        @KernelArena: arena
+        @lmx: type
+        return: size_t
+        steps:
+            size_t: depth 0U
+            @lmx: current type
+            while: current != 0
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    return: depth
+                depth := depth + 1U
+                current := (cast: (@lmx) \fields\target)
+            return: depth
+    ---
+    # the TYPE under the pointer steps of a TYPE: int for @int
+    type_base:
+        @KernelArena: arena
+        @lmx: type
+        return: @lmx
+        steps:
+            @lmx: current type
+            while: current != 0
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                if: fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    return: current
+                current := (cast: (@lmx) \fields\target)
+            return: current
+    ---

@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 177, partial 35, not covered 68, not a parser rule 8.
+Totals over 288 rule rows: covered 190, partial 36, not covered 54, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -175,7 +175,7 @@ Totals over 288 rule rows: covered 177, partial 35, not covered 68, not a parser
 | 2.5.8 | 2.5 | (): value has the distinct head () and a body containing value; []: value has a symbolic head. | 10 | - | not covered |
 | 2.5.9 | 2.5 | A nonempty bounded group can be a complete head before a colon, as in (Model): p. | 10 | - | not covered |
 | 2.5.10 | 2.5 | A closing bracket without an opener is an error. | 8 | which 6 | covered (refusal) |
-| 2.5.11 | 2.5 | A bracket inside Mix cannot close an outer pair: x: a {)} b is invalid. | 8 | - | not covered |
+| 2.5.11 | 2.5 | A bracket inside Mix cannot close an outer pair: x: a {)} b is invalid. | 8 | 8 (which 8: a bracket inside Mix closes no outer pair) | covered |
 | 2.5.12 | 2.5 | Protected literal and raw-comment contents do not supply structural brackets. | 3, 4, 9 | quotes with brackets; template 2 | covered |
 | 2.5.13 | 2.5 | The blank-line rule applies inside a bounded form and reports a missing internal closer. | 9 | - | not covered |
 | 2.5.14 | 2.5 | A square region can stand alone, precede a head or follow another item. | 8, 9 | alone; after a word | partial (a square as a head before a colon is not generated) |
@@ -261,29 +261,29 @@ Totals over 288 rule rows: covered 177, partial 35, not covered 68, not a parser
 | 2.8.1.4 | 2.8.1 | Each {...} form is parsed as a separate document. | 9 | template 3 | covered |
 | 2.8.1.5 | 2.8.1 | In {end: blue}, the parser retains a Frame headed by end with the field blue. | 9 | template 3 | covered |
 | 2.8.1.6 | 2.8.1 | The Mix handler reads the document as a mark that closes the latest active range. | - | - | not a parser rule |
-| 2.8.1.7 | 2.8.1 | Example: item: {color: red} value. | 9 | inline mark, head end | partial (head color is not generated) |
-| 2.8.1.8 | 2.8.1 | Example: item: value {color: red}, a trailing mark. | 9 | - | partial (no trailing mark) |
-| 2.8.1.9 | 2.8.1 | Example: {color: red}    item: value, a leading mark. | 9 | - | not covered |
-| 2.8.1.10 | 2.8.1 | Inline and trailing marks belong to the current field sequence. | 9 | inline | partial (no trailing mark) |
-| 2.8.1.11 | 2.8.1 | A leading mark is placed before the ordinary item at that item's level. | 9 | - | not covered |
+| 2.8.1.7 | 2.8.1 | Example: item: {color: red} value. | 9 | 9 (template 3, variant 2: inline mark with head color) | covered |
+| 2.8.1.8 | 2.8.1 | Example: item: value {color: red}, a trailing mark. | 9 | 9 (template 3, variant 3: trailing mark) | covered |
+| 2.8.1.9 | 2.8.1 | Example: {color: red}    item: value, a leading mark. | 9 | 9 (template 3, variant 4: leading mark) | covered |
+| 2.8.1.10 | 2.8.1 | Inline and trailing marks belong to the current field sequence. | 9 | 9 (template 3, variants 1-3: inline and trailing marks) | covered |
+| 2.8.1.11 | 2.8.1 | A leading mark is placed before the ordinary item at that item's level. | 9 | 9 (template 3, variant 4: leading mark before the item) | covered |
 | 2.8.1.12 | 2.8.1 | In relaxed notation the prefix width may occupy part of the indentation; in dotted notation the dots determine the level. | 9 | - | not covered |
-| 2.8.1.13 | 2.8.1 | Marks on separate, unindented lines belong to the next ordinary item. | 9 | - | not covered |
-| 2.8.1.14 | 2.8.1 | If a blank line or the document end comes first, they remain in the current block. | 9 | - | not covered |
-| 2.8.1.15 | 2.8.1 | Indented standalone Mix lines follow the ordinary levels. | 9 | - | not covered |
-| 2.8.1.16 | 2.8.1 | A grammar error inside Mix outside a string makes the source invalid. | 8 | - | not covered |
-| 2.8.1.17 | 2.8.1 | A bracket inside Mix cannot close an outer bracket; internal line endings do not change outer nesting. | 8 | - | not covered |
+| 2.8.1.13 | 2.8.1 | Marks on separate, unindented lines belong to the next ordinary item. | 9 | 9 (template 3, variant 5: standalone mark line before the item) | covered |
+| 2.8.1.14 | 2.8.1 | If a blank line or the document end comes first, they remain in the current block. | 9 | 9 (template 3, variant 6: the document end) | partial (the document end is covered; a blank line before the mark is not generated) |
+| 2.8.1.15 | 2.8.1 | Indented standalone Mix lines follow the ordinary levels. | 9 | 9 (template 3, variant 7: indented standalone line) | covered |
+| 2.8.1.16 | 2.8.1 | A grammar error inside Mix outside a string makes the source invalid. | 8 | 8 (which 9: an unclosed bracket inside a mark) | covered (refusal) |
+| 2.8.1.17 | 2.8.1 | A bracket inside Mix cannot close an outer bracket; internal line endings do not change outer nesting. | 8 | 8 (which 8: a bracket closes no outer pair) | partial (internal line endings inside a mark are not generated) |
 | 2.8.1.18 | 2.8.1 | A blank line closes blocks to the local Mix root while retaining the Mix wrapper and the outer form. | 9 | - | not covered |
 | 2.8.1.19 | 2.8.1 | A } inside a literal remains text. | 4 | quotes with braces | covered |
-| 2.8.2.1 | 2.8.2 | {color: red} opens a mark with head color and value red. | 9 | - | not covered |
-| 2.8.2.2 | 2.8.2 | {end: red} closes the latest active mark with value red, regardless of its head; {end} closes the latest explicit mark. | 9 | - | not covered |
-| 2.8.2.3 | 2.8.2 | Example of intersecting intervals: {color: red}, {color: green}, text, {end: red}, {end: green}. | 9 | - | not covered |
-| 2.8.2.4 | 2.8.2 | Marks with the same value close latest-first; all intervals are retained in the markup. | 9 | - | not covered |
-| 2.8.2.5 | 2.8.2 | The braces bound the source of one mark; the opening and closing marks set the range's boundaries. | 9 | - | not covered |
+| 2.8.2.1 | 2.8.2 | {color: red} opens a mark with head color and value red. | 9 | 9 (template 3, variant 2: a mark is a document of its own) | covered |
+| 2.8.2.2 | 2.8.2 | {end: red} closes the latest active mark with value red, regardless of its head; {end} closes the latest explicit mark. | 9 | 9 (template 3, variants 5 and 6: {end} and {end: blue} as structure) | covered (structure; the closing is semantic) |
+| 2.8.2.3 | 2.8.2 | Example of intersecting intervals: {color: red}, {color: green}, text, {end: red}, {end: green}. | 9 | 9 (template 3: each mark is structure) | partial (each mark is a structure; the intersection is semantic) |
+| 2.8.2.4 | 2.8.2 | Marks with the same value close latest-first; all intervals are retained in the markup. | 9 | 9 (template 3: the marks are retained as structure) | partial (the retention is structural; the latest-first closing is semantic) |
+| 2.8.2.5 | 2.8.2 | The braces bound the source of one mark; the opening and closing marks set the range's boundaries. | 9 | 9 (template 3: each brace pair is one document) | covered |
 | 2.8.3.1 | 2.8.3 | Mix marks inside a string belong to that string and remain in its text. | 4 | quotes with braces | covered |
 | 2.8.3.2 | 2.8.3 | Positions are counted in characters: 🙂 occupies one position. | 4 | - | not covered |
 | 2.8.3.3 | 2.8.3 | A malformed candidate inside a string is ignored as a mark without invalidating the string. | 4 | quotes with {)} | covered |
 | 2.8.3.4 | 2.8.3 | The string keeps one Mix tree for {mix}; its marks do not join the outer active chain. | 4, 9 | - | not covered |
-| 2.8.3.5 | 2.8.3 | Source-level Mix outside strings keeps the ordinary error rules. | 8 | - | not covered |
+| 2.8.3.5 | 2.8.3 | Source-level Mix outside strings keeps the ordinary error rules. | 8 | 8 (which 9: a grammar error inside a mark outside a string) | covered (refusal) |
 
 ## 7. Structural grammar reference
 

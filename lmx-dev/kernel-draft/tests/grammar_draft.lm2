@@ -1,0 +1,261 @@
+include: "<stddef.h>"
+
+# The form gate of Grammar (design/stage-3-translator/G-SUBPARSER.md, G6): each module of the draft, which the check names in
+# LMX_KERNEL_TEST_MODULES, is built as a graph, and each Frame of it is read as the CODE of a method, with the Structure it
+# stands in as its DATA, but for the Frames of the keywords, which are read with their method. Not one may be refused or lack
+# its markup, and each node of the markup has a role of the vocabulary, the contract with the stages after Grammar. The
+# number of the nodes of each role is printed.
+GrammarDraftCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        @char: modules Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+        if: root = 0 || modules = 0
+            return: 1
+        @char: roles "data code declaration declared value alias result member os branch block call frame if else while until return end break continue expression path composite group square index name operator literal spelling depth"
+        size_t: size 1U
+        size_t: i 0U
+        while: roles[i] != 0
+            if: roles[i] = ' '
+                size := size + 1U
+            i := i + 1U
+        @size_t: counts (cast: (@size_t) Memory\count_size\allocate(size sizeof(size_t)))
+        if: counts = 0
+            return: 2
+        size_t: at 0U
+        size_t: files 0U
+        size_t: problems 0U
+        while: modules[at] != 0
+            size_t: end at
+            while: modules[end] != 0 && modules[end] != ';'
+                end := end + 1U
+            @char: path (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+            if: path = 0
+                return: 2
+            Memory\destination_source_count\copy(path modules + at end - at)
+            problems := problems + GrammarDraftCheck\root_path_roles_counts\module(root path roles counts)
+            Memory\address\free(path)
+            files := files + 1U
+            at := end
+            if: modules[at] = ';'
+                at := at + 1U
+        GrammarDraftCheck\roles_counts\print(roles counts)
+        Memory\address\free(counts)
+        if: problems != 0U
+            Platform\text_code\line("problems:" (cast: (int) problems))
+            return: 3
+        if: files < 8U
+            return: 4
+        Platform\text_code\line("kernel grammar_draft: PASS, modules" (cast: (int) files))
+        return: 0
+    ---
+    roles_role:
+        @char: roles
+        @lmx: role
+        return: size_t
+        # the number of a role in the vocabulary, (size_t) -1 where it is not there
+        index:
+            if: role = 0
+                return: (cast: (size_t) -1)
+            size_t: at 0U
+            size_t: number 0U
+            while: roles[at] != 0
+                size_t: end at
+                while: roles[end] != 0 && roles[end] != ' '
+                    end := end + 1U
+                if: end - at = length(role) && Memory\left_right_count\compare(roles + at role\storage end - at) = 0
+                    return: number
+                number := number + 1U
+                at := end
+                if: roles[at] = ' '
+                    at := at + 1U
+            return: (cast: (size_t) -1)
+    ---
+    roles_counts:
+        @char: roles
+        @size_t: counts
+        # a line for each role of the vocabulary that has nodes: the role and how many
+        print:
+            size_t: at 0U
+            size_t: number 0U
+            while: roles[at] != 0
+                size_t: end at
+                while: roles[end] != 0 && roles[end] != ' '
+                    end := end + 1U
+                if: counts[number] != 0U
+                    @char: word (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+                    if: word != 0
+                        Memory\destination_source_count\copy(word roles + at end - at)
+                        Platform\text_code\line(word (cast: (int) counts[number]))
+                        Memory\address\free(word)
+                number := number + 1U
+                at := end
+                if: roles[at] = ' '
+                    at := at + 1U
+    ---
+    root_path_roles_counts:
+        @char: root
+        @char: path
+        @char: roles
+        @size_t: counts
+        return: size_t
+        # the problems of one module: it is read, built as a graph, and each Frame of it is read as a method
+        module:
+            size_t: count 0U
+            @char: source TestFile\root_path_out_count\read(root path @count)
+            if: source = 0
+                Platform\text\line("unreadable:")
+                Platform\text\line(path)
+                return: 1U
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 1U
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            size_t: problems 0U
+            if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                Platform\text\line("not built:")
+                Platform\text\line(path)
+                problems := 1U
+            else:
+                problems := GrammarDraftCheck\arena_root_path_roles_counts\frames(arena document\root path roles counts)
+            if: document != 0
+                Parser\document\close(document)
+            Arena\arena\release(arena)
+            Memory\address\free(source)
+            return: problems
+    ---
+    arena_root_path_roles_counts:
+        @KernelArena: arena
+        @lmx: root
+        @char: path
+        @char: roles
+        @size_t: counts
+        return: size_t
+        # the problems of the Frames of a module, depth first
+        frames:
+            size_t: problems 0U
+            size_t: room 16U
+            @GrammarFrame: stack (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
+            @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+            if: stack = 0 || refusal = 0
+                return: 1U
+            stack\parent := root
+            size_t: depth 0U
+            while: 1
+                @GrammarFrame: top stack + depth
+                @lmx: here top\parent
+                if: top\next >= length(here)
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                size_t: index top\next
+                top\next := index + 1U
+                @@: slots (cast: (@@) here\storage)
+                if: Records\value\type_of((cast: (@byte) slots[index])) != Types\arena_to_ref_lmx\structure(arena)
+                    continue
+                @lmx: body (cast: (@lmx) slots[index])
+                if: Printer\arena_place\field(arena slots + index) = Printer\field\frame
+                    @lmx: head Names\arena_slot\lookup(arena slots + index)
+                    # the body of a keyword is read with its method
+                    if: Grammar\arena_name_to_char\keyword(arena head) != 0
+                        continue
+                    refusal\rule := 0
+                    @lmx: markup Grammar\arena_data_code_refusal\markup(arena here body refusal)
+                    if: markup != 0
+                        problems := problems + GrammarDraftCheck\arena_markup_roles_counts\census(arena markup roles counts)
+                    else:
+                        problems := problems + 1U
+                        GrammarDraftCheck\arena_head_path_refusal\say(arena head path refusal)
+                if: depth + 1U = room
+                    room := 2U * room
+                    @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
+                    if: grown = 0
+                        problems := problems + 1U
+                        break
+                    Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(GrammarFrame))
+                    Memory\address\free(stack)
+                    stack := grown
+                depth := depth + 1U
+                @GrammarFrame: pushed stack + depth
+                pushed\parent := body
+                pushed\next := 0U
+            Memory\address\free(stack)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            return: problems
+    ---
+    arena_head_path_refusal:
+        @KernelArena: arena
+        @lmx: head
+        @char: path
+        @GrammarRefusal: refusal
+        # what a Frame that was not read says: its module, its head, and the line of its refusal where it was refused
+        say:
+            Platform\text\line(path)
+            @char: name (cast: (@char) Memory\count_size\allocate(length(head) + 1U 1U))
+            if: name != 0
+                Memory\destination_source_count\copy(name head\storage length(head))
+                Platform\text\line(name)
+                Memory\address\free(name)
+            @char: written (cast: (@char) Memory\count_size\allocate(4096U 1U))
+            if: written != 0
+                if: refusal\rule != 0
+                    GrammarCheck\refusal_written\line(refusal written)
+                else:
+                    Platform\text\line("no markup")
+                    written[0] := 0
+                Platform\text\line(written)
+                Memory\address\free(written)
+            Memory\address\free(refusal\path)
+            refusal\path := 0
+            refusal\count := 0U
+    ---
+    arena_markup_roles_counts:
+        @KernelArena: arena
+        @lmx: markup
+        @char: roles
+        @size_t: counts
+        return: size_t
+        # the nodes of a markup by role, into counts; the number of those whose role is not in the vocabulary
+        census:
+            size_t: unknown 0U
+            size_t: room 16U
+            @GrammarFrame: stack (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
+            if: stack = 0
+                return: 1U
+            stack\parent := markup
+            size_t: depth 0U
+            while: 1
+                @GrammarFrame: top stack + depth
+                @lmx: here top\parent
+                if: top\next + 2U >= length(here)
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                size_t: index top\next
+                top\next := index + 1U
+                @@: slot (cast: (@@) here\storage) + (index + 2U)
+                @lmx: part (cast: (@lmx) \slot)
+                size_t: number GrammarDraftCheck\roles_role\index(roles Names\arena_slot\lookup(arena slot))
+                if: number = (cast: (size_t) -1)
+                    unknown := unknown + 1U
+                else:
+                    counts[number] := counts[number] + 1U
+                if: length(part) > 2U
+                    if: depth + 1U = room
+                        room := 2U * room
+                        @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
+                        if: grown = 0
+                            unknown := unknown + 1U
+                            break
+                        Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(GrammarFrame))
+                        Memory\address\free(stack)
+                        stack := grown
+                    depth := depth + 1U
+                    @GrammarFrame: pushed stack + depth
+                    pushed\parent := part
+                    pushed\next := 0U
+            Memory\address\free(stack)
+            return: unknown

@@ -825,7 +825,8 @@ Grammar:
                 return: "S1"
             return: 0
         # the rule a word breaks by its dots, 0 where it breaks none: `c.` and `py.` with a tail are the words of a door, with
-        # no tail D036, and any other word with a dot D049; an exact name keeps its dots, and a trailing [ is a glued square
+        # no tail D036, and any other word with a dot D049; an exact name keeps its dots, a pointer series @ before a word and
+        # a trailing [ glued to it are no part of it
         dotted:
             if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
                 return: 0
@@ -833,19 +834,22 @@ Grammar:
             size_t: size length(name)
             if: text[size - 1U] = '['
                 size := size - 1U
-            size_t: dot 0U
+            size_t: from 0U
+            while: from < size && text[from] = '@'
+                from := from + 1U
+            size_t: dot from
             while: dot < size && text[dot] != '.'
                 dot := dot + 1U
-            if: dot = size || text[0] = '`'
+            if: dot = size || text[from] = '`'
                 return: 0
             size_t: door 0U
-            if: size >= 2U && text[0] = 'c' && text[1] = '.'
+            if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
                 door := 2U
-            if: size >= 3U && text[0] = 'p' && text[1] = 'y' && text[2] = '.'
+            if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
                 door := 3U
             if: door = 0U
                 return: "D049"
-            if: size = door
+            if: size - from = door
                 return: "D036"
             return: 0
     ---

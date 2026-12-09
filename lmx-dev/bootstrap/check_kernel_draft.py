@@ -53,6 +53,7 @@ CASES = {
     "printer": "PrinterCheck\\run",
     "parser_random": "ParserRandomCheck\\run",
     "grammar": "GrammarCheck\\run",
+    "grammar_draft": "GrammarDraftCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",
@@ -84,6 +85,13 @@ LEAK_CHECKED = ("thread",)
 ACCEPTANCE_SOURCE = "lmx-dev/kernel-draft/tests/acceptance.lm2"
 ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
+
+
+def draft_modules() -> str:
+    """The LMX modules of the draft, kernel and tests, as paths from the root, joined by semicolons (the form gate reads them)."""
+    draft = ROOT / "lmx-dev" / "kernel-draft"
+    return ";".join(item.relative_to(ROOT).as_posix()
+                    for directory in ("kernel", "tests") for item in sorted((draft / directory).glob("*.lm2")))
 
 
 class MemoryStatus(ctypes.Structure):
@@ -398,6 +406,7 @@ def main(argv=None) -> int:
                 environment = dict(os.environ)
                 environment["LMX_KERNEL_TEST_CASE"] = name
                 environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
+                environment["LMX_KERNEL_TEST_MODULES"] = draft_modules()
                 if not args.no_sanitizers:
                     environment["ASAN_OPTIONS"] = "detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")
                     environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
@@ -413,7 +422,8 @@ def main(argv=None) -> int:
                                        "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
                                        "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
                 case["expectedExitCode"] = expected_exit
-                case["environment"] = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT)}
+                case["environment"] = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
+                                       "LMX_KERNEL_TEST_MODULES": draft_modules()}
                 with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
                     print(name + ": native execution", flush=True)
                     case["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,

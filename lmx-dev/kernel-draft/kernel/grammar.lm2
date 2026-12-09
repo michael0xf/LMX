@@ -665,8 +665,16 @@ Grammar:
                 return: 0
             @lmx: name Names\arena_slot\lookup(arena place)
             return: Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && \(cast: (@char) name\storage) = '#'
-        # a Frame that declares: a modifier, which holds declarations, or a TYPE whose body starts with the name it declares; a
-        # Structure named by a TYPE word, as a group of that kind of values is, starts with a field
+        # a Frame whose body starts with a name: a declaration of it, when its head writes a TYPE; a Structure named by a TYPE
+        # word, as a group of that kind of values is, starts with a field
+        opened:
+            if: Printer\arena_place\field(arena place) != Printer\field\frame
+                return: 0
+            @lmx: body (cast: (@lmx) \place)
+            size_t: name Grammar\arena_list_from_past_to_size_t\start(arena body 0U length(body))
+            return: name < length(body) && Printer\arena_place\field(arena (cast: (@@) body\storage) + name) = Printer\field\atom
+        # a Frame that declares by its head: a modifier, which holds declarations, or a TYPE the body of which starts with the
+        # name it declares
         declaring:
             if: Printer\arena_place\field(arena place) != Printer\field\frame
                 return: 0
@@ -675,9 +683,7 @@ Grammar:
                 return: 0
             if: Grammar\arena_name\modifier(arena head) != 0
                 return: 1
-            @lmx: body (cast: (@lmx) \place)
-            size_t: name Grammar\arena_list_from_past_to_size_t\start(arena body 0U length(body))
-            return: name < length(body) && Printer\arena_place\field(arena (cast: (@@) body\storage) + name) = Printer\field\atom
+            return: opened()
         # the sign \ alone, which joins the steps of a path
         backslash:
             return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0

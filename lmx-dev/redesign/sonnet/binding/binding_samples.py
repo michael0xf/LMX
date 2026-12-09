@@ -281,6 +281,23 @@ member run: -> structure 0 3
 name p -> variable input 0 0
 name q -> variable input 0 1
 """),
+    # a door word whose tail is a record of a layout is a TYPE, and writes one before the name it declares
+    "door_type": ("""layout:
+    timespec:
+        foreign: "<time.h>"
+        long: tv_sec
+probe:
+    return: int
+    run:
+        c.timespec: spec sys\\c\\zero(c.timespec)
+        spec\\tv_sec := 1
+        return: 0
+""", """member run: -> structure 1 1
+name spec -> variable local 1 1 0
+name sys -> system
+name c.timespec -> type 0 0
+name spec -> variable local 1 1 0
+"""),
     # the label of an actual and a step of a path are no references
     "label": ("""probe:
     int: p 1

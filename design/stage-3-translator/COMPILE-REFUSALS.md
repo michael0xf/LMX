@@ -126,7 +126,7 @@ These records changed to trees, but the reason is a parser rule or an author's d
 | D049 | unexpected dot before a designator; write .(expression)op for depth | compile-time (DIAGNOSTICS) | 341 to 349, 350, 351, 353 to 357, 360 to 366, 453, 470 moved; 358, 359 not moved (number rule) |
 | D050 | depth decorator without an operation designator | compile-time; the parser never refuses `.(E)` (Opus, 8 Dec) | 268, 425 not moved; Opus, 8 Dec: there is no conflict. The authority of 268 is about the parser, which never refuses `.(E)` (grammar 5.6). Whether the compile-time semantics refuses a depth field that attaches to nothing is a separate question; D050 stays a compile-time refusal. |
 | D056 | conditional question without its colon before the separator | compile-time | no record yet; stage 3 writes the test |
-| D066 | unexpected character in field list | stays with the parser: the data grammar cannot read the character (Opus rule) | 167, 415 are trees by rule A, not by this rule |
+| D066 | unexpected character in field list | stays with the parser: the data grammar cannot read the character (Opus rule) | 167, 415 are trees by rule A, not by this rule; no source reaches it since 9 Dec (`==` was the last), and the guard stays as the piece reader's progress guard |
 | D109 | empty conditional else-arm | compile-time | 278 (same text as D112) |
 | D110 | conditional question without a condition | compile-time | no record yet; stage 3 writes the test |
 | D111 | empty conditional then-arm | compile-time | 271 |

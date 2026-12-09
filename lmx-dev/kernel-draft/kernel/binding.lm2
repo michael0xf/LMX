@@ -97,6 +97,8 @@ Binding:
             walk\frames\next := 0U
             walk\frames\owner := owner
             walk\frames\class := 0
+            walk\frames\slot := 0
+            walk\frames\placed := 0
             while: 1
                 @BindingFrame: top walk\frames + walk\depth
                 @lmx: here top\parent
@@ -110,8 +112,10 @@ Binding:
                 @@: slot (cast: (@@) here\storage) + (index + Grammar\header\parts)
                 @lmx: child (cast: (@lmx) \slot)
                 @lmx: role Names\arena_slot\lookup(arena slot)
-                int: exempt Binding\arena_frame_entry_at_to_int\exempt(arena top here index)
-                int: outcome Binding\walk_role_part_container_exempt\step(walk role child top\owner exempt)
+                int: how Binding\walk_frame_entry_at_to_int\reading(walk top here index)
+                walk\opener := top\slot
+                walk\placed := top\placed
+                int: outcome Binding\walk_role_part_container_how\step(walk role child top\owner how)
                 if: outcome != 0
                     return: outcome
                 if: length(child) > Grammar\header\parts
@@ -129,43 +133,59 @@ Binding:
                     pushed\next := 0U
                     pushed\owner := Binding\arena_entry_container_to_lmx\parts(arena child top\owner)
                     pushed\class := Binding\arena_role_to_int\class(arena role)
+                    pushed\slot := 0
+                    pushed\placed := 0
                     # a group among the actuals of a call is one of them: a comma ends an expression, and keeps none in the graph
-                    if: pushed\class = 0 && top\class = 3 && Printer\arena_name_word\equals(arena role "group") != 0
+                    if: pushed\class = 0 && (top\class = 3 || top\class = 5) && Printer\arena_name_word\equals(arena role "group") != 0
                         pushed\class := 4
+                    if: pushed\class = 3
+                        @@: slots (cast: (@@) child\storage)
+                        @@: opener (cast: (@@) \(cast: (@@) slots[0]))
+                        if: Binding\walk_place_to_int\typed(walk opener) != 0
+                            pushed\class := 5
+                            pushed\slot := opener
+                            pushed\placed := top\owner
                     walk\depth := walk\depth + 1U
             return: 0
     ---
-    arena_frame_entry_at_to_int:
-        @KernelArena: arena
+    walk_frame_entry_at_to_int:
+        @BindingWalk: walk
         @BindingFrame: frame
         @lmx: entry
         size_t: at
         return: int
-        # whether the part at at of the node entry, open in frame, is no reference: a step of a path after its head, a part of
-        # a word written with a prefix, or the label of an actual, the name before :=
-        exempt:
+        # how the part at at of the node entry, open in frame, is read: 0 as a reference, 1 as none (a step of a path, a part of
+        # a word written with a prefix, the label of an actual), 2 as the name a call whose head is a TYPE declares
+        reading:
+            @KernelArena: arena walk\arena
             if: frame\class = 2
                 return: 1
             if: frame\class = 1
                 return: (cast: (int) (at != 0U))
-            if: frame\class = 3 || (frame\class = 4 && at = 0U)
-                return: Binding\arena_entry_at_to_int\assigns(arena entry at + 1U)
+            if: frame\class = 5 && at = 0U
+                return: 2
+            if: frame\class = 4 && at != 0U
+                return: 0
+            if: frame\class != 0 && Binding\arena_entry_at_to_int\assigns(arena entry at + 1U) != 0
+                return: 1
             return: 0
     ---
-    walk_role_part_container_exempt:
+    walk_role_part_container_how:
         @BindingWalk: walk
         @lmx: role
         @lmx: part
         @lmx: container
-        int: exempt
+        int: how
         return: int
         # what a node of the markup binds: a word that is a reference, a declaration, a Structure or a TYPE it declares; 0, or the
         # outcome of a refusal
         step:
             @KernelArena: arena walk\arena
             if: Printer\arena_name_word\equals(arena role "name") != 0
-                if: exempt != 0
+                if: how = 1
                     return: 0
+                if: how = 2
+                    return: Binding\walk_part_container_first_to_int\declare(walk part walk\placed walk\opener)
                 return: Binding\walk_part_container_to_int\resolve(walk part container)
             if: Printer\arena_name_word\equals(arena role "declaration") != 0
                 return: Binding\walk_part_container_to_int\declaration(walk part container)
@@ -202,20 +222,29 @@ Binding:
             if: Binding\walk_part_to_int\bound(walk part) = 0
                 return: -1
             return: 0
-        # a declaration: bound to itself, or refused (B4) where its name is declared before at the same level
+        # a declaration, on the field its node stands on
         declaration:
-            @KernelArena: arena walk\arena
             @@: slots (cast: (@@) part\storage)
-            @@: first (cast: (@@) \(cast: (@@) slots[0]))
-            int: declares Binding\arena_place_coded_to_int\declares(arena first walk\coded)
-            if: declares != 1
+            return: Binding\walk_part_container_first_to_int\declare(walk part container (cast: (@@) \(cast: (@@) slots[0])))
+    ---
+    walk_part_container_first_to_int:
+        @BindingWalk: walk
+        @lmx: part
+        @lmx: container
+        @@: first
+        return: int
+        # the declaration of the field at first of container, bound to part: to the field itself, or refused (B4) where the level
+        # declares its name before; 0 where the field declares no variable
+        declare:
+            @KernelArena: arena walk\arena
+            if: Binding\walk_place_coded_to_int\declares(walk first walk\coded) != 1
                 return: 0
-            @lmx: word Binding\arena_place_to_lmx\declared(arena first)
+            @lmx: word Binding\walk_place_to_lmx\declared(walk first)
             if: word = 0
                 return: 0
             size_t: at (cast: (size_t) (first - (cast: (@@) container\storage)))
-            @@: earlier Binding\arena_level_limit_word_coded\find(arena container at word walk\coded)
-            if: earlier != 0 && Binding\arena_place_coded_to_int\declares(arena earlier walk\coded) = 1
+            @@: earlier Binding\walk_level_limit_word_coded\find(walk container at word walk\coded)
+            if: earlier != 0 && Binding\walk_place_coded_to_int\declares(walk earlier walk\coded) = 1
                 walk\refusal\rule := "B4"
                 walk\refusal\slot := first
                 return: 1
@@ -259,7 +288,11 @@ Binding:
                 walk\kind := Binding\denotes\system
                 return: 1
             if: Grammar\arena_name\door(arena word) != 0
-                walk\kind := Binding\denotes\door
+                # a door names a TYPE where its tail is a record of a layout, as c.timespec does
+                walk\slot := Binding\walk_name\door(walk word)
+                walk\kind := Binding\denotes\type
+                if: walk\slot = 0
+                    walk\kind := Binding\denotes\door
                 return: 1
             return: 0
     ---
@@ -283,7 +316,7 @@ Binding:
                 size_t: limit level\at
                 if: level\coded = 0 && walk\coded != 0
                     limit := length(level\structure)
-                @@: slot Binding\arena_level_limit_word_coded\find(arena level\structure limit tail level\coded)
+                @@: slot Binding\walk_level_limit_word_coded\find(walk level\structure limit tail level\coded)
                 if: slot != 0
                     Binding\walk_slot_level\found(walk slot level)
                     return: 1
@@ -296,26 +329,48 @@ Binding:
                 if: module != outer\structure
                     # the roots of the other modules hold Structures, found by their names
                     @@: slot Names\arena_structure_name_index\field(arena module tail 0U)
-                    if: slot != 0 && Binding\arena_place_coded_to_int\declares(arena slot 0) != 0
+                    if: slot != 0 && Binding\walk_place_coded_to_int\declares(walk slot 0) != 0
                         Binding\walk_slot_level\found(walk slot outer)
                         if: walk\kind = Binding\denotes\variable
                             walk\place := Binding\stands\module
                         return: 1
                 m := m + 1U
             # a record of a layout is a TYPE of the language
-            m := 0U
+            @@: record Binding\walk_name\record(walk tail)
+            if: record = 0
+                return: 0
+            walk\kind := Binding\denotes\type
+            walk\place := 0
+            walk\slot := record
+            return: 1
+    ---
+    walk_name:
+        @BindingWalk: walk
+        @lmx: name
+        return: @@
+        # the slot of the record of a layout that name is, looked for in the layout of each module; 0 where it is none
+        record:
+            @KernelArena: arena walk\arena
+            @@: modules (cast: (@@) walk\roots\storage)
+            size_t: m 0U
             while: m < length(walk\roots)
-                @lmx: module (cast: (@lmx) modules[m])
-                @@: registry Names\arena_structure_name_index\field(arena module walk\layout 0U)
+                @@: registry Names\arena_structure_name_index\field(arena (cast: (@lmx) modules[m]) walk\layout 0U)
                 if: registry != 0
-                    @@: slot Names\arena_structure_name_index\field(arena (cast: (@lmx) \registry) tail 0U)
+                    @@: slot Names\arena_structure_name_index\field(arena (cast: (@lmx) \registry) name 0U)
                     if: slot != 0
-                        walk\kind := Binding\denotes\type
-                        walk\place := 0
-                        walk\slot := slot
-                        return: 1
+                        return: slot
                 m := m + 1U
             return: 0
+        # the record of a layout that a door word names by its tail, `c.` or `py.` before it; 0 where it names none
+        door:
+            @KernelArena: arena walk\arena
+            size_t: from (cast: (size_t) Grammar\arena_name\door(arena name))
+            if: from = 0U || from >= length(name)
+                return: 0
+            @lmx: tail Names\arena_bytes_count\intern(arena (cast: (@char) name\storage) + from length(name) - from)
+            if: tail = 0
+                return: 0
+            return: Binding\walk_name\record(walk tail)
     ---
     walk_slot_level:
         @BindingWalk: walk
@@ -324,8 +379,7 @@ Binding:
         # what the slot a word was found at declares, into walk\kind, walk\place and walk\slot: a variable stands where its
         # level is, in the DATA of the method (input), in a Structure above it (group), at the root of a module, or in CODE
         found:
-            @KernelArena: arena walk\arena
-            int: declares Binding\arena_place_coded_to_int\declares(arena slot level\coded)
+            int: declares Binding\walk_place_coded_to_int\declares(walk slot level\coded)
             walk\slot := slot
             walk\place := 0
             walk\kind := Binding\denotes\structure
@@ -416,8 +470,8 @@ Binding:
                 return: 0
             return: 1
     ---
-    arena_level_limit_word_coded:
-        @KernelArena: arena
+    walk_level_limit_word_coded:
+        @BindingWalk: walk
         @lmx: level
         size_t: limit
         @lmx: word
@@ -426,6 +480,7 @@ Binding:
         # the slot of the first declaration of word among the first limit fields of level, those of the modifiers among
         # them; 0 where there is none. A Frame after a \ is a step of a path, which declares nothing
         find:
+            @KernelArena: arena walk\arena
             size_t: room 8U
             @GrammarFrame: stack (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
             if: stack = 0
@@ -449,7 +504,7 @@ Binding:
                 @@: slots (cast: (@@) here\storage)
                 if: index != 0U && Grammar\arena_place\backslash(arena slots + (index - 1U)) != 0
                     continue
-                int: declares Binding\arena_place_coded_to_int\declares(arena slots + index coded)
+                int: declares Binding\walk_place_coded_to_int\declares(walk slots + index coded)
                 if: declares = 4
                     if: depth + 1U = room
                         room := 2U * room
@@ -464,13 +519,13 @@ Binding:
                     pushed\parent := (cast: (@lmx) slots[index])
                     pushed\next := 0U
                     continue
-                if: declares != 0 && Binding\arena_place_to_lmx\declared(arena slots + index) = word
+                if: declares != 0 && Binding\walk_place_to_lmx\declared(walk slots + index) = word
                     found := slots + index
             Memory\address\free(stack)
             return: found
     ---
-    arena_place_coded_to_int:
-        @KernelArena: arena
+    walk_place_coded_to_int:
+        @BindingWalk: walk
         @@: place
         int: coded
         return: int
@@ -478,6 +533,7 @@ Binding:
         # writes a TYPE as a path), 2 a Structure (in DATA only: a Frame in CODE is a call), 3 a TYPE alias, 4 a modifier, whose
         # body declares, 0 nothing
         declares:
+            @KernelArena: arena walk\arena
             int: kind Printer\arena_place\field(arena place)
             if: kind = Printer\field\record
                 return: 1
@@ -495,19 +551,34 @@ Binding:
                 return: 0
             if: Grammar\arena_name\modifier(arena head) != 0
                 return: 4
-            if: Grammar\arena_place\declaring(arena place) != 0
+            if: Binding\walk_place_to_int\typed(walk place) != 0
                 return: 1
             if: coded != 0
                 return: 0
             return: 2
     ---
-    arena_place_to_lmx:
-        @KernelArena: arena
+    walk_place_to_int:
+        @BindingWalk: walk
+        @@: place
+        return: int
+        # whether the Frame at a slot declares the name its body starts with: its head writes a TYPE, a door word that names a
+        # record of a layout being one
+        typed:
+            @KernelArena: arena walk\arena
+            if: Grammar\arena_place\declaring(arena place) != 0
+                return: 1
+            if: Grammar\arena_place\opened(arena place) = 0
+                return: 0
+            return: (cast: (int) (Binding\walk_name\door(walk Names\arena_slot\lookup(arena place)) != 0))
+    ---
+    walk_place_to_lmx:
+        @BindingWalk: walk
         @@: place
         return: @lmx
         # the name the field at a slot declares: that of a record or of a member Structure, the first name in the body of a
         # TYPE head, the first of an alias, that of a line which writes a TYPE as a path; 0 where there is none
         declared:
+            @KernelArena: arena walk\arena
             int: kind Printer\arena_place\field(arena place)
             if: kind = Printer\field\record
                 return: Names\arena_slot\lookup(arena place)
@@ -519,9 +590,8 @@ Binding:
                     return: Names\arena_slot\lookup(arena (cast: (@@) body\storage) + first)
                 @lmx: frame (cast: (@lmx) (cast: (@@) body\storage)[stop - 1U])
                 return: Names\arena_slot\lookup(arena (cast: (@@) frame\storage) + Grammar\arena_list_from_past_to_size_t\start(arena frame 0U length(frame)))
-            @lmx: head Names\arena_slot\lookup(arena place)
-            if: Grammar\arena_place\declaring(arena place) = 0
-                return: head
+            if: Binding\walk_place_to_int\typed(walk place) = 0
+                return: Names\arena_slot\lookup(arena place)
             size_t: name Grammar\arena_list_from_past_to_size_t\start(arena body 0U length(body))
             if: name >= length(body)
                 return: 0
@@ -583,7 +653,7 @@ Binding:
         @lmx: role
         return: int
         # how the parts of a node of this role are read: 1 the steps of a path, 2 the parts of a word written with a prefix,
-        # 3 the actuals of a call, 4 those of a group among them, 0 as the references they are
+        # 3 the actuals of a call, 0 as the references they are
         class:
             if: Printer\arena_name_word\equals(arena role "path") != 0
                 return: 1

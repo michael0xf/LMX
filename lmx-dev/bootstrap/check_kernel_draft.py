@@ -55,6 +55,7 @@ CASES = {
     "grammar": "GrammarCheck\\run",
     "grammar_draft": "GrammarDraftCheck\\run",
     "binding": "BindingCheck\\run",
+    "binding_draft": "BindingDraftCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",

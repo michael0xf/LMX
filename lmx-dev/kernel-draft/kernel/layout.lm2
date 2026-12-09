@@ -666,12 +666,14 @@ layout:
         int: coded
     # a node of the markup the walk of Binding has open, its next part, the Structure its parts stand in, and how its parts
     # are read: 1 the steps of a path, 2 the parts of a word written with a prefix, 3 the actuals of a call, 4 those of a group
-    # in them
+    # in them, 5 the actuals of a call whose head is a TYPE; for a call, the slot it stands on and the Structure that holds it
     BindingFrame:
         @lmx: parent
         size_t: next
         @lmx: owner
         int: class
+        @@: slot
+        @lmx: placed
     # the walk of Binding over the markup of a method: what it reads, the open nodes of the markup, the levels of the word
     # it looks up, and what it found
     BindingWalk:
@@ -691,5 +693,7 @@ layout:
         int: kind
         int: place
         @@: slot
+        @@: opener
+        @lmx: placed
 end: layout
 sys\c\layout:

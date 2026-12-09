@@ -15,6 +15,8 @@ L1EmitDecl:
     @lmx: body
     # the name of the method signature_text spells; its DATA is body (named actuals of the caller, as for block_text)
     @lmx: signature_name 0
+    # the cell of a CODE local whose declaration is spelt (declaration_text), given by the caller
+    @@: declared_cell 0
     @char: out 0
     size_t: used 0U
     size_t: room 0U
@@ -561,6 +563,9 @@ L1EmitDecl:
             @lmx: name L1Graph\cell_name\lookup(arena cell)
             if: name = 0 || length(name) = 0U
                 return: 0
+            # a return: child is the result of its method, not a method (section 11)
+            if: L1Graph\head_equals\same(arena name "return") != 0
+                return: 0
             if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             if: (cast: (int) ((cast: (@byte) name\storage)[0])) = 64
@@ -622,6 +627,13 @@ L1EmitDecl:
     # the signature of a CODE method as text, without its body and without its semicolon
     signature_text:
         if: begin() = 0 || signature\write(arena body signature_name) != 0
+            return: 0
+        return: out
+    ---
+    # the declaration of a CODE local, TYPE name, without its initializer (section 7n): declared_cell is its cell, a typed record
+    # or a Structure named by a TYPE
+    declaration_text:
+        if: begin() = 0 || declaration\write(arena declared_cell) != 0
             return: 0
         return: out
     ---

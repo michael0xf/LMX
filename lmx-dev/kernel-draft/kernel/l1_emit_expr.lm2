@@ -18,6 +18,8 @@ L1EmitExpr:
     @@lmx: refused_node 0
     # the text being written, its bytes used and its room
     @char: out 0
+    # the record of a typed local's literal, given by the caller of literal_text (section 7n)
+    @lmx: literal_value 0
     size_t: used 0U
     size_t: room 0U
     # the jobs: one for each stream open, the one on top last
@@ -246,7 +248,7 @@ L1EmitExpr:
                 sys_name := 1
             return: operand_done\mark(was_deref)
     ---
-    # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE
+    # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE, in an operand
     literal_number:
         @lmx: value
         int: was_deref
@@ -255,11 +257,25 @@ L1EmitExpr:
             # an operand after an operand: a comma between two actuals of a call, otherwise refused
             if: operand_begin\check(0) != 0
                 return: 1
+            if: digits\write(value) != 0
+                return: 1
+            return: operand_done\mark(was_deref)
+    ---
+    # the digits of a number of the decimal family and the suffix of its C TYPE, written at the end of the text (section 7n); a
+    # typed local's literal is written so with no operand before it. 1 when the form is refused or the memory is out
+    digits:
+        @lmx: value
+        return: int
+        write:
             @lmx: kind_type Records\value\type_of((cast: (@byte) value))
             @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
-            if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
-                return: refusal\refuse(rule\literal(), 0)
-            @lmx: target (cast: (@lmx) \fields\target)
+            # a decimal literal has its target TYPE; a typed value of an integer TYPE is a number of its own TYPE (section 7n)
+            @lmx: target kind_type
+            if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+                target := (cast: (@lmx) \fields\target)
+            else:
+                if: fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
+                    return: refusal\refuse(rule\literal(), 0)
             if: target = 0 || Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: refusal\refuse(rule\literal(), 0)
             @lmx: target_name Types\arena_type_to_ref_lmx\system_name(arena target)
@@ -307,7 +323,13 @@ L1EmitExpr:
             used := used + digits_count
             out[used] := 0
             word\add(suffixes[k])
-            return: operand_done\mark(was_deref)
+            return: 0
+    ---
+    # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller
+    literal_text:
+        if: begin() = 0 || digits\write(literal_value) != 0
+            return: 0
+        return: out
     ---
     # whether the job on top is the value of a cast: a binary operator or an assignment in that value makes it compound
     cast_value_here:

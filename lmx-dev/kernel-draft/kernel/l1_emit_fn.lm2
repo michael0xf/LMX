@@ -296,9 +296,11 @@ L1EmitFn:
             return: 0
         return: method_text\text(arena := arena, data := function_data, code := function_code, name := interned, exported := 0)
     ---
-    # the C text of the CODE methods of unit_body (section 7n): the groups in order, the methods of each group in order, every
-    # method static, and each name given once in the unit (c_name_collision refuses a second path with the same name). A nested
-    # text is made in its own buffer, so the unit's buffer is held while it is made. The text is 0 when a part is refused
+    # the C text of the CODE methods of unit_body (section 7n): the groups in order, the methods of each group in order. A group
+    # named prototype holds declarations, which the header writes, so it gives no function; a group named external exports its
+    # methods, which keep their written names and take no static prefix; every other method is static, and its name, the path
+    # name, is given once in the unit (c_name_collision refuses a second path with the same name). A nested text is made in its
+    # own buffer, so the unit's buffer is held while it is made. The text is 0 when a part is refused
     unit_text:
         if: begin() = 0
             return: 0
@@ -312,50 +314,58 @@ L1EmitFn:
                 refusal\refuse(rule\unit_group(), group_name)
                 unit_begin()
                 return: 0
+            int: exported_item 0
             size_t: members L1Graph\slots\count(group_value)
+            if: L1Headers\heads\same(arena group_name "prototype" 9U) != 0
+                members := 0U
+            if: L1Headers\heads\same(arena group_name "external" 8U) != 0
+                exported_item := 1
             size_t: m L1Graph\first_active\index(arena group_value 0U)
             while: m < members
                 @@: method_cell L1Graph\slot_at\address(group_value m)
                 if: L1EmitDecl\code_child\check(arena method_cell) != 0
                     @lmx: method_name L1Graph\cell_name\lookup(arena method_cell)
                     @lmx: method_code \method_cell
-                    size_t: path_size length(group_name) + length(method_name) + 1U
-                    @char: path (cast: (@char) Memory\count_size\allocate(path_size + 1U 1U))
-                    if: path = 0
-                        refusal\refuse(rule\memory(), 0)
-                        unit_begin()
-                        return: 0
-                    Memory\destination_source_count\copy(path (cast: (@char) group_name\storage) length(group_name))
-                    path[length(group_name)] := 92
-                    Memory\destination_source_count\copy(path + length(group_name) + 1U (cast: (@char) method_name\storage) length(method_name))
-                    path[path_size] := 0
-                    @char: held_out out
-                    size_t: held_used used
-                    size_t: held_room room
-                    @char: c_text c_name\text(path path_size)
-                    out := held_out
-                    used := held_used
-                    room := held_room
-                    if: c_text = 0
-                        Memory\address\free(path)
-                        unit_begin()
-                        return: 0
-                    size_t: c_size Memory\text\measure(c_text)
-                    if: remember\check(name := c_text, name_size := c_size, path := path, path_size := path_size) != 0
-                        Memory\address\free(path)
+                    @lmx: text_name method_name
+                    if: exported_item = 0
+                        size_t: path_size length(group_name) + length(method_name) + 1U
+                        @char: path (cast: (@char) Memory\count_size\allocate(path_size + 1U 1U))
+                        if: path = 0
+                            refusal\refuse(rule\memory(), 0)
+                            unit_begin()
+                            return: 0
+                        Memory\destination_source_count\copy(path (cast: (@char) group_name\storage) length(group_name))
+                        path[length(group_name)] := 92
+                        Memory\destination_source_count\copy(path + length(group_name) + 1U (cast: (@char) method_name\storage) length(method_name))
+                        path[path_size] := 0
+                        @char: held_out out
+                        size_t: held_used used
+                        size_t: held_room room
+                        @char: c_text c_name\text(path path_size)
+                        out := held_out
+                        used := held_used
+                        room := held_room
+                        if: c_text = 0
+                            Memory\address\free(path)
+                            unit_begin()
+                            return: 0
+                        size_t: c_size Memory\text\measure(c_text)
+                        if: remember\check(name := c_text, name_size := c_size, path := path, path_size := path_size) != 0
+                            Memory\address\free(path)
+                            Memory\address\free(c_text)
+                            unit_begin()
+                            return: 0
+                        @lmx: interned Names\arena_bytes_count\intern(arena c_text c_size)
                         Memory\address\free(c_text)
-                        unit_begin()
-                        return: 0
-                    @lmx: interned Names\arena_bytes_count\intern(arena c_text c_size)
-                    Memory\address\free(c_text)
-                    Memory\address\free(path)
-                    if: interned = 0
-                        unit_begin()
-                        return: 0
+                        Memory\address\free(path)
+                        if: interned = 0
+                            unit_begin()
+                            return: 0
+                        text_name := interned
                     @char: held_out_again out
                     size_t: held_used_again used
                     size_t: held_room_again room
-                    @char: piece method_text\text(arena := arena, data := group_value, code := method_code, name := interned, exported := 0)
+                    @char: piece method_text\text(arena := arena, data := group_value, code := method_code, name := text_name, exported := exported_item)
                     out := held_out_again
                     used := held_used_again
                     room := held_room_again

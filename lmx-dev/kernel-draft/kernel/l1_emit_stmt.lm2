@@ -51,7 +51,7 @@ L1EmitStmt:
             return: "an assignment has no value after its :="
         ---
         local_declaration:
-            return: "a declaration in a body is not printed yet: the typed locals of a CODE method are the open item of section 7n"
+            return: "a declaration is printed only in the body of a CODE method (section 7n); in a list of statements it is refused"
         ---
         block_form:
             return: "a block needs its condition cells and a vertical body"
@@ -348,6 +348,63 @@ L1EmitStmt:
                 return: 1
             return: 0
     ---
+    # a local of a CODE method at index of source (section 7n): a typed record, whose name is the cell name and whose value is the
+    # literal, or a Structure named by a TYPE, whose first part is the name and whose rest is the expression of the value. The
+    # declaration is written in place, TYPE name;, and an initializer follows on its own line as name = value;
+    local_at:
+        @lmx: source
+        size_t: index
+        return: int
+        write:
+            @@: cell L1Graph\slot_at\address(source index)
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            @lmx: value \cell
+            @lmx: declared L1Graph\declaration_type\record(arena cell)
+            @lmx: variable name
+            int: typed 0
+            int: has_value 0
+            if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                if: L1Graph\slots\count(value) = 0U
+                    refusal\refuse(rule\no_name(), name)
+                    return: 1
+                @@: first L1Graph\slot_at\address(value 0U)
+                variable := L1Graph\cell_name\lookup(arena first)
+                if: variable = 0
+                    refusal\refuse(rule\no_name(), name)
+                    return: 1
+                if: L1Graph\slots\count(value) > 1U
+                    has_value := 1
+            else:
+                typed := 1
+                if: declared != 0
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) declared\storage)
+                    if: fields\family != Types\arena_to_ref_lmx\absent_size(arena)
+                        has_value := 1
+            @char: line L1EmitDecl\declaration_text(arena := arena, declared_cell := cell, refused_rule := refused_rule, refused_node := refused_node)
+            if: line = 0
+                failed := 1
+                return: 1
+            word\add(line)
+            Memory\address\free(line)
+            word\add(";\n")
+            if: has_value = 0
+                return: 0
+            spaces\add()
+            bytes\add((cast: (@char) variable\storage) length(variable))
+            word\add(" = ")
+            @char: value_text 0
+            if: typed != 0
+                value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
+            else:
+                value_text := L1EmitExpr\expr_text(arena := arena, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node)
+            if: value_text = 0
+                failed := 1
+                return: 1
+            word\add(value_text)
+            Memory\address\free(value_text)
+            word\add(";\n")
+            return: 0
+    ---
     # a call from index at to its call cell invoked: the head before it, which ends with a step, then the call itself, which
     # L1EmitExpr writes with its actuals (a comma between two actuals); the statement ends at the call cell
     call_statement:
@@ -365,7 +422,11 @@ L1EmitStmt:
                 refusal\refuse(rule\composite_head(), name)
                 return: invoked + 1U
             if: declaration_head\check(name) != 0
-                refusal\refuse(rule\local_declaration(), name)
+                if: code = 0 || at < invoked
+                    refusal\refuse(rule\local_declaration(), name)
+                    return: invoked + 1U
+                if: local_at\write(source := source, index := invoked) != 0
+                    failed := 1
                 return: invoked + 1U
             if: at < invoked
                 if: prefix\write(source := source, from := at, to := invoked) != 0
@@ -425,12 +486,15 @@ L1EmitStmt:
                 else:
                     word\add("return;\n")
                 return: at + 1U
-            # a typed record is a declaration (int: x 5 keeps int in its record): it is refused here, like the TYPE-named declarations
-            # of call_statement, until the typed locals of a CODE method are printed (section 7n)
+            # a typed record is a declaration (int: x 5 keeps int in its record): a local of a CODE method, and a refused one in a list
             @lmx: declared L1Graph\declaration_type\record(arena cell)
             if: declared != 0 && declared != Types\arena_to_ref_lmx\name(arena)
-                refusal\refuse(rule\local_declaration(), name)
-                return: end + 1U
+                if: code = 0
+                    refusal\refuse(rule\local_declaration(), name)
+                    return: end + 1U
+                if: local_at\write(source := source, index := at) != 0
+                    failed := 1
+                return: at + 1U
             size_t: op assign_at\find(source := source, at := at, end := end)
             size_t: invoked call_at\find(source := source, at := at, end := end)
             if: op <= end && op < invoked

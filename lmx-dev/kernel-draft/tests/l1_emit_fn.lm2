@@ -110,9 +110,9 @@ L1EmitFnCheck:
                 return: 42
             if: same\run(reset_text "void lm_reset_state(void)\n{\n    return;\n}\n") != 0
                 return: 43
-            # a CODE method with a declaration in its body is refused by the rule of a local declaration until the typed locals are
-            # printed (section 7n); the refusal names its rule
-            @lmx: local_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "counting:\n    return: size_t\n    count_twice:\n        size_t: total 0U\n        @char: text\n        return: total\n"))
+            # a CODE method with locals (section 7n): a typed record is its declaration in place and then its value as an assignment, a
+            # declaration with no value is its declaration only, and a Structure named by a TYPE takes the rest of it as its value
+            @lmx: local_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "counting:\n    return: uint\n    count_twice:\n        uint: total 0U\n        int: step\n        ulong: wide total_count + 1U\n        return: total\n"))
             if: local_unit = 0
                 return: 50
             @@: local_group_cell L1Graph\slot_at\address(local_unit 0U)
@@ -121,10 +121,18 @@ L1EmitFnCheck:
             @@: local_method_cell L1Graph\slot_at\address(local_group local_count - 1U)
             @lmx: local_method_name L1Graph\cell_name\lookup(arena local_method_cell)
             @lmx: local_method_code \local_method_cell
-            @char: local_rule 0
-            @char: local_text L1EmitFn\function_text(arena := arena, function_data := local_group, function_code := local_method_code, function_method := local_method_name, function_path := "counting\\count_twice", function_exported := 1, refused_rule := @local_rule)
-            if: local_text != 0
+            @char: local_text L1EmitFn\function_text(arena := arena, function_data := local_group, function_code := local_method_code, function_method := local_method_name, function_path := "counting\\count_twice", function_exported := 1)
+            if: local_text = 0
                 return: 51
-            if: same\run(local_rule L1EmitStmt\rule\local_declaration()) != 0
+            if: same\run(local_text "unsigned int count_twice(void)\n{\n    unsigned int total;\n    total = 0U;\n    int step;\n    unsigned long wide;\n    wide = total_count + 1U;\n    return total;\n}\n") != 0
                 return: 52
+            # an external group exports its method under the written name, and a prototype group gives no function (section 21)
+            @lmx: export_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_exported:\n        return\nprototype:\n    lm_declared:\n        return: size_t\n        size_t: x\n"))
+            if: export_unit = 0
+                return: 60
+            @char: export_text L1EmitFn\unit_text(arena := arena, unit_body := export_unit)
+            if: export_text = 0
+                return: 61
+            if: same\run(export_text "void lm_exported(void)\n{\n    return;\n}\n") != 0
+                return: 62
             return: 0

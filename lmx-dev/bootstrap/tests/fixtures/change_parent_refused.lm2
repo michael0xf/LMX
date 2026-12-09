@@ -1,0 +1,9 @@
+include: "<stdlib.h>"
+# a double is not an address: the new parent takes the pointer admission, which refuses it
+probe:
+    run:
+        @lmx: child c.calloc(1U sizeof(lmx))
+        if: child = 0
+            c.exit(30)
+        sys\changeParent(child 1.5)
+        c.free(child)

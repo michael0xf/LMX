@@ -565,6 +565,19 @@ class BootstrapTests(unittest.TestCase):
         self.native([FIXTURES / "header_operators_layout.lm2", FIXTURES / "header_operators.lm2"],
                     {"queried": 3, "changed": 1, "shadowed": 42, "values": 43})
 
+    def test_change_parent_admits_zero_in_every_written_form(self):
+        # sys\\changeParent takes the admission of an assignment to a Structure reference: 0x0, 0U, (1 - 1) and a zero value
+        self.native([FIXTURES / "header_operators_layout.lm2", FIXTURES / "change_parent_zero.lm2"],
+                    {"hex": 1, "unsigned": 1, "computed": 1, "variable": 1})
+
+    def test_change_parent_refuses_a_value_the_pointer_admission_refuses(self):
+        output = self.work / "refused.c"
+        process = self.translate([FIXTURES / "header_operators_layout.lm2", FIXTURES / "change_parent_refused.lm2"], output)
+        self.assertNotEqual(process.returncode, 0)
+        self.assertIn("the new parent is a Structure reference or a pointer value", process.stderr)
+        self.assertIn("double", process.stderr)
+        self.assertFalse(output.exists())
+
     def test_ambiguous_entry_requires_package(self):
         inputs = []
         for name, result in (("A", 11), ("B", 22)):

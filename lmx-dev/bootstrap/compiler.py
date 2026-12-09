@@ -1217,9 +1217,13 @@ class Typing:
             subject, parent = actual(expr.args[1]).type, actual(expr.args[2]).type
             if subject is not None and not structure_reference(subject):
                 raise BootstrapError("sys\\changeParent changes the parent of a Structure reference", expr.args[1].token)
-            written = bare(expr.args[2])
-            if parent is not None and not structure_reference(parent) and (written.kind, written.value) != ("number", "0"):
-                raise BootstrapError("the new parent is a Structure reference or 0", expr.args[2].token)
+            if parent is not None and not structure_reference(parent):
+                # the new parent takes the admission of an assignment to a Structure reference (semantics 8.1: address zero
+                # is null through the same mechanism); no spelling of 0 is compared
+                refusal = self.admits(STRUCTURE_REFERENCE, actual(expr.args[2]))
+                if refusal is not None:
+                    raise BootstrapError("the new parent is a Structure reference or a pointer value: " + refusal,
+                                         expr.args[2].token)
             return VOID
         if name in C_ATOMIC:
             returned = self.atomic_type(expr, env)

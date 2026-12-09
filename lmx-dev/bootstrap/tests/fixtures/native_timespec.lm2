@@ -1,0 +1,14 @@
+include: "<time.h>"
+
+# A probe of the C record timespec, which <time.h> defines: the probe declares it, writes its fields through paths and
+# reads them back. The known values are 42 seconds and 7 nanoseconds, so the arithmetic is 42007.
+probe:
+    Seen:
+        int: fields 0
+        int: arithmetic 0
+    run:
+        c.timespec: stamp sys\c\zero(c.timespec)
+        stamp\tv_sec := (cast: (c.time_t) 42)
+        stamp\tv_nsec := (cast: (long) 7)
+        Seen\fields := (cast: (long) stamp\tv_sec) = 42 && (cast: (long) stamp\tv_nsec) = 7
+        Seen\arithmetic := (cast: (long) stamp\tv_sec) * 1000 + (cast: (long) stamp\tv_nsec) = 42007

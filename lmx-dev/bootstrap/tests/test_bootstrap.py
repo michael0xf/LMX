@@ -338,6 +338,9 @@ class BootstrapTests(unittest.TestCase):
     def test_native_clock_uses_header_defined_timespec(self):
         self.native([FIXTURES / "native_clock.lm2"], {"positive": 1, "ordered": 1})
 
+    def test_timespec_fields_written_through_paths_read_back(self):
+        self.native([FIXTURES / "native_timespec.lm2"], {"fields": 1, "arithmetic": 1})
+
     def test_named_copy_and_unconsumed_data_keep_ordinary_roles(self):
         self.native([FIXTURES / "named_copy_data.lm2"], {"value": 41})
 

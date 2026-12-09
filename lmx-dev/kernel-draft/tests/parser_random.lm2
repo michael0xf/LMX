@@ -138,7 +138,8 @@ ParserRandomCheck:
             st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
-            family_used := (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+            # one slot for each family 0..8: the families are numbered 1..8 and the other-family gate reads every slot
+            family_used := (cast: (@size_t) Memory\count_size\allocate(9U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -183,7 +184,7 @@ ParserRandomCheck:
             depth_next := 0U
             prev_word := 0U
             size_t: fam_clear 0U
-            while: fam_clear < 8U
+            while: fam_clear < 9U
                 family_used[fam_clear] := 0U
                 fam_clear := fam_clear + 1U
             popped := 0U

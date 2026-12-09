@@ -3,20 +3,22 @@ include: "<stddef.h>"
 # The strict subparser of the graph, the translator's first stage (design/stage-3-translator/G-SUBPARSER.md): it reads
 # the clean graph of a method's DATA and CODE by the language grammar and gives every item of them a role, and every
 # occurrence in its expressions, as a Structure of its arena named by the role word: [the address of the first slot of
-# the node, the count of its slots, the result of a later stage, the roles of its parts...]. The occurrences of an
-# expression are left in a stream: which of them an operator binds, and which a condition and a block are, is for the
+# the node, the count of its slots, the result of binding, the analysis of the expressions, the roles of its parts...]. The
+# occurrences of an expression are left in a stream: which of them an operator binds, and which a condition and a block are, is for the
 # grouper, once the names are resolved. A keyword has its role wherever it stands, with the stream of its body for
 # parts. A square has the stream of its body for parts, and a Frame in it is a frame: an operation, a call or the start
 # of a slice, by what its head names. It refuses, with the rule and the path of the form, what needs no name resolved. It
 # resolves no name and executes nothing; the walk keeps its own stack.
 Grammar:
     # the slots of a node of the markup before its parts: the first slot of the item it stands on, the number of its
-    # slots, and the result a later stage leaves at it (the absent record, as in any new field, until one does)
+    # slots, the result that binding leaves at it, and the analysis that the grouping of expressions leaves (each the absent
+    # record, as in any new field, until its stage writes one)
     header:
         size_t: first 0U
         size_t: count 1U
         size_t: result 2U
-        size_t: parts 3U
+        size_t: analysis 3U
+        size_t: parts 4U
     ---
     # the kind of a body: the items of CODE or of DATA, the occurrences of an expression, those of a square apart
     kind:
@@ -709,6 +711,12 @@ Grammar:
             if: Records\value\type_of((cast: (@byte) cells[Grammar\header\result])) != Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             return: (cast: (@lmx) cells[Grammar\header\result])
+        # the analysis that the grouping of expressions left at a node: a Structure, 0 while the cell still holds the absent record
+        analysis:
+            @@: cells (cast: (@@) entry\storage)
+            if: Records\value\type_of((cast: (@byte) cells[Grammar\header\analysis])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: (cast: (@lmx) cells[Grammar\header\analysis])
     ---
     arena_markup_refusal:
         @KernelArena: arena

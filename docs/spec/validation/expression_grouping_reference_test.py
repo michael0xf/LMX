@@ -302,11 +302,20 @@ class Contracts(unittest.TestCase):
         self.assertEqual(result, 8)
         self.assertEqual(calls, ["depthCall"])
 
-    def test_place_preserves_adjacent_occurrence_and_outer_value_region(self):
+    def test_assignment_left_argument_is_the_whole_group_and_has_no_place(self):
+        # The author's rule (6bdbb034f): := groups by its priorities and its template, like every operation. In
+        # 1 + v := 2 + 3 the left argument is the whole group 1 + v, which is no place: no occurrence is offered,
+        # so the source is refused before any store (E34). The adjacent v is not the destination.
         app = self.plan(1, "+", "v", ":=", 2, "+", 3)[0]
-        self.assertEqual(app.left.occurrence.node, "v")
         self.assertEqual(shape(app.left.region), ("+", 1, "v"))
+        self.assertIsNone(app.left.occurrence)
         self.assertEqual(shape(app.right), ("+", 2, 3))
+
+    def test_lone_place_is_the_assignment_occurrence(self):
+        # 1 + (v := 2) + 3 (E34A): the assignment inside the group has the place v by itself as its left argument
+        app = self.plan("v", ":=", 2)[0]
+        self.assertEqual(app.left.occurrence.node, "v")
+        self.assertEqual(shape(app.left.region), "v")
 
     def test_assignment_captures_all_rhs_before_stores(self):
         data, events = {"a": 1, "b": 2, "c": 3}, []

@@ -125,21 +125,22 @@ def prepared_value(item):
     return item
 
 
-def rightmost_occurrence(plan):
+def place_occurrence(plan):
+    """The single occurrence a PLACE consumer may take, or None.
+
+    An operator application is no place unless it is attached: a glued call or square is one occurrence.
+    The rule that := binds to the occurrence immediately to its left was removed (6bdbb034f, 9 December):
+    in 1 + v := 2 + 3 the left argument of := is the whole group 1 + v, which has no place.
+    """
     if isinstance(plan, (PreparedAtom, Unit)):
         return plan
     if isinstance(plan, Apply):
-        if plan.operation.attached is not None:
-            return plan
-        if plan.right is not ABSENT:
-            return rightmost_occurrence(plan.right)
-        if plan.left is not ABSENT:
-            return plan.left.occurrence
+        return plan if plan.operation.attached is not None else None
     return plan
 
 
 def left_view(region):
-    return LeftView(rightmost_occurrence(region), region)
+    return LeftView(place_occurrence(region), region)
 
 
 @dataclass(frozen=True)

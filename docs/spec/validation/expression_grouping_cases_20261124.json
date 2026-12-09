@@ -491,7 +491,33 @@
       "id": "E34",
       "language": "LMX",
       "code": "1 + v := 2 + 3",
-      "expected": "The assignment method consumes the selected PLACE v; its result 5 resumes the pending 1+ context.",
+      "expected": "Refused before any store. := groups by its priorities and its template, so the source is (1 + v) := (2 + 3): its left argument is the whole group 1 + v, which is no place, not the adjacent place v. Only 1 + (v := 2) + 3 writes v (E34A).",
+      "status": "NORMATIVE_TARGET",
+      "execution": "NOT_RUN",
+      "preconditions": [
+        "v is an available assignable int place"
+      ],
+      "writes_before_refusal": 0,
+      "parser_role_branch": false
+    },
+    {
+      "id": "E35",
+      "language": "LMX",
+      "code": "10 * v := 2 + 3",
+      "expected": "Refused before any store. The source is (10 * v) := (2 + 3): the left argument 10 * v is no place, so := refuses it; the adjacent place v is not its destination.",
+      "status": "NORMATIVE_TARGET",
+      "execution": "NOT_RUN",
+      "preconditions": [
+        "v is an available assignable int place"
+      ],
+      "writes_before_refusal": 0,
+      "parser_role_branch": false
+    },
+    {
+      "id": "E34A",
+      "language": "LMX",
+      "code": "1 + (v := 2) + 3",
+      "expected": "The group (v := 2) has the place v as its only left argument; its result 2 resumes the pending 1+ context, and the outer + adds 3.",
       "status": "NORMATIVE_TARGET",
       "execution": "NOT_RUN",
       "preconditions": [
@@ -499,23 +525,7 @@
       ],
       "expected_value": 6,
       "final_values": {
-        "v": 5
-      },
-      "parser_role_branch": false
-    },
-    {
-      "id": "E35",
-      "language": "LMX",
-      "code": "10 * v := 2 + 3",
-      "expected": "The same general LeftView/namespace consumption resumes the pending 10* context.",
-      "status": "NORMATIVE_TARGET",
-      "execution": "NOT_RUN",
-      "preconditions": [
-        "v is an available assignable int place"
-      ],
-      "expected_value": 50,
-      "final_values": {
-        "v": 5
+        "v": 2
       },
       "parser_role_branch": false
     },

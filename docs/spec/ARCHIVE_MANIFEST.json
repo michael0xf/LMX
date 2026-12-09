@@ -11342,8 +11342,8 @@
     },
     {
       "path": "tools/expression_grouping_reference.py",
-      "bytes": 14488,
-      "sha256": "4ce6f218336d274ac0c615ae7f65c1198fa77291df33016e611f0ce21aac5ea4"
+      "bytes": 14689,
+      "sha256": "73d1a7593b43009082974c0d1b7ac5371d706f2392fbca41aa4b7574de3a7b22"
     },
     {
       "path": "tools/operand_depth_reference.py",
@@ -11537,13 +11537,13 @@
     },
     {
       "path": "validation/expression_grouping_cases_20261124.json",
-      "bytes": 28446,
-      "sha256": "ba36b0ec272acc12bd797b634ae3bd7a43144dcd26795eafa685e88e268732ba"
+      "bytes": 29085,
+      "sha256": "8269a2d4eb5712cf898b3fe97b639c2d797537d73424af5ae1a0d5864064585e"
     },
     {
       "path": "validation/expression_grouping_reference_test.py",
-      "bytes": 15361,
-      "sha256": "8364241ef0b107b63b3cecad5072bb577351f3b30bded642061984a59d445c7b"
+      "bytes": 16004,
+      "sha256": "07d33c232793f97cbfc8dd5da96ccb1e18e40937edba76b8befd1f39cf67e07f"
     },
     {
       "path": "validation/expression_planner_host_checks_20261124.json",

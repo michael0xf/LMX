@@ -709,7 +709,7 @@ A question mark and a colon belong to one conditional form:
 condition ? first() : second()
 ```
 
-The parser has no rule for this form: `?` and a spaced `:` are ordinary sign atoms, and a colon directly after a name makes a Frame head, as everywhere. The semantic analysis reads the conditional by the same principle as a slice: at the current structural level, the colon matches the nearest question mark that is still awaiting it, whether it is the atom `:` or the colon of a Frame written after `?`. So `flag ? a: b` reads as `flag ? a : b`. Nested groups, complete Frames, Mix and protected literals have their own boundaries; a character inside them does not close an outer pair.
+The parser has no rule for this form: `?` and a spaced `:` are ordinary sign atoms, and a colon directly after a name makes a Frame head, as everywhere. The semantic analysis reads the conditional by the same principle as a slice: at the current structural level, the atom `:` matches the nearest question mark that is still awaiting it. A colon glued to a name makes an ordinary Frame, and nothing reads it differently after `?`: `flag ? a : b` is the conditional, while in `flag ? a: b` the Frame `a: b` leaves the `?` unpaired (the author, 9 Dec: «по-моему это обыгрывается как срез -- просто потоком атомов, отдельное ":" просто можно сделать оператором»). Nested groups, complete Frames, Mix and protected literals have their own boundaries; a character inside them does not close an outer pair.
 
 Inside square brackets the reading is the same: in `values[flag ? 1 : 2:6]` every colon is an atom, because a number is never a head; the semantic analysis pairs the first colon with `?` and reads the second as the slice separator. Further slice forms appear [below](#array-slices).
 

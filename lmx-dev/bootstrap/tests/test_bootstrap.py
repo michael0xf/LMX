@@ -366,6 +366,35 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotEqual(process.returncode, 0)
         self.assertIn("scalar: is the only statement after foreign:", process.stderr)
 
+    def test_a_foreign_unsigned_scalar_is_checked_unsigned(self):
+        inputs = [FIXTURES / "foreign_layout_unsigned.lm2", FIXTURES / "native_timespec.lm2"]
+        self.native(inputs, {"fields": 1, "arithmetic": 1})
+        output = self.work / "unsigned.c"
+        self.require_success(self.translate(inputs, output), "LMX to C translation")
+        text = output.read_text(encoding="utf-8")
+        self.assertIn("#include <stdint.h>", text)
+        self.assertIn("typedef char lm_uintmax_t_size[(sizeof(uintmax_t) == 8) ? 1 : -1];", text)
+        self.assertIn("typedef char lm_uintmax_t_unsigned[((uintmax_t)-1 > (uintmax_t)0) ? 1 : -1];", text)
+
+    def test_a_foreign_scalar_is_a_signed_or_unsigned_integer_of_the_data_model(self):
+        # the set is the one the receiver admits: char and wchar_t have the target's signedness, double and bool are no integer
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from model import SIGNED_SCALARS, UNSIGNED_SCALARS
+        self.assertEqual(SIGNED_SCALARS | UNSIGNED_SCALARS, frozenset({
+            "schar", "sbyte", "short", "int", "long", "longlong", "ssize_t", "ptrdiff_t", "intptr_t",
+            "int8_t", "int16_t", "int32_t", "int64_t", "uchar", "byte", "ushort", "uint", "ulong", "ulonglong",
+            "size_t", "uintptr_t", "uint8_t", "uint16_t", "uint32_t", "uint64_t"}))
+        for scalar in ("char", "wchar_t", "double", "bool"):
+            with self.subTest(scalar=scalar):
+                registry = self.work / f"probe_{scalar}.lm2"
+                registry.write_text(
+                    'layout:\n    timespec:\n        foreign: "<time.h>"\n        c.time_t: tv_sec\n        long: tv_nsec\n'
+                    f'    probe_t:\n        foreign: "<probe.h>"\n        scalar: {scalar}\nsys\\c\\layout:\n',
+                    encoding="utf-8")
+                process = self.translate([registry, FIXTURES / "native_timespec.lm2"], self.work / f"probe_{scalar}.c")
+                self.assertNotEqual(process.returncode, 0)
+                self.assertIn("names one signed or unsigned integer TYPE", process.stderr)
+
     def test_named_copy_and_unconsumed_data_keep_ordinary_roles(self):
         self.native([FIXTURES / "named_copy_data.lm2"], {"value": 41})
 

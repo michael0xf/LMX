@@ -1,0 +1,14 @@
+# A foreign registry with an unsigned scalar: <stdint.h> defines uintmax_t, an unsigned integer of eight bytes. The receiver
+# prints the include and never a body, and the C compiler checks the size and the sign of the scalar as it does for a signed one.
+layout:
+    timespec:
+        foreign: "<time.h>"
+        c.time_t: tv_sec
+        long: tv_nsec
+    time_t:
+        foreign: "<time.h>"
+        scalar: longlong
+    uintmax_t:
+        foreign: "<stdint.h>"
+        scalar: uint64_t
+sys\c\layout:

@@ -28,10 +28,7 @@ L1Receivers:
             return: "a scalar item needs the foreign item of its record"
         ---
         scalar:
-            return: "a foreign scalar names no system TYPE of a signed, unsigned or floating class"
-        ---
-        kind:
-            return: "a foreign scalar has a kind with no C99 check"
+            return: "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool"
         ---
         spelling:
             return: "a system TYPE has no C spelling"
@@ -178,9 +175,10 @@ L1Receivers:
                 other := L1Headers\cells\nth(arena registry j)
             return: 0
     ---
-    # a foreign scalar: its size is the size of its C spelling, and its kind is the numeric class of its system TYPE: signed
-    # (x - 1 < 0 in the TYPE) or unsigned (x - 1 > 0); each check is an array of one or of minus one. A floating kind has no such
-    # assertion: the comparison of floating constants is no integer constant expression, so it is refused by the kind rule
+    # a foreign scalar: its size is the size of its C spelling, and its sign is checked as the translator checks it (model.py,
+    # SIGNED_SCALARS and UNSIGNED_SCALARS, the same set): (x - 1 < 0) for a signed TYPE, (x - 1 > 0) for an unsigned one. The
+    # numeric class gives the sign; char and wchar_t, whose sign belongs to the target, are refused by name, and so are the
+    # floating TYPEs and bool, which are no integer TYPE (L1_spec 21)
     scalar_check:
         @KernelArena: arena
         @lmx: record_name
@@ -198,6 +196,8 @@ L1Receivers:
             @lmx: system Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))
             if: system = 0
                 return: refusal\refuse(rule\scalar(), record_name)
+            if: L1Text\words\equals\text((cast: (@char) word\storage) length(word) "char") != 0 || L1Text\words\equals\text((cast: (@char) word\storage) length(word) "wchar_t") != 0
+                return: refusal\refuse(rule\scalar(), record_name)
             @char: spelled L1Text\ctype\of((cast: (@char) word\storage) length(word))
             if: spelled = 0
                 return: refusal\refuse(rule\spelling(), record_name)
@@ -208,7 +208,7 @@ L1Receivers:
             if: numeric = Types\arena_to_ref_lmx\unsigned_class(arena)
                 sign := 2
             if: sign = 0
-                return: refusal\refuse(rule\kind(), record_name)
+                return: refusal\refuse(rule\scalar(), record_name)
             @char: name (cast: (@char) record_name\storage)
             size_t: size length(record_name)
             if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_size[(sizeof(") != 0 || add\run(name size) != 0 || say\run(") == sizeof(") != 0 || say\run(spelled) != 0 || say\run(")) ? 1 : -1];\n") != 0

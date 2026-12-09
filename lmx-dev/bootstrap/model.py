@@ -737,9 +737,14 @@ def _prepare_c_layouts(program: Program) -> None:
         visit(name)
 
 
-# the signed integer TYPEs that a foreign scalar record may state: their size is the data model's, and C checks it
-SIGNED_SCALARS = frozenset({"schar", "short", "int", "long", "longlong", "ssize_t", "ptrdiff_t", "intptr_t",
+# The integer TYPEs that a foreign scalar record may state (L1_spec 21). Their size is the data model's and C checks it; their
+# sign is checked too: (T)-1 < (T)0 for the signed ones, (T)-1 > (T)0 for the unsigned ones. char and wchar_t are not among them,
+# since their signedness belongs to the target and not to their name. The receiver of phase C admits the same names
+# (kernel/l1_receivers.lm2, scalar_check).
+SIGNED_SCALARS = frozenset({"schar", "sbyte", "short", "int", "long", "longlong", "ssize_t", "ptrdiff_t", "intptr_t",
                             "int8_t", "int16_t", "int32_t", "int64_t"})
+UNSIGNED_SCALARS = frozenset({"uchar", "byte", "ushort", "uint", "ulong", "ulonglong", "size_t", "uintptr_t",
+                              "uint8_t", "uint16_t", "uint32_t", "uint64_t"})
 
 
 def _is_statement(stmt: Statement, word: str) -> bool:
@@ -758,10 +763,12 @@ def _foreign_header(stmt: Statement) -> str:
 
 
 def _foreign_scalar(stmt: Statement) -> Type:
-    """The signed integer TYPE of `scalar: longlong`: the fact that the C compiler checks for a foreign record."""
+    """The integer TYPE of `scalar: longlong` or `scalar: uint`: the fact that the C compiler checks for a foreign record."""
     tokens = stmt.tokens
-    if stmt.children or len(tokens) != 3 or tokens[2].kind != "name" or tokens[2].text not in SIGNED_SCALARS:
-        raise BootstrapError("scalar: names one signed integer TYPE of the data model, such as longlong", tokens[0])
+    if (stmt.children or len(tokens) != 3 or tokens[2].kind != "name"
+            or tokens[2].text not in SIGNED_SCALARS | UNSIGNED_SCALARS):
+        raise BootstrapError("scalar: names one signed or unsigned integer TYPE of the data model, such as longlong or uint, "
+                             "not char, wchar_t, a floating TYPE or bool", tokens[0])
     return Type("scalar", tokens[2].text)
 
 

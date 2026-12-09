@@ -525,11 +525,17 @@ A and struct B; make one a pointer».
   утверждения C99 и пустая строка. Утверждение — массив размера один или минус один, его проверяет компилятор при сборке:
   - размер: `typedef char lm_check_NAME_size[(sizeof(NAME) == sizeof(C-написание скаляра)) ? 1 : -1];`
   - знак: `typedef char lm_check_NAME_sign[((NAME)-1 < (NAME)0) ? 1 : -1];` для знакового скаляра, `> (NAME)0` для беззнакового.
-  Плавающий скаляр утверждения вида не получает: сравнение плавающих констант не является целочисленным константным выражением C99
-  (`gcc -std=c99 -Wpedantic` даёт «variably modified» на уровне файла). Такой скаляр отказывает правилом вида.
-- Отказы: путь не в угловых скобках (`foreign: "time.h"`); скаляр не системный TYPE (`scalar: Thing`); скаляр вида без проверки
-  (`scalar: bool`, `scalar: double`); реестр без группы `layout:`. Правила `path`, `scalar`, `kind`, `registry`; узел — имя записи,
-  для реестра узла нет.
+- Набор скаляров общий с транслятором: знаковые `SIGNED_SCALARS` и беззнаковые `UNSIGNED_SCALARS` в `lmx-dev/bootstrap/model.py`,
+  всего 25 имён (`schar`, `sbyte`, `short`, `int`, `long`, `longlong`, `ssize_t`, `ptrdiff_t`, `intptr_t`, `int8_t`…`int64_t`;
+  `uchar`, `byte`, `ushort`, `uint`, `ulong`, `ulonglong`, `size_t`, `uintptr_t`, `uint8_t`…`uint64_t`). `char` и `wchar_t`
+  вне набора: их знак принадлежит цели, а не имени. Плавающий тип и `bool` — не целочисленные типы (L1_spec 21), у них утверждения
+  вида нет: сравнение плавающих констант не является целочисленным константным выражением C99 (`gcc -std=c99 -Wpedantic` даёт
+  «variably modified» на уровне файла).
+- Отказы: путь не в угловых скобках (`foreign: "time.h"`); скаляр вне набора (`scalar: Thing`, `char`, `wchar_t`, `double`,
+  `bool`); реестр без группы `layout:`. Правила `path`, `scalar`, `registry`; узел — имя записи, для реестра узла нет.
+- Транслятор (`compiler.py`) пишет то же утверждение знака: `(({T})-1 < ({T})0)` для знакового и `(({T})-1 > ({T})0)` для
+  беззнакового скаляра; проверка `tests/test_bootstrap.py` (`test_a_foreign_scalar_is_a_signed_or_unsigned_integer_of_the_data_model`)
+  сверяет набор с приёмником.
 - Проверка `L1ReceiversCheck\run` на Windows (llp64): код 0. Ожидаемый текст `layout.lm2`: `#include <time.h>`, пустая строка,
   два утверждения `time_t` (размер и знак), пустая строка. Текст проверен `gcc -std=c99 -Wall -Wextra -Wpedantic -fsyntax-only`
   (код 0). Отрицательный контроль (знак `int`, записанный как беззнаковый) даёт ошибку компилятора.

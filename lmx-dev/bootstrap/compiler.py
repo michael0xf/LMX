@@ -11,7 +11,7 @@ import hashlib
 import json
 import re
 
-from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
+from model import (Type, Scope, Field, Signature, Program, UNSIGNED_SCALARS, analyze, declaration,
                    member_owner, method_parameters, parse_type, pointer_depth, pointer_signature, record_pointee,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
@@ -221,7 +221,10 @@ class Backend:
                 ctype = self.ctype(Type("c", name))
                 size = integer_bits(description.scalar.name, self.abi) // self.abi.char_bits
                 lines.append(f"typedef char lm_{name}_size[(sizeof({ctype}) == {size}) ? 1 : -1];")
-                lines.append(f"typedef char lm_{name}_signed[(({ctype})-1 < 0) ? 1 : -1];")
+                if description.scalar.name in UNSIGNED_SCALARS:
+                    lines.append(f"typedef char lm_{name}_unsigned[(({ctype})-1 > ({ctype})0) ? 1 : -1];")
+                else:
+                    lines.append(f"typedef char lm_{name}_signed[(({ctype})-1 < ({ctype})0) ? 1 : -1];")
         if self.program.c_tls:
             lines += ["#ifdef _MSC_VER", "#define LMX_THREAD_LOCAL __declspec(thread)", "#else",
                       "#define LMX_THREAD_LOCAL __thread", "#endif"]

@@ -69,16 +69,19 @@ L1ReceiversCheck:
             # three wrong registries: a path that is no header in angle brackets, a scalar that is no system TYPE, a kind with no check
             if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"time.h\"\n        scalar: longlong\n", expect_rule := "an include or foreign path is a header name in angle brackets", expect_node := "bad") != 0
                 return: 40
-            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: Thing\n", expect_rule := "a foreign scalar names no system TYPE of a signed, unsigned or floating class", expect_node := "bad") != 0
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: Thing\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "bad") != 0
                 return: 41
-            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: bool\n", expect_rule := "a foreign scalar has a kind with no C99 check", expect_node := "bad") != 0
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: bool\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "bad") != 0
                 return: 42
-            # a floating foreign scalar has no C99 assertion of its kind, so it is refused with its node
-            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    real_t:\n        foreign: \"<x.h>\"\n        scalar: double\n", expect_rule := "a foreign scalar has a kind with no C99 check", expect_node := "real_t") != 0
+            # char has the signedness of the target, so it is no foreign scalar of the data model, and is refused with its node
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"<x.h>\"\n        scalar: char\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "bad") != 0
+                return: 46
+            # a floating foreign scalar is no integer TYPE, so it is refused with its node
+            if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    real_t:\n        foreign: \"<x.h>\"\n        scalar: double\n", expect_rule := "a foreign scalar names no signed or unsigned integer TYPE of the data model, not char, wchar_t, a floating TYPE or bool", expect_node := "real_t") != 0
                 return: 44
             # a registry without its layout group is refused, with no node
             if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "widget:\n    x:\n        foreign: \"<x.h>\"\n", expect_rule := "a C layout registry has no layout group", expect_node := 0) != 0
-                return: 45
+                return: 47
             return: 0
         # a registry that is refused: its text is 0, its rule is written, and its node is the one expected (0 for none)
         refused:

@@ -585,6 +585,26 @@ layout:
         size_t: at
         size_t: column
         @char: text
+    # an axis in the walk of an Array literal: its written extent, and the rows and the elements of a row at its depth,
+    # (size_t) -1 until one is known
+    AdmissionAxis:
+        size_t: extent
+        size_t: rows
+        size_t: count
+    # a row the walk stands in: the next of its slots and the elements it held so far
+    AdmissionRow:
+        @lmx: square
+        size_t: next
+        size_t: count
+    # the walk of an Array literal: the arena, the element TYPE, the Array it fills or 0, its axes and its stack
+    AdmissionWalk:
+        @KernelArena: arena
+        @lmx: element
+        @lmx: made
+        @AdmissionAxis: axis
+        @AdmissionRow: stack
+        size_t: rank
+        size_t: room
     # a Structure the walk of Builder has open and the next of its slots
     BuilderStep:
         @lmx: structure

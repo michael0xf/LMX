@@ -3,8 +3,8 @@ include: "<stddef.h>"
 # The translator's admission of what a declaration writes into its TYPE (design stage-2-parser, PORT: the record rule is
 # compilability). A declaration is a record only where the translator would admit its value: the builder of the clean
 # graph and the translator at reception call these same functions, one for each family. Each answers the record, or 0
-# where the value is not admitted or where the record could not be told apart from another way of writing the
-# declaration; the declaration then stays its tree, which is no error.
+# where the value is not admitted; the declaration then stays its tree, which is no error. The record keeps the TYPE,
+# the value and the name, not how they were written.
 Admission:
     arena_type_literal_negate:
         @KernelArena: arena
@@ -29,16 +29,16 @@ Admission:
             if: pointer != 0
                 return: address()
             return: number()
-        # exactly a value of a numeric TYPE (R137)
+        # a value of a numeric TYPE as the translator admits it: exact in an integer one (R137), rounded in a floating one
         number:
-            return: Types\arena_type_record_negate\exact(arena type literal negate)
+            return: Types\arena_type_record_negate\admitted(arena type literal negate)
         # a non-negative integer literal that fits the bytes of the pointer is its address (decision 7)
         address:
             @lmx: written Records\value\type_of(literal)
             @KernelTypeFields: written_fields (cast: (@KernelTypeFields) written\storage)
             if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \written_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: 0
-            @byte: whole Types\arena_type_record_negate\exact(arena, Literal\arena_spelled\system(arena "ulonglong"), literal, negate)
+            @byte: whole Types\arena_type_record_negate\admitted(arena, Literal\arena_spelled\system(arena "ulonglong"), literal, negate)
             if: whole = 0
                 return: 0
             ulonglong: address \(cast: (@ulonglong) whole)
@@ -76,8 +76,6 @@ Admission:
             @lmx: string (cast: (@lmx) literal)
             if: Arrays\arena_description\dense(arena type) != Arrays\arena_description\dense(arena written) || Arrays\arena_description_count\admits(arena type length(string)) = 0
                 return: 0
-            if: Admission\arena_type_count_storage\defaulted(arena type length(string) string\storage) != 0
-                return: 0
             if: written = type
                 return: literal
             return: (cast: (@byte) Arrays\arena_description_parent_count_source\create(arena type 0 length(string) string\storage))
@@ -88,8 +86,8 @@ Admission:
         @lmx: square
         return: @byte
         # The [...] of an Array's elements: each a number or a character constant after one minus at most, admitted into
-        # the element TYPE, as many as the extents admit. A [...] holding [...] is admitted where its nesting is the one
-        # the axes of the TYPE give, so the record keeps it
+        # the element TYPE. Its rows, [...] or groups as those a ; parts, agree with the axes as the translator requires
+        # (ARRAY_STORAGE 4.3); the record keeps the elements alone
         elements:
             @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
             if: type_fields\family != Types\arena_to_ref_lmx\characters(arena)
@@ -97,188 +95,201 @@ Admission:
             @lmx: element Arrays\arena_description\dense(arena type)
             if: element = 0
                 return: 0
-            # the levels of [...]: one where it holds none of its own
-            size_t: levels 1U
-            if: Admission\arena_square\nested(arena square) != 0
-                if: Admission\arena_type_to_int\recovers(arena type) = 0
-                    return: 0
-                levels := length((cast: (@lmx) \type_fields\axes))
-            ---
-            size_t: rows 0U
-            size_t: width 0U
-            @@lmx: innermost Admission\arena_type_square_levels\innermost(arena, type, square, levels, @rows, @width)
-            if: innermost = 0
+            size_t: count Admission\arena_type_square_made\walked(arena type square 0)
+            if: count = (cast: (size_t) -1)
                 return: 0
-            size_t: count rows * width
-            @lmx: made 0
-            if: Arrays\arena_description_count\admits(arena type count) != 0
-                made := Arrays\arena_description_parent_count_source\create(arena type 0 count 0)
-            size_t: j 0U
-            while: made != 0 && j < rows
-                if: filled\put(made element innermost[j] j * width) != 0
-                    made := 0
-                j := j + 1U
-            Memory\address\free(innermost)
-            if: made = 0 || Admission\arena_type_count_storage\defaulted(arena type count made\storage) != 0
+            @lmx: made Arrays\arena_description_parent_count_source\create(arena type 0 count 0)
+            if: made = 0 || Admission\arena_type_square_made\walked(arena type square made) != count
                 return: 0
             return: (cast: (@byte) made)
-        filled:
-            @lmx: made
-            @lmx: element
-            @lmx: row
-            size_t: at
-            return: int
-            # each element of row admitted into element, its value copied into the Array from at
-            put:
-                @@: slots (cast: (@@) row\storage)
-                @byte: values (cast: (@byte) made\storage)
-                size_t: bytes Types\item\bytes(element)
-                size_t: place at
-                size_t: i 0U
-                while: i < length(row)
-                    int: negate Admission\arena_value_name\minus(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i]))
-                    if: negate != 0
-                        i := i + 1U
-                    @byte: written (cast: (@byte) slots[i])
-                    if: Names\arena_slot\lookup(arena @slots[i]) != 0 || Admission\arena_value\number(arena written) = 0
-                        return: 1
-                    @byte: admitted Admission\arena_type_literal_negate\record(arena element written negate)
-                    if: admitted = 0
-                        return: 1
-                    Memory\destination_source_count\copy(values + place * bytes, admitted, bytes)
-                    place := place + 1U
-                    i := i + 1U
-                return: 0
     ---
-    arena_type_square_levels:
+    arena_type_square_made:
         @KernelArena: arena
         @lmx: type
         @lmx: square
-        size_t: levels
-        @size_t: out_rows
-        @size_t: out_width
-        return: @@lmx
-        # The innermost [...] of square at levels deep, in order, as a new array the caller frees: out_rows of them, each
-        # of out_width elements. Every [...] of one depth holds the same number of items, the written extent of its axis,
-        # or as many as the first one does where the axis is unwritten; 0 where one does not
-        innermost:
-            @@lmx: found (cast: (@@lmx) Memory\count_size\allocate(1U sizeof(@)))
-            if: found = 0
-                return: 0
-            found[0] := square
-            size_t: count 1U
-            size_t: depth 0U
-            while: depth + 1U < levels
-                size_t: items length(found[0])
-                if: axis\written(depth) != (cast: (size_t) -1)
-                    items := axis\written(depth)
-                @@lmx: deeper 0
-                if: matching\squares(found count items) != 0 && count * items != 0U
-                    deeper := (cast: (@@lmx) Memory\count_size\allocate(count * items, sizeof(@)))
-                if: deeper = 0
-                    Memory\address\free(found)
-                    return: 0
-                size_t: i 0U
-                while: i < count * items
-                    @@: slots (cast: (@@) found[i / items]\storage)
-                    deeper[i] := (cast: (@lmx) slots[i % items])
-                    i := i + 1U
-                Memory\address\free(found)
-                found := deeper
-                count := count * items
-                depth := depth + 1U
-            size_t: width Admission\arena_square_to_size_t\written(arena found[0])
-            size_t: k 0U
-            while: k < count
-                if: width = (cast: (size_t) -1) || Admission\arena_square_to_size_t\written(arena found[k]) != width || (levels > 1U && axis\written(levels - 1U) != (cast: (size_t) -1) && axis\written(levels - 1U) != width)
-                    Memory\address\free(found)
-                    return: 0
-                k := k + 1U
-            \out_rows := count
-            \out_width := width
-            return: found
-        axis:
-            size_t: depth
-            return: size_t
-            # the written extent of the axis at depth, (size_t) -1 where it is unwritten
-            written:
-                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
-                @byte: value (cast: (@byte) Records\owner_index_to_ref\read((cast: (@lmx) \type_fields\axes), depth))
-                if: Records\value\type_of(value) != Types\arena_to_ref_lmx\size(arena)
-                    return: (cast: (size_t) -1)
-                return: \(cast: (@size_t) value)
-        ---
-        matching:
-            @@lmx: found
-            size_t: count
-            size_t: items
-            return: int
-            # whether each of count [...] holds items [...]
-            squares:
-                size_t: i 0U
-                while: i < count
-                    if: length(found[i]) != items || Admission\arena_square\only(arena found[i]) = 0
-                        return: 0
-                    i := i + 1U
-                return: 1
-    ---
-    arena_type_to_int:
-        @KernelArena: arena
-        @lmx: type
-        return: int
-        # whether the extents of an Array TYPE recover the nesting of its [...]: two axes or more, at most one of them
-        # unwritten, and where one is, no written one zero
-        recovers:
+        @lmx: made
+        return: size_t
+        # The elements of square in order, written into made unless it is 0; (size_t) -1 where an element is not
+        # admitted or the rows do not agree. A row above the last axis holds rows alone or elements alone; the rows of
+        # one depth are as many as each other and hold as many elements, which fill the axes from there on. On the last
+        # axis rows only part the stream
+        walked:
             @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
-            size_t: product 0U
-            size_t: unknown 0U
-            if: length((cast: (@lmx) \type_fields\axes)) < 2U || Arrays\arena_description_product_unknown\read(arena type @product @unknown) != 0
+            @lmx: shape (cast: (@lmx) \type_fields\axes)
+            @@: extents (cast: (@@) shape\storage)
+            @AdmissionWalk: walk (cast: (@AdmissionWalk) Memory\count_size\allocate(1U sizeof(AdmissionWalk)))
+            if: walk = 0
+                return: (cast: (size_t) -1)
+            walk\arena := arena
+            walk\element := Arrays\arena_description\dense(arena type)
+            walk\made := made
+            walk\rank := length(shape)
+            walk\room := 8U
+            walk\axis := (cast: (@AdmissionAxis) Memory\count_size\allocate(walk\rank, sizeof(AdmissionAxis)))
+            walk\stack := (cast: (@AdmissionRow) Memory\count_size\allocate(walk\room, sizeof(AdmissionRow)))
+            size_t: result (cast: (size_t) -1)
+            if: walk\axis != 0 && walk\stack != 0
+                size_t: d 0U
+                while: d < walk\rank
+                    @AdmissionAxis: axis walk\axis + d
+                    axis\extent := (cast: (size_t) -1)
+                    if: Records\value\type_of((cast: (@byte) extents[d])) = Types\arena_to_ref_lmx\size(arena)
+                        axis\extent := \(cast: (@size_t) extents[d])
+                    axis\rows := axis\extent
+                    axis\count := (cast: (size_t) -1)
+                    d := d + 1U
+                result := Admission\walk_square\elements(walk square)
+            Memory\address\free(walk\axis)
+            Memory\address\free(walk\stack)
+            Memory\address\free(walk)
+            return: result
+    ---
+    walk_square:
+        @AdmissionWalk: walk
+        @lmx: square
+        return: size_t
+        # the walk of the [...] and of its rows, on the stack of the walk
+        elements:
+            if: Admission\walk_square_depth\opened(walk square 0U) != 0
+                return: (cast: (size_t) -1)
+            walk\stack\square := square
+            walk\stack\next := 0U
+            walk\stack\count := 0U
+            size_t: depth 1U
+            size_t: placed 0U
+            while: depth != 0U
+                @AdmissionRow: row walk\stack + (depth - 1U)
+                if: row\next = length(row\square)
+                    size_t: held row\count
+                    depth := depth - 1U
+                    if: depth < walk\rank && Admission\walk_depth_count\closed(walk depth held) != 0
+                        return: (cast: (size_t) -1)
+                    if: depth != 0U
+                        @AdmissionRow: outer walk\stack + (depth - 1U)
+                        outer\count := outer\count + held
+                    continue
+                @@: slots (cast: (@@) row\square\storage)
+                @byte: item (cast: (@byte) slots[row\next])
+                @lmx: name Names\arena_slot\lookup(walk\arena @slots[row\next])
+                if: Admission\arena_value_name\row(walk\arena item name) != 0
+                    row\next := row\next + 1U
+                    @lmx: inner (cast: (@lmx) item)
+                    if: Admission\walk_square_depth\opened(walk inner depth) != 0 || (depth = walk\room && Admission\walk\grown(walk) != 0)
+                        return: (cast: (size_t) -1)
+                    @AdmissionRow: next_row walk\stack + depth
+                    next_row\square := inner
+                    next_row\next := 0U
+                    next_row\count := 0U
+                    depth := depth + 1U
+                    continue
+                int: negate Admission\arena_value_name\minus(walk\arena item name)
+                if: negate != 0
+                    row\next := row\next + 1U
+                    if: row\next = length(row\square)
+                        return: (cast: (size_t) -1)
+                    item := (cast: (@byte) slots[row\next])
+                    name := Names\arena_slot\lookup(walk\arena @slots[row\next])
+                if: name != 0 || Admission\arena_value\number(walk\arena item) = 0
+                    return: (cast: (size_t) -1)
+                if: walk\made != 0 && Admission\walk_item_negate_count\put(walk item negate placed) != 0
+                    return: (cast: (size_t) -1)
+                placed := placed + 1U
+                row\count := row\count + 1U
+                row\next := row\next + 1U
+            return: placed
+    ---
+    walk_square_depth:
+        @AdmissionWalk: walk
+        @lmx: square
+        size_t: depth
+        return: int
+        # a row opened at depth: above the last axis, rows alone, as many as the others of its depth, or elements alone
+        opened:
+            if: depth + 1U >= walk\rank || Admission\arena_square\nested(walk\arena square) = 0
                 return: 0
-            return: unknown = 0U || (unknown = 1U && product != 0U)
+            @AdmissionAxis: axis walk\axis + depth
+            if: Admission\arena_square\only(walk\arena square) = 0 || (axis\rows != (cast: (size_t) -1) && axis\rows != length(square))
+                return: 1
+            axis\rows := length(square)
+            return: 0
+    ---
+    walk_depth_count:
+        @AdmissionWalk: walk
+        size_t: depth
+        size_t: count
+        return: int
+        # a row closed at depth with count elements: as many as the others of its depth, filling the axes from there on
+        closed:
+            @AdmissionAxis: axis walk\axis + depth
+            if: axis\count != (cast: (size_t) -1) && axis\count != count
+                return: 1
+            axis\count := count
+            size_t: known 1U
+            int: unwritten 0
+            size_t: d depth
+            while: d < walk\rank
+                @AdmissionAxis: below walk\axis + d
+                size_t: extent below\extent
+                if: extent = (cast: (size_t) -1)
+                    unwritten := 1
+                else:
+                    if: extent != 0U && known > (cast: (size_t) -1) / extent
+                        return: 1
+                    known := known * extent
+                d := d + 1U
+            if: known = 0U || unwritten = 0
+                return: count != known
+            return: count % known != 0U
+    ---
+    walk:
+        @AdmissionWalk: walk
+        return: int
+        grown:
+            @AdmissionRow: wider (cast: (@AdmissionRow) Memory\count_size\allocate(2U * walk\room, sizeof(AdmissionRow)))
+            if: wider = 0
+                return: 1
+            Memory\destination_source_count\copy(wider, walk\stack, walk\room * sizeof(AdmissionRow))
+            Memory\address\free(walk\stack)
+            walk\stack := wider
+            walk\room := 2U * walk\room
+            return: 0
+    ---
+    walk_item_negate_count:
+        @AdmissionWalk: walk
+        @byte: item
+        int: negate
+        size_t: count
+        return: int
+        # the element item admitted into the element TYPE, its value copied into the Array after count others
+        put:
+            @byte: admitted Admission\arena_type_literal_negate\record(walk\arena walk\element item negate)
+            if: admitted = 0
+                return: 1
+            size_t: bytes Types\item\bytes(walk\element)
+            Memory\destination_source_count\copy((cast: (@byte) walk\made\storage) + count * bytes, admitted, bytes)
+            return: 0
     ---
     arena_square:
         @KernelArena: arena
         @lmx: square
         return: int
-        # whether a [...] holds a [...]
+        # whether a [...] holds a row
         nested:
-            return: sizes\squares() != 0U
-        # whether every item of a [...] is a [...]
+            return: sizes\rows() != 0U
+        # whether every item of a [...] is a row
         only:
-            return: sizes\squares() = length(square)
+            return: sizes\rows() = length(square)
         sizes:
             return: size_t
-            squares:
+            rows:
                 @@: slots (cast: (@@) square\storage)
                 size_t: count 0U
                 size_t: i 0U
                 while: i < length(square)
-                    if: Admission\arena_value_name\square(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i])) != 0
+                    if: Admission\arena_value_name\row(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i])) != 0
                         count := count + 1U
                     i := i + 1U
                 return: count
-    ---
-    arena_square_to_size_t:
-        @KernelArena: arena
-        @lmx: square
-        return: size_t
-        # the elements a [...] writes, a minus standing before its own; (size_t) -1 where a minus has none or a [...]
-        # stands among them
-        written:
-            @@: slots (cast: (@@) square\storage)
-            size_t: count 0U
-            size_t: i 0U
-            while: i < length(square)
-                if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i])) != 0
-                    i := i + 1U
-                    if: i = length(square)
-                        return: (cast: (size_t) -1)
-                    ---
-                if: Admission\arena_value_name\square(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena @slots[i])) != 0
-                    return: (cast: (size_t) -1)
-                count := count + 1U
-                i := i + 1U
-            return: count
     ---
     arena_type:
         @KernelArena: arena
@@ -399,6 +410,11 @@ Admission:
             if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             return: length(name) = 1U && \(cast: (@char) name\storage) = '\\'
+        # a row of a [...] of elements: a [...] of its own, or a group without a name
+        row:
+            if: name = 0
+                return: Records\value\type_of(value) = Types\arena_to_ref_lmx\structure(arena)
+            return: square()
         # a [...]: a Structure named [
         square:
             if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)

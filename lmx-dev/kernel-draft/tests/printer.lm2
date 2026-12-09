@@ -77,6 +77,18 @@ PrinterCheck:
                 if: Records\value\type_of((cast: (@byte) places[i])) != Types\arena_to_ref_lmx\literal_spelling(arena) || Names\arena_slot\lookup(arena @places[i]) != 0
                     return: 27
                 i := i + 1U
+            # rows, [...] or groups as those a ; parts, agree with the axes as the translator requires: the first five are
+            # records, the last four are trees (rows of unequal length, rows among elements, rows against an extent, and
+            # a count no extent divides)
+            @lmx: rows sys\fromLmx(PrinterCheck\arena_text\made(arena "[2][2]int: a [1 2; 3 -4]\n[][2]int: b [(5 6) [7 8]]\n[]int: c [1 2; 3 4]\n[][]int: d [[1 2] [3 4]]\n[][0]int: e [[] []]\n[][]int: f [[1 2] [3]]\n[2][2]int: g [[1 2] 3 4]\n[2][3]int: h [[1 2] [3 4] [5 6]]\n[][3]int: i [1 2 3 4]\n"))
+            if: rows = 0 || length(rows) != 9U
+                return: 28
+            @@: row_places (cast: (@@) rows\storage)
+            size_t: row 0U
+            while: row < length(rows)
+                if: PrinterCheck\arena_slot\holds_structure(arena @row_places[row]) != (cast: (int) (row >= 5U))
+                    return: 29
+                row := row + 1U
             return: from_lmx_resolves_no_name()
         # no name is resolved: heads and words that nothing declares build their Structures as written, and so do the same
         # lines after declarations of those words

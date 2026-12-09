@@ -305,45 +305,45 @@ PhysicalCheck:
             @byte: record
             int: negate
             return: @byte
-            exact:
+            admitted:
                 @lmx: type spelled\system(word)
-                return: Types\arena_type_record_negate\exact(arena type record negate)
+                return: Types\arena_type_record_negate\admitted(arena type record negate)
         ---
         conversions:
             @byte: five integer\literal(5)
-            @byte: minus_five word_record_negate\exact("int" five 1)
+            @byte: minus_five word_record_negate\admitted("int" five 1)
             if: minus_five = 0 || \(cast: (@int) minus_five) != -5
                 return: 100
             @byte: three_hundred integer\literal(300)
             @byte: one integer\literal(1)
             @byte: two integer\literal(2)
-            if: word_record_negate\exact("char" three_hundred 0) != 0 || word_record_negate\exact("uint" one 1) != 0 || word_record_negate\exact("bool" two 0) != 0
+            if: word_record_negate\admitted("char" three_hundred 0) != 0 || word_record_negate\admitted("uint" one 1) != 0 || word_record_negate\admitted("bool" two 0) != 0
                 return: 101
-            @byte: truth word_record_negate\exact("bool" one 0)
-            @byte: whole word_record_negate\exact("double" one 0)
+            @byte: truth word_record_negate\admitted("bool" one 0)
+            @byte: whole word_record_negate\admitted("double" one 0)
             if: truth = 0 || \(cast: (@int) truth) != 1 || whole = 0 || \(cast: (@double) whole) != 1.0
                 return: 102
             @byte: tenth real\literal(0.1)
             @byte: half real\literal(1.5)
             @byte: even real\literal(2.0)
-            if: word_record_negate\exact("float" tenth 0) != 0 || word_record_negate\exact("double" tenth 0) = 0 || word_record_negate\exact("float" half 0) = 0
+            @byte: huge real\literal(1.0e39)
+            @byte: rounded word_record_negate\admitted("float" tenth 0)
+            if: rounded = 0 || \(cast: (@float) rounded) != (cast: (float) 0.1) || word_record_negate\admitted("double" tenth 0) = 0 || word_record_negate\admitted("float" half 0) = 0 || word_record_negate\admitted("float" huge 0) != 0
                 return: 103
-            @byte: integral word_record_negate\exact("short" even 1)
-            if: word_record_negate\exact("int" half 0) != 0 || integral = 0 || (cast: (int) \(cast: (@short) integral)) != -2
+            @byte: integral word_record_negate\admitted("short" even 1)
+            if: word_record_negate\admitted("int" half 0) != 0 || integral = 0 || (cast: (int) \(cast: (@short) integral)) != -2
                 return: 104
             ulonglong: large 9007199254740993ULL
             @lmx: wide_literal Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\decimal(arena) spelled\system("ulonglong"))
-            @byte: inexact Records\arena_description_source\write(arena wide_literal @large)
-            large := 9007199254740992ULL
-            @byte: exact Records\arena_description_source\write(arena wide_literal @large)
-            if: word_record_negate\exact("double" inexact 0) != 0 || word_record_negate\exact("double" exact 0) = 0
+            @byte: nearest word_record_negate\admitted("double" Records\arena_description_source\write(arena wide_literal @large) 0)
+            if: nearest = 0 || \(cast: (@double) nearest) != 9007199254740992.0
                 return: 105
             char: high (cast: (char) 255)
             @lmx: quoted_literal Types\arena_family_target\literal(arena Types\arena_to_ref_lmx\quoted(arena) Types\arena_to_ref_lmx\character(arena))
             @byte: quoted Records\arena_description_source\write(arena quoted_literal @high)
-            if: word_record_negate\exact("char" quoted 0) = 0
+            if: word_record_negate\admitted("char" quoted 0) = 0
                 return: 106
-            if: (cast: (int) high) < 0 && word_record_negate\exact("uchar" quoted 0) != 0
+            if: (cast: (int) high) < 0 && word_record_negate\admitted("uchar" quoted 0) != 0
                 return: 107
             return: 0
         spelled:

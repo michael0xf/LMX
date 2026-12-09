@@ -519,15 +519,16 @@ Types:
             @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
             return: fields\family = type && \fields\bytes != 0U && type != Types\arena_to_ref_lmx\meta(arena) && type != Types\arena_to_ref_lmx\structure(arena) && type != Types\arena_to_ref_lmx\characters(arena) && type != Types\arena_to_ref_lmx\pointer(arena)
         ---
-    # a new record of the numeric TYPE type holding exactly the number record holds (a numeric scalar, or a literal over
-    # one), negated where negate; 0 where it is not exactly a value of type (Р137: no inexact result)
+    # a new record of the numeric TYPE type holding the number record holds (a numeric scalar, or a literal over one),
+    # negated where negate: exactly in an integer or logical TYPE (Р137: no inexact result), by the C rounding in a
+    # floating one; 0 where type holds none
     arena_type_record_negate:
         @KernelArena: arena
         @lmx: type
         @byte: record
         int: negate
         return: @byte
-        exact:
+        admitted:
             if: arena = 0 || type = 0 || record = 0 || Types\item_to_ref_lmx\numeric(type) = 0
                 return: 0
             @lmx: source Records\value\type_of(record)
@@ -625,12 +626,12 @@ Types:
                     size_t: width Types\item\bytes(type)
                     if: width = sizeof(float)
                         float: single (cast: (float) number)
-                        if: (cast: (ldouble) single) != number
+                        if: single - single != 0.0f
                             return: 0
                         return: Records\arena_description_source\write(arena type @single)
                     if: width = sizeof(double)
                         double: twice (cast: (double) number)
-                        if: (cast: (ldouble) twice) != number
+                        if: twice - twice != 0.0
                             return: 0
                         return: Records\arena_description_source\write(arena type @twice)
                     return: Records\arena_description_source\write(arena type @number)

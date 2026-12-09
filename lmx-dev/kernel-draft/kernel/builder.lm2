@@ -234,7 +234,7 @@ Builder:
             @KernelTypeFields: literal_fields (cast: (@KernelTypeFields) literal\storage)
             if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \literal_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: 0
-            return: Types\arena_type_record_negate\exact(arena Types\arena_to_ref_lmx\size(arena) written 0)
+            return: Types\arena_type_record_negate\admitted(arena Types\arena_to_ref_lmx\size(arena) written 0)
     ---
     arena_value_name:
         @KernelArena: arena

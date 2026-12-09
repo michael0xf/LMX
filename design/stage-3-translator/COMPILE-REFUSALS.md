@@ -143,13 +143,15 @@ These records changed to trees, but the reason is a parser rule or an author's d
 
 - 474 = 456, 475 = 456, 476 = 464, 477 = 460, 478 = 461, 479 = 458, 480 = 467: the same sources. The former P0 refuses them as their twins (D036). They never refused in the manifest (added as trees), so they are not in the moved list (Opus, 8 Dec).
 
-## Rows of 8 Dec (Opus): two compile-time refusals and one stage-3 rule
+## Rows of 8 Dec: four compile-time refusals and one stage-3 rule
 
 | row | kind | minimal source | source | status |
 | --- | --- | --- | --- | --- |
 | S1 | compile-time refusal: a string head inside the tree of compiled methods | a quoted head such as `"s": 1` inside a method that `sys\compile` compiles | `html/LMX_grammar.en.md:168`: "The compiler keeps its earlier rules: a name there takes the portable form, so it refuses such a head inside the tree of compiled methods."; commit `b2919a586` | no record yet; stage 3 writes the test; the parser and the graph keep the head |
 | S2 | stage-3 rule, not a refusal: the index reading of a free square after `)` or `]` | `m[i][j]` (the same graph as `m[i] [j]`), `f(a)[i]` (the same graph as `f(a) [i]`) | `html/LMX_grammar.en.md:431`: "Whether such a square indexes the item before it is decided by the translator, in the context where an index is wanted."; the author's words in `LMX_blog/2026-12-08-square-meaning-at-compile.md:255` | a rule of the translator; no refusal row; the graph has no `][` or `)[` |
 | S3 | compile-time refusal: the literal fits no TYPE | `99999999999999999999`, `1e999`, `'\x100'` where a method that `sys\compile` compiles uses them | the builder keeps a literal that no TYPE holds as its spelling, a leaf of the TYPE of a literal spelling (Opus, 8 Dec; `lmx-dev/kernel-draft/kernel/literal.lm2`) | no record yet; stage 3 writes the test; the parser and the graph keep the leaf |
+| S4 | compile-time refusal, a translator gap: a negative number as a pointer's address | `@int: p -1` | decision 7 (`design/stage-2-parser/PORT.md`): an address is non-negative; the builder keeps the tree, while the bootstrap translator takes it (Opus, 8 Dec) | stage 3 writes the test |
+| S5 | compile-time refusal, a translator gap: an inexact floating literal into an integer TYPE | `int: x 5.5` | R137, the integer contract: an inexact result is refused; the builder keeps the tree, while the bootstrap translator takes it | stage 3 writes the test |
 
 ## Open
 

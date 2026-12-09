@@ -663,7 +663,8 @@ Printer:
     state_array:
         @PrinterState: state
         @lmx: array
-        # the elements of an Array record as the [...] that writes them, nested by its axes, one of which may be unwritten
+        # the elements of an Array record as the [...] that writes them, nested by its axes where they give the rows, at
+        # most one of them unwritten; else flat
         elements:
             @KernelArena: arena state\arena
             @lmx: type Records\value\type_of((cast: (@byte) array))
@@ -678,6 +679,7 @@ Printer:
             # the extents, one of which the length gives, then the elements of a [...] at each depth
             size_t: written 1U
             size_t: unwritten depth
+            size_t: unknown 0U
             size_t: d 0U
             while: d < depth
                 if: Records\value\type_of((cast: (@byte) axes[d])) = Types\arena_to_ref_lmx\size(arena)
@@ -685,9 +687,15 @@ Printer:
                     written := written * blocks[d]
                 else:
                     unwritten := d
+                    unknown := unknown + 1U
                 d := d + 1U
-            if: unwritten != depth && written != 0U
-                blocks[unwritten] := length(array) / written
+            if: unknown > 1U
+                depth := 1U
+                blocks[0] := length(array)
+            else:
+                if: unwritten != depth && written != 0U
+                    blocks[unwritten] := length(array) / written
+                ---
             d := depth
             blocks[depth] := 1U
             while: d > 0U

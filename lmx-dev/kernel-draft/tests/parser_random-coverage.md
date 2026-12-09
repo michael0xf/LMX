@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 229, partial 37, not covered 14, not a parser rule 8.
+Totals over 288 rule rows: covered 234, partial 37, not covered 9, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -32,7 +32,7 @@ Totals over 288 rule rows: covered 229, partial 37, not covered 14, not a parser
 | 1.2.8 | 1.2 | Case, Unicode, spaces and line breaks remain as written. | base, 4 | words, exact content | partial (no line break inside an exact name) |
 | 1.2.9 | 1.2 | A backslash inside the name is an ordinary character. | 4 | content | covered |
 | 1.2.10 | 1.2 | The closing backtick is required. | 8 | 8 (which 10: the closing backtick is missing) | covered (refusal) |
-| 1.2.11 | 1.2 | The character with code 0 is not allowed in a name. | 8 | 8 (which 11: code 0 inside a name) | covered (refusal) |
+| 1.2.11 | 1.2 | The character with code 0 is not allowed in a name. | 8 | 8 (which 11: code 0 inside an exact name) | covered (refusal) |
 | 1.2.12 | 1.2 | The structural grammar has no reserved names: node is parsed in the same way as field. | 12 | 12 (which 8: node and field are parsed alike) | covered |
 | 1.2.13 | 1.2 | The parser takes as a bare name whatever the data grammar does not use for its own structure. | base | 0-3 | covered |
 | 1.2.14 | 1.2 | The forbidden set: space, tab, line breaks, , ; ( ) [ ] { } #, backtick, both quotes, and the signs = : . \ ? + - * / % ! < > \& \| ^ ~. | base | 0-3 (forbidden set) | covered (the dot is handled by 7.3) |
@@ -214,7 +214,7 @@ Totals over 288 rule rows: covered 229, partial 37, not covered 14, not a parser
 | 2.6.2.4 | 2.6.2 | An exact identifier is matched by its full spelling, including backticks. | 4 | exact heads; dump with backticks | covered (the matching itself is semantic) |
 | 2.6.2.5 | 2.6.2 | Example: D with Point, end: Point and int: y 2 keeps every field's original parent. | 13 | 13 (which 0: D with Point, end and int) | covered |
 | 2.6.2.6 | 2.6.2 | The nesting is also valid without the end field; in stored data, end can simply name a field. | 13 | 13 (which 0: with and without end) | covered |
-| 2.6.2.7 | 2.6.2 | Name :: description remains an ordinary expression with the :: token. | - | - | not covered (open: whether :: is a sign, so a vertical line holding it is a Structure) |
+| 2.6.2.7 | 2.6.2 | Name :: description remains an ordinary expression with the :: token. | 13 | 13 (which 9: Name :: description and Name::description, :: a composite operator token) | covered |
 | 2.6.2.8 | 2.6.2 | The parser requires the matching ) or ] to complete a round or square form. | 6, 8 | - | covered |
 | 2.6.2.9 | 2.6.2 | In Mix, the marks {end: value} and {end} close markup ranges under the Mix rules. | 9 | {end: blue} in template 3 | partial ({end} is not generated) |
 | 2.6.3.1 | 2.6.3 | return in DATA describes a method's result; in CODE it returns from the method. | 13 | 13 (which 1: return as an ordinary field) | partial (the parser part; the method meaning is semantic) |
@@ -299,9 +299,9 @@ Totals over 288 rule rows: covered 229, partial 37, not covered 14, not a parser
 | 7.2.6 | 7.2 | Open brackets, quotes, and paired text or comment fences must still be closed. | 8 | brackets and quotes | partial (no unclosed comment fence or block text) |
 | 7.2.1.1 | 7.2.1 | Parsing retains field order, nesting, heads, comments and Mix markup as structure. | base, 9 | dump; printer check | covered |
 | 7.2.1.2 | 7.2.1 | Spellings (indentation, fences, blank lines, separators and forms) leave no record of their own. | 9, base | round trip | covered |
-| 7.2.1.3 | 7.2.1 | The terminal primitive field int: value 5 retains the name value and the pair {int 5}. | - | - | not covered (typed-record heads are not generated) |
-| 7.2.1.4 | 7.2.1 | int: value other retains its full structural form. | - | - | not covered |
-| 7.2.1.5 | 7.2.1 | Examples Plain and Structured: the graph retains the complete structure and sys\toLmx prints it. | - | - | not covered |
+| 7.2.1.3 | 7.2.1 | The terminal primitive field int: value 5 retains the name value and the pair {int 5}. | 13 | 13 (which 10: int: value 5 as a typed record, printed as the Frame of its type) | covered |
+| 7.2.1.4 | 7.2.1 | int: value other retains its full structural form. | 13 | 13 (which 10: int: value other keeps its structural form) | covered |
+| 7.2.1.5 | 7.2.1 | Examples Plain and Structured: the graph retains the complete structure and sys\toLmx prints it. | 13 | 13 (which 10: the Plain and Structured example) | covered |
 | 7.3.1 | 7.3 | A dot inside a word is a byte of the word, like a letter; the word keeps the whole token. | base | words with dots | covered |
 | 7.3.2 | 7.3 | c.sqrt(9) and py.math.sqrt(9) have one head each, with a body containing the atom 9. | 7 | random words with dots | covered |
 | 7.3.3 | 7.3 | file.txt and a.b are single words. | base | - | covered |
@@ -310,6 +310,6 @@ Totals over 288 rule rows: covered 229, partial 37, not covered 14, not a parser
 | 7.3.6 | 7.3 | The word ends at horizontal whitespace, newline, comma, semicolon, a bracket, colon, a sign, comment start or item end. | base | separators, brackets, sign, comment | covered |
 | 7.3.7 | 7.3 | Brackets following a word use the ordinary Frame and suffix rules. | 7, 9 | - | covered |
 | 7.4.1 | 7.4 | Here N = 3: parentheses and # inside raw text remain contents; a four-quote run contributes three quotes. | 3 | multiline | covered |
-| 7.4.2 | 7.4 | A block fence closes only with its original length; a shorter === line is text. | 14 | - | not covered |
+| 7.4.2 | 7.4 | A block fence closes only with its original length; a shorter === line is text. | 3 | 3 (block text: a line of fewer signs than the fence is text) | covered |
 | 7.4.3 | 7.4 | All text between the fences forms one field of doc; the value remains inside doc. | 14 | block text under a head | covered |
 

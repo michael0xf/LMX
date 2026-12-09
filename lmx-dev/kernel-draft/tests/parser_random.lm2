@@ -655,10 +655,10 @@ ParserRandomCheck:
                         dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
                 if: which = 5U
                     if: pos = 0U
-                        text_str\add("(a bc\nd; efgh sdf; ddg g)\n")
+                        text_str\add("(a bc\n    d; efgh sdf; ddg g)\n")
                         dump_str\add("structure fields=1\n  structure fields=3\n    structure fields=3\n      atom \"a\"\n      atom \"bc\"\n      atom \"d\"\n    structure fields=2\n      atom \"efgh\"\n      atom \"sdf\"\n    structure fields=2\n      atom \"ddg\"\n      atom \"g\"\n")
                     if: pos = 1U
-                        text_str\add("(a b\nc)\n")
+                        text_str\add("(a b\n    c)\n")
                         dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n")
                 # 2.3.12: with no comma nothing is grouped: f(a := 1 b := 2) is six fields, and f(a := 1 b) is four (the operator takes its neighbours)
                 if: which = 12U
@@ -685,10 +685,10 @@ ParserRandomCheck:
                 if: which = 6U
                     if: pos = 0U
                         text_str\add("D: (\n    a\n    b\n        c\n    d\n)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=4\n    atom \"a\"\n    atom \"b\"\n    structure fields=1\n      atom \"c\"\n    atom \"d\"\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=4\n      atom \"a\"\n      atom \"b\"\n      structure fields=1\n        atom \"c\"\n      atom \"d\"\n")
                     if: pos = 1U
                         text_str\add("D: (\n    a\n        b\n    c\n)\n")
-                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=3\n    atom \"a\"\n    structure fields=1\n      atom \"b\"\n    atom \"c\"\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=1\n    structure fields=3\n      atom \"a\"\n      structure fields=1\n        atom \"b\"\n      atom \"c\"\n")
                 # 1.1.2: each field position is a separate occurrence, even when its name or value is repeated
                 if: which = 7U
                     if: pos = 0U
@@ -804,6 +804,22 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("x: ()\n")
                         dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n")
+                # 2.6.2.7: Name :: description is an ordinary expression with its operands and the :: token; :: is a composite operator token (3.2)
+                if: which = 9U
+                    if: pos = 0U
+                        text_str\add("Name :: description\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"Name\"\n    atom \"::\"\n    atom \"description\"\n")
+                    if: pos = 1U
+                        text_str\add("Name::description\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"Name\"\n    atom \"::\"\n    atom \"description\"\n")
+                # 7.2.1.3, 7.2.1.4, 7.2.1.5: int: value 5 is a terminal primitive field, printed as the Frame of its type; int: value other is a Frame with two fields
+                if: which = 10U
+                    if: pos = 0U
+                        text_str\add("Plain:\n    int: value 5\nStructured:\n    int: value other\n")
+                        dump_str\add("structure fields=2\n  frame head=\"Plain\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"5\"\n  frame head=\"Structured\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"other\"\n")
+                    if: pos = 1U
+                        text_str\add("int: value 5\nint: value other\n")
+                        dump_str\add("structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"other\"\n")
         ---
         sign_atom:
             run:
@@ -875,7 +891,7 @@ ParserRandomCheck:
                 segment_forms\run(pick\value(14U))
                 return: text_used
             if: current_family = 13U
-                trailer_forms\run(pick\value(9U))
+                trailer_forms\run(pick\value(11U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))
@@ -2189,7 +2205,9 @@ ParserRandomCheck:
                 size_t: lines pick\value(4U)
                 size_t: line 0U
                 while: line < lines
-                    size_t: shape pick\value(3U)
+                    size_t: shape pick\value(4U)
+                    if: shape = 3U
+                        shape := 1U
                     if: shape = 0U
                         size_t: signs fence_marks + 1U + pick\value(2U)
                         at := 0U
@@ -2200,7 +2218,15 @@ ParserRandomCheck:
                         while: at + 1U < signs
                             dump_str\add("=")
                             at := at + 1U
-                    if: shape != 0U
+                    # 7.4.2: a block fence closes only with its original length; a line of fewer signs than the fence is text
+                    if: shape = 2U
+                        size_t: short_signs fence_marks - 1U
+                        at := 0U
+                        while: at < short_signs
+                            utf8\put(61U)
+                            dump_str\add("=")
+                            at := at + 1U
+                    if: shape = 1U
                         if: pick\value(2U) = 0U
                             text_str\add("  ")
                             dump_str\add("  ")
@@ -2260,7 +2286,7 @@ ParserRandomCheck:
             size_t: code
             return: int
             is:
-                if: code = 9U || code = 10U || code = 13U || code = 32U || code = 0U
+                if: code = 9U || code = 10U || code = 13U || code = 32U
                     return: 1
                 if: code > 127U
                     return: 0
@@ -2597,9 +2623,9 @@ ParserRandomCheck:
                     text_str\add("`abc")
                 # 1.2: the character with code 0 is not allowed in a name
                 if: which = 11U
-                    text_str\add("a")
+                    text_str\add("`a")
                     text_byte\add((cast: (char) 0))
-                    text_str\add("b")
+                    text_str\add("b`")
                 # 1.4.1: a closing ordinary quote must be followed by a field boundary
                 if: which = 12U
                     text_str\add("\"a\"b")

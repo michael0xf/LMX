@@ -124,7 +124,7 @@ class OperatorTypes(unittest.TestCase):
         return analyse(env, tree(text)).type
 
     def test_comparisons_and_logic_give_int(self):
-        for operator in ("=", "==", "!=", "<", ">", "<=", ">=", "&&", "||"):
+        for operator in ("=", "!=", "<", ">", "<=", ">=", "&&", "||"):
             self.assertEqual(self.type_of(f"a {operator} b", a=LONG, b=DOUBLE), INT, operator)
         self.assertEqual(self.type_of("p = q", p=self.POINTER, q=self.POINTER), INT)
 

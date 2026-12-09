@@ -45,6 +45,15 @@ ROWS = (
 )
 
 
+class DoubleEqualsRefusal(unittest.TestCase):
+    """`==` is not an LMX operation; equality is `=` (author, 9 December). The lexer refuses the token where it stands."""
+
+    def test_double_equals_is_refused_with_the_equality_message(self):
+        with self.assertRaises(BootstrapError) as caught:
+            analyze([("probe.lm2", TEMPLATE.format(form="int: x 1 == 2"))], abi=ABI, entry="probe\\run", target_os="linux")
+        self.assertEqual(caught.exception.message, "`==` is not an LMX operation; equality is `=`")
+
+
 class OperatorRefusals(unittest.TestCase):
     """Each generated test below is one row: the same probe shape, one operator per test."""
 

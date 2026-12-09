@@ -43,7 +43,7 @@ PTRDIFF = Type("scalar", "ptrdiff_t")
 FLOATING = frozenset(("float", "double", "ldouble"))
 
 # LMX writes equality as `=`; the logical operators give an int like the comparisons
-COMPARISONS = frozenset(("=", "==", "!=", "<", ">", "<=", ">="))
+COMPARISONS = frozenset(("=", "!=", "<", ">", "<=", ">="))
 LOGICAL = frozenset(("&&", "||"))
 
 # The roles of a template side (semantics 6.2.3: VALUE, PLACE, DATA or a retained expression).  CONDITION is not a mode

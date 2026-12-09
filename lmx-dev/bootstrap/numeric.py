@@ -156,7 +156,7 @@ def arithmetic_type(op: str, left: Type, right: Type | None,
     if op in ("%", "&", "|", "^") and (left.name in _FLOAT_RANK or right.name in _FLOAT_RANK):
         raise BootstrapError("integer operator received a floating operand")
     result = _usual(left, right, abi)
-    if op in ("=", "==", "!=", "<", ">", "<=", ">="):
+    if op in ("=", "!=", "<", ">", "<=", ">="):
         return INT
     if op not in ("+", "-", "*", "/", "%", "&", "|", "^", "?:"):
         raise BootstrapError(f"unsupported numeric operation {op!r}")
@@ -165,7 +165,7 @@ def arithmetic_type(op: str, left: Type, right: Type | None,
 
 # Static values of integer constant expressions, by the machine contract of the emitted C: a TYPE size and the same
 # expression in CODE have one value and one TYPE.  (The interpreter's refusal of an inexact result is L3's contract.)
-_STATIC_COMPARISONS = {"=": operator.eq, "==": operator.eq, "!=": operator.ne, "<": operator.lt, ">": operator.gt,
+_STATIC_COMPARISONS = {"=": operator.eq, "!=": operator.ne, "<": operator.lt, ">": operator.gt,
                        "<=": operator.le, ">=": operator.ge}
 _STATIC_ARITHMETIC = {"+": operator.add, "-": operator.sub, "*": operator.mul, "&": operator.and_,
                       "|": operator.or_, "^": operator.xor}

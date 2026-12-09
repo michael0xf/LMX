@@ -266,6 +266,8 @@ def lex(text: str, source: str = "<input>", *,
         op = next((op for op in _OPERATORS if text.startswith(op, pos)), None)
         if op is None:
             raise BootstrapError(f"unsupported source character {ch!r}", location)
+        if op == "==":
+            raise BootstrapError("`==` is not an LMX operation; equality is `=`", location)
         result.append(Token("op", op, line, column, source))
         advance(op)
     return result
@@ -635,7 +637,7 @@ _BINARY = {
     "/=": (10, 10), "%=": (10, 10), "<<=": (10, 10), ">>=": (10, 10),
     "&=": (10, 10), "|=": (10, 10), "^=": (10, 10),
     "||": (30, 31), "&&": (40, 41), "|": (50, 51), "^": (60, 61),
-    "&": (70, 71), "=": (80, 81), "==": (80, 81), "!=": (80, 81),
+    "&": (70, 71), "=": (80, 81), "!=": (80, 81),
     "<": (90, 91), "<=": (90, 91), ">": (90, 91), ">=": (90, 91),
     "<<": (100, 101), ">>": (100, 101), "+": (110, 111), "-": (110, 111),
     "*": (120, 121), "/": (120, 121), "%": (120, 121),

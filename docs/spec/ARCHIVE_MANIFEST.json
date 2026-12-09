@@ -107,8 +107,8 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 36424,
-      "sha256": "02d556816dd0498dd2cea5d955d409e903684b621669980dda95837b62ead6ca"
+      "bytes": 37543,
+      "sha256": "51b5fc68c6cb726c2019bd44fe72fd280de7613ebaedca6157d119c77e350710"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
@@ -192,13 +192,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 562309,
-      "sha256": "c0c4b833ffa9f14980cf2e5a78684bb1bbcd1f4745cbbb25dce54a4b9ed37f91"
+      "bytes": 563263,
+      "sha256": "1151f66380d3ffb4cdf53d6bac9b0d80d5f0483b1ea2016a397433f24aa9f6ee"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 950347,
-      "sha256": "98e98e958b31fd1dae6306ff6c0044c9bbf32ee3f4526b8dce58c41ab9ca89de"
+      "bytes": 951814,
+      "sha256": "289f7a661f8e3e9920c44fac7e17453b64189f2f7841b3dddba4fd82dbed4715"
     },
     {
       "path": "LMX_semantics_guide.en.md",

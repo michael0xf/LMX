@@ -953,7 +953,7 @@ A declaration *executed inside an expression* retains ordinary declaration/admis
 <a id="operand-receiver"></a>
 ### User operators: three shapes and one consuming contract
 
-When translating a reached call, ordinary `satisfies` matches the resolved method’s DATA against the operator templates. The bilateral template is checked first, then the unilateral templates. Infix, prefix and suffix describe operator positions. Grouping requires no notation-switch call. The supplied inputs are exactly:
+When translating a reached call, ordinary `satisfies` matches the resolved method’s DATA against the operator templates. The bilateral template is checked first, then the unilateral templates. At the occurrence the arguments decide: where the left or right argument of an operation is unsuitable — absent, another operation, or a TYPE, which is no value — and the other is correct, the operation is unary on the correct side, if it declares the unilateral template of that side: `-` and `+` have only the prefix one, so for them only the left argument can be the unsuitable one; so `-x` at the start, `a * -b`, `(int) -x` and `(T) \p` read the sign as the prefix of the next operand, while `a -b` between two values stays a subtraction (the author, 9 Dec: «неподходящий аргумент left или right при одном корректном -- унарный оператор!»). Infix, prefix and suffix describe operator positions. Grouping requires no notation-switch call. The supplied inputs are exactly:
 
 | Shape | Inputs in order |
 | --- | --- |
@@ -1049,6 +1049,7 @@ These are acceptance requirements, not claims of a completed runtime run.
 | Case | Required behavior |
 | --- | --- |
 | An operator matches bilateral and unilateral requirements | Check the bilateral template first |
+| One left/right argument is unsuitable (absent, an operation, a TYPE), the other correct | The unary operation on the correct side, if it has the template of that side (`-` and `+` only the prefix one): `(int) -x` casts `-x`, `a -b` subtracts |
 | Infix, prefix and suffix invocation | Exactly left/depth/right, depth/right and left/depth respectively |
 | `(a b c) op (d e f)` after inner operations | One group per side; the consumer determines element use |
 | Ordinary `2 + 3 * 4`; `linear(2 + 3 * 4)` | 14; 20 |

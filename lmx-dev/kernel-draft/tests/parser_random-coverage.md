@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 207, partial 37, not covered 36, not a parser rule 8.
+Totals over 288 rule rows: covered 209, partial 37, not covered 34, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -148,8 +148,8 @@ Totals over 288 rule rows: covered 207, partial 37, not covered 36, not a parser
 | 2.4.2 | 2.4 | In dotted notation, leading dots set the level; spaces and tabs between them do not change it. | 1 | spaces between dots | partial (no tab between dots) |
 | 2.4.3 | 2.4 | In indented notation, each deeper indentation opens one level regardless of the number of spaces. | 1, 9 | widths; tabs | covered |
 | 2.4.4 | 2.4 | A dedent returns to one of the established levels. | 1 | - | covered |
-| 2.4.5 | 2.4 | Dotted delimiters can also be used with indented notation. | 1 | - | not covered (dotted and indented are never mixed in one source) |
-| 2.4.6 | 2.4 | A dot after indentation spaces is an ordinary . atom. | 1 | - | not covered |
+| 2.4.5 | 2.4 | Dotted delimiters can also be used with indented notation. | 1 | - | not covered (contradicts 2.4.6 for a dot after indentation; open with the author) |
+| 2.4.6 | 2.4 | A dot after indentation spaces is an ordinary . atom. | 1 | - | not covered (held: 2.4.5 and 2.4.6 conflict for a dot after indentation; open with the author) |
 | 2.4.7 | 2.4 | The adjacent pair .( starts a modifier. | 7 | depth field | covered (after a word or a closing bracket) |
 | 2.4.8 | 2.4 | Examples: Point with dotted and indented fields put two fields in the body of Point. | 1 | - | covered |
 | 2.4.9 | 2.4 | One physical line can contain several nested Frames, and one Frame can occupy several lines. | 10, 11 | - | covered |
@@ -162,7 +162,7 @@ Totals over 288 rule rows: covered 207, partial 37, not covered 36, not a parser
 | 2.4.16 | 2.4 | A deeper line after a scalar opens an anonymous Structure field. | 1 | kind 13 | covered |
 | 2.4.17 | 2.4 | A decrease to any established level closes the intervening blocks. | 1 | - | covered |
 | 2.4.18 | 2.4 | Nested forms within a line do not change that line's own level. | 10, 1 | nested tails | covered |
-| 2.4.19 | 2.4 | Extra colons do not allow a nesting level to be skipped. | 8 | which 5 (markers only) | not covered (no skipped level through colons) |
+| 2.4.19 | 2.4 | Extra colons do not allow a nesting level to be skipped. | 8 | 8 (which 19: a dotted line two levels below a line with colons) | covered (refusal) |
 | 2.4.20 | 2.4 | Examples: r: / . twice: / . . 3 / --- with the same ownership as r: twice: 3. | 1 | dotted markers | covered |
 | 2.4.21 | 2.4 | Example: r: twice: with a marker at level 1 completes the empty twice Frame. | 1 | fence inside a frame | covered |
 | 2.5.1 | 2.5 | Round, square and Mix regions use the same source-level rules. | 6, 8, 9 | round, square; Mix in template 3 | partial (Mix only in one template) |
@@ -170,10 +170,10 @@ Totals over 288 rule rows: covered 207, partial 37, not covered 36, not a parser
 | 2.5.3 | 2.5 | Only a line beginning with the matching closer may return to the opener's level. | 8 | 8 (which 17: only the closer returns to the opener's level) | covered (refusal) |
 | 2.5.4 | 2.5 | A matching ) or ] closes its own region and any short forms open within it. | 6, 8, 10 | - | covered |
 | 2.5.5 | 2.5 | A different closing device cannot supply a missing bracket. | 8 | which 7 | covered (refusal) |
-| 2.5.6 | 2.5 | Example D: ( with vertical lines a, b, c nested, d and ) has four fields. | 6 | - | not covered (vertical lines inside parentheses) |
+| 2.5.6 | 2.5 | Example D: ( with vertical lines a, b, c nested, d and ) has four fields. | 12 | 12 (which 6: vertical lines inside parentheses, a nested line) | covered |
 | 2.5.7 | 2.5 | Empty () is a bounded Structure. | 6 | fields 0 | covered |
-| 2.5.8 | 2.5 | (): value has the distinct head () and a body containing value; []: value has a symbolic head. | 10 | - | not covered |
-| 2.5.9 | 2.5 | A nonempty bounded group can be a complete head before a colon, as in (Model): p. | 10 | - | not covered |
+| 2.5.8 | 2.5 | (): value has the distinct head () and a body containing value; []: value has a symbolic head. | 10 | - | not covered (the dump form of a bounded or symbolic head is open) |
+| 2.5.9 | 2.5 | A nonempty bounded group can be a complete head before a colon, as in (Model): p. | 10 | - | not covered (the dump form of a bounded head before a colon is open) |
 | 2.5.10 | 2.5 | A closing bracket without an opener is an error. | 8 | which 6 | covered (refusal) |
 | 2.5.11 | 2.5 | A bracket inside Mix cannot close an outer pair: x: a {)} b is invalid. | 8 | 8 (which 8: a bracket inside Mix closes no outer pair) | covered |
 | 2.5.12 | 2.5 | Protected literal and raw-comment contents do not supply structural brackets. | 3, 4, 9 | quotes with brackets; template 2 | covered |

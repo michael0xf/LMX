@@ -656,6 +656,14 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("(a b\nc)\n")
                         dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n")
+                # 2.5.6: vertical lines inside parentheses: a line one level deeper opens a nested Structure, and the lines are fields
+                if: which = 6U
+                    if: pos = 0U
+                        text_str\add("D: (\n    a\n    b\n        c\n    d\n)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=4\n    atom \"a\"\n    atom \"b\"\n    structure fields=1\n      atom \"c\"\n    atom \"d\"\n")
+                    if: pos = 1U
+                        text_str\add("D: (\n    a\n        b\n    c\n)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=3\n    atom \"a\"\n    structure fields=1\n      atom \"b\"\n    atom \"c\"\n")
         ---
         sign_atom:
             run:
@@ -724,7 +732,7 @@ ParserRandomCheck:
                 vertical_lines\run(pick\value(4U))
                 return: text_used
             if: current_family = 12U
-                segment_forms\run(pick\value(6U))
+                segment_forms\run(pick\value(7U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))
@@ -752,7 +760,7 @@ ParserRandomCheck:
                     if: st_root[top] = 1U
                         text_str\add("\n")
                     if: current_family = 8U && st_root[top] = 1U
-                        family8_text\add(pick\value(19U))
+                        family8_text\add(pick\value(20U))
                     if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
                         # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
                         repeat_byte\run(81U, 45U)
@@ -2458,6 +2466,9 @@ ParserRandomCheck:
                 if: which = 17U
                     text_str\add("x: (a\nb)")
                 # 2.5 and 2.6.4: a blank line inside a bounded form reports a missing internal closer
+                # 2.4.19: extra colons do not allow a nesting level to be skipped: a dotted line two levels below a line with colons is an invalid jump
+                if: which = 19U
+                    text_str\add("a: b: c\n.. d\n")
                 if: which = 18U
                     text_str\add("(a\n\nb)")
         ---

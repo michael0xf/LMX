@@ -58,6 +58,7 @@ Fields:
             @P0Slice: slice Fields\document_text_count_line_column_to_ref_P0Slice\made(document text count line column)
             if: slice = 0
                 return: Parser\document_to_int\out_of_memory(document)
+            slice\leads := stream\event_leads
             int: grouped stream\form = Parser\form\group && level = 0U
             int: of_kind Fields\kind\item
             if: grouped != 0
@@ -137,7 +138,10 @@ Fields:
             size_t: line 0U
             size_t: column 0U
             Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(slice\text, slice\count, start, slice\line, slice\column, @line, @column)
-            return: Fields\document_text_count_line_column_to_ref_P0Slice\made(document, slice\text + start, count, line, column)
+            @P0Slice: part Fields\document_text_count_line_column_to_ref_P0Slice\made(document, slice\text + start, count, line, column)
+            if: part != 0 && start = 0U
+                part\leads := slice\leads
+            return: part
     ---
     document_kind_slice_at_end_to_ref_P0Context:
         @P0Document: document

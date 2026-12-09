@@ -125,6 +125,8 @@ layout:
         size_t: count
         size_t: line
         size_t: column
+        # its first byte begins its line, after the leading zone
+        int: leads
     # A context of the field reader: what it reads (kind) and how the one under it takes it (then); the slice, where it
     # stands and where it ends; the body its fields or the parts of its run go to
     P0Context:
@@ -306,6 +308,7 @@ layout:
         size_t: event_offset
         size_t: event_count
         size_t: event_column
+        int: event_leads
         # the last line has been read
         int: at_end
         # the item whose fields are being read, and the place on the context stack of the Structure a # disables, 0 none

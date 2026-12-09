@@ -30,10 +30,11 @@ LexerCheck:
             return: 8
         if: text_stop\piece("'open" 1U) = 0 || text_stop\piece("L'\n" 1U) = 0
             return: 9
-        # a dot inside a word is a word byte, one before (, : or a sign ends the word; no door c. or py. is known
-        if: text_stop\piece("a.b c" 3U) = 0 || text_stop\piece("c.x@: p" 4U) = 0 || text_stop\piece("py.math.sqrt(9)" 12U) = 0 || text_stop\piece("c. " 2U) = 0
+        # a dot inside a word is a word byte, one before (, : or a sign other than a dot ends the word; no door c. or py. is
+        # known, and mid-line a point starts a number
+        if: text_stop\piece("a.b c" 3U) = 0 || text_stop\piece("c.x@: p" 4U) = 0 || text_stop\piece("py.math.sqrt(9)" 12U) = 0 || text_stop\piece("c. " 2U) = 0 || text_stop\piece("a..b" 4U) = 0
             return: 10
-        if: text_stop\piece("c.(1)" 1U) = 0 || text_stop\piece("a.:f()" 1U) = 0 || text_stop\piece("a.+" 1U) = 0 || text_stop\piece("a..b" 1U) = 0 || text_stop\piece("a.[1]" 2U) = 0
+        if: text_stop\piece("c.(1)" 1U) = 0 || text_stop\piece("a.:f()" 1U) = 0 || text_stop\piece("a.+" 1U) = 0 || text_stop\piece("a..(1)" 2U) = 0 || text_stop\piece("a.[1]" 2U) = 0 || text_stop\piece("1..5" 2U) = 0 || text_stop\piece(".5e3 " 4U) = 0
             return: 11
         if: text_stop\piece("1.2.foo" 3U) = 0 || text_stop\piece(".name" 1U) = 0
             return: 12

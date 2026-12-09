@@ -19,7 +19,7 @@ Literal:
         literal:
             if: count = 0U
                 return: 0
-            if: Text\value\is_decimal_digit(text[0])
+            if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
                 if: floating_form() != 0
                     ldouble: value 0
                     int: read Literal\text_count_value\floating(text count @value)
@@ -229,7 +229,7 @@ Literal:
             @lmx: characters (cast: (@lmx) \held)
             const: @char: text (cast: (@char) characters\storage)
             size_t: count length(characters)
-            if: Text\value\is_decimal_digit(text[0])
+            if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
                 if: Literal\text_count\floating_form(text count) != 0
                     return: Literal\arena_literal_text_count\floating(arena literal text count)
                 return: Literal\arena_literal_text_count\integer(arena literal text count)

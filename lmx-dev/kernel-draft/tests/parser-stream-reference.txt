@@ -540,6 +540,57 @@ structure fields=3
 . . .
 x
 REFUSED 8 1:6 source level has no open parent structure
+== marker_below 37 194 0
+x
+ y
+  ---
+     c
+a:
+ d
+  ---
+     e
+structure fields=3
+  atom "x"
+  structure fields=2
+    atom "y"
+    structure fields=1
+      atom "c"
+  frame head="a" body=structure fields=2
+    atom "d"
+    structure fields=1
+      atom "e"
+== dot_numbers 46 305 0
+x .5 .5e3
+(b, .713e12) f(.5,-.5)
+c:
+    .5 .5
+structure fields=6
+  atom "x"
+  atom "0.5"
+  atom "5e+02"
+  structure fields=2
+    atom "b"
+    atom "7.13e+11"
+  frame head="f" body=structure fields=2
+    atom "0.5"
+    structure fields=2
+      atom "-"
+      atom "0.5"
+  frame head="c" body=structure fields=3
+    atom "."
+    atom "5"
+    atom "0.5"
+== dot_words 25 184 0
+[TK..e, []] a..(2) b.. c
+structure fields=5
+  Square structure fields=2
+    atom "TK..e"
+    Square structure fields=0
+  atom "a."
+  frame head="." body=structure fields=1
+    atom "2"
+  atom "b.."
+  atom "c"
 == end_words 35 246 0
 f:
     x

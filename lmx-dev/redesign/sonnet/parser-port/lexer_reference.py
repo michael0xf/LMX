@@ -8,7 +8,8 @@ gcc (on PATH) beside a driver and asked about every file of tests/parser/current
 file's bytes, the FNV-1a of the answers (in the order of tests/lexer.lm2) and the file's path from the repository.
 The driver is C because the answers must come from the former C itself. The changes from it: == is no token; the
 former identifier classes answer by the word rule of the data grammar (a word is every byte outside its own); the compact
-piece reads a word with the dots inside it; and the door atoms of c. and py. are not asked (the parser knows none).
+piece reads a word with the dots inside it, doubled ones too, and a number where a point and a digit start one; and the
+door atoms of c. and py. are not asked (the parser knows none).
 """
 import pathlib
 import re
@@ -38,14 +39,15 @@ static size_t refused(const char *t, size_t stop, size_t i, size_t answer) {
     return i + 1 < stop && t[i] == '=' && t[i + 1] == '=' ? i : answer;
 }
 
-/* the words of the port: a dot stays in a word unless (, : or a sign follows it, and no door atom is read */
+/* the words of the port: a dot stays in a word unless (, : or a sign other than a dot follows it; a point and a digit
+   start a number; and no door atom is read */
 static int word_byte(char c) {
     return c != 0 && strchr(" \t\r\n,;()[]{}#`\"'=:.\\?+-*/%!<>&|^~", c) == 0;
 }
 
 static int inner_dot(const char *t, size_t stop, size_t i) {
-    return i < stop && t[i] == '.' && (i + 1 >= stop || (t[i + 1] != '(' && (t[i + 1] == 0
-        || strchr("=:.\\?+-*/%!<>&|^~", t[i + 1]) == 0)));
+    return i < stop && t[i] == '.' && (i + 1 >= stop || t[i + 1] == '.' || (t[i + 1] != '(' && (t[i + 1] == 0
+        || strchr("=:\\?+-*/%!<>&|^~", t[i + 1]) == 0)));
 }
 
 static size_t compact(const char *t, size_t stop, size_t i) {
@@ -54,6 +56,11 @@ static size_t compact(const char *t, size_t stop, size_t i) {
         while (j < stop && (word_byte(t[j]) || inner_dot(t, stop, j)))
             j++;
         return j;
+    }
+    if (i + 1 < stop && t[i] == '.' && t[i + 1] >= '0' && t[i + 1] <= '9') {
+        size_t end = i;
+        lm_p0_scan_number_token(t, stop, i, &end);
+        return end;
     }
     return refused(t, stop, i, lm_p0_scan_compact_atom_piece(t, stop, i));
 }

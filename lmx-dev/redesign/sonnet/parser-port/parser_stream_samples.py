@@ -90,8 +90,23 @@ GRAMMAR = {
                     '      frame head="c" body=structure fields=1\n        atom "d"\n  atom "e"\n'),
     "dot_dedent": ("a\n.\n. . b\nc\n",
                    'structure fields=3\n  atom "a"\n  structure fields=1\n    atom "b"\n  atom "c"\n'),
-    # a delimiter at a level with nothing open at it, the next line back at the root
+    # a delimiter two or more levels below the deepest open one is refused (grammar 2.6.1)
     "refused_delimiter": (". . .\nx\n", "REFUSED 8 1:6 source level has no open parent structure\n"),
+    # a delimiter one level below the deepest open one stands in its body (grammar 2.6.1)
+    "marker_below": ("x\n y\n  ---\n     c\na:\n d\n  ---\n     e\n",
+                     'structure fields=3\n  atom "x"\n  structure fields=2\n    atom "y"\n    structure fields=1\n'
+                     '      atom "c"\n  frame head="a" body=structure fields=2\n    atom "d"\n    structure fields=1\n'
+                     '      atom "e"\n'),
+    # a point and digits are a number mid-line, and a dot that begins its line is an atom (grammar 1.3, 2.4)
+    "dot_numbers": ("x .5 .5e3\n(b, .713e12) f(.5,-.5)\nc:\n    .5 .5\n",
+                    'structure fields=6\n  atom "x"\n  atom "0.5"\n  atom "5e+02"\n  structure fields=2\n'
+                    '    atom "b"\n    atom "7.13e+11"\n  frame head="f" body=structure fields=2\n    atom "0.5"\n'
+                    '    structure fields=2\n      atom "-"\n      atom "0.5"\n  frame head="c" body=structure fields=3\n'
+                    '    atom "."\n    atom "5"\n    atom "0.5"\n'),
+    # a dot inside a word is a byte of it, a doubled one too (grammar 7.3)
+    "dot_words": ("[TK..e, []] a..(2) b.. c\n",
+                  'structure fields=5\n  Square structure fields=2\n    atom "TK..e"\n    Square structure fields=0\n'
+                  '  atom "a."\n  frame head="." body=structure fields=1\n    atom "2"\n  atom "b.."\n  atom "c"\n'),
     # end, return and until are ordinary fields where they are written
     "end_words": ("f:\n    x\nend: f\nreturn: 0\nuntil: y\n",
                   'structure fields=4\n  frame head="f" body=structure fields=1\n    atom "x"\n'

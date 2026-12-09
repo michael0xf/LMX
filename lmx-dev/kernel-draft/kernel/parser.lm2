@@ -1308,6 +1308,8 @@ Parser:
                         return: Parser\step\stopped
                     ---
                 ---
+            # the first line of a bracket group begins at its bracket
+            stream\event_leads := (cast: (int) (tail = 0))
             return: content\item_line(p, text_end, level)
         # it adds no field
         blank:
@@ -1664,13 +1666,11 @@ Parser:
             size_t: placed Parser\document_level_limit_to_size_t\place_deeper(document at before)
             if: document\code != 0 || Parser\document_level_to_int\join(document at) != 0
                 return: 1
-            size_t: parent at
-            if: Parser\document_level_to_size_t\open_level_at_most(document at) != at
-                # a delimiter at level 1 with no level 1 open stands in the root
-                if: at != 1U
-                    Parser\document_code_line_column_message\set_diagnostic(document, 8, stream\pending_line, stream\pending_column, "source level has no open parent structure")
-                    return: 1
-                parent := 0U
+            # a delimiter one level below the deepest open level stands in that level's body (grammar 2.6.1)
+            size_t: parent Parser\document_level_to_size_t\open_level_at_most(document at)
+            if: parent + 1U < at
+                Parser\document_code_line_column_message\set_diagnostic(document, 8, stream\pending_line, stream\pending_column, "source level has no open parent structure")
+                return: 1
             int: opens next_level = at + 1U
             @P0Body: body 0
             if: opens != 0

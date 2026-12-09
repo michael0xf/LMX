@@ -7,6 +7,8 @@ include: "<stddef.h>"
 # Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
 # The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
 # A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
+# One family per source: source i has the family 1 + i mod 6 (the families numbered in the comments below) and the base
+# constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
 ParserRandomCheck:
     return: int
     run:
@@ -24,15 +26,15 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures 0U
         size_t: seed_index 0U
-        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(7U, sizeof(size_t)))
+        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
         size_t: zero_at 0U
-        while: zero_at < 7U
+        while: zero_at < 8U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
-        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(56U, sizeof(size_t)))
+        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
         @size_t: code_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
         size_t: zero_hit 0U
-        while: zero_hit < 56U
+        while: zero_hit < 64U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
         size_t: zero_code 0U
@@ -49,6 +51,7 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 4U, "printed text reads back differently")
         ParserRandomCheck\sequence\summary\line(kinds, 5U, "comment lost by the printer")
         ParserRandomCheck\sequence\summary\line(kinds, 6U, "a printed literal reads back with another TYPE")
+        ParserRandomCheck\sequence\summary\line(kinds, 7U, "a construct of another family is in the source")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         @char: total_text ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
@@ -94,6 +97,7 @@ ParserRandomCheck:
         @size_t: family_used 0
         size_t: pending_skip 0U
         size_t: popped 0U
+        size_t: current_family 0U
         size_t: dotted 0U
         @char: rec 0
         size_t: rec_used 0U
@@ -143,6 +147,7 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
+            current_family := 1U + case_index % 6U
             size_t: fam_clear 0U
             while: fam_clear < 8U
                 family_used[fam_clear] := 0U
@@ -150,7 +155,9 @@ ParserRandomCheck:
             popped := 0U
             # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
             # in indented notation each deeper indentation opens one level, whatever its width
-            dotted := pick\value(2U)
+            dotted := 0U
+            if: current_family = 1U
+                dotted := pick\value(2U)
             rec_used := 0U
             after_block := 0U
             size_t: roots 1U + pick\value(6U)
@@ -161,7 +168,7 @@ ParserRandomCheck:
             while: st_top != 0U
                 size_t: top st_top - 1U
                 if: st_left[top] = 0U
-                    if: st_closer[top] != 0U && st_first[top] = 1U && pick\value(3U) = 0U
+                    if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
                         family_mark\add(6U)
                         text_str\add(",")
                     if: st_closer[top] = 1U
@@ -201,6 +208,15 @@ ParserRandomCheck:
                 # 1.4.3: block text is a root field only, its fences start at column zero
                 if: kind = 14U && st_root[top] = 0U
                     kind := 0U
+                # one family per source: a construct of family f is written only in a source of family f, else its base form
+                if: kind = 14U && current_family != 3U
+                    kind := 0U
+                if: kind = 5U && current_family != 5U
+                    kind := 0U
+                if: kind = 11U && current_family != 1U
+                    kind := 10U
+                if: kind >= 12U && kind <= 13U && current_family != 1U
+                    kind := 0U
                 if: kind = 13U
                     family_mark\add(1U)
                     st_left[top] := st_left[top] - 1U
@@ -222,13 +238,13 @@ ParserRandomCheck:
                         family_mark\add(1U)
                     if: st_first[top] = 1U || st_root[top] = 0U
                         # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
-                        if: st_first[top] = 1U && after_block = 0U && pick\value(5U) = 0U
+                        if: st_first[top] = 1U && after_block = 0U && current_family = 2U && pick\value(5U) = 0U
                             family_mark\add(2U)
                             text_str\add(" # ")
                             size_t: body_at text_used
                             word\run(0U)
                             rec_put\add(text + body_at, text_used - body_at)
-                        if: st_first[top] = 1U && dotted = 0U && pick\value(6U) = 0U
+                        if: st_first[top] = 1U && dotted = 0U && current_family = 2U && pick\value(6U) = 0U
                             family_mark\add(2U)
                             text_str\add("\n")
                             prefix\add(top)
@@ -284,6 +300,8 @@ ParserRandomCheck:
                     return
                 if: kind < 4U
                     size_t: how_atom pick\value(4U)
+                    if: how_atom = 0U && current_family != 4U
+                        how_atom := 1U
                     if: how_atom = 0U
                         exact\run()
                     if: how_atom != 0U
@@ -296,6 +314,8 @@ ParserRandomCheck:
                     return
                 if: kind = 4U
                     size_t: shape pick\value(3U)
+                    if: shape = 0U && current_family != 3U
+                        shape := 1U
                     if: shape = 0U
                         family_mark\add(3U)
                         dump_indent\add(depth)
@@ -318,18 +338,22 @@ ParserRandomCheck:
                     return
                 if: kind = 6U
                     size_t: shape_seg pick\value(4U)
+                    if: shape_seg = 0U && current_family != 6U
+                        shape_seg := 1U
                     if: shape_seg = 0U
                         segmented\run(depth)
                         return
                     # 2.7: a # right before the opening bracket of an anonymous Structure disables it; it is named #
                     size_t: hashed pick\value(5U)
+                    if: hashed = 0U && current_family != 2U
+                        hashed := 1U
                     if: hashed = 0U
                         family_mark\add(2U)
                         text_str\add("#")
                     text_str\add("(")
                     fields := pick\value(4U)
                     size_t: skipped 0U
-                    if: fields >= 2U && pick\value(3U) = 0U
+                    if: fields >= 2U && current_family = 6U && pick\value(3U) = 0U
                         fields := fields + 1U
                         skipped := 1U
                     pending_skip := skipped
@@ -473,12 +497,17 @@ ParserRandomCheck:
             size_t: how
             run:
                 # 2.7: a # right before the head of a Frame disables it, its head is written #name; 1.2: a head may be an exact name
-                if: how = 0U
+                size_t: style how
+                if: style = 0U && current_family != 2U
+                    style := 2U
+                if: style = 1U && current_family != 4U
+                    style := 2U
+                if: style = 0U
                     family_mark\add(2U)
                     text_str\add("#")
-                if: how = 1U
+                if: style = 1U
                     exact\run()
-                if: how != 1U
+                if: style != 1U
                     word\run(1U)
         ---
         numspell:
@@ -928,8 +957,9 @@ ParserRandomCheck:
         ---
         blocktext:
             run:
-                # 1.4.3: two pure lines of N '=' enclose the raw lines; the fences are not in the value, but the LF that ends the
-                # last line before the closing fence is (raw_block_content): every line of the value ends with LF; a line of M > N signs loses one
+                # 1.4.3: two pure lines of N '=' enclose the raw lines; the fences and the line break before the closing fence are
+                # not in the value: the value is the lines joined by LF (an empty line before the fence ends it with LF);
+                # a line of M > N signs loses one sign
                 size_t: fence_marks 3U + pick\value(3U)
                 size_t: at 0U
                 while: at < fence_marks
@@ -954,7 +984,7 @@ ParserRandomCheck:
                         if: pick\value(2U) = 0U
                             text_str\add("  ")
                             dump_str\add("  ")
-                        size_t: chars 1U + pick\value(6U)
+                        size_t: chars pick\value(7U)
                         size_t: k 0U
                         while: k < chars
                             size_t: code 32U + pick\value(94U)
@@ -965,8 +995,9 @@ ParserRandomCheck:
                             canon\add(code, text + at_c, text_used - at_c)
                             k := k + 1U
                     text_str\add("\n")
-                    dump_str\add("\\n")
                     line := line + 1U
+                    if: line < lines
+                        dump_str\add("\\n")
                 at := 0U
                 while: at < fence_marks
                     utf8\put(61U)
@@ -1046,6 +1077,13 @@ ParserRandomCheck:
         ---
         check:
             run:
+                # one family per source: a construct of another family in it is a generator fault
+                size_t: other 1U
+                while: other < 7U
+                    if: other != current_family && family_used[other] != 0U
+                        report\run(7U, "a construct of another family is in the source", "", 0)
+                        return
+                    other := other + 1U
                 @lmx: graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
                     @P0Document: refusal Parser\arena_source_count\parse(arena, text, text_used)
@@ -1078,7 +1116,9 @@ ParserRandomCheck:
                 @lmx: again sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
                 if: again = 0
                     @P0Document: printed_refusal Parser\arena_source_count\parse(arena, (cast: (@char) printed\storage), length(printed))
-                    report\run(3U, "the printed text is refused", "", printed_refusal)
+                    @char: printed_copy slice_copy\make(printed_text, 0U, printed_count)
+                    report\run(3U, "the printed text is refused", printed_copy, printed_refusal)
+                    Memory\address\free(printed_copy)
                     Parser\document\close(printed_refusal)
                     return
                 @char: round GraphDump\arena_structure\print(arena, again)
@@ -1098,6 +1138,53 @@ ParserRandomCheck:
                     return
         # a mismatch: the seed, the index, the source, the expected dump and the actual one
         ---
+        # a copy of count characters of a text from from, with a NUL at its end, for a line of the report
+        slice_copy:
+            @char: source
+            size_t: from
+            size_t: count
+            return: @char
+            make:
+                @char: out (cast: (@char) Memory\count_size\allocate(count + 1U, 1U))
+                size_t: at 0U
+                while: at < count
+                    out[at] := source[from + at]
+                    at := at + 1U
+                out[count] := 0
+                return: out
+        ---
+        # the first line where the expected dump and the actual one differ: its number, and the expected and the actual line
+        first_difference:
+            @char: expected
+            @char: actual
+            lines:
+                size_t: number 1U
+                size_t: start 0U
+                size_t: at 0U
+                while: expected[at] != 0 && actual[at] != 0 && expected[at] = actual[at]
+                    if: expected[at] = 10
+                        number := number + 1U
+                        start := at + 1U
+                    at := at + 1U
+                size_t: end_expected at
+                while: expected[end_expected] != 0 && expected[end_expected] != 10
+                    end_expected := end_expected + 1U
+                size_t: end_actual at
+                while: actual[end_actual] != 0 && actual[end_actual] != 10
+                    end_actual := end_actual + 1U
+                @char: number_text digits\make(number)
+                @char: expected_line slice_copy\make(expected, start, end_expected - start)
+                @char: actual_line slice_copy\make(actual, start, end_actual - start)
+                Platform\text\line("first difference at line")
+                Platform\text\line(number_text)
+                Platform\text\line("expected line")
+                Platform\text\line(expected_line)
+                Platform\text\line("actual line")
+                Platform\text\line(actual_line)
+                Memory\address\free(number_text)
+                Memory\address\free(expected_line)
+                Memory\address\free(actual_line)
+        ---
         report:
             size_t: kind
             @char: reason
@@ -1106,48 +1193,37 @@ ParserRandomCheck:
             run:
                 failures := failures + 1U
                 kinds[kind] := kinds[kind] + 1U
-                # the families the source holds count under the kind of the mismatch; family 0 when it holds none of 1 to 6
-                size_t: any_family 0U
-                size_t: fam_count 1U
-                while: fam_count < 7U
-                    if: family_used[fam_count] != 0U
-                        any_family := 1U
-                        family_hits[kind * 8U + fam_count] := family_hits[kind * 8U + fam_count] + 1U
-                    fam_count := fam_count + 1U
-                if: any_family = 0U
-                    family_hits[kind * 8U] := family_hits[kind * 8U] + 1U
+                # one family per source: at most three examples for each kind and family
+                size_t: pair kind * 8U + current_family
+                family_hits[pair] := family_hits[pair] + 1U
                 if: kind = 0U && refusal != 0
                     size_t: code_seen (cast: (size_t) refusal\code)
                     if: code_seen < 128U
                         code_hits[code_seen] := code_hits[code_seen] + 1U
-                if: kinds[kind] > 3U
+                if: family_hits[pair] > 3U
                     return
                 @char: seed_text digits\make((cast: (size_t) seed))
                 @char: index_text digits\make(case_index)
+                @char: family_text digits\make(current_family)
                 Platform\text\line("parser random mismatch")
                 Platform\text\line(reason)
                 Platform\text\line("seed")
                 Platform\text\line(seed_text)
                 Platform\text\line("index")
                 Platform\text\line(index_text)
+                Platform\text\line("family of the source")
+                Platform\text\line(family_text)
                 Platform\text\line("source")
                 Platform\text\line(text)
-                Platform\text\line("families of the source (none: no family 1 to 6)")
-                size_t: shown_family 0U
-                size_t: show_at 1U
-                while: show_at < 7U
-                    if: family_used[show_at] != 0U
-                        @char: family_text digits\make(show_at)
-                        Platform\text\line(family_text)
-                        Memory\address\free(family_text)
-                        shown_family := 1U
-                    show_at := show_at + 1U
-                if: shown_family = 0U
-                    Platform\text\line("none")
                 Platform\text\line("expected dump")
                 Platform\text\line(dump)
-                Platform\text\line("actual dump")
+                if: kind = 3U
+                    Platform\text\line("printed text")
+                if: kind != 3U
+                    Platform\text\line("actual dump")
                 Platform\text\line(actual)
+                if: kind = 1U
+                    first_difference\lines(dump, actual)
                 if: refusal = 0
                     Platform\text\line("no diagnostic record from the parser")
                 if: refusal != 0
@@ -1167,6 +1243,7 @@ ParserRandomCheck:
                     Memory\address\free(column_text)
                 Memory\address\free(seed_text)
                 Memory\address\free(index_text)
+                Memory\address\free(family_text)
         ---
         summary:
             @size_t: counts
@@ -1177,15 +1254,15 @@ ParserRandomCheck:
                 Platform\text\line(label)
                 Platform\text\line(count_text)
                 Memory\address\free(count_text)
-        # the mismatches by kind and by the family of their source (0: none of families 1 to 6), and the refusal codes
+        # the mismatches by kind and by the family of their source, and the refusal codes
         hit_summary:
             @size_t: family_hits
             @size_t: code_hits
             lines:
                 size_t: kind 0U
-                while: kind < 7U
-                    size_t: fam 0U
-                    while: fam < 8U
+                while: kind < 8U
+                    size_t: fam 1U
+                    while: fam < 7U
                         size_t: count_hit family_hits[kind * 8U + fam]
                         if: count_hit != 0U
                             @char: kind_text digits\make(kind)
@@ -1193,7 +1270,7 @@ ParserRandomCheck:
                             @char: count_text digits\make(count_hit)
                             Platform\text\line("kind")
                             Platform\text\line(kind_text)
-                            Platform\text\line("family (0: none of families 1 to 6)")
+                            Platform\text\line("family")
                             Platform\text\line(fam_text)
                             Platform\text\line("mismatches")
                             Platform\text\line(count_text)

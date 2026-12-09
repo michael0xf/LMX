@@ -1,0 +1,136 @@
+# The state of the L1 writer for phase P2 of stage 3, on the clean graph (L1Graph reads it): the TYPE names, the search for
+# an L1 frame, and (next) the import stack and the header registry. A name is a TYPE when the kernel's closed table of
+# system TYPEs spells it; the former list of C names of the old compiler is not carried, since C names reach L1 only
+# through the doors c.* and the receivers sys\c\... (decision 9 of the lead). The walks are explicit stacks, not recursion.
+L1State:
+    types:
+        system:
+            @KernelArena: arena
+            @char: text
+            size_t: count
+            return: int
+            name:
+                if: text = 0 || count = 0U
+                    return: 0
+                # the table of system TYPEs lives in the canonical arena, as the other Types methods read it
+                @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+                if: canonical = 0
+                    return: 0
+                return: Types\arena_spelled_description\get(canonical text) != 0
+        ---
+        head_unknown:
+            @KernelArena: arena
+            @char: text
+            size_t: count
+            return: int
+            test:
+                if: text = 0 || count = 0U
+                    return: 0
+                size_t: start 0U
+                if: count > 2U && text[0] = 'c' && text[1] = '.'
+                    start := 2U
+                if: text[start] < 'A' || text[start] > 'Z'
+                    return: 0
+                if: start = 0U && L1State\types\system\name(arena text count) != 0
+                    return: 0
+                return: 1
+        ---
+        # the spelled word of an atom: a cell whose value is a name is the word that names it (its cell name, as the
+        # printer reads it); a cell whose value is characters holds the word in its storage. Any other cell has no word.
+        word:
+            @KernelArena: arena
+            @@: cell
+            return: @lmx
+            of:
+                @lmx: value \cell
+                if: value = 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
+                    return: L1Graph\cell_name\lookup(arena cell)
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                    return: value
+                return: 0
+        ---
+        # a frame at a position is a TYPE when its first field names one, is a pointer, or is const
+        frame_is_type:
+            @KernelArena: arena
+            @lmx: frame
+            return: int
+            test:
+                if: frame = 0
+                    return: 0
+                size_t: at L1Graph\first_active\index(arena frame 0U)
+                if: at >= L1Graph\slots\count(frame)
+                    return: 0
+                @@: cell L1Graph\slot_at\address(frame at)
+                @lmx: value \cell
+                if: value = 0
+                    return: 0
+                @lmx: spelled L1State\types\word\of(arena cell)
+                if: spelled != 0
+                    return: L1State\types\system\name(arena (cast: (@char) spelled\storage) length(spelled)) != 0
+                if: Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                @lmx: head L1Graph\cell_name\lookup(arena cell)
+                if: head = 0
+                    return: 0
+                if: L1Graph\pointer_depth\leading(arena head) != 0U || L1Graph\head_equals\same(arena head "const") != 0
+                    return: 1
+                return: L1State\types\system\name(arena (cast: (@char) head\storage) length(head)) != 0
+        ---
+    ---
+    # The search for a frame named word: the Structures of the graph are walked on an explicit stack of indexes, which
+    # grows when it is full. A named cell holding a Structure is a frame; its body is not searched, as in the old writer.
+    scan:
+        @KernelArena: arena
+        @lmx: root
+        @char: word
+        return: int
+        frame:
+            size_t: room 16U
+            @@lmx: branches (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+            @size_t: at_index (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+            size_t: depth 1U
+            size_t: found 0
+            branches[0] := root
+            at_index[0] := 0U
+            while: depth != 0U
+                @lmx: branch branches[depth - 1U]
+                size_t: at at_index[depth - 1U]
+                if: at >= L1Graph\slots\count(branch)
+                    depth := depth - 1U
+                    continue
+                at_index[depth - 1U] := at + 1U
+                @@: cell L1Graph\slot_at\address(branch at)
+                if: L1Graph\disabled\named(arena cell) != 0
+                    continue
+                @lmx: value \cell
+                if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    continue
+                @lmx: name L1Graph\cell_name\lookup(arena cell)
+                if: name != 0
+                    if: L1Graph\head_equals\same(arena name word) != 0
+                        found := 1
+                        break
+                    continue
+                if: depth = room
+                    room := room * 2U
+                    @@lmx: wider (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+                    @size_t: wider_at (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+                    size_t: k 0U
+                    while: k < depth
+                        wider[k] := branches[k]
+                        wider_at[k] := at_index[k]
+                        k := k + 1U
+                    Memory\address\free(branches)
+                    Memory\address\free(at_index)
+                    branches := wider
+                    at_index := wider_at
+                branches[depth] := value
+                at_index[depth] := 0U
+                depth := depth + 1U
+            Memory\address\free(branches)
+            Memory\address\free(at_index)
+            return: found
+        ---
+    ---

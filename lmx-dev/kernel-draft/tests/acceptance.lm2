@@ -56,4 +56,6 @@ DraftAcceptance:
             return: L1GraphCheck\run()
         if: Memory\left_right\compare(selected "l1_text") = 0
             return: L1TextCheck\run()
+        if: Memory\left_right\compare(selected "l1_state") = 0
+            return: L1StateCheck\run()
         return: 251

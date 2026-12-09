@@ -1,0 +1,66 @@
+include: "<stddef.h>"
+
+# Check of the phase P2 state (L1State, kernel/l1_state.lm2): the TYPE names of the kernel's closed table, the unknown
+# heads, and the search for an L1 frame in sources read by L1Graph through the one parser. Each failed check returns its
+# own code.
+L1StateCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1StateCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_state: PASS")
+        return: result
+    arena_root:
+        @KernelArena: arena
+        return: int
+        checks:
+            # the TYPE names: the kernel's table spells them; a name it does not spell is not a TYPE
+            if: L1State\types\system\name(arena "int" 3U) != 1 || L1State\types\system\name(arena "size_t" 6U) != 1 || L1State\types\system\name(arena "uintptr_t" 9U) != 1
+                return: 10
+            if: L1State\types\system\name(arena "FILE" 4U) != 0 || L1State\types\system\name(arena "u8" 2U) != 0 || L1State\types\system\name(arena "Foo" 3U) != 0
+                return: 11
+            if: L1State\types\system\name(arena "" 0U) != 0
+                return: 12
+            # the unknown heads: an uppercase head that is not a TYPE, after an optional c. door
+            if: L1State\types\head_unknown\test(arena "Foo" 3U) != 1 || L1State\types\head_unknown\test(arena "c.FILE" 6U) != 1
+                return: 13
+            if: L1State\types\head_unknown\test(arena "int" 3U) != 0 || L1State\types\head_unknown\test(arena "c.int" 5U) != 0 || L1State\types\head_unknown\test(arena "@int" 4U) != 0
+                return: 14
+            # the search for the frame L1 in sources read through the one parser
+            @lmx: marked L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1:\n    int: x 5\n"))
+            if: marked = 0 || L1State\scan\frame(arena marked "L1") != 1
+                return: 20
+            @lmx: plain L1Graph\read\source(PrinterCheck\arena_text\made(arena "int: x 5\n@int: p 0\nA\n"))
+            if: plain = 0 || L1State\scan\frame(arena plain "L1") != 0
+                return: 21
+            @lmx: other L1Graph\read\source(PrinterCheck\arena_text\made(arena "L2:\n    int: x 5\n"))
+            if: other = 0 || L1State\scan\frame(arena other "L1") != 0
+                return: 22
+            # the frame at a position: its first field names a TYPE (the word int) or does not (the word Foo)
+            @lmx: typed_frame L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1:\n    int\n"))
+            @lmx: untyped_frame L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1:\n    Foo\n"))
+            if: typed_frame = 0 || untyped_frame = 0
+                return: 23
+            @@: typed_cell L1Graph\slot_at\address(typed_frame L1Graph\first_active\index(arena typed_frame 0U))
+            @@: untyped_cell L1Graph\slot_at\address(untyped_frame L1Graph\first_active\index(arena untyped_frame 0U))
+            @lmx: typed_body \typed_cell
+            @lmx: untyped_body \untyped_cell
+            if: L1State\types\frame_is_type\test(arena typed_body) != 1 || L1State\types\frame_is_type\test(arena untyped_body) != 0
+                return: 24
+            return: 0
+    ---

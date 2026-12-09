@@ -68,6 +68,7 @@ CASES = {
     "c_call_one_actual": "CDoorProbe\\run",
     "l1_graph": "L1GraphCheck\\run",
     "l1_text": "L1TextCheck\\run",
+    "l1_state": "L1StateCheck\\run",
 }
 
 # Exit status a case must end with, by the target OS; a case not listed ends normally with 0.  abort() is SIGABRT on

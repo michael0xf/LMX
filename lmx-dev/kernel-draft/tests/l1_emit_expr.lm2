@@ -146,4 +146,10 @@ L1EmitExprCheck:
                 return: 40
             if: written\expect("x: cast: (int) (a + b)" "((int)(a + b))") != 0
                 return: 41
+            # a step inside a call's actual is unspaced, as the former printer wrote it (l1trans.lm1.c:7379)
+            if: written\expect("x: l1_node_ignored(field\\value)" "l1_node_ignored(field->value)") != 0
+                return: 42
+            # fields separated by spaces are two actuals, written with a comma (grammar 2.3: f(a b) and f(a, b))
+            if: written\expect("x: f(a b)" "f(a, b)") != 0
+                return: 43
             return: 0

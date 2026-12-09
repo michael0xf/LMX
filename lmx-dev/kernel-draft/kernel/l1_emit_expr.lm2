@@ -216,6 +216,11 @@ L1EmitExpr:
         int: was_deref
         return: int
         write:
+            # a comma between two actuals of a call: a name after an operand, when the job on top is the call's children
+            @L1ExprJob: comma_job jobs + (count - 1U)
+            if: last_kind = 0 && comma_job\kind = 3
+                word\add(", ")
+                last_kind := 1
             if: last_kind = 0
                 return: refusal\refuse(rule\operator_missing(), 0)
             @char: spelled L1Text\ctype\of(chars n)
@@ -235,6 +240,11 @@ L1EmitExpr:
         int: was_deref
         return: int
         write:
+            # a comma between two actuals of a call, as for a name
+            @L1ExprJob: literal_comma jobs + (count - 1U)
+            if: last_kind = 0 && literal_comma\kind = 3
+                word\add(", ")
+                last_kind := 1
             @lmx: kind_type Records\value\type_of((cast: (@byte) value))
             @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
             if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
@@ -326,7 +336,12 @@ L1EmitExpr:
                         return: refusal\refuse(rule\sys_path(), name)
                     if: was_deref = 2
                         return: refusal\refuse(rule\deref_step(), name)
-                    word\add(" -> ")
+                    # inside a call (its children, kind 3, or one of its actuals, kind 4) the step is unspaced
+                    @L1ExprJob: step_job jobs + (count - 1U)
+                    if: step_job\kind = 3 || step_job\kind = 4
+                        word\add("->")
+                    else:
+                        word\add(" -> ")
                     last_kind := 1
                     deref_state := 0
                     return: 0
@@ -417,12 +432,12 @@ L1EmitExpr:
             int: was_sys sys_name
             deref_state := 0
             sys_name := 0
-            # the children of a call are its actuals, each after a comma; a group among them is one actual
+            # the children of a call are its actuals: a comma goes between two actuals, so before a group that follows an operand
             if: kind = 3
-                if: job\operands != 0U
-                    word\add(", ")
-                    last_kind := 1
                 if: name = 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    if: last_kind = 0 && job\operands != 0U
+                        word\add(", ")
+                        last_kind := 1
                     job\operands := job\operands + 1U
                     return: push\body(4 value 0)
             if: name = 0 && value = 0

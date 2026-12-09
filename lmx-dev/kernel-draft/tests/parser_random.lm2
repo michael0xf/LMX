@@ -94,10 +94,12 @@ ParserRandomCheck:
         @size_t: st_level 0
         @size_t: st_prev 0
         @size_t: st_skip 0
+        @size_t: st_short 0
         @size_t: family_used 0
         size_t: pending_skip 0U
         size_t: popped 0U
         size_t: current_family 0U
+        size_t: wrapped 0U
         size_t: dotted 0U
         @char: rec 0
         size_t: rec_used 0U
@@ -115,6 +117,7 @@ ParserRandomCheck:
             st_level := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             family_used := (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
@@ -133,6 +136,7 @@ ParserRandomCheck:
             Memory\address\free(st_level)
             Memory\address\free(st_prev)
             Memory\address\free(st_skip)
+            Memory\address\free(st_short)
             Memory\address\free(family_used)
             if: rec != 0
                 Memory\address\free(rec)
@@ -148,6 +152,7 @@ ParserRandomCheck:
             dump_used := 0U
             st_top := 0U
             current_family := 1U + case_index % 6U
+            wrapped := 0U
             size_t: fam_clear 0U
             while: fam_clear < 8U
                 family_used[fam_clear] := 0U
@@ -205,12 +210,21 @@ ParserRandomCheck:
                 # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
                 if: kind = 13U && st_prev[top] = 0U
                     kind := 0U
-                # 1.4.3: block text is a root field only, its fences start at column zero
-                if: kind = 14U && st_root[top] = 0U
-                    kind := 0U
-                # one family per source: a construct of family f is written only in a source of family f, else its base form
+                # 1.4.3: a block text has no level of its own: it is read one level below the innermost open head. Where no head
+                # is open it is a root field; after a short frame of its body it is an anonymous Structure beside the frame's tail
+                # (st_short 2, set when the frame was written). Its fences start at column zero.
                 if: kind = 14U && current_family != 3U
                     kind := 0U
+                if: kind = 14U && st_short[top] = 1U
+                    kind := 0U
+                if: kind = 14U && st_short[top] = 0U && popped = 1U
+                    kind := 0U
+                if: kind = 14U && st_short[top] = 0U && st_root[top] = 0U
+                    kind := 0U
+                if: st_short[top] = 2U
+                    kind := 14U
+                    wrapped := 1U
+                # one family per source: a construct of family f is written only in a source of family f, else its base form
                 if: kind = 5U && current_family != 5U
                     kind := 0U
                 if: kind = 11U && current_family != 1U
@@ -228,6 +242,7 @@ ParserRandomCheck:
                     dump_str\add("\n")
                     push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
                     st_prev[top] := 0U
+                    st_short[top] := 0U
                     continue
                 if: st_mode[top] = 1U
                     # 2.6: a fence at the level that stays open completes the open tail; no field
@@ -255,7 +270,8 @@ ParserRandomCheck:
                         if: pick\value(4U) = 0U
                             text_str\add("  ")
                         text_str\add("\n")
-                        prefix\add(top)
+                        if: kind != 14U
+                            prefix\add(top)
                 if: st_mode[top] = 0U && st_first[top] = 1U
                     separator\run()
                 popped := 0U
@@ -263,6 +279,8 @@ ParserRandomCheck:
                 st_left[top] := st_left[top] - 1U
                 after_block := 0U
                 field\run(kind, depth, top)
+                if: kind != 10U
+                    st_short[top] := 0U
                 st_prev[top] := 0U
                 if: kind < 6U
                     st_prev[top] := 1U
@@ -292,7 +310,13 @@ ParserRandomCheck:
                 size_t: fields 0U
                 if: kind = 14U
                     family_mark\add(3U)
-                    dump_indent\add(depth)
+                    size_t: atom_depth depth
+                    if: wrapped = 1U
+                        dump_indent\add(depth + 1U)
+                        dump_str\add("structure fields=1\n")
+                        atom_depth := depth + 2U
+                    wrapped := 0U
+                    dump_indent\add(atom_depth)
                     dump_str\add("atom \"\"")
                     blocktext\run()
                     dump_str\add("\"\"\n")
@@ -407,14 +431,21 @@ ParserRandomCheck:
                     headword\run(pick\value(8U))
                     width := text_used - start
                     text_str\add(": ")
-                    fields := 1U + pick\value(3U)
+                    size_t: tail 1U + pick\value(3U)
+                    size_t: fields_here tail
+                    st_short[top] := 1U
+                    # 1.4.3: a block text may follow this short frame in its body. It then stands beside the tail, as an
+                    # anonymous Structure that the frame counts (family 3; only where the body has a following field)
+                    if: current_family = 3U && st_mode[top] = 1U && st_left[top] > 0U && pick\value(3U) = 0U
+                        fields_here := tail + 1U
+                        st_short[top] := 2U
                     dump_indent\add(depth)
                     dump_str\add("frame head=\"")
                     dump_slice\add(start, width)
                     dump_str\add("\" body=structure fields=")
-                    dump_num\add(fields)
+                    dump_num\add(fields_here)
                     dump_str\add("\n")
-                    push\add(0U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
+                    push\add(0U, 0U, tail, depth + 1U, 0U, 0U, st_level[top])
                     return
                 headword\run(pick\value(8U))
                 width := text_used - start
@@ -691,7 +722,8 @@ ParserRandomCheck:
                 if: letter != 0U
                     text_str\add("E")
                 size_t: sign pick\value(3U)
-                size_t: magnitude pick\value(40U)
+                # within 29 in either direction every float value is normal: an f or F literal never overflows or is denormal
+                size_t: magnitude pick\value(30U)
                 long: ev (cast: (long) magnitude)
                 if: sign = 1U
                     text_str\add("+")
@@ -1316,6 +1348,7 @@ ParserRandomCheck:
                 st_root[st_top] := root
                 st_level[st_top] := level
                 st_skip[st_top] := pending_skip
+                st_short[st_top] := 0U
                 pending_skip := 0U
                 st_prev[st_top] := 0U
                 st_top := st_top + 1U

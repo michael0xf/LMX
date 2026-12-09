@@ -118,7 +118,7 @@ L1EmitExprCheck:
                 return: 27
             if: written\expect("x: f(a)[i]" "f(a)[i]") != 0
                 return: 28
-            if: written\expect("x: cast: (int) a + b" "((int)a + b)") != 0
+            if: refused\expect("x: cast: (int) a + b" L1EmitExpr\rule\cast_value()) != 0
                 return: 29
             # the forms that wait for P4 or for their own writer: refused with their rule
             if: refused\expect("x: \"abc\"" L1EmitExpr\rule\literal()) != 0
@@ -139,4 +139,11 @@ L1EmitExprCheck:
                 return: 37
             if: refused\expect("x: cast: (@byte) a" L1EmitExpr\rule\cast_type()) != 0
                 return: 38
+            # the value of a cast is a primary, a path or a group in its brackets; a compound value waits for P4
+            if: written\expect("x: cast: (int) a" "((int)a)") != 0
+                return: 39
+            if: written\expect("x: cast: (int) a\\b" "((int)a -> b)") != 0
+                return: 40
+            if: written\expect("x: cast: (int) (a + b)" "((int)(a + b))") != 0
+                return: 41
             return: 0

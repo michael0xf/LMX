@@ -6,7 +6,8 @@ include: "<stdint.h>"
 # LMX keeps them for C's operations, so a stream is written flat: a name as it is spelt, a system TYPE by its C spelling
 # (L1Text ctype); an operator as its C operator, an expression's spacing around the binary ones (a step is " -> ", an equality
 # " == "); a group, a call, a square and a cast with the brackets the graph writes, a cast as ((T)operand); a decimal integer
-# with the suffix of its TYPE. The grouping that is P4's decision is not made here: a form whose C text would need a bracket
+# with the suffix of its TYPE. The value of a cast is the second actual, by the contract cast: (T) value: a primary or a unary
+# expression is written as ((T)value); a compound value waits for the tree of P4. The grouping that is P4's decision is not made here: a form whose C text would need a bracket
 # or an extent that the graph does not write is refused with its rule, and so is each form that this slice does not write.
 # The walk is iterative: a stack of the streams open, one job each, as in the printer, so no depth of the graph takes depth
 # of the C stack.
@@ -54,6 +55,9 @@ L1EmitExpr:
         ---
         cast_type:
             return: "a cast TYPE that is not one system TYPE name is not written in this slice"
+        ---
+        cast_value:
+            return: "a cast value that is a compound expression needs its tree from P4 (section 7l.2)"
         ---
         reserved:
             return: "an identifier is a reserved word of C99"
@@ -282,6 +286,13 @@ L1EmitExpr:
             word\add(suffixes[k])
             return: operand_done\mark(was_deref)
     ---
+    # whether the job on top is the value of a cast: a binary operator or an assignment in that value makes it compound
+    cast_value_here:
+        return: int
+        is:
+            @L1ExprJob: job jobs + (count - 1U)
+            return: job\kind = 5
+    ---
     # an atom: a name with its operator or its identifier, with the operand it is; the spelling of each operator is its C one
     atom:
         @lmx: name
@@ -295,6 +306,8 @@ L1EmitExpr:
                 return: refusal\refuse(rule\empty(), 0)
             # an assignment is the first operator of its stream, with exactly one operand before it
             if: n = 2U && chars[0] = ':' && chars[1] = '='
+                if: cast_value_here\is() != 0
+                    return: refusal\refuse(rule\cast_value(), name)
                 @L1ExprJob: job jobs + (count - 1U)
                 if: job\operands != 1U || job\ops != 0U || last_kind != 0
                     return: refusal\refuse(rule\assign(), name)
@@ -332,6 +345,8 @@ L1EmitExpr:
                 return: ident_operand\write(chars + 1U n - 1U was_deref)
             if: n = 1U && chars[0] = '='
                 if: last_kind = 0
+                    if: cast_value_here\is() != 0
+                        return: refusal\refuse(rule\cast_value(), name)
                     word\add(" == ")
                     job_ops_up()
                     last_kind := 1
@@ -339,6 +354,8 @@ L1EmitExpr:
                 return: refusal\refuse(rule\operator_missing(), name)
             if: n = 1U && chars[0] = '-'
                 if: last_kind = 0
+                    if: cast_value_here\is() != 0
+                        return: refusal\refuse(rule\cast_value(), name)
                     word\add(" - ")
                     job_ops_up()
                     last_kind := 1
@@ -366,6 +383,8 @@ L1EmitExpr:
                 return: 0
             if: operator_list\binary(chars n) != 0
                 if: last_kind = 0
+                    if: cast_value_here\is() != 0
+                        return: refusal\refuse(rule\cast_value(), name)
                     word\add(" ")
                     bytes\add(chars n)
                     word\add(" ")

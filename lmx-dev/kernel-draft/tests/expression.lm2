@@ -131,6 +131,9 @@ ExpressionCheck:
                         written[used] := '\n'
                         used := used + 1U
                         number := number + 1U
+                    # the parts of a slice, which a Frame whose head is a value divides between its head and its body
+                    if: owner != 0U && Expression\walk_node_to_size_t\parts(grouping owner) >= 2U && (row\squared = 1 || row\squared = 2)
+                        used := ExpressionCheck\arena_grouping_square_written_used\parts(arena grouping owner written used)
                 index := index + 1U
             return: used
     ---
@@ -156,6 +159,32 @@ ExpressionCheck:
                 used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping value written used)
             return: used
     ---
+    arena_grouping_square_written_used:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        size_t: owner
+        @char: written
+        size_t: used
+        return: size_t
+        # the line of the parts of the index or the slice that the square of owner holds: parts and the start, the stop and the step as
+        # the trees of their nodes, a - for the one that is left out, with | between them
+        parts:
+            used := ExpressionCheck\written_used_text\add(written used "  parts ")
+            size_t: count Expression\walk_node_to_size_t\parts(grouping owner)
+            size_t: at 0U
+            while: at < count
+                if: at != 0U
+                    used := ExpressionCheck\written_used_text\add(written used " | ")
+                size_t: taken Expression\walk_owner_at_to_size_t\part(grouping owner at)
+                if: taken = 0U
+                    written[used] := '-'
+                    used := used + 1U
+                else:
+                    used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping taken written used)
+                at := at + 1U
+            written[used] := '\n'
+            return: used + 1U
+    ---
     arena_row_written_used:
         @KernelArena: arena
         @BindingList: row
@@ -169,13 +198,17 @@ ExpressionCheck:
             if: row\opener = 0
                 used := ExpressionCheck\written_used_text\add(written used "code")
             else:
-                if: row\opening = Binding\openings\group
+                if: row\class = Binding\classes\args
+                    used := ExpressionCheck\written_used_text\add(written used "args")
+                if: row\class != Binding\classes\args && row\opening = Binding\openings\group
                     used := ExpressionCheck\written_used_text\add(written used "group")
                 if: row\opening = Binding\openings\depth
                     used := ExpressionCheck\written_used_text\add(written used "depth")
-                if: row\opening = Binding\openings\frame && row\squared != 0
+                if: row\class != Binding\classes\args && row\opening = Binding\openings\frame && row\operation != 0
+                    used := ExpressionCheck\written_used_text\add(written used "operation")
+                if: row\class != Binding\classes\args && row\opening = Binding\openings\frame && row\operation = 0 && (row\squared = 1 || row\squared = 2)
                     used := ExpressionCheck\written_used_text\add(written used "square")
-                if: row\opening = Binding\openings\frame && row\squared = 0
+                if: row\class != Binding\classes\args && row\opening = Binding\openings\frame && row\operation = 0 && (row\squared = 0 || row\squared = 3)
                     @lmx: head Names\arena_slot\lookup(arena row\opener)
                     used := ExpressionCheck\written_used_text\add(written used "frame")
                     if: head != 0
@@ -230,6 +263,10 @@ ExpressionCheck:
                     written[used] := ':'
                     used := used + 1U
                     continue
+                # the head of a Frame that starts a slice is its word
+                if: form = Expression\forms\head
+                    used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
+                    continue
                 @lmx: sign Names\arena_slot\lookup(arena slot)
                 written[used] := '('
                 used := used + 1U
@@ -237,10 +274,23 @@ ExpressionCheck:
                     used := ExpressionCheck\written_used_text\add(written used "pre ")
                 if: form = Expression\forms\suffix
                     used := ExpressionCheck\written_used_text\add(written used "post ")
+                @@: matrix Expression\walk_node_to_ref\matrix(grouping item)
                 if: form = Expression\forms\subscript
                     used := ExpressionCheck\written_used_text\add(written used "index")
-                else:
+                if: form != Expression\forms\subscript && matrix = 0
                     used := BindingCheck\written_at_lmx\copy(written used sign)
+                # the operation a free square names is written as it is, [*] [*()] [*:]
+                if: matrix != 0
+                    written[used] := '['
+                    used := BindingCheck\written_at_lmx\copy(written used + 1U Names\arena_slot\lookup(arena matrix))
+                    int: how Expression\walk_node_to_int\written(grouping item)
+                    if: how = 2
+                        used := ExpressionCheck\written_used_text\add(written used "()")
+                    if: how = 3
+                        written[used] := ':'
+                        used := used + 1U
+                    written[used] := ']'
+                    used := used + 1U
                 # what follows, in the order it is written, pushed backwards: a space, the arguments, the depth modifier, the bracket
                 stack[top] := 1048576U + (cast: (size_t) ')')
                 top := top + 1U

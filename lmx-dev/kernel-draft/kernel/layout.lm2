@@ -684,6 +684,7 @@ layout:
         int: member
         size_t: path_first
         int: ended
+        int: operating
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
     BindingResult:
@@ -710,8 +711,9 @@ layout:
         size_t: opens
     # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
     # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
-    # was read in the CODE of the method, whether it was a square, whether the Frame that holds it gives a value, and the slot of the
-    # field that opened it
+    # was read in the CODE of the method, whether it was a square (1 a free one, 2 one glued to a word, 3 the body of a Frame that
+    # starts a slice), whether the Frame that holds it gives a value, the slot of the field that opened it, and whether it is a square
+    # that names an operation, which is no list of expressions
     BindingList:
         @lmx: list
         size_t: first
@@ -723,6 +725,7 @@ layout:
         int: squared
         int: yields
         @@: opener
+        int: operation
     # what Binding refuses: the rule, the slot of the graph where the form starts, and the numbers of the fields from the group of the
     # method down to it, which the caller frees
     BindingRefusal:
@@ -813,11 +816,16 @@ layout:
         int: open
         size_t: base
     # the roots of the expressions of a list: where its numbers begin in the table of roots, how many they are, and the node whose
-    # field opened the list, 0 for the CODE of a method or a group of a depth modifier
+    # field opened the list, 0 for the CODE of a method or a group of a depth modifier; for a square that is an index or a slice, how
+    # many parts it has (one for an index, two or three for a slice) and the node of each, 0 where it is left out
     ExpressionRoots:
         size_t: first
         size_t: count
         size_t: owner
+        size_t: parts
+        size_t: start
+        size_t: stop
+        size_t: step
     # what an actual of a call is, at the place of its root in the table of roots: the position of the formal it fills (1 and up in the
     # order of their declaration, 0 where it fills none), and the slot of the label that names it, 0 where it is not written a := value
     ExpressionActual:

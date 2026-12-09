@@ -2919,7 +2919,7 @@ probe:
     run:
         x := a : b
 refused E5 0 18 3
-== slice_start_stop 626 47
+== slice_start_stop 626 61
 probe:
     int: a 1
     int: b 2
@@ -2969,7 +2969,8 @@ list square
   a
   :
   b
-== slice_open_ends 624 47
+  parts a | b
+== slice_open_ends 624 65
 probe:
     int: a 1
     int: b 2
@@ -3019,7 +3020,8 @@ list square
   :
   :
   2
-== slice_open_stop 623 43
+  parts - | - | 2
+== slice_open_stop 623 57
 probe:
     int: a 1
     int: b 2
@@ -3068,7 +3070,8 @@ list code
 list square
   1
   :
-== slice_three_parts 626 55
+  parts 1 | -
+== slice_three_parts 626 73
 probe:
     int: a 1
     int: b 2
@@ -3120,7 +3123,8 @@ list square
   2
   :
   3
-== slice_expressions 632 59
+  parts 1 | 2 | 3
+== slice_expressions 632 85
 probe:
     int: a 1
     int: b 2
@@ -3170,7 +3174,8 @@ list square
   (+ a 1)
   :
   (* b 2)
-== slice_conditional 632 55
+  parts (+ a 1) | (* b 2)
+== slice_conditional 632 77
 probe:
     int: a 1
     int: b 2
@@ -3220,7 +3225,8 @@ list square
   (? a 1 2)
   :
   6
-== slice_conditional_group 636 80
+  parts (? a 1 2) | 6
+== slice_conditional_group 636 104
 probe:
     int: a 1
     int: b 2
@@ -3270,6 +3276,7 @@ list square
   (a ? 1 : 2)
   :
   6
+  parts (a ? 1 : 2) | 6
 list group
   (? a 1 2)
 == index_one 622 39
@@ -5295,7 +5302,7 @@ probe:
     run:
         x := p[a b : c]
 refused E17 0 18 2
-== slice_all_omitted 622 39
+== slice_all_omitted 622 53
 probe:
     int: a 1
     int: b 2
@@ -5343,6 +5350,7 @@ list code
   (:= x p[])
 list square
   :
+  parts - | -
 == refuse_literal_colon 625 20
 probe:
     int: a 1
@@ -5388,3 +5396,944 @@ probe:
     run:
         x := [1 : 2]
 refused E5 0 18 2 1
+== slice_frame_head 624 70
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a:b]
+list code
+  (:= x p[])
+list square
+  a
+  parts a | b
+list frame a
+  b
+== slice_frame_chain 626 91
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a:b:c]
+list code
+  (:= x p[])
+list square
+  a
+  parts a | b | c
+list frame a
+  b
+list frame b
+  c
+== slice_frame_omitted_stop 623 66
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a:]
+list code
+  (:= x p[])
+list square
+  a
+  parts a | -
+list frame a
+== slice_atoms_then_frame 626 82
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[1:b:2]
+list code
+  (:= x p[])
+list square
+  1
+  :
+  b
+  parts 1 | b | 2
+list frame b
+  2
+== slice_frame_ends_expression 628 82
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a + b:c]
+list code
+  (:= x p[])
+list square
+  (+ a b)
+  parts (+ a b) | c
+list frame b
+  c
+== slice_method_is_a_call 625 62
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[f(a)]
+list code
+  (:= x p[])
+list square
+  f:
+list frame f
+  a => a
+== slice_minus_is_a_sign_of_a_part 628 95
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [-1:1:0]
+list code
+  (:= x (index a))
+list square
+  (pre - 1)
+  :
+  1
+  :
+  0
+  parts (pre - 1) | 1 | 0
+== refuse_slice_frames_four 628 24
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a:b:c:d]
+refused E6 0 18 2 0 0 0
+== refuse_literal_frame 623 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := [a:b]
+refused E5 0 18 2 0
+== refuse_slice_frame_part_two 626 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a b:c]
+refused E17 0 18 2
+== matrix_infix 625 44
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [*] b
+list code
+  (:= x ([*] a b))
+list operation
+== matrix_priority 629 50
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [*] b + c
+list code
+  (:= x (+ ([*] a b) c))
+list operation
+== matrix_with_arguments 630 55
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [*: 1:0] b
+list code
+  (:= x ([*:] a b))
+list operation
+list args
+== matrix_with_settings 643 55
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [+: 1:0; reduce := c] b
+list code
+  (:= x ([+:] a b))
+list operation
+list args
+== matrix_group_arguments 630 56
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [*(1:0)] b
+list code
+  (:= x ([*()] a b))
+list operation
+list args
+== matrix_prefix 627 57
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := [+: 1:] b
+list code
+  (:= x (pre [+:] b))
+list operation
+list args
+== matrix_sign_then_part_is_an_index 624 53
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [-b]
+list code
+  (:= x (index a))
+list square
+  (pre - b)
+== matrix_word 213 79
+Wrap:
+    @int: left
+    int: depth
+    @int: right
+    @int: args
+    int: a 1
+    int: b 2
+    max:
+        return: 0
+    probe:
+        return: int
+        run:
+            a [max] b
+            a [max: 1:0] b
+list code
+  ([max] a b)
+  ([max:] a b)
+list operation
+list operation
+list args
+== refuse_matrix_without_right 623 18
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [*]
+refused E7 0 18 3
+== refuse_matrix_as_extent 629 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [*: 1:0]int: z a
+refused E14 0 18 0

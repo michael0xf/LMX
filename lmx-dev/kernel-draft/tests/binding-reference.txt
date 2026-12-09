@@ -905,6 +905,98 @@ probe:
         int: v 0
         return: v[nothere(): 2]
 refused B1 0 1 1 0 0
+== frame_value_head 94 221 0
+probe:
+    int: a 1
+    int: b 2
+    int: v 3
+    return: int
+    run:
+        return: v[a:b]
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+declaration int: v 3 -> variable input 0 2
+index v[] -> variable input 0 2
+frame a: -> variable input 0 0
+name b -> variable input 0 1
+== square_operation_sign_frame 87 144 0
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: a [*: 1:0] b
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+== square_operation_settings 117 220 0
+probe:
+    int: a 1
+    int: b 2
+    int: min 3
+    return: int
+    run:
+        return: a [+: 1:0; reduce := min] b
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+declaration int: min 3 -> variable input 0 2
+name a -> variable input 0 0
+name min -> variable input 0 2
+name b -> variable input 0 1
+== square_operation_group 87 144 0
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: a [*(1:0)] b
+declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+== square_operation_as_extent 70 18 0
+probe:
+    int: a 1
+    return: int
+    run:
+        [*: 1:0]int: z a
+refused E14 0 2 0
+== path_through_group_of_own_data 155 96 0
+Clock:
+    ulong:
+        return: int
+        now:
+            return: 1
+    probe:
+        return: int
+        run:
+            return: Clock\ulong\now()
+name Clock -> structure 0
+name ulong -> structure 0 0
+call now: -> method 0 0 1 formals returns
+== path_through_group_from_sibling 139 96 0
+Clock:
+    ulong:
+        return: int
+        now:
+            return: 1
+probe:
+    return: int
+    run:
+        return: Clock\ulong\now()
+name Clock -> structure 0
+name ulong -> structure 0 0
+call now: -> method 0 0 1 formals returns
+== type_named_group_in_data 112 17 0
+probe:
+    ulong:
+        now:
+            return: 1
+    return: int
+    run:
+        return: probe\ulong\now()
+refused B6 0 0 0
 == operator_binary 129 160 0
 probe:
     int: left

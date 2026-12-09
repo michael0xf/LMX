@@ -957,6 +957,104 @@ frame lo: -> method 0 0
         int: v 0
         return: v[nothere(): 2]
 """, "refused B1 0 1 1 0 0\n"),
+    # a Frame in a square whose head is a value starts a slice, and the rest of the square goes on in its body (grammar 5.7)
+    "frame_value_head": ("""probe:
+    int: a 1
+    int: b 2
+    int: v 3
+    return: int
+    run:
+        return: v[a:b]
+""", """declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+declaration int: v 3 -> variable input 0 2
+index v[] -> variable input 0 2
+frame a: -> variable input 0 0
+name b -> variable input 0 1
+"""),
+    # a free square names an operation by a sign alone, by a Frame headed by a sign, by a sign and the group that ends it: the sign is bound
+    # to nothing, and the words of its arguments are references, their labels are not
+    "square_operation_sign_frame": ("""probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: a [*: 1:0] b
+""", """declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+"""),
+    "square_operation_settings": ("""probe:
+    int: a 1
+    int: b 2
+    int: min 3
+    return: int
+    run:
+        return: a [+: 1:0; reduce := min] b
+""", """declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+declaration int: min 3 -> variable input 0 2
+name a -> variable input 0 0
+name min -> variable input 0 2
+name b -> variable input 0 1
+"""),
+    "square_operation_group": ("""probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: a [*(1:0)] b
+""", """declaration int: a 1 -> variable input 0 0
+declaration int: b 2 -> variable input 0 1
+name a -> variable input 0 0
+name b -> variable input 0 1
+"""),
+    # an operation where the extent of a TYPE is written is refused (E14)
+    "square_operation_as_extent": ("""probe:
+    int: a 1
+    return: int
+    run:
+        [*: 1:0]int: z a
+""", "refused E14 0 2 0\n"),
+    # a path steps through a group, from a method of a group that holds it (a group of its own beside it) and from a sibling of that group
+    "path_through_group_of_own_data": ("""Clock:
+    ulong:
+        return: int
+        now:
+            return: 1
+    probe:
+        return: int
+        run:
+            return: Clock\\ulong\\now()
+""", """name Clock -> structure 0
+name ulong -> structure 0 0
+call now: -> method 0 0 1 formals returns
+"""),
+    "path_through_group_from_sibling": ("""Clock:
+    ulong:
+        return: int
+        now:
+            return: 1
+probe:
+    return: int
+    run:
+        return: Clock\\ulong\\now()
+""", """name Clock -> structure 0
+name ulong -> structure 0 0
+call now: -> method 0 0 1 formals returns
+"""),
+    # the DATA of a method is executed, and a Structure named by a system TYPE word there is a TYPE without its NAME (B6): a method that
+    # stands in a group beside such a Structure has it in its DATA, whatever path it calls (Haiku, 9 Dec); the draft keeps its methods in
+    # groups of their own (Clock\\ulong\\now, not a method of Clock)
+    "type_named_group_in_data": ("""probe:
+    ulong:
+        now:
+            return: 1
+    return: int
+    run:
+        return: probe\\ulong\\now()
+""", "refused B6 0 0 0\n"),
     # a word is the word of an operation where what it names has the template of one in its DATA: left, depth and right (binary),
     # depth and right (prefix), left and depth (suffix); a call of it is a call
     "operator_binary": ("""probe:

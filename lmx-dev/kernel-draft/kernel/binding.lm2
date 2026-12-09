@@ -51,6 +51,7 @@ Binding:
         int: declaring 2
         int: typed 3
         int: modifier 4
+        int: args 5
     ---
     # what a Frame's head is, by its word
     receivers:
@@ -345,6 +346,7 @@ Binding:
             frame\pathats := 0
             frame\path_first := 0U
             frame\ended := 0
+            frame\operating := 0
             return: 0
     ---
     walk_row_to_int:
@@ -386,6 +388,7 @@ Binding:
             row\squared := frame\squared
             row\yields := frame\yields
             row\opener := frame\opener
+            row\operation := 0
             @@: slots (cast: (@@) frame\list\storage)
             size_t: i 0U
             while: i < count
@@ -439,6 +442,11 @@ Binding:
             int: class Operand\class\value
             if: popped\opening = Binding\openings\group && Binding\walk_popped_to_int\single(walk popped) != 0
                 class := popped\prev
+            # a free square that names an operation, by a sign alone, by a sign and the group that ends it, by a Frame or by a matrix operator,
+            # is that operation, between the values it takes
+            if: popped\squared = 1 && (popped\operating >= 2 || (popped\operating = 1 && popped\count = 1U))
+                walk\lists[popped\row]\operation := 1
+                class := Operand\class\operation
             # a receiver that gives no value is nothing before the next field, so that a \ that starts a line is the dereference of
             # what follows it, as a sign is where it has no left argument
             if: popped\yields = 0
@@ -505,6 +513,10 @@ Binding:
                 Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\plain 0 Binding\openings\depth)
                 return: 0
             top\count := top\count + 1U
+            # a free square names an operation by its first field, and the group that ends it; any other field after the first says it is
+            # an index or a slice, unless the first is a Frame that names it, which the settings of the operation may follow
+            if: top\squared = 1 && top\count >= 2U && kind != Printer\field\group && top\operating != 3
+                top\operating := 0
             # a field that is no atom, a word or a sign, ends the path that a word began
             if: kind != Printer\field\atom
                 top\path_first := 0U
@@ -581,6 +593,9 @@ Binding:
             top\before_slot := 0
             top\pathats := 0
             top\path_first := 0U
+            # a sign that is the first field of a free square may name an operation: the only field, or one with a group after it
+            if: top\squared = 1 && top\count = 1U && Binding\arena_name_to_int\operation_sign(arena name) != 0
+                top\operating := 1
             return: 0
         # a word that stands in an expression: the NAME a TYPE declares, the label of an actual, the name an alias declares, or a
         # reference bound to what it denotes
@@ -605,7 +620,7 @@ Binding:
                 aliases := Printer\arena_name_word\equals(arena next "::")
                 steps := Printer\arena_name_word\equals(arena next "\\")
             # the label of an actual names an input of what is called: no reference
-            if: assigns != 0 && top\class = Binding\classes\actuals && top\prev != Operand\class\operation
+            if: assigns != 0 && (top\class = Binding\classes\actuals || top\class = Binding\classes\args) && top\prev != Operand\class\operation
                 return: value()
             if: aliases != 0
                 return: aliased()
@@ -627,6 +642,9 @@ Binding:
                 top\prev := Operand\class\type
             if: walk\kind = Binding\denotes\operator
                 top\prev := Operand\class\operation
+                # the only field of a free square that names a matrix operator is the operation it names, as a sign is
+                if: top\squared = 1 && top\count = 1U && Binding\walk_to_int\matrix(walk) != 0
+                    top\operating := 1
             top\step := 0
             top\before_kind := walk\kind
             top\before_slot := walk\slot
@@ -811,9 +829,17 @@ Binding:
         # a group: a Structure of its own, an expression that a comma ends, the fields of which are read as those of the list it is in, a
         # group among the actuals of a call being one of them
         grouped:
+            @KernelArena: arena walk\arena
             int: class Binding\classes\plain
             if: top\class = Binding\classes\actuals
                 class := Binding\classes\actuals
+            # the group that ends a free square whose first field is a sign holds the arguments of the operation the square names
+            if: top\squared = 1 && top\operating = 1 && top\count = 2U && Binding\arena_list_at_to_size_t\after(arena top\list top\next) >= length(top\list)
+                class := Binding\classes\args
+                top\operating := 2
+            else:
+                if: top\squared = 1 && top\operating != 3
+                    top\operating := 0
             Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) class 0 Binding\openings\group)
             return: 0
         # a [...]: a free square, an Array or a slice, or one glued after the word that it takes an index of, which is bound as a word is
@@ -832,6 +858,8 @@ Binding:
                         return: outcome
             Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\plain 0 Binding\openings\frame)
             walk\push_squared := 1
+            if: word != 0 && length(word) > 1U
+                walk\push_squared := 2
             return: 0
         # a Frame: its head is found by its word, and the fields of its body are the arguments of what the head names, read by one
         # mechanism. A head after a \ is a step of a path. In the role of DATA a receiver is executed and a Structure of the program stays
@@ -844,6 +872,16 @@ Binding:
                 return: 0
             if: top\step != 0
                 return: stepping()
+            # an operation where the extent of a TYPE is written: [*: 1:0]int: a (E14)
+            if: Printer\arena_name\composite(arena head) != 0
+                @@: parts (cast: (@@) head\storage)
+                if: length(head) != 0U && Printer\arena_place_square\square(arena parts) != 0 && Binding\arena_square_to_int\operation(arena (cast: (@lmx) \parts)) != 0
+                    walk\refusal\rule := "E14"
+                    walk\refusal\slot := slot
+                    return: 1
+            # a Frame headed by a sign in a free square names an operation with arguments
+            if: top\squared = 1 && Binding\arena_name_to_int\operation_sign(arena head) != 0
+                return: operating()
             int: receiver Binding\walk_name_to_int\receiver(walk head)
             if: top\members != 0 && receiver = Binding\receivers\structure
                 # in the role of DATA a Structure of the program stays data, and its name is of the portable form (S9)
@@ -977,8 +1015,38 @@ Binding:
             int: outcome Binding\walk_slot_word_to_int\resolve(walk top\list slot head mode noun)
             if: outcome != 0
                 return: outcome
-            Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\actuals 0 Binding\openings\frame)
+            # in a square the Frame is what its head is: the operation with arguments where the head names a matrix operator, a call
+            # where it names a method, and where it names a value the start of a slice, which the rest of the square goes on with
+            int: class Binding\classes\actuals
+            int: matrix 0
+            if: top\squared = 1 && top\count = 1U && walk\kind = Binding\denotes\method && Binding\walk_to_int\matrix(walk) != 0
+                class := Binding\classes\args
+                matrix := 1
+                top\operating := 3
+                top\class := Binding\classes\args
+            int: starts 0
+            if: top\squared != 0 && walk\kind = Binding\denotes\variable
+                class := Binding\classes\plain
+                starts := 1
+            Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) class 0 Binding\openings\frame)
             walk\push_yields := Binding\walk_to_int\yields(walk)
+            if: matrix != 0
+                walk\push_yields := 0
+            if: starts != 0
+                walk\push_squared := 3
+            return: 0
+        # a Frame in a free square that is headed by a sign: the operation with arguments the square names. Its head is bound to nothing,
+        # and its body is read as the arguments the template of the operator takes: their words are references and their labels are
+        # not. A sign is no head of a Frame anywhere else (B6)
+        operating:
+            if: top\count != 1U
+                walk\refusal\rule := "B6"
+                walk\refusal\slot := slot
+                return: 1
+            top\operating := 3
+            top\class := Binding\classes\args
+            Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\args 0 Binding\openings\frame)
+            walk\push_yields := 0
             return: 0
     ---
     arena_place_to_int:
@@ -1857,6 +1925,19 @@ Binding:
             int: has_right (cast: (int) (Binding\walk_level_word_occurrence\count(walk data right 0U) != 0U))
             walk\slot := held
             return: (cast: (int) (has_depth != 0 && (has_left != 0 || has_right != 0)))
+        # whether the Structure at walk\slot is a matrix operator: its DATA declares the template of an operation and the fields args
+        matrix:
+            if: operator() = 0
+                return: 0
+            @KernelArena: arena walk\arena
+            @lmx: data Binding\walk_slot_to_lmx\data(walk walk\slot)
+            @lmx: args Names\arena_bytes_count\intern(arena "args" 4U)
+            if: data = 0 || args = 0
+                return: 0
+            @@: held walk\slot
+            int: has (cast: (int) (Binding\walk_level_word_occurrence\count(walk data args 0U) != 0U))
+            walk\slot := held
+            return: has
         # whether a call of what walk\kind and walk\slot name gives a value: a Structure of the program does where its DATA has a return,
         # and what is no such Structure (a pointer, a door, a form of the language) is taken to
         yields:
@@ -2028,6 +2109,30 @@ Binding:
             Memory\address\free(stack)
             return: found
     ---
+    arena_square_to_int:
+        @KernelArena: arena
+        @lmx: square
+        return: int
+        # whether a square names an operation by a sign, as it is written without any binding: its only field is a sign, or a Frame headed
+        # by one, or a sign with a group that is the last field after it
+        operation:
+            @@: fields (cast: (@@) square\storage)
+            size_t: first Binding\arena_list_at_to_size_t\after(arena square 0U)
+            if: first >= length(square)
+                return: 0
+            size_t: second Binding\arena_list_at_to_size_t\after(arena square first + 1U)
+            int: kind Printer\arena_place\field(arena fields + first)
+            @lmx: head Names\arena_slot\lookup(arena fields + first)
+            if: kind = Printer\field\frame && second >= length(square)
+                return: Binding\arena_name_to_int\operation_sign(arena head)
+            if: kind != Printer\field\atom || Printer\arena_place\operator(arena fields + first) = 0 || Binding\arena_name_to_int\operation_sign(arena head) = 0
+                return: 0
+            if: second >= length(square)
+                return: 1
+            if: Printer\arena_place\field(arena fields + second) != Printer\field\group
+                return: 0
+            return: (cast: (int) (Binding\arena_list_at_to_size_t\after(arena square second + 1U) >= length(square)))
+    ---
     arena_list_child_to_size_t:
         @KernelArena: arena
         @lmx: list
@@ -2047,6 +2152,24 @@ Binding:
         @KernelArena: arena
         @lmx: name
         return: int
+        # a sign that can name an operation in a free square: any sign but the ones that are no operation, -> ? : :: and the assignments
+        operation_sign:
+            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            char: first \(cast: (@char) name\storage)
+            if: Text\value\is_sign(first) = 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name "->") != 0 || Printer\arena_name_word\equals(arena name "?") != 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name ":") != 0 || Printer\arena_name_word\equals(arena name "::") != 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena name ".:") != 0
+                return: 0
+            # an assignment ends with =, the comparisons <=, >= and != are operations
+            char: last \((cast: (@char) name\storage) + (length(name) - 1U))
+            if: length(name) >= 2U && last = '=' && Printer\arena_name_word\equals(arena name "<=") = 0 && Printer\arena_name_word\equals(arena name ">=") = 0 && Printer\arena_name_word\equals(arena name "!=") = 0
+                return: 0
+            return: 1
         # a word of the language that is no Structure of the program: the system names and the forms the translator reads
         system:
             if: Printer\arena_name_word\equals(arena name "sys") != 0 || Printer\arena_name_word\equals(arena name "cast") != 0

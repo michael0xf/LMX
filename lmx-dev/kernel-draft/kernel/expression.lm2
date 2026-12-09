@@ -24,6 +24,7 @@ Expression:
         int: subscript 5
         int: conditional 6
         int: separator 7
+        int: head 8
     ---
     binding_to_ref_walk:
         @BindingWalk: binding
@@ -122,9 +123,36 @@ Expression:
         # operation; 0 where it is a sign the table does not hold
         of:
             @KernelArena: arena walk\binding\arena
+            if: Printer\arena_place\field(arena slot) = Printer\field\square
+                return: squared()
             if: Printer\arena_place\operator(arena slot) = 0
                 return: walk\word
             @lmx: name Names\arena_slot\lookup(arena slot)
+            size_t: i 0U
+            while: i < walk\sign_count
+                if: walk\signs[i]\name = name
+                    return: walk\signs + i
+                i := i + 1U
+            return: 0
+        # the row of the operation that a free square at a slot names: that of the sign it begins with, the row of the words where it
+        # begins with a word that names a matrix operator, one priority for them all until P4e; 0 where it names none
+        squared:
+            @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            size_t: at 0U
+            while: at < binding\list_count && binding\lists[at]\opener != slot
+                at := at + 1U
+            if: at >= binding\list_count || binding\lists[at]\operation = 0
+                return: 0
+            @BindingList: row binding\lists + at
+            size_t: k 0U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k >= row\count
+                return: 0
+            @lmx: name Names\arena_slot\lookup(arena binding\fields[row\first + k]\slot)
+            if: Binding\arena_name_to_int\operation_sign(arena name) = 0
+                return: walk\word
             size_t: i 0U
             while: i < walk\sign_count
                 if: walk\signs[i]\name = name
@@ -140,11 +168,15 @@ Expression:
         # those its DATA declares, left, depth and right the bilateral one, depth and right the prefix one, left and depth the suffix
         # one; 0 where it declares none
         shapes:
+            @KernelArena: arena walk\binding\arena
             @ExpressionSign: row Expression\walk_slot_to_ref_sign\of(walk slot)
             if: row = 0
                 return: 0
             if: row != walk\word
                 return: row\shapes
+            # a matrix operator that is a word takes the two forms of a sign that is both: between two values, or before one
+            if: Printer\arena_place\field(arena slot) = Printer\field\square
+                return: Operand\shapes\bilateral | Operand\shapes\prefix
             return: words()
         words:
             @KernelArena: arena walk\binding\arena
@@ -431,6 +463,11 @@ Expression:
             walk\separators := 0U
             @ExpressionRoots: roots walk\lists + index
             roots\first := walk\root_count
+            # the square that names an operation holds its sign and its arguments, which the template of the operator reads, and a list of
+            # arguments is the same: neither is a list of expressions
+            if: walk\row\operation != 0 || walk\row\class = Binding\classes\args
+                roots\count := 0U
+                return: 0
             walk\here := 0U
             while: walk\here < walk\row\count
                 size_t: at walk\here
@@ -489,31 +526,70 @@ Expression:
                     return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
             return: 0
         # the body of a square: an index of what stands before it, or of a word it is glued to, holds one expression, or the parts of a
-        # slice, one at most in each, with the colons between them; an Array literal holds elements and no colon (E17, E5)
+        # slice, one at most in each, with the colons between them; an Array literal holds elements and no colon (E17, E5). A Frame in the
+        # body whose head is a value is read as the head, the colon and the body it holds, again for the Frame that body ends with
+        # (grammar 5.7): values[lo:hi:step] is the three parts lo, hi and step. The parts of an index or a slice are kept with its list
         squared:
             @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            if: binding\lists[index]\operation != 0
+                return: 0
             @ExpressionNode: owner walk\nodes + (walk\lists[index]\owner - 1U)
             @lmx: name Names\arena_slot\lookup(arena owner\slot)
             int: indexed (cast: (int) ((name != 0 && length(name) > 1U) || owner\form = Expression\forms\subscript))
-            size_t: first walk\lists[index]\first
-            size_t: count walk\lists[index]\count
+            size_t: current index
             size_t: parts 1U
             size_t: held 0U
-            size_t: at 0U
-            while: at < count
-                @ExpressionNode: item walk\nodes + (walk\roots[first + at] - 1U)
-                if: item\form = Expression\forms\separator
-                    if: indexed = 0
-                        return: Expression\walk_rule_slot_to_int\refused(walk "E5" item\slot)
-                    parts := parts + 1U
-                    held := 0U
-                else:
-                    held := held + 1U
-                    if: held > 1U && indexed != 0
-                        return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
-                at := at + 1U
+            size_t: partial 0U
+            size_t: stopped 0U
+            size_t: stepped 0U
+            while: 1
+                size_t: first walk\lists[current]\first
+                size_t: count walk\lists[current]\count
+                size_t: following 0U
+                size_t: at 0U
+                while: at < count
+                    size_t: root walk\roots[first + at]
+                    @ExpressionNode: item walk\nodes + (root - 1U)
+                    if: item\form = Expression\forms\separator
+                        if: indexed = 0
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E5" item\slot)
+                        parts := parts + 1U
+                        if: parts > 3U
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E6" item\slot)
+                        held := 0U
+                    else:
+                        held := held + 1U
+                        if: held > 1U && indexed != 0
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+                        # the part is the expression, which a Frame whose head is a value ends with the head of
+                        if: parts = 1U
+                            partial := root
+                        if: parts = 2U
+                            stopped := root
+                        if: parts = 3U
+                            stepped := root
+                        size_t: leaf Expression\walk_node_to_size_t\rightmost(walk root)
+                        if: Expression\walk_node_to_int\starts(walk leaf) != 0
+                            @ExpressionNode: frame walk\nodes + (leaf - 1U)
+                            if: indexed = 0
+                                return: Expression\walk_rule_slot_to_int\refused(walk "E5" frame\slot)
+                            frame\form := Expression\forms\head
+                            parts := parts + 1U
+                            if: parts > 3U
+                                return: Expression\walk_rule_slot_to_int\refused(walk "E6" frame\slot)
+                            held := 0U
+                            following := frame\opens
+                    at := at + 1U
+                if: following = 0U
+                    break
+                current := following - 1U
             if: indexed != 0 && parts = 1U && held = 0U
                 return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            walk\lists[index]\parts := parts
+            walk\lists[index]\start := partial
+            walk\lists[index]\stop := stopped
+            walk\lists[index]\step := stepped
             return: 0
         # the actuals of a call, matched with the inputs of what it calls by the counter of positions (semantics 7.6): an actual written
         # a := value fills the input a, and any other fills the next position while no other position was named. The counter goes on
@@ -526,7 +602,10 @@ Expression:
             @BindingWalk: binding walk\binding
             @ExpressionNode: owner walk\nodes + (walk\lists[index]\owner - 1U)
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding owner\slot)
-            if: result = 0 || result\noun != Binding\nouns\call
+            if: result = 0
+                return: 0
+            # a Frame in a square is a call where it names a method
+            if: result\noun != Binding\nouns\call && (result\noun != Binding\nouns\sliced || result\kind != Binding\denotes\method)
                 return: 0
             int: known Binding\walk_result_to_int\formals(binding result)
             if: known < 0
@@ -756,6 +835,39 @@ Expression:
         # how the node at number is formed (Expression forms)
         form:
             return: walk\nodes[number - 1U]\form
+        # whether a node is a Frame in a square whose head is a value, with which a slice starts, and which the colon after it and the
+        # rest of the square go on from
+        starts:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\operand || Printer\arena_place\field(arena made\slot) != Printer\field\frame
+                return: 0
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(walk\binding made\slot)
+            if: result = 0
+                return: 0
+            return: (cast: (int) (result\noun = Binding\nouns\sliced && result\kind = Binding\denotes\variable))
+        # how the operation that a free square names is written: 1 a sign or a word alone, 2 with the group of its arguments after it, 3
+        # a Frame, which the settings of the operation may follow; 0 for any other node
+        written:
+            @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            size_t: opens walk\nodes[number - 1U]\opens
+            if: opens = 0U || binding\lists[opens - 1U]\operation = 0
+                return: 0
+            @BindingList: row binding\lists + (opens - 1U)
+            size_t: k 0U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k >= row\count
+                return: 0
+            if: Printer\arena_place\field(arena binding\fields[row\first + k]\slot) = Printer\field\frame
+                return: 3
+            k := k + 1U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k < row\count
+                return: 2
+            return: 1
         # the priority of the operation of a node: that of a bilateral or a suffix one, the threshold of the argument of a prefix one; 0
         # for an operand
         priority:
@@ -813,6 +925,30 @@ Expression:
             if: walk\lists[made\opens - 1U]\count != 1U
                 return: 0U
             return: walk\roots[walk\lists[made\opens - 1U]\first]
+        # the node of the last operand of the expression a node is the root of, which what an operation takes last is: the right side of a
+        # bilateral one, the argument of a prefix one, the second arm of a conditional; the node itself where it is none of them
+        rightmost:
+            size_t: at number
+            while: 1
+                @ExpressionNode: here walk\nodes + (at - 1U)
+                size_t: inside 0U
+                if: here\form = Expression\forms\infix
+                    inside := here\right
+                if: here\form = Expression\forms\prefix
+                    inside := here\left
+                if: here\form = Expression\forms\conditional
+                    inside := here\second
+                if: inside = 0U
+                    break
+                at := inside
+            return: at
+        # how many parts the index or the slice that the square of a node holds has: one for an index, two or three for a slice; 0 where
+        # the node is no square
+        parts:
+            size_t: opens walk\nodes[number - 1U]\opens
+            if: opens = 0U
+                return: 0U
+            return: walk\lists[opens - 1U]\parts
         # the node a node stands for once the groups that wrap one expression are taken off it, as many as there are
         unwrapped:
             size_t: at number
@@ -833,6 +969,19 @@ Expression:
         # the slot of the depth modifier the operation of a node takes; 0 where it takes none
         depth:
             return: walk\nodes[number - 1U]\depth
+        # the slot of the field that names the operation a free square is, its sign, its Frame or its word; 0 for any other node
+        matrix:
+            @BindingWalk: binding walk\binding
+            size_t: opens walk\nodes[number - 1U]\opens
+            if: opens = 0U || binding\lists[opens - 1U]\operation = 0
+                return: 0
+            @BindingList: row binding\lists + (opens - 1U)
+            size_t: k 0U
+            while: k < row\count && binding\fields[row\first + k]\class = Binding\fields\skipped
+                k := k + 1U
+            if: k >= row\count
+                return: 0
+            return: binding\fields[row\first + k]\slot
         # the slot of the word that labels an actual whose root is the node, which is written a := value with a word on the left of
         # the :=; 0 for any other
         labelled:
@@ -877,6 +1026,15 @@ Expression:
             if: walk\actuals[slot]\label != 0
                 return: walk\nodes[root - 1U]\right
             return: root
+        # the node of the part at at (0 the start, 1 the stop, 2 the step) of the index or the slice that the square of a node holds; 0
+        # where that part is left out
+        part:
+            @ExpressionRoots: kept walk\lists + (walk\nodes[owner - 1U]\opens - 1U)
+            if: at = 0U
+                return: kept\start
+            if: at = 1U
+                return: kept\stop
+            return: kept\step
         # the position, 1 and up in the order of their declaration, of the input that the actual written at at fills; 0 where it
         # fills none, as where nothing is known of what is called
         place:

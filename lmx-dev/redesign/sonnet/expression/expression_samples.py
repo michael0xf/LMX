@@ -210,13 +210,13 @@ CASES.update(CONDITIONALS)
 # with the colons between them; a third separator is refused (E6), and a question mark that no colon of its own square closes is E1.
 # A colon glued to a name or to a group makes a Frame (grammar 5.5.1), so that the colons after names and groups are written apart
 SLICES = {
-    "slice_start_stop": case("x := p[a : b]", "list code\n  (:= x p[])\nlist square\n  a\n  :\n  b\n"),
-    "slice_open_ends": case("x := p[::2]", "list code\n  (:= x p[])\nlist square\n  :\n  :\n  2\n"),
-    "slice_open_stop": case("x := p[1:]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n"),
-    "slice_three_parts": case("x := p[1:2:3]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n  2\n  :\n  3\n"),
-    "slice_expressions": case("x := p[a + 1:b * 2]", "list code\n  (:= x p[])\nlist square\n  (+ a 1)\n  :\n  (* b 2)\n"),
-    "slice_conditional": case("x := p[a ? 1 : 2:6]", "list code\n  (:= x p[])\nlist square\n  (? a 1 2)\n  :\n  6\n"),
-    "slice_conditional_group": case("x := p[(a ? 1 : 2) : 6]", "list code\n  (:= x p[])\nlist square\n  (a ? 1 : 2)\n  :\n  6\nlist group\n  (? a 1 2)\n"),
+    "slice_start_stop": case("x := p[a : b]", "list code\n  (:= x p[])\nlist square\n  a\n  :\n  b\n  parts a | b\n"),
+    "slice_open_ends": case("x := p[::2]", "list code\n  (:= x p[])\nlist square\n  :\n  :\n  2\n  parts - | - | 2\n"),
+    "slice_open_stop": case("x := p[1:]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n  parts 1 | -\n"),
+    "slice_three_parts": case("x := p[1:2:3]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n  2\n  :\n  3\n  parts 1 | 2 | 3\n"),
+    "slice_expressions": case("x := p[a + 1:b * 2]", "list code\n  (:= x p[])\nlist square\n  (+ a 1)\n  :\n  (* b 2)\n  parts (+ a 1) | (* b 2)\n"),
+    "slice_conditional": case("x := p[a ? 1 : 2:6]", "list code\n  (:= x p[])\nlist square\n  (? a 1 2)\n  :\n  6\n  parts (? a 1 2) | 6\n"),
+    "slice_conditional_group": case("x := p[(a ? 1 : 2) : 6]", "list code\n  (:= x p[])\nlist square\n  (a ? 1 : 2)\n  :\n  6\n  parts (a ? 1 : 2) | 6\nlist group\n  (? a 1 2)\n"),
     "index_one": case("x := p[a]", "list code\n  (:= x p[])\nlist square\n  a\n"),
     "array_literal": case("x := [1 2 3]", "list code\n  (:= x [])\nlist square\n  1\n  2\n  3\n"),
     "refuse_slice_third_separator": case("x := p[1:2:3:4]", "refused E6 0 %d 2 5\n" % RUN),
@@ -292,10 +292,46 @@ CONTRACTS = {
     "refuse_index_two": case("x := p[a b]", refused_at("E17", 2)),
     "refuse_free_index_two": case("x := a [b c]", refused_at("E17", 3)),
     "refuse_slice_part_two": case("x := p[a b : c]", refused_at("E17", 2)),
-    "slice_all_omitted": case("x := p[:]", "list code\n  (:= x p[])\nlist square\n  :\n"),
+    "slice_all_omitted": case("x := p[:]", "list code\n  (:= x p[])\nlist square\n  :\n  parts - | -\n"),
     "refuse_literal_colon": case("x := [1 : 2]", refused_at("E5", 2, 1)),
 }
 CASES.update(CONTRACTS)
+
+# a Frame in a square whose head is a value is the head, the colon and the body it holds, again for the Frame that body ends with, so that
+# the parts of a slice are the same however its colons are written (grammar 5.7, BRACKET_SUBPARSER 5); a Frame whose head is a method is a call
+FRAMES = {
+    "slice_frame_head": case("x := p[a:b]", "list code\n  (:= x p[])\nlist square\n  a\n  parts a | b\nlist frame a\n  b\n"),
+    "slice_frame_chain": case("x := p[a:b:c]", "list code\n  (:= x p[])\nlist square\n  a\n  parts a | b | c\nlist frame a\n  b\nlist frame b\n  c\n"),
+    "slice_frame_omitted_stop": case("x := p[a:]", "list code\n  (:= x p[])\nlist square\n  a\n  parts a | -\nlist frame a\n"),
+    "slice_atoms_then_frame": case("x := p[1:b:2]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n  b\n  parts 1 | b | 2\nlist frame b\n  2\n"),
+    "slice_frame_ends_expression": case("x := p[a + b:c]", "list code\n  (:= x p[])\nlist square\n  (+ a b)\n  parts (+ a b) | c\nlist frame b\n  c\n"),
+    "slice_method_is_a_call": case("x := p[f(a)]", "list code\n  (:= x p[])\nlist square\n  f:\nlist frame f\n  a => a\n"),
+    "slice_minus_is_a_sign_of_a_part": case("x := a [-1:1:0]",
+        "list code\n  (:= x (index a))\nlist square\n  (pre - 1)\n  :\n  1\n  :\n  0\n  parts (pre - 1) | 1 | 0\n"),
+    "refuse_slice_frames_four": case("x := p[a:b:c:d]", refused_at("E6", 2, 0, 0, 0)),
+    "refuse_literal_frame": case("x := [a:b]", refused_at("E5", 2, 0)),
+    "refuse_slice_frame_part_two": case("x := p[a b:c]", refused_at("E17", 2)),
+}
+CASES.update(FRAMES)
+
+# a free square names an operation by a sign alone, by a Frame headed by a sign or a matrix operator, by a sign and the group that ends it:
+# the operation takes the priority and the templates of its sign, between two values or before one, and what the square holds is read by the
+# template of the operator, so that its fields are no expressions; a sign that is followed by anything else is the sign of a part of an index
+MATRICES = {
+    "matrix_infix": case("x := a [*] b", "list code\n  (:= x ([*] a b))\nlist operation\n"),
+    "matrix_priority": case("x := a [*] b + c", "list code\n  (:= x (+ ([*] a b) c))\nlist operation\n"),
+    "matrix_with_arguments": case("x := a [*: 1:0] b", "list code\n  (:= x ([*:] a b))\nlist operation\nlist args\n"),
+    "matrix_with_settings": case("x := a [+: 1:0; reduce := c] b", "list code\n  (:= x ([+:] a b))\nlist operation\nlist args\n"),
+    "matrix_group_arguments": case("x := a [*(1:0)] b", "list code\n  (:= x ([*()] a b))\nlist operation\nlist args\n"),
+    "matrix_prefix": case("x := [+: 1:] b", "list code\n  (:= x (pre [+:] b))\nlist operation\nlist args\n"),
+    "matrix_sign_then_part_is_an_index": case("x := a [-b]", "list code\n  (:= x (index a))\nlist square\n  (pre - b)\n"),
+    "matrix_word": ("Wrap:\n    @int: left\n    int: depth\n    @int: right\n    @int: args\n    int: a 1\n    int: b 2\n"
+                    "    max:\n        return: 0\n    probe:\n        return: int\n        run:\n            a [max] b\n            a [max: 1:0] b\n",
+                    "list code\n  ([max] a b)\n  ([max:] a b)\nlist operation\nlist operation\nlist args\n"),
+    "refuse_matrix_without_right": case("x := a [*]", refused_at("E7", 3)),
+    "refuse_matrix_as_extent": case("[*: 1:0]int: z a", refused_at("E14", 0)),
+}
+CASES.update(MATRICES)
 
 def main(argv: list[str]) -> None:
     parts = []

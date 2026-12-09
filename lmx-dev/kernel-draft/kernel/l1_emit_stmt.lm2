@@ -48,6 +48,9 @@ L1EmitStmt:
         no_value:
             return: "an assignment has no value after its :="
         ---
+        local_declaration:
+            return: "a declaration in a body is not printed yet: local declarations come with the function emission"
+        ---
         block_form:
             return: "a block needs its condition cells and a vertical body"
         ---
@@ -370,6 +373,12 @@ L1EmitStmt:
                 else:
                     word\add("return;\n")
                 return: at + 1U
+            # a typed record is a declaration (int: x 5 keeps int in its record): a body declares its locals in the function
+            # emission, which is not written yet, so the declaration is refused and not printed as a call
+            @lmx: declared L1Graph\declaration_type\record(arena cell)
+            if: declared != 0 && declared != Types\arena_to_ref_lmx\name(arena)
+                refusal\refuse(rule\local_declaration(), name)
+                return: end + 1U
             size_t: op assign_at\find(source := source, at := at, end := end)
             size_t: invoked call_at\find(source := source, at := at, end := end)
             if: op <= end && op < invoked

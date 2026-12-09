@@ -162,4 +162,9 @@ L1EmitStmtCheck:
             # a comma ends an expression: the two expressions it separates are two statements (grammar 2.3)
             if: written\expect("p := v,\nq := w\n" "    p = v;\n    q = w;\n") != 0
                 return: 41
+            # a declaration in a body names a system TYPE or a pointer TYPE: it is not a call, and it waits for the function emission
+            if: refused\expect("size_t: k 0U\n" L1EmitStmt\rule\local_declaration()) != 0
+                return: 42
+            if: refused\expect("@char: text\n" L1EmitStmt\rule\local_declaration()) != 0
+                return: 43
             return: 0

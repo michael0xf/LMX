@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser rule 9.
+Totals over 288 rule rows: covered 240, partial 35, not covered 4, not a parser rule 9.
 
 ## 1. Structures and elementary values
 
@@ -74,7 +74,7 @@ Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser 
 | 1.4.2.1 | 1.4.2 | Text is enclosed by runs of N identical quotes, where 3 <= N <= 80. | 3, 10 | N = 3..5 (family 3); N = 80 (family 10) | partial (N from 6 to 79 is not generated) |
 | 1.4.2.2 | 1.4.2 | The entire opening run sets N; exactly N matching quotes close the text. | 3, 10 | multiline | covered |
 | 1.4.2.3 | 1.4.2 | The literal begins in the usual position of a field. | 3, 10 | body positions, root | covered |
-| 1.4.2.4 | 1.4.2 | Inside, any characters, including the character with code 0, are written as they are. | 3 | content | partial (code 0 is not drawn) |
+| 1.4.2.4 | 1.4.2 | Inside, any characters, including the character with code 0, are written as they are. | 3 | content (multiline: a byte 0 in the value, dumped as \0) | covered |
 | 1.4.2.5 | 1.4.2 | A backslash is an ordinary character; indentation and line breaks belong to the text. | 3 | content | covered |
 | 1.4.2.6 | 1.4.2 | An interior run of M > N quotes loses one quote: M - 1 remain. | 3, 10 | M = N+1, N+2; 81 of 80 | covered |
 | 1.4.2.7 | 1.4.2 | Shorter runs are kept in full. | 3 | 1 to N-1 | covered |
@@ -89,7 +89,7 @@ Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser 
 | 1.4.3.3 | 1.4.3 | The fence lines are excluded from the value, and so is the line break before the closing fence. | 14 | - | covered |
 | 1.4.3.4 | 1.4.3 | Example: === / line one / line two / === has the value line one, a line break and line two. | 14 | root block | covered |
 | 1.4.3.5 | 1.4.3 | A value that ends with a line break has an empty line before the closing fence; adjacent fences give an empty value. | 14 | 0 lines; empty lines | covered |
-| 1.4.3.6 | 1.4.3 | The text may contain any characters, including the character with code 0. | 14 | printable ASCII only | partial (no control characters, code 0 or non-ASCII) |
+| 1.4.3.6 | 1.4.3 | The text may contain any characters, including the character with code 0. | 3 | 14 (block text: a byte 0 in the text, dumped as \0) | covered |
 | 1.4.3.7 | 1.4.3 | A word of M delimiter characters, where M > N, loses one character, leaving M - 1. | 14 | M = N+1, N+2 | covered |
 | 1.4.3.8 | 1.4.3 | Example with N = 3: lines ===, ====, =====, === give the value lines === and ====. | 14 | M = N+1, N+2 | covered |
 | 1.4.3.9 | 1.4.3 | A closing fence is required; fences do not nest. | 8 | 8 (which 13: an unclosed block text) | covered (refusal) |
@@ -250,7 +250,7 @@ Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser 
 | 2.7.11 | 2.7 | Example: #Draft: with its two nested lines, then Published at the same level. | 2 | - | covered |
 | 2.7.12 | 2.7 | A pure column-zero line of N asterisks, where 3 <= N <= 80, opens a raw file comment; an equally long pure line closes it. | 9 | template 2, N = 3..80 | covered |
 | 2.7.13 | 2.7 | Only trailing spaces or tabs are allowed on those fences. | 9 | space on the opening, tab on the closing | covered |
-| 2.7.14 | 2.7 | Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. | 9 | - | partial (code 0 is not drawn) |
+| 2.7.14 | 2.7 | Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. | 9 | 9 (raw file comment: a byte 0 inside; not in the dump) | covered |
 | 2.7.15 | 2.7 | A word of M asterisks, where M > N, loses one character; the word stays content. | 9 | N+1..N+3 | covered (structure only: the content is not in the dump) |
 | 2.7.16 | 2.7 | Shorter runs are kept in full. | 9 | N-1 line | covered (structure only) |
 | 2.7.17 | 2.7 | Fences do not nest; a closing fence is required. | 8 | 8 (which 15: an unclosed raw comment) | covered (refusal) |

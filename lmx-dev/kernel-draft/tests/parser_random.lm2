@@ -276,6 +276,10 @@ ParserRandomCheck:
                     repeat_byte\run(stars_n - 1U, 42U)
                     text_str\add("\n")
                     text_str\add("--- inside\n")
+                    # 2.7: a raw file comment admits any character, the character with code 0 included; the comment is not in the dump
+                    if: pick\value(2U) = 0U
+                        text_byte\add((cast: (char) 0))
+                        text_str\add("\n")
                     repeat_byte\run(stars_n, 42U)
                     text_str\add("\t\n")
                     text_str\add("y\n")
@@ -942,7 +946,7 @@ ParserRandomCheck:
                     if: st_root[top] = 1U
                         text_str\add("\n")
                     if: current_family = 8U && st_root[top] = 1U
-                        family8_text\add(pick\value(21U))
+                        family8_text\add(pick\value(23U))
                     if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
                         # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
                         repeat_byte\run(81U, 45U)
@@ -2249,6 +2253,9 @@ ParserRandomCheck:
                         size_t: code codepoint\draw(0U, 1U)
                         while: code = mark
                             code := codepoint\draw(0U, 1U)
+                        # 1.4.2: the raw text may contain the character with code 0; canon writes it in the dump as \0
+                        if: k = 0U && pick\value(3U) = 0U
+                            code := 0U
                         size_t: at_c text_used
                         utf8\put(code)
                         canon\add(code, text + at_c, text_used - at_c)
@@ -2325,6 +2332,9 @@ ParserRandomCheck:
                             size_t: code 32U + pick\value(94U)
                             if: code = 61U
                                 code := 62U
+                            # 1.4.3: the text may contain the character with code 0; canon writes it in the dump as \0
+                            if: pick\value(12U) = 0U
+                                code := 0U
                             size_t: at_c text_used
                             utf8\put(code)
                             canon\add(code, text + at_c, text_used - at_c)
@@ -2734,6 +2744,16 @@ ParserRandomCheck:
                 if: which = 17U
                     text_str\add("x: (a\nb)")
                 # 2.5 and 2.6.4: a blank line inside a bounded form reports a missing internal closer
+                # 1.2 and 1.4.1: the byte with code 0 belongs to no name and is refused outside raw text and comments (459cc2b67):
+                # a bare word with a raw byte 0, and an ordinary string with one, are refused
+                if: which = 21U
+                    text_str\add("a")
+                    text_byte\add((cast: (char) 0))
+                    text_str\add("b")
+                if: which = 22U
+                    text_str\add("\"a")
+                    text_byte\add((cast: (char) 0))
+                    text_str\add("b\"")
                 # 2.6.4.14: the outer wrapper of a Mix still needs its closing brace; at the end of input the unclosed Mix is not completed
                 if: which = 20U
                     text_str\add("x: {\na:\n    b\n\nc\n")

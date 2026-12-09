@@ -167,4 +167,7 @@ L1EmitStmtCheck:
                 return: 42
             if: refused\expect("@char: text\n" L1EmitStmt\rule\local_declaration()) != 0
                 return: 43
+            # a Structure named by a TYPE is a declaration with an expression for its initializer (same graph as a call)
+            if: refused\expect("size_t: stop frame\\count - 1U\n" L1EmitStmt\rule\local_declaration()) != 0
+                return: 44
             return: 0

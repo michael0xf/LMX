@@ -312,6 +312,21 @@ L1EmitStmt:
             word\add(";\n")
             return: end + 1U
     ---
+    # a head that names a system TYPE, or a pointer TYPE written with @, is a declaration of the body and not a call: a
+    # Structure named size_t with an expression for its initializer has the graph of a call (section 7m), so its name decides
+    declaration_head:
+        @lmx: name
+        return: int
+        check:
+            if: name = 0 || composite\check(name) != 0 || length(name) = 0U
+                return: 0
+            if: (cast: (int) ((cast: (@byte) name\storage)[0])) = 64
+                return: 1
+            @char: spelled L1Text\ctype\of((cast: (@char) name\storage) length(name))
+            if: spelled != 0
+                return: 1
+            return: 0
+    ---
     # a call from index at to its call cell invoked: the head before it, which ends with a step, then the call itself, which
     # L1EmitExpr writes with its actuals (a comma between two actuals); the statement ends at the call cell
     call_statement:
@@ -327,6 +342,9 @@ L1EmitStmt:
                 return: invoked + 1U
             if: composite\check(name) != 0
                 refusal\refuse(rule\composite_head(), name)
+                return: invoked + 1U
+            if: declaration_head\check(name) != 0
+                refusal\refuse(rule\local_declaration(), name)
                 return: invoked + 1U
             if: at < invoked
                 if: prefix\write(source := source, from := at, to := invoked) != 0

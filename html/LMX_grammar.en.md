@@ -368,6 +368,20 @@ A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)
 
 Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
 
+A comma ends an expression: a comma segment that holds a sign at its own level becomes an anonymous Structure of its fields, so `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals. A Frame is one field whatever its head, and a sign inside it does not count. In a vertical body a line break separates as a comma does: a line that holds a sign at its own level becomes such a Structure, so that the sign cannot join the line before it, and a line without one stays as it is.
+
+```lmx
+values:
+    1
+    -2
+    3
+code:
+    x := 1
+    \radix := base
+```
+
+`values` holds `1`, a Structure with `-` and `2`, and `3`; `code` holds two Structures, one per line. A line at the same level never continues the expression of the line before it; a longer expression goes into brackets or onto deeper lines.
+
 <a id="levels"></a>
 ### 2.4 One tree, two vertical notations
 

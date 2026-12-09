@@ -243,11 +243,27 @@ Thread:
                 return: 0
             @lmx: registry item_to_ref_lmx\service(parent)
             return: registry = 0 || Service\service_address_to_ref_lmx\find(registry child) = child
+        # The capacity of the children Array stays when a child leaves it. A full Array has no reserve row, so its capacity reads as its
+        # length, and the shrunk Array would lose the room its storage still has; the row that records it is made here, in the arena
+        # that holds the Array. A parent that holds children has that arena, which its children Array was made in. It allocates and
+        # changes no membership: a composite operation makes it with its other allocations, before its first change (R7), and the
+        # remove that follows finds the row made
+        keep:
+            @lmx: children item_to_ref_lmx\children(parent)
+            @KernelArena: home item_to_ref_KernelArena\arena(parent)
+            size_t: capacity 0U
+            if: children = 0 || home = 0 || Arrays\arena_item_result\read(home children @capacity) != 0
+                return: status\invalid
+            if: capacity > length(children) - 1U
+                if: Arrays\arena_item_capacity_count\put(home children capacity length(children) - 1U) != 0
+                    return: status\invalid
+            return: status\ok
         remove:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || \fields\parent != parent
                 return: status\invalid
-            # the array shrinks in place and the child leaves the registry with it: no allocation, the storage and its capacity stay
+            # the array shrinks in place and the child leaves the registry with it: the storage stays and keep has made the row of its
+            # capacity before the membership changes
             @lmx: children item_to_ref_lmx\children(parent)
             if: children = 0
                 return: status\invalid
@@ -255,6 +271,8 @@ Thread:
             @@: values (cast: (@@) children\storage)
             while: index < length(children)
                 if: values[index] = child
+                    if: keep() != status\ok
+                        return: status\invalid
                     size_t: following index + 1U
                     if: following < length(children)
                         Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))
@@ -316,21 +334,6 @@ Thread:
             if: registry != 0 && Service\arena_service_target_target_arena\registrable(arena registry child home) != Service\status\ok
                 return: status\invalid
             return: status\ok
-        append:
-            @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
-            @lmx: children item_to_ref_lmx\children(parent)
-            size_t: previous length(children)
-            if: Thread\arena_parent_count\reserve(arena parent 1U) != status\ok
-                return: status\invalid
-            # the one refusal left is the record of the registration running out of memory; no membership has changed yet
-            if: Service\arena_service_target_target_arena\place(arena item_to_ref_lmx\service(parent) child item_to_ref_KernelArena\arena(child)) != Service\status\ok
-                return: status\invalid
-            # inside the reserved room: nothing to refuse
-            Arrays\arena_item_count\resize(arena, children, previous + 1U)
-            @@: values (cast: (@@) children\storage)
-            values[previous] := child
-            \fields\parent := parent
-            return: status\ok
         add:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             # a child has one parent at a time; an adoption leaves the previous parent first and does not use this form
@@ -339,7 +342,40 @@ Thread:
             int: admission addable()
             if: admission != status\ok
                 return: admission
-            return: append()
+            @lmx: row arena_parent_child_to_ref_lmx\prepare(arena parent child)
+            if: row = 0
+                return: status\invalid
+            return: arena_parent_child_row\append(arena parent child row)
+        ---
+    arena_parent_child_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: parent
+        @lmx: child
+        return: @lmx
+        # what the joining of a child allocates, made before the first change: the room in the parent and the record of the
+        # registration with its fields. It changes no membership; 0 where memory runs out
+        prepare:
+            if: arena_parent_count\reserve(arena parent 1U) != status\ok
+                return: 0
+            return: Service\arena_service_target_target_arena_to_ref_lmx\prepare(arena item_to_ref_lmx\service(parent) child item_to_ref_KernelArena\arena(child))
+        ---
+    arena_parent_child_row:
+        @KernelArena: arena
+        @lmx: parent
+        @lmx: child
+        @lmx: row
+        return: int
+        # the child joins the parent with the registration made for it: the room is reserved, so nothing here refuses
+        append:
+            @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
+            @lmx: children item_to_ref_lmx\children(parent)
+            size_t: previous length(children)
+            Arrays\arena_item_count\resize(arena, children, previous + 1U)
+            @@: values (cast: (@@) children\storage)
+            values[previous] := child
+            \fields\parent := parent
+            Service\service_row\attach(item_to_ref_lmx\service(parent) row)
+            return: status\ok
         ---
     child_parent:
         @lmx: child
@@ -358,13 +394,15 @@ Thread:
                 return: admission
             if: previous != 0 && parent_child\removable(previous child) = 0
                 return: status\invalid
-            # the first change is the reservation of the room in the new parent: it allocates and changes no membership
-            if: arena_parent_count\reserve(arena parent 1U) != status\ok
+            # the first change is made of what the move allocates: the room in the new parent with the record of the registration, made
+            # whole, and the capacity row of the previous parent's Array; it changes no membership
+            @lmx: row arena_parent_child_to_ref_lmx\prepare(arena parent child)
+            if: row = 0 || (previous != 0 && parent_child\keep(previous child) != status\ok)
                 return: status\invalid
-            # the child is a member of previous (checked above) and the room is reserved: the changes below have nothing to refuse
+            # the child is a member of previous (checked above) and everything is made: the changes below have nothing to refuse
             if: previous != 0
                 parent_child\remove(previous child)
-            return: arena_parent_child\append(arena parent child)
+            return: arena_parent_child_row\append(arena parent child row)
         ---
     item_to_int:
         @lmx: item

@@ -199,6 +199,9 @@ Executor:
                     return: 1
                 if: \thread_fields\mail != 0 && ThreadMail\arena_item\closable(arena thread) != 0
                     return: 1
+                # the first change is the capacity row of the stub's Array, made before R0 stops; it changes no membership
+                if: Thread\parent_child\keep(parent thread) != Thread\status\ok
+                    return: 1
                 # changes: R0 stops, then the refusable per-child pass (resumable, R8), which ends the orphan marks at every level
                 Memory\flag_value\store(thread_fields\running 0)
                 if: Settle\item_arena_deadline\one_level(thread arena deadline) != 0

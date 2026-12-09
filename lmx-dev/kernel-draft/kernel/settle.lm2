@@ -112,6 +112,9 @@ Settle:
                     return: status\invalid
             # changes: the mail closes first (it refuses before it changes anything), the rest have no checks and no rollback
                 ---
+            # the first change is the capacity row of the owner's Array, made before the mail closes; it changes no membership
+            if: Thread\parent_child\keep(owner target) != Thread\status\ok
+                return: status\invalid
             if: ThreadMail\arena_item\close(child_arena target) != 0
                 return: status\invalid
             Thread\parent_child\remove(owner target)

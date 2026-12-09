@@ -53,6 +53,7 @@ Child:
             entry\message := RuntimeRecords\arena_value_to_ref_ref\make(source_arena 0)
             entry\arena := RuntimeRecords\arena_value_to_ref_ref\make(source_arena child_arena)
             entry\thread := RuntimeRecords\arena_value_to_ref_ref\make(source_arena 0)
+            entry\registration := RuntimeRecords\arena_value_to_ref_ref\make(source_arena 0)
             entry\next := RuntimeRecords\arena_value_to_ref_ref\make(source_arena 0)
             if: RuntimeRecords\item\complete(row) = 0
                 return: 0
@@ -103,9 +104,20 @@ Child:
             if: rows = 0U
                 return: status\ok
             # the first change of a publication is the reservation of the room of every row, in Thread.children and in the registry of
-            # the parent's children (made at its first publication); it changes no membership, so the rows below find their room ready
+            # the parent's children (made at its first publication), and the record of every registration, made whole; it changes no
+            # membership, so the rows below find their room and their records ready
             if: Thread\arena_parent_count\reserve(arena parent rows) != Thread\status\ok
                 return: status\invalid
+            @lmx: registry Thread\item_to_ref_lmx\service(parent)
+            @lmx: made (cast: (@lmx) \fields\prepared)
+            while: made != 0
+                @ReservationFields: made_entry (cast: (@ReservationFields) made\storage)
+                @lmx: made_child (cast: (@lmx) \made_entry\thread)
+                @lmx: registration Service\arena_service_target_target_arena_to_ref_lmx\prepare(arena registry made_child Thread\item_to_ref_KernelArena\arena(made_child))
+                if: registration = 0
+                    return: status\invalid
+                \made_entry\registration := registration
+                made := (cast: (@lmx) \made_entry\next)
             return: status\ok
         commit:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
@@ -114,9 +126,8 @@ Child:
                 @ReservationFields: entry (cast: (@ReservationFields) row\storage)
                 @lmx: next (cast: (@lmx) \entry\next)
                 @lmx: child (cast: (@lmx) \entry\thread)
-                # the room is reserved by provide; what can still run out of memory is the record of a registration (see DECISIONS)
-                if: Thread\arena_parent_child\append(arena parent child) != 0
-                    return: status\invalid
+                # the room and the record of the registration were made by provide: nothing here refuses
+                Thread\arena_parent_child_row\append(arena parent child (cast: (@lmx) \entry\registration))
                 @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
                 @@: result (cast: (@@) \entry\result)
                 \child_fields\result := result

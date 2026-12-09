@@ -79,12 +79,14 @@ Orphan:
             # owner once appended, and its schedule is valid because its arena was read from it)
             if: Thread\parent_child\removable(previous child) = 0 || Thread\arena_parent_child\addable(arena owner child) != 0
                 return: status\invalid
-            # the first change is the reservation of the room of the move in the owner: it allocates and changes no membership
-            if: Thread\arena_parent_count\reserve(arena owner 1U) != Thread\status\ok
+            # the first change is made of what the adoption allocates: the room in the owner with the record of the registration, made
+            # whole, and the capacity row of the previous parent's Array; it changes no membership
+            @lmx: row Thread\arena_parent_child_to_ref_lmx\prepare(arena owner child)
+            if: row = 0 || Thread\parent_child\keep(previous child) != Thread\status\ok
                 return: status\invalid
             # the changes have no checks and no rollback
             Thread\parent_child\remove(previous child)
-            Thread\arena_parent_child\append(arena owner child)
+            Thread\arena_parent_child_row\append(arena owner child row)
             @lmx: schedule (cast: (@lmx) \thread\slot)
             Schedule\item_now\wait(schedule now)
             Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule)
@@ -112,6 +114,9 @@ Orphan:
                     return: status\invalid
                 # the checks of every step come first and change nothing: the membership and registration to remove, the release of the arena
                 if: Thread\parent_child\removable(owner child) = 0 || Ownership\arena\releasable(arena) != 0
+                    return: status\invalid
+                # the first change is the capacity row of the owner's Array, made before the lane exits; it changes no membership
+                if: Thread\parent_child\keep(owner child) != Thread\status\ok
                     return: status\invalid
                 # the changes: the lane exits first, the mail closes next (it refuses before it changes anything), then only forms without checks
                 @lmx: schedule (cast: (@lmx) \thread\slot)

@@ -190,29 +190,54 @@ Service:
             int: reserved arena_service_need\reserve(arena, service, \fields\count + 1U)
             if: reserved != status\ok
                 return: status\full
-            size_t: at service_address_to_size_t\lower(service target)
-            @lmx: entries (cast: (@lmx) \fields\entries)
-            @lmx: row RuntimeRecords\arena_parent_count\create_shape(arena, entries, sizeof(ServiceEntryFields) / sizeof(@))
+            @lmx: row arena_service_target_target_arena_to_ref_lmx\prepare(arena service target target_arena)
             if: row = 0
                 return: status\full
-            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
-            entry\address := RuntimeRecords\arena_value_to_ref_ref\make(arena target)
-            entry\target := RuntimeRecords\arena_value_to_ref_ref\make(arena target)
-            entry\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena target_arena)
-            entry\service := RuntimeRecords\arena_value_to_ref_ref\make(arena service)
-            if: RuntimeRecords\item\complete(row) = 0
-                return: status\full
-            @@: slots (cast: (@@) entries\storage)
-            if: at < \fields\count
-                Memory\destination_source_count\move(@slots[at + 1U], @slots[at], (\fields\count - at) * sizeof(@))
-            slots[at] := row
-            \fields\count := \fields\count + 1U
+            service_row\attach(service row)
             return: status\ok
         register:
             int: admission registrable()
             if: admission != status\ok
                 return: admission
             return: place()
+        ---
+    arena_service_target_target_arena_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: service
+        @lmx: target
+        @KernelArena: target_arena
+        return: @lmx
+        # the record of a registration with its four fields, made whole before the registry changes, so that what is left for the
+        # registry is a place and no allocation; 0 where memory runs out, and nothing has changed
+        prepare:
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @lmx: entries (cast: (@lmx) \fields\entries)
+            @lmx: row RuntimeRecords\arena_parent_count\create_shape(arena, entries, sizeof(ServiceEntryFields) / sizeof(@))
+            if: row = 0
+                return: 0
+            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
+            entry\address := RuntimeRecords\arena_value_to_ref_ref\make(arena target)
+            entry\target := RuntimeRecords\arena_value_to_ref_ref\make(arena target)
+            entry\arena := RuntimeRecords\arena_value_to_ref_ref\make(arena target_arena)
+            entry\service := RuntimeRecords\arena_value_to_ref_ref\make(arena service)
+            if: RuntimeRecords\item\complete(row) = 0
+                return: 0
+            return: row
+        ---
+    service_row:
+        @lmx: service
+        @lmx: row
+        # a registration made whole, put in its place by the address of its target: the room was reserved, so nothing refuses
+        attach:
+            @ServiceFields: fields service_to_ref_ServiceFields\fields(service)
+            @ServiceEntryFields: entry (cast: (@ServiceEntryFields) row\storage)
+            size_t: at service_address_to_size_t\lower(service, \entry\address)
+            @lmx: entries (cast: (@lmx) \fields\entries)
+            @@: slots (cast: (@@) entries\storage)
+            if: at < \fields\count
+                Memory\destination_source_count\move(@slots[at + 1U], @slots[at], (\fields\count - at) * sizeof(@))
+            slots[at] := row
+            \fields\count := \fields\count + 1U
         ---
     service_target:
         @lmx: service

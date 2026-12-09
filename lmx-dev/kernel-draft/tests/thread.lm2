@@ -292,18 +292,15 @@ ThreadCheck:
                 return: 91
             if: Thread\arena_parent_child\addable(parent_arena parent parent) != Thread\status\invalid || Thread\arena_parent_child\addable(0 parent first) != Thread\status\invalid || Thread\arena_parent_child\addable(first_arena parent first) != Thread\status\invalid || Thread\item_to_size_t\count(parent) != 0U
                 return: 92
-            if: Thread\arena_parent_child\append(parent_arena parent first) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 1U || \first_fields\parent != parent || Thread\item_index\at(parent 0U) != first
+            if: Thread\arena_parent_child_row\append(parent_arena parent first Thread\arena_parent_child_to_ref_lmx\prepare(parent_arena parent first)) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 1U || \first_fields\parent != parent || Thread\item_index\at(parent 0U) != first
                 return: 93
             if: Thread\arena_parent_child\addable(parent_arena parent first) != Thread\status\invalid || Thread\arena_parent_child\add(parent_arena parent first) != Thread\status\invalid || Thread\item_to_size_t\count(parent) != 1U
                 return: 94
             if: Thread\arena_parent_child\add(parent_arena parent second) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 2U
                 return: 95
             @byte: kept (cast: (@byte) children\storage)
-            @lmx: parent_slot (cast: (@lmx) \parent_fields\slot)
-            \parent_fields\slot := 0
             if: Thread\parent_child\remove(parent first) != Thread\status\ok || Thread\item_to_size_t\count(parent) != 1U || \first_fields\parent != 0 || Thread\item_index\at(parent 0U) != second
                 return: 96
-            \parent_fields\slot := parent_slot
             @@: values (cast: (@@) children\storage)
             if: (cast: (@byte) children\storage) != kept || length(children) != 1U || values[0] != second || values[1] != 0
                 return: 97

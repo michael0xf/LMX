@@ -31,6 +31,58 @@ OwnershipCheck:
             \result := \first
             return: 0
         ---
+    thread_child_to_size_t:
+        @lmx: thread
+        @lmx: child
+        return: size_t
+        # the registry of a parent's children: how many rows it has, and whether the child is listed in it (0 where it has no registry)
+        registered:
+            @lmx: registry Thread\item_to_ref_lmx\service(thread)
+            if: registry = 0
+                return: 0U
+            return: Service\service_to_size_t\count(registry)
+        listed:
+            @lmx: registry Thread\item_to_ref_lmx\service(thread)
+            if: registry = 0
+                return: 0U
+            return: (cast: (size_t) (Service\service_address_to_ref_lmx\find(registry child) = child))
+        ---
+    parent_previous_child_to_size_t:
+        @lmx: parent
+        @lmx: previous
+        @lmx: child
+        return: size_t
+        # What the tree shows of a child between two parents, in one number. A refused joining leaves it as it was; the room that a
+        # parent reserved and a registry that has no row yet are not shown, because nothing reads them
+        view:
+            size_t: seen Thread\item_to_size_t\count(parent)
+            seen := seen * 16U + Thread\item_to_size_t\count(previous)
+            seen := seen * 16U + thread_child_to_size_t\registered(parent child)
+            seen := seen * 16U + thread_child_to_size_t\registered(previous child)
+            seen := seen * 2U + thread_child_to_size_t\listed(parent child)
+            seen := seen * 2U + thread_child_to_size_t\listed(previous child)
+            seen := seen * 2U + (cast: (size_t) (Thread\item_to_ref_lmx\parent(child) = parent))
+            seen := seen * 2U + (cast: (size_t) (Thread\item_to_ref_lmx\parent(child) = previous))
+            seen := seen * 2U + (cast: (size_t) (Thread\item_index\at(previous 0U) = child))
+            return: seen
+        ---
+    arena_room_to_size_t:
+        @KernelArena: arena
+        size_t: room
+        return: size_t
+        # The last chunk of the arena keeps room bytes for records and the arena gets no other chunk, so the first allocation that needs
+        # more is refused. Returns the chunk size the arena had, to be put back once the operation under test has run
+        squeeze:
+            @KernelChunk: tail arena\last
+            size_t: size arena\chunk_size
+            size_t: top tail\capacity
+            if: tail\owned != 0U
+                top := tail\capacity - tail\capacity % sizeof(@) - tail\owned * sizeof(KernelOwned)
+            if: top > tail\used && top - tail\used > room
+                tail\used := top - room
+            arena\chunk_size := (cast: (size_t) -1) / 2U
+            return: size
+        ---
     canonical_to_int:
         @KernelArena: canonical
         return: int
@@ -87,6 +139,156 @@ OwnershipCheck:
                 slots[0] := scalar
                 slots[1] := item
                 return: item
+            ---
+        canonical_scenario_room:
+            @KernelArena: canonical
+            int: scenario
+            size_t: room
+            return: int
+            # One joining of a child to a parent, with the arena that the scenario names left only room bytes and no new chunk: the first
+            # allocation that needs more is refused. The result is 0 for a refusal after which the tree shows what it showed, -1 for a joining
+            # that completed, and any other value is the code of a failure. Scenarios: 0 add, 1 and 2 move, 3 and 4 adoption, 5 publication
+            run:
+                if: scenario = 0
+                    return: by_add()
+                if: scenario = 1 || scenario = 2
+                    return: by_move()
+                if: scenario = 3 || scenario = 4
+                    return: by_adoption()
+                return: by_publication()
+            by_add:
+                @KernelArena: parent_arena canonical_count\create(canonical 0U)
+                @KernelArena: child_arena canonical_count\create(canonical 0U)
+                if: parent_arena = 0 || child_arena = 0
+                    return: 1101
+                @lmx: parent arena_to_ref_lmx\owner(parent_arena)
+                @lmx: child arena_to_ref_lmx\owner(child_arena)
+                size_t: before parent_previous_child_to_size_t\view(parent parent child)
+                size_t: size arena_room_to_size_t\squeeze(parent_arena room)
+                int: added Thread\arena_parent_child\add(parent_arena parent child)
+                parent_arena\chunk_size := size
+                int: result 0
+                if: added != 0
+                    if: parent_previous_child_to_size_t\view(parent parent child) != before
+                        return: 1102
+                else:
+                    if: Thread\item_to_ref_lmx\parent(child) != parent || Thread\item_to_size_t\count(parent) != 1U || thread_child_to_size_t\listed(parent child) != 1U || thread_child_to_size_t\registered(parent child) != 1U
+                        return: 1103
+                    result := -1
+                    if: Thread\parent_child\remove(parent child) != 0
+                        return: 1104
+                if: arena_to_int\thread(child_arena) != 0 || arena_to_int\thread(parent_arena) != 0
+                    return: 1105
+                return: result
+            by_move:
+                @KernelArena: parent_arena canonical_count\create(canonical 0U)
+                @KernelArena: previous_arena canonical_count\create(canonical 0U)
+                @KernelArena: child_arena canonical_count\create(canonical 0U)
+                if: parent_arena = 0 || previous_arena = 0 || child_arena = 0
+                    return: 1121
+                @lmx: parent arena_to_ref_lmx\owner(parent_arena)
+                @lmx: previous arena_to_ref_lmx\owner(previous_arena)
+                @lmx: child arena_to_ref_lmx\owner(child_arena)
+                if: Thread\arena_parent_child\add(previous_arena previous child) != 0
+                    return: 1122
+                size_t: before parent_previous_child_to_size_t\view(parent previous child)
+                @KernelArena: squeezed parent_arena
+                if: scenario = 2
+                    squeezed := previous_arena
+                size_t: size arena_room_to_size_t\squeeze(squeezed room)
+                int: moved Thread\child_parent\move(child parent)
+                squeezed\chunk_size := size
+                int: result 0
+                if: moved != 0
+                    if: parent_previous_child_to_size_t\view(parent previous child) != before
+                        return: 1123
+                else:
+                    if: Thread\item_to_ref_lmx\parent(child) != parent || Thread\item_to_size_t\count(parent) != 1U || Thread\item_to_size_t\count(previous) != 0U || thread_child_to_size_t\listed(parent child) != 1U || thread_child_to_size_t\listed(previous child) != 0U
+                        return: 1124
+                    result := -1
+                if: Thread\parent_child\remove(Thread\item_to_ref_lmx\parent(child) child) != 0
+                    return: 1125
+                if: arena_to_int\thread(child_arena) != 0 || arena_to_int\thread(previous_arena) != 0 || arena_to_int\thread(parent_arena) != 0
+                    return: 1126
+                return: result
+            by_adoption:
+                @KernelArena: root_arena canonical_count\create(canonical 0U)
+                @KernelArena: previous_arena canonical_count\create(canonical 0U)
+                @KernelArena: owner_arena canonical_count\create(canonical 0U)
+                @KernelArena: child_arena canonical_count\create(canonical 0U)
+                if: root_arena = 0 || previous_arena = 0 || owner_arena = 0 || child_arena = 0
+                    return: 1161
+                @lmx: root arena_to_ref_lmx\owner(root_arena)
+                @lmx: previous arena_to_ref_lmx\owner(previous_arena)
+                @lmx: owner arena_to_ref_lmx\owner(owner_arena)
+                @lmx: child arena_to_ref_lmx\owner(child_arena)
+                if: Thread\arena_parent_child\add(root_arena root previous) != 0 || Thread\arena_parent_child\add(root_arena root owner) != 0 || Thread\arena_parent_child\add(previous_arena previous child) != 0
+                    return: 1162
+                @lmx: ledger Orphan\arena_owner\create(owner_arena owner)
+                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(child)
+                if: ledger = 0 || fields = 0
+                    return: 1163
+                size_t: before parent_previous_child_to_size_t\view(owner previous child)
+                @KernelArena: squeezed owner_arena
+                if: scenario = 4
+                    squeezed := previous_arena
+                size_t: size arena_room_to_size_t\squeeze(squeezed room)
+                int: adopted Orphan\ledger_child_now_limit\adopt(ledger child 100U 10U)
+                squeezed\chunk_size := size
+                int: result 0
+                if: adopted != 0
+                    if: parent_previous_child_to_size_t\view(owner previous child) != before || Orphan\ledger_to_size_t\count(ledger) != 0U || \fields\orphaned != 0
+                        return: 1164
+                else:
+                    if: Thread\item_to_ref_lmx\parent(child) != owner || Thread\item_to_size_t\count(owner) != 1U || Thread\item_to_size_t\count(previous) != 0U || thread_child_to_size_t\listed(owner child) != 1U || Orphan\ledger_to_size_t\count(ledger) != 1U || \fields\orphaned = 0
+                        return: 1165
+                    result := -1
+                if: Thread\parent_child\remove(Thread\item_to_ref_lmx\parent(child) child) != 0 || Thread\parent_child\remove(root previous) != 0 || Thread\parent_child\remove(root owner) != 0
+                    return: 1166
+                if: arena_to_int\thread(child_arena) != 0 || arena_to_int\thread(previous_arena) != 0 || arena_to_int\thread(owner_arena) != 0 || arena_to_int\thread(root_arena) != 0
+                    return: 1167
+                return: result
+            by_publication:
+                @KernelArena: parent_arena canonical_count\create(canonical 0U)
+                if: parent_arena = 0
+                    return: 1221
+                @lmx: parent arena_to_ref_lmx\owner(parent_arena)
+                @lmx: parent_graph Graph\arena_parent_count\create(parent_arena 0 0U)
+                if: parent_graph = 0 || Thread\item_to_int\enter(parent) != 0
+                    return: 1222
+                @KernelArena: first_arena Message\canonical_chunk_size\open(canonical 8192U)
+                @KernelArena: second_arena Message\canonical_chunk_size\open(canonical 8192U)
+                if: first_arena = 0 || second_arena = 0
+                    return: 1223
+                @lmx: first Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent parent_arena first_arena 0 parent_graph 0 1000U)
+                @lmx: second Child\parent_source_arena_child_arena_result_graph_eternal_roots_limit\reserve(parent parent_arena second_arena 0 parent_graph 0 1000U)
+                if: first = 0 || second = 0 || Thread\item_to_int\leave(parent) != 0 || Child\parent_arena\publishable(parent parent_arena) != 0
+                    return: 1224
+                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(parent)
+                @lmx: head (cast: (@lmx) \fields\prepared)
+                size_t: before parent_previous_child_to_size_t\view(parent parent first)
+                # the provision and the commit are one window: where the provision is made, the commit has nothing left to refuse
+                size_t: size arena_room_to_size_t\squeeze(parent_arena room)
+                int: provided Child\parent_arena\provide(parent parent_arena)
+                int: committed 0
+                if: provided = 0
+                    committed := Child\parent_arena\commit(parent parent_arena)
+                parent_arena\chunk_size := size
+                int: result 0
+                if: provided != 0
+                    if: parent_previous_child_to_size_t\view(parent parent first) != before || (cast: (@lmx) \fields\prepared) != head || thread_child_to_size_t\registered(parent first) != 0U
+                        return: 1225
+                    if: Child\parent\drop_prepared(parent) != 0
+                        return: 1226
+                else:
+                    if: committed != 0 || Thread\item_to_size_t\count(parent) != 2U || thread_child_to_size_t\registered(parent first) != 2U || thread_child_to_size_t\listed(parent first) != 1U || thread_child_to_size_t\listed(parent second) != 1U || \fields\prepared != 0
+                        return: 1227
+                    result := -1
+                    if: Thread\parent_child\remove(parent first) != 0 || Thread\parent_child\remove(parent second) != 0 || arena_to_int\thread(first_arena) != 0 || arena_to_int\thread(second_arena) != 0
+                        return: 1228
+                if: arena_to_int\thread(parent_arena) != 0
+                    return: 1229
+                return: result
             ---
         run_merge:
             @KernelArena: source canonical_to_ref_KernelArena\plain(canonical)
@@ -267,6 +469,58 @@ OwnershipCheck:
                 return: 314
             if: arena_to_int\thread(grand_arena) != 0 || arena_to_int\thread(child_arena) != 0 || arena_to_int\thread(new_arena) != 0 || arena_to_int\thread(old_arena) != 0
                 return: 315
+            return: 0
+        # Thread.remove keeps the capacity of a full children Array (A7). The children are added until the capacity is their
+        # length (a full Array has no reserve row); one child leaves and the capacity still reads the full length; a child
+        # added again fits without a new capacity; then every child leaves the parent.
+        run_full_children:
+            @KernelArena: parent_arena canonical_count\create(canonical 0U)
+            if: parent_arena = 0
+                return: 501
+            @lmx: parent arena_to_ref_lmx\owner(parent_arena)
+            if: parent = 0
+                return: 502
+            @lmx: children 0
+            size_t: capacity 0U
+            size_t: filled 0U
+            while: filled < 8U
+                @KernelArena: child_arena canonical_count\create(canonical 2U)
+                if: child_arena = 0
+                    return: 503
+                @lmx: child arena_to_ref_lmx\owner(child_arena)
+                if: child = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0
+                    return: 504
+                filled += 1U
+                children := Thread\item_to_ref_lmx\children(parent)
+                if: children = 0 || Arrays\arena_item_result\read(parent_arena children @capacity) != 0
+                    return: 505
+                if: capacity = length(children)
+                    break
+            if: children = 0 || capacity != length(children)
+                return: 506
+            size_t: full_length length(children)
+            @lmx: first Thread\item_index\at(parent 0U)
+            if: first = 0 || Thread\parent_child\remove(parent first) != 0
+                return: 507
+            children := Thread\item_to_ref_lmx\children(parent)
+            if: children = 0 || Arrays\arena_item_result\read(parent_arena children @capacity) != 0 || capacity != full_length
+                return: 508
+            if: length(children) != full_length - 1U
+                return: 509
+            @KernelArena: again_arena canonical_count\create(canonical 2U)
+            if: again_arena = 0
+                return: 510
+            @lmx: again arena_to_ref_lmx\owner(again_arena)
+            if: again = 0 || Thread\arena_parent_child\add(parent_arena parent again) != 0
+                return: 511
+            children := Thread\item_to_ref_lmx\children(parent)
+            if: children = 0 || Arrays\arena_item_result\read(parent_arena children @capacity) != 0 || capacity != full_length
+                return: 512
+            while: children != 0 && length(children) > 0U
+                @lmx: rest Thread\item_index\at(parent 0U)
+                if: rest = 0 || Thread\parent_child\remove(parent rest) != 0
+                    return: 513
+                children := Thread\item_to_ref_lmx\children(parent)
             return: 0
         run_outside:
             @KernelArena: parent_arena canonical_count\create(canonical 0U)
@@ -673,6 +927,28 @@ OwnershipCheck:
             if: arena_to_int\thread(first_arena) != 0 || arena_to_int\thread(second_arena) != 0 || arena_to_int\thread(parent_arena) != 0
                 return: 944
             return: 0
+        # The allocations of a child's joining, the room in the parent, the record of its registration with its four fields and the
+        # capacity row of the previous parent's Array, are all made before the first change (R7). The arena a scenario names gets
+        # less and less room, 0 bytes up to what the joining needs, so that each of those allocations is the one that is refused in
+        # turn; a refusal changes nothing the tree shows, and with room enough the joining completes
+        run_refused_allocations:
+            int: scenario 0
+            while: scenario < 6
+                size_t: room 0U
+                size_t: refused 0U
+                int: result 0
+                while: room <= 2048U
+                    result := canonical_scenario_room\run(canonical scenario room)
+                    if: result != 0
+                        break
+                    refused += 1U
+                    room += 8U
+                if: result > 0
+                    return: result
+                if: result = 0 || refused < 8U
+                    return: 1300 + scenario
+                scenario += 1
+            return: 0
         run_handoff:
             @KernelArena: parent_arena canonical_count\create(canonical 0U)
             @KernelArena: first_arena Message\canonical_chunk_size\open(canonical 8192U)
@@ -728,6 +1004,8 @@ OwnershipCheck:
         if: result = 0
             result := canonical_to_int\run_outside(canonical)
         if: result = 0
+            result := canonical_to_int\run_full_children(canonical)
+        if: result = 0
             result := canonical_to_int\run_plain_external(canonical)
         if: result = 0
             result := canonical_to_int\run_shared_root(canonical)
@@ -743,6 +1021,8 @@ OwnershipCheck:
             result := canonical_to_int\run_refused_turn(canonical)
         if: result = 0
             result := canonical_to_int\run_registered_publish(canonical)
+        if: result = 0
+            result := canonical_to_int\run_refused_allocations(canonical)
         if: result = 0
             result := canonical_to_int\run_handoff(canonical)
         if: result != 0

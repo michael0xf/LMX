@@ -91,6 +91,9 @@ L1EmitExpr:
         zero_type:
             return: "sys\\c\\zero takes one foreign object TYPE c.T (L2 section 21)"
         ---
+        not_type:
+            return: "the first actual of sys\\alignof and sys\\c\\zero is a TYPE in binding's log; this word is bound to another kind (section 7s)"
+        ---
     ---
     # a refusal: the rule and the graph name of the node it refuses are written into the caller's records while they are
     # empty; the stream stops, and the result is 1
@@ -807,6 +810,21 @@ L1EmitExpr:
                 return: sys_call\at(list fifth)
             return: 0U
     ---
+    # whether the cell of a TYPE argument is a TYPE in binding's log (section 7s): the class is read by the word, as sizeof reads it.
+    # 1 where it is a TYPE; 0 where it is refused with its rule, which is type_class without a log and not_type where the log binds another kind
+    type_argument:
+        @@: slot
+        return: int
+        is:
+            if: calls = 0
+                refusal\refuse(rule\type_class(), 0)
+                return: 0
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, slot)
+            if: bound != 0 && bound\kind = Binding\denotes\type
+                return: 1
+            refusal\refuse(rule\not_type(), 0)
+            return: 0
+    ---
     # the text of a sys form whose call is at call (section 7r): sys\alignof(T) is offsetof(struct { char c; T v; }, v); sys\c\zero(c.T)
     # is the C99 compound literal (T){0}; sys\c\callback needs the runtime of the bootstrap and is refused. 1 where refused
     sys_write:
@@ -827,6 +845,8 @@ L1EmitExpr:
             third := start + 2U
             fifth := start + 4U
             if: named_cell\is(list third "alignof") != 0
+                if: type_argument\is(child_slot) = 0
+                    return: 1
                 if: operand_begin\check(0) != 0
                     return: 1
                 if: word\add("offsetof(struct { char c; ") != 0 || type_text\write(child_name) != 0 || word\add(" v; }, v)") != 0
@@ -837,6 +857,8 @@ L1EmitExpr:
                 return: 1
             if: length(child_name) < 3U || (cast: (int) ((cast: (@byte) child_name\storage)[0])) != 99 || (cast: (int) ((cast: (@byte) child_name\storage)[1])) != 46
                 refusal\refuse(rule\zero_type(), child_name)
+                return: 1
+            if: type_argument\is(child_slot) = 0
                 return: 1
             if: operand_begin\check(0) != 0
                 return: 1

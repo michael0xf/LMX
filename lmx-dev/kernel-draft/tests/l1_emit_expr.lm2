@@ -137,8 +137,8 @@ L1EmitExprCheck:
                 return: 35
             if: refused\expect("x: a + t := b" L1EmitExpr\rule\assign()) != 0
                 return: 36
-            # sys\alignof(T) is offsetof over a struct of a char and T (section 7r)
-            if: written\expect("x: sys\\alignof(int)" "offsetof(struct { char c; int v; }, v)") != 0
+            # the TYPE argument of sys\alignof has its class from binding's log (section 7s): without a log it is refused
+            if: refused\expect("x: sys\\alignof(int)" L1EmitExpr\rule\type_class()) != 0
                 return: 37
             # a pointer type is its base type with a star (L1_spec sections 19 and 21)
             if: written\expect("x: cast: (@byte) a" "((unsigned char *)a)") != 0
@@ -167,13 +167,13 @@ L1EmitExprCheck:
             # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it
             if: refused\expect("x: '\\\\0'" L1EmitExpr\rule\literal()) != 0
                 return: 52
-            # a TYPE @T is a pointer to T and a bare @ is void *; the class of a TYPE comes from binding (section 7r)
-            if: written\expect("x: sys\\alignof(@byte)" "offsetof(struct { char c; unsigned char * v; }, v)") != 0
+            # sys\alignof of a TYPE needs the binding log (section 7s); the TYPE spellings are checked by the unit case of sys\alignof
+            if: refused\expect("x: sys\\alignof(@byte)" L1EmitExpr\rule\type_class()) != 0
                 return: 53
-            if: written\expect("x: sys\\alignof(@)" "offsetof(struct { char c; void * v; }, v)") != 0
+            if: refused\expect("x: sys\\alignof(@)" L1EmitExpr\rule\type_class()) != 0
                 return: 54
-            # sys\c\zero(c.T) is the C99 compound literal of the foreign object TYPE, zero (section 7r)
-            if: written\expect("x: sys\\c\\zero(c.timespec)" "(struct timespec){0}") != 0
+            # sys\c\zero(c.T) takes the class of c.T from binding's log (section 7s): without a log it is refused
+            if: refused\expect("x: sys\\c\\zero(c.timespec)" L1EmitExpr\rule\type_class()) != 0
                 return: 55
             # sys\c\callback needs the callback runtime, which has no LMX description: refused with its rule (section 7r)
             if: refused\expect("x: sys\\c\\callback(m a)" L1EmitExpr\rule\native_callback()) != 0

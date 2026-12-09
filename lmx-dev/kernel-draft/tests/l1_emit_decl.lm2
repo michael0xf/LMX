@@ -1,0 +1,111 @@
+include: "<stddef.h>"
+
+# Check of the phase P2 declaration writer (L1EmitDecl, kernel/l1_emit_decl.lm2) on exact expected texts: a struct
+# definition, a struct forward declaration, a function-pointer typedef, a type alias, and an empty struct, each read from
+# its L1 text and compared byte for byte with the C lines of lm1/build/l1src/p0.lm1.h, the reference output of the same
+# declarations in l1src/p0.h.lm1. Each failed check returns its own code.
+L1EmitDeclCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1EmitDeclCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_emit_decl: PASS")
+        return: result
+    arena_root:
+        @KernelArena: arena
+        return: int
+        checks:
+            @lmx: node_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmP0Node\n    LmP0NodeKind: kind 0\n    unsigned: flags 0\n    @LmP0Span: span 0\n    @LmP0NodeAs: as 0\n"))
+            if: node_unit = 0
+                return: 10
+            @@: node_cell L1Headers\cells\nth(arena node_unit 0U)
+            if: node_cell = 0
+                return: 11
+            @lmx: node_value \node_cell
+            @char: node_text L1EmitDecl\struct_def_text(arena := arena, body := node_value)
+            if: L1EmitDeclCheck\same\run(node_text "struct LmP0Node {\n    LmP0NodeKind kind;\n    unsigned flags;\n    LmP0Span * span;\n    LmP0NodeAs * as;\n};\n\n") != 0
+                return: 12
+            @lmx: name_word L1Headers\frame\name\of(arena node_value)
+            @char: forward_text L1EmitDecl\struct_forward_text(arena := arena, body := node_value)
+            if: L1EmitDeclCheck\same\run(forward_text "typedef struct LmP0Node LmP0Node;\n") != 0
+                return: 13
+            @lmx: stack_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: LmOwnPtrStack\n    @@void: items 0\n    size_t: count 0\n    size_t: capacity 0\n    LmOwnDelete: delete_item 0\n"))
+            if: stack_unit = 0
+                return: 14
+            @@: stack_cell L1Headers\cells\nth(arena stack_unit 0U)
+            if: stack_cell = 0
+                return: 15
+            @lmx: stack_value \stack_cell
+            @char: stack_text L1EmitDecl\struct_def_text(arena := arena, body := stack_value)
+            if: L1EmitDeclCheck\same\run(stack_text "struct LmOwnPtrStack {\n    void ** items;\n    size_t count;\n    size_t capacity;\n    LmOwnDelete delete_item;\n};\n\n") != 0
+                return: 28
+            @lmx: fn_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: LmOwnDestroyFields (@void: object 0) void\n"))
+            if: fn_unit = 0
+                return: 17
+            @@: fn_cell L1Headers\cells\nth(arena fn_unit 0U)
+            if: fn_cell = 0
+                return: 18
+            @lmx: fn_value \fn_cell
+            @char: fn_text L1EmitDecl\fnptr_def_text(arena := arena, body := fn_value)
+            if: L1EmitDeclCheck\same\run(fn_text "typedef void (*LmOwnDestroyFields)(void * object);\n\n") != 0
+                return: 19
+            @lmx: uchar_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: uchar unsigned char\ntype: Index size_t\n"))
+            if: uchar_unit = 0
+                return: 20
+            @@: uchar_cell L1Headers\cells\nth(arena uchar_unit 0U)
+            if: uchar_cell = 0
+                return: 21
+            @lmx: uchar_value \uchar_cell
+            @char: uchar_text L1EmitDecl\type_alias_text(arena := arena, body := uchar_value)
+            if: L1EmitDeclCheck\same\run(uchar_text "typedef unsigned char uchar;\n") != 0
+                return: 22
+            @@: index_cell L1Headers\cells\nth(arena uchar_unit 1U)
+            if: index_cell = 0
+                return: 23
+            @lmx: index_value \index_cell
+            @char: index_text L1EmitDecl\type_alias_text(arena := arena, body := index_value)
+            if: L1EmitDeclCheck\same\run(index_text "typedef size_t Index;\n") != 0
+                return: 24
+            @lmx: empty_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: E\n"))
+            if: empty_unit = 0
+                return: 25
+            @@: empty_cell L1Headers\cells\nth(arena empty_unit 0U)
+            if: empty_cell = 0
+                return: 26
+            @lmx: empty_value \empty_cell
+            @char: empty_text L1EmitDecl\struct_def_text(arena := arena, body := empty_value)
+            if: L1EmitDeclCheck\same\run(empty_text "struct E {\n};\n\n") != 0
+                return: 27
+            return: 0
+    ---
+    # 0 when the text is the expected text, byte for byte (the C texts are NUL-terminated)
+    same:
+        @char: text
+        @char: expected
+        return: int
+        run:
+            if: text = 0 || expected = 0
+                return: 1
+            size_t: count Memory\text\measure(expected)
+            if: Memory\text\measure(text) != count
+                return: 1
+            if: Memory\left_right_count\compare(text expected count) != 0
+                return: 1
+            return: 0
+        ---
+    ---

@@ -1,0 +1,313 @@
+# The C declarations of a header unit for phase P2 of stage 3 (the former HDR-EMIT bodies and the declaration spelling they
+# call, L1_spec 17): a struct forward declaration, a type alias, a function-pointer typedef, a struct definition, the
+# declaration of a field or a parameter, and a parameter list. The buffer of the text is the DATA of this group, and a DATA
+# frame is kept only within one call tree: so every text is written by one job of this group (struct_def_text and the
+# others), whose parts are methods of this group, and nothing is written through the buffer of another group. A type word
+# is written as it is spelt; a pointer is its leading @ signs written as stars. A field's initializer is not written.
+# Enumerations and prototypes wait for the form of their items in the clean graph.
+L1EmitDecl:
+    @KernelArena: arena
+    @lmx: body
+    @char: out 0
+    size_t: used 0U
+    size_t: room 0U
+    return: @char
+    # the empty buffer of one job: 0 when it cannot be made
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    # room for extra bytes and the closing zero, growing the buffer by doubling
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: 1
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    # count bytes of text written at the end of the buffer
+    bytes:
+        @char: text
+        size_t: size
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    # one character at the end of the buffer
+    char_put:
+        char: value
+        return: int
+        add:
+            if: grow\ensure(1U) != 0
+                return: 1
+            out[used] := value
+            used := used + 1U
+            out[used] := 0
+            return: 0
+    ---
+    # a C literal at the end of the buffer (only C literals reach here, so the measure is of a literal)
+    text_put:
+        @char: word
+        return: int
+        add:
+            return: bytes\add(word Memory\text\measure(word))
+    ---
+    # an identifier as written: a name in backquotes is written without them; a reserved C99 word is refused
+    ident_put:
+        @char: name
+        size_t: size
+        return: int
+        write:
+            if: L1Text\words\reserved\name(name size) != 0
+                return: 1
+            size_t: start 0U
+            size_t: n size
+            if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
+                start := 1U
+                n := n - 2U
+            return: bytes\add(name + start n)
+    ---
+    # a type word as spelt: a system TYPE by its C spelling (uchar is unsigned char), any other word as it is
+    word:
+        @KernelArena: arena
+        @char: text
+        size_t: count
+        return: int
+        write:
+            if: text = 0 || count = 0U
+                return: 1
+            @lmx: system Types\arena_bytes_description\get(arena text count)
+            if: system != 0
+                @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena system)
+                if: spelled = 0
+                    return: 1
+                return: bytes\add((cast: (@char) spelled\storage) length(spelled))
+            return: bytes\add(text count)
+    ---
+    # one declaration of a Structure, a field or a parameter: its type word, a space, the stars of its pointer depth with a
+    # space after them, and its name; the initializer and the ending are not written by it
+    declaration:
+        @KernelArena: arena
+        @@: cell
+        return: int
+        write:
+            # a declaration of a system TYPE with a value is a typed record: its name is the cell's name and its TYPE the
+            # record's; the TYPE is spelt by its base name and one star for each pointer step
+            @lmx: declared L1Graph\declaration_type\record(arena cell)
+            if: declared != 0
+                @lmx: base L1Graph\type_base\steps(arena declared)
+                size_t: steps L1Graph\type_pointer_depth\steps(arena declared)
+                @lmx: named L1Graph\cell_name\lookup(arena cell)
+                if: named = 0
+                    return: 1
+                # a pointer to void has no target TYPE of its own: its base is void, which the base name of no TYPE gives
+                if: base = 0 && word\write(arena "void" 4U) != 0
+                    return: 1
+                if: base != 0
+                    @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena base)
+                    if: spelled = 0 || word\write(arena (cast: (@char) spelled\storage) length(spelled)) != 0
+                        return: 1
+                if: char_put\add(' ') != 0
+                    return: 1
+                size_t: at 0U
+                while: at < steps
+                    if: char_put\add('*') != 0
+                        return: 1
+                    at := at + 1U
+                if: steps > 0U && char_put\add(' ') != 0
+                    return: 1
+                return: ident_put\write((cast: (@char) named\storage) length(named))
+            @lmx: head L1Graph\cell_name\lookup(arena cell)
+            if: head = 0
+                return: 1
+            size_t: depth L1Graph\pointer_depth\leading(arena head)
+            @lmx: value \cell
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            size_t: first L1Graph\first_active\index(arena value 0U)
+            if: first >= L1Graph\slots\count(value)
+                return: 1
+            @lmx: name L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+            if: name = 0
+                return: 1
+            if: word\write(arena (cast: (@char) head\storage) + depth length(head) - depth) != 0
+                return: 1
+            if: char_put\add(' ') != 0
+                return: 1
+            size_t: k 0U
+            while: k < depth
+                if: char_put\add('*') != 0
+                    return: 1
+                k := k + 1U
+            if: depth > 0U && char_put\add(' ') != 0
+                return: 1
+            return: ident_put\write((cast: (@char) name\storage) length(name))
+    ---
+    # the declarations of a parameter list, comma separated; an empty list is written as void
+    params:
+        @KernelArena: arena
+        @lmx: structure
+        return: int
+        write:
+            size_t: total 0U
+            size_t: i 0U
+            int: any 0
+            if: structure != 0
+                total := L1Graph\slots\count(structure)
+                i := L1Graph\first_active\index(arena structure 0U)
+            while: i < total
+                if: any != 0 && text_put\add(", ") != 0
+                    return: 1
+                if: declaration\write(arena L1Graph\slot_at\address(structure i)) != 0
+                    return: 1
+                any := 1
+                i := L1Graph\first_active\index(arena structure i + 1U)
+            if: any = 0
+                return: text_put\add("void")
+            return: 0
+    ---
+    # the fields of a struct: one declaration per active cell, each on its own line with four spaces of indentation
+    fields:
+        @KernelArena: arena
+        @lmx: structure
+        return: int
+        write:
+            size_t: total 0U
+            size_t: i 0U
+            if: structure != 0
+                total := L1Graph\slots\count(structure)
+                i := L1Graph\first_active\index(arena structure 0U)
+            while: i < total
+                if: text_put\add("    ") != 0 || declaration\write(arena L1Graph\slot_at\address(structure i)) != 0 || text_put\add(";\n") != 0
+                    return: 1
+                i := L1Graph\first_active\index(arena structure i + 1U)
+            return: 0
+    ---
+    # typedef struct NAME NAME; for a struct whose name is given
+    struct_forward:
+        @KernelArena: arena
+        @lmx: name
+        return: int
+        write:
+            if: name = 0
+                return: 1
+            if: text_put\add("typedef struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+                return: 1
+            if: char_put\add(' ') != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+                return: 1
+            return: text_put\add(";\n")
+    ---
+    # struct NAME { fields }; with a blank line after it
+    struct_def:
+        @KernelArena: arena
+        @lmx: value
+        return: int
+        write:
+            @lmx: name L1Headers\frame\name\of(arena value)
+            if: name = 0
+                return: 1
+            if: text_put\add("struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" {\n") != 0
+                return: 1
+            if: fields\write(arena L1Headers\frame\fields\of(arena value)) != 0
+                return: 1
+            return: text_put\add("};\n\n")
+    ---
+    # typedef RET (*NAME)(PARAMS); with the parameters of the second part and the return type of the third
+    fnptr_def:
+        @KernelArena: arena
+        @lmx: value
+        return: int
+        write:
+            @@: name_cell L1Headers\cells\nth(arena value 0U)
+            @@: params_cell L1Headers\cells\nth(arena value 1U)
+            @@: ret_cell L1Headers\cells\nth(arena value 2U)
+            if: name_cell = 0 || params_cell = 0 || ret_cell = 0
+                return: 1
+            @lmx: name L1State\types\word\of(arena name_cell)
+            @lmx: ret L1State\types\word\of(arena ret_cell)
+            if: name = 0 || ret = 0
+                return: 1
+            size_t: depth L1Graph\pointer_depth\leading(arena ret)
+            if: text_put\add("typedef ") != 0 || word\write(arena (cast: (@char) ret\storage) + depth length(ret) - depth) != 0
+                return: 1
+            size_t: k 0U
+            while: k < depth
+                if: char_put\add('*') != 0
+                    return: 1
+                k := k + 1U
+            if: depth > 0U && char_put\add(' ') != 0
+                return: 1
+            if: text_put\add(" (*") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(")(") != 0
+                return: 1
+            @lmx: params_value \params_cell
+            if: params\write(arena params_value) != 0
+                return: 1
+            return: text_put\add(");\n\n")
+    ---
+    # typedef TYPE NAME; the type words of the alias spelt one after another, then its name (type: NAME TYPE...)
+    type_alias:
+        @KernelArena: arena
+        @lmx: value
+        return: int
+        write:
+            @@: first L1Headers\cells\nth(arena value 0U)
+            if: first = 0
+                return: 1
+            @lmx: alias L1State\types\word\of(arena first)
+            if: alias = 0 || text_put\add("typedef") != 0
+                return: 1
+            size_t: at 1U
+            @@: part L1Headers\cells\nth(arena value at)
+            if: part = 0
+                return: 1
+            while: part != 0
+                @lmx: token L1State\types\word\of(arena part)
+                if: token = 0 || char_put\add(' ') != 0 || word\write(arena (cast: (@char) token\storage) length(token)) != 0
+                    return: 1
+                at := at + 1U
+                part := L1Headers\cells\nth(arena value at)
+            if: char_put\add(' ') != 0 || ident_put\write((cast: (@char) alias\storage) length(alias)) != 0
+                return: 1
+            return: text_put\add(";\n")
+    ---
+    # the jobs: each starts the buffer, writes one text with its parts, and returns it (0 when a part is refused)
+    struct_def_text:
+        if: begin() = 0 || struct_def\write(arena body) != 0
+            return: 0
+        return: out
+    ---
+    struct_forward_text:
+        if: begin() = 0 || struct_forward\write(arena L1Headers\frame\name\of(arena body)) != 0
+            return: 0
+        return: out
+    ---
+    fnptr_def_text:
+        if: begin() = 0 || fnptr_def\write(arena body) != 0
+            return: 0
+        return: out
+    ---
+    type_alias_text:
+        if: begin() = 0 || type_alias\write(arena body) != 0
+            return: 0
+        return: out
+    ---

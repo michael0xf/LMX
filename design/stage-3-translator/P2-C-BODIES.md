@@ -424,6 +424,40 @@ tests/), П3 отказывает с B9. Перенос таблицы `throw` (
 добавлены `include: "<time.h>"` и записи `timespec` и `time_t`; `L1StateCheck` переведён, собран и запущен на Windows (llp64/win),
 код 0.
 
+## 7i. Печать объявлений заголовка (HDR-EMIT, модуль `kernel/l1_emit_decl.lm2`)
+
+Модуль `L1EmitDecl` печатает объявления заголовка из узлов графа (L1_spec §17) и не пользуется буфером `L1Text\sink`.
+Буфер — DATA группы (`out`, `used`, `room`, `body`, `arena`). DATA живёт в дереве вызовов, которое начало вызов группы
+([контракт `#retained-data-frame`](../../docs/spec/kernel-implementation.en.md#retained-data-frame)), поэтому каждый текст пишет
+одно задание группы, а его части — методы той же группы: отдельные вызовы извне не делят буфер.
+
+Задания (возврат — текст или 0, если часть отказала): `struct_def_text`, `struct_forward_text`, `fnptr_def_text`,
+`type_alias_text`. Писатели: `word` (тип как написан; системный TYPE — его C-написание, `uchar` → `unsigned char`), `declaration`
+(одно объявление поля или параметра без инициализатора и без окончания), `params` (список параметров через `, `; пустой —
+`void`), `fields` (строки полей с четырьмя пробелами), `struct_forward`, `struct_def`, `fnptr_def`, `type_alias`. Буфер: `begin`,
+`grow`, `bytes`, `char_put`, `text_put`, `ident_put` (зарезервированные слова C99 отвергаются).
+
+Два вида записи поля (наблюдено на Windows, llp64): тип со значением системного скаляра (`int: x 0`, `size_t: count 0`,
+`@void: p 0`) — типизированная запись, имя — имя ячейки, тип — `declaration_type`; тип из заголовка и `void`, `unsigned` —
+структура `[имя, значение]`, голова — тип. Печатаются оба вида. Указатель на `void` не имеет собственной цели TYPE:
+`type_base` даёт 0, и база печатается как `void`.
+
+Сверка — `L1EmitDeclCheck` (девять случаев): каждое ожидаемое C-выражение взято из
+[`lm1/build/l1src/p0.lm1.h`](../../lm1/build/l1src/p0.lm1.h) для тех же объявлений `l1src/p0.h.lm1` (строки 54, 72–73, 87,
+91–96, 148–153). На Windows (llp64) код 0; контроль с изменённым именем поля `kinder` даёт код 12.
+
+Соответствие старым телам: `l1_emit_hdr_struct_forward` → `struct_forward`; `l1_emit_hdr_type_alias` → `type_alias`;
+`l1_emit_hdr_fnptr` → `fnptr_def`; `l1_emit_hdr_field_decl` → `declaration` и `fields`; `l1_emit_hdr_struct_def` →
+`struct_def`.
+
+Не перенесено и почему:
+- `l1_emit_hdr_enum` и `l1_emit_hdr_prototype` — форма элементов в графе не выведена (`red 0` и блок `prototype:`); ждём
+  решения ведущего по `prototype` (§21 называет `prototype` и `external`).
+- `l1_emit_header_unit` (порядок печати) — ждёт обоих решений выше и обхода `L1Headers\walk`.
+- Поля `[]` (`l1_emit_bracket_array`) — §20: голый `[]:` — язык-массив графа, C-массив только через `c.array:`. Печатать
+  C-массив из `[]` нельзя без решения ведущего.
+- `const:`-обёртки, `immutable`, `union`, `define` — не формы §17 и §21 (`union` и `define` отвергаются как прежде).
+
 ## 8. Таблица тел
 
 | файл | функция | строк | c. | P0 | группа |

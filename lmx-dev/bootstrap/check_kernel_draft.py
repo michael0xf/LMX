@@ -64,11 +64,15 @@ CASES = {
     "executor": "ExecutorCheck\\R0",
     "executor_mail": "ExecutorMailCheck\\run",
     "deadline_expiry": "RunningCheck\\expired",
+    "c_call_one_actual": "CDoorProbe\\run",
 }
 
 # Exit status a case must end with, by the target OS; a case not listed ends normally with 0.  abort() is SIGABRT on
-# POSIX and exit status 3 under the MinGW runtime.
-EXPECTED_EXIT = {"deadline_expiry": {"linux": -signal.SIGABRT, "win": 3}}
+# POSIX and exit status 3 under the MinGW runtime. The probe c_call_one_actual returns 7 (phase C, one C door call).
+EXPECTED_EXIT = {
+    "deadline_expiry": {"linux": -signal.SIGABRT, "win": 3},
+    "c_call_one_actual": {"linux": 7, "win": 7},
+}
 
 # Cases whose ASAN run also detects leaks (a ptraced host cannot run LeakSanitizer: then this case fails, visibly).
 LEAK_CHECKED = ("thread",)

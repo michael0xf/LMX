@@ -592,8 +592,13 @@ Collection:
                 return: 1
             if: state_address\swept(state value) = 0
                 return: 0
-            # a record's value follows its TypeRef word, so it stands at a word; an address that does not is no record and cannot be
-            # judged. The TypeRef is a published descriptor, never freed or moved, and it is read where the record holds it
+            # The contract of the graph: a pointer in it points at a record's value, into an owned Array region or one past it; the
+            # kernel builds no other. A record's value follows its TypeRef word, so an address that does not stand at a word is no
+            # record and cannot be judged. The TypeRef is a published descriptor, never freed or moved: it is read where the record
+            # holds it, and no registry of TYPEs and no walk of the canonical arena tells a descriptor from another word. An address
+            # that a cast or a C door makes elsewhere is the fault of the program until memory protection exists. The author, 6 December
+            # 2026 (LMX_blog/2026-12-06-no-locks-in-arenas.md, verbatim): «type это адрес дескриптора. Код дескриптор не меняет де
+            # факто. Если пользователь решил испортить программу -- его дело пока мы не ввели защиту памяти»
             if: ((cast: (uintptr_t) value) % sys\alignof(@)) != 0U
                 return: 1
             @byte: prefix value - sizeof(@)

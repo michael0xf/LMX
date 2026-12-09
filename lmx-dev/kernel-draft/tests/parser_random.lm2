@@ -1500,7 +1500,9 @@ ParserRandomCheck:
                         if: st_closer[walk_at] != 0U
                             walk_ok := 0U
                         walk_at := walk_at - 1U
-                    if: current_family = 3U && wrap_blocks = 0U && walk_ok = 1U && st_left[walk_at] > 0U && pick\value(3U) = 0U
+                    # the frame must be the last field of its body: a field after it is preceded by a semicolon, which closes the
+                    # frame before any block (P0, Sonnet: X: z y: i;v w keeps y at one field); st_left[top] is the fields left after this one
+                    if: current_family = 3U && wrap_blocks = 0U && walk_ok = 1U && st_left[walk_at] > 0U && st_left[top] = 0U && pick\value(3U) = 0U
                         wrap_blocks := 1U + pick\value(2U)
                         wrap_fields := wrap_blocks
                         wrap_body := st_top

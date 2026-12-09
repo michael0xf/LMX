@@ -1,5 +1,15 @@
 include: "<stddef.h>"
 
+type: LmP0NodeKind int
+type: LmP0FrameFlags uint
+type: LmP0NodeFlags uint
+type: LmP0TrailerFlags uint
+type: LmP0StreamEventKind int
+type: LmP0TrailerRole int
+type: LmP0DashFenceStatus int
+type: LmP0FieldParseFlags uint
+type: LmP0FieldParseLoopContinuation int
+
 fnptr: LmOwnDestroyFields (@void: object) void
 fnptr: LmOwnDelete (@void: object) void
 
@@ -36,12 +46,12 @@ struct: LmP0Structure
 
 struct: LmP0Trailer
     @LmP0Text: spelling
-    unsigned: flags
+    uint: flags
     @LmP0Structure: body
 
 struct: LmP0Frame
     @LmP0Text: head
-    unsigned: flags
+    uint: flags
     @LmP0Structure: body
     @LmP0Trailer: trailer
 
@@ -52,7 +62,7 @@ struct: LmP0NodeAs
 
 struct: LmP0Node
     LmP0NodeKind: kind
-    unsigned: flags
+    uint: flags
     @LmP0Span: span
     @LmP0NodeAs: as
 
@@ -62,7 +72,7 @@ struct: LmP0Field
 
 struct: LmP0StreamEvent
     LmP0StreamEventKind: kind
-    unsigned: node_flags
+    uint: node_flags
     size_t: level
     immutable: @char: text
     size_t: text_length
@@ -131,7 +141,7 @@ struct: LmP0FieldParseLoopFrame
     size_t: line
     size_t: column
     size_t: offset
-    unsigned: flags
+    uint: flags
     size_t: short_source_level
     size_t: layout_base_level
     size_t: i

@@ -3,7 +3,8 @@
 # declaration of a field or a parameter, a parameter list, an enumeration and a prototype line. The buffer of the text is the
 # DATA of this group, and a DATA frame is kept only within one call tree: so every text is written by one job of this group
 # (struct_def_text and the others), whose parts are methods of this group, and nothing is written through the buffer of
-# another group. A type word is written as it is spelt; a pointer is its leading @ signs written as stars. A field's
+# another group. A system TYPE is written by its C spelling (L1Text ctype), any other type word as it is spelt (its set is
+# checked by L1Headers words); a pointer is its leading @ signs written as stars. A field's
 # initializer is not written.
 # A part that cannot be written prints nothing. It records its refusal in the caller's records when the caller passes them
 # (refused_rule, the rule as a text; refused_node, the graph name of the node refused), and returns 1 up to its job, which
@@ -178,10 +179,11 @@ L1EmitDecl:
                 return: refusal\refuse(rule\spelling(), 0)
             @lmx: system Types\arena_bytes_description\get(arena text count)
             if: system != 0
-                @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena system)
+                # a system TYPE is written by its C spelling (L1Text ctype); a name that C spells no type (lmx) is refused
+                @char: spelled L1Text\ctype\of(text count)
                 if: spelled = 0
                     return: refusal\refuse(rule\spelling(), 0)
-                return: bytes\add((cast: (@char) spelled\storage) length(spelled))
+                return: bytes\add(spelled Memory\text\measure(spelled))
             return: bytes\add(text count)
     ---
     # the TYPE a declaration without a value is written with: the absent wrapper of its TYPE (uninit:T, a TYPE of the absent_size

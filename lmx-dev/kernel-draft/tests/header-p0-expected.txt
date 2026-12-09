@@ -3,6 +3,11 @@
 #define LM_H_l1src_2Fp0_2Eh_2Elm1
 
 #include <stddef.h>
+typedef int LmP0NodeKind;
+typedef int LmP0StreamEventKind;
+typedef int LmP0TrailerRole;
+typedef int LmP0DashFenceStatus;
+typedef int LmP0FieldParseLoopContinuation;
 typedef struct LmOwnPtrStack LmOwnPtrStack;
 typedef struct LmOwnArena LmOwnArena;
 typedef struct LmP0Text LmP0Text;
@@ -69,13 +74,11 @@ struct LmP0Structure {
 
 struct LmP0Trailer {
     LmP0Text * spelling;
-    unsigned flags;
     LmP0Structure * body;
 };
 
 struct LmP0Frame {
     LmP0Text * head;
-    unsigned flags;
     LmP0Structure * body;
     LmP0Trailer * trailer;
 };
@@ -88,7 +91,6 @@ struct LmP0NodeAs {
 
 struct LmP0Node {
     LmP0NodeKind kind;
-    unsigned flags;
     LmP0Span * span;
     LmP0NodeAs * as;
 };
@@ -100,7 +102,6 @@ struct LmP0Field {
 
 struct LmP0StreamEvent {
     LmP0StreamEventKind kind;
-    unsigned node_flags;
     size_t level;
     const char * text;
     size_t text_length;
@@ -150,7 +151,6 @@ struct LmP0DisabledState {
 struct LmP0Stack {
     LmP0Structure ** parents;
     LmP0Node ** owners;
-    uchar * hard;
     size_t capacity;
 };
 
@@ -178,7 +178,6 @@ struct LmP0FieldParseLoopFrame {
     size_t line;
     size_t column;
     size_t offset;
-    unsigned flags;
     size_t short_source_level;
     size_t layout_base_level;
     size_t i;

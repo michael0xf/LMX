@@ -2,14 +2,22 @@ include: "<stddef.h>"
 
 # Check of the phase P2 header unit writer (L1EmitHeader, kernel/l1_emit_header.lm2). The parser header p0 is written in the new
 # form (tests/header-p0-input.txt, as the unit l1src/p0.h.lm1) and compared byte for byte with tests/header-p0-expected.txt, which
-# is the reference lm1/build/l1src/p0.lm1.h without these lines (P2-C-BODIES 7j):
-#  - its 48 #define LM_ lines: a define is no form of L1_spec 17 or 21, and the form of a constant is not written yet;
-#  - the field LmP0Diagnostic.message, char message[256]: a language Array in a record is refused by L1_spec 20, and no
-#    c.array: form exists (no draft record needs a raw C array);
-#  - its 10 type alias lines (typedef unsigned char uchar; and the rest): the alias check takes uchar and uint as type words and
-#    refuses unsigned, which the fields take as written; the reference needs unsigned, so that rule is the lead's to decide.
-# The alias pass is checked on its own unit. Three units are refused, each with its rule and the name of the node it refuses,
-# written into the caller's records. Each failed check returns its own code.
+# is the reference lm1/build/l1src/p0.lm1.h without the lines that differ (P2-C-BODIES 7j). The text of the unit is first made
+# without the lines listed in L1EmitHeaderCheck\without\run. Each excluded line of the reference, with its rule, its expected
+# outcome (the reference) and its observed outcome (this unit):
+#  - 48 #define LM_ lines: rule, a define is no form of L1_spec 17 or 21 (approved by the lead); observed, not in the unit;
+#  - char message[256] of LmP0Diagnostic: rule, a language Array in a record is refused by L1_spec 20, and no c.array: form
+#    exists (approved by the lead); observed, not in the unit;
+#  - typedef unsigned char uchar: rule, uchar is a system TYPE, printed as its C spelling wherever it is used, with no typedef
+#    (the lead); observed, not in the unit;
+#  - typedef unsigned X for X = LmP0FrameFlags, LmP0NodeFlags, LmP0TrailerFlags, LmP0FieldParseFlags: rule, the new form
+#    type: X uint prints the C spelling of uint, unsigned int (the lead: not unsigned, which is no type word); observed,
+#    typedef unsigned int X; which the unit lists in the lines removed by L1EmitHeaderCheck\without\run;
+#  - unsigned flags and unsigned node_flags (five fields) and uchar * hard (one field): rule, the same as the aliases, since the
+#    new forms uint: and @uchar print unsigned int and unsigned char; observed, the same lines of the unit as above.
+# The alias pass and the spelling are checked by their own units. Four units are refused: each with its rule and the name of its
+# node, both written into the caller's records; the cycle and the field have their rule texts checked as well.
+# Each failed check returns its own code.
 L1EmitHeaderCheck:
     return: int
     run:
@@ -28,6 +36,8 @@ L1EmitHeaderCheck:
         int: result L1EmitHeaderCheck\arena_root\parser_header(arena)
         if: result = 0
             result := L1EmitHeaderCheck\arena_root\alias_unit(arena)
+        if: result = 0
+            result := L1EmitHeaderCheck\arena_root\spelling_unit(arena)
         if: result = 0
             result := L1EmitHeaderCheck\arena_root\refusals(arena)
         Thread\item\make_current(0)
@@ -71,10 +81,44 @@ L1EmitHeaderCheck:
                 return: 1
             return: 0
     ---
+    # the text without the lines that differ from the reference: a line equal to one of the lines listed is dropped, every other
+    # line is kept in its order. The lines listed are the spellings of uint and uchar, each recorded in the header of this file
+    without:
+        @char: text
+        return: @char
+        run:
+            []@char: differing ["typedef unsigned int LmP0FrameFlags;" "typedef unsigned int LmP0NodeFlags;" "typedef unsigned int LmP0TrailerFlags;" "typedef unsigned int LmP0FieldParseFlags;" "    unsigned int flags;" "    unsigned int node_flags;" "    unsigned char * hard;"]
+            if: text = 0
+                return: 0
+            size_t: n Memory\text\measure(text)
+            @char: kept (cast: (@char) Memory\count_size\allocate(n + 1U, 1U))
+            if: kept = 0
+                return: 0
+            size_t: at 0U
+            size_t: used 0U
+            while: at < n
+                size_t: start at
+                while: at < n && text[at] != '\n'
+                    at := at + 1U
+                size_t: stop at
+                if: at < n
+                    at := at + 1U
+                int: drop 0
+                size_t: k 0U
+                while: k < length(differing)
+                    if: stop - start = Memory\text\measure(differing[k]) && Memory\left_right_count\compare(text + start differing[k] stop - start) = 0
+                        drop := 1
+                    k := k + 1U
+                if: drop = 0
+                    Memory\destination_source_count\copy(kept + used text + start at - start)
+                    used := used + at - start
+            kept[used] := 0
+            return: kept
+    ---
     arena_root:
         @KernelArena: arena
         return: int
-        # the parser header p0 in the new form, written as its unit, against the reference without its excluded lines
+        # the parser header p0 in the new form, written as its unit; the text is compared with the reference without its differing lines
         parser_header:
             @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-draft/tests/header-p0-input.txt")))
             if: unit = 0
@@ -89,13 +133,13 @@ L1EmitHeaderCheck:
             @char: expected L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-draft/tests/header-p0-expected.txt")
             if: expected = 0
                 return: 12
-            if: L1EmitHeaderCheck\same\run(text expected) != 0
-                Platform\text\line("the header of p0 differs from the reference:")
-                Platform\text\line(text)
+            @char: kept L1EmitHeaderCheck\without\run(text)
+            if: L1EmitHeaderCheck\same\run(kept expected) != 0
+                Platform\text\line("the header of p0 differs from the reference, without its differing lines:")
+                Platform\text\line(kept)
                 return: 13
             return: 0
-        # the alias pass of a unit: one type alias, written as typedef size_t Index; the other aliases of p0 are not decided yet
-        # (the word unsigned is no type word of the alias check, which takes uint; see P2-C-BODIES 7i)
+        # the alias pass of a unit: one type alias, written as typedef size_t Index; the other aliases of p0 are checked above
         alias_unit:
             @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: Index size_t\n"))
             if: unit = 0
@@ -108,20 +152,38 @@ L1EmitHeaderCheck:
             if: L1EmitHeaderCheck\same\run(text "/* generated by l1trans from l1src/alias.h.lm1 */\n#ifndef LM_H_l1src_2Falias_2Eh_2Elm1\n#define LM_H_l1src_2Falias_2Eh_2Elm1\n\ntypedef size_t Index;\n\n#endif\n") != 0
                 return: 32
             return: 0
-        # three units that are refused: each with its rule and the name of its node
-        refusals:
-            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    []: items 0\n", expect := "items") != 0
-                return: 20
-            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    [3]int: values 0\n", expect := "values") != 0
-                return: 21
-            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    B: b 0\nstruct: B\n    A: a 0\n", expect := "A") != 0
-                return: 22
+        # the spelling of the system TYPEs in a unit: uint and uchar are written by their C spellings, unsigned int and unsigned
+        # char, in an alias, a field and a pointer field; the struct has its forward declaration and its blank line
+        spelling_unit:
+            @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: Index size_t\ntype: Flags uint\nstruct: S\n    uint: flags\n    @uchar: hard\n"))
+            if: unit = 0
+                return: 33
+            @char: rule 0
+            @lmx: named_node 0
+            @char: text L1EmitHeader\write(arena := arena, unit := unit, source := "l1src/spell.h.lm1", refused_rule := @rule, refused_node := @named_node)
+            if: text = 0
+                return: 34
+            if: L1EmitHeaderCheck\same\run(text "/* generated by l1trans from l1src/spell.h.lm1 */\n#ifndef LM_H_l1src_2Fspell_2Eh_2Elm1\n#define LM_H_l1src_2Fspell_2Eh_2Elm1\n\ntypedef size_t Index;\ntypedef unsigned int Flags;\ntypedef struct S S;\n\nstruct S {\n    unsigned int flags;\n    unsigned char * hard;\n};\n\n#endif\n") != 0
+                return: 35
             return: 0
-        # a unit that is refused: its text is 0, its rule is written, and its node is the name expected (when one is given)
+        # four units that are refused: each with its rule and the name of its node; a rule text is checked where the text is known
+        refusals:
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    []: items 0\n", expect := "items", rule_expect := 0) != 0
+                return: 20
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    [3]int: values 0\n", expect := "values", rule_expect := 0) != 0
+                return: 21
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    B: b 0\nstruct: B\n    A: a 0\n", expect := "A", rule_expect := "by-value cycle between struct A and struct B; make one a pointer") != 0
+                return: 22
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    unsigned: flags\n", expect := "A", rule_expect := "a declaration spells a type word that is no system TYPE and no type of the unit") != 0
+                return: 23
+            return: 0
+        # a unit that is refused: its text is 0, its rule is written, its node is the name expected (when one is given), and its
+        # rule is the text expected (when one is given)
         refused:
             @KernelArena: arena
             @char: source
             @char: expect
+            @char: rule_expect
             return: int
             is:
                 @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
@@ -138,6 +200,8 @@ L1EmitHeaderCheck:
                     return: 4
                 if: expect != 0 && (Memory\text\measure(expect) != length(named_node) || Memory\left_right_count\compare((cast: (@char) named_node\storage) expect Memory\text\measure(expect)) != 0)
                     return: 5
+                if: rule_expect != 0 && (Memory\text\measure(rule_expect) != Memory\text\measure(rule) || Memory\left_right_count\compare(rule rule_expect Memory\text\measure(rule_expect)) != 0)
+                    return: 6
                 return: 0
         ---
     ---

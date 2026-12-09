@@ -29,6 +29,23 @@ L1Text:
                 return: 0
         ---
     ---
+    # The C spelling of a system TYPE by its name, the receiver of the C names: the C99 spellings of the former primitive table
+    # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
+    # are the spellings of their TYPEs. A name that C spells no type (lmx) and a text that is no system name give 0.
+    ctype:
+        @char: name
+        size_t: count
+        return: @char
+        of:
+            []@char: lmx_names ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t"]
+            []@char: c_names ["void" "_Bool" "char" "signed char" "unsigned char" "short" "unsigned short" "int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long" "float" "double" "long double" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "unsigned char" "signed char" "ptrdiff_t"]
+            size_t: i 0U
+            while: i < length(lmx_names)
+                if: L1Text\words\equals\text(name count lmx_names[i]) != 0
+                    return: c_names[i]
+                i := i + 1U
+            return: 0
+    ---
     # The paths of imports and includes, as texts with their counts: a bare name, the extensions .lm1 and .h.lm1 (ASCII
     # letters without regard to case, as the former writer read them), the comparison of two texts where a backslash is
     # a slash, and the normalisation of a path under its unit root (., .. and the separators). A refused path gives its

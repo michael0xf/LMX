@@ -68,7 +68,7 @@ L1EmitDeclCheck:
             @char: fn_text L1EmitDecl\fnptr_def_text(arena := arena, body := fn_value)
             if: L1EmitDeclCheck\same\run(fn_text "typedef void (*LmOwnDestroyFields)(void * object);\n\n") != 0
                 return: 19
-            @lmx: uchar_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: uchar unsigned char\ntype: Index size_t\n"))
+            @lmx: uchar_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: Byte uchar\ntype: Index size_t\n"))
             if: uchar_unit = 0
                 return: 20
             @@: uchar_cell L1Headers\cells\nth(arena uchar_unit 0U)
@@ -76,7 +76,7 @@ L1EmitDeclCheck:
                 return: 21
             @lmx: uchar_value \uchar_cell
             @char: uchar_text L1EmitDecl\type_alias_text(arena := arena, body := uchar_value)
-            if: L1EmitDeclCheck\same\run(uchar_text "typedef unsigned char uchar;\n") != 0
+            if: L1EmitDeclCheck\same\run(uchar_text "typedef unsigned char Byte;\n") != 0
                 return: 22
             @@: index_cell L1Headers\cells\nth(arena uchar_unit 1U)
             if: index_cell = 0

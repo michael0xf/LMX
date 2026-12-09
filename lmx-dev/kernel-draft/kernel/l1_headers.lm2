@@ -510,6 +510,137 @@ L1Headers:
             if: L1Headers\heads\same(arena head "import" 6U) != 0 || L1Headers\heads\same(arena head "os" 2U) != 0 || L1Headers\heads\same(arena head "ifdef" 5U) != 0
                 return: "executable body"
             return: "unsupported header unit form"
+    ---
+    # The type words of the declarations of an item, checked when every item of the unit is registered (a type may be declared
+    # after its use): the fields of a struct, the parameters and the return of a function pointer, and the declarations of a
+    # prototype. A declaration is peeled of its wrappers (const and immutable hold the declaration they modify); a typed
+    # declaration holds a system TYPE already; a declaration with no word (an array, or a head that is no word) is left to the
+    # writer, which refuses it. Any other declaration spells a word, which must be a system TYPE or a type of the unit: the
+    # closed set that the alias check reads. The first word outside the set is returned as a text, 0 when every word is in it.
+    words:
+        word:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: @char
+            of:
+                if: text = 0 || count = 0U || text[0] = '['
+                    return: 0
+                size_t: steps 0U
+                while: steps < count && text[steps] = '@'
+                    steps := steps + 1U
+                if: L1State\types\name\test(arena state text + steps count - steps) != 0
+                    return: 0
+                return: "a declaration spells a type word that is no system TYPE and no type of the unit"
+        ---
+        declaration:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @char
+            of:
+                @@: at cell
+                @lmx: value \at
+                @lmx: head L1Graph\cell_name\lookup(arena at)
+                while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && (L1Graph\head_equals\same(arena head "const") != 0 || L1Graph\head_equals\same(arena head "immutable") != 0)
+                    @@: first L1Headers\cells\nth(arena value 0U)
+                    if: first = 0
+                        return: 0
+                    at := first
+                    value := \at
+                    head := L1Graph\cell_name\lookup(arena at)
+                if: head = 0 || L1Graph\declaration_type\record(arena at) != 0
+                    return: 0
+                if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                    return: 0
+                return: L1Headers\words\word\of(arena state (cast: (@char) head\storage) length(head))
+        ---
+        list:
+            @KernelArena: arena
+            @lmx: state
+            @lmx: structure
+            return: @char
+            of:
+                if: structure = 0
+                    return: 0
+                size_t: at 0U
+                @@: decl L1Headers\cells\nth(arena structure at)
+                while: decl != 0
+                    @char: problem L1Headers\words\declaration\of(arena state decl)
+                    if: problem != 0
+                        return: problem
+                    at := at + 1U
+                    decl := L1Headers\cells\nth(arena structure at)
+                return: 0
+        ---
+        elements:
+            @KernelArena: arena
+            @lmx: state
+            @lmx: body
+            return: @char
+            of:
+                if: body = 0
+                    return: 0
+                size_t: at 0U
+                @@: element L1Headers\cells\nth(arena body at)
+                while: element != 0
+                    @lmx: fields \element
+                    if: fields != 0 && Records\value\type_of((cast: (@byte) fields)) = Types\arena_to_ref_lmx\structure(arena)
+                        size_t: k 0U
+                        @@: decl L1Headers\cells\nth(arena fields k)
+                        while: decl != 0
+                            @char: problem 0
+                            @lmx: decl_head L1Graph\cell_name\lookup(arena decl)
+                            if: decl_head != 0 && L1Graph\head_equals\same(arena decl_head "return") != 0
+                                @lmx: ret \decl
+                                if: ret != 0 && Records\value\type_of((cast: (@byte) ret)) = Types\arena_to_ref_lmx\structure(arena)
+                                    @@: inner L1Headers\cells\nth(arena ret 0U)
+                                    if: inner != 0
+                                        problem := L1Headers\words\declaration\of(arena state inner)
+                            else:
+                                problem := L1Headers\words\declaration\of(arena state decl)
+                            if: problem != 0
+                                return: problem
+                            k := k + 1U
+                            decl := L1Headers\cells\nth(arena fields k)
+                    at := at + 1U
+                    element := L1Headers\cells\nth(arena body at)
+                return: 0
+        ---
+        # the declarations of one item: the fields of a struct, the parameters and the return of a function pointer, the
+        # declarations of a prototype; every other item holds no declaration
+        item:
+            @KernelArena: arena
+            @lmx: state
+            @@: cell
+            return: @char
+            of:
+                @lmx: value \cell
+                @lmx: head L1Graph\cell_name\lookup(arena cell)
+                if: head = 0 || value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                if: L1Headers\heads\same(arena head "struct" 6U) != 0
+                    @lmx: fields L1Headers\frame\fields\of(arena value)
+                    return: L1Headers\words\list\of(arena state fields)
+                if: L1Headers\heads\same(arena head "fnptr" 5U) != 0
+                    @@: params_cell L1Headers\cells\nth(arena value 1U)
+                    @lmx: params 0
+                    if: params_cell != 0
+                        params := \params_cell
+                    @char: problem L1Headers\words\list\of(arena state params)
+                    if: problem != 0
+                        return: problem
+                    @@: ret_cell L1Headers\cells\nth(arena value 2U)
+                    if: ret_cell != 0
+                        @lmx: ret L1State\types\word\of(arena ret_cell)
+                        if: ret != 0
+                            return: L1Headers\words\word\of(arena state (cast: (@char) ret\storage) length(ret))
+                    return: 0
+                if: L1Headers\heads\same(arena head "prototype" 9U) != 0
+                    return: L1Headers\words\elements\of(arena state value)
+                return: 0
+        ---
     ---    # the walk of a unit and of the headers it imports, in the order of its items: an import walks its headers first, depth
     # first, on an explicit stack of the units entered (their roots, paths and cursors); a header is marked emitted when its
     # walk is done. A problem is returned as a text (0 when the walk is done).

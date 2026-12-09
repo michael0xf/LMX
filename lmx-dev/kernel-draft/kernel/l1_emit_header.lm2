@@ -2,7 +2,8 @@
 # preamble and the guard of the unit, its includes, its type aliases, the forward declarations of its structs, its
 # enumerations, then its function-pointer typedefs and struct definitions in the order of their by-value dependencies (a
 # cycle is refused), its prototype lines, and the end of the guard. The items are checked first by L1Headers, which registers
-# their types. A foreign item is declared by an included header, so it writes nothing; a predef or an external item is not
+# their types, and then the type words of their declarations are checked against the closed set (L1Headers words). A foreign
+# item is declared by an included header, so it writes nothing; a predef or an external item is not
 # written by this unit yet, so it is refused. A part that is refused stops the unit: its rule and the graph name of the node
 # it refuses are written into the caller's records (refused_rule and refused_node, as L1EmitDecl does), and the result is 0.
 # The unit prints nothing.
@@ -172,18 +173,17 @@ L1EmitHeader:
                     return: ret_dep
             return: 0
     ---
-    # a by-value cycle between two declarations: its text is written into a fresh buffer, and the buffer is the rule of the
-    # refusal (the caller reads it after the call); the node is the first declaration
+    # a by-value cycle between two declarations: its text is the one of L1Headers (cycles\message, the only place of the text),
+    # and the text is the rule of the refusal; the node is the first declaration
     cycle:
         @lmx: first
         @lmx: second
         return: int
         report:
-            if: begin() = 0
+            @char: text L1Headers\cycles\message\run(arena state first second)
+            if: text = 0
                 return: refuse\run("out of memory for a header text", 0)
-            if: say\run("by-value cycle through ") != 0 || add\run((cast: (@char) first\storage) length(first)) != 0 || say\run(" and ") != 0 || add\run((cast: (@char) second\storage) length(second)) != 0 || say\run("; make one of them a pointer") != 0
-                return: 1
-            return: refuse\run(out, first)
+            return: refuse\run(text, first)
     ---
     # the name of an item for a refusal: the frame name of a Structure, else the word of its cell
     named:
@@ -213,6 +213,15 @@ L1EmitHeader:
                     return: refuse\run(problem, named\of(arena item))
                 if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "predef" 6U) != 0 || L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "external" 8U) != 0
                     return: refuse\run("a predef or external item is not written by the header unit yet", named\of(arena item))
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            # the type words of the declarations, once every item is registered (a type may be declared after its use)
+            i := 0U
+            item := L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                @char: outside L1Headers\words\item\of(arena state item)
+                if: outside != 0
+                    return: refuse\run(outside, named\of(arena item))
                 i := i + 1U
                 item := L1Headers\cells\nth(arena unit i)
             return: 0

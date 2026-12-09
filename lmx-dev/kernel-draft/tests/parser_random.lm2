@@ -24,9 +24,9 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures 0U
         size_t: seed_index 0U
-        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(6U, sizeof(size_t)))
+        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(7U, sizeof(size_t)))
         size_t: zero_at 0U
-        while: zero_at < 6U
+        while: zero_at < 7U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
         while: seed_index < 16U
@@ -38,6 +38,7 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
         ParserRandomCheck\sequence\summary\line(kinds, 4U, "printed text reads back differently")
         ParserRandomCheck\sequence\summary\line(kinds, 5U, "comment lost by the printer")
+        ParserRandomCheck\sequence\summary\line(kinds, 6U, "a printed literal reads back with another TYPE")
         @char: total_text ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
         Platform\text\line(total_text)
@@ -1016,6 +1017,15 @@ ParserRandomCheck:
                     Memory\address\free(round)
                     return
                 Memory\address\free(round)
+                # 1.3: a printed literal reads back with the same TYPE; the first typed leaf with another TYPE is reported
+                size_t: type_leaf typewalk\same(arena, graph, again)
+                if: type_leaf != 0U
+                    Platform\text\line("the typed leaf of the source, counted from 1:")
+                    @char: leaf_text digits\make(type_leaf)
+                    Platform\text\line(leaf_text)
+                    Memory\address\free(leaf_text)
+                    report\run(6U, "a printed literal reads back with another TYPE", "", 0)
+                    return
         # a mismatch: the seed, the index, the source, the expected dump and the actual one
         ---
         report:
@@ -1183,6 +1193,74 @@ ParserRandomCheck:
                         return: at
                     at := at + 1U
                 return: text_count
+        ---
+        typewalk:
+            @KernelArena: arena
+            @lmx: left
+            @lmx: right
+            return: size_t
+            same:
+                # 1.3: the TYPE of each typed leaf is the TypeRef of its value record; the graph of the source and the graph read
+                # from its printed text give every slot the same TypeRef. The answer is the number, counted from 1, of the first
+                # slot with another TypeRef (or whose structure differs in shape), and 0 when they agree
+                size_t: room 16U
+                @@lmx: left_branches (cast: (@@lmx) Memory\count_size\allocate(room, sizeof(@)))
+                @@lmx: right_branches (cast: (@@lmx) Memory\count_size\allocate(room, sizeof(@)))
+                @size_t: slots_at (cast: (@size_t) Memory\count_size\allocate(room, sizeof(size_t)))
+                size_t: depth 1U
+                size_t: leaf 0U
+                size_t: answer 0U
+                left_branches[0] := left
+                right_branches[0] := right
+                slots_at[0] := 0U
+                while: depth != 0U
+                    @lmx: lb left_branches[depth - 1U]
+                    @lmx: rb right_branches[depth - 1U]
+                    size_t: at slots_at[depth - 1U]
+                    if: at = length(lb)
+                        depth := depth - 1U
+                        continue
+                    slots_at[depth - 1U] := at + 1U
+                    if: length(rb) != length(lb)
+                        answer := leaf + 1U
+                        break
+                    @@: slots_l (cast: (@@) lb\storage)
+                    @@: slots_r (cast: (@@) rb\storage)
+                    @byte: value_l (cast: (@byte) slots_l[at])
+                    @byte: value_r (cast: (@byte) slots_r[at])
+                    @lmx: type_l Records\value\type_of(value_l)
+                    @lmx: type_r Records\value\type_of(value_r)
+                    leaf := leaf + 1U
+                    if: type_l != type_r
+                        answer := leaf
+                        break
+                    @KernelTypeFields: fields_l (cast: (@KernelTypeFields) type_l\storage)
+                    if: fields_l\family = Types\arena_to_ref_lmx\structure(arena)
+                        if: depth = room
+                            @@lmx: left_more (cast: (@@lmx) Memory\count_size\allocate(room * 2U, sizeof(@)))
+                            @@lmx: right_more (cast: (@@lmx) Memory\count_size\allocate(room * 2U, sizeof(@)))
+                            @size_t: slots_more (cast: (@size_t) Memory\count_size\allocate(room * 2U, sizeof(size_t)))
+                            size_t: copy_at 0U
+                            while: copy_at < room
+                                left_more[copy_at] := left_branches[copy_at]
+                                right_more[copy_at] := right_branches[copy_at]
+                                slots_more[copy_at] := slots_at[copy_at]
+                                copy_at := copy_at + 1U
+                            Memory\address\free(left_branches)
+                            Memory\address\free(right_branches)
+                            Memory\address\free(slots_at)
+                            left_branches := left_more
+                            right_branches := right_more
+                            slots_at := slots_more
+                            room := room * 2U
+                        left_branches[depth] := (cast: (@lmx) value_l)
+                        right_branches[depth] := (cast: (@lmx) value_r)
+                        slots_at[depth] := 0U
+                        depth := depth + 1U
+                Memory\address\free(left_branches)
+                Memory\address\free(right_branches)
+                Memory\address\free(slots_at)
+                return: answer
         ---
         dump_str:
             @char: bytes

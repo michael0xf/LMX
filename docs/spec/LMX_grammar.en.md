@@ -708,6 +708,17 @@ Sources: §§4.5.1–4.5.3.
 
 A dotted line contains only a leading zone with at least one dot and an admitted comment. At level K it denotes an anonymous Structure when children at K + 1 follow; otherwise it separates or closes the section. One marker may close the preceding anonymous Structure and open the next. Anonymous sibling sections at the same level require a visible marker.
 
+A marker one level below the deepest open level stands in that level's body: written after a scalar, it opens the anonymous Structure field itself, with no second Structure around it. A level is open when a Frame left open on a line above holds it (`b:`, or `b: x`, whose deeper lines form one continuation Structure in its body) or an earlier item line at that level opened it. A marker two or more levels below the deepest open level is refused: a level cannot be skipped.
+
+```lmx
+a
+.
+. . b
+c
+```
+
+The tree is `a`, an anonymous Structure holding `b`, and `c`. After `a: x` instead of `a`, the marker stands at the open level of `a`, and the continuation Structure of `a` holds the marker's anonymous Structure with `b`.
+
 A fence of 3–80 dashes after the leading zone has the same role. Only horizontal whitespace and a `#` comment may follow it. It calls no method, has no argument, and cannot prefix `else:`, `return:`, or another item. On a decrease, it admits closing several open levels down to its own level K; a following K + 1 item may open a new anonymous Structure.
 
 An anonymous Structure is delimited by the common source levels, markers, paired delimiters, blank-line full boundary and EOF. Written end and return forms keep their ordinary positions and acquire their roles from the consuming context. A blank line closes the entire current block to its document root without opening a following anonymous sibling. Matrix rows and nested arrays use these same structural rules.

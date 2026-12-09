@@ -247,7 +247,9 @@ Thread:
             @ThreadFields: fields item_to_ref_ThreadFields\fields(child)
             if: fields = 0 || \fields\parent != parent
                 return: status\invalid
-            # the array shrinks in place and the child leaves the registry with it: no allocation, the storage and its capacity stay
+            # the array shrinks in place and the child leaves the registry with it; the storage stays and the capacity is kept
+            # (A7): a full Array has no reserve row, so its capacity is its length; the row that records the capacity is made
+            # in the arena that holds the Array before the membership changes; a refused allocation leaves membership as it was
             @lmx: children item_to_ref_lmx\children(parent)
             if: children = 0
                 return: status\invalid
@@ -255,6 +257,13 @@ Thread:
             @@: values (cast: (@@) children\storage)
             while: index < length(children)
                 if: values[index] = child
+                    @KernelArena: home item_to_ref_KernelArena\arena(parent)
+                    size_t: capacity 0U
+                    if: home = 0 || Arrays\arena_item_result\read(home children @capacity) != 0
+                        return: status\invalid
+                    if: capacity > length(children) - 1U
+                        if: Arrays\arena_item_capacity_count\put(home children capacity length(children) - 1U) != 0
+                            return: status\invalid
                     size_t: following index + 1U
                     if: following < length(children)
                         Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))

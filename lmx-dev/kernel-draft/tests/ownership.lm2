@@ -268,6 +268,58 @@ OwnershipCheck:
             if: arena_to_int\thread(grand_arena) != 0 || arena_to_int\thread(child_arena) != 0 || arena_to_int\thread(new_arena) != 0 || arena_to_int\thread(old_arena) != 0
                 return: 315
             return: 0
+        # Thread.remove keeps the capacity of a full children Array (A7). The children are added until the capacity is their
+        # length (a full Array has no reserve row); one child leaves and the capacity still reads the full length; a child
+        # added again fits without a new capacity; then every child leaves the parent.
+        run_full_children:
+            @KernelArena: parent_arena canonical_count\create(canonical 0U)
+            if: parent_arena = 0
+                return: 501
+            @lmx: parent arena_to_ref_lmx\owner(parent_arena)
+            if: parent = 0
+                return: 502
+            @lmx: children 0
+            size_t: capacity 0U
+            size_t: filled 0U
+            while: filled < 8U
+                @KernelArena: child_arena canonical_count\create(canonical 2U)
+                if: child_arena = 0
+                    return: 503
+                @lmx: child arena_to_ref_lmx\owner(child_arena)
+                if: child = 0 || Thread\arena_parent_child\add(parent_arena parent child) != 0
+                    return: 504
+                filled += 1U
+                children := Thread\item_to_ref_lmx\children(parent)
+                if: children = 0 || Arrays\arena_item_result\read(parent_arena children @capacity) != 0
+                    return: 505
+                if: capacity = length(children)
+                    break
+            if: children = 0 || capacity != length(children)
+                return: 506
+            size_t: full_length length(children)
+            @lmx: first Thread\item_index\at(parent 0U)
+            if: first = 0 || Thread\parent_child\remove(parent first) != 0
+                return: 507
+            children := Thread\item_to_ref_lmx\children(parent)
+            if: children = 0 || Arrays\arena_item_result\read(parent_arena children @capacity) != 0 || capacity != full_length
+                return: 508
+            if: length(children) != full_length - 1U
+                return: 509
+            @KernelArena: again_arena canonical_count\create(canonical 2U)
+            if: again_arena = 0
+                return: 510
+            @lmx: again arena_to_ref_lmx\owner(again_arena)
+            if: again = 0 || Thread\arena_parent_child\add(parent_arena parent again) != 0
+                return: 511
+            children := Thread\item_to_ref_lmx\children(parent)
+            if: children = 0 || Arrays\arena_item_result\read(parent_arena children @capacity) != 0 || capacity != full_length
+                return: 512
+            while: children != 0 && length(children) > 0
+                @lmx: rest Thread\item_index\at(parent 0U)
+                if: rest = 0 || Thread\parent_child\remove(parent rest) != 0
+                    return: 513
+                children := Thread\item_to_ref_lmx\children(parent)
+            return: 0
         run_outside:
             @KernelArena: parent_arena canonical_count\create(canonical 0U)
             @KernelArena: child_arena canonical_count\create(canonical 2U)
@@ -727,6 +779,8 @@ OwnershipCheck:
             result := canonical_to_int\run_transition(canonical)
         if: result = 0
             result := canonical_to_int\run_outside(canonical)
+        if: result = 0
+            result := canonical_to_int\run_full_children(canonical)
         if: result = 0
             result := canonical_to_int\run_plain_external(canonical)
         if: result = 0

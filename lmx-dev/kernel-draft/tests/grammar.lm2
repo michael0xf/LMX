@@ -2,8 +2,8 @@ include: "<stddef.h>"
 
 # The strict subparser of the graph (design/stage-3-translator/G-SUBPARSER.md): each case of grammar-reference.txt
 # (lmx-dev/redesign/sonnet/grammar/grammar_samples.py) is a group whose method run is read with the group as its DATA,
-# and the markup written as the case holds it: a line per node, its parts two spaces deeper, and after a leaf the text of
-# its item.
+# and the markup written as the case holds it: a line per node, its parts two spaces deeper, after a leaf the text of its
+# item, and after a call, a member or a branch the name of its Frame.
 GrammarCheck:
     return: int
     run:
@@ -36,7 +36,7 @@ GrammarCheck:
         if: failed != 0U
             Platform\text_code\line("failed cases:" (cast: (int) failed))
             return: 3
-        if: found < 6U
+        if: found < 8U
             return: 4
         Platform\text\line("kernel grammar: PASS")
         return: 0
@@ -158,8 +158,9 @@ GrammarCheck:
             @@: first (cast: (@@) \(cast: (@@) slots[0]))
             size_t: count \(cast: (@size_t) slots[1])
             @lmx: text 0
-            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0
-                text := Names\arena_slot\lookup(arena first)
+            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0 || Printer\arena_name_word\equals(arena role "call") != 0
+                if: count = 1U
+                    text := Names\arena_slot\lookup(arena first)
             else:
                 if: length(entry) = 2U && count != 0U
                     @lmx: item Graph\arena_parent_count\create(arena 0 count)

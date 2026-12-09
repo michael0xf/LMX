@@ -38,7 +38,8 @@ code
   declaration @Model: m
   declaration uninit: int: u
   return
-    expression y
+    expression
+      name y
 """),
     # control: while with a block, if and else, break, until, a bare return and end
     "control": ("""probe:
@@ -61,21 +62,35 @@ code
 code
   declaration size_t: i 0U
   while
-    condition i < n
+    condition
+      name i
+      operator <
+      name n
     block
       if
-        condition i = 3U
+        condition
+          name i
+          operator =
+          literal 3U
         block
           break
       else
         block
-          expression i := i + 1U
+          expression
+            name i
+            operator :=
+            name i
+            operator +
+            literal 1U
   until
-    condition i = n
+    condition
+      name i
+      operator =
+      name n
   return
   end end: run
 """),
-    # calls by name and by path, and expressions, each a statement of its own
+    # calls by name and by path, and expressions, each a statement of its own; the occurrences of a call are those of its body
     "calls": ("""probe:
     return: int
     run:
@@ -88,12 +103,28 @@ code
   result return: int
   member run
 code
-  call f: 1
-  call (a \\ b \\ c(x))
-  expression (x := h())
-  expression (p \\ q)
+  call f
+    literal 1
+  call
+    path
+      name a
+      name b
+      call c
+        name x
+  expression
+    name x
+    operator :=
+    call h
+  expression
+    path
+      name p
+      name q
   return
-    expression f(x) + 1
+    expression
+      call f
+        name x
+      operator +
+      literal 1
 """),
     # alias, os branches, whose bodies are DATA there, and a group member
     "data": ("""probe:
@@ -124,7 +155,8 @@ code
   member run
 code
   return
-    expression 0
+    expression
+      literal 0
 """),
     # a body of one line that holds a sign is one expression; comments, a disabled Frame and marks are no items
     "one_line": ("""probe:
@@ -138,7 +170,10 @@ code
   result return: int
   member run
 code
-  expression x := 1
+  expression
+    name x
+    operator :=
+    literal 1
 """),
     # a condition is the chain from the first field: operands joined by signs, prefixes, indexes and a conditional
     "conditions": ("""probe:
@@ -156,22 +191,129 @@ code
   member run
 code
   if
-    condition ! flag && p \\ next != 0
+    condition
+      operator !
+      name flag
+      operator &&
+      path
+        name p
+        name next
+      operator !=
+      literal 0
     block
-      call f:
+      call f
   while
-    condition - x < 0
+    condition
+      operator -
+      name x
+      operator <
+      literal 0
     block
-      expression x := x + 1
+      expression
+        name x
+        operator :=
+        name x
+        operator +
+        literal 1
   if
-    condition a[i] ? 1 : 0
+    condition
+      index a[i]
+      operator ?
+      literal 1
+      operator :
+      literal 0
     block
-      call g:
+      call g
   if
-    condition (x) [0] = 1
+    condition
+      group
+        name x
+      square [0]
+      operator =
+      literal 1
     block
       return
-        expression 1
+        expression
+          literal 1
+"""),
+    # a path: a root and the steps after each \; a square and the name after it are one composite step, written glued or
+    # apart; a leading \ is a sign of its own
+    "paths": ("""probe:
+    return: int
+    run:
+        a\\b\\c
+        p\\[1]q\\r
+        p \\ [1] q
+        (@s)\\t
+        v[i]\\w
+        \\x := \\y
+        @s\\t := 5
+""", """data
+  result return: int
+  member run
+code
+  expression
+    path
+      name a
+      name b
+      name c
+  expression
+    path
+      name p
+      composite
+        square [1]
+        name q
+      name r
+  expression
+    path
+      name p
+      composite
+        square [1]
+        name q
+  expression
+    path
+      group
+        name @s
+      name t
+  expression
+    path
+      index v[i]
+      name w
+  expression
+    operator \\
+    name x
+    operator :=
+    operator \\
+    name y
+  expression
+    path
+      name @s
+      name t
+    operator :=
+    literal 5
+"""),
+    # actuals are the occurrences of the body of a call, adjacent values are not joined, a group holds its own
+    "actuals": ("""probe:
+    return: int
+    run:
+        f(a := 5 u)
+        g(h(1) 2, (b c))
+""", """data
+  result return: int
+  member run
+code
+  call f
+    name a
+    operator :=
+    literal 5
+    name u
+  call g
+    call h
+      literal 1
+    literal 2
+    group
+      name b
+      name c
 """),
 }
 

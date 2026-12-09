@@ -1,10 +1,17 @@
 include: "<stddef.h>"
 
 # The strict subparser of the graph, the translator's first stage (design/stage-3-translator/G-SUBPARSER.md): it reads
-# the clean graph of a method's DATA and CODE by the language grammar and gives every item of them a role, as a
-# Structure of its arena named by the role word: [the address of the item's first slot, the count of its slots, the
-# roles of its parts...]. It resolves no name and executes nothing; the walk keeps its own stack.
+# the clean graph of a method's DATA and CODE by the language grammar and gives every item of them a role, and every
+# occurrence in its expressions, as a Structure of its arena named by the role word: [the address of the first slot of
+# the node, the count of its slots, the roles of its parts...]. The occurrences of an expression are left in a stream:
+# which of them an operator binds is for the grouper, once the names are resolved. It resolves no name and executes
+# nothing; the walk keeps its own stack.
 Grammar:
+    kind:
+        int: code 0
+        int: data 1
+        int: occurrences 2
+    ---
     arena_data_code:
         @KernelArena: arena
         @lmx: data
@@ -19,8 +26,8 @@ Grammar:
             walk\arena := arena
             @lmx: root Grammar\walk_first_count_parts\create(walk 0 0U 2U)
             if: root != 0
-                Grammar\walk_parent_at_role_list_from_past_data\block(walk root 0U "data" data 0U length(data) 1)
-                Grammar\walk_parent_at_role_list_from_past_data\block(walk root 1U "code" code 0U length(code) 0)
+                Grammar\walk_parent_at_role_list_from_past_data\block(walk root 0U "data" data 0U length(data) Grammar\kind\data)
+                Grammar\walk_parent_at_role_list_from_past_data\block(walk root 1U "code" code 0U length(code) Grammar\kind\code)
                 Grammar\walk\run(walk)
                 if: walk\failed != 0
                     root := 0
@@ -31,12 +38,15 @@ Grammar:
     ---
     walk:
         @GrammarWalk: walk
-        # the bodies waiting for the roles of their items
+        # the bodies waiting for the roles of their items or occurrences
         run:
             while: walk\count != 0U && walk\failed = 0
                 walk\count := walk\count - 1U
                 @GrammarStep: step walk\steps + walk\count
-                Grammar\walk_list_from_past_into_data\fill(walk, step\list, step\from, step\past, step\into, step\data)
+                if: step\kind = Grammar\kind\occurrences
+                    Grammar\walk_list_from_past_into\fill(walk, step\list, step\from, step\past, step\into)
+                else:
+                    Grammar\walk_list_from_past_into_data\fill(walk, step\list, step\from, step\past, step\into, step\kind)
             ---
     ---
     walk_list_from_past_into_data:
@@ -62,6 +72,50 @@ Grammar:
                     at := at + 1U
                 i := i + 1U
             ---
+    ---
+    walk_list_from_past_into:
+        @GrammarWalk: walk
+        @lmx: list
+        size_t: from
+        size_t: past
+        @lmx: into
+        # the parts of into: the occurrences of the fields [from, past) of list
+        fill:
+            size_t: at 0U
+            size_t: i Grammar\arena_list_from_past_to_size_t\start(walk\arena list from past)
+            while: i < past && walk\failed = 0
+                size_t: end Grammar\arena_list_at_past_to_size_t\span(walk\arena list i past)
+                Grammar\walk_parent_at_list_from_past\occurrence(walk into at list i past)
+                at := at + 1U
+                i := Grammar\arena_list_from_past_to_size_t\start(walk\arena list end past)
+            ---
+    ---
+    walk_list_from_past_into_kind:
+        @GrammarWalk: walk
+        @lmx: list
+        size_t: from
+        size_t: past
+        @lmx: into
+        int: kind
+        # a body waiting on the stack for the roles of its items or occurrences
+        push:
+            if: walk\count = walk\capacity
+                size_t: room 2U * walk\capacity + 16U
+                @GrammarStep: grown (cast: (@GrammarStep) Memory\count_size\allocate(room sizeof(GrammarStep)))
+                if: grown = 0
+                    walk\failed := 1
+                    return
+                Memory\destination_source_count\copy(grown walk\steps walk\count * sizeof(GrammarStep))
+                Memory\address\free(walk\steps)
+                walk\steps := grown
+                walk\capacity := room
+            @GrammarStep: step walk\steps + walk\count
+            step\list := list
+            step\from := from
+            step\past := past
+            step\into := into
+            step\kind := kind
+            walk\count := walk\count + 1U
     ---
     walk_parent_at_list_from_past_data:
         @GrammarWalk: walk
@@ -110,7 +164,7 @@ Grammar:
                     named\leaf("end")
                     return
                 ---
-            named\leaf("expression")
+            named\occurrences("expression")
         data_frame:
             @KernelArena: arena walk\arena
             @lmx: head Names\arena_slot\lookup(arena (cast: (@@) list\storage) + from)
@@ -138,7 +192,7 @@ Grammar:
             if: Printer\arena_name_word\equals(arena head "else") != 0
                 @lmx: otherwise named_parts\made("else" 1U)
                 if: otherwise != 0
-                    Grammar\walk_parent_at_role_list_from_past_data\block(walk otherwise 0U "block" body 0U length(body) 0)
+                    Grammar\walk_parent_at_role_list_from_past_data\block(walk otherwise 0U "block" body 0U length(body) Grammar\kind\code)
                 return
             if: Printer\arena_name_word\equals(arena head "until") != 0
                 named_part\whole("until" "condition")
@@ -155,7 +209,7 @@ Grammar:
             if: Grammar\arena_name\declares(arena head) != 0
                 named\leaf("declaration")
                 return
-            named\leaf("call")
+            named\call()
         # os: a branch for each target, its body in the place of the os Frame
         platform:
             @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
@@ -178,6 +232,13 @@ Grammar:
             @char: role
             leaf:
                 Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role (cast: (@@) list\storage) + from past - from 0U)
+            # the item with the occurrences of its fields as parts
+            occurrences:
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role (cast: (@@) list\storage) + from past - from list from past)
+            # a call: the occurrences of the body of its Frame are its parts
+            call:
+                @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at "call" (cast: (@@) list\storage) + from 1U body 0U length(body))
             # if and while: the condition, an expression chain from the first field, then the block of what follows it
             conditional:
                 @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
@@ -191,7 +252,7 @@ Grammar:
                 @lmx: made named_parts\made(role parts)
                 if: made = 0
                     return
-                Grammar\walk_parent_at_role_first_count_parts\put(walk made 0U "condition" slots end 0U)
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 0U "condition" slots end body 0U end)
                 if: parts = 1U
                     return
                 # the deeper lines of the Frame are one group, whose fields are the block
@@ -200,7 +261,7 @@ Grammar:
                     block := (cast: (@lmx) slots[first])
                     first := 0U
                     stop := length(block)
-                Grammar\walk_parent_at_role_list_from_past_data\block(walk made 1U "block" block first stop 0)
+                Grammar\walk_parent_at_role_list_from_past_data\block(walk made 1U "block" block first stop Grammar\kind\code)
         named_parts:
             @char: role
             size_t: parts
@@ -221,7 +282,7 @@ Grammar:
                     parts := 1U
                 @lmx: made named_parts\made(role parts)
                 if: made != 0 && parts != 0U
-                    Grammar\walk_parent_at_role_first_count_parts\put(walk made 0U part (cast: (@@) body\storage) + first stop - first 0U)
+                    Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 0U part (cast: (@@) body\storage) + first stop - first body first stop)
                 ---
         body_first_stop:
             @lmx: body
@@ -240,7 +301,10 @@ Grammar:
                     if: Grammar\arena_list_from_past_to_int\path_call(walk\arena body first stop) != 0
                         chosen := "call"
                     ---
-                named\leaf(chosen)
+                if: data != 0
+                    named\leaf(chosen)
+                else:
+                    Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at chosen (cast: (@@) list\storage) + from past - from body first stop)
     ---
     walk_parent_at_role_list_from_past_data:
         @GrammarWalk: walk
@@ -254,26 +318,95 @@ Grammar:
         # a body into part at of parent, its items waiting on the stack
         block:
             size_t: parts Grammar\arena_list_from_past_to_size_t\items(walk\arena list from past)
-            @lmx: role_node Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role (cast: (@@) list\storage) + from past - from parts)
-            if: role_node = 0 || parts = 0U
+            @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role (cast: (@@) list\storage) + from past - from parts)
+            if: made != 0 && parts != 0U
+                Grammar\walk_list_from_past_into_kind\push(walk list from past made data)
+    ---
+    walk_parent_at_role_place_count_list_from_past:
+        @GrammarWalk: walk
+        @lmx: parent
+        size_t: at
+        @char: role
+        @@: place
+        size_t: count
+        @lmx: list
+        size_t: from
+        size_t: past
+        return: @lmx
+        # a node over count slots from place into part at of parent, its parts the occurrences of the fields [from, past) of
+        # list, which wait on the stack
+        made:
+            size_t: parts Grammar\arena_list_from_past_to_size_t\occurrences(walk\arena list from past)
+            @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role place count parts)
+            if: made != 0 && parts != 0U
+                Grammar\walk_list_from_past_into_kind\push(walk list from past made Grammar\kind\occurrences)
+            return: made
+    ---
+    walk_parent_at_list_from_past:
+        @GrammarWalk: walk
+        @lmx: parent
+        size_t: at
+        @lmx: list
+        size_t: from
+        size_t: past
+        # the node of the occurrence that starts at from into part at of parent: a path of its steps, else its field
+        occurrence:
+            @KernelArena: arena walk\arena
+            @@: slots (cast: (@@) list\storage)
+            size_t: end Grammar\arena_list_at_past_to_size_t\span(arena list from past)
+            if: end = from + 1U
+                Grammar\walk_parent_at_list_index\single(walk parent at list from)
                 return
-            if: walk\count = walk\capacity
-                size_t: room 2U * walk\capacity + 16U
-                @GrammarStep: grown (cast: (@GrammarStep) Memory\count_size\allocate(room sizeof(GrammarStep)))
-                if: grown = 0
-                    walk\failed := 1
-                    return
-                Memory\destination_source_count\copy(grown walk\steps walk\count * sizeof(GrammarStep))
-                Memory\address\free(walk\steps)
-                walk\steps := grown
-                walk\capacity := room
-            @GrammarStep: step walk\steps + walk\count
-            step\list := list
-            step\from := from
-            step\past := past
-            step\into := role_node
-            step\data := data
-            walk\count := walk\count + 1U
+            size_t: parts Grammar\arena_list_at_past_to_size_t\steps(arena list from end)
+            @lmx: path Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "path" slots + from end - from parts)
+            if: path = 0
+                return
+            Grammar\walk_parent_at_list_index\single(walk path 0U list from)
+            size_t: made 1U
+            size_t: i Grammar\arena_list_from_past_to_size_t\start(arena list from + 1U end)
+            while: i < end && walk\failed = 0
+                size_t: step Grammar\arena_list_from_past_to_size_t\start(arena list i + 1U end)
+                size_t: stop Grammar\arena_list_step_past_to_size_t\item(arena list step end)
+                if: stop = step + 1U
+                    Grammar\walk_parent_at_list_index\single(walk path made list step)
+                else:
+                    # a square and the name after it are one step, as a word written with its square is
+                    @lmx: pair Grammar\walk_parent_at_role_first_count_parts\put(walk path made "composite" slots + step stop - step 2U)
+                    if: pair != 0
+                        Grammar\walk_parent_at_list_index\single(walk pair 0U list step)
+                        Grammar\walk_parent_at_list_index\single(walk pair 1U list stop - 1U)
+                    ---
+                made := made + 1U
+                i := Grammar\arena_list_from_past_to_size_t\start(arena list stop end)
+            ---
+    ---
+    walk_parent_at_list_index:
+        @GrammarWalk: walk
+        @lmx: parent
+        size_t: at
+        @lmx: list
+        size_t: index
+        # the node of the field at index into part at of parent; a Frame or a group has the occurrences of its body as parts,
+        # a word written with a prefix the parts of its name
+        single:
+            @KernelArena: arena walk\arena
+            @@: place (cast: (@@) list\storage) + index
+            @char: role Grammar\arena_list_at_past_to_char\role(arena list index index + 1U)
+            int: kind Printer\arena_place\field(arena place)
+            if: kind = Printer\field\frame || kind = Printer\field\group
+                @lmx: body (cast: (@lmx) \place)
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
+                return
+            @lmx: name Names\arena_slot\lookup(arena place)
+            if: kind = Printer\field\atom && Printer\arena_name\composite(arena name) != 0
+                @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "composite" place 1U length(name))
+                @@: parts (cast: (@@) name\storage)
+                size_t: k 0U
+                while: made != 0 && k < length(name)
+                    Grammar\walk_parent_at_role_first_count_parts\put(walk made k Grammar\arena_list_at_past_to_char\role(arena name k k + 1U) parts + k 1U 0U)
+                    k := k + 1U
+                return
+            Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role place 1U 0U)
     ---
     walk_parent_at_role_first_count_parts:
         @GrammarWalk: walk
@@ -342,6 +475,18 @@ Grammar:
                     made := made + 1U
                 i := i + 1U
             return: made
+        # the occurrences of the fields: each a path, or one field, that is not skipped
+        occurrences:
+            @@: slots (cast: (@@) list\storage)
+            size_t: made 0U
+            size_t: i from
+            while: i < past
+                if: Grammar\arena_place\skipped(arena slots + i) != 0
+                    i := i + 1U
+                    continue
+                made := made + 1U
+                i := Grammar\arena_list_at_past_to_size_t\span(arena list i past)
+            return: made
         # past the expression chain from the first field: operands joined by signs, with the prefixes, depths and free
         # squares of their operands
         condition:
@@ -379,6 +524,93 @@ Grammar:
                 i := i - 1U
             return: i
     ---
+    arena_list_at_past_to_size_t:
+        @KernelArena: arena
+        @lmx: list
+        size_t: at
+        size_t: past
+        return: size_t
+        # past the last field of the occurrence that starts at at: a path takes the steps after its \, any other
+        # occurrence is its one field
+        span:
+            @@: slots (cast: (@@) list\storage)
+            size_t: last at + 1U
+            int: kind Printer\arena_place\field(arena slots + at)
+            if: !((kind = Printer\field\atom && Printer\arena_place\operator(arena slots + at) = 0) || kind = Printer\field\group || kind = Printer\field\frame || kind = Printer\field\square)
+                return: last
+            size_t: i Grammar\arena_list_from_past_to_size_t\start(arena list last past)
+            while: i < past && Grammar\arena_place\backslash(arena slots + i) != 0
+                size_t: step Grammar\arena_list_from_past_to_size_t\start(arena list i + 1U past)
+                size_t: stop Grammar\arena_list_step_past_to_size_t\item(arena list step past)
+                if: stop = step
+                    break
+                last := stop
+                i := Grammar\arena_list_from_past_to_size_t\start(arena list last past)
+            return: last
+        # the parts of the path from at to past: its first field and a part for each \
+        steps:
+            size_t: made 1U
+            size_t: i Grammar\arena_list_from_past_to_size_t\start(arena list at + 1U past)
+            while: i < past
+                size_t: step Grammar\arena_list_from_past_to_size_t\start(arena list i + 1U past)
+                made := made + 1U
+                i := Grammar\arena_list_from_past_to_size_t\start(arena list Grammar\arena_list_step_past_to_size_t\item(arena list step past) past)
+            return: made
+    ---
+    arena_list_step_past_to_size_t:
+        @KernelArena: arena
+        @lmx: list
+        size_t: step
+        size_t: past
+        return: size_t
+        # past the step of a path that starts at step: a name, a Frame, a group or a glued index, or a free square with the
+        # name after it; step where it is none
+        item:
+            @@: slots (cast: (@@) list\storage)
+            int: kind Printer\arena_place\field(arena slots + step)
+            if: kind = Printer\field\atom && Printer\arena_place\operator(arena slots + step) = 0
+                return: step + 1U
+            if: kind = Printer\field\frame || kind = Printer\field\group
+                return: step + 1U
+            if: kind != Printer\field\square
+                return: step
+            if: length(Names\arena_slot\lookup(arena slots + step)) != 1U
+                return: step + 1U
+            size_t: next Grammar\arena_list_from_past_to_size_t\start(arena list step + 1U past)
+            if: next < past && Printer\arena_place\field(arena slots + next) = Printer\field\atom && Printer\arena_place\operator(arena slots + next) = 0
+                return: next + 1U
+            return: step + 1U
+    ---
+    arena_list_at_past_to_char:
+        @KernelArena: arena
+        @lmx: list
+        size_t: at
+        size_t: past
+        return: @char
+        # the role word of the field at at taken alone
+        role:
+            @@: place (cast: (@@) list\storage) + at
+            int: kind Printer\arena_place\field(arena place)
+            if: kind = Printer\field\record
+                return: "declaration"
+            if: kind = Printer\field\literal
+                if: Records\value\type_of((cast: (@byte) \place)) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    return: "spelling"
+                return: "literal"
+            if: kind = Printer\field\atom
+                if: Printer\arena_place\operator(arena place) != 0
+                    return: "operator"
+                return: "name"
+            if: kind = Printer\field\depth
+                return: "depth"
+            if: kind = Printer\field\square
+                if: length(Names\arena_slot\lookup(arena place)) = 1U
+                    return: "square"
+                return: "index"
+            if: kind = Printer\field\group
+                return: "group"
+            return: "call"
+    ---
     arena_list_from_past_to_int:
         @KernelArena: arena
         @lmx: list
@@ -404,7 +636,7 @@ Grammar:
             while: i < past - 1U
                 if: Printer\arena_place\field(arena slots + i) != Printer\field\atom || Printer\arena_place\operator(arena slots + i) != 0
                     return: 0
-                if: Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena slots + (i + 1U)), "\\") = 0
+                if: Grammar\arena_place\backslash(arena slots + (i + 1U)) = 0
                     return: 0
                 i := i + 2U
             return: 1
@@ -428,6 +660,9 @@ Grammar:
                 return: 0
             @lmx: name Names\arena_slot\lookup(arena place)
             return: Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && \(cast: (@char) name\storage) = '#'
+        # the sign \ alone, which joins the steps of a path
+        backslash:
+            return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0
     ---
     arena_name:
         @KernelArena: arena

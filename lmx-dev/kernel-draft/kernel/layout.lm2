@@ -622,13 +622,13 @@ layout:
     BuilderStep:
         @lmx: structure
         size_t: next
-    # the walk of Grammar: its arena and the bodies waiting for their roles
+    # the walk of Grammar: its arena and the bodies waiting for their roles, of items (0 CODE, 1 DATA) or of occurrences (2)
     GrammarStep:
         @lmx: list
         size_t: from
         size_t: past
         @lmx: into
-        int: data
+        int: kind
     GrammarWalk:
         @KernelArena: arena
         @GrammarStep: steps

@@ -1,9 +1,10 @@
 include: "<stddef.h>"
 
-# The pass of sys\fromLmx over the graph the parser read: the context's spellings, then value or tree. The builder of
-# the clean graph analyses the primitive types, arrays of primitives included (the author, 8 December): a Frame whose
-# head writes a system TYPE and whose body that TYPE admits becomes the record of its value under the declared name, and
-# every other named Structure is registered with its slot. The parser itself knows no TYPE.
+# The pass of sys\fromLmx over the graph the parser read: the context's spellings, the typed records of the literals,
+# then value or tree. The builder of the clean graph analyses the primitive types, arrays of primitives included (the
+# author, 8 December): a literal as written takes its record, a Frame whose head writes a system TYPE and whose body
+# that TYPE admits becomes the record of its value under the declared name, and every other named Structure is
+# registered with its slot. The parser itself knows no TYPE.
 Builder:
     arena_root:
         @KernelArena: arena
@@ -51,6 +52,8 @@ Builder:
                                 failed := 1
                             ---
                         ---
+                    if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\literal_spelling(arena)
+                        failed := Builder\arena_structure_slot\literal(arena at slot)
                     if: Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\structure(arena)
                         steps[count]\structure := (cast: (@lmx) \slot)
                         steps[count]\next := 0U
@@ -60,6 +63,24 @@ Builder:
                 failed := Builder\arena_structure\settle(arena at)
             Memory\address\free(steps)
             return: failed
+    ---
+    arena_structure_slot:
+        @KernelArena: arena
+        @lmx: structure
+        @@: slot
+        return: int
+        # a literal the parser left as written takes the record of its value, or stays where no TYPE holds it; 0 when done
+        literal:
+            @byte: made Literal\arena_literal\typed(arena, (cast: (@byte) \slot))
+            if: made = 0
+                return: 1
+            \slot := made
+            # the Array of a wide string is a field of its Structure
+            @lmx: type Records\value\type_of(made)
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                sys\changeParent((cast: (@lmx) made) structure)
+            return: 0
     ---
     arena_structure:
         @KernelArena: arena

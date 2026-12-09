@@ -798,6 +798,9 @@ Types:
         string_literal:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\string_literal
+        literal_spelling:
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            return: roots\literal_spelling
         signed_class:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\signed_class

@@ -67,6 +67,16 @@ PrinterCheck:
                 return: 22
             if: sys\fromLmx(PrinterCheck\arena_text\made(arena "r: (flag ? values[2:6]")) != 0
                 return: 21
+            # a literal no TYPE holds stays its spelling, unnamed: past ulonglong, not finite, past a char
+            @lmx: unheld sys\fromLmx(PrinterCheck\arena_text\made(arena "99999999999999999999 1e999 '\\x100' '\\u0436'\n"))
+            if: unheld = 0 || length(unheld) != 4U
+                return: 26
+            @@: places (cast: (@@) unheld\storage)
+            size_t: i 0U
+            while: i < length(unheld)
+                if: Records\value\type_of((cast: (@byte) places[i])) != Types\arena_to_ref_lmx\literal_spelling(arena) || Names\arena_slot\lookup(arena @places[i]) != 0
+                    return: 27
+                i := i + 1U
             return: from_lmx_resolves_no_name()
         # no name is resolved: heads and words that nothing declares build their Structures as written, and so do the same
         # lines after declarations of those words
@@ -403,6 +413,12 @@ PrinterCheck:
             @lmx: family fields\family
             if: type = Types\arena_to_ref_lmx\name(arena) || family = Types\arena_to_ref_lmx\absent_size(arena)
                 return: 1
+            if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                @@: x_held (cast: (@@) left)
+                @@: y_held (cast: (@@) right)
+                @lmx: x_spelled (cast: (@lmx) \x_held)
+                @lmx: y_spelled (cast: (@lmx) \y_held)
+                return: length(x_spelled) = length(y_spelled) && Memory\left_right_count\compare(x_spelled\storage, y_spelled\storage, length(x_spelled)) = 0
             if: family = Types\arena_to_ref_lmx\characters(arena)
                 @lmx: x (cast: (@lmx) left)
                 @lmx: y (cast: (@lmx) right)

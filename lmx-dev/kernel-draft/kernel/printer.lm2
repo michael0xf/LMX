@@ -531,10 +531,15 @@ Printer:
                 Printer\state_array\elements(state array)
                 return
             Printer\state_place_type\scalar(state value type)
-        # a literal of an expression, as its family and TYPE write it
+        # a literal of an expression, as its family and TYPE write it; a spelling as it is
         literal:
             @KernelArena: arena state\arena
             @lmx: type Records\value\type_of(value)
+            if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                @@: held (cast: (@@) value)
+                @lmx: characters (cast: (@lmx) \held)
+                Printer\state_bytes_count\write(state (cast: (@char) characters\storage) length(characters))
+                return
             @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
             @lmx: family fields\family
             if: family = Types\arena_to_ref_lmx\characters(arena)

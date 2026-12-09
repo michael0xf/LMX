@@ -38,6 +38,8 @@ layout:
         @lmx: quoted
         # the literal family of a string given to a pointer
         @lmx: string_literal
+        # the TYPE of a literal left as written: a pointer of its own to the characters of its spelling
+        @lmx: literal_spelling
         @lmx: signed_class
         @lmx: unsigned_class
         @lmx: logical_class

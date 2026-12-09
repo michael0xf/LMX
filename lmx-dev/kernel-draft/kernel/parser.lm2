@@ -391,21 +391,23 @@ Parser:
         const: @char: text
         size_t: count
         return: int
-        # one written word: a string, a character constant, a number, or the atom of a name or sign; a malformed literal
-        # stays the atom it was written as, for its semantic consumer
+        # one written word: a string, a literal as written, which the builder types, or the atom of a name or sign; a
+        # malformed literal stays the atom it was written as, for its semantic consumer
         word:
             if: count = 0U
                 return: 1
             @byte: literal 0
             int: series count > 2U && (text[0] = '\'' || text[0] = '=') && text[1] = text[0] && text[2] = text[0]
-            if: series != 0 || text[0] = '"' || (count > 1U && text[0] = 'L' && text[1] = '"')
+            if: series != 0 || text[0] = '"'
                 literal := Literal\arena_text_count\string(document\arena text count)
             else:
-                if: text[0] = '\'' || (count > 1U && text[0] = 'L' && text[1] = '\'')
-                    literal := Literal\arena_text_count\character(document\arena text count)
-                else:
-                    if: Text\value\is_decimal_digit(text[0])
-                        literal := Literal\arena_text_count\number(document\arena text count)
+                int: written Literal\text_count\literal(text count)
+                if: written < 0
+                    return: 1
+                if: written != 0
+                    literal := Literal\arena_bytes_count\literal(document\arena text count)
+                    if: literal = 0
+                        return: 1
                     ---
                 ---
             if: literal != 0

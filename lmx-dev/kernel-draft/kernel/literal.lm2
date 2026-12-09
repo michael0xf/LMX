@@ -1,158 +1,170 @@
 include: "<stddef.h>"
 include: "<stdint.h>"
 
-# The literals of a source as records of the graph: a number {decimal T}, {hex T} or {octal T} with T by its suffix and
-# magnitude, a character constant {quoted char} or {quoted wchar_t}, and the Array of a string (html/LMX_grammar.en.md#numbers, "1.3 Numbers"; html/LMX_grammar.en.md#c-strings, "1.4 Text and character values"; kernel 2.0,
-# kind 2: the type of a number in an expression tells how it is written). 0 where the word is no such literal.
+# The literals of a source (html/LMX_grammar.en.md#numbers, "1.3 Numbers"; html/LMX_grammar.en.md#c-strings, "1.4 Text
+# and character values"). The parser asks only how a word is written: a number, a character constant or a wide string
+# L"..." stays as written, a record of the TYPE of a literal spelling that holds the address of its characters; any other
+# string is its []char at once. The builder types a spelling: a number {decimal T}, {hex T} or {octal T} with T by its
+# suffix and magnitude (kernel 2.0, kind 2: the type of a number in an expression tells how it is written), a character
+# constant {quoted char} or {quoted wchar_t}, a wide string the Array of its wchar_t units. A value no TYPE holds keeps
+# its spelling, which compilation refuses where it is used. Every TYPE taken here stands in the canonical context from
+# its start.
 Literal:
-    arena_text_count:
-        @KernelArena: arena
+    text_count:
         const: @char: text
         size_t: count
-        return: @byte
-        # the value is the C99 value, T the first TYPE of the suffix and base that holds it
-        number:
-            if: count = 0U || Text\value\is_decimal_digit(text[0]) = 0
+        return: int
+        # 1 where a word is a number, a character constant or a wide string as written, 0 where it is none, -1 without
+        # memory
+        literal:
+            if: count = 0U
                 return: 0
+            if: Text\value\is_decimal_digit(text[0])
+                if: floating_form() != 0
+                    ldouble: value 0
+                    int: read Literal\text_count_value\floating(text count @value)
+                    if: read < 0
+                        return: -1
+                    return: read != 0
+                uint: radix 0U
+                ulonglong: whole 0
+                int: suffix 0
+                return: Literal\text_count_radix_value_suffix\integer(text count @radix @whole @suffix) != 0
+            if: text[0] = '\'' || (count > 1U && text[0] = 'L' && text[1] = '\'')
+                int: universal 0
+                return: Literal\text_count_universal\character(text count @universal) >= 0
+            if: count >= 3U && text[0] = 'L' && text[1] = '"' && text[count - 1U] = '"'
+                return: Literal\text_count_units\wide(text count 0) != -1
+            return: 0
+        # whether a number is written as a floating one, with a point or an exponent
+        floating_form:
             int: hex count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
             size_t: i 0U
             while: i < count
                 if: text[i] = '.' || (hex != 0 && (text[i] = 'p' || text[i] = 'P')) || (hex = 0 && (text[i] = 'e' || text[i] = 'E'))
-                    return: base\floating(hex)
+                    return: 1
                 i := i + 1U
-            return: base\integer(hex)
-        base:
-            int: hex
-            return: @byte
-            integer:
-                uint: radix 10U
-                size_t: i 0U
-                if: hex != 0
-                    radix := 16U
-                    i := 2U
+            return: 0
+    ---
+    text_count_value:
+        const: @char: text
+        size_t: count
+        @ldouble: value
+        return: int
+        # a floating number as written, read by its suffix: 1 where its value is finite, 2 where it is not, 0 where the
+        # word is none, -1 without memory
+        floating:
+            char: suffix text[count - 1U]
+            size_t: stop count
+            if: suffix = 'f' || suffix = 'F' || suffix = 'l' || suffix = 'L'
+                stop := count - 1U
+            # a hexadecimal fraction needs its binary exponent
+            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+                size_t: i 2U
+                while: i < stop && text[i] != 'p' && text[i] != 'P'
+                    i := i + 1U
+                if: i = stop
+                    return: 0
+                ---
+            @char: copy (cast: (@char) Memory\bytes\allocate(stop + 1U))
+            if: copy = 0
+                return: -1
+            Memory\destination_source_count\copy(copy text stop)
+            copy[stop] := 0
+            @char: end 0
+            ldouble: read 0
+            if: suffix = 'f' || suffix = 'F'
+                read := (cast: (ldouble) Memory\text_end_to_float\parse(copy @end))
+            else:
+                if: suffix = 'l' || suffix = 'L'
+                    read := Memory\text_end_to_ldouble\parse(copy @end)
                 else:
-                    if: count > 1U && text[0] = '0' && Text\value\is_decimal_digit(text[1])
-                        radix := 8U
-                    ---
-                ulonglong: value 0
-                size_t: digits 0U
-                while: i < count
-                    int: digit Literal\character_to_int\digit(text[i])
-                    if: digit < 0 || (cast: (ulonglong) digit) >= radix
-                        break
-                    if: value > ((cast: (ulonglong) -1) - (cast: (ulonglong) digit)) / radix
-                        return: 0
-                    value := value * radix + (cast: (ulonglong) digit)
-                    digits := digits + 1U
-                    i := i + 1U
-                if: digits = 0U
-                    return: 0
-                # the suffix: u, and l or ll of one case, in either order
-                int: unsigned_suffix 0
-                size_t: longs 0U
-                if: i < count && (text[i] = 'u' || text[i] = 'U')
-                    unsigned_suffix := 1
-                    i := i + 1U
-                if: i < count && (text[i] = 'l' || text[i] = 'L')
-                    longs := 1U
-                    if: i + 1U < count && text[i + 1U] = text[i]
-                        longs := 2U
-                    i := i + longs
-                if: unsigned_suffix = 0 && i < count && (text[i] = 'u' || text[i] = 'U')
-                    unsigned_suffix := 1
-                    i := i + 1U
-                if: i != count
-                    return: 0
-                @lmx: family Types\arena_to_ref_lmx\decimal(arena)
-                if: radix = 16U
-                    family := Types\arena_to_ref_lmx\hex(arena)
-                if: radix = 8U
-                    family := Types\arena_to_ref_lmx\octal(arena)
-                # a signed TYPE and its unsigned one at each rank; a decimal without u takes the signed ones only
-                []@char: candidates ["int" "uint" "long" "ulong" "longlong" "ulonglong"]
-                size_t: index 2U * longs
-                while: index < length(candidates)
-                    int: unsigned_type (index % 2U) != 0U
-                    if: (unsigned_suffix != 0 && unsigned_type != 0) || (unsigned_suffix = 0 && (unsigned_type = 0 || radix != 10U))
-                        @lmx: type Literal\arena_spelled\system(arena candidates[index])
-                        size_t: bytes Types\item\bytes(type)
-                        ulonglong: greatest (cast: (ulonglong) -1) >> (64U - 8U * bytes)
-                        if: unsigned_type = 0
-                            greatest := greatest >> 1U
-                        if: value <= greatest
-                            uint: narrow (cast: (uint) value)
-                            @: source @value
-                            if: bytes = sizeof(uint)
-                                source := @narrow
-                            return: Literal\arena_family_type_source\record(arena family type source)
-                        ---
-                    index := index + 1U
+                    read := (cast: (ldouble) Memory\text_end_to_double\parse(copy @end))
+                ---
+            # the whole spelling is read
+            int: whole end = copy + stop
+            Memory\address\free(copy)
+            if: whole = 0
                 return: 0
-            floating:
-                char: suffix text[count - 1U]
-                size_t: stop count
-                if: suffix = 'f' || suffix = 'F' || suffix = 'l' || suffix = 'L'
-                    stop := count - 1U
-                # a hexadecimal fraction needs its binary exponent
-                if: hex != 0
-                    size_t: i 2U
-                    while: i < stop && text[i] != 'p' && text[i] != 'P'
-                        i := i + 1U
-                    if: i = stop
-                        return: 0
-                    ---
-                @char: copy (cast: (@char) Memory\bytes\allocate(stop + 1U))
-                if: copy = 0
-                    return: 0
-                Memory\destination_source_count\copy(copy text stop)
-                copy[stop] := 0
-                @char: end 0
-                float: single 0
-                double: twice 0
-                ldouble: wide 0
-                ldouble: magnitude 0
-                @char: spelled "double"
-                @: source @twice
-                if: suffix = 'f' || suffix = 'F'
-                    single := Memory\text_end_to_float\parse(copy @end)
-                    magnitude := (cast: (ldouble) single)
-                    spelled := "float"
-                    source := @single
-                else:
-                    if: suffix = 'l' || suffix = 'L'
-                        wide := Memory\text_end_to_ldouble\parse(copy @end)
-                        magnitude := wide
-                        spelled := "ldouble"
-                        source := @wide
-                    else:
-                        twice := Memory\text_end_to_double\parse(copy @end)
-                        magnitude := (cast: (ldouble) twice)
-                    ---
-                @byte: result 0
-                # the whole spelling read, and a finite value
-                if: end = copy + stop && magnitude - magnitude = 0.0
-                    @lmx: family Types\arena_to_ref_lmx\decimal(arena)
-                    if: hex != 0
-                        family := Types\arena_to_ref_lmx\hex(arena)
-                    result := Literal\arena_family_type_source\record(arena, family, Literal\arena_spelled\system(arena spelled), source)
-                Memory\address\free(copy)
-                return: result
-        ---
-        # a constant of one character: 'x' or L'x'
+            \value := read
+            if: read - read != 0.0
+                return: 2
+            return: 1
+    ---
+    text_count_radix_value_suffix:
+        const: @char: text
+        size_t: count
+        @uint: radix
+        @ulonglong: value
+        @int: suffix
+        return: int
+        # an integer as written: its radix, its value and its suffix, 1 for a u and 2 for each l; 1 where a ulonglong holds
+        # the value, 2 where none does, 0 where the word is no integer
+        integer:
+            uint: base 10U
+            size_t: i 0U
+            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+                base := 16U
+                i := 2U
+            else:
+                if: count > 1U && text[0] = '0' && Text\value\is_decimal_digit(text[1])
+                    base := 8U
+                ---
+            ulonglong: read 0
+            int: past 0
+            size_t: digits 0U
+            while: i < count
+                int: digit Literal\character_to_int\digit(text[i])
+                if: digit < 0 || (cast: (ulonglong) digit) >= base
+                    break
+                if: read > ((cast: (ulonglong) -1) - (cast: (ulonglong) digit)) / base
+                    past := 1
+                read := read * base + (cast: (ulonglong) digit)
+                digits := digits + 1U
+                i := i + 1U
+            if: digits = 0U
+                return: 0
+            # the suffix: u, and l or ll of one case, in either order
+            int: unsigned_suffix 0
+            size_t: longs 0U
+            if: i < count && (text[i] = 'u' || text[i] = 'U')
+                unsigned_suffix := 1
+                i := i + 1U
+            if: i < count && (text[i] = 'l' || text[i] = 'L')
+                longs := 1U
+                if: i + 1U < count && text[i + 1U] = text[i]
+                    longs := 2U
+                i := i + longs
+            if: unsigned_suffix = 0 && i < count && (text[i] = 'u' || text[i] = 'U')
+                unsigned_suffix := 1
+                i := i + 1U
+            if: i != count
+                return: 0
+            \radix := base
+            \value := read
+            \suffix := unsigned_suffix + 2 * (cast: (int) longs)
+            return: 1 + past
+    ---
+    text_count_universal:
+        const: @char: text
+        size_t: count
+        @int: universal
+        return: long
+        # a character constant as written, 'x' or L'x': its code, -1 where the word is none; universal answers whether the
+        # code is a universal character name
         character:
-            int: wide_form count > 1U && text[0] = 'L'
             size_t: start 0U
-            if: wide_form != 0
+            if: count != 0U && text[0] = 'L'
                 start := 1U
             if: count < start + 3U || text[start] != '\'' || text[count - 1U] != '\''
-                return: 0
+                return: -1
             size_t: i start + 1U
-            int: universal 0
             long: code -1
+            \universal := 0
             if: text[i] = '\\'
-                code := Literal\text_end_index_universal\escape(text, count - 1U, @i, @universal)
+                code := Literal\text_end_index_universal\escape(text, count - 1U, @i, universal)
             else:
-                if: wide_form != 0
+                if: start != 0U
                     code := Literal\text_end_index\utf8(text, count - 1U, @i)
                 else:
                     if: text[i] != '\'' && text[i] != '\n' && text[i] != '\r'
@@ -160,22 +172,169 @@ Literal:
                     i := i + 1U
                 ---
             if: code < 0 || i != count - 1U
+                return: -1
+            return: code
+    ---
+    text_count_units:
+        const: @char: text
+        size_t: count
+        @wchar_t: units
+        return: long
+        # a wide string L"..." as written: the number of its wchar_t units, -1 where the word is none, -2 where a code is
+        # past a unit; units, where not 0, takes them, a code point past a 16-bit unit as a surrogate pair
+        wide:
+            size_t: made 0U
+            size_t: i 2U
+            int: past 0
+            while: i < count - 1U
+                int: universal 1
+                long: code -1
+                if: text[i] = '\\'
+                    universal := 0
+                    code := Literal\text_end_index_universal\escape(text, count - 1U, @i, @universal)
+                    if: code = -2
+                        continue
+                    ---
+                else:
+                    if: text[i] = '"' || text[i] = '\n' || text[i] = '\r'
+                        return: -1
+                    code := Literal\text_end_index\utf8(text, count - 1U, @i)
+                if: code < 0
+                    return: -1
+                if: sizeof(wchar_t) = 2U && code > 65535
+                    if: universal = 0
+                        past := 1
+                    else:
+                        if: units != 0
+                            units[made] := (cast: (wchar_t) (55296 + (code - 65536) / 1024))
+                            units[made + 1U] := (cast: (wchar_t) (56320 + (code - 65536) % 1024))
+                        made := made + 2U
+                        continue
+                    ---
+                if: units != 0
+                    units[made] := (cast: (wchar_t) code)
+                made := made + 1U
+            if: past != 0
+                return: -2
+            return: (cast: (long) made)
+    ---
+    arena_literal:
+        @KernelArena: arena
+        @byte: literal
+        return: @byte
+        # the record of a literal the parser left as written: the literal itself where no TYPE holds its value, 0 without
+        # memory
+        typed:
+            @@: held (cast: (@@) literal)
+            @lmx: characters (cast: (@lmx) \held)
+            const: @char: text (cast: (@char) characters\storage)
+            size_t: count length(characters)
+            if: Text\value\is_decimal_digit(text[0])
+                if: Literal\text_count\floating_form(text count) != 0
+                    return: Literal\arena_literal_text_count\floating(arena literal text count)
+                return: Literal\arena_literal_text_count\integer(arena literal text count)
+            if: text[count - 1U] = '\''
+                return: Literal\arena_literal_text_count\character(arena literal text count)
+            return: Literal\arena_literal_text_count\wide(arena literal text count)
+    ---
+    arena_literal_text_count:
+        @KernelArena: arena
+        @byte: literal
+        const: @char: text
+        size_t: count
+        return: @byte
+        # the value is the C99 value, T the first TYPE of the suffix and base that holds it
+        integer:
+            uint: radix 0U
+            ulonglong: value 0
+            int: suffix 0
+            if: Literal\text_count_radix_value_suffix\integer(text count @radix @value @suffix) != 1
+                return: literal
+            @lmx: family Types\arena_to_ref_lmx\decimal(arena)
+            if: radix = 16U
+                family := Types\arena_to_ref_lmx\hex(arena)
+            if: radix = 8U
+                family := Types\arena_to_ref_lmx\octal(arena)
+            # a signed TYPE and its unsigned one at each rank; a decimal without u takes the signed ones only
+            int: unsigned_suffix suffix % 2
+            []@char: candidates ["int" "uint" "long" "ulong" "longlong" "ulonglong"]
+            size_t: index 2U * (cast: (size_t) (suffix / 2))
+            while: index < length(candidates)
+                int: unsigned_type (index % 2U) != 0U
+                if: (unsigned_suffix != 0 && unsigned_type != 0) || (unsigned_suffix = 0 && (unsigned_type = 0 || radix != 10U))
+                    @lmx: type Literal\arena_spelled\system(arena candidates[index])
+                    size_t: bytes Types\item\bytes(type)
+                    ulonglong: greatest (cast: (ulonglong) -1) >> (64U - 8U * bytes)
+                    if: unsigned_type = 0
+                        greatest := greatest >> 1U
+                    if: value <= greatest
+                        uint: narrow (cast: (uint) value)
+                        @: source @value
+                        if: bytes = sizeof(uint)
+                            source := @narrow
+                        return: Literal\arena_family_type_source\record(arena family type source)
+                    ---
+                index := index + 1U
+            return: literal
+        floating:
+            ldouble: value 0
+            int: read Literal\text_count_value\floating(text count @value)
+            if: read < 0
                 return: 0
+            if: read != 1
+                return: literal
+            char: suffix text[count - 1U]
+            float: single 0
+            double: twice 0
+            @lmx: type Literal\arena_spelled\system(arena "double")
+            @: source @twice
+            if: suffix = 'f' || suffix = 'F'
+                single := (cast: (float) value)
+                type := Literal\arena_spelled\system(arena "float")
+                source := @single
+            else:
+                if: suffix = 'l' || suffix = 'L'
+                    type := Literal\arena_spelled\system(arena "ldouble")
+                    source := @value
+                else:
+                    twice := (cast: (double) value)
+                ---
+            @lmx: family Types\arena_to_ref_lmx\decimal(arena)
+            if: count > 1U && text[0] = '0' && (text[1] = 'x' || text[1] = 'X')
+                family := Types\arena_to_ref_lmx\hex(arena)
+            return: Literal\arena_family_type_source\record(arena family type source)
+        character:
+            int: universal 0
+            long: code Literal\text_count_universal\character(text count @universal)
             @lmx: family Types\arena_to_ref_lmx\quoted(arena)
-            if: wide_form = 0
+            if: text[0] != 'L'
                 # a universal name past ASCII is several bytes, no one character
                 if: (universal != 0 && code > 127) || code > 255
-                    return: 0
+                    return: literal
                 char: narrow (cast: (char) code)
                 return: Literal\arena_family_type_source\record(arena family Types\arena_to_ref_lmx\character(arena) @narrow)
             if: sizeof(wchar_t) = 2U && code > 65535
-                return: 0
+                return: literal
             wchar_t: unit (cast: (wchar_t) code)
             return: Literal\arena_family_type_source\record(arena, family, Literal\arena_spelled\system(arena "wchar_t"), @unit)
-        # the Array of a string word: an ordinary C99 string, a wide L"...", a raw series of quotes, or a block text
+        wide:
+            long: units Literal\text_count_units\wide(text count 0)
+            if: units < 0
+                return: literal
+            @lmx: array Records\arena_description_parent_count\create(arena, Literal\arena_to_ref_lmx\wide_characters(arena), 0, (cast: (size_t) units))
+            if: array = 0
+                return: 0
+            if: units != 0
+                Literal\text_count_units\wide(text count, (cast: (@wchar_t) array\storage))
+            return: (cast: (@byte) array)
+    ---
+    arena_text_count:
+        @KernelArena: arena
+        const: @char: text
+        size_t: count
+        return: @byte
+        # the Array of a string word that is no wide one: an ordinary C99 string, a raw series of quotes, or a block text
         string:
-            if: count >= 3U && text[0] = 'L' && text[1] = '"' && text[count - 1U] = '"'
-                return: wide()
             if: count < 2U
                 return: 0
             char: sign text[0]
@@ -274,49 +433,6 @@ Literal:
                 result := Literal\arena_bytes_count\text(arena buffer made)
             Memory\address\free(buffer)
             return: result
-        # L"...": units of wchar_t, a code point past a 16-bit unit as a surrogate pair
-        wide:
-            @wchar_t: units (cast: (@wchar_t) Memory\count_size\allocate(count sizeof(wchar_t)))
-            if: units = 0
-                return: 0
-            size_t: made 0U
-            size_t: i 2U
-            int: failed 0
-            while: i < count - 1U && failed = 0
-                int: universal 1
-                long: code -1
-                if: text[i] = '\\'
-                    universal := 0
-                    code := Literal\text_end_index_universal\escape(text, count - 1U, @i, @universal)
-                    if: code = -2
-                        continue
-                    ---
-                else:
-                    if: text[i] = '"' || text[i] = '\n' || text[i] = '\r'
-                        failed := 1
-                        continue
-                    code := Literal\text_end_index\utf8(text, count - 1U, @i)
-                if: code < 0 || (sizeof(wchar_t) = 2U && code > 65535 && universal = 0)
-                    failed := 1
-                    continue
-                if: sizeof(wchar_t) = 2U && code > 65535
-                    units[made] := (cast: (wchar_t) (55296 + (code - 65536) / 1024))
-                    units[made + 1U] := (cast: (wchar_t) (56320 + (code - 65536) % 1024))
-                    made := made + 2U
-                else:
-                    units[made] := (cast: (wchar_t) code)
-                    made := made + 1U
-                ---
-            @byte: result 0
-            if: failed = 0
-                @lmx: array Records\arena_description_parent_count\create(arena, Literal\arena_to_ref_lmx\wide_characters(arena), 0, made)
-                if: array != 0
-                    if: made != 0U
-                        Memory\destination_source_count\copy(array\storage units made * sizeof(wchar_t))
-                    result := (cast: (@byte) array)
-                ---
-            Memory\address\free(units)
-            return: result
     ---
     # the []char of count bytes: a string's characters, a comment's text
     arena_bytes_count:
@@ -331,6 +447,14 @@ Literal:
             if: count != 0U
                 Memory\destination_source_count\copy(made\storage bytes count)
             return: (cast: (@byte) made)
+        # a literal as written, which the builder types: a record of the TYPE of a literal spelling with the address of
+        # its characters
+        literal:
+            @byte: characters text()
+            if: characters = 0
+                return: 0
+            @: address characters
+            return: Records\arena_description_source\write(arena Types\arena_to_ref_lmx\literal_spelling(arena) @address)
     ---
     arena_family_type_source:
         @KernelArena: arena
@@ -360,8 +484,8 @@ Literal:
             @KernelTypeFields: character_fields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
             return: Types\arena_element_axes\intern(arena, Literal\arena_spelled\system(arena "wchar_t"), (cast: (@lmx) \character_fields\axes))
     ---
-    # every TYPE a literal takes, made with the canonical context: a parse in a Thread of its own finds each one and
-    # writes nothing shared
+    # every TYPE of a literal, made with the canonical context and found from then on, so that neither the parser nor a
+    # builder in a Thread writes anything shared; the TYPE of a literal spelling is a pointer of its own
     arena_to_int:
         @KernelArena: arena
         return: int
@@ -372,7 +496,9 @@ Literal:
             @lmx: hex Types\arena_to_ref_lmx\hex(arena)
             @lmx: octal Types\arena_to_ref_lmx\octal(arena)
             @lmx: quoted Types\arena_to_ref_lmx\quoted(arena)
-            int: missing 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            roots\literal_spelling := Types\arena_item\pointer(arena, Types\arena_bytes_alignment\primary(arena, 0U, 1U))
+            int: missing roots\literal_spelling = 0
             size_t: i 0U
             while: i < length(integers)
                 @lmx: whole Literal\arena_spelled\system(arena integers[i])

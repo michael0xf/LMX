@@ -508,11 +508,17 @@ GraphDump:
                     word\add("\\")
                 character\add((cast: (char) code))
         ---
-        # a literal as it is written: decimal, hexadecimal and octal with their suffixes, quoted characters, strings
+        # a literal as it is written: decimal, hexadecimal and octal with their suffixes, quoted characters, strings, and a
+        # spelling the builder left
         literal:
             @byte: literal
             add:
                 @lmx: type Records\value\type_of(literal)
+                if: type = Types\arena_to_ref_lmx\literal_spelling(arena)
+                    @@: held (cast: (@@) literal)
+                    @lmx: characters (cast: (@lmx) \held)
+                    bytes_count\add((cast: (@char) characters\storage) length(characters))
+                    return
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 @lmx: family type_fields\family
                 if: family = Types\arena_to_ref_lmx\characters(arena)

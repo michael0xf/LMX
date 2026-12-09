@@ -143,7 +143,7 @@ These records changed to trees, but the reason is a parser rule or an author's d
 
 - 474 = 456, 475 = 456, 476 = 464, 477 = 460, 478 = 461, 479 = 458, 480 = 467: the same sources. The former P0 refuses them as their twins (D036). They never refused in the manifest (added as trees), so they are not in the moved list (Opus, 8 Dec).
 
-## Rows of 8 Dec: four compile-time refusals and one stage-3 rule
+## Rows of 8 Dec: compile-time refusals, a stage-3 rule and gaps against the rules
 
 | row | kind | minimal source | source | status |
 | --- | --- | --- | --- | --- |
@@ -152,6 +152,8 @@ These records changed to trees, but the reason is a parser rule or an author's d
 | S3 | compile-time refusal: the literal fits no TYPE | `99999999999999999999`, `1e999`, `'\x100'` where a method that `sys\compile` compiles uses them | the builder keeps a literal that no TYPE holds as its spelling, a leaf of the TYPE of a literal spelling (Opus, 8 Dec; `lmx-dev/kernel-draft/kernel/literal.lm2`) | no record yet; stage 3 writes the test; the parser and the graph keep the leaf |
 | S4 | compile-time refusal, a translator gap: a negative number as a pointer's address | `@int: p -1` | decision 7 (`design/stage-2-parser/PORT.md`): an address is non-negative; the builder keeps the tree, while the bootstrap translator takes it (Opus, 8 Dec) | stage 3 writes the test |
 | S5 | compile-time refusal, a translator gap: an inexact floating literal into an integer TYPE | `int: x 5.5` | R137, the integer contract: an inexact result is refused; the builder keeps the tree, while the bootstrap translator takes it | stage 3 writes the test |
+| S6 | translator gap: a string pointer held in place | `@char: s "abc"`, `[]@char: n ["ab" "c"]` | decision 2 (`design/stage-2-parser/PORT.md`, "Общее правило записи"): a string is an ordinary `[3]char` Array with one NUL past it, and the record is a plain `@char` holding the address of its first character; the bootstrap's graph still holds the pointer under a «string of n» description (`lmx-dev/bootstrap/arrays.py`, `string_record_type`) | stage 3 follows the builder |
+| S7 | builder gap: a group as the whole Array initializer | `[]int: a (1 2)` | `docs/spec/ARRAY_STORAGE.en.md` 4.3, rule 2: "At rank one, open the initializer's anonymous Structures into one stream in source order"; 4.2: "No square-versus-round flags control unwrapping". The bootstrap admits the group as it admits `[1 2]`, which is right; the builder admits a record only for `[...]` and keeps the tree (`lmx-dev/kernel-draft/kernel/builder.lm2`, `record`) | the builder is to be fixed; stage 3 follows 4.3 |
 
 ## Open
 

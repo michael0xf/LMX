@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 214, partial 37, not covered 29, not a parser rule 8.
+Totals over 288 rule rows: covered 223, partial 38, not covered 19, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -184,7 +184,7 @@ Totals over 288 rule rows: covered 214, partial 37, not covered 29, not a parser
 | 2.5.17 | 2.5 | After ) or ] a square is a free [, with or without a space: m[i][j] and f(a)[i]. | 7, 8, 9 | closed-square glue | covered |
 | 2.5.18 | 2.5 | Whether such a square indexes the item before it is decided by the translator. | - | - | not a parser rule |
 | 2.6.1 | 2.6 | A structural boundary determines where a body ends; a decrease to an established level is sufficient in DATA and CODE. | 1 | - | covered |
-| 2.6.2 | 2.6 | The parser retains written end and return forms as fields. | - | - | not covered |
+| 2.6.2 | 2.6 | The parser retains written end and return forms as fields. | 13 | 13 (which 0 and 3: end and return as ordinary fields) | covered |
 | 2.6.3 | 2.6 | Table: ; with an open short form completes that short form. | 10 | 10 (; completes the open short form) | covered |
 | 2.6.4 | 2.6 | Table: a matching ) or ] completes its bounded region. | 6, 8 | - | covered |
 | 2.6.5 | 2.6 | Table: a decrease to an established source level completes the intervening vertical blocks. | 1 | - | covered |
@@ -208,35 +208,35 @@ Totals over 288 rule rows: covered 214, partial 37, not covered 29, not a parser
 | 2.6.1.14 | 2.6.1 | The final fence at level 0 completes match as a whole. | 1 | - | covered |
 | 2.6.1.15 | 2.6.1 | An anonymous section ends at the applicable lower level, another marker, a bounded delimiter, a blank line or EOF. | 1, 6, 9 | - | covered |
 | 2.6.1.16 | 2.6.1 | A blank line closes blocks to the document root without opening a new anonymous sibling. | 9 | template 4 | covered |
-| 2.6.2.1 | 2.6.2 | In end: head, the parser retains an ordinary Frame at the level of that line. | - | - | not covered |
+| 2.6.2.1 | 2.6.2 | In end: head, the parser retains an ordinary Frame at the level of that line. | 13 | 13 (which 3: end: head as an ordinary Frame at its line) | covered |
 | 2.6.2.2 | 2.6.2 | The handler matches head against the target Frame's complete written head. | - | - | not a parser rule |
 | 2.6.2.3 | 2.6.2 | Example: the head of dataset: harvest is dataset, and the head of []: matrix is []. | 10 | - | not covered (the head []) |
 | 2.6.2.4 | 2.6.2 | An exact identifier is matched by its full spelling, including backticks. | 4 | exact heads; dump with backticks | covered (the matching itself is semantic) |
-| 2.6.2.5 | 2.6.2 | Example: D with Point, end: Point and int: y 2 keeps every field's original parent. | - | - | not covered |
-| 2.6.2.6 | 2.6.2 | The nesting is also valid without the end field; in stored data, end can simply name a field. | - | - | not covered |
-| 2.6.2.7 | 2.6.2 | Name :: description remains an ordinary expression with the :: token. | - | - | not covered |
+| 2.6.2.5 | 2.6.2 | Example: D with Point, end: Point and int: y 2 keeps every field's original parent. | 13 | 13 (which 0: D with Point, end and int) | covered |
+| 2.6.2.6 | 2.6.2 | The nesting is also valid without the end field; in stored data, end can simply name a field. | 13 | 13 (which 0: with and without end) | covered |
+| 2.6.2.7 | 2.6.2 | Name :: description remains an ordinary expression with the :: token. | - | - | not covered (open: whether :: is a sign, so a vertical line holding it is a Structure) |
 | 2.6.2.8 | 2.6.2 | The parser requires the matching ) or ] to complete a round or square form. | 6, 8 | - | covered |
 | 2.6.2.9 | 2.6.2 | In Mix, the marks {end: value} and {end} close markup ranges under the Mix rules. | 9 | {end: blue} in template 3 | partial ({end} is not generated) |
-| 2.6.3.1 | 2.6.3 | return in DATA describes a method's result; in CODE it returns from the method. | - | - | not covered |
-| 2.6.3.2 | 2.6.3 | Example: SquareData with return: int and square: return: x * x. | - | - | not covered |
-| 2.6.3.3 | 2.6.3 | A return after a call, if or else at the same body level executes in the method containing them. | - | - | not covered |
-| 2.6.3.4 | 2.6.3 | until: condition remains at its written level. | - | - | not covered |
+| 2.6.3.1 | 2.6.3 | return in DATA describes a method's result; in CODE it returns from the method. | 13 | 13 (which 1: return as an ordinary field) | partial (the parser part; the method meaning is semantic) |
+| 2.6.3.2 | 2.6.3 | Example: SquareData with return: int and square: return: x * x. | 13 | 13 (which 1: SquareData with return and square) | covered |
+| 2.6.3.3 | 2.6.3 | A return after a call, if or else at the same body level executes in the method containing them. | - | - | not covered (execution after a call: a semantic rule, to classify) |
+| 2.6.3.4 | 2.6.3 | until: condition remains at its written level. | 13 | 13 (which 2: until at its written level) | covered |
 | 2.6.3.5 | 2.6.3 | Completion by indentation, a fence, a blank line or EOF only bounds the body and supplies no return value. | 1, 9 | - | covered |
 | 2.6.4.1 | 2.6.4 | A blank physical line closes all open blocks to the document root and resets the level to 0. | 9 | template 4 | covered |
-| 2.6.4.2 | 2.6.4 | For block completion a blank line is equivalent to a --- fence at level 0. | 9, 1 | - | not covered (the equivalence is not tested) |
+| 2.6.4.2 | 2.6.4 | For block completion a blank line is equivalent to a --- fence at level 0. | 13 | 13 (which 4: a blank line as a fence at level 0) | covered |
 | 2.6.4.3 | 2.6.4 | A physical line is blank when nothing, or only spaces and tabs, occurs between one line ending and the next. | 9 | blank kinds 0-3 | covered |
 | 2.6.4.4 | 2.6.4 | Example: Root, Child, Leaf, a blank line, then Next: Root and Next are separate root fields. | 9 | template 4 | covered |
-| 2.6.4.5 | 2.6.4 | A separate, unindented --- line can replace the blank line with the same boundary. | 1 | - | not covered |
+| 2.6.4.5 | 2.6.4 | A separate, unindented --- line can replace the blank line with the same boundary. | 13 | 13 (which 4: an unindented --- line) | covered |
 | 2.6.4.6 | 2.6.4 | A blank line adds no graph field. | 9 | template 4 | covered |
-| 2.6.4.7 | 2.6.4 | Leading and repeated blank lines leave the level at 0. | 9 | - | not covered |
+| 2.6.4.7 | 2.6.4 | Leading and repeated blank lines leave the level at 0. | 13 | 13 (which 5: leading and repeated blank lines) | covered |
 | 2.6.4.8 | 2.6.4 | A later line with the old indentation is read relative to the new root. | 9 | template 4, variant 0 | covered |
 | 2.6.4.9 | 2.6.4 | A single newline between two nonempty lines, or a single final newline, does not form a blank line. | base | every source | covered |
 | 2.6.4.10 | 2.6.4 | A line containing #, level dots or other text is not blank. | 2, 1 | comment-only lines, markers | partial (not tested as a dedicated case) |
 | 2.6.4.11 | 2.6.4 | Inside an exact identifier, raw text or a raw comment, blank lines remain contents. | 9, 14 | raw comment; block text with empty lines | partial (no blank line inside an exact identifier) |
 | 2.6.4.12 | 2.6.4 | The string literal "" is contents: one field with empty text. | 4 | count 0 | covered |
 | 2.6.4.13 | 2.6.4 | An unmatched bracket pair at a block boundary is an error. | 8 | 8 (which 16: an unmatched pair at a blank-line boundary) | covered (refusal) |
-| 2.6.4.14 | 2.6.4 | Inside Mix, a blank line closes blocks to the local Mix root; the outer wrapper still needs its }. | 9 | - | not covered |
-| 2.6.4.15 | 2.6.4 | Pending markup is attached to the current document before the reset. | 9 | - | not covered |
+| 2.6.4.14 | 2.6.4 | Inside Mix, a blank line closes blocks to the local Mix root; the outer wrapper still needs its }. | 9 | - | not covered (the Mix blank-line rule is not generated) |
+| 2.6.4.15 | 2.6.4 | Pending markup is attached to the current document before the reset. | 9 | - | not covered (pending Mix markup before a blank line is not generated) |
 | 2.7.1 | 2.7 | # followed by a space, a tab or the line end starts a comment through the physical line end. | 2 | # then space | partial (tab and line end after # are not generated) |
 | 2.7.2 | 2.7 | The preceding source is parsed normally; comments remain in the retained graph for source printing. | 2 | printer check | covered |
 | 2.7.3 | 2.7 | Example: print: count # current count. | 2 | trailing comments | covered |

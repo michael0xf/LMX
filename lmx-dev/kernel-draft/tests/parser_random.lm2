@@ -7,7 +7,7 @@ include: "<stddef.h>"
 # Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
 # The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
 # A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
-# One family per source: source i has the family 1 + i mod 12 (the families numbered in the comments below) and the base
+# One family per source: source i has the family 1 + i mod 13 (the families numbered in the comments below) and the base
 # constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
 ParserRandomCheck:
     return: int
@@ -148,8 +148,8 @@ ParserRandomCheck:
             st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
-            # one slot for each family 0..12: the families are numbered 1..12 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(13U, sizeof(size_t)))
+            # one slot for each family 0..13: the families are numbered 1..13 and the other-family gate reads every slot
+            family_used := (cast: (@size_t) Memory\count_size\allocate(14U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -705,6 +705,57 @@ ParserRandomCheck:
                         text_str\add("str := \"a\" \"b\"\n")
                         dump_str\add("structure fields=1\n  structure fields=4\n    atom \"str\"\n    atom \":=\"\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n")
         ---
+        trailer_forms:
+            size_t: which
+            run:
+                family_mark\add(13U)
+                # 2.6.2: the parser retains written end and return forms as ordinary Frames at the level of their line (end: head included)
+                # 2.6.3: return and until remain at their written level; 2.6.4: a blank line or an unindented --- line closes to the root
+                size_t: pos pick\value(2U)
+                if: which = 0U
+                    if: pos = 0U
+                        text_str\add("D:\n    Point:\n        Inner:\n            int: x 4\n    end: Point\n    int: y 2\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=3\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"Inner\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n    frame head=\"end\" body=structure fields=1\n      atom \"Point\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("D:\n    Point:\n        Inner:\n            int: x 4\n    int: y 2\n")
+                        dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=2\n    frame head=\"Point\" body=structure fields=1\n      frame head=\"Inner\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"x\"\n          atom \"4\"\n    frame head=\"int\" body=structure fields=2\n      atom \"y\"\n      atom \"2\"\n")
+                if: which = 1U
+                    if: pos = 0U
+                        text_str\add("SquareData:\n    int: x\n    return: int\n    square:\n        return: x * x\n")
+                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=3\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        atom \"x\"\n        atom \"*\"\n        atom \"x\"\n")
+                    if: pos = 1U
+                        text_str\add("SquareData:\n    int: x\n    square:\n        return: x * x\n")
+                        dump_str\add("structure fields=1\n  frame head=\"SquareData\" body=structure fields=2\n    frame head=\"int\" body=structure fields=1\n      atom \"x\"\n    frame head=\"square\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        atom \"x\"\n        atom \"*\"\n        atom \"x\"\n")
+                if: which = 2U
+                    if: pos = 0U
+                        text_str\add("loop:\n    step: 1\nuntil: done\n")
+                        dump_str\add("structure fields=2\n  frame head=\"loop\" body=structure fields=1\n    frame head=\"step\" body=structure fields=1\n      atom \"1\"\n  frame head=\"until\" body=structure fields=1\n    atom \"done\"\n")
+                    if: pos = 1U
+                        text_str\add("loop:\n    step: 1\n    until: done\n")
+                        dump_str\add("structure fields=1\n  frame head=\"loop\" body=structure fields=2\n    frame head=\"step\" body=structure fields=1\n      atom \"1\"\n    frame head=\"until\" body=structure fields=1\n      atom \"done\"\n")
+                if: which = 3U
+                    if: pos = 0U
+                        text_str\add("end: x\n")
+                        dump_str\add("structure fields=1\n  frame head=\"end\" body=structure fields=1\n    atom \"x\"\n")
+                    if: pos = 1U
+                        text_str\add("end\nreturn\n")
+                        dump_str\add("structure fields=2\n  atom \"end\"\n  atom \"return\"\n")
+                # 2.6.4.2 and 2.6.4.5: a blank line is equivalent to a --- fence at level 0, and the unindented fence has the same boundary
+                if: which = 4U
+                    if: pos = 0U
+                        text_str\add("Root:\n    Child:\n        Leaf:\n            int: value 1\n\nNext:\n    int: value 2\n")
+                    if: pos = 1U
+                        text_str\add("Root:\n    Child:\n        Leaf:\n            int: value 1\n---\nNext:\n    int: value 2\n")
+                    dump_str\add("structure fields=2\n  frame head=\"Root\" body=structure fields=1\n    frame head=\"Child\" body=structure fields=1\n      frame head=\"Leaf\" body=structure fields=1\n        frame head=\"int\" body=structure fields=2\n          atom \"value\"\n          atom \"1\"\n  frame head=\"Next\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"value\"\n      atom \"2\"\n")
+                # 2.6.4.7: leading and repeated blank lines add no field and leave the level at 0
+                if: which = 5U
+                    if: pos = 0U
+                        text_str\add("\n\nvalues: 1\n")
+                        dump_str\add("structure fields=1\n  frame head=\"values\" body=structure fields=1\n    atom \"1\"\n")
+                    if: pos = 1U
+                        text_str\add("a\n\n\nb\n")
+                        dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+        ---
         sign_atom:
             run:
                 # 1.2: a sign is an atom of its own; the signs here are those of the grammar except : . \ , ; ( ) [ ] { } # and the quotes
@@ -742,7 +793,7 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
-            current_family := 1U + case_index % 12U
+            current_family := 1U + case_index % 13U
             expect_refused := 0U
             after_group := 0U
             wrapped := 0U
@@ -756,7 +807,7 @@ ParserRandomCheck:
             depth_next := 0U
             prev_word := 0U
             size_t: fam_clear 0U
-            while: fam_clear < 13U
+            while: fam_clear < 14U
                 family_used[fam_clear] := 0U
                 fam_clear := fam_clear + 1U
             popped := 0U
@@ -773,6 +824,9 @@ ParserRandomCheck:
                 return: text_used
             if: current_family = 12U
                 segment_forms\run(pick\value(12U))
+                return: text_used
+            if: current_family = 13U
+                trailer_forms\run(pick\value(6U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))
@@ -2186,7 +2240,7 @@ ParserRandomCheck:
             run:
                 # one family per source: a construct of another family in it is a generator fault
                 size_t: other 1U
-                while: other < 13U
+                while: other < 14U
                     if: other != current_family && family_used[other] != 0U
                         report\run(7U, "a construct of another family is in the source", "", 0)
                         return
@@ -2383,7 +2437,7 @@ ParserRandomCheck:
                 size_t: kind 0U
                 while: kind < 10U
                     size_t: fam 1U
-                    while: fam < 13U
+                    while: fam < 14U
                         size_t: count_hit family_hits[kind * 16U + fam]
                         if: count_hit != 0U
                             @char: kind_text digits\make(kind)

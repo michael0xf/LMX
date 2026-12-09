@@ -27,8 +27,6 @@ import sys
 
 # records left out, each with its reason: the owner of its defect, or the question waiting for the author
 AWAITING: dict[int, str] = {
-    819: "square_head_colon_index (items[index]: 0): the parser drops the square body of a glued square in a statement head (grammar 2.2, 2.5); pending, Sonnet fixes it after the receivers rebase (Opus, 9 Dec)",
-    820: "square_head_path_colon_index (stack\\items[i]: x): the same defect after a path; pending, Sonnet fixes it after the receivers rebase (Opus, 9 Dec)",
     816: "quoted_head_square ('s'[1]): 1.4.2 says a closing ordinary quote is followed by a field boundary, while common_composed_head glues the squares to a head as @ is; the port refuses it (diagnostic 18, 1:4). The author decides."
 }
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",

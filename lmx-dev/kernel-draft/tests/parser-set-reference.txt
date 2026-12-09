@@ -6600,3 +6600,13 @@ tests/parser/current/quoted_head_call_field.lmxstructure fields=1
 tests/parser/current/quoted_head_vertical.lmxstructure fields=1
   frame head="'s'" body=structure fields=1
     atom "v"
+== 819 48 84 0 0 0 0 0 0
+tests/parser/current/square_head_colon_index.lmxstructure fields=1
+  frame head="items[index]" body=structure fields=1
+    atom "0"
+== 820 53 106 0 0 0 0 0 0
+tests/parser/current/square_head_path_colon_index.lmxstructure fields=3
+  atom "stack"
+  atom "\"
+  frame head="items[i]" body=structure fields=1
+    atom "x"

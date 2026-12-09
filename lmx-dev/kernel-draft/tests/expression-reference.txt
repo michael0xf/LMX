@@ -1639,3 +1639,61 @@ list code
   (post inc a)
   (post inc a)
   b
+== path_operation_doc 252 65
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("+")
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    return: int
+    run:
+        return: 200 Percent\addPercent 5 * 2
+list code
+  return:
+list frame return
+  (addPercent 200 (* 5 2))
+== path_operation_prefix 136 24
+Prefixed:
+    int: depth
+    @int: right
+    neg:
+        return: 0
+probe:
+    int: x 1
+    return: int
+    run:
+        Prefixed\neg x
+list code
+  (pre neg x)
+== path_operation_suffix 135 25
+Suffixed:
+    @int: left
+    int: depth
+    inc:
+        return: 0
+probe:
+    int: x 1
+    return: int
+    run:
+        x Suffixed\inc
+list code
+  (post inc x)
+== path_operation_deep 190 29
+Outer:
+    Inner:
+        @int: left
+        int: depth
+        @int: right
+        plus:
+            return: 0
+probe:
+    int: x 1
+    return: int
+    run:
+        x Outer\Inner\plus 2 * 3
+list code
+  (plus x (* 2 3))

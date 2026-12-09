@@ -682,6 +682,7 @@ layout:
         size_t: first
         size_t: row
         int: member
+        size_t: path_first
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
     BindingResult:
@@ -697,8 +698,9 @@ layout:
         int: class
     # a field of a list the walk read: its slot, its class as an argument of an operation, and what stands before the next field once
     # it was read; each an Operand class, or Binding fields skipped, which no field of an expression is, or depth, the modifier of
-    # the operation after it. They differ for the Frame that is called as a member of a path, which is the member the step selects
-    # and leaves nothing where it gives no value
+    # the operation after it, or qualifier, a word or a step of a path that names an operation, which only qualifies the word that does.
+    # The classes differ for the Frame that is called as a member of a path, which is the member the step selects and leaves nothing
+    # where it gives no value
     BindingField:
         @@: slot
         int: class

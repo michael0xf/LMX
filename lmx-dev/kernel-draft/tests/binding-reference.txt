@@ -931,6 +931,33 @@ probe:
 declaration int: depth -> variable input 0 0
 declaration int: right -> variable input 0 1
 name neg -> operator 0 3
+== operator_path 158 60 0
+Percent:
+    int: left
+    int: depth
+    int: right
+    addPercent:
+        return: 1
+probe:
+    return: int
+    run:
+        return: 1 Percent\addPercent 2
+name Percent -> structure 0
+name addPercent -> operator 0 3
+== operator_path_goes_on 155 92 0
+Percent:
+    int: left
+    int: depth
+    int: right
+    addPercent:
+        int: n 1
+probe:
+    return: int
+    run:
+        return: Percent\addPercent\n
+name Percent -> structure 0
+name addPercent -> structure 0 3
+name n -> variable field 0 3 0
 == operator_no_depth 114 116 0
 probe:
     int: left

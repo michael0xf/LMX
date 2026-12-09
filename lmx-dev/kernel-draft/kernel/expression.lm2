@@ -154,11 +154,11 @@ Expression:
         @ExpressionWalk: walk
         size_t: from
         return: size_t
-        # the number of the first field of the list being grouped, from there on, that is neither skipped nor a depth modifier, which
-        # belongs to the operation after it: the length of the list where there is none
+        # the number of the first field of the list being grouped, from there on, that is neither skipped, nor a word or a step that only
+        # qualifies an operation, nor a depth modifier, which belongs to the operation after it: the length of the list where there is none
         next:
             size_t: i from
-            while: i < walk\row\count && (walk\fields[i]\class = Binding\fields\skipped || walk\fields[i]\class = Binding\fields\depth)
+            while: i < walk\row\count && (walk\fields[i]\class = Binding\fields\skipped || walk\fields[i]\class = Binding\fields\depth || walk\fields[i]\class = Binding\fields\qualifier)
                 i := i + 1U
             return: i
     ---
@@ -353,7 +353,7 @@ Expression:
                 int: class walk\fields[at]\class
                 if: class = Binding\fields\depth
                     walk\depth := walk\fields[at]\slot
-                if: class != Binding\fields\skipped && class != Binding\fields\depth
+                if: class != Binding\fields\skipped && class != Binding\fields\depth && class != Binding\fields\qualifier
                     int: outcome 0
                     if: class = Operand\class\operation
                         outcome := operation()

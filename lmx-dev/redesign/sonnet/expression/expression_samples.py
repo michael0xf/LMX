@@ -150,6 +150,25 @@ WORDS = {
 }
 CASES.update(WORDS)
 
+# an operation may be written as a path (grammar 3.6): the word that ends the path names the Structure whose DATA has the template,
+# and the words before it only qualify it, so that they are no operands of the expression
+PATHS = {
+    "path_operation_doc": ("Percent:\n    @int: left\n    int: depth\n    @int: right\n    const: int: PRIORITY sys\\priority(\"+\")\n"
+                           "    return: int\n    addPercent:\n        return: \\left + \\left * \\right / 100\n"
+                           "probe:\n    return: int\n    run:\n        return: 200 Percent\\addPercent 5 * 2\n",
+                           "list code\n  return:\nlist frame return\n  (addPercent 200 (* 5 2))\n"),
+    "path_operation_prefix": ("Prefixed:\n    int: depth\n    @int: right\n    neg:\n        return: 0\n"
+                              "probe:\n    int: x 1\n    return: int\n    run:\n        Prefixed\\neg x\n",
+                              "list code\n  (pre neg x)\n"),
+    "path_operation_suffix": ("Suffixed:\n    @int: left\n    int: depth\n    inc:\n        return: 0\n"
+                              "probe:\n    int: x 1\n    return: int\n    run:\n        x Suffixed\\inc\n",
+                              "list code\n  (post inc x)\n"),
+    "path_operation_deep": ("Outer:\n    Inner:\n        @int: left\n        int: depth\n        @int: right\n        plus:\n            return: 0\n"
+                            "probe:\n    int: x 1\n    return: int\n    run:\n        x Outer\\Inner\\plus 2 * 3\n",
+                            "list code\n  (plus x (* 2 3))\n"),
+}
+CASES.update(PATHS)
+
 def main(argv: list[str]) -> None:
     parts = []
     for name, (text, expected) in CASES.items():

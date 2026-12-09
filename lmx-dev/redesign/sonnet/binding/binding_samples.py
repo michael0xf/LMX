@@ -985,6 +985,36 @@ name plus -> operator 0 4
 declaration int: right -> variable input 0 1
 name neg -> operator 0 3
 """),
+    # an operation may be written as a path: the word that ends it names the Structure whose DATA has the template, the steps
+    # before it only name where it is (grammar 3.6, Percent\\addPercent)
+    "operator_path": ("""Percent:
+    int: left
+    int: depth
+    int: right
+    addPercent:
+        return: 1
+probe:
+    return: int
+    run:
+        return: 1 Percent\\addPercent 2
+""", """name Percent -> structure 0
+name addPercent -> operator 0 3
+"""),
+    # a path that goes on after a word of this kind does not end there
+    "operator_path_goes_on": ("""Percent:
+    int: left
+    int: depth
+    int: right
+    addPercent:
+        int: n 1
+probe:
+    return: int
+    run:
+        return: Percent\\addPercent\\n
+""", """name Percent -> structure 0
+name addPercent -> structure 0 3
+name n -> variable field 0 3 0
+"""),
     "operator_no_depth": ("""probe:
     int: left
     int: right

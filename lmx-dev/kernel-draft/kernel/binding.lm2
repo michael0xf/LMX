@@ -82,6 +82,7 @@ Binding:
     fields:
         int: skipped 4
         int: depth 5
+        int: qualifier 6
     ---
     int_to_char:
         int: code
@@ -344,6 +345,7 @@ Binding:
             frame\before_slot := 0
             frame\before_container := 0
             frame\pathats := 0
+            frame\path_first := 0U
             return: 0
     ---
     walk_row_to_int:
@@ -490,6 +492,9 @@ Binding:
                 Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \slot) Binding\classes\plain 0 Binding\openings\depth)
                 return: 0
             top\count := top\count + 1U
+            # a field that is no atom, a word or a sign, ends the path that a word began
+            if: kind != Printer\field\atom
+                top\path_first := 0U
             if: top\class = Binding\classes\typed && top\count = 1U
                 walk\typing := 1
             # the first argument of a TYPE is the NAME it declares: any field that is no word is refused by the receiver (B6)
@@ -519,6 +524,7 @@ Binding:
             top\before_slot := 0
             top\before_container := 0
             top\pathats := 0
+            top\path_first := 0U
             return: 0
         # nothing stands before the next field: what was read gives no value
         absent:
@@ -555,11 +561,13 @@ Binding:
                 else:
                     top\before_slot := 0
                     top\pathats := 0
+                    top\path_first := 0U
                 top\prev := Operand\class\operation
                 return: 0
             top\prev := Operand\class\operation
             top\before_slot := 0
             top\pathats := 0
+            top\path_first := 0U
             return: 0
         # a word that stands in an expression: the NAME a TYPE declares, the label of an actual, the name an alias declares, or a
         # reference bound to what it denotes
@@ -588,6 +596,10 @@ Binding:
                 return: value()
             if: aliases != 0
                 return: aliased()
+            # a path begins at a word that a \ follows: the number of its field, and one, is kept for the word that ends the path
+            top\path_first := 0U
+            if: steps != 0
+                top\path_first := top\next
             int: mode 4
             if: steps != 0
                 mode := 0
@@ -616,6 +628,10 @@ Binding:
                 return: outcome
             top\step := 0
             top\prev := Operand\class\value
+            # the word that ends a path and names an operation is that operation, which the words before it only qualify
+            if: outcome = 0 && walk\kind = Binding\denotes\operator
+                top\prev := Operand\class\operation
+                qualified()
             if: outcome = 0
                 top\before_kind := walk\kind
                 top\before_slot := walk\slot
@@ -685,6 +701,9 @@ Binding:
                 return: 2
             Binding\walk_slot_to_int\found(walk walk\slot)
             int: noun Binding\nouns\name
+            # the word that ends a path names an operation where the Structure it names declares the template of one in its DATA
+            if: called = 0 && written = 0 && top\path_first != 0U && top\pathats = 0 && walk\kind = Binding\denotes\structure && ending() != 0
+                walk\kind := Binding\denotes\operator
             # a step that heads a call must be one that can be called
             if: called != 0
                 noun := Binding\nouns\call
@@ -699,6 +718,27 @@ Binding:
                     walk\kind := Binding\denotes\method
             if: Binding\walk_slot_int_to_int\bound(walk slot noun) = 0
                 return: -1
+            return: 0
+        # whether the word being read ends its path, no \ following it, and names a Structure whose DATA declares the template of an
+        # operation; the steps before it only name where it is
+        ending:
+            @KernelArena: arena walk\arena
+            size_t: ahead Binding\arena_list_at_to_size_t\after(arena top\list top\next)
+            if: ahead < length(top\list) && Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) != 0
+                return: 0
+            return: Binding\walk_to_int\operator(walk)
+        # the fields of the path before the word that names an operation qualify it: they are no operands of an expression, and the log
+        # says so (Binding fields qualifier)
+        qualified:
+            if: top\path_first = 0U
+                return: 0
+            size_t: i top\path_first - 1U
+            while: i + 1U < top\next
+                @BindingField: row walk\fields + (top\first + i)
+                row\class := Binding\fields\qualifier
+                row\after := Binding\fields\qualifier
+                i := i + 1U
+            top\path_first := 0U
             return: 0
         # the first field of the arguments of a TYPE: the NAME it declares, a word, bound as the declaration of the Frame it is the
         # first field of; where the first field is no word the receiver refuses it (B6), and so it does where the name is not of the

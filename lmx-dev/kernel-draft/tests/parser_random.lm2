@@ -74,6 +74,8 @@ ParserRandomCheck:
         size_t: case_index 0U
         @size_t: st_level 0
         @size_t: st_prev 0
+        @size_t: st_skip 0
+        size_t: pending_skip 0U
         size_t: popped 0U
         size_t: dotted 0U
         @char: rec 0
@@ -91,6 +93,8 @@ ParserRandomCheck:
             st_root := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_level := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            pending_skip := 0U
             case_index := 0U
             failures := 0U
             while: case_index < 64U
@@ -106,6 +110,7 @@ ParserRandomCheck:
             Memory\address\free(st_root)
             Memory\address\free(st_level)
             Memory\address\free(st_prev)
+            Memory\address\free(st_skip)
             if: rec != 0
                 Memory\address\free(rec)
             rec := 0
@@ -132,6 +137,8 @@ ParserRandomCheck:
             while: st_top != 0U
                 size_t: top st_top - 1U
                 if: st_left[top] = 0U
+                    if: st_closer[top] != 0U && st_first[top] = 1U && pick\value(3U) = 0U
+                        text_str\add(",")
                     if: st_closer[top] = 1U
                         text_str\add(")")
                     if: st_closer[top] = 2U
@@ -141,6 +148,15 @@ ParserRandomCheck:
                     if: st_mode[top] = 1U
                         popped := 1U
                     st_top := top
+                    continue
+                # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
+                if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U
+                    text_str\add(",,")
+                    dump_indent\add(st_depth[top])
+                    dump_str\add("PositionalSkip atom \"\"\n")
+                    st_skip[top] := 0U
+                    st_first[top] := 0U
+                    st_left[top] := st_left[top] - 1U
                     continue
                 size_t: depth st_depth[top]
                 size_t: last 0U
@@ -268,12 +284,21 @@ ParserRandomCheck:
                     dump_str\add("\"\n")
                     return
                 if: kind = 6U
+                    size_t: shape_seg pick\value(4U)
+                    if: shape_seg = 0U
+                        segmented\run(depth)
+                        return
                     # 2.7: a # right before the opening bracket of an anonymous Structure disables it; it is named #
                     size_t: hashed pick\value(5U)
                     if: hashed = 0U
                         text_str\add("#")
                     text_str\add("(")
                     fields := pick\value(4U)
+                    size_t: skipped 0U
+                    if: fields >= 2U && pick\value(3U) = 0U
+                        fields := fields + 1U
+                        skipped := 1U
+                    pending_skip := skipped
                     dump_indent\add(depth)
                     if: hashed = 0U
                         dump_str\add("frame head=\"#\" body=structure fields=")
@@ -688,6 +713,50 @@ ParserRandomCheck:
                 dump_put\add(one, 1U)
                 Memory\address\free(one)
         ---
+        segmented:
+            size_t: depth
+            run:
+                # 2.3: in a bounded body with no open short form, a semicolon divides the contents into segments, each an
+                # anonymous Structure; repeated semicolons keep a skipped position, written PositionalSkip between the segments
+                size_t: real 2U + pick\value(2U)
+                size_t: skip_at pick\value(3U)
+                size_t: segs real
+                if: skip_at = 0U
+                    segs := real + 1U
+                text_str\add("(")
+                dump_indent\add(depth)
+                dump_str\add("structure fields=")
+                dump_num\add(segs)
+                dump_str\add("\n")
+                size_t: s 0U
+                while: s < real
+                    size_t: atoms_in 1U + pick\value(3U)
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("structure fields=")
+                    dump_num\add(atoms_in)
+                    dump_str\add("\n")
+                    size_t: a 0U
+                    while: a < atoms_in
+                        if: a > 0U
+                            text_str\add(" ")
+                        size_t: start text_used
+                        word\run(0U)
+                        size_t: width text_used - start
+                        dump_indent\add(depth + 2U)
+                        dump_str\add("atom \"")
+                        dump_slice\add(start, width)
+                        dump_str\add("\"\n")
+                        a := a + 1U
+                    if: s + 1U < real
+                        if: skip_at = 0U && s = 0U
+                            text_str\add(";;")
+                            dump_indent\add(depth + 1U)
+                            dump_str\add("PositionalSkip atom \"\"\n")
+                        if: skip_at != 0U || s != 0U
+                            text_str\add("; ")
+                    s := s + 1U
+                text_str\add(")")
+        ---
         # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n \r; a raw line ending is an error (1.4.1)
         ---
         quoted:
@@ -1024,6 +1093,8 @@ ParserRandomCheck:
                 st_first[st_top] := 0U
                 st_root[st_top] := root
                 st_level[st_top] := level
+                st_skip[st_top] := pending_skip
+                pending_skip := 0U
                 st_prev[st_top] := 0U
                 st_top := st_top + 1U
         ---

@@ -92,3 +92,4 @@
 == [2]@char: p ["x" 0]
 == @wchar_t: w L"ab"
 == @char: s ""
+== x @[1 2] @@[a] [@[b] c] f(@[d]) @[e][f]

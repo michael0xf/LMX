@@ -77,6 +77,12 @@ PrinterCheck:
                 if: Records\value\type_of((cast: (@byte) places[i])) != Types\arena_to_ref_lmx\literal_spelling(arena) || Names\arena_slot\lookup(arena @places[i]) != 0
                     return: 27
                 i := i + 1U
+            # a series of @ takes a square no base follows, as a word does: @[1] is the Structure @[
+            @lmx: at_squares sys\fromLmx(PrinterCheck\arena_text\made(arena "@[1] @@[b]\n"))
+            @char: at_shown GraphDump\arena_structure\print(arena at_squares)
+            if: at_shown = 0 || Memory\left_right\compare(at_shown "structure fields=2\n  frame head=\"@[\" body=structure fields=1\n    atom \"1\"\n  frame head=\"@@[\" body=structure fields=1\n    atom \"b\"\n") != 0
+                return: 31
+            Memory\address\free(at_shown)
             # a zero written in the octal form, as 0 is, prints as the single digit 0
             @lmx: zeros sys\toLmx(sys\fromLmx(PrinterCheck\arena_text\made(arena "f(0 00 010 0u 0x0)\n")))
             if: zeros = 0 || length(zeros) != 17U || Memory\left_right_count\compare(zeros\storage "f: 0 0 010 0U 0x0" 17U) != 0

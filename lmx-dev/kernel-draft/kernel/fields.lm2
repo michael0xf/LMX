@@ -515,7 +515,14 @@ Fields:
             if: Scan\document_slice_end_open_out_close_to_int\bracket(document context\slice context\end i @close) = 0
                 return: 1
             size_t: after close + 1U
-            int: suffix i > context\start && Text\value\is_field_space(text[i - 1U]) = 0 && Fields\document_field_to_int\word(document, context\body\fields + (context\body\count - 1U)) != 0
+            # a series of @ takes a square no base follows as a word does: @[1] is the Structure @[
+            int: suffix 0
+            if: i > context\start && Text\value\is_field_space(text[i - 1U]) = 0
+                @P0Field: before context\body\fields + (context\body\count - 1U)
+                suffix := Fields\document_field_to_int\word(document before)
+                if: suffix = 0 && Fields\document_field_to_int\ats(document before) != 0
+                    suffix := Fields\document_context_at_to_int\based(document context after) = 0
+                ---
             int: prefixing suffix = 0 && Fields\document_context_at_to_int\based(document context after) != 0
             if: context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || prefixing != 0)
                 context\prefix_end := after
@@ -1064,6 +1071,17 @@ Fields:
         @P0Document: document
         @P0Field: field
         return: int
+        # an atom of a series of @ alone, a prefix of a base glued to it
+        ats:
+            @KernelArena: arena document\arena
+            @lmx: spelled field\name
+            if: spelled = 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\name(arena) || Records\value\type_of((cast: (@byte) spelled)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @char: bytes (cast: (@char) spelled\storage)
+            size_t: i 0U
+            while: i < length(spelled) && bytes[i] = '@'
+                i := i + 1U
+            return: length(spelled) != 0U && i = length(spelled)
         # an atom of a word, as the x of @(N)x and the a of a[i]; a series of @ alone is a prefix, no word
         word:
             @KernelArena: arena document\arena

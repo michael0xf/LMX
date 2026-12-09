@@ -106,6 +106,10 @@ ParserRandomCheck:
         size_t: wrap_fields 0U
         size_t: wrap_body 0U
         size_t: wrap_depth 0U
+        size_t: marker_first 0U
+        size_t: marker_first_at 0U
+        size_t: anon_first 0U
+        size_t: anon_first_at 0U
         size_t: dotted 0U
         @char: rec 0
         size_t: rec_used 0U
@@ -161,6 +165,8 @@ ParserRandomCheck:
             wrapped := 0U
             block_body := 0U
             wrap_blocks := 0U
+            marker_first := 0U
+            anon_first := 0U
             size_t: fam_clear 0U
             while: fam_clear < 8U
                 family_used[fam_clear] := 0U
@@ -240,6 +246,13 @@ ParserRandomCheck:
                 if: block_body = 1U && top = block_body_at
                     kind := 14U
                     block_body := 0U
+                # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, so the first line of an anonymous
+                # Structure written after a scalar is never a marker there: the marker form of that field is written instead
+                if: kind = 12U && anon_first = 1U && top = anon_first_at
+                    kind := 0U
+                if: marker_first = 1U && top = marker_first_at
+                    kind := 12U
+                    marker_first := 0U
                 # one family per source: a construct of family f is written only in a source of family f, else its base form
                 if: kind = 5U && current_family != 5U
                     kind := 0U
@@ -253,12 +266,23 @@ ParserRandomCheck:
                     family_mark\add(1U)
                     st_left[top] := st_left[top] - 1U
                     st_first[top] := 1U
-                    dump_indent\add(depth)
-                    dump_str\add("structure fields=")
-                    size_t: anon_fields 1U + pick\value(3U)
-                    dump_num\add(anon_fields)
-                    dump_str\add("\n")
-                    push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                    # 2.6.1: a marker after a scalar opens the anonymous Structure field itself, with no second Structure around
+                    # it. That field is the marker's own: its body holds the marker alone, and the marker writes the header at the
+                    # depth of the scalar. Otherwise the field has its own header, and its first line is not a marker
+                    size_t: anon_marker pick\value(3U)
+                    if: anon_marker = 0U
+                        push\add(0U, 1U, 1U, depth, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                        marker_first_at := st_top - 1U
+                        marker_first := 1U
+                    if: anon_marker != 0U
+                        dump_indent\add(depth)
+                        dump_str\add("structure fields=")
+                        size_t: anon_fields 1U + pick\value(3U)
+                        dump_num\add(anon_fields)
+                        dump_str\add("\n")
+                        push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                        anon_first_at := st_top - 1U
+                        anon_first := 1U
                     st_prev[top] := 0U
                     st_short[top] := 0U
                     continue
@@ -297,6 +321,8 @@ ParserRandomCheck:
                 st_left[top] := st_left[top] - 1U
                 after_block := 0U
                 field\run(kind, depth, top)
+                if: anon_first = 1U && top = anon_first_at
+                    anon_first := 0U
                 if: kind != 10U && kind != 14U
                     st_short[top] := 0U
                 st_prev[top] := 0U

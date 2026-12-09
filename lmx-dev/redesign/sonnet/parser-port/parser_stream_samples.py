@@ -80,8 +80,9 @@ FORMER = {
     "refused_block_open": "===\ntext\n",
     "refused_block_text": "=== x\n===\n",
     "refused_block_long": "=" * 81 + "\n",
-    # forms of step 4
+    # forms of step 4; and a line that starts like a fence and is none, which read in parts stays a layout line
     "call": "a(b)\n",
+    "stars": "a\n** x\n",
 }
 GRAMMAR = {
     # a dedent completes any number of levels (grammar 16)
@@ -122,42 +123,6 @@ GRAMMAR = {
                     '      atom "2"\n  frame head="f" body=structure fields=2\n    frame head="." body=structure fields=1\n'
                     '      atom "2"\n    atom "b"\n  structure fields=2\n    atom "a"\n    structure fields=3\n'
                     '      frame head="." body=structure fields=1\n        atom "2"\n      atom "+"\n      atom "c"\n'),
-    # a line break separates a vertical body as a comma does: a signed line is a Structure (grammar 2.3)
-    "line_signs": ("values:\n    1\n    -2\n    3\ncode:\n    x := 1\n    \\radix := base\n",
-                   'structure fields=2\n  frame head="values" body=structure fields=3\n    atom "1"\n'
-                   '    structure fields=2\n      atom "-"\n      atom "2"\n    atom "3"\n'
-                   '  frame head="code" body=structure fields=2\n    structure fields=3\n      atom "x"\n'
-                   '      atom ":="\n      atom "1"\n    structure fields=4\n      atom "\\"\n      atom "radix"\n'
-                   '      atom ":="\n      atom "base"\n'),
-    # a line that starts like a fence and is none, read in parts, stays a layout line, here a signed one
-    "stars": ("a\n** x\n", 'structure fields=2\n  atom "a"\n  structure fields=2\n    atom "**"\n    atom "x"\n'),
-    # the deeper lines of a line are in it
-    "line_deeper": ("x := a +\n    b\ny := 2\n",
-                    'structure fields=2\n  structure fields=5\n    atom "x"\n    atom ":="\n    atom "a"\n'
-                    '    atom "+"\n    structure fields=1\n      atom "b"\n  structure fields=3\n    atom "y"\n'
-                    '    atom ":="\n    atom "2"\n'),
-    # commas end expressions inside a line, and a part that is grouped leaves its line no sign
-    "line_commas": ("h:\n    1, -2\n    -3, 4\n    5\n",
-                    'structure fields=1\n  frame head="h" body=structure fields=5\n    atom "1"\n'
-                    '    structure fields=2\n      atom "-"\n      atom "2"\n    structure fields=2\n'
-                    '      atom "-"\n      atom "3"\n    atom "4"\n    atom "5"\n'),
-    # a ; parts looser than a line break: it ends the lines of its segment
-    "line_segments": ("g:\n    a := 1; b := 2\n    c := 3\n",
-                      'structure fields=1\n  frame head="g" body=structure fields=2\n    structure fields=3\n'
-                      '      atom "a"\n      atom ":="\n      atom "1"\n    structure fields=2\n'
-                      '      structure fields=3\n        atom "b"\n        atom ":="\n        atom "2"\n'
-                      '      structure fields=3\n        atom "c"\n        atom ":="\n        atom "3"\n'),
-    # a line of disabled Frames alone counts as none
-    "line_disabled": ("g:\n    #a: 1\n    x := 1\nh:\n    x := 1\n    #a: 1\n    y\n",
-                      'structure fields=2\n  frame head="g" body=structure fields=4\n    frame head="#a" body=structure fields=1\n'
-                      '      atom "1"\n    atom "x"\n    atom ":="\n    atom "1"\n  frame head="h" body=structure fields=3\n'
-                      '    structure fields=3\n      atom "x"\n      atom ":="\n      atom "1"\n'
-                      '    frame head="#a" body=structure fields=1\n      atom "1"\n    atom "y"\n'),
-    # one line stays as written, and the lines of a bracket group or a Mix are its fields
-    "line_alone": ("g:\n    - x\nf(a +\n    -b)\n{c\n-d}\n",
-                   'structure fields=3\n  frame head="g" body=structure fields=2\n    atom "-"\n    atom "x"\n'
-                   '  frame head="f" body=structure fields=4\n    atom "a"\n    atom "+"\n    atom "-"\n'
-                   '    atom "b"\n  MIX structure fields=3\n    atom "c"\n    atom "-"\n    atom "d"\n'),
     # the byte 0 belongs to raw text and comments alone (grammar 1.2)
     "refused_zero_word": ("a\0b\n", "REFUSED 30 1:2 NUL byte outside raw text and comments\n"),
     "refused_zero_exact": ("x `a\0b`\n", "REFUSED 30 1:5 NUL byte outside raw text and comments\n"),
@@ -350,10 +315,6 @@ COMMENTS = {
     "comment_disabled": ("#x: 1 # off\ny\n",
                          'structure fields=3\n  frame head="#x" body=structure fields=1\n    atom "1"\n'
                          '  comment " off"\n  atom "y"\n'),
-    # a comment before a signed line or after it stays outside its Structure
-    "comment_lines": ("a\n# c\n-b # d\ne\n",
-                      'structure fields=5\n  atom "a"\n  comment " c"\n  structure fields=2\n    atom "-"\n'
-                      '    atom "b"\n  comment " d"\n  atom "e"\n'),
     "comment_mix": ("x: {a # in\n    b}\n",
                     'structure fields=1\n  frame head="x" body=structure fields=1\n    MIX structure fields=3\n'
                     '      atom "a"\n      comment " in"\n      structure fields=1\n        atom "b"\n'),

@@ -664,8 +664,7 @@ differently and one of them names no entry here, or a record names an entry that
   text
   ===
   ```
-- The line rule (2.3, 9a72e0851): the line `s :=` holds a sign at its own level, so it is one anonymous Structure, `(s :=)`. A block text has no level of its own (1.4.3), so the text is the next field, beside that Structure. The graph is `(s :=)` and then the text: the assignment has no operand.
-- The former P0, as Opus reads it: `:=` at the end of a line is a short form, and the block becomes its body, so the operand is the block.
+- A line break adds no boundary (2.3, 3384434c3; the line rule of 9a72e0851 is withdrawn): the line `s :=` and the block text are one sequence of fields, `s`, `:=` and the text. The text is the right operand of `:=`: the grouping of expressions, not the parser, decides what an operator takes, and a block text has no level of its own (1.4.3), so it stands next to `:=` as any field would.
+- The former P0 reads the same: `:=` at the end of a line is a short form, and the block becomes its body, so the operand is the block.
 - The draft has no block texts, so nothing is blocked by this case.
-- The author decides between two forms: (a) a line that ends with an operator continues onto the block, a special case of the line rule; (b) the text is named first (`text:` or a block, then `s := text`), so that the line holds a complete operand.
-- Today's parse is kept until the author's review.
+- The gap is closed by the grammar; no author decision is waiting on it.

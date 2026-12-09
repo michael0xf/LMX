@@ -129,9 +129,6 @@ layout:
         @P0Field: fields
         size_t: count
         size_t: capacity
-        # of a vertical body: where its current line starts, and the lines before it
-        size_t: line_from
-        size_t: lines
     # a piece of source a reader reads: its bytes, and the line and column of its first one
     P0Slice:
         @char: text

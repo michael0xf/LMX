@@ -18,8 +18,6 @@ L1EmitStmt:
     size_t: used 0U
     size_t: room 0U
     int: failed 0
-    # 1 while the body of a method is written (CODE, section 7n): its typed declarations are locals then; 0 for a plain list
-    int: code 0
     # the state of the head last written: 0 none, 1 ends with a name, 2 ends with a step, 3 a dereference with no name yet
     int: head_state 0
     # the frames of the walk: one for each body open, the one on top last; depth is their count
@@ -49,9 +47,6 @@ L1EmitStmt:
         ---
         no_value:
             return: "an assignment has no value after its :="
-        ---
-        local_declaration:
-            return: "a declaration is printed only in the body of a CODE method (section 7n); in a list of statements it is refused"
         ---
         block_form:
             return: "a block needs its condition cells and a vertical body"
@@ -422,8 +417,8 @@ L1EmitStmt:
                 refusal\refuse(rule\composite_head(), name)
                 return: invoked + 1U
             if: declaration_head\check(name) != 0
-                if: code = 0 || at < invoked
-                    refusal\refuse(rule\local_declaration(), name)
+                if: at < invoked
+                    refusal\refuse(rule\head_shape(), name)
                     return: invoked + 1U
                 if: local_at\write(source := source, index := invoked) != 0
                     failed := 1
@@ -486,12 +481,9 @@ L1EmitStmt:
                 else:
                     word\add("return;\n")
                 return: at + 1U
-            # a typed record is a declaration (int: x 5 keeps int in its record): a local of a CODE method, and a refused one in a list
+            # a typed record is a declaration (int: x 5 keeps int in its record): a local, written in place (section 7n)
             @lmx: declared L1Graph\declaration_type\record(arena cell)
             if: declared != 0 && declared != Types\arena_to_ref_lmx\name(arena)
-                if: code = 0
-                    refusal\refuse(rule\local_declaration(), name)
-                    return: end + 1U
                 if: local_at\write(source := source, index := at) != 0
                     failed := 1
                 return: at + 1U

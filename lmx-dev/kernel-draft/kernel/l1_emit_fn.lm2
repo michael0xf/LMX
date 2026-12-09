@@ -257,7 +257,7 @@ L1EmitFn:
             size_t: count L1Graph\slots\count(code)
             @char: body 0
             if: count != 0U
-                body := L1EmitStmt\block_text(arena := arena, list := code, first := 0U, last := count - 1U, indent := 4U, code := 1, refused_rule := refused_rule, refused_node := refused_node)
+                body := L1EmitStmt\block_text(arena := arena, list := code, first := 0U, last := count - 1U, indent := 4U, refused_rule := refused_rule, refused_node := refused_node)
                 if: body = 0
                     Memory\address\free(signature)
                     return: 0

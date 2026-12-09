@@ -269,33 +269,39 @@ L1EmitExpr:
         write:
             @lmx: kind_type Records\value\type_of((cast: (@byte) value))
             @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
-            # a decimal literal has its target TYPE; a typed value of an integer TYPE is a number of its own TYPE (section 7n)
+            # a decimal literal has its target TYPE; a typed value of an integer TYPE is a number of its own TYPE; a size value is
+            # written with U, which a C99 decimal constant takes as the first unsigned type that fits it (section 7n)
             @lmx: target kind_type
+            int: sized 0
             if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
                 target := (cast: (@lmx) \fields\target)
             else:
-                if: fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
-                    return: refusal\refuse(rule\literal(), 0)
+                if: fields\family = Types\arena_to_ref_lmx\size(arena)
+                    sized := 1
+                else:
+                    if: fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
+                        return: refusal\refuse(rule\literal(), 0)
             if: target = 0 || Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: refusal\refuse(rule\literal(), 0)
-            @lmx: target_name Types\arena_type_to_ref_lmx\system_name(arena target)
-            if: target_name = 0
-                return: refusal\refuse(rule\literal_type(), 0)
-            @char: spelled L1Text\ctype\of((cast: (@char) target_name\storage) length(target_name))
-            if: spelled = 0
-                return: refusal\refuse(rule\literal_type(), 0)
             []@char: c_names ["int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long"]
             []@char: suffixes ["" "U" "L" "UL" "LL" "ULL"]
-            size_t: spelled_n Memory\text\measure(spelled)
             size_t: k 0U
-            int: found 0
-            while: found = 0 && k < length(c_names)
-                if: L1Text\words\equals\text(spelled spelled_n c_names[k]) != 0
-                    found := 1
-                else:
-                    k := k + 1U
-            if: found = 0
-                return: refusal\refuse(rule\literal_type(), 0)
+            if: sized = 0
+                @lmx: target_name Types\arena_type_to_ref_lmx\system_name(arena target)
+                if: target_name = 0
+                    return: refusal\refuse(rule\literal_type(), 0)
+                @char: spelled L1Text\ctype\of((cast: (@char) target_name\storage) length(target_name))
+                if: spelled = 0
+                    return: refusal\refuse(rule\literal_type(), 0)
+                size_t: spelled_n Memory\text\measure(spelled)
+                int: found 0
+                while: found = 0 && k < length(c_names)
+                    if: L1Text\words\equals\text(spelled spelled_n c_names[k]) != 0
+                        found := 1
+                    else:
+                        k := k + 1U
+                if: found = 0
+                    return: refusal\refuse(rule\literal_type(), 0)
             # the bytes of the record, least significant first
             ulonglong: number 0ULL
             ulonglong: place 1ULL
@@ -322,7 +328,10 @@ L1EmitExpr:
                 at := at + 1U
             used := used + digits_count
             out[used] := 0
-            word\add(suffixes[k])
+            if: sized != 0
+                word\add("U")
+            else:
+                word\add(suffixes[k])
             return: 0
     ---
     # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller

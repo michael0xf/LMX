@@ -209,7 +209,7 @@ Binding:
             if: frame\class = 2
                 return: 1
             if: frame\class = 1 && at != 0U
-                if: at = 1U && Binding\arena_entry_to_int\typed(arena entry) != 0
+                if: at = 1U && Binding\arena_entry_to_int\unary(arena entry) != 0
                     return: 0
                 return: 3
             if: frame\class = 1
@@ -1535,20 +1535,17 @@ Binding:
         @KernelArena: arena
         @lmx: entry
         return: int
-        # whether a path starts with a group that holds one word bound as a TYPE: a TYPE has no members and is no value, so the
-        # steps after it are not its own, they are the path of what it is applied to, as C reads (T)*p. The TYPE stands as its
-        # own field
-        typed:
+        # whether the first \ of a path, which the grammar reads as the step of the word before it, is the prefix of the word after
+        # it: the arguments decide (Operand\left_right_declared_to_int\template), and a word bound to a TYPE, which has no members
+        # and is no value, is an unsuitable left argument, so that what stands before the TYPE and after it are two fields, as C
+        # reads (T)*p
+        unary:
+            if: Grammar\header\parts + 1U >= length(entry)
+                return: 0
             @@: parts (cast: (@@) entry\storage)
-            if: Grammar\header\parts >= length(entry) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena parts + Grammar\header\parts) "group") = 0
-                return: 0
-            @lmx: group (cast: (@lmx) parts[Grammar\header\parts])
-            if: length(group) != Grammar\header\parts + 1U
-                return: 0
-            @@: held (cast: (@@) group\storage)
-            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena held + Grammar\header\parts) "name") = 0
-                return: 0
-            return: (cast: (int) (Binding\arena_part_to_int\kind(arena (cast: (@lmx) held[Grammar\header\parts])) = Binding\denotes\type))
+            int: left Operand\arena_slot_to_int\argument(arena parts + Grammar\header\parts)
+            int: declared Operand\shapes\bilateral | Operand\shapes\prefix
+            return: (cast: (int) (Operand\left_right_declared_to_int\template(left Operand\class\value declared) = Operand\shapes\prefix))
     ---
     arena_entry_at_to_int:
         @KernelArena: arena

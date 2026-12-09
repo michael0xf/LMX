@@ -7,6 +7,8 @@ include: "<stddef.h>"
 # Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
 # The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
 # A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
+# A point directly before a digit starts a number wherever it stands (1.3, 2.4, NS-46): a line-start number is written by dotnumber;
+# in dotted notation a number after the level dots is glued to the last of them (..5) or follows them with a space (. 5).
 # One family per source: source i has the family 1 + i mod 13 (the families numbered in the comments below) and the base
 # constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
 ParserRandomCheck:
@@ -134,6 +136,8 @@ ParserRandomCheck:
         size_t: rec_used 0U
         size_t: rec_room 0U
         size_t: after_block 0U
+        size_t: dot_lead 0U
+        size_t: dot_glue 0U
         run:
             state := seed
             st_mode := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
@@ -982,6 +986,8 @@ ParserRandomCheck:
                 if: st_left[top] = 1U
                     last := 1U
                 size_t: kind pick\value(15U)
+                dot_lead := 0U
+                dot_glue := 0U
                 if: depth >= 6U || st_top >= 60U
                     kind := pick\value(6U)
                 if: st_mode[top] = 0U && kind >= 11U
@@ -1069,6 +1075,18 @@ ParserRandomCheck:
                     kind := 0U
                     if: current_family = 5U && pick\value(2U) = 0U
                         kind := 5U
+                # 1.3 and 2.4 (NS-46): a point directly before a digit starts a number wherever it stands. In family 5 a number
+                # may begin a line, after indentation too (.5, .25, .5e3). In family 1 a number after the level dots is glued to the last
+                # of them (..5) or follows them with a space (. 5)
+                if: kind = 0U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 5U && pick\value(3U) = 0U
+                    kind := 5U
+                    dot_lead := 1U
+                    family_mark\add(5U)
+                if: kind < 4U && st_mode[top] = 1U && path_left = 0U && path_forced = 0U && sign_next = 0U && current_family = 1U && dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
+                    kind := 5U
+                    dot_lead := pick\value(2U)
+                    dot_glue := dot_lead
+                    family_mark\add(1U)
                 if: kind = 13U
                     family_mark\add(1U)
                     st_left[top] := st_left[top] - 1U
@@ -1401,7 +1419,10 @@ ParserRandomCheck:
                 if: kind = 5U
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
-                    numspell\run(st_mode[top])
+                    if: dot_lead = 0U
+                        numspell\run(st_mode[top])
+                    if: dot_lead = 1U
+                        dotnumber\run()
                     dump_str\add("\"\n")
                     return
                 if: kind = 6U
@@ -1621,6 +1642,22 @@ ParserRandomCheck:
                 if: style != 1U
                     word\run(1U)
         ---
+        # 1.3 and NS-46: a point directly before a digit starts a number. .5 is 0.5, .25 is 0.25 and .5e3 is 500, which the
+        # dump writes as 5e+02 (the %g form of the value)
+        dotnumber:
+            run:
+                size_t: spelled pick\value(3U)
+                num_end := 0U
+                if: spelled = 0U
+                    text_str\add(".5")
+                    dump_str\add("0.5")
+                if: spelled = 1U
+                    text_str\add(".25")
+                    dump_str\add("0.25")
+                if: spelled = 2U
+                    text_str\add(".5e3")
+                    dump_str\add("5e+02")
+        ---
         numspell:
             size_t: vertical
             run:
@@ -1634,8 +1671,10 @@ ParserRandomCheck:
                 #   hexadecimal integer: 0x and the lowercase digits of its value without leading zeros (0x0 for zero), no suffix;
                 #   floating constant: the %g form of its value with the fewest digits that read back (the digits of the literal
                 #   without trailing zeros), a point appended to a form without a point or an exponent, no suffix;
-                #   a leading-dot constant .5 is written only inside a line, never at the start of a body line; 12e3 has no point.
-                family_mark\add(5U)
+                #   a leading-dot constant .5 is written inside a line; the line-start forms .5, .25 and .5e3 are written by dotnumber (NS-46); 12e3 has no point.
+                # the number is a construct of family 5 in a family 5 source; in a family 1 source it is a dot-level construct, marked there
+                if: current_family = 5U
+                    family_mark\add(5U)
                 # 1.3: a number that ends with a digit or a point takes a sign after it; num_end 0 digits, 1 a point, 2 neither
                 num_end := 2U
                 size_t: form pick\value(8U)
@@ -2968,7 +3007,9 @@ ParserRandomCheck:
                 if: dotted != 0U && st_level[top] != 0U
                     family_mark\add(1U)
                     dots\add(st_level[top])
-                    text_str\add(" ")
+                    # 2.4 (NS-46): a number that begins with a point follows the level dots directly: ..5
+                    if: dot_glue = 0U
+                        text_str\add(" ")
         ---
         indent_text:
             size_t: columns

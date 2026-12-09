@@ -2,13 +2,13 @@
 
 Scope: every rule sentence of chapters 1, 2 and 7 of `html/LMX_grammar.en.md`, against the generator at commit c433a86d3. Each row names the family and kind of `parser_random.lm2` that write the construct, or says that it is not covered.
 
-Families (`parser_random.lm2`, one family per source): 1 vertical bodies, dotted notation, level markers and fences, anonymous Structure after a scalar; 2 comments, disabled heads and groups; 3 multiline quoted text and block text; 4 exact identifiers; 5 numbers; 6 round groups, comma separators, skipped positions and segments; 7 paths, depth fields, squares glued to words, comma segments with a sign; 8 sources the grammar refuses (one error after the root); 9 source forms (templates: line endings, tabs, raw comments, Mix, blank lines); 10 boundaries (fences of 3, 80 and 81 dashes, fifty levels, a word of 4000 bytes, a body of 500 fields, a quote run of 80).
+Families (`parser_random.lm2`, one family per source): 1 vertical bodies, dotted notation, level markers and fences, anonymous Structure after a scalar, a number after the level dots (..5, . 5); 2 comments, disabled heads and groups; 3 multiline quoted text and block text; 4 exact identifiers; 5 numbers, a point before a digit at a line start and after indentation (.5, .25, .5e3); 6 round groups, comma separators, skipped positions and segments; 7 paths, depth fields, squares glued to words, comma segments with a sign; 8 sources the grammar refuses (one error after the root); 9 source forms (templates: line endings, tabs, raw comments, Mix, blank lines); 10 boundaries (fences of 3, 80 and 81 dashes, fifty levels, a word of 4000 bytes, a body of 500 fields, a quote run of 80).
 
 Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numbers; 6 round group; 7 head with a round body; 8 square group; 9 word with a square body; 10 short colon frame; 11 vertical colon frame; 12 fence or level marker; 13 anonymous Structure after a scalar; 14 block text; 15 path sign; 16 comma segment starting with a sign.
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 240, partial 35, not covered 4, not a parser rule 9.
+Totals over 289 rule rows: covered 240, partial 36, not covered 4, not a parser rule 9.
 
 ## 1. Structures and elementary values
 
@@ -53,9 +53,10 @@ Totals over 288 rule rows: covered 240, partial 35, not covered 4, not a parser 
 | 1.3.6 | 1.3 | Numeric-looking text enclosed in backticks is an exact name. | 12 | 12 (which 9: a numeric-looking exact name) | covered |
 | 1.3.7 | 1.3 | The pair .( starts a depth modifier: its dot is not part of the preceding number. | 7 | depth field | partial (only after a word or a closing bracket, not after a number) |
 | 1.3.8 | 1.3 | Thus 1.(2)+3 begins with number 1, while 1.+2 begins with number 1. | 5, base | 5 (form 13: 1.+2); 17 (sign after the number); 7 not for 1.(2)+3 | partial (1.+2 is covered; 1.(2)+3 is not: a depth field after a number needs the family 5 source to take the depth construct) |
-| 1.3.9 | 1.3 | The ordinary decimals 1.5, .5 and 1. are valid. | 5 | forms 4, 5 | covered |
+| 1.3.9 | 1.3 | The ordinary decimals 1.5, .5 and 1. are valid. | 5 | forms 4, 5; at a line start and after indentation (dotnumber); after the level dots of family 1 | covered |
 | 1.3.10 | 1.3 | A number runs as a C preprocessing number does, through the bytes of a word, with + or - right after e, E, p or P. | 5 | forms 6, 7, 12 | partial (a number directly followed by word bytes is not generated) |
 | 1.3.11 | 1.3 | A spelling that names no number, such as 08, 0x or 1e, is still one field. | 5 | forms 10-12 | covered |
+| 1.3.12 | 1.3 | A point directly before a digit starts a number wherever it stands; the leading zone of dots stops before it (NS-46, the author's rule of 9 Dec). | 5, 1 | family 5 at a line start and after indentation (.5, .25, .5e3); family 1 after the level dots (..5, . 5); a mid-line .5 after a word is not generated | partial (mid-line .5 after a word) |
 | 1.4.1 | 1.4 | Ordinary quotes support escapes; raw forms retain contents without escaping. | 4, 3, 9 | kind 4: quoted_escape (simple, octal, hexadecimal, universal), L prefix; multiline; raw comment | covered |
 | 1.4.2 | 1.4 | Every literal occupies one field. | base | 3, 4 | covered |
 | 1.4.3 | 1.4 | Internal lines of a literal neither create levels nor close an outer Structure. | 3 | multiline in bodies | covered |
@@ -145,7 +146,7 @@ Totals over 288 rule rows: covered 240, partial 35, not covered 4, not a parser 
 | 2.3.18 | 2.3 | A leading separator can skip the first position. | 6 | 6 (leading comma skips the first position) | covered |
 | 2.3.19 | 2.3 | Positions are retained: a later field does not move into the skipped position. | 6 | PositionalSkip | covered |
 | 2.4.1 | 2.4 | A level is depth in the tree, specified by leading dots or indentation. | 1 | dotted and indented | covered |
-| 2.4.2 | 2.4 | In dotted notation, leading dots set the level; spaces and tabs between them do not change it. | 1 | spaces between dots | partial (no tab between dots) |
+| 2.4.2 | 2.4 | In dotted notation, leading dots set the level; spaces and tabs between them do not change it. | 1 | spaces between dots; a number after the dots, glued (..5) or spaced (. 5) | partial (no tab between dots) |
 | 2.4.3 | 2.4 | In indented notation, each deeper indentation opens one level regardless of the number of spaces. | 1, 9 | widths; tabs | covered |
 | 2.4.4 | 2.4 | A dedent returns to one of the established levels. | 1 | - | covered |
 | 2.4.5 | 2.4 | Dotted delimiters can also be used with indented notation. | 1 | 1 (dotted delimiter lines in dotted notation) | partial (the indented-notation use of dotted delimiters is not generated) |

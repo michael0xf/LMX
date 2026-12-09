@@ -102,6 +102,7 @@ ParserRandomCheck:
         size_t: popped 0U
         size_t: current_family 0U
         size_t: expect_refused 0U
+        size_t: char_value 0U
         size_t: after_group 0U
         size_t: wrapped 0U
         size_t: block_body 0U
@@ -784,7 +785,7 @@ ParserRandomCheck:
                     dump_str\add("\"\n")
                     return
                 if: kind = 4U
-                    size_t: shape pick\value(3U)
+                    size_t: shape pick\value(4U)
                     if: shape = 0U && current_family != 3U
                         shape := 1U
                     if: shape = 0U
@@ -793,6 +794,14 @@ ParserRandomCheck:
                         dump_str\add("atom \"\"")
                         multiline\run()
                         dump_str\add("\"\"\n")
+                        return
+                    # 1.4.1: a single-quoted character constant has a numeric value, so its dump is the number, not the spelling
+                    if: shape = 3U
+                        char_constant\run()
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"")
+                        dump_num\add(char_value)
+                        dump_str\add("\"\n")
                         return
                     quoted\run()
                     width := text_used - start
@@ -1421,26 +1430,91 @@ ParserRandomCheck:
         ---
         quoted:
             run:
+                # 1.4.1: a string keeps its spelling, so each escape is written as the spelling it takes; L before the quote is the wide form
+                if: pick\value(6U) = 0U
+                    text_str\add("L")
                 text_str\add("\"")
                 size_t: count pick\value(7U)
                 size_t: index 0U
                 size_t: code 0U
                 while: index < count
-                    code := codepoint\draw(0U, 1U)
-                    if: code = 34U
-                        text_str\add("\\\"")
-                    if: code = 92U
-                        text_str\add("\\\\")
-                    if: code = 9U
-                        text_str\add("\\t")
-                    if: code = 10U
-                        text_str\add("\\n")
-                    if: code = 13U
-                        text_str\add("\\r")
-                    if: code != 34U && code != 92U && code != 9U && code != 10U && code != 13U
-                        utf8\put(code)
+                    size_t: escape pick\value(8U)
+                    if: escape = 0U
+                        quoted_escape\run()
+                    if: escape != 0U
+                        code := codepoint\draw(0U, 1U)
+                        if: code = 34U
+                            text_str\add("\\\"")
+                        if: code = 92U
+                            text_str\add("\\\\")
+                        if: code = 9U
+                            text_str\add("\\t")
+                        if: code = 10U
+                            text_str\add("\\n")
+                        if: code = 13U
+                            text_str\add("\\r")
+                        if: code != 34U && code != 92U && code != 9U && code != 10U && code != 13U
+                            utf8\put(code)
                     index := index + 1U
                 text_str\add("\"")
+        ---
+        quoted_escape:
+            run:
+                # 1.4.1: an octal escape takes at most three digits, here a value of 0 to 127; a hexadecimal escape takes the
+                # hexadecimal digits that follow, so a plain z follows it here; a universal character name has four hexadecimal
+                # digits after \u and eight after \U; the simple escapes are those of C
+                size_t: form pick\value(5U)
+                if: form = 0U
+                    size_t: o1 pick\value(2U)
+                    size_t: o2 pick\value(8U)
+                    size_t: o3 pick\value(8U)
+                    text_str\add("\\")
+                    text_byte\add((cast: (char) (48U + o1)))
+                    text_byte\add((cast: (char) (48U + o2)))
+                    text_byte\add((cast: (char) (48U + o3)))
+                if: form = 1U
+                    size_t: x1 pick\value(8U)
+                    size_t: x2 pick\value(16U)
+                    text_str\add("\\x")
+                    text_byte\add((cast: (char) (48U + x1)))
+                    if: x2 < 10U
+                        text_byte\add((cast: (char) (48U + x2)))
+                    if: x2 >= 10U
+                        text_byte\add((cast: (char) (87U + x2)))
+                    text_str\add("z")
+                if: form = 2U
+                    size_t: which_u pick\value(3U)
+                    if: which_u = 0U
+                        text_str\add("\\u00E9")
+                    if: which_u = 1U
+                        text_str\add("\\u03bb")
+                    if: which_u = 2U
+                        text_str\add("\\u20AC")
+                if: form = 3U
+                    text_str\add("\\U0001F600")
+                if: form = 4U
+                    size_t: simple pick\value(6U)
+                    if: simple = 0U
+                        text_str\add("\\a")
+                    if: simple = 1U
+                        text_str\add("\\b")
+                    if: simple = 2U
+                        text_str\add("\\f")
+                    if: simple = 3U
+                        text_str\add("\\v")
+                    if: simple = 4U
+                        text_str\add("\\?")
+                    if: simple = 5U
+                        text_str\add("\\'")
+        ---
+        char_constant:
+            run:
+                # 1.4.1: a single-quoted character constant has a numeric value; here one ASCII letter, whose code is the value
+                size_t: letter 97U + pick\value(26U)
+                text_str\add("'")
+                text_byte\add((cast: (char) letter))
+                text_str\add("'")
+                char_value := letter
         ---
         canon:
             size_t: code

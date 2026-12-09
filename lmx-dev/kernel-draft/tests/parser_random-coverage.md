@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 166, partial 35, not covered 79, not a parser rule 8.
+Totals over 288 rule rows: covered 169, partial 35, not covered 76, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -56,16 +56,16 @@ Totals over 288 rule rows: covered 166, partial 35, not covered 79, not a parser
 | 1.3.9 | 1.3 | The ordinary decimals 1.5, .5 and 1. are valid. | 5 | forms 4, 5 | covered |
 | 1.3.10 | 1.3 | A number runs as a C preprocessing number does, through the bytes of a word, with + or - right after e, E, p or P. | 5 | forms 6, 7, 12 | partial (a number directly followed by word bytes is not generated) |
 | 1.3.11 | 1.3 | A spelling that names no number, such as 08, 0x or 1e, is still one field. | 5 | forms 10-12 | covered |
-| 1.4.1 | 1.4 | Ordinary quotes support escapes; raw forms retain contents without escaping. | 4, 3, 9 | kind 4; multiline; raw comment | partial (octal, hexadecimal and universal escapes are not generated) |
+| 1.4.1 | 1.4 | Ordinary quotes support escapes; raw forms retain contents without escaping. | 4, 3, 9 | kind 4: quoted_escape (simple, octal, hexadecimal, universal), L prefix; multiline; raw comment | covered |
 | 1.4.2 | 1.4 | Every literal occupies one field. | base | 3, 4 | covered |
 | 1.4.3 | 1.4 | Internal lines of a literal neither create levels nor close an outer Structure. | 3 | multiline in bodies | covered |
-| 1.4.1.1 | 1.4.1 | Double-quoted strings and single-quoted character constants follow C99, including L-prefixed forms, escapes and physical-line splicing. | 4, 3 | kind 4 | partial (no L prefix, no character constant outside family 3, no splicing) |
+| 1.4.1.1 | 1.4.1 | Double-quoted strings and single-quoted character constants follow C99, including L-prefixed forms, escapes and physical-line splicing. | 4, 3 | kind 4: L prefix, quoted_escape, char_constant | partial (physical-line splicing is not generated, see 1.4.1.7; multicharacter constants, see 1.4.1.6) |
 | 1.4.1.2 | 1.4.1 | The empty string "" is one field, like any other literal. | 4 | count 0 | covered |
 | 1.4.1.3 | 1.4.1 | Examples: "hello", "line one\nline two", "quote: \" and backslash: \\" are ordinary strings. | 4 | count 1-6 | covered |
-| 1.4.1.4 | 1.4.1 | Examples: "octal A: \101; hex A: \x41; lambda: λ", "grinning face: \U0001F600", L"wide text", 'a'. | 4 | - | not covered |
-| 1.4.1.5 | 1.4.1 | An octal escape consumes at most three digits; \x takes the hexadecimal digits that follow; \uXXXX and \UXXXXXXXX are universal names. | 4 | - | not covered |
-| 1.4.1.6 | 1.4.1 | A character constant has a numeric value; multicharacter and wide constants follow the selected C profile. | 4 | - | not covered |
-| 1.4.1.7 | 1.4.1 | A backslash immediately followed by a physical line ending splices that ending out of the value. | 4 | - | not covered |
+| 1.4.1.4 | 1.4.1 | Examples: "octal A: \101; hex A: \x41; lambda: λ", "grinning face: \U0001F600", L"wide text", 'a'. | 4 | kind 4: quoted_escape, L prefix, char_constant | covered |
+| 1.4.1.5 | 1.4.1 | An octal escape consumes at most three digits; \x takes the hexadecimal digits that follow; \uXXXX and \UXXXXXXXX are universal names. | 4 | kind 4: quoted_escape forms 0-3 | covered |
+| 1.4.1.6 | 1.4.1 | A character constant has a numeric value; multicharacter and wide constants follow the selected C profile. | 4 | kind 4: char_constant | partial (single ASCII letters only; multicharacter and wide constants are not generated) |
+| 1.4.1.7 | 1.4.1 | A backslash immediately followed by a physical line ending splices that ending out of the value. | 4 | - | not covered (the dump is line-based: a physical line break inside an atom needs a dump rule first) |
 | 1.4.1.8 | 1.4.1 | An unescaped physical newline before the closing quote is an error. | 8 | which 4 | covered (refusal) |
 | 1.4.1.9 | 1.4.1 | A closing ordinary quote must be followed by a field boundary. | 4 | - | partial (the refusal when a non-boundary follows is not generated) |
 | 1.4.1.10 | 1.4.1 | Adjacent ordinary string literals are separated by a space and remain distinct fields. | 4 | separators | covered |

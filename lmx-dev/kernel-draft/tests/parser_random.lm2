@@ -102,6 +102,7 @@ ParserRandomCheck:
         size_t: popped 0U
         size_t: current_family 0U
         size_t: expect_refused 0U
+        size_t: after_group 0U
         size_t: wrapped 0U
         size_t: block_body 0U
         size_t: block_body_at 0U
@@ -413,6 +414,7 @@ ParserRandomCheck:
             st_top := 0U
             current_family := 1U + case_index % 10U
             expect_refused := 0U
+            after_group := 0U
             wrapped := 0U
             block_body := 0U
             wrap_blocks := 0U
@@ -450,6 +452,7 @@ ParserRandomCheck:
             while: st_top != 0U
                 size_t: top st_top - 1U
                 if: st_left[top] = 0U
+                    after_group := 0U
                     if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
                         family_mark\add(6U)
                         text_str\add(",")
@@ -618,6 +621,18 @@ ParserRandomCheck:
                     glued := 1U
                 if: depth_next = 1U && glue_depth = 0U && prev_word = 1U
                     glued := 1U
+                # 2.3: a part that starts with a sign after a comma runs to the next comma or semicolon, so the field after it
+                # is preceded by a comma: a new part. The comma is written here and the ordinary separator is left out
+                if: after_group = 1U && kind != 16U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                    after_group := 0U
+                    size_t: group_end pick\value(3U)
+                    if: group_end = 0U
+                        text_str\add(",")
+                    if: group_end = 1U
+                        text_str\add(", ")
+                    if: group_end = 2U
+                        text_str\add(" , ")
+                    glued := 1U
                 if: kind = 16U
                     glued := 1U
                 # 6.1: inside a path the separator is a space: a comma before the sign would make the sign a segment (kind 16)
@@ -693,6 +708,7 @@ ParserRandomCheck:
                     dump_str\add("atom \"")
                     dump_slice\add(name_at, text_used - name_at)
                     dump_str\add("\"\n")
+                    after_group := 1U
                     return
                 # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
                 if: kind = 12U

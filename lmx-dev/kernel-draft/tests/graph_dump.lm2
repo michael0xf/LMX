@@ -392,7 +392,8 @@ GraphDump:
                     i := i + 1U
                 return: total
         ---
-        # the characters of a string: count units of element at first, L before a wide one
+        # the characters of a string: count units of element at first, L before a wide one, whose surrogate pair is one
+        # code point
         string_count_element:
             @byte: first
             size_t: count
@@ -404,8 +405,15 @@ GraphDump:
                 word\add("\"")
                 size_t: i 0U
                 while: i < count
-                    quoted\add((cast: (long) source_width\read(first + i * width, width)), '"')
+                    ulonglong: code source_width\read(first + i * width, width)
                     i := i + 1U
+                    if: width = 2U && code >= 55296ULL && code < 56320ULL && i < count
+                        ulonglong: low source_width\read(first + i * width, width)
+                        if: low >= 56320ULL && low < 57344ULL
+                            code := 65536ULL + (code - 55296ULL) * 1024ULL + (low - 56320ULL)
+                            i := i + 1U
+                        ---
+                    quoted\add((cast: (long) code), '"', element != Types\arena_to_ref_lmx\character(arena))
                 word\add("\"")
         ---
         # a value of a scalar or pointer TYPE as a declaration writes it: a character of char quoted, a negative number
@@ -424,7 +432,7 @@ GraphDump:
                     ---
                 if: typed = Types\arena_to_ref_lmx\character(arena)
                     word\add("'")
-                    quoted\add((cast: (long) \(cast: (@char) place)), '\'')
+                    quoted\add((cast: (long) \(cast: (@char) place)), '\'', 0)
                     word\add("'")
                     return
                 size_t: width Types\item\bytes(typed)
@@ -493,10 +501,12 @@ GraphDump:
                     word\add(".")
                 Memory\address\free(buffer)
         ---
-        # a character between marks, ' or ": the mark and the backslash escaped, as the control characters are
+        # a character between marks, ' or ": the mark and the backslash escaped, as the control characters are; a wide one
+        # past ASCII as the UTF-8 of its code point, a lone surrogate, which has none, in hexadecimal
         quoted:
             long: code
             char: mark
+            int: wide
             add:
                 if: code = 0
                     word\add("\\0")
@@ -512,6 +522,15 @@ GraphDump:
                     return
                 if: code = (cast: (long) mark) || code = 92
                     word\add("\\")
+                if: wide != 0 && code >= 55296 && code < 57344
+                    word\add("\\x")
+                    value_radix\digits((cast: (ulonglong) code) 16)
+                    return
+                if: wide != 0 && code > 127
+                    [4]char: encoded
+                    @char: first @encoded[0]
+                    bytes_count\add(first, Literal\buffer_code\utf8(first, code))
+                    return
                 character\add((cast: (char) code))
         ---
         # a literal as it is written: decimal, hexadecimal and octal with their suffixes, quoted characters, strings, and a
@@ -535,10 +554,10 @@ GraphDump:
                 if: family = Types\arena_to_ref_lmx\quoted(arena)
                     if: target = Types\arena_to_ref_lmx\character(arena)
                         word\add("'")
-                        quoted\add((cast: (long) \(cast: (@char) literal)), '\'')
+                        quoted\add((cast: (long) \(cast: (@char) literal)), '\'', 0)
                     else:
                         word\add("L'")
-                        quoted\add((cast: (long) \(cast: (@wchar_t) literal)), '\'')
+                        quoted\add((cast: (long) \(cast: (@wchar_t) literal)), '\'', 1)
                     ---
                     word\add("'")
                     return

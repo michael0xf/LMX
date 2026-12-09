@@ -159,4 +159,7 @@ L1EmitStmtCheck:
                 return: 39
             if: refused\expect("\\p\\q := 1\n" L1EmitStmt\rule\deref_step()) != 0
                 return: 40
+            # a comma ends an expression: the two expressions it separates are two statements (grammar 2.3)
+            if: written\expect("p := v,\nq := w\n" "    p = v;\n    q = w;\n") != 0
+                return: 41
             return: 0

@@ -472,13 +472,21 @@ L1EmitStmt:
                 size_t: stop frame\count - 1U
                 @@: cell L1Graph\slot_at\address(frame\list frame\at)
                 @lmx: name L1Graph\cell_name\lookup(arena cell)
-                if: name != 0 && (name_is\check(name "if") != 0 || name_is\check(name "while") != 0)
-                    size_t: block_index frame\at
+                @lmx: group \cell
+                if: name = 0 && Records\value\type_of((cast: (@byte) group)) = Types\arena_to_ref_lmx\structure(arena)
+                    # a group at the start of a statement is a statement of its own: a comma ends an expression, and the
+                    # expressions it separates are groups of the list (grammar 2.3); its cells are walked with no brace
                     frame\at := frame\at + 1U
-                    if: block_open\run(source := frame\list, at := block_index) != 0
+                    if: push_frame\body(source := group, at := 0U, count := L1Graph\slots\count(group), closes := 0) != 0
                         failed := 1
                 else:
-                    frame\at := statement_at\run(source := frame\list, at := frame\at, end := stop)
+                    if: name != 0 && (name_is\check(name "if") != 0 || name_is\check(name "while") != 0)
+                        size_t: block_index frame\at
+                        frame\at := frame\at + 1U
+                        if: block_open\run(source := frame\list, at := block_index) != 0
+                            failed := 1
+                    else:
+                        frame\at := statement_at\run(source := frame\list, at := frame\at, end := stop)
         ---
         if: frames != 0
             Memory\address\free(frames)

@@ -78,6 +78,11 @@ Binding:
         int: frame 2
         int: depth 3
     ---
+    # what a field of a list the walk read is, besides an Operand class: none of an expression, or the modifier of the operation after it
+    fields:
+        int: skipped 4
+        int: depth 5
+    ---
     int_to_char:
         int: code
         return: @char
@@ -132,8 +137,8 @@ Binding:
         return: @BindingWalk
         # the context of the readings of binding, which the walk of a method and the queries (formals, formal, result) read the graph
         # in: the arena, the roots of the modules, the target, the word layout, room for the levels of a lookup, for the lists of the
-        # walk, for its results, and the table of the receivers the language reads by their words. 0 where memory is short; it is
-        # freed with Binding\walk_to_int\release
+        # walk, for its results, the log of the fields it reads and the lists they are in, and the table of the receivers the language
+        # reads by their words. 0 where memory is short; it is freed with Binding\walk_to_int\release
         make:
             @BindingWalk: walk (cast: (@BindingWalk) Memory\count_size\allocate(1U sizeof(BindingWalk)))
             if: walk = 0
@@ -147,7 +152,11 @@ Binding:
             walk\room := 16U
             walk\frames := (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
             walk\contracts := (cast: (@BindingContract) Memory\count_size\allocate(32U sizeof(BindingContract)))
-            if: walk\layout = 0 || walk\levels = 0 || walk\frames = 0 || walk\contracts = 0
+            walk\field_room := 64U
+            walk\fields := (cast: (@BindingField) Memory\count_size\allocate(walk\field_room sizeof(BindingField)))
+            walk\list_room := 16U
+            walk\lists := (cast: (@BindingList) Memory\count_size\allocate(walk\list_room sizeof(BindingList)))
+            if: walk\layout = 0 || walk\levels = 0 || walk\frames = 0 || walk\contracts = 0 || walk\fields = 0 || walk\lists = 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             # the receivers that read their arguments as they come, the one that takes a branch of the target, the modifier of the first
@@ -243,6 +252,8 @@ Binding:
             walk\refusal := refusal
             walk\work := work
             walk\result_count := 0U
+            walk\field_count := 0U
+            walk\list_count := 0U
             int: outcome Binding\walk_list_to_int\visit(walk group 0)
             if: outcome = 0
                 outcome := Binding\walk_list_to_int\visit(walk code 1)
@@ -273,6 +284,8 @@ Binding:
             first\placed := 0
             Binding\walk_frame_to_int\clear(first)
             first\count := 0U
+            if: Binding\walk_row_to_int\reserved(walk first) != 0
+                return: -1
             while: 1
                 @BindingFrame: top walk\frames + walk\depth
                 @lmx: here top\list
@@ -289,6 +302,8 @@ Binding:
                 int: outcome Binding\walk_frame_slot_to_int\read(walk top slot)
                 if: outcome != 0
                     return: outcome
+                if: walk\push_list = 0
+                    Binding\walk_row_index_to_int\logged(walk top index)
                 if: walk\push_list != 0
                     if: walk\depth + 1U = walk\room
                         walk\room := 2U * walk\room
@@ -308,10 +323,13 @@ Binding:
                     pushed\typing := walk\push_typing
                     pushed\squared := walk\push_squared
                     pushed\yields := walk\push_yields
+                    pushed\member := walk\push_member
                     pushed\opener := slot
                     pushed\placed := here
                     Binding\walk_frame_to_int\clear(pushed)
                     pushed\count := 0U
+                    if: Binding\walk_row_to_int\reserved(walk pushed) != 0
+                        return: -1
                     walk\depth := walk\depth + 1U
             return: 0
     ---
@@ -328,15 +346,88 @@ Binding:
             frame\pathats := 0
             return: 0
     ---
+    walk_row_to_int:
+        @BindingWalk: walk
+        @BindingFrame: frame
+        return: int
+        # the rows of the list that frame reads: one in the table of lists, and one in the log for each of its fields, which are none of
+        # an expression until the walk reads them (Binding fields skipped). 0, or -1 where memory is short
+        reserved:
+            size_t: count length(frame\list)
+            if: walk\list_count = walk\list_room
+                size_t: list_room 2U * walk\list_room
+                @BindingList: grown_lists (cast: (@BindingList) Memory\count_size\allocate(list_room sizeof(BindingList)))
+                if: grown_lists = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown_lists walk\lists walk\list_count * sizeof(BindingList))
+                Memory\address\free(walk\lists)
+                walk\lists := grown_lists
+                walk\list_room := list_room
+            if: walk\field_count + count > walk\field_room
+                size_t: field_room 2U * walk\field_room
+                while: walk\field_count + count > field_room
+                    field_room := 2U * field_room
+                @BindingField: grown_fields (cast: (@BindingField) Memory\count_size\allocate(field_room sizeof(BindingField)))
+                if: grown_fields = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown_fields walk\fields walk\field_count * sizeof(BindingField))
+                Memory\address\free(walk\fields)
+                walk\fields := grown_fields
+                walk\field_room := field_room
+            @BindingList: row walk\lists + walk\list_count
+            row\list := frame\list
+            row\first := walk\field_count
+            row\count := count
+            row\class := frame\class
+            row\members := frame\members
+            row\opening := frame\opening
+            row\coded := walk\coded
+            row\squared := frame\squared
+            row\yields := frame\yields
+            row\opener := frame\opener
+            @@: slots (cast: (@@) frame\list\storage)
+            size_t: i 0U
+            while: i < count
+                @BindingField: field walk\fields + (walk\field_count + i)
+                field\slot := slots + i
+                field\class := Binding\fields\skipped
+                field\after := Binding\fields\skipped
+                i := i + 1U
+            frame\first := walk\field_count
+            frame\row := walk\list_count
+            walk\field_count := walk\field_count + count
+            walk\list_count := walk\list_count + 1U
+            return: 0
+    ---
+    walk_row_index_to_int:
+        @BindingWalk: walk
+        @BindingFrame: frame
+        size_t: index
+        return: int
+        # the field at index of the list that frame reads has been read, and no list was opened by it: what stands before the next
+        # field is its class in the log, where it is a field of an expression
+        logged:
+            @KernelArena: arena walk\arena
+            @BindingField: field walk\fields + (frame\first + index)
+            if: Binding\arena_place_to_int\skipped(arena field\slot) != 0
+                return: 0
+            field\class := frame\prev
+            field\after := frame\prev
+            return: 0
+    ---
     walk_popped_to_int:
         @BindingWalk: walk
         @BindingFrame: popped
         return: int
         # the list that was read ends, the list that holds the field it belongs to goes on: a group of one field is that field, any
-        # other list is a value; a depth modifier leaves what stood before it as it was
+        # other list is a value; a depth modifier leaves what stood before it as it was. The field that opened the list takes its class
+        # in the log
         closed:
             @BindingFrame: parent walk\frames + walk\depth
+            @BindingField: logged walk\fields + (parent\first + (parent\next - 1U))
             if: popped\opening = Binding\openings\depth
+                logged\class := Binding\fields\depth
+                logged\after := Binding\fields\depth
                 return: 0
             int: class Operand\class\value
             if: popped\opening = Binding\openings\group && popped\count = 1U
@@ -345,6 +436,11 @@ Binding:
             # what follows it, as a sign is where it has no left argument
             if: popped\yields = 0
                 class := Operand\class\absent
+            logged\class := class
+            logged\after := class
+            # a member that a step selects is a member whether it gives a value or not
+            if: popped\member != 0
+                logged\class := Operand\class\value
             parent\prev := class
             parent\step := 0
             parent\before_kind := 0
@@ -371,6 +467,7 @@ Binding:
             walk\push_typing := walk\typing
             walk\push_squared := 0
             walk\push_yields := 1
+            walk\push_member := 0
             return: 0
     ---
     walk_frame_slot_to_int:
@@ -708,7 +805,8 @@ Binding:
                 return: systemic()
             return: calling()
         # a Frame after a \: a TYPE written as a path under a pointer series, @Name\Name: x, declares the NAME its body starts with;
-        # any other is a member of what the path before it denotes, called with actuals
+        # any other is a member of what the path before it denotes, called with actuals. Either is the member that the step selects
+        # (a member list is logged for its step as a value, whatever it leaves before the next field)
         stepping:
             @KernelArena: arena walk\arena
             @lmx: body (cast: (@lmx) \slot)
@@ -717,11 +815,14 @@ Binding:
                 if: first < length(body)
                     @@: opening (cast: (@@) body\storage) + first
                     if: Printer\arena_place\field(arena opening) = Printer\field\atom && Printer\arena_place\operator(arena opening) = 0
-                        return: declaring()
+                        int: declared declaring()
+                        walk\push_member := 1
+                        return: declared
             int: outcome member()
             if: outcome = 1 || outcome < 0
                 return: outcome
             Binding\walk_top_list_to_int\push(walk top body Binding\classes\actuals 0 Binding\openings\frame)
+            walk\push_member := 1
             if: outcome = 0
                 walk\push_yields := Binding\walk_to_int\yields(walk)
             return: 0
@@ -1710,6 +1811,8 @@ Binding:
             Memory\address\free(walk\frames)
             Memory\address\free(walk\results)
             Memory\address\free(walk\contracts)
+            Memory\address\free(walk\fields)
+            Memory\address\free(walk\lists)
             Memory\address\free(walk)
             return: 0
     ---

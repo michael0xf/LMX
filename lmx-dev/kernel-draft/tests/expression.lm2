@@ -1,0 +1,260 @@
+include: "<stddef.h>"
+
+# The grouping of expressions (design/stage-3-translator/P4-EXPRESSIONS.md): each case of expression-reference.txt
+# (lmx-dev/redesign/sonnet/expression/expression_samples.py) is a source whose group probe has its method run bound by Binding, and
+# the lists the walk read grouped by Expression, the module of the source being the only one. The expected text is, for each list
+# read in the CODE of the method, in the order of the graph, the line of the list, `list` and its kind, then a line for each of its
+# expressions, indented by two spaces: an operand is its text, an operation is (sign left right), (pre sign argument) or (post sign
+# argument), a free square after a value is (index base), and a depth modifier the operation takes ends it with ` depth`; or the
+# line of a refusal, `refused RULE path`, the path that of its slot.
+ExpressionCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/expression-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t: at 0U
+        size_t: found 0U
+        size_t: failed 0U
+        while: at < count
+            # == name source-bytes expected-bytes
+            size_t: space at + 3U
+            while: reference[space] != ' '
+                space := space + 1U
+            size_t: next space + 1U
+            size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+            size_t: expected_bytes BindingCheck\reference_cursor\number(reference @next)
+            if: ExpressionCheck\source_count_expected_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes) = 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                failed := failed + 1U
+            at := next + source_bytes + expected_bytes
+            found := found + 1U
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 3
+        if: found < 8U
+            return: 4
+        Platform\text\line("kernel expression: PASS")
+        return: 0
+    ---
+    source_count_expected_bytes:
+        @char: source
+        size_t: count
+        @char: expected
+        size_t: bytes
+        return: int
+        matches:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 0
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: same 0
+            @char: written (cast: (@char) Memory\count_size\allocate(65536U 1U))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: written != 0 && refusal != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                # the group probe is the one whose method run is read, with the group as its DATA
+                @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
+                @lmx: code 0
+                if: group != 0
+                    code := BindingCheck\arena_group\method(arena group)
+                @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+                if: code != 0 && roots != 0
+                    @@: held (cast: (@@) roots\storage)
+                    held[0] := (cast: (@) document\root)
+                    size_t: used 0U
+                    @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+                    if: context != 0
+                        refusal\rule := 0
+                        int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+                        if: outcome = 0
+                            @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
+                            if: grouping != 0
+                                outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                                if: outcome = 0
+                                    used := ExpressionCheck\arena_grouping_written\lists(arena grouping written)
+                                Expression\walk_to_int\release(grouping)
+                        if: outcome != 0
+                            BindingCheck\arena_group_refusal\locate(arena document\root refusal)
+                            used := BindingCheck\refusal_written\line(refusal written)
+                        written[used] := 0
+                        Binding\walk_to_int\release(context)
+                    same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
+                    if: same = 0
+                        Platform\text\line(written)
+                    ---
+                ---
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            Memory\address\free(written)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: same
+    ---
+    arena_grouping_written:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        @char: written
+        return: size_t
+        # the text of the lists the walk of Binding read in the CODE of the method: the line of each, then a line for each of its
+        # expressions
+        lists:
+            size_t: used 0U
+            @BindingWalk: binding grouping\binding
+            size_t: index 0U
+            while: index < binding\list_count
+                @BindingList: row binding\lists + index
+                if: row\coded != 0
+                    used := ExpressionCheck\arena_row_written_used\header(arena row written used)
+                    size_t: number 0U
+                    size_t: roots Expression\walk_index_to_size_t\roots(grouping index)
+                    while: number < roots
+                        written[used] := ' '
+                        written[used + 1U] := ' '
+                        used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping Expression\walk_index_number_to_size_t\root(grouping index number) written used + 2U)
+                        written[used] := '\n'
+                        used := used + 1U
+                        number := number + 1U
+                index := index + 1U
+            return: used
+    ---
+    arena_row_written_used:
+        @KernelArena: arena
+        @BindingList: row
+        @char: written
+        size_t: used
+        return: size_t
+        # the line of a list: `list`, then `code` for the CODE of the method, `group` for a group, `depth` for a depth modifier,
+        # `square` for a square, and `frame` and the head of the Frame for any other
+        header:
+            used := ExpressionCheck\written_used_text\add(written used "list ")
+            if: row\opener = 0
+                used := ExpressionCheck\written_used_text\add(written used "code")
+            else:
+                if: row\opening = Binding\openings\group
+                    used := ExpressionCheck\written_used_text\add(written used "group")
+                if: row\opening = Binding\openings\depth
+                    used := ExpressionCheck\written_used_text\add(written used "depth")
+                if: row\opening = Binding\openings\frame && row\squared != 0
+                    used := ExpressionCheck\written_used_text\add(written used "square")
+                if: row\opening = Binding\openings\frame && row\squared = 0
+                    @lmx: head Names\arena_slot\lookup(arena row\opener)
+                    used := ExpressionCheck\written_used_text\add(written used "frame")
+                    if: head != 0
+                        written[used] := ' '
+                        used := BindingCheck\written_at_lmx\copy(written used + 1U head)
+            written[used] := '\n'
+            return: used + 1U
+    ---
+    written_used_text:
+        @char: written
+        size_t: used
+        @char: text
+        return: size_t
+        # the bytes of a text after used
+        add:
+            size_t: size Memory\text\measure(text)
+            Memory\destination_source_count\copy(written + used text size)
+            return: used + size
+    ---
+    arena_grouping_root_written_used:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        size_t: root
+        @char: written
+        size_t: used
+        return: size_t
+        # the text of the tree of an expression, from its root, read with a stack of what is left to write: a node, or a byte that
+        # follows what is on the stack above it (a byte is written as a number past a million)
+        tree:
+            size_t: room 12U * grouping\node_count + 32U
+            @size_t: stack (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+            if: stack = 0
+                return: used
+            size_t: top 1U
+            stack[0] := root
+            while: top != 0U
+                top := top - 1U
+                size_t: item stack[top]
+                if: item >= 1048576U
+                    written[used] := (cast: (char) (item - 1048576U))
+                    used := used + 1U
+                    continue
+                int: form Expression\walk_node_to_int\form(grouping item)
+                @@: slot Expression\walk_node_to_ref\slot(grouping item)
+                if: form = Expression\forms\operand
+                    used := ExpressionCheck\arena_slot_written_used\operand(arena slot written used)
+                    continue
+                @lmx: sign Names\arena_slot\lookup(arena slot)
+                written[used] := '('
+                used := used + 1U
+                if: form = Expression\forms\prefix
+                    used := ExpressionCheck\written_used_text\add(written used "pre ")
+                if: form = Expression\forms\suffix
+                    used := ExpressionCheck\written_used_text\add(written used "post ")
+                if: form = Expression\forms\subscript
+                    used := ExpressionCheck\written_used_text\add(written used "index")
+                else:
+                    used := BindingCheck\written_at_lmx\copy(written used sign)
+                # what follows, in the order it is written, pushed backwards: a space, the arguments, the depth modifier, the bracket
+                stack[top] := 1048576U + (cast: (size_t) ')')
+                top := top + 1U
+                if: Expression\walk_node_to_ref\depth(grouping item) != 0
+                    size_t: k 6U
+                    @char: tag " depth"
+                    while: k != 0U
+                        k := k - 1U
+                        stack[top] := 1048576U + (cast: (size_t) tag[k])
+                        top := top + 1U
+                if: form = Expression\forms\infix
+                    stack[top] := Expression\walk_node_to_size_t\right(grouping item)
+                    top := top + 1U
+                    stack[top] := 1048576U + (cast: (size_t) ' ')
+                    top := top + 1U
+                stack[top] := Expression\walk_node_to_size_t\left(grouping item)
+                top := top + 1U
+                stack[top] := 1048576U + (cast: (size_t) ' ')
+                top := top + 1U
+            Memory\address\free(stack)
+            return: used
+    ---
+    arena_slot_written_used:
+        @KernelArena: arena
+        @@: slot
+        @char: written
+        size_t: used
+        return: size_t
+        # the text of an operand: its item, and for a Frame or a square the head of it, as toLmx writes it, the lines of a block
+        # joined as one
+        operand:
+            int: noun Binding\nouns\name
+            int: field Printer\arena_place\field(arena slot)
+            if: field = Printer\field\frame || field = Printer\field\square
+                noun := Binding\nouns\call
+            @lmx: text BindingCheck\arena_slot_int_to_lmx\text(arena slot noun)
+            if: text = 0
+                return: used
+            size_t: first used
+            size_t: k 0U
+            while: k < length(text)
+                char: here \(cast: (@char) text\storage + k)
+                k := k + 1U
+                # the lines of a block join as one
+                if: here = '\n'
+                    here := ' '
+                    while: k < length(text) && \(cast: (@char) text\storage + k) = ' '
+                        k := k + 1U
+                written[used] := here
+                used := used + 1U
+            while: used > first && written[used - 1U] = ' '
+                used := used - 1U
+            return: used

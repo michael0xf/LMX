@@ -24,9 +24,24 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures 0U
         size_t: seed_index 0U
+        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(5U, sizeof(size_t)))
+        size_t: zero_at 0U
+        while: zero_at < 5U
+            kinds[zero_at] := 0U
+            zero_at := zero_at + 1U
         while: seed_index < 16U
-            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL)
+            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds)
             seed_index := seed_index + 1U
+        ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused")
+        ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
+        ParserRandomCheck\sequence\summary\line(kinds, 2U, "printer gives no text")
+        ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
+        ParserRandomCheck\sequence\summary\line(kinds, 4U, "printed text reads back differently")
+        @char: total_text ParserRandomCheck\sequence\digits\make(failures)
+        Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
+        Platform\text\line(total_text)
+        Memory\address\free(total_text)
+        Memory\address\free(kinds)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 6
@@ -34,10 +49,10 @@ ParserRandomCheck:
             return: 1
         Platform\text\line("kernel parser random: PASS")
         return: 0
-    ---
     sequence:
         @KernelArena: arena
         ulonglong: seed
+        @size_t: kinds
         return: size_t
         ulonglong: state 0ULL
         @char: text 0
@@ -66,6 +81,7 @@ ParserRandomCheck:
             st_first := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_root := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             case_index := 0U
+            failures := 0U
             while: case_index < 64U
                 one_source()
                 check\run()
@@ -81,7 +97,6 @@ ParserRandomCheck:
             Memory\address\free(dump)
             return: failures
         # one source and its expected dump, written with an explicit stack of open bodies (no recursion)
-        ---
         one_source:
             text_used := 0U
             dump_used := 0U
@@ -126,7 +141,6 @@ ParserRandomCheck:
                 field\run(kind, depth, top)
             return: text_used
         # one field of the body on top: its text goes to the source, its dump lines to the expected dump
-        ---
         field:
             size_t: kind
             size_t: depth
@@ -262,7 +276,7 @@ ParserRandomCheck:
                         code := 97U
                     utf8\put(code)
                     index := index + 1U
-        # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n
+        # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n \r; a raw line ending is an error (1.4.1)
         ---
         quoted:
             run:
@@ -280,7 +294,9 @@ ParserRandomCheck:
                         text_str\add("\\t")
                     if: code = 10U
                         text_str\add("\\n")
-                    if: code != 34U && code != 92U && code != 9U && code != 10U
+                    if: code = 13U
+                        text_str\add("\\r")
+                    if: code != 34U && code != 92U && code != 9U && code != 10U && code != 13U
                         utf8\put(code)
                     index := index + 1U
                 text_str\add("\"")
@@ -359,35 +375,44 @@ ParserRandomCheck:
             run:
                 @lmx: graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
-                    report\run("the parser refuses a generated source", "")
+                    @P0Document: refusal Parser\arena_source_count\parse(arena, text, text_used)
+                    report\run(0U, "the parser refuses a generated source", "", refusal)
+                    Parser\document\close(refusal)
                     return
                 @char: actual GraphDump\arena_structure\print(arena, graph)
                 if: Memory\left_right\compare(dump, actual) != 0
-                    report\run("the graph dump differs", actual)
+                    report\run(1U, "the graph dump differs", actual, 0)
                     Memory\address\free(actual)
                     return
                 Memory\address\free(actual)
                 @lmx: printed sys\toLmx(graph)
                 if: printed = 0
-                    report\run("the printer gives no text", "")
+                    report\run(2U, "the printer gives no text", "", 0)
                     return
                 @lmx: again sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
                 if: again = 0
-                    report\run("the printed text is refused", "")
+                    @P0Document: printed_refusal Parser\arena_source_count\parse(arena, (cast: (@char) printed\storage), length(printed))
+                    report\run(3U, "the printed text is refused", "", printed_refusal)
+                    Parser\document\close(printed_refusal)
                     return
                 @char: round GraphDump\arena_structure\print(arena, again)
                 if: Memory\left_right\compare(dump, round) != 0
-                    report\run("the printed text reads back differently", round)
+                    report\run(4U, "the printed text reads back differently", round, 0)
                     Memory\address\free(round)
                     return
                 Memory\address\free(round)
         # a mismatch: the seed, the index, the source, the expected dump and the actual one
         ---
         report:
+            size_t: kind
             @char: reason
             @char: actual
+            @P0Document: refusal
             run:
                 failures := failures + 1U
+                kinds[kind] := kinds[kind] + 1U
+                if: kinds[kind] > 3U
+                    return
                 @char: seed_text digits\make((cast: (size_t) seed))
                 @char: index_text digits\make(case_index)
                 Platform\text\line("parser random mismatch")
@@ -402,8 +427,35 @@ ParserRandomCheck:
                 Platform\text\line(dump)
                 Platform\text\line("actual dump")
                 Platform\text\line(actual)
+                if: refusal = 0
+                    Platform\text\line("no diagnostic record from the parser")
+                if: refusal != 0
+                    @char: code_text digits\make((cast: (size_t) refusal\code))
+                    @char: line_text digits\make(refusal\line)
+                    @char: column_text digits\make(refusal\column)
+                    Platform\text\line("refusal code")
+                    Platform\text\line(code_text)
+                    Platform\text\line("refusal line")
+                    Platform\text\line(line_text)
+                    Platform\text\line("refusal column")
+                    Platform\text\line(column_text)
+                    Platform\text\line("refusal message")
+                    Platform\text\line(refusal\message)
+                    Memory\address\free(code_text)
+                    Memory\address\free(line_text)
+                    Memory\address\free(column_text)
                 Memory\address\free(seed_text)
                 Memory\address\free(index_text)
+        ---
+        summary:
+            @size_t: counts
+            size_t: slot
+            const: @char: label
+            line:
+                @char: count_text digits\make(counts[slot])
+                Platform\text\line(label)
+                Platform\text\line(count_text)
+                Memory\address\free(count_text)
         # a body on the stack: its closer (0 none, 1 parenthesis, 2 square), its mode (1 vertical), the fields left,
         # the dump depth of its fields, the source indentation of its lines, and whether it is the root
         ---

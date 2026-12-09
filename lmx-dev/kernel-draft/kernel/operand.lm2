@@ -5,8 +5,10 @@ include: "<stddef.h>"
 # template at the place where it stands, by its arguments: an argument is unsuitable where it is absent, where it is another
 # operation, which has no value until it has arguments of its own, or where it is a TYPE, which is no value; where one argument is
 # unsuitable and the other is correct, the operation is unary on the correct side, if it declares the template of that side. One
-# function takes that decision for the step \ of a path, in Binding, and for every sign, in Expression, so that no sign, no TYPE
-# and no form of cast has a rule of its own.
+# function takes that decision for the step \ of a path, in Binding (a value before it makes it the step, anything else the
+# dereference of what follows), and for every sign, in Expression, so that no sign, no TYPE and no form of cast has a rule of its
+# own. The class of an argument is read by the one that reads the graph, from what it bound: a sign, and a word bound to an
+# operation, are operations; a word bound to a TYPE is a TYPE, and so is a group that holds nothing else; all the rest is a value.
 Operand:
     # what an argument is
     class:
@@ -20,33 +22,6 @@ Operand:
         int: bilateral 1
         int: prefix 2
         int: suffix 4
-    ---
-    arena_slot_to_int:
-        @KernelArena: arena
-        @@: slot
-        return: int
-        # the class of the node that stands in the cell slot of the markup: a sign, and a word bound to an operation, are operations;
-        # a word bound to a TYPE is a TYPE, and so is a group that holds nothing else; all the rest is a value. A group of one
-        # occurrence is that occurrence
-        argument:
-            @@: here slot
-            while: 1
-                @lmx: role Names\arena_slot\lookup(arena here)
-                @lmx: held (cast: (@lmx) \here)
-                if: role = 0
-                    return: Operand\class\value
-                if: Printer\arena_name_word\equals(arena role "operator") != 0
-                    return: Operand\class\operation
-                if: Printer\arena_name_word\equals(arena role "name") != 0
-                    int: kind Binding\arena_part_to_int\kind(arena held)
-                    if: kind = Binding\denotes\type
-                        return: Operand\class\type
-                    if: kind = Binding\denotes\operator
-                        return: Operand\class\operation
-                    return: Operand\class\value
-                if: Printer\arena_name_word\equals(arena role "group") = 0 || length(held) != Grammar\header\parts + 1U
-                    return: Operand\class\value
-                here := (cast: (@@) held\storage) + Grammar\header\parts
     ---
     left_right_declared_to_int:
         int: left

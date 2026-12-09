@@ -93,9 +93,9 @@ Ownership:
                 destination\eternal_last := source\eternal_last
             Arena\arena\reindex(destination)
             Names\arena_head_index_row\adopt(destination into\slot_names into\slot_index joined_names)
-            Names\arena_head_index_row\adopt(destination into\declarations into\declaration_index joined_declarations)
-            \from\owner := 0
-            \from\thread := 0
+            Names\arena_head_index_row\adopt(destination into\declarations into\declaration_index joined_declarations),
+            \from\owner := 0,
+            \from\thread := 0,
             \from\opened := 0
             # the root of the source holds nothing from here: its tables are the destination's now, and a record that
             # names it as its parent must not lead a collection into them, whose name rows are keyed by slot addresses

@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The gate of Binding on the draft itself (design/stage-3-translator/P3-BINDING.md): the modules which the check names in
 # LMX_KERNEL_TEST_MODULES are built as graphs in one arena, as the translator will have them. The methods are the call tree: the method
 # run of each Structure at the root of a module is an entry, and a Structure that a bound method calls, or whose address it writes, is
-# the next (Binding\arena_markup_work\callees), each read once as CODE with the Structure it stands in as its DATA. What no call reaches
+# the next (the work of the walk of Binding), each read once as CODE with the Structure it stands in as its DATA. What no call reaches
 # is a group, or is not compiled. Every word the draft writes as a reference must be bound; the refusals are printed, with the module
 # and the name of the method, and the check fails while one stands. The number of the methods bound is printed.
 BindingDraftCheck:
@@ -44,7 +44,7 @@ BindingDraftCheck:
             if: modules[at] = ';'
                 at := at + 1U
         @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
-        @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+        @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
         if: work = 0 || refusal = 0
             return: 2
         work\items := 0
@@ -177,7 +177,7 @@ BindingDraftCheck:
         @lmx: method
         @char: modules
         @BindingWork: work
-        @GrammarRefusal: refusal
+        @BindingRefusal: refusal
         return: int
         # one method of the call tree read as CODE with the Structure it stands in as its DATA, and bound among the roots, for the
         # target: 0 where it is bound, its callees added to work, 1 where it is refused, printed, -1 where memory is short
@@ -186,9 +186,15 @@ BindingDraftCheck:
             if: data = 0
                 return: 0
             refusal\rule := 0
-            @lmx: markup Grammar\arena_data_code_refusal\markup(arena data method refusal)
-            if: markup != 0 && Binding\arena_roots_target_group_code_markup_refusal\bind(arena roots target data method markup refusal) = 0
-                return: Binding\arena_markup_work\callees(arena markup work)
+            @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots target)
+            if: context = 0
+                return: -1
+            int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context data method refusal work)
+            Binding\walk_to_int\release(context)
+            if: outcome < 0
+                return: -1
+            if: outcome = 0
+                return: 0
             # the module the method stands in is the root above it; its name is that of its field
             @lmx: top method
             while: top\parent != 0
@@ -202,7 +208,20 @@ BindingDraftCheck:
             @lmx: head 0
             if: position < length(data)
                 head := Names\arena_slot\lookup(arena (cast: (@@) data\storage) + position)
-            BindingDraftCheck\arena_head_path_refusal\say(arena head path refusal)
+            # the Structure the refused word stands in, found by the numbers of its path from the Structure the method stands in
+            refusal\count := 0U
+            refusal\path := 0
+            BindingCheck\arena_group_refusal\locate(arena data refusal)
+            @lmx: where data
+            size_t: step 0U
+            while: where != 0 && step + 1U < refusal\count
+                @@: cells (cast: (@@) where\storage)
+                where := (cast: (@lmx) cells[refusal\path[step]])
+                step := step + 1U
+            if: refusal\count = 0U
+                where := 0
+            BindingDraftCheck\arena_head_path_refusal\say(arena head path refusal where)
+            Memory\address\free(refusal\path)
             Memory\address\free(path)
             return: 1
     ---
@@ -210,9 +229,10 @@ BindingDraftCheck:
         @KernelArena: arena
         @lmx: head
         @char: path
-        @GrammarRefusal: refusal
+        @BindingRefusal: refusal
+        @lmx: where
         # a reading that was refused: its module, the head of its Frame (none for the module itself), the rule, the word it stands
-        # at
+        # at, and the text of the Structure it stands in
         say:
             Platform\text\line(path)
             if: head != 0
@@ -222,7 +242,7 @@ BindingDraftCheck:
                     Platform\text\line(name)
                     Memory\address\free(name)
             if: refusal\rule = 0
-                Platform\text\line("no markup")
+                Platform\text\line("no rule")
                 return
             Platform\text\line(refusal\rule)
             @lmx: word Names\arena_slot\lookup(arena refusal\slot)
@@ -232,3 +252,14 @@ BindingDraftCheck:
                     Memory\destination_source_count\copy(spelled word\storage length(word))
                     Platform\text\line(spelled)
                     Memory\address\free(spelled)
+            if: where != 0
+                @lmx: text Printer\arena_structure\text(arena where)
+                if: text != 0
+                    size_t: shown length(text)
+                    if: shown > 300U
+                        shown := 300U
+                    @char: copy (cast: (@char) Memory\count_size\allocate(shown + 1U 1U))
+                    if: copy != 0
+                        Memory\destination_source_count\copy(copy text\storage shown)
+                        Platform\text\line(copy)
+                        Memory\address\free(copy)

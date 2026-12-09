@@ -171,6 +171,13 @@ GRAMMAR = {
                    '    structure fields=3\n      atom "x"\n      atom ":="\n      atom "y"\n'
                    '    structure fields=4\n      atom "\\"\n      atom "p"\n      atom ":="\n      atom "m"\n'
                    '    frame head="return" body=structure fields=1\n      atom "0"\n'),
+    # a Frame written with a colon holds the rest of its item, so no sign after it continues it: the line below it begins
+    # the next expression, and the comma after that line gathers the declaration above it into nothing (grammar 2.3)
+    "comma_colon_frame": ("f:\n    int: n 1\n    \\p := m,\n    return: 0\n",
+                          'structure fields=1\n  frame head="f" body=structure fields=3\n'
+                          '    frame head="int" body=structure fields=2\n      atom "n"\n      atom "1"\n'
+                          '    structure fields=4\n      atom "\\"\n      atom "p"\n      atom ":="\n      atom "m"\n'
+                          '    frame head="return" body=structure fields=1\n      atom "0"\n'),
     # a ; parts the segments, and the comma parts of a segment end with it
     "comma_segments": ("f(a - b, c d; e - f)\n",
                        'structure fields=1\n  frame head="f" body=structure fields=2\n    structure fields=3\n'

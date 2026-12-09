@@ -44,7 +44,7 @@ Schedule:
             @ScheduleFields: fields item_to_ref_ScheduleFields\fields(item)
             if: fields = 0
                 return: 1
-            \fields\started := now
+            \fields\started := now,
             \fields\state := state\waiting
             return: 0
         tick:

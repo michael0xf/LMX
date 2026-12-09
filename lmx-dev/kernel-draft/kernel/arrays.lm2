@@ -48,7 +48,7 @@ Arrays:
                     ---
                     i += 1U
             ---
-            \product := factor
+            \product := factor,
             \unknown := missing
             return: 0
     ---

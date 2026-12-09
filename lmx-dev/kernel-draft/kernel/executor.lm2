@@ -109,9 +109,9 @@ Executor:
             @KernelRootFields: canonical_roots (cast: (@KernelRootFields) canonical\root\storage)
             @KernelRootFields: parent_roots (cast: (@KernelRootFields) parent_arena\root\storage)
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            \canonical_roots\opened := 1
-            \parent_roots\opened := 1
-            \roots\opened := 1
+            \canonical_roots\opened := 1,
+            \parent_roots\opened := 1,
+            \roots\opened := 1,
             \fields\state := state\opened
             # R0 starts its parser, a child on its own lane that sys\fromLmx asks
             if: ParserService\arena_thread\start(arena thread) != 0
@@ -255,8 +255,8 @@ Executor:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @KernelRootFields: parent_roots (cast: (@KernelRootFields) parent_arena\root\storage)
             @KernelRootFields: context_roots (cast: (@KernelRootFields) canonical\root\storage)
-            \roots\opened := 0
-            \parent_roots\opened := 0
+            \roots\opened := 0,
+            \parent_roots\opened := 0,
             \context_roots\opened := 0
             Arena\arena\release(arena)
             Arena\arena\release(parent_arena)

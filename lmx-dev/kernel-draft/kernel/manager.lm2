@@ -50,7 +50,7 @@ Manager:
             @ManagerFields: fields item_to_ref_ManagerFields\fields(item)
             if: fields = 0
                 return: status\invalid
-            \fields\owner := 0
+            \fields\owner := 0,
             \fields\cursor := 0U
             return: status\ok
         ---

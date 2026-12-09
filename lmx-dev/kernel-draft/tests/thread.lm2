@@ -34,7 +34,7 @@ ThreadCheck:
                 return: 1
             @lmx: graph (cast: (@lmx) \fields\graph)
             @int: place (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
-            \place := 91
+            \place := 91,
             \result := 73
             return: 17
     return: int

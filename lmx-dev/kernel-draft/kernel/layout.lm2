@@ -638,80 +638,105 @@ layout:
     BuilderStep:
         @lmx: structure
         size_t: next
-    # the walk of Grammar: its arena and the bodies waiting for their roles, of items (0 CODE, 1 DATA) or of occurrences (2,
-    # 3 in a square); the kind of the body being read is the walk's own, for a Frame in a square is read apart
-    GrammarStep:
-        @lmx: list
-        size_t: from
-        size_t: past
-        @lmx: into
-        int: kind
-    GrammarWalk:
-        @KernelArena: arena
-        @GrammarStep: steps
-        size_t: count
-        size_t: capacity
-        int: failed
-        int: kind
-    # a node of the markup the refusal pass has open, the next of its parts, and whether its parts are steps, which take any
-    # name: 1 after the root of a path, 2 all of a word written with a prefix
-    GrammarFrame:
-        @lmx: parent
-        size_t: next
-        int: steps
-    # what Grammar refuses: the rule, the slot of the graph where the form starts, and the numbers of the fields from the
-    # group of the method down to it, which the caller frees
-    GrammarRefusal:
-        @char: rule
-        @@: slot
-        @size_t: path
-        size_t: count
     # a Structure Binding stands in while it looks a word up, and the number of the field of it that holds the way down to the
     # word; coded says whether it is the body of a method or a block in one, whose later fields the word does not see
     BindingLevel:
         @lmx: structure
         size_t: at
         int: coded
-    # a node of the markup the walk of Binding has open, its next part, the Structure its parts stand in, and how its parts
-    # are read: 1 the steps of a path, 2 the parts of a word written with a prefix, 3 the actuals of a call, 4 those of a group
-    # in them, 5 the actuals of a call whose head is a TYPE; for a call, the slot it stands on and the Structure that holds it
-    BindingFrame:
+    # a Structure a scan of the fields of a level has open, and the next of its fields
+    BindingScan:
         @lmx: parent
         size_t: next
-        @lmx: owner
+    # a list of fields the walk of Binding has open: the Structure it reads and its next field, how its fields are read (Binding
+    # classes), whether they are the members of a DATA, how the list was opened (Binding openings), whether a TYPE is what it holds,
+    # whether the Frame that holds it gives a value, the slot of that Frame and the Structure that holds that slot; and what stands in
+    # the expression it reads: the class of
+    # what stands before the next field, whether the field before it is a \ that joins a step, the kind and the slot, in its
+    # Structure, of what that step goes from, whether the path begins with a word written with @, and how many fields were read
+    BindingFrame:
+        @lmx: list
+        size_t: next
         int: class
-        @@: slot
+        int: members
+        int: opening
+        int: typing
+        int: squared
+        int: yields
+        @@: opener
         @lmx: placed
-    # the walk of Binding over the markup of a method: what it reads, the open nodes of the markup, the levels of the word
-    # it looks up, and what it found
+        int: prev
+        int: step
+        int: before_kind
+        @@: before_slot
+        @lmx: before_container
+        int: pathats
+        size_t: count
+    # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
+    # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
+    BindingResult:
+        @@: key
+        int: noun
+        int: kind
+        int: place
+        @@: target
+        @lmx: container
+    # a receiver the language reads by its word, and how (Binding receivers)
+    BindingContract:
+        @lmx: name
+        int: class
+    # what Binding refuses: the rule, the slot of the graph where the form starts, and the numbers of the fields from the group of the
+    # method down to it, which the caller frees
+    BindingRefusal:
+        @char: rule
+        @@: slot
+        @size_t: path
+        size_t: count
+    # the Structures a call tree reaches
+    BindingWork:
+        @@: items
+        size_t: count
+        size_t: room
+    # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
+    # and its results
     BindingWalk:
         @KernelArena: arena
         @lmx: roots
         @lmx: group
         @lmx: code
         @lmx: layout
-        @GrammarRefusal: refusal
+        @BindingRefusal: refusal
+        @BindingWork: work
         @BindingFrame: frames
         size_t: depth
         size_t: room
         @BindingLevel: levels
         size_t: count
         size_t: capacity
+        @BindingResult: results
+        size_t: result_count
+        size_t: result_room
+        @BindingContract: contracts
+        size_t: contract_count
         int: coded
         int: kind
         int: place
         @@: slot
-        @@: opener
-        @lmx: placed
+        @lmx: container
         @lmx: owner
         int: guarded
         int: shape
         size_t: pointers
         @lmx: target
         @@: alias
-    BindingWork:
-        @@: items
-        size_t: count
-        size_t: room
+        @lmx: alias_container
+        int: typing
+        @lmx: push_list
+        int: push_class
+        int: push_members
+        int: push_opening
+        int: push_typing
+        int: push_squared
+        int: push_yields
 end: layout
 sys\c\layout:

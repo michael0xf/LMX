@@ -37,7 +37,7 @@ ExecutionRoots:
                         \roots\execution_roots := \fields\next
                     else:
                         \previous\next := \fields\next
-                    fields\value := 0
+                    fields\value := 0,
                     \fields\next := 0
                     return: 0
                 previous := fields

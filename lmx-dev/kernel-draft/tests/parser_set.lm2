@@ -136,7 +136,7 @@ ParserSetCheck:
             number:
                 size_t: value 0U
                 while: reference[\cursor] >= '0' && reference[\cursor] <= '9'
-                    value := value * 10U + (cast: (size_t) (reference[\cursor] - '0'))
+                    value := value * 10U + (cast: (size_t) (reference[\cursor] - '0')),
                     \cursor := \cursor + 1U
                 \cursor := \cursor + 1U
                 return: value

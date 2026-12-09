@@ -430,7 +430,7 @@ Reparent:
                 result := status\invalid
                 if: owner != 0 && transfer != 0
                     @TransferFields: fields (cast: (@TransferFields) transfer\storage)
-                    \fields\external := \state\external
+                    \fields\external := \state\external,
                     \fields\materialize := 1
                     result := context_arena_transfer\publish(context arena transfer)
                 Ownership\arena\release(arena)

@@ -52,8 +52,6 @@ CASES = {
     "parser_service": "ParserServiceCheck\\run",
     "printer": "PrinterCheck\\run",
     "parser_random": "ParserRandomCheck\\run",
-    "grammar": "GrammarCheck\\run",
-    "grammar_draft": "GrammarDraftCheck\\run",
     "binding": "BindingCheck\\run",
     "binding_draft": "BindingDraftCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",

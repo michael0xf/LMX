@@ -210,7 +210,7 @@ GraphDump:
                     bytes_count\add((cast: (@char) name\storage) + 1U, length(name) - 1U)
                     word\add(" structure fields=")
                     decimal\add((cast: (ulonglong) counted\fields(tree)))
-                    word\add("\n")
+                    word\add("\n"),
                     \indent_at := \indent_at + 2U
                     return: tree
                 @lmx: type Records\value\type_of(value)
@@ -240,7 +240,7 @@ GraphDump:
                             ---
                         ---
                     decimal\add((cast: (ulonglong) counted\fields(body)))
-                    word\add("\n")
+                    word\add("\n"),
                     \indent_at := \indent_at + 1U
                     return: body
                 if: name != 0

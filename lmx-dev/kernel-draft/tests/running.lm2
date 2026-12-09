@@ -40,7 +40,7 @@ RunningCheck:
             if: written = 0
                 return: 2
             \written := isolation
-            isolation := 9
+            isolation := 9,
             \result := 0
             return: 0
         parent:
@@ -66,7 +66,7 @@ RunningCheck:
             @int: written (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
             if: written = 0
                 return: 6
-            \written := isolation
+            \written := isolation,
             \result := 0
             return: 0
         parent_manages:
@@ -87,7 +87,7 @@ RunningCheck:
             @int: written (cast: (@int) Records\owner_index_to_ref\read(graph 0U))
             if: written = 0
                 return: 6
-            \written := isolation
+            \written := isolation,
             \result := 0
             return: 0
         count:

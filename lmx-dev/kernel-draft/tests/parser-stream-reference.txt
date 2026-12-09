@@ -775,6 +775,23 @@ structure fields=1
       atom "m"
     frame head="return" body=structure fields=1
       atom "0"
+== comma_colon_frame 44 282 0
+f:
+    int: n 1
+    \\p := m,
+    return: 0
+structure fields=1
+  frame head="f" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "1"
+    structure fields=4
+      atom "\"
+      atom "p"
+      atom ":="
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "0"
 == comma_segments 21 257 0
 f(a - b, c d; e - f)
 structure fields=1

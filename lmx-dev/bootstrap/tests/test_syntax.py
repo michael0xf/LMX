@@ -77,6 +77,16 @@ class SourceTests(unittest.TestCase):
         self.assertEqual([s.tokens[0].text for s in roots], ['A', 'C'])
         self.assertEqual(roots[0].children[0].children[0].tokens[2].text, 'x')
 
+    def test_one_trailing_comma_ends_the_line_and_is_no_token_of_it(self):
+        plain = parse_source('A:\n    x := a + 1\n    \\p := 2\n')
+        commas = parse_source('A:\n    x := a + 1,\n    \\p := 2,\n')
+        self.assertEqual([[t.text for t in s.tokens] for s in commas[0].children],
+                         [[t.text for t in s.tokens] for s in plain[0].children])
+        self.assertEqual(len(commas[0].children), 2)
+        # two commas keep a skipped position, which the bootstrap does not read: the tokens stay as they are written
+        kept = parse_source('A:\n    x := a,,\n')
+        self.assertEqual([t.text for t in kept[0].children[0].tokens], ['x', ':=', 'a', ',', ','])
+
     def test_comment_only_line_keeps_frame(self):
         roots = parse_source('A:\n    int: x 1\n# comment\n    int: y 2\n')
         self.assertEqual(len(roots[0].children), 2)

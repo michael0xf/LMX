@@ -40,6 +40,6 @@ TestFile:
                 room := 1U
             @char: whole (cast: (@char) Memory\count_size\allocate(room 1U))
             Memory\destination_source_count\copy(whole buffer bytes)
-            Memory\address\free(buffer)
+            Memory\address\free(buffer),
             \out_count := bytes
             return: whole

@@ -72,7 +72,7 @@ ThreadMail:
         shut:
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             @lmx: box (cast: (@lmx) \fields\mail)
-            Post\arena_box_to_int\shut(arena box)
+            Post\arena_box_to_int\shut(arena box),
             \fields\mail := 0
             return: Post\status\ok
         close:
@@ -140,7 +140,7 @@ ThreadMail:
                                 Post\cursor_to_int\close(cursor)
                                 if: target = 0
                                     return: Post\status\invalid
-                                letter := Message\item_to_ref_MessageFields\fields(target)
+                                letter := Message\item_to_ref_MessageFields\fields(target),
                                 \result := \letter\graph
                                 return: Post\status\ok
                             ---

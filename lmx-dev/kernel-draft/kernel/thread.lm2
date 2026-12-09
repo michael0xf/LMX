@@ -194,8 +194,8 @@ Thread:
                 if: body != 0 && Calls\arena_graph_body\install(arena, graph, (cast: (@Calls\Body) body)) != 0
                     return: status\invalid
                 ---
-            \fields\mail := mail
-            \fields\slot := schedule
+            \fields\mail := mail,
+            \fields\slot := schedule,
             \fields\api := @API
             return: status\ok
         ---
@@ -277,7 +277,7 @@ Thread:
                     if: following < length(children)
                         Memory\destination_source_count\move(@values[index], @values[following], (length(children) - following) * sizeof(@))
                     children\length := length(children) - 1U
-                    values[length(children)] := 0
+                    values[length(children)] := 0,
                     \fields\parent := 0
                     @lmx: registry item_to_ref_lmx\service(parent)
                     if: registry != 0
@@ -372,7 +372,7 @@ Thread:
             size_t: previous length(children)
             Arrays\arena_item_count\resize(arena, children, previous + 1U)
             @@: values (cast: (@@) children\storage)
-            values[previous] := child
+            values[previous] := child,
             \fields\parent := parent
             Service\service_row\attach(item_to_ref_lmx\service(parent) row)
             return: status\ok
@@ -423,7 +423,7 @@ Thread:
             if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
                 \fields\state := state\done
                 return: status\stopped
-            \fields\turn += 1U
+            \fields\turn += 1U,
             \fields\state := state\turn
             Thread\item\make_current(item)
             return: status\ok
@@ -527,7 +527,7 @@ Thread:
                 index += 1U
             return: status\ok
         ---
-    int:
+    returned:
         return: int
         escape:
             @lmx: item ref_lmx\current()

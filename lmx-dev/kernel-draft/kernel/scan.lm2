@@ -597,7 +597,7 @@ Scan:
             if: width != 0U
                 breaks := breaks + 1U
                 next := next + width
-            \offset := next
+            \offset := next,
             \line := \line + breaks
     ---
     text_byte_count_index_incomplete:
@@ -1157,7 +1157,7 @@ Scan:
                 else:
                     matched := Scan\text_start_end_index_count_to_int\match_raw_comment_fence_line(text fence\scan_start current_end fence\fence_count)
                 if: matched != 0
-                    \next_offset := current_end + width
+                    \next_offset := current_end + width,
                     \next_line := fence\scan_line
                     if: width > 0U
                         \next_line := fence\scan_line + 1U
@@ -1419,7 +1419,7 @@ Scan:
             @char: text slice\text
             size_t: start \cursor
             size_t: i start
-            \out_quoted := 0
+            \out_quoted := 0,
             \out_implicit := 0
             if: i >= end_index
                 return: 1
@@ -1436,7 +1436,7 @@ Scan:
                 if: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index @i) = 0
                     return: 0
                 if: i >= end_index || (text[i] != '\\' && text[i] != '[' && text[i] != '@')
-                    \cursor := i
+                    \cursor := i,
                     \out_quoted := 1
                     return: 1
                 ---

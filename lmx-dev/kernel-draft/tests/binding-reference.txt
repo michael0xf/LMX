@@ -1,19 +1,17 @@
-== input 63 101 0
+== input 63 72 0
 probe:
     int: x 1
     return: int
     run:
         return: x
 declaration int: x 1 -> variable input 0 0
-member run: -> structure 0 2
 name x -> variable input 0 0
-== local 67 105 0
+== local 67 76 0
 probe:
     return: int
     run:
         int: y 2
         return: y
-member run: -> structure 0 1
 declaration int: y 2 -> variable local 0 1 0
 name y -> variable local 0 1 0
 == before_declaration 67 19 0
@@ -23,13 +21,12 @@ probe:
         return: y
         int: y 2
 refused B1 0 1 0 0
-== data_after_method 71 109 0
+== data_after_method 71 80 0
 probe:
     return: int
     run:
         return: later
     int: later 5
-member run: -> structure 0 1
 declaration int: later 5 -> variable input 0 2
 name later -> variable input 0 2
 == data_forward 80 17 0
@@ -40,7 +37,7 @@ probe:
     run:
         return: a
 refused B1 0 0 1
-== data_backward 80 169 0
+== data_backward 80 140 0
 probe:
     int: a 1
     int: b a + 1
@@ -50,9 +47,8 @@ probe:
 declaration int: a 1 -> variable input 0 0
 declaration int: -> variable input 0 1
 name a -> variable input 0 0
-member run: -> structure 0 3
 name b -> variable input 0 1
-== shadow 80 148 0
+== shadow 80 119 0
 probe:
     int: x 1
     return: int
@@ -60,7 +56,6 @@ probe:
         int: x 2
         return: x
 declaration int: x 1 -> variable input 0 0
-member run: -> structure 0 2
 declaration int: x 2 -> variable local 0 2 0
 name x -> variable local 0 2 0
 == duplicate 84 17 0
@@ -71,39 +66,35 @@ probe:
         int: x 2
         return: x
 refused B4 0 1 1
-== module_before 74 55 0
+== module_before 74 26 0
 Other:
     int: k 1
 probe:
     return: int
     run:
         return: Other
-member run: -> structure 1 1
 name Other -> structure 0
-== module_after 74 55 0
+== module_after 74 26 0
 probe:
     return: int
     run:
         return: Later
 Later:
     int: k 1
-member run: -> structure 0 1
 name Later -> structure 1
-== type_word 60 69 0
+== type_word 60 40 0
 probe:
     return: int
     run:
         return: sizeof(int)
-member run: -> structure 0 1
 call sizeof: -> system
 name int -> type
-== door_word 70 126 0
+== door_word 70 97 0
 probe:
     return: int
     run:
         int: r 0
         r := c.errno
-member run: -> structure 0 1
 declaration int: r 0 -> variable local 0 1 0
 name r -> variable local 0 1 0
 name c.errno -> door
@@ -113,7 +104,7 @@ probe:
     run:
         return: nothere
 refused B1 0 1 0 0
-== layout_type 92 73 0
+== layout_type 92 44 0
 layout:
     Rec:
         int: a
@@ -121,17 +112,15 @@ probe:
     return: int
     run:
         return: sizeof(Rec)
-member run: -> structure 1 1
 call sizeof: -> system
 name Rec -> type 0 0
-== modifier 79 114 0
+== modifier 79 85 0
 probe:
     const: int: limit 10
     return: int
     run:
         return: limit
 declaration int: limit 10 -> variable input 0 0 0
-member run: -> structure 0 2
 name limit -> variable input 0 0 0
 == duplicate_data 76 15 0
 probe:
@@ -149,14 +138,13 @@ probe:
             int: z 1
         return: z
 refused B1 0 1 1 0
-== block_outer 85 105 0
+== block_outer 85 76 0
 probe:
     return: int
     run:
         int: z 1
         if: 1
             return: z
-member run: -> structure 0 1
 declaration int: z 1 -> variable local 0 1 0
 name z -> variable local 0 1 0
 == later_outer 85 23 0
@@ -167,7 +155,7 @@ probe:
             return: z
         int: z 1
 refused B1 0 1 0 1 0 0
-== shadow_block 106 158 0
+== shadow_block 106 129 0
 probe:
     return: int
     run:
@@ -175,47 +163,47 @@ probe:
         if: 1
             int: x 2
             return: x
-member run: -> structure 0 1
 declaration int: x 1 -> variable local 0 1 0
 declaration int: x 2 -> variable local 0 1 1 1 0
 name x -> variable local 0 1 1 1 0
-== modifier_local 74 109 0
+== modifier_local 74 80 0
 probe:
     return: int
     run:
         const: int: y 3
         return: y
-member run: -> structure 0 1
 declaration int: y 3 -> variable local 0 1 0 0
 name y -> variable local 0 1 0 0
-== alias 83 112 0
+== alias 83 68 0
 probe:
     Pair :: (int int)
     return: int
     run:
         return: sizeof(Pair)
-alias (Pair :: (int int)) -> type 0 0
-member run: -> structure 0 2
+alias Pair -> type 0 0
 call sizeof: -> system
 name Pair -> type 0 0
-== group_variable 96 65 0
+== group_variable 96 34 0
 Outer:
     int: shared 1
     probe:
         return: int
         run:
             return: shared
-member run: -> structure 0 1 1
 name shared -> variable group 0 0
-== module_variable 59 57 0
+== module_variable 59 28 0
 int: g 7
 probe:
     return: int
     run:
         return: g
-member run: -> structure 1 1
 name g -> variable module 0
-== type_path 121 205 0
+== type_path 178 242 0
+Calls:
+    Host:
+        int: n
+    Body:
+        int: m
 probe:
     int: x 1
     @Calls\Host: entry
@@ -223,13 +211,14 @@ probe:
     run:
         @Calls\Body: action @x
         return: entry
-declaration int: x 1 -> variable input 0 0
-declaration -> variable input 0 1
-member run: -> structure 0 3
-declaration -> variable local 0 3 0
-name @x -> variable input 0 0
-name entry -> variable input 0 1
-== pointer_word 82 175 0
+declaration int: x 1 -> variable input 1 0
+name @Calls -> structure 0
+declaration Host: -> variable input 1 3
+name @Calls -> structure 0
+declaration Body: -> variable local 1 5 2
+name @x -> variable input 1 0
+name entry -> variable input 1 3
+== pointer_word 82 146 0
 probe:
     int: x 1
     return: int
@@ -237,11 +226,10 @@ probe:
         @int: p @x
         return: p
 declaration int: x 1 -> variable input 0 0
-member run: -> structure 0 2
 declaration @int: -> variable local 0 2 0
 name @x -> variable input 0 0
 name p -> variable local 0 2 0
-== labels 141 242 0
+== labels 141 186 0
 probe:
     int: p 1
     int: q 2
@@ -254,12 +242,10 @@ probe:
         f(a := p, b := q)
 declaration int: p 1 -> variable input 0 0
 declaration int: q 2 -> variable input 0 1
-member f: -> structure 0 2
-member run: -> structure 0 4
 call f: -> method 0 2 formals p q returns
 name p -> variable input 0 0
 name q -> variable input 0 1
-== door_type 194 180 0
+== door_type 194 165 0
 layout:
     timespec:
         foreign: "<time.h>"
@@ -270,13 +256,12 @@ probe:
         c.timespec: spec sys\c\zero(c.timespec)
         spec\tv_sec := 1
         return: 0
-member run: -> structure 1 1
-name spec -> variable local 1 1 0
+declaration c.timespec: -> variable local 1 1 0
 name sys -> system
 name c.timespec -> type 0 0
 name spec -> variable local 1 1 0
 name tv_sec -> variable field 0 0 1
-== label 105 168 0
+== label 105 112 0
 probe:
     int: p 1
     f:
@@ -286,22 +271,18 @@ probe:
     run:
         f(a := p)
 declaration int: p 1 -> variable input 0 0
-member f: -> structure 0 1
-member run: -> structure 0 3
 call f: -> method 0 1 formals p returns
 name p -> variable input 0 0
-== path_structure 84 119 0
+== path_structure 84 59 0
 probe:
     inner:
         int: a 1
     return: int
     run:
         return: inner\a
-member inner: -> structure 0 0
-member run: -> structure 0 2
 name inner -> structure 0 0
 name a -> variable field 0 0 0
-== path_record 122 133 0
+== path_record 122 104 0
 layout:
     Rec:
         int: left
@@ -312,10 +293,9 @@ probe:
     run:
         return: p\right
 declaration @Rec: -> variable input 1 0
-member run: -> structure 1 2
 name p -> variable input 1 0
 name right -> variable field 0 0 1
-== path_chain 139 166 0
+== path_chain 139 137 0
 layout:
     Inner:
         int: n
@@ -327,11 +307,10 @@ probe:
     run:
         return: o\inner\n
 declaration @Outer: -> variable input 1 0
-member run: -> structure 1 2
 name o -> variable input 1 0
 name inner -> variable field 0 1 0
 name n -> variable field 0 0 0
-== path_system 145 180 0
+== path_system 145 151 0
 layout:
     lmx:
         @lmx: parent
@@ -342,7 +321,6 @@ probe:
     run:
         return: child\parent\length
 declaration @lmx: child -> variable input 1 0
-member run: -> structure 1 2
 name child -> variable input 1 0
 name parent -> variable field 0 0 0
 name length -> variable field 0 0 1
@@ -401,7 +379,7 @@ probe:
     run:
         return: s\f
 refused B5 0 2 0 2
-== path_occurrence 132 106 0
+== path_occurrence 132 53 0
 probe:
     s:
         f:
@@ -411,11 +389,9 @@ probe:
     return: int
     run:
         return: s\[1]f
-member s: -> structure 0 0
-member run: -> structure 0 2
 name s -> structure 0 0
-name f -> structure 0 0 1
-== path_occurrence_call 126 115 0
+name [1]f -> structure 0 0 1
+== path_occurrence_call 126 59 0
 probe:
     s:
         f:
@@ -425,8 +401,6 @@ probe:
     return: int
     run:
         s\[0]f()
-member s: -> structure 0 0
-member run: -> structure 0 2
 name s -> structure 0 0
 call [0]f: -> method 0 0 0 formals
 == path_occurrence_missing 97 19 0
@@ -438,7 +412,7 @@ probe:
     run:
         return: s\[3]f
 refused B2 0 2 0 2
-== path_keyword 106 111 0
+== path_keyword 106 56 0
 probe:
     inner:
         end:
@@ -446,11 +420,9 @@ probe:
     return: int
     run:
         return: inner\end
-member inner: -> structure 0 0
-member run: -> structure 0 2
 name inner -> structure 0 0
-end -> structure 0 0 0
-== path_index 124 104 0
+name end -> structure 0 0 0
+== path_index 124 75 0
 layout:
     Pages:
         @uintptr_t: keys
@@ -460,7 +432,6 @@ probe:
     run:
         return: pages\keys[0]
 declaration @Pages: -> variable input 1 0
-member run: -> structure 1 2
 name pages -> variable input 1 0
 == path_index_missing 126 19 0
 layout:
@@ -472,7 +443,7 @@ probe:
     run:
         return: pages\nokeys[0]
 refused B2 1 2 0 2
-== path_unchecked 280 206 0
+== path_unchecked 280 147 0
 probe:
     plat:
         os:
@@ -488,14 +459,12 @@ probe:
         sys\anything(v)
         plat\ms()
         return: (v)\anything
-member plat: -> structure 0 0
 declaration int: v 1 -> variable input 0 1
-member run: -> structure 0 3
 name sys -> system
 name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
-== call_head 100 132 0
+== call_head 100 76 0
 probe:
     f:
         int: x
@@ -504,11 +473,9 @@ probe:
     run:
         f(1)
         f: 2
-member f: -> structure 0 0
-member run: -> structure 0 2
 call f: -> method 0 0 formals returns
 call f: -> method 0 0 formals returns
-== call_path 125 244 0
+== call_path 125 188 0
 probe:
     g:
         h:
@@ -518,30 +485,26 @@ probe:
         int: x 0
         g\h(1)
         x := g\h()
-member g: -> structure 0 0
-member run: -> structure 0 2
 declaration int: x 0 -> variable local 0 2 0
 name g -> structure 0 0
 call h: -> method 0 0 0 formals
 name x -> variable local 0 2 0
 name g -> structure 0 0
 call h: -> method 0 0 0 formals
-== call_pointer 63 107 0
+== call_pointer 63 78 0
 probe:
     @lmx: link
     return: int
     run:
         link(1)
 declaration @lmx: link -> variable input 0 0
-member run: -> structure 0 2
 call link: -> variable input 0 0
-== call_door_system 72 90 0
+== call_door_system 72 61 0
 probe:
     return: int
     run:
         c.puts("x")
         sizeof(int)
-member run: -> structure 0 1
 call c.puts: -> door
 call sizeof: -> system
 name int -> type
@@ -573,8 +536,8 @@ probe:
     return: int
     run:
         Pair(1 2)
-refused B6 0 2 0
-== call_step 116 133 0
+refused B6 0 4 0
+== call_step 116 104 0
 layout:
     Rec:
         int: left
@@ -585,7 +548,6 @@ probe:
     run:
         p\link(1)
 declaration @Rec: -> variable input 1 0
-member run: -> structure 1 2
 name p -> variable input 1 0
 call link: -> variable field 0 0 1
 == call_step_number 97 17 0
@@ -598,7 +560,7 @@ probe:
     run:
         p\left(1)
 refused B6 1 2 2
-== type_then_path 138 221 0
+== type_then_path 138 192 0
 layout:
     Rec:
         @lmx: entries
@@ -608,7 +570,6 @@ probe:
     run:
         @lmx: held (cast: (@lmx) \fields\entries)
 declaration @Rec: -> variable input 1 0
-member run: -> structure 1 2
 declaration @lmx: -> variable local 1 2 0
 call cast: -> system
 name @lmx -> type
@@ -638,7 +599,7 @@ probe:
     run:
         return: node
 refused B9 0 1 0 0
-== os_named 150 134 3
+== os_named 150 105 3
 probe:
     return: int
     run:
@@ -648,11 +609,10 @@ probe:
             default:
                 int: z 2
         return: z
-member run: -> structure 0 1
 os -> branch 0 1 0 0
 declaration int: z 1 -> variable local 0 1 0 0 0
 name z -> variable local 0 1 0 0 0
-win== os_default 150 134 5
+win== os_default 150 105 5
 probe:
     return: int
     run:
@@ -662,11 +622,10 @@ probe:
             default:
                 int: z 2
         return: z
-member run: -> structure 0 1
 os -> branch 0 1 0 1
 declaration int: z 2 -> variable local 0 1 0 1 0
 name z -> variable local 0 1 0 1 0
-linux== os_unread 152 134 3
+linux== os_unread 152 105 3
 probe:
     return: int
     run:
@@ -676,11 +635,10 @@ probe:
             default:
                 nothere(1)
         return: z
-member run: -> structure 0 1
 os -> branch 0 1 0 0
 declaration int: z 1 -> variable local 0 1 0 0 0
 name z -> variable local 0 1 0 0 0
-win== os_nothing 106 29 5
+win== os_nothing 106 0 5
 probe:
     return: int
     run:
@@ -688,7 +646,6 @@ probe:
             win:
                 nothere(1)
         return: 5
-member run: -> structure 0 1
 linux== os_no_target 86 17 0
 probe:
     return: int
@@ -716,7 +673,7 @@ probe:
                 int: z 1
             default
 refused B8 0 1 0 1
-win== os_member 214 123 3
+win== os_member 214 64 3
 probe:
     plat:
         os:
@@ -729,8 +686,6 @@ probe:
     return: int
     run:
         plat\ms()
-member plat: -> structure 0 0
-member run: -> structure 0 2
 name plat -> structure 0 0
 call ms: -> method 0 0 0 0 0 formals
 win== os_member_missing 214 17 5
@@ -747,7 +702,7 @@ probe:
     run:
         plat\ms()
 refused B2 0 2 2
-linux== formals_group 152 134 0
+linux== formals_group 152 74 0
 probe:
     adder:
         int: a
@@ -758,11 +713,9 @@ probe:
     return: int
     run:
         adder\add(1 2)
-member adder: -> structure 0 0
-member run: -> structure 0 2
 name adder -> structure 0 0
 call add: -> method 0 0 3 formals a b returns
-== formals_modifier 137 126 0
+== formals_modifier 137 66 0
 probe:
     adder:
         const: int: a 1
@@ -772,11 +725,9 @@ probe:
     return: int
     run:
         adder\add()
-member adder: -> structure 0 0
-member run: -> structure 0 2
 name adder -> structure 0 0
 call add: -> method 0 0 2 formals a b
-== formals_win 194 124 3
+== formals_win 194 64 3
 probe:
     adder:
         os:
@@ -789,11 +740,9 @@ probe:
     return: int
     run:
         adder\add()
-member adder: -> structure 0 0
-member run: -> structure 0 2
 name adder -> structure 0 0
 call add: -> method 0 0 1 formals w
-win== formals_default 194 124 5
+win== formals_default 194 64 5
 probe:
     adder:
         os:
@@ -806,11 +755,9 @@ probe:
     return: int
     run:
         adder\add()
-member adder: -> structure 0 0
-member run: -> structure 0 2
 name adder -> structure 0 0
 call add: -> method 0 0 1 formals d
-linux== signature_forms 209 235 0
+linux== signature_forms 209 90 0
 probe:
     SumData:
         int: a
@@ -822,13 +769,11 @@ probe:
     return: int
     run:
         return: 0
-member SumData: -> structure 0 0
-alias (Sum :: @SumData) -> type 0 1
-alias (Sig :: (int(a) int(b) return(int))) -> type 0 2
-alias (Fun :: int -> (int int)) -> type 0 3
-alias (Pair :: (int int)) -> type 0 4
-member run: -> structure 0 6
-== self_in_data 82 166 0
+alias Sum -> type 0 1
+alias Sig -> type 0 4
+alias Fun -> type 0 7
+alias Pair -> type 0 12
+== self_in_data 82 137 0
 probe:
     int: v probe\w
     int: w 2
@@ -839,8 +784,7 @@ declaration int: -> variable input 0 0
 name probe -> structure 0
 name w -> variable field 0 1
 declaration int: w 2 -> variable input 0 1
-member run: -> structure 0 3
-== signature_forward 98 17 0
+== signature_forward 98 15 0
 probe:
     Sum :: @SumData
     SumData:
@@ -848,8 +792,8 @@ probe:
     return: int
     run:
         return: 0
-refused B1 0 0 2
-== signature_path 104 106 0
+refused B1 0 2
+== signature_path 104 22 0
 probe:
     Sum :: @probe\SumData
     SumData:
@@ -857,31 +801,29 @@ probe:
     return: int
     run:
         return: 0
-alias (Sum :: @probe \ SumData) -> type 0 0
-member SumData: -> structure 0 1
-member run: -> structure 0 3
-== signature_value 63 17 0
+alias Sum -> type 0 0
+== signature_value 63 15 0
 probe:
     Sum :: 5
     return: int
     run:
         return: 0
-refused B7 0 0 2
-== signature_call 65 17 0
+refused B7 0 2
+== signature_call 65 15 0
 probe:
     Sum :: f()
     return: int
     run:
         return: 0
-refused B7 0 0 2
-== signature_operation 71 17 0
+refused B7 0 2
+== signature_operation 71 15 0
 probe:
     Sum :: int + int
     return: int
     run:
         return: 0
-refused B7 0 0 3
-== model_step 100 164 0
+refused B7 0 3
+== model_step 100 106 0
 probe:
     Api:
         int: count
@@ -889,9 +831,7 @@ probe:
     return: int
     run:
         return: api\count
-member Api: -> structure 0 0
 declaration @Api: -> variable input 0 1
-member run: -> structure 0 3
 name api -> variable input 0 1
 name count -> variable field 0 0 0
 == model_missing 102 19 0
@@ -903,7 +843,7 @@ probe:
     run:
         return: api\nothere
 refused B2 0 3 0 2
-== signature_template_formals 179 256 0
+== signature_template_formals 179 147 0
 probe:
     Adder:
         int: a
@@ -916,14 +856,11 @@ probe:
     return: int
     run:
         api\add(1 2)
-member Adder: -> structure 0 0
-alias (Add :: @probe \ Adder) -> type 0 1
-member API: -> structure 0 2
-declaration @API: -> variable input 0 3
-member run: -> structure 0 5
-name api -> variable input 0 3
-call add: -> variable field 0 2 0 formals a b returns
-== signature_group_formals 135 238 0
+alias Add -> type 0 1
+declaration @API: -> variable input 0 7
+name api -> variable input 0 7
+call add: -> variable field 0 6 0 formals a b returns
+== signature_group_formals 135 147 0
 probe:
     Add :: (int: a; int: b; return: int)
     API:
@@ -932,19 +869,16 @@ probe:
     return: int
     run:
         api\add(1 2)
-alias (Add :: (int(a) int(b) return(int))) -> type 0 0
-member API: -> structure 0 1
-declaration @API: -> variable input 0 2
-member run: -> structure 0 4
-name api -> variable input 0 2
-call add: -> variable field 0 1 0 formals a b returns
-== index_base 70 108 0
+alias Add -> type 0 0
+declaration @API: -> variable input 0 4
+name api -> variable input 0 4
+call add: -> variable field 0 3 0 formals a b returns
+== index_base 70 79 0
 probe:
     return: int
     run:
         int: a 0
         return: a[1]
-member run: -> structure 0 1
 declaration int: a 0 -> variable local 0 1 0
 index a[] -> variable local 0 1 0
 == index_unknown 59 19 0
@@ -953,7 +887,7 @@ probe:
     run:
         return: nothere[1]
 refused B1 0 1 0 0
-== frame_head 104 160 0
+== frame_head 104 103 0
 probe:
     lo:
         return: int
@@ -961,8 +895,6 @@ probe:
     run:
         int: v 0
         return: v[lo(): 2]
-member lo: -> structure 0 0
-member run: -> structure 0 2
 declaration int: v 0 -> variable local 0 2 0
 index v[] -> variable local 0 2 0
 frame lo: -> method 0 0
@@ -973,7 +905,7 @@ probe:
         int: v 0
         return: v[nothere(): 2]
 refused B1 0 1 1 0 0
-== operator_binary 129 219 0
+== operator_binary 129 160 0
 probe:
     int: left
     int: depth
@@ -986,10 +918,8 @@ probe:
 declaration int: left -> variable input 0 0
 declaration int: depth -> variable input 0 1
 declaration int: right -> variable input 0 2
-member plus: -> structure 0 4
-member run: -> structure 0 5
 name plus -> operator 0 4
-== operator_prefix 111 173 0
+== operator_prefix 111 115 0
 probe:
     int: depth
     int: right
@@ -1000,10 +930,8 @@ probe:
         return: neg 2
 declaration int: depth -> variable input 0 0
 declaration int: right -> variable input 0 1
-member neg: -> structure 0 3
-member run: -> structure 0 4
 name neg -> operator 0 3
-== operator_no_depth 114 175 0
+== operator_no_depth 114 116 0
 probe:
     int: left
     int: right
@@ -1014,15 +942,69 @@ probe:
         return: 1 plus 2
 declaration int: left -> variable input 0 0
 declaration int: right -> variable input 0 1
-member plus: -> structure 0 3
-member run: -> structure 0 4
 name plus -> structure 0 3
-== outside_declared 73 111 0
+== outside_declared 73 82 0
 probe:
     return: int
     run:
         int: test 1
         return: test
-member run: -> structure 0 1
 declaration int: test 1 -> variable local 0 1 0
 name test -> variable local 0 1 0
+== type_no_name 46 17 0
+probe:
+    return: int
+    run:
+        int()
+refused B6 0 1 0
+== type_not_name 47 19 0
+probe:
+    return: int
+    run:
+        int: 5
+refused B6 0 1 0 0
+== type_not_portable 52 17 0
+probe:
+    return: int
+    run:
+        int: ёж 1
+refused S9 0 1 0
+== cast_type_role 81 83 0
+API:
+    int: a
+probe:
+    return: int
+    run:
+        @int: p (cast: (@API) 0)
+declaration @int: -> variable local 1 1 0
+call cast: -> system
+name @API -> type 0
+== if_args 85 101 0
+probe:
+    int: a 1
+    return: int
+    run:
+        if: a = 1
+            return: a
+declaration int: a 1 -> variable input 0 0
+name a -> variable input 0 0
+name a -> variable input 0 0
+== data_member_unread 85 0 0
+probe:
+    inner:
+        return: nothere
+    return: int
+    run:
+        return: 0
+== unknown_dotted 61 19 0
+probe:
+    return: int
+    run:
+        return: nothing.here
+refused B1 0 1 0 0
+== quoted_head 47 17 0
+probe:
+    return: int
+    run:
+        "s": 1
+refused B1 0 1 0

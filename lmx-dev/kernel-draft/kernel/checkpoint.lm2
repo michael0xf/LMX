@@ -69,16 +69,16 @@ Checkpoint:
                 chunk := next
             Arena\arena\reindex(arena)
             arena\root := (cast: (@lmx) \saved\root)
-            arena\ready := \saved\ready
-            \roots\slot_names := \saved\slot_names
-            \roots\slot_index := \saved\slot_index
-            \roots\declarations := \saved\declarations
-            \roots\declaration_index := \saved\declaration_index
-            \roots\native := \saved\native
-            \roots\reserves := \saved\reserves
-            \roots\absents := \saved\absents
-            \roots\owner := \saved\owner
-            \roots\thread := \saved\thread
+            arena\ready := \saved\ready,
+            \roots\slot_names := \saved\slot_names,
+            \roots\slot_index := \saved\slot_index,
+            \roots\declarations := \saved\declarations,
+            \roots\declaration_index := \saved\declaration_index,
+            \roots\native := \saved\native,
+            \roots\reserves := \saved\reserves,
+            \roots\absents := \saved\absents,
+            \roots\owner := \saved\owner,
+            \roots\thread := \saved\thread,
             \roots\opened := \saved\opened
             # the saved indexes predate the point; their buckets are made again from the rows that remain
             Names\head_index\rechain(roots\slot_names roots\slot_index)

@@ -29,10 +29,10 @@ ProcessDeadline:
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0
-            \fields\thread := handle
+            \fields\thread := handle,
             \fields\callback := callback
             if: Platform\carrier_callback\start(handle callback) != 0
-                \fields\thread := 0
+                \fields\thread := 0,
                 \fields\callback := 0
                 Platform\callback_release\release(callback)
                 Memory\address\free(handle)
@@ -57,17 +57,17 @@ ProcessDeadline:
             if: Platform\carrier\join(handle) != 0
                 return: 1
             Platform\callback_release\release(callback)
-            Memory\address\free(handle)
-            \fields\thread := 0
-            \fields\callback := 0
-            \fields\deadline := 0U
+            Memory\address\free(handle),
+            \fields\thread := 0,
+            \fields\callback := 0,
+            \fields\deadline := 0U,
             \fields\armed := 0
             return: 0
         ---
     payload:
         @: payload
         return: int
-        int:
+        returned:
             return: int
             expire:
                 Platform\text\abort("lmx: the overall close deadline expired with the close still running; aborting rather than returning a partially closed runtime\n")
@@ -92,4 +92,4 @@ ProcessDeadline:
                 ---
             if: Memory\flag\acquire(fields\signaled) != 0
                 return: 0
-            return: int\expire()
+            return: returned\expire()

@@ -236,7 +236,7 @@ Service:
             @@: slots (cast: (@@) entries\storage)
             if: at < \fields\count
                 Memory\destination_source_count\move(@slots[at + 1U], @slots[at], (\fields\count - at) * sizeof(@))
-            slots[at] := row
+            slots[at] := row,
             \fields\count := \fields\count + 1U
         ---
     service_target:

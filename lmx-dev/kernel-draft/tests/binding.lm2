@@ -1,10 +1,10 @@
 include: "<stddef.h>"
 
 # The binding of words (design/stage-3-translator/P3-BINDING.md): each case of binding-reference.txt
-# (lmx-dev/redesign/sonnet/binding/binding_samples.py) is a source whose group probe has its method run read by Grammar and
-# bound by Binding, the module of the source being the only one. The expected text is a line for each node that has a result,
-# in the order of the graph: its role, its text, and `-> kind place path`, the path being the numbers of the fields from the
-# root of the source to the slot the word denotes; or the line of a refusal, as in the case grammar.
+# (lmx-dev/redesign/sonnet/binding/binding_samples.py) is a source whose group probe has its method run read as the graph it is and
+# bound by Binding, the module of the source being the only one. The expected text is a line for each node that was bound, in the
+# order it was bound: the noun it was bound as, its text, and `-> kind place path`, the path being the numbers of the fields from the
+# root of the source to the slot the word denotes; or the line of a refusal, `refused RULE path`, the path that of its slot.
 BindingCheck:
     return: int
     run:
@@ -19,14 +19,14 @@ BindingCheck:
         size_t: found 0U
         size_t: failed 0U
         while: at < count
-            # == name source-bytes expected-bytes
+            # == name source-bytes expected-bytes target-bytes
             size_t: space at + 3U
             while: reference[space] != ' '
                 space := space + 1U
             size_t: next space + 1U
-            size_t: source_bytes GrammarCheck\reference_cursor\number(reference @next)
-            size_t: expected_bytes GrammarCheck\reference_cursor\number(reference @next)
-            size_t: target_bytes GrammarCheck\reference_cursor\number(reference @next)
+            size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+            size_t: expected_bytes BindingCheck\reference_cursor\number(reference @next)
+            size_t: target_bytes BindingCheck\reference_cursor\number(reference @next)
             if: BindingCheck\source_count_expected_bytes_target_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + next + source_bytes + expected_bytes, target_bytes) = 0
                 reference[space] := 0
                 Platform\text\line("failed case:")
@@ -42,6 +42,19 @@ BindingCheck:
             return: 4
         Platform\text\line("kernel binding: PASS")
         return: 0
+    ---
+    reference_cursor:
+        @char: reference
+        @size_t: cursor
+        return: size_t
+        # the digits at a cursor of the file, then the byte after them
+        number:
+            size_t: made 0U
+            while: reference[\cursor] >= '0' && reference[\cursor] <= '9'
+                made := made * 10U + (cast: (size_t) (reference[\cursor] - '0')),
+                \cursor := \cursor + 1U
+            \cursor := \cursor + 1U
+            return: made
     ---
     source_count_expected_bytes_target_bytes:
         @char: source
@@ -60,34 +73,30 @@ BindingCheck:
                 return: 0
             int: same 0
             @char: written (cast: (@char) Memory\count_size\allocate(65536U 1U))
-            @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
             if: written != 0 && refusal != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
                 # the group probe is the one whose method run is read, with the group as its DATA
                 @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
                 @lmx: code 0
-                @lmx: markup 0
                 if: group != 0
-                    code := GrammarCheck\arena_group\method(arena group)
-                if: code != 0
-                    markup := Grammar\arena_data_code_refusal\markup(arena group code refusal)
+                    code := BindingCheck\arena_group\method(arena group)
                 @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
-                if: markup != 0 && roots != 0
+                if: code != 0 && roots != 0
                     @@: held (cast: (@@) roots\storage)
                     held[0] := (cast: (@) document\root)
                     size_t: used 0U
                     @lmx: platform 0
                     if: target_bytes != 0U
                         platform := Names\arena_bytes_count\intern(arena target target_bytes)
-                    int: outcome Binding\arena_roots_target_group_code_markup_refusal\bind(arena roots platform group code markup refusal)
-                    if: outcome = 0
-                        @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots platform)
-                        if: context != 0
-                            used := BindingCheck\arena_root_markup_written_context\bound(arena document\root markup written context)
-                        if: context != 0
-                            Binding\walk_to_int\release(context)
-                    else:
-                        Grammar\arena_group_refusal\locate(arena document\root refusal)
-                        used := GrammarCheck\refusal_written\line(refusal written)
+                    @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots platform)
+                    if: context != 0
+                        int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+                        if: outcome = 0
+                            used := BindingCheck\arena_root_context_written\results(arena document\root context written)
+                        else:
+                            BindingCheck\arena_group_refusal\locate(arena document\root refusal)
+                            used := BindingCheck\refusal_written\line(refusal written)
+                        Binding\walk_to_int\release(context)
                     same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
                     if: same = 0
                         Platform\text\line(written)
@@ -121,114 +130,227 @@ BindingCheck:
                 i := i + 1U
             return: 0
     ---
-    arena_root_markup_written_context:
+    arena_group:
         @KernelArena: arena
-        @lmx: root
-        @lmx: markup
+        @lmx: group
+        return: @lmx
+        # the method run of a group
+        method:
+            @@: slots (cast: (@@) group\storage)
+            size_t: i 0U
+            while: i < length(group)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + i) "run") != 0
+                    return: (cast: (@lmx) slots[i])
+                i := i + 1U
+            return: 0
+    ---
+    refusal_written:
+        @BindingRefusal: refusal
         @char: written
-        @BindingWalk: context
         return: size_t
-        # a line for each node of the markup that has a result, depth first in the order of the graph
-        bound:
-            @@lmx: nodes (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
-            @size_t: next (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
-            @GrammarRefusal: scratch (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
-            if: nodes = 0 || next = 0 || scratch = 0
+        # the line of a refusal: its rule, and after a space each the numbers of the path of its slot; nothing where there is none
+        line:
+            written[0] := 0
+            if: refusal\rule = 0
                 return: 0U
-            size_t: used 0U
+            @char: head "refused "
+            size_t: made Memory\text\measure(head)
+            Memory\destination_source_count\copy(written head made)
+            size_t: size Memory\text\measure(refusal\rule)
+            Memory\destination_source_count\copy(written + made refusal\rule size)
+            made := made + size
+            size_t: i 0U
+            while: i < refusal\count
+                written[made] := ' '
+                made := made + 1U
+                made := BindingCheck\written_at_value\number(written made refusal\path[i])
+                i := i + 1U
+            written[made] := '\n'
+            made := made + 1U
+            written[made] := 0
+            return: made
+    ---
+    arena_group_refusal:
+        @KernelArena: arena
+        @lmx: group
+        @BindingRefusal: refusal
+        # the path of the slot a refusal names: the numbers of the fields from group down to it, left in refusal; none where the
+        # slot is no field of a Structure under group
+        locate:
+            size_t: room 16U
+            @BindingScan: frames (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
+            if: frames = 0
+                return
+            frames\parent := group
             size_t: depth 0U
-            nodes[0] := markup
             while: 1
-                @lmx: entry nodes[depth]
-                if: next[depth] + Grammar\header\parts >= length(entry)
+                @BindingScan: top frames + depth
+                @lmx: here top\parent
+                if: top\next >= length(here)
                     if: depth = 0U
                         break
                     depth := depth - 1U
                     continue
-                @@: slot (cast: (@@) entry\storage) + (next[depth] + Grammar\header\parts)
-                next[depth] := next[depth] + 1U
-                @lmx: part (cast: (@lmx) \slot)
-                if: Grammar\arena_entry_to_lmx\result(arena part) != 0
-                    used := GrammarCheck\arena_written_used_depth_role_entry\line(arena, written, used, 0U, Names\arena_slot\lookup(arena slot), part)
-                    used := BindingCheck\arena_root_part_written_at_scratch\suffix(arena root part written used - 1U scratch)
-                    used := BindingCheck\arena_part_written_used_context_role\formals(arena part written used context Names\arena_slot\lookup(arena slot))
-                    written[used] := '\n'
-                    used := used + 1U
-                if: length(part) > Grammar\header\parts && depth + 1U < 64U
+                size_t: index top\next
+                top\next := index + 1U
+                @@: slots (cast: (@@) here\storage)
+                if: slots + index = refusal\slot
+                    refusal\path := (cast: (@size_t) Memory\count_size\allocate(depth + 1U sizeof(size_t)))
+                    if: refusal\path != 0
+                        size_t: k 0U
+                        while: k <= depth
+                            @BindingScan: open frames + k
+                            refusal\path[k] := open\next - 1U
+                            k := k + 1U
+                        refusal\count := depth + 1U
+                    break
+                if: Records\value\type_of((cast: (@byte) slots[index])) = Types\arena_to_ref_lmx\structure(arena)
+                    if: depth + 1U = room
+                        room := 2U * room
+                        @BindingScan: grown (cast: (@BindingScan) Memory\count_size\allocate(room sizeof(BindingScan)))
+                        if: grown = 0
+                            break
+                        Memory\destination_source_count\copy(grown frames (depth + 1U) * sizeof(BindingScan))
+                        Memory\address\free(frames)
+                        frames := grown
                     depth := depth + 1U
-                    nodes[depth] := part
-                    next[depth] := 0U
-                ---
+                    @BindingScan: pushed frames + depth
+                    pushed\parent := (cast: (@lmx) slots[index])
+                    pushed\next := 0U
+            Memory\address\free(frames)
+    ---
+    arena_root_context_written:
+        @KernelArena: arena
+        @lmx: root
+        @BindingWalk: context
+        @char: written
+        return: size_t
+        # a line for each node that was bound, in the order it was bound
+        results:
+            @BindingRefusal: scratch (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: scratch = 0
+                return: 0U
+            size_t: used 0U
+            size_t: i 0U
+            while: i < context\result_count
+                used := BindingCheck\arena_root_result_written_used_context\line(arena root context\results + i written used context scratch)
+                i := i + 1U
             written[used] := 0
-            Memory\address\free(nodes)
-            Memory\address\free(next)
             Memory\address\free(scratch\path)
             Memory\address\free(scratch)
             return: used
     ---
-    arena_root_part_written_at_scratch:
+    arena_root_result_written_used_context:
         @KernelArena: arena
         @lmx: root
-        @lmx: part
+        @BindingResult: result
         @char: written
-        size_t: at
-        @GrammarRefusal: scratch
+        size_t: used
+        @BindingWalk: context
+        @BindingRefusal: scratch
         return: size_t
-        # the end of a line of a node that has a result: ` -> kind place path`, the place only for a variable
-        suffix:
-            size_t: made at
-            @@: cells (cast: (@@) part\storage)
-            @lmx: result Grammar\arena_entry_to_lmx\result(arena part)
-            @@: held (cast: (@@) result\storage)
+        # the line of a node: its noun, the text of its item, then ` -> kind place path`, the place only for a variable, the path the
+        # numbers of the fields from the root to the slot it denotes; for a call that is bound to a Structure, ` formals` and the name of
+        # each of its inputs, then ` returns` where it gives a result
+        line:
+            size_t: made used
+            @char: noun Binding\int_to_char\noun(result\noun)
+            size_t: size Memory\text\measure(noun)
+            Memory\destination_source_count\copy(written + made noun size)
+            made := made + size
+            @lmx: text BindingCheck\arena_slot_int_to_lmx\text(arena result\key result\noun)
+            if: text != 0 && result\noun != Binding\nouns\os
+                written[made] := ' '
+                made := made + 1U
+                size_t: k 0U
+                while: k < length(text)
+                    char: here \(cast: (@char) text\storage + k)
+                    k := k + 1U
+                    # the lines of a block join as one
+                    if: here = '\n'
+                        here := ' '
+                        while: k < length(text) && \(cast: (@char) text\storage + k) = ' '
+                            k := k + 1U
+                        ---
+                    written[made] := here
+                    made := made + 1U
+                ---
             @char: arrow " -> "
             Memory\destination_source_count\copy(written + made arrow Memory\text\measure(arrow))
             made := made + Memory\text\measure(arrow)
-            made := BindingCheck\written_at_lmx\copy(written made Names\arena_slot\lookup(arena cells + Grammar\header\result))
-            if: length(result) = 2U
+            @char: kind Binding\int_to_char\kind(result\kind)
+            Memory\destination_source_count\copy(written + made kind Memory\text\measure(kind))
+            made := made + Memory\text\measure(kind)
+            if: result\kind = Binding\denotes\variable
                 written[made] := ' '
                 made := made + 1U
-                made := BindingCheck\written_at_lmx\copy(written made Names\arena_slot\lookup(arena held + 1U))
-            @@: target (cast: (@@) \(cast: (@@) held[0]))
+                @char: place Binding\int_to_char\place(result\place)
+                Memory\destination_source_count\copy(written + made place Memory\text\measure(place))
+                made := made + Memory\text\measure(place)
             Memory\address\free(scratch\path)
             scratch\path := 0
             scratch\count := 0U
-            if: target != 0
-                scratch\slot := target
-                Grammar\arena_group_refusal\locate(arena root scratch)
+            if: result\target != 0
+                scratch\slot := result\target
+                BindingCheck\arena_group_refusal\locate(arena root scratch)
             size_t: i 0U
             while: i < scratch\count
                 written[made] := ' '
                 made := made + 1U
                 made := BindingCheck\written_at_value\number(written made scratch\path[i])
                 i := i + 1U
-            return: made
+            made := BindingCheck\arena_result_written_used_context\formals(arena result written made context)
+            written[made] := '\n'
+            return: made + 1U
     ---
-    arena_part_written_used_context_role:
+    arena_slot_int_to_lmx:
         @KernelArena: arena
-        @lmx: part
+        @@: slot
+        int: noun
+        return: @lmx
+        # the text of a node: for the nouns that stand on a Frame, the head of it as toLmx writes it, its body left out; for any other,
+        # its item
+        text:
+            @lmx: name Names\arena_slot\lookup(arena slot)
+            int: framed (cast: (int) (noun != Binding\nouns\name && noun != Binding\nouns\alias && name != 0 && Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\structure(arena)))
+            if: framed != 0
+                @lmx: frame Graph\arena_parent_count\create(arena 0 1U)
+                @@: held (cast: (@@) frame\storage)
+                held[0] := (cast: (@) Graph\arena_parent_count\create(arena 0 0U))
+                Names\arena_slot_record\bind(arena @held[0] name)
+                return: Printer\arena_structure\text(arena frame)
+            @lmx: item Graph\arena_parent_count\create(arena 0 1U)
+            @@: cells (cast: (@@) item\storage)
+            cells[0] := \slot
+            if: name != 0
+                Names\arena_slot_record\bind(arena @cells[0] name)
+            return: Printer\arena_structure\text(arena item)
+    ---
+    arena_result_written_used_context:
+        @KernelArena: arena
+        @BindingResult: result
         @char: written
         size_t: used
         @BindingWalk: context
-        @lmx: role
         return: size_t
-        # for the head of a call that has a DATA, ` formals` and the name of each input of what it calls, then ` returns` where it
-        # gives a result: the line after used
+        # for a call that is bound to a Structure, ` formals` and the name of each input, then ` returns` where it gives a result: the line
+        # after used
         formals:
-            if: Printer\arena_name_word\equals(arena role "call") = 0 || Binding\walk_part_to_int\formals(context part) < 0
+            if: result\noun != Binding\nouns\call || Binding\walk_result_to_int\formals(context result) < 0
                 return: used
             size_t: made used
             @char: word " formals"
             Memory\destination_source_count\copy(written + made word Memory\text\measure(word))
             made := made + Memory\text\measure(word)
-            size_t: count (cast: (size_t) Binding\walk_part_to_int\formals(context part))
+            size_t: count (cast: (size_t) Binding\walk_result_to_int\formals(context result))
             size_t: i 0U
             while: i < count
-                @@: slot Binding\walk_part_size_t_to_ref\formal(context part i)
+                @@: slot Binding\walk_result_size_t_to_ref\formal(context result i)
                 written[made] := ' '
                 made := made + 1U
-                made := BindingCheck\written_at_lmx\copy(written made Binding\walk_place_to_lmx\declared(context slot))
+                made := BindingCheck\written_at_lmx\copy(written made Binding\walk_container_at_to_lmx\declared(context context\container Binding\arena_list_slot_to_size_t\index(arena context\container slot)))
                 i := i + 1U
-            if: Binding\walk_part_to_ref\result(context part) != 0
+            if: Binding\walk_result_to_ref\returned(context result) != 0
                 @char: returns " returns"
                 Memory\destination_source_count\copy(written + made returns Memory\text\measure(returns))
                 made := made + Memory\text\measure(returns)

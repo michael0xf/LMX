@@ -215,7 +215,7 @@ Names:
             fields\key := key
             fields\value := value
             fields\next := (cast: (@@) next)
-            fields\chain := (cast: (@@) chain)
+            fields\chain := (cast: (@@) chain),
             \head := row
             if: \index = 0
                 Names\arena_head_index_count\fill(arena head index 64U)

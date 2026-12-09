@@ -130,7 +130,7 @@ Parser:
                     if: stop > start && text[stop - 1U] = '\r'
                         stop := stop - 1U
                     ---
-                \out_start := start
+                \out_start := start,
                 \out_stop := stop
                 return: 1
             size_t: quote 0U
@@ -138,7 +138,7 @@ Parser:
                 quote := 1U
             if: text[quote] != '"' || count < quote + 2U
                 return: 0
-            \out_start := quote + 1U
+            \out_start := quote + 1U,
             \out_stop := count - 1U
             return: 1
     ---
@@ -328,7 +328,7 @@ Parser:
                     continue
                 column := column + 1U
                 i := i + 1U
-            \out_line := line
+            \out_line := line,
             \out_column := column
     ---
     document_payload_document_payload_offset:
@@ -665,8 +665,8 @@ Parser:
         stream_wait_place:
             if: document = 0 || document\stream = 0
                 return: 0
-            \offset := document\stream\offset
-            \line := document\stream\line
+            \offset := document\stream\offset,
+            \line := document\stream\line,
             \phase := document\stream\phase
             return: 1
     ---
@@ -1152,7 +1152,7 @@ Parser:
                 if: stream\based = 0
                     stream\based := 1
                     stream\columns[0] := column
-                    stream\column_count := 1U
+                    stream\column_count := 1U,
                     \out_level := 0U
                     return: 0
                 if: column < stream\columns[0]

@@ -77,7 +77,7 @@ Post:
             if: inbox = 0
                 Ownership\arena\release(private_arena)
                 return: status\full
-            \fields\inbox_arena := private_arena
+            \fields\inbox_arena := private_arena,
             \fields\inbox := inbox
             return: status\ok
         closable:
@@ -120,23 +120,23 @@ Post:
                 @KernelArena: donor (cast: (@KernelArena) \slot\source_arena)
                 if: donor != 0
                     Ownership\arena\release(donor)
-                \slot\target := 0
-                \slot\source_arena := 0
-                \fields\inbox_head := (index + 1U) % length(inbox)
+                \slot\target := 0,
+                \slot\source_arena := 0,
+                \fields\inbox_head := (index + 1U) % length(inbox),
                 \fields\inbox_count := \fields\inbox_count - 1U
             if: private_arena != 0
                 Ownership\arena\release(private_arena)
-            \fields\inbox := 0
-            \fields\inbox_arena := 0
-            \fields\inbox_head := 0U
-            \fields\inbox_tail := 0U
-            \fields\outbox := 0
-            \fields\outbox_tail := 0
-            \fields\staged := 0
-            \fields\staged_tail := 0
-            \fields\free_nodes := 0
-            \fields\inbox_count := 0U
-            \fields\outbox_count := 0U
+            \fields\inbox := 0,
+            \fields\inbox_arena := 0,
+            \fields\inbox_head := 0U,
+            \fields\inbox_tail := 0U,
+            \fields\outbox := 0,
+            \fields\outbox_tail := 0,
+            \fields\staged := 0,
+            \fields\staged_tail := 0,
+            \fields\free_nodes := 0,
+            \fields\inbox_count := 0U,
+            \fields\outbox_count := 0U,
             \fields\staged_count := 0U
             box_to_int\leave(box)
             return: status\ok
@@ -199,7 +199,7 @@ Post:
                     Platform\ms\milliseconds(0U)
                     attempts := 0U
                 ---
-            Memory\counter_value\store(fields\monitor_owner self)
+            Memory\counter_value\store(fields\monitor_owner self),
             \fields\monitor_depth := 1U
             return: status\ok
         leave:
@@ -243,11 +243,11 @@ Post:
                 @lmx: destination (cast: (@lmx) into[index])
                 @PostInboxSlotFields: source_fields (cast: (@PostInboxSlotFields) source\storage)
                 @PostInboxSlotFields: destination_fields (cast: (@PostInboxSlotFields) destination\storage)
-                \destination_fields\target := \source_fields\target
+                \destination_fields\target := \source_fields\target,
                 \destination_fields\source_arena := \source_fields\source_arena
                 index += 1U
-            \fields\inbox := grown
-            \fields\inbox_head := 0U
+            \fields\inbox := grown,
+            \fields\inbox_head := 0U,
             \fields\inbox_tail := \fields\inbox_count
             return: status\ok
         publish:
@@ -262,10 +262,10 @@ Post:
             else:
                 @PostLinkFields: previous (cast: (@PostLinkFields) tail\storage)
                 \previous\next := \fields\staged
-            \fields\outbox_tail := \fields\staged_tail
-            \fields\outbox_count := \fields\outbox_count + \fields\staged_count
-            \fields\staged := 0
-            \fields\staged_tail := 0
+            \fields\outbox_tail := \fields\staged_tail,
+            \fields\outbox_count := \fields\outbox_count + \fields\staged_count,
+            \fields\staged := 0,
+            \fields\staged_tail := 0,
             \fields\staged_count := 0U
             return: status\ok
         discard:
@@ -276,12 +276,12 @@ Post:
             while: row != 0
                 @PostLinkFields: link (cast: (@PostLinkFields) row\storage)
                 @lmx: next (cast: (@lmx) \link\next)
-                \link\target := 0
-                \link\next := \fields\free_nodes
+                \link\target := 0,
+                \link\next := \fields\free_nodes,
                 \fields\free_nodes := row
                 row := next
-            \fields\staged := 0
-            \fields\staged_tail := 0
+            \fields\staged := 0,
+            \fields\staged_tail := 0,
             \fields\staged_count := 0U
             return: status\ok
         ---
@@ -339,7 +339,7 @@ Post:
                 \slot\source_arena := donor
             else:
                 \slot\source_arena := 0
-            \fields\inbox_tail := (at + 1U) % length(inbox)
+            \fields\inbox_tail := (at + 1U) % length(inbox),
             \fields\inbox_count := \fields\inbox_count + 1U
             box_to_int\leave(box)
             return: status\ok
@@ -355,7 +355,7 @@ Post:
             @lmx: row (cast: (@lmx) \fields\free_nodes)
             if: row != 0
                 @PostLinkFields: link (cast: (@PostLinkFields) row\storage)
-                \fields\free_nodes := \link\next
+                \fields\free_nodes := \link\next,
                 \link\next := 0
                 return: row
             row := RuntimeRecords\arena_parent_count\create_shape(arena, box, sizeof(PostLinkFields) / sizeof(@))
@@ -384,11 +384,11 @@ Post:
                 if: arena = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0
                     box_to_int\leave(box)
                     return: 0
-                Ownership\arena\release(donor)
+                Ownership\arena\release(donor),
                 \slot\source_arena := 0
             @lmx: target (cast: (@lmx) \slot\target)
-            \slot\target := 0
-            \fields\inbox_head := (index + 1U) % length(inbox)
+            \slot\target := 0,
+            \fields\inbox_head := (index + 1U) % length(inbox),
             \fields\inbox_count := \fields\inbox_count - 1U
             box_to_int\leave(box)
             arena_target\received(arena target)
@@ -423,7 +423,7 @@ Post:
             if: row = 0
                 return: status\full
             @PostLinkFields: link (cast: (@PostLinkFields) row\storage)
-            \link\target := target
+            \link\target := target,
             \link\next := 0
             @lmx: tail (cast: (@lmx) \fields\staged_tail)
             if: tail = 0
@@ -431,7 +431,7 @@ Post:
             else:
                 @PostLinkFields: previous (cast: (@PostLinkFields) tail\storage)
                 \previous\next := row
-            \fields\staged_tail := row
+            \fields\staged_tail := row,
             \fields\staged_count := \fields\staged_count + 1U
             return: status\ok
         ---
@@ -461,9 +461,9 @@ Post:
             \fields\outbox := \link\next
             if: \fields\outbox = 0
                 \fields\outbox_tail := 0
-            \fields\outbox_count := \fields\outbox_count - 1U
-            \link\target := 0
-            \link\next := \fields\free_nodes
+            \fields\outbox_count := \fields\outbox_count - 1U,
+            \link\target := 0,
+            \link\next := \fields\free_nodes,
             \fields\free_nodes := row
             return: target
         api:
@@ -575,7 +575,7 @@ Post:
                 if: arena = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0
                     box_to_int\leave(box)
                     return: 0
-                Ownership\arena\release(donor)
+                Ownership\arena\release(donor),
                 \slot\source_arena := 0
             @lmx: result (cast: (@lmx) \slot\target)
             size_t: index \current\index
@@ -586,17 +586,17 @@ Post:
                 @lmx: source (cast: (@lmx) slots[from])
                 @PostInboxSlotFields: destination_fields (cast: (@PostInboxSlotFields) destination\storage)
                 @PostInboxSlotFields: source_fields (cast: (@PostInboxSlotFields) source\storage)
-                \destination_fields\target := \source_fields\target
+                \destination_fields\target := \source_fields\target,
                 \destination_fields\source_arena := \source_fields\source_arena
                 index += 1U
             size_t: tail (\fields\inbox_head + \fields\inbox_count - 1U) % length(inbox)
             @lmx: last (cast: (@lmx) slots[tail])
             @PostInboxSlotFields: last_fields (cast: (@PostInboxSlotFields) last\storage)
-            \last_fields\target := 0
-            \last_fields\source_arena := 0
+            \last_fields\target := 0,
+            \last_fields\source_arena := 0,
             \fields\inbox_count := \fields\inbox_count - 1U
             if: \fields\inbox_count = 0U
-                \fields\inbox_head := 0U
+                \fields\inbox_head := 0U,
                 \fields\inbox_tail := 0U
             else:
                 \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % length(inbox)
@@ -612,9 +612,9 @@ Post:
             if: cursor = 0
                 return: status\ok
             @PostCursorFields: fields (cast: (@PostCursorFields) cursor\storage)
-            \fields\box := 0
-            \fields\index := 0U
-            \fields\has_current := 0
+            \fields\box := 0,
+            \fields\index := 0U,
+            \fields\has_current := 0,
             \fields\open := 0
             return: status\ok
         ---
@@ -693,17 +693,17 @@ Post:
                     @lmx: from_row (cast: (@lmx) slots[from])
                     @PostInboxSlotFields: into (cast: (@PostInboxSlotFields) into_row\storage)
                     @PostInboxSlotFields: previous (cast: (@PostInboxSlotFields) from_row\storage)
-                    \into\target := \previous\target
+                    \into\target := \previous\target,
                     \into\source_arena := \previous\source_arena
                     position += 1U
                 size_t: tail (\fields\inbox_head + \fields\inbox_count - 1U) % length(inbox)
                 @lmx: tail_row (cast: (@lmx) slots[tail])
                 @PostInboxSlotFields: last (cast: (@PostInboxSlotFields) tail_row\storage)
-                \last\target := 0
-                \last\source_arena := 0
+                \last\target := 0,
+                \last\source_arena := 0,
                 \fields\inbox_count := \fields\inbox_count - 1U
                 if: \fields\inbox_count = 0U
-                    \fields\inbox_head := 0U
+                    \fields\inbox_head := 0U,
                     \fields\inbox_tail := 0U
                 else:
                     \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % length(inbox)

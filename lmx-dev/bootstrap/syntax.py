@@ -550,7 +550,12 @@ def parse_source(text: str, source: str = "<input>") -> list[Statement]:
         opened = _balanced(pending, incomplete=True)
         if opened or number < protected_until:
             continue
-        statement = Statement(pending, [], source, first_line, pending[0].column,
+        # One trailing separator is allowed (grammar 2.3): the comma that ends a line ends its expression. The bootstrap reads a
+        # statement a line, so the statement holds the tokens before it; two commas keep a skipped position, which it does not read
+        statement_tokens = pending
+        if len(pending) > 1 and pending[-1].text == "," and pending[-2].text != ",":
+            statement_tokens = pending[:-1]
+        statement = Statement(statement_tokens, [], source, first_line, pending[0].column,
                               "".join(lines[first_line - 1:number]), leading_comments=comments)
         pending, comments = [], []
         stripped = statement.raw.strip().split("#", 1)[0].rstrip()

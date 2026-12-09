@@ -131,8 +131,8 @@ Literal:
                 i := i + 1U
             if: i != count
                 return: 0
-            \radix := base
-            \value := read
+            \radix := base,
+            \value := read,
             \suffix := unsigned_suffix + 2 * (cast: (int) longs)
             return: 1 + past
     ---
@@ -528,8 +528,8 @@ Literal:
             if: i >= end_index
                 return: -1
             char: sign text[i]
-            i := i + 1U
-            \index := i
+            i := i + 1U,
+            \index := i,
             \universal := 0
             if: sign = '\n'
                 return: -2
@@ -591,7 +591,7 @@ Literal:
                 taken := taken + 1U
             if: point > 1114111 || (point >= 55296 && point <= 57343)
                 return: -1
-            \index := i
+            \index := i,
             \universal := 1
             return: point
     ---
@@ -625,7 +625,7 @@ Literal:
                 long: next (cast: (long) (cast: (uchar) text[\index]))
                 if: next < 128 || next >= 192
                     return: -1
-                code := code * 64 + (next - 128)
+                code := code * 64 + (next - 128),
                 \index := \index + 1U
                 more := more - 1U
             if: code < least || code > 1114111 || (code >= 55296 && code <= 57343)

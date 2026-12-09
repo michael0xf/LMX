@@ -60,7 +60,7 @@ Child:
             @lmx: child source_arena_child_arena_graph_eternal_roots_limit\create(source_arena child_arena graph eternal_roots limit)
             if: child = 0
                 return: 0
-            \entry\message := child
+            \entry\message := child,
             \entry\thread := child
             @lmx: tail (cast: (@lmx) \fields\prepared)
             if: tail = 0
@@ -176,7 +176,7 @@ Child:
                 # droppable has checked the mailbox and the arena of every row: only forms without checks run here
                 if: child_fields != 0 && \child_fields\mail != 0
                     ThreadMail\arena_item\shut(arena child)
-                Arena\arena\release(arena)
+                Arena\arena\release(arena),
                 \fields\prepared := next
                 row := next
             return: status\ok

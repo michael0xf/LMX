@@ -38,6 +38,8 @@ Fields:
         int: inactive 64
         # a comma stands after the field (a separated field may be followed by a ; that closes a short form instead)
         int: comma 128
+        # a Frame written with a colon: it holds the rest of its item, so that no sign continues it
+        int: colon 256
     document_body_level_text_count_line_column_to_int:
         @P0Document: document
         @P0Body: body
@@ -739,6 +741,7 @@ Fields:
                 made\flags := Fields\flag\inactive
             if: child\closed != 0
                 made\flags := made\flags | Fields\flag\closed | Fields\flag\semicolon
+            made\flags := made\flags | Fields\flag\colon
             below\expect_field := child\closed != 0 && below\kind != Fields\kind\item
             if: child\closed != 0 && below\kind = Fields\kind\item
                 below\headless := 1
@@ -1054,9 +1057,9 @@ Fields:
             size_t: to last
             while: to > from && (body\fields[to]\flags & Fields\flag\inactive) != 0
                 to := to - 1U
-            # where the first expression ends and the last begins: between two values that stand side by side. A depth
-            # modifier .(E) is the field of the operation or call after it, no value of its own: it begins the expression it
-            # stands in
+            # where the first expression ends and the last begins: between two values that stand side by side, and after a Frame
+            # written with a colon, which holds the rest of its item, so that no sign continues it. A depth modifier .(E) is the
+            # field of the operation or call after it, no value of its own: it begins the expression it stands in
             size_t: stop to
             size_t: begin from
             int: found 0
@@ -1065,7 +1068,7 @@ Fields:
                 size_t: next Fields\document_body_index_to_size_t\counting(document body at + 1U)
                 if: next > to
                     break
-                if: Fields\document_field_to_int\sign(document, body\fields + at) = 0 && Fields\document_field_to_int\sign(document, body\fields + next) = 0
+                if: (Fields\document_field_to_int\sign(document, body\fields + at) = 0 && Fields\document_field_to_int\sign(document, body\fields + next) = 0) || (body\fields[at]\flags & Fields\flag\colon) != 0
                     if: found = 0
                         stop := at
                     found := 1

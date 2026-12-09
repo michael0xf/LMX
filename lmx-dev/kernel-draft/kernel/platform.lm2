@@ -126,7 +126,7 @@ Platform:
             ms:
                 uint: ms
                 return: int
-                int:
+                returned:
                     return: int
                     yield:
                         c.Sleep(0U)
@@ -134,7 +134,7 @@ Platform:
                     ---
                 milliseconds:
                     if: ms = 0U
-                        return: int\yield()
+                        return: returned\yield()
                     c.Sleep(ms)
                     return: 0
                 ---
@@ -191,14 +191,14 @@ Platform:
             ms:
                 uint: ms
                 return: int
-                int:
+                returned:
                     return: int
                     yield:
                         return: c.sched_yield()
                     ---
                 milliseconds:
                     if: ms = 0U
-                        return: int\yield()
+                        return: returned\yield()
                     c.timespec: interval sys\c\zero(c.timespec)
                     interval\tv_sec := (cast: (c.time_t) (ms / 1000U))
                     interval\tv_nsec := (cast: (long) ((ms % 1000U) * 1000000U))

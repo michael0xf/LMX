@@ -753,7 +753,7 @@ OwnershipCheck:
             grand_slots[0] := grand_payload
             @ThreadFields: child_fields Thread\item_to_ref_ThreadFields\fields(child)
             @ThreadFields: grand_fields Thread\item_to_ref_ThreadFields\fields(grandchild)
-            \child_fields\result := child_result
+            \child_fields\result := child_result,
             \grand_fields\result := grand_result
             size_t: deadline Clock\size_t\now() + 5000U
             if: deadline = 0U
@@ -867,7 +867,7 @@ OwnershipCheck:
             if: Child\parent_arena\publishable(parent parent_arena) = 0 || (cast: (@lmx) \fields\prepared) = 0
                 return: 976
             int: finished Turn\item_now_body_status\finish(parent 5U 0)
-            \listed\count := 0U
+            \listed\count := 0U,
             \fields\service := 0
             if: finished != 1 || \fields\prepared != 0 || Thread\item_to_size_t\count(parent) != 0U
                 return: 977

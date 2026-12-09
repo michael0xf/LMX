@@ -41,9 +41,9 @@ RunningWork:
                     return: 1
                 ---
             Platform\callback_release\release(callback)
-            Memory\address\free(handle)
-            \fields\thread := 0
-            \fields\callback := 0
+            Memory\address\free(handle),
+            \fields\thread := 0,
+            \fields\callback := 0,
             \fields\started := 0
             return: 0
         result:
@@ -86,7 +86,7 @@ RunningWork:
             if: callback = 0
                 Memory\address\free(handle)
                 return: 0
-            \fields\thread := handle
+            \fields\thread := handle,
             \fields\callback := callback
             return: item
         ---

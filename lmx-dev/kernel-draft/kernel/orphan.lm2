@@ -89,9 +89,9 @@ Orphan:
             Thread\arena_parent_child_row\append(arena owner child row)
             @lmx: schedule (cast: (@lmx) \thread\slot)
             Schedule\item_now\wait(schedule now)
-            Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule)
-            \thread\orphaned := 1
-            \thread\orphan_started := now
+            Manager\item_schedule\add(Thread\item_to_ref_lmx\manager(owner) schedule),
+            \thread\orphaned := 1,
+            \thread\orphan_started := now,
             \thread\orphan_limit := limit
             return: status\ok
         ---
@@ -126,9 +126,9 @@ Orphan:
                     if: ThreadMail\arena_item\close(arena child) != 0
                         return: status\invalid
                     ---
-                Thread\parent_child\remove(owner child)
-                \thread\orphaned := 0
-                \thread\orphan_started := 0U
+                Thread\parent_child\remove(owner child),
+                \thread\orphaned := 0,
+                \thread\orphan_started := 0U,
                 \thread\orphan_limit := 0U
                 Arena\arena\release(arena)
                 return: status\ok
@@ -187,8 +187,8 @@ Orphan:
                 @ThreadFields: thread Thread\item_to_ref_ThreadFields\fields(child)
                 if: thread = 0
                     return: status\invalid
-                \thread\orphaned := 0
-                \thread\orphan_started := 0U
+                \thread\orphaned := 0,
+                \thread\orphan_started := 0U,
                 \thread\orphan_limit := 0U
                 index += 1U
             return: status\ok

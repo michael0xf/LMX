@@ -396,8 +396,11 @@ Printer:
                 Printer\state_bytes_count\write(state bytes count)
                 Printer\state_word\write(state "\n")
                 Printer\state_char_count\repeat(state '*' stars)
+            # the comment ends its line: the next token starts a new line at column, so the column of the line is that one now,
+            # before the line break is written (a body or a name that starts after the comment is indented from it)
             state\broken := 1
             state\resume := column
+            state\column := column
     ---
     bytes_count_stars:
         @char: bytes

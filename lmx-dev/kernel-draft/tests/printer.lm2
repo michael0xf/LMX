@@ -27,9 +27,8 @@ PrinterCheck:
             return: 4
         Thread\item\make_current(thread)
         int: result PrinterCheck\arena_root\from_lmx(arena root)
-        if: result != 0
-            return: result
-        result := PrinterCheck\arena_root\literals(arena root) = 1
+        if: result = 0
+            result := PrinterCheck\arena_root\literals(arena root) = 1
         if: result = 0
             result := PrinterCheck\arena_root\set(arena root)
         if: result = 0
@@ -37,10 +36,13 @@ PrinterCheck:
         if: result = 0
             result := PrinterCheck\arena_root\cases(arena root)
         Thread\item\make_current(0)
+        int: closed 0
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            closed := 16
         if: result != 0
             return: result
-        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
-            return: 16
+        if: closed != 0
+            return: closed
         Platform\text\line("kernel printer: PASS")
         return: 0
     ---
@@ -87,6 +89,12 @@ PrinterCheck:
             @lmx: zeros sys\toLmx(sys\fromLmx(PrinterCheck\arena_text\made(arena "f(0 00 010 0u 0x0)\n")))
             if: zeros = 0 || length(zeros) != 17U || Memory\left_right_count\compare(zeros\storage "f: 0 0 010 0U 0x0" 17U) != 0
                 return: 30
+            # a comment ends its line (grammar 1.5 and 2.6.1.11): the field after it starts a line of its own at its level. The
+            # group opened by the comment # c holds y, so y stands one level deeper than its opener, 8 spaces in, and both
+            # closers follow y (the printed text of the source: a dotted fence with a comment, a second comment and a field)
+            @lmx: nested_text sys\toLmx(sys\fromLmx(PrinterCheck\arena_text\made(arena "--- # a\n. --- # b\n. . # c\n. . y\n")))
+            if: nested_text = 0 || length(nested_text) != 29U || Memory\left_right_count\compare(nested_text\storage "# a\n(# b\n    (# c\n        y))" 29U) != 0
+                return: 41
             # rows, [...] or groups as those a ; parts, agree with the axes as the translator requires: the first five are
             # records, the last four are trees (rows of unequal length, rows among elements, rows against an extent, and
             # a count no extent divides)

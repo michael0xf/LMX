@@ -40,7 +40,7 @@ Totals over 289 rule rows: covered 240, partial 36, not covered 4, not a parser 
 | 1.2.16 | 1.2 | A dot inside a word is a byte of the word, and a word does not start with a digit. | base | 0-3 | covered |
 | 1.2.17 | 1.2 | @x is one word and @ x is two words, @ and x. | base, 7 | 0-3; @ runs in 7 | covered |
 | 1.2.18 | 1.2 | The parser takes as a name or a head whatever its syntax does not forbid. | base | 7, 10, 11 | covered |
-| 1.2.19 | 1.2 | The parser knows no unary operators: a sign is an atom of its own, and 1 +2 is 1, +, 2. | base | 17 (sign_atom), glued to the field before or after by sign_next | covered |
+| 1.2.19 | 1.2 | The parser knows no unary operators: a sign is an atom of its own, and 1 +2 is 1, +, 2. | base, 5 | 17 (sign_atom), glued to the field before or after by sign_next; == is two glued = atoms (family 5, sign_again) | covered |
 | 1.2.20 | 1.2 | The language narrows names only inside the tree of compiled methods. | - | - | not a parser rule |
 | 1.2.21 | 1.2 | data\field\[getHrenIndex()]name selects an occurrence of the field: an access into described data takes any name. | 7 | 0-3, 6, 15 | partial (path and call inside a square are not generated together) |
 | 1.2.22 | 1.2 | A typed data declaration takes any name as well. | - | - | not a parser rule |

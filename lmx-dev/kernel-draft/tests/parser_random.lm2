@@ -138,6 +138,9 @@ ParserRandomCheck:
         size_t: after_block 0U
         size_t: dot_lead 0U
         size_t: dot_glue 0U
+        size_t: sign_again 0U
+        size_t: sign_forced 0U
+        size_t: sign_last 0U
         run:
             state := seed
             st_mode := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
@@ -856,6 +859,11 @@ ParserRandomCheck:
             run:
                 # 1.2: a sign is an atom of its own; the signs here are those of the grammar except : . \ , ; ( ) [ ] { } # and the quotes
                 size_t: sign pick\value(14U)
+                if: current_family = 5U && pick\value(2U) = 0U
+                    sign := 0U
+                if: sign_forced = 1U
+                    sign := 0U
+                sign_last := sign
                 if: sign = 0U
                     text_str\add("=")
                 if: sign = 1U
@@ -940,6 +948,7 @@ ParserRandomCheck:
                 if: st_left[top] = 0U
                     after_group := 0U
                     sign_next := 0U
+                    sign_again := 0U
                     if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
                         family_mark\add(6U)
                         text_str\add(",")
@@ -988,6 +997,7 @@ ParserRandomCheck:
                 size_t: kind pick\value(15U)
                 dot_lead := 0U
                 dot_glue := 0U
+                sign_forced := 0U
                 if: depth >= 6U || st_top >= 60U
                     kind := pick\value(6U)
                 if: st_mode[top] = 0U && kind >= 11U
@@ -1069,8 +1079,14 @@ ParserRandomCheck:
                     sign_ok := 1U
                 if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
                     sign_ok := 1U
-                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && sign_ok = 1U && pick\value(14U) = 0U
+                # 1.2 and 1.3: a sign may be glued to the sign before it (a sign is an atom of its own): == is two atoms =, =
+                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && (sign_next = 0U || pick\value(2U) = 0U) && sign_ok = 1U && (pick\value(14U) = 0U || (current_family = 5U && pick\value(4U) = 0U))
                     kind := 17U
+                # 1.2 and family 5: == is two atoms = glued together; after a = that asks for it, the glued next field is a =
+                if: sign_again = 1U && sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U
+                    kind := 17U
+                    sign_forced := 1U
+                    sign_again := 0U
                 if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
                     kind := 0U
                     if: current_family = 5U && pick\value(2U) = 0U
@@ -1268,6 +1284,10 @@ ParserRandomCheck:
                     dump_slice\add(sign_at, text_used - sign_at)
                     dump_str\add("\"\n")
                     sign_next := pick\value(2U)
+                    sign_again := 0U
+                    if: sign_forced = 0U && sign_last = 0U && current_family = 5U && pick\value(3U) = 0U
+                        sign_again := 1U
+                        sign_next := 1U
                     return
                 # 2.3 and 6.1: a segment of family 7 that starts with a sign after a comma is one anonymous Structure, whose
                 # header is at this depth and whose two fields, the sign and its name, are one level below

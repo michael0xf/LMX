@@ -1,0 +1,56 @@
+# The LMX side of the native callback carrier (design note design/stage-3-translator/P2-CALLBACK-CARRIER.md, decisions Q1-Q7).
+# A carrier is an item of the arena of the Thread that runs it (Q4). Its three fields are references, as in RunningWork: the
+# typed entry, the payload that entry gets, and the int outcome. A run keeps no mark and rewinds nothing (CORE section 7);
+# release drops the references the carrier holds, and collection reclaims the item with its arena. The C thread entries that
+# call enter, and the printing of sys\c\callback, belong to the receiver of that form and are not here.
+
+Callback:
+    Entry :: @Callback\arguments
+    arguments:
+        @: argument
+        return: int
+    maker:
+        @KernelArena: arena
+        @Entry: entry
+        @: argument
+        return: @lmx
+        make:
+            @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(CallbackFields) / sizeof(@))
+            if: item = 0
+                return: 0
+            @CallbackFields: fields (cast: (@CallbackFields) item\storage)
+            fields\entry := RuntimeRecords\arena_value_to_ref_ref\make(arena entry)
+            fields\argument := RuntimeRecords\arena_value_to_ref_ref\make(arena argument)
+            fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            if: RuntimeRecords\item\complete(item) = 0
+                return: 0
+            return: item
+        ---
+    ---
+    packet:
+        @lmx: packet
+        return: int
+        enter:
+            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+                return: 1
+            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+            @Entry: callee (cast: (@Entry) \fields\entry)
+            int: answer callee(\fields\argument)
+            Memory\flag_value\store(fields\status answer)
+            return: 0
+        ---
+        read:
+            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+                return: 1
+            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+            return: \fields\status
+        ---
+        release:
+            if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
+                return: 1
+            @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
+            \fields\entry := 0
+            \fields\argument := 0
+            return: 0
+        ---
+    ---

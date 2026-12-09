@@ -1,0 +1,45 @@
+# A check of the LMX side of the native callback carrier (kernel/callback.lm2): a carrier is made as an item of an arena, entered
+# synchronously, its outcome is read, and it is released. No thread is started here: the C thread entries of a carrier belong
+# to the receiver of sys\c\callback.
+
+CallbackCheck:
+    probe:
+        @: argument
+        return: int
+        run:
+            if: argument != 0
+                return: 8
+            return: 23
+        ---
+    check:
+        return: int
+        run:
+            @KernelArena: canonical Message\chunk_size\open(4096U)
+            if: canonical = 0
+                return: 1
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+            if: arena = 0
+                return: 2
+            @lmx: graph Graph\arena_parent_count\create(arena 0 0U)
+            if: graph = 0
+                return: 3
+            @Callback\Entry: target @probe\run
+            @: marker Memory\count_size\allocate(1U 1U)
+            if: marker = 0
+                return: 4
+            @lmx: packet Callback\maker\make(arena target marker)
+            if: packet = 0
+                return: 5
+            if: Callback\packet\enter(packet) != 0
+                return: 6
+            if: Callback\packet\read(packet) != 8
+                return: 7
+            if: Callback\packet\release(packet) != 0
+                return: 8
+            Memory\address\free(marker)
+            Arena\arena\release(arena)
+            Arena\arena\release(canonical)
+            Platform\text\line("kernel callback: PASS")
+            return: 0
+        ---
+    ---

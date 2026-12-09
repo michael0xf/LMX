@@ -543,7 +543,7 @@ Thread:
             return: Memory\flag\load(fields\success) != 0
         ---
     # The activation context of a Thread: made at its first turn, entered by every turn and step of that Thread, and
-    # released with its arena (Arena\arena\release_context). The DATA of a turn lives in it, so the turns of two Threads
+    # released with its arena (Arena\arena\release_attached). The DATA of a turn lives in it, so the turns of two Threads
     # share none, whoever drives them.
     arena_item:
         @KernelArena: arena

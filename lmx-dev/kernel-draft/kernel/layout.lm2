@@ -535,6 +535,12 @@ layout:
         @size_t: deadline
         @int: signaled
         @int: armed
+    # the carrier of a native callback (design note design/stage-3-translator/P2-CALLBACK-CARRIER.md): the typed entry it runs,
+    # the payload that entry gets, and the int outcome, which is read after the join of the thread that ran it
+    CallbackFields:
+        @@: entry
+        @@: argument
+        @int: status
     RetentionVisitFields:
         @@: value
         @@: description

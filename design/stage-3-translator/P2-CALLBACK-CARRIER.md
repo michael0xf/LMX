@@ -69,7 +69,7 @@
 
 ## 3. Чего нет в LMX (состояние после ответов Опуса)
 
-1. **Запись носителя.** Была нужна. Теперь она есть в LMX: `CallbackFields` (`kernel/layout.lm2`, раздел 7). Поля: `call`, `argument`, `status`. Поля `mark`, `depth`, `entered`, `invoke` и `context` не нужны: откат отсутствует (Q3), трамплин не нужен для LMX-входа (раздел 4), контекст вызова — арена Thread (Q4).
+1. **Запись носителя.** Была нужна. Теперь она есть в LMX: `CallbackFields` (`kernel/layout.lm2`, раздел 7). Поля: `entry`, `argument`, `status` (ссылки `@@` и `@int`, как в `RunningWorkFields`). Поля `mark`, `depth`, `entered`, `invoke` и `context` не нужны: откат отсутствует (Q3), трамплин не нужен для LMX-входа (раздел 4), контекст вызова — арена Thread (Q4).
 2. **Трамплин на сигнатуру.** Бутстрап строит его в `compiler.py` 655–669. В LMX вход вызывает типизированная ссылка напрямую (`enter`, раздел 7). Ресиверу остаются адрес входа и C-обёртки потока (раздел 4).
 3. **Создание, вход и освобождение.** Были не описаны. Теперь LMX-методы (раздел 7).
 4. **Набор откатываемого.** Не нужен: отката нет (Q3).
@@ -109,14 +109,15 @@ static DWORD WINAPI lmx_callback_win32(LPVOID argument)
 }
 #endif
 
-/* 2. Форма sys\c\callback(ref payload): адрес входа и полезная нагрузка; создание — LMX-метод maker\make. */
-static void *make_RunningWork_payload_begin(void *payload)
+/* 2. Форма sys\c\callback(ref payload): адрес входа и полезная нагрузка; создание — LMX-метод maker\make в арене Thread.
+   Представление арены и ссылки на метод в C решается при печати формы. */
+static void *make_RunningWork_payload_begin(void *arena, void *payload)
 {
-    return l_Callback_maker_make_<hash>(l_RunningWork_payload_begin_<hash>, payload);
+    return l_Callback_maker_make_<hash>(arena, l_RunningWork_payload_begin_<hash>, payload);
 }
 ```
 
-Остальное печатает L1 как обычный код: `Callback\maker\make` (выделение записи, запись `call`, `argument`, сброс `status`), `Callback\packet\enter` (вызов входа с полезной нагрузкой, запись исхода в `status`), `Callback\packet\outcome` (чтение `status`), `Callback\packet\release` (освобождение записи). Откат не печатается: его нет (Q3).
+Остальное печатает L1 как обычный код: `Callback\maker\make(arena entry argument)` (элемент арены, ссылки на вход и полезную нагрузку, статус), `Callback\packet\enter` (вызов входа, исход в `status`), `Callback\packet\read` (чтение `status`), `Callback\packet\release` (сброс ссылок; запись уходит с ареной по сборке). Откат не печатается: его нет (Q3).
 
 Таблица входов бутстрапа (`LmShape`, `lm_entry_table`: `compiler.py` 639–648, `runtime.py` 188–205) не нужна. Сигнатура известна при печати, адрес берётся напрямую. Это соответствует `kernel-implementation.en.md` §7 (строки 1183–1185): вызов в C с необходимыми скрытыми аргументами, без таблиц вызовов и без универсального трамплина. Мосты сохраняют семантику §6.3 (строки 1186–1188).
 
@@ -149,7 +150,7 @@ static void *make_RunningWork_payload_begin(void *payload)
 ## 7. Что сделано и что дальше
 
 - **Сделано в этом шаге.** Ответы Q1–Q7 записаны с цитатами (раздел 6). README бутстрапа (318–320) исправлен по §7. Имя в комментарии `thread.lm2:546` исправлено на `release_attached`.
-- **LMX-сторона (в работе, следующий коммит).** Запись `CallbackFields` в `kernel/layout.lm2`; модуль `kernel/callback.lm2` с `Callback\maker\make`, `Callback\packet\enter`, `Callback\packet\outcome`, `Callback\packet\release`; проверка `tests/callback.lm2` (`CallbackCheck\check\run`), синхронная: создание, вход, исход, освобождение, без потока. Результат проверки появится в сообщении Опусу.
+- **LMX-сторона (сделано).** Запись `CallbackFields` в `kernel/layout.lm2`; модуль `kernel/callback.lm2` с `Callback\maker\make(arena entry argument)`, `Callback\packet\enter`, `Callback\packet\read`, `Callback\packet\release`; проверка `tests/callback.lm2` (`CallbackCheck\check\run`): синхронная — создание в арене, вход, чтение исхода, освобождение. Windows, llp64: перевод, MinGW и запуск — 0; `RunningCheck` и `ThreadCheck` тоже проходят. Одиночные `@:`-поля и имя поля `call` дали ошибки перевода, поэтому поля — `@@` и `@int`, как в `RunningWorkFields`; метод назван `read`. Комментарий `thread.lm2:546` исправлен на `release_attached`. По указанию Опуса дальше: шаг 2 — создание дочернего Thread с ареной и почтой (с проверкой того, что уже есть в `thread.lm2`), шаг 3 — `RunningWork` на почту, шаг 4 — печатный трамплин.
 - **Не сделано и почему.** Переписывание `RunningWork` и `ProcessDeadline` на почту (Q7) — блокируется созданием Thread с ареной (Q4) и правилом «носитель = Thread» (Q1). Создание Thread — отдельный шаг.
 - **Блокеры печати ресивера.** Создание Thread (до переписывания); миграция вызовов `c.lmx_callback_*` на LMX-методы — после печати C-обёрток; представление ссылки на метод в C — при печати формы.
 - **Проверка сервиса.** По шести затронутым случаям сервис вернул «недоступно»: «Pipeline busy … holder is running; holder pid 17460» (общая блокировка машины). Это не провал перевода. Отчёт: `build2/kernel-draft/verification-20261209-221945-d32beb5d2b30/report.json`. Прямые прогоны `bootstrap.py` на Windows проходят.

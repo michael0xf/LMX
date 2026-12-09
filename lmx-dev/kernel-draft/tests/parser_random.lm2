@@ -452,6 +452,34 @@ ParserRandomCheck:
                     dump_str\add("atom \"leaf2\"\n")
                     dump_indent\add(1U)
                     dump_str\add("atom \"next\"\n")
+                # quoted heads (grammar 1.2, quoted_head: a character constant, an ordinary string or a raw quoted string):
+                # each head is its spelling with its quotes, as written, and its body is one atom
+                if: which = 5U
+                    dump_str\add("structure fields=4\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"'s'\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"v\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"\"t\"\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"w\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"\"\"\"u\"\"\"\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"x\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"'a\\'b'\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"y\"\n")
+                    text_str\add("'s': v")
+                    ending\run()
+                    text_str\add("\"t\": w")
+                    ending\run()
+                    text_str\add("\"\"\"u\"\"\": x")
+                    ending\run()
+                    text_str\add("'a\\'b': y")
+                    ending\run()
         ---
         boundary:
             size_t: which
@@ -933,7 +961,7 @@ ParserRandomCheck:
                 trailer_forms\run(pick\value(13U))
                 return: text_used
             if: current_family = 9U
-                source_form\run(pick\value(5U))
+                source_form\run(pick\value(6U))
                 return: text_used
             if: current_family = 10U && pick\value(2U) = 0U
                 boundary\run(pick\value(4U))

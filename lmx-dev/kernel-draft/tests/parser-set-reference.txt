@@ -6670,3 +6670,41 @@ tests/parser/current/double_equals_glued.lmxstructure fields=1
     atom "="
     atom "="
     atom "b"
+== 809 47 84 0 0 0 0 0 0
+tests/parser/current/quoted_head_char_multi.lmxstructure fields=1
+  frame head="'sdddsd'" body=structure fields=1
+    atom "value"
+== 810 47 77 0 0 0 0 0 0
+tests/parser/current/quoted_head_char_value.lmxstructure fields=1
+  frame head="'a'" body=structure fields=1
+    atom "'b'"
+== 811 49 120 0 0 0 0 0 0
+tests/parser/current/quoted_head_nested_colon.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    frame head="'k'" body=structure fields=1
+      atom "v"
+== 812 49 77 0 0 0 0 0 0
+tests/parser/current/quoted_head_colon_inside.lmxstructure fields=1
+  frame head="'a:b'" body=structure fields=1
+    atom "v"
+== 813 50 78 0 0 0 0 0 0
+tests/parser/current/quoted_head_escaped_quote.lmxstructure fields=1
+  frame head="'a\'b'" body=structure fields=1
+    atom "v"
+== 814 43 75 0 0 0 0 0 0
+tests/parser/current/quoted_head_string.lmxstructure fields=1
+  frame head=""s"" body=structure fields=1
+    atom "v"
+== 815 41 75 0 0 0 0 0 0
+tests/parser/current/quoted_head_call.lmxstructure fields=1
+  frame head="'s'" body=structure fields=1
+    atom "a"
+== 817 47 120 0 0 0 0 0 0
+tests/parser/current/quoted_head_call_field.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    frame head="'s'" body=structure fields=1
+      atom "v"
+== 818 45 75 0 0 0 0 0 0
+tests/parser/current/quoted_head_vertical.lmxstructure fields=1
+  frame head="'s'" body=structure fields=1
+    atom "v"

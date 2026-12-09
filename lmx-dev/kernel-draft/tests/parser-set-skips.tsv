@@ -1,1 +1,2 @@
 record	source	reason
+816	tests/parser/current/quoted_head_square.lmx	quoted_head_square ('s'[1]): 1.4.2 says a closing ordinary quote is followed by a field boundary, while common_composed_head glues the squares to a head as @ is; the port refuses it (diagnostic 18, 1:4). The author decides.

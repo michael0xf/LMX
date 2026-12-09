@@ -26,7 +26,9 @@ import re
 import sys
 
 # records left out, each with its reason: the owner of its defect, or the question waiting for the author
-AWAITING: dict[int, str] = {}
+AWAITING: dict[int, str] = {
+    816: "quoted_head_square ('s'[1]): 1.4.2 says a closing ordinary quote is followed by a field boundary, while common_composed_head glues the squares to a head as @ is; the port refuses it (diagnostic 18, 1:4). The author decides."
+}
 INTEGERS = {"int", "uint", "short", "ushort", "long", "ulong", "longlong", "ulonglong", "size_t", "ssize_t", "uchar",
             "schar", "intptr_t", "uintptr_t", "ptrdiff_t", "int8_t", "uint8_t", "int16_t", "uint16_t", "int32_t",
             "uint32_t", "int64_t", "uint64_t"}

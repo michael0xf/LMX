@@ -5555,5 +5555,75 @@
     "authority": "The glued form reads as the spaced one: a word, two = atoms, a word (grammar 3.2). Derived by hand from the rule, not run (9 Dec).",
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"=\"\n    atom \"=\"\n    atom \"b\"\n",
     "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_char_multi.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:1299-1307 (head_base ::= ... | quoted_head; quoted_head ::= ... | character_literal), 1192 (a C99 single-quoted character constant; a multi-character spelling is a c-char-sequence), 1308 (the parser takes as a head whatever its syntax does not forbid). The head is the literal's spelling with its quotes.",
+    "stdout_exact": "structure fields=1\n  frame head=\"'sdddsd'\" body=structure fields=1\n    atom \"value\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_char_value.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:1299-1307 and 1192: a character constant as head, a character constant as its one field; the field keeps its spelling.",
+    "stdout_exact": "structure fields=1\n  frame head=\"'a'\" body=structure fields=1\n    atom \"'b'\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_nested_colon.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:313-317 (a colon creates a head-and-body form; the fields after the colon are its tail) and 1299-1307: the tail of x is the field 'k', whose tail is v.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"'k'\" body=structure fields=1\n      atom \"v\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_colon_inside.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:1192 and 1299-1307: a colon inside a character constant is a byte of the head, not the colon of the form.",
+    "stdout_exact": "structure fields=1\n  frame head=\"'a:b'\" body=structure fields=1\n    atom \"v\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_escaped_quote.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:1192 (escapes inside a character constant) and 1299-1307: the head keeps its written spelling, backslash included.",
+    "stdout_exact": "structure fields=1\n  frame head=\"'a\\'b'\" body=structure fields=1\n    atom \"v\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_string.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:1189-1191 (ordinary_string_literal) and 1299-1307: a double-quoted head with its quotes, as string_mark_not_in_head.",
+    "stdout_exact": "structure fields=1\n  frame head=\"\"s\"\" body=structure fields=1\n    atom \"v\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_call.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:1299-1307 (head_base) and 302 (a compact Frame bounds its body with parentheses): the Frame with head 's' and one field a, as f(a).",
+    "stdout_exact": "structure fields=1\n  frame head=\"'s'\" body=structure fields=1\n    atom \"a\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_square.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:447 (a square glued to a word belongs to it: arr[ is the name) and 1322-1326 (common_composed_head keeps the squares glued to a head): the name 's'[ with the one field 1, as x[(a := b)].",
+    "stdout_exact": "structure fields=1\n  frame head=\"'s'[\" body=structure fields=1\n    atom \"1\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_call_field.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:302 (compact Frame) and 313-317 (colon form inside it), 1299-1307; the same shape as y: f(a: b) in call_line_frame_inside.tree.",
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    frame head=\"'s'\" body=structure fields=1\n      atom \"v\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/quoted_head_vertical.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from html/LMX_grammar.en.md:317 (a colon form opens a body one level deeper when vertical children follow) and 1299-1307: the vertical body v is the one field of the head 's'.",
+    "stdout_exact": "structure fields=1\n  frame head=\"'s'\" body=structure fields=1\n    atom \"v\"\n",
+    "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
   }
 ]

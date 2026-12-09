@@ -740,6 +740,30 @@ class BootstrapTests(unittest.TestCase):
         self.assertNotEqual(refused.returncode, 0, "float index was accepted")
         self.assertIn("Array indices must be integers", refused.stderr)
 
+    # Recorded divergence, not fitted: the bootstrap parser stops at `'k': 1` with a syntax error, unexpected token ':'
+    # after expression, at 4:12. Grammar 1.2 admits a character constant as a quoted head, and COMPILE-REFUSALS S1 wants
+    # the located compile refusal at 4:9. Remove the decorator when the bootstrap parser takes the head.
+    @unittest.expectedFailure
+    def test_quoted_head_in_a_compiled_method_is_refused_at_its_place(self):
+        # COMPILE-REFUSALS S1: a string head inside the tree of a compiled method is a compile-time refusal, reported at its
+        # place; the parser and the graph keep the head. The test is not a crash: the refusal is an error with a location.
+        source = self.work / "quoted_head_compiled.lm2"
+        source.write_text("probe:\n    return: int\n    run:\n        'k': 1\n        return: 0\n", encoding="utf-8")
+        refused = self.translate([source], self.work / "quoted_head_compiled.c")
+        self.assertNotEqual(refused.returncode, 0, "a quoted head in a compiled method was accepted")
+        self.assertNotIn("Traceback", refused.stderr)
+        self.assertRegex(refused.stderr, r"quoted_head_compiled\.lm2:4:9: ")
+        self.assertRegex(refused.stderr, r"(quoted|string) head")
+
+    # Recorded divergence, not fitted: the same syntax error at 4:12 in never-compiled DATA, which grammar 1.2 accepts.
+    @unittest.expectedFailure
+    def test_quoted_head_in_uncompiled_data_is_accepted(self):
+        # the same form in DATA of a method that no compiled method reaches: it is never compiled, so it is accepted
+        source = self.work / "quoted_head_data.lm2"
+        source.write_text("probe:\n    return: int\n    Unused:\n        'k': 1\n    run:\n        return: 0\n", encoding="utf-8")
+        accepted = self.translate([source], self.work / "quoted_head_data.c")
+        self.require_success(accepted, "translation with a quoted head in uncompiled DATA")
+
     def test_source_method_pointer_refresh_is_a_constant_with_no_graph_place(self):
         # PORT.md decision 7 and RECORD-OR-TREE: `@Signature: selected @methods\one` is a static reference, a constant of
         # its type that is not a {type value} record, so a graph write into it has no writable place. The former

@@ -4,7 +4,8 @@
 # frame is kept only within one call tree: so every text is written by one job of this group (struct_def_text and the
 # others), whose parts are methods of this group, and nothing is written through the buffer of another group. A type word
 # is written as it is spelt; a pointer is its leading @ signs written as stars. A field's initializer is not written.
-# Prototypes wait for their form in the clean graph. An enumeration is written from its items (enum_def, below).
+# An enumeration is written from its items (enum_def, below) and a prototype line by line (prototypes, below). A header
+# field that is a language Array is refused (L1_spec section 20).
 L1EmitDecl:
     @KernelArena: arena
     @lmx: body
@@ -104,64 +105,146 @@ L1EmitDecl:
                 return: bytes\add((cast: (@char) spelled\storage) length(spelled))
             return: bytes\add(text count)
     ---
-    # one declaration of a Structure, a field or a parameter: its type word, a space, the stars of its pointer depth with a
-    # space after them, and its name; the initializer and the ending are not written by it
-    declaration:
+    # the TYPE a declaration without a value is written with: the absent wrapper of its TYPE (uninit:T, a TYPE of the absent_size
+    # family whose target is T) is stripped, so the TYPE that is spelt is T; a TYPE that is not wrapped is returned as it is
+    absence:
+        @KernelArena: arena
+        @lmx: declared
+        return: @lmx
+        strip:
+            @lmx: current declared
+            while: current != 0
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                if: fields\family != Types\arena_to_ref_lmx\absent_size(arena)
+                    return: current
+                current := (cast: (@lmx) \fields\target)
+            return: current
+    ---
+    # the wrapper a cell is: 1 for const, 2 for immutable (both a Structure holding the declaration they modify), 0 otherwise
+    modifier:
         @KernelArena: arena
         @@: cell
         return: int
-        write:
-            # a declaration of a system TYPE with a value is a typed record: its name is the cell's name and its TYPE the
-            # record's; the TYPE is spelt by its base name and one star for each pointer step
-            @lmx: declared L1Graph\declaration_type\record(arena cell)
-            if: declared != 0
-                @lmx: base L1Graph\type_base\steps(arena declared)
-                size_t: steps L1Graph\type_pointer_depth\steps(arena declared)
-                @lmx: named L1Graph\cell_name\lookup(arena cell)
-                if: named = 0
-                    return: 1
-                # a pointer to void has no target TYPE of its own: its base is void, which the base name of no TYPE gives
-                if: base = 0 && word\write(arena "void" 4U) != 0
-                    return: 1
-                if: base != 0
-                    @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena base)
-                    if: spelled = 0 || word\write(arena (cast: (@char) spelled\storage) length(spelled)) != 0
-                        return: 1
-                if: char_put\add(' ') != 0
-                    return: 1
-                size_t: at 0U
-                while: at < steps
-                    if: char_put\add('*') != 0
-                        return: 1
-                    at := at + 1U
-                if: steps > 0U && char_put\add(' ') != 0
-                    return: 1
-                return: ident_put\write((cast: (@char) named\storage) length(named))
+        kind:
+            if: cell = 0
+                return: 0
             @lmx: head L1Graph\cell_name\lookup(arena cell)
+            @lmx: value \cell
+            if: head = 0 || value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: L1Graph\head_equals\same(arena head "const") != 0
+                return: 1
+            if: L1Graph\head_equals\same(arena head "immutable") != 0
+                return: 2
+            return: 0
+    ---
+    # a language Array has no C header form (L1_spec section 20): its message is printed where it is refused
+    array_refusal:
+        return: int
+        print:
+            Platform\text\line("header: a language Array ([]: or []T) has no C header form (L1_spec section 20)")
+            return: 1
+    ---
+    # one declaration of a Structure, a field, a parameter or a return type, spelt as its type word, the stars of its pointer
+    # depth and its name. The wrappers are peeled first. immutable protects the target: const before the type word. const
+    # protects the pointer cell: const after the stars, or before the type word when there are no stars. name is given for a
+    # return type, which has no name of its own; otherwise a declaration of a system TYPE is named by its cell, and one of any
+    # other TYPE by the first child of its Structure. A head that begins with [ is a language Array (L1_spec section 20): refused.
+    declaration:
+        @KernelArena: arena
+        @@: cell
+        @char: name 0
+        size_t: name_size 0U
+        return: int
+        write:
+            int: fixed 0
+            int: protected_target 0
+            @@: current cell
+            int: wrapper modifier\kind(arena current)
+            while: wrapper != 0
+                if: wrapper = 1
+                    fixed := 1
+                if: wrapper = 2
+                    protected_target := 1
+                @lmx: holder \current
+                size_t: at L1Graph\first_active\index(arena holder 0U)
+                if: at >= L1Graph\slots\count(holder)
+                    return: 1
+                current := L1Graph\slot_at\address(holder at)
+                wrapper := modifier\kind(arena current)
+            @lmx: head L1Graph\cell_name\lookup(arena current)
             if: head = 0
                 return: 1
-            size_t: depth L1Graph\pointer_depth\leading(arena head)
-            @lmx: value \cell
-            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+            # a head that is no word is a language Array ([]: or []T, L1_spec section 20): a header has no form for it
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
+                return: array_refusal\print()
+            @char: base 0
+            size_t: base_size 0U
+            size_t: steps 0U
+            @char: printed 0
+            size_t: printed_size 0U
+            @lmx: declared L1Graph\declaration_type\record(arena current)
+            # a field or a parameter is spelt by its record; a return type (name given) by the word it is written with, as its
+            # record names no word of its own
+            int: by_record 0
+            if: declared != 0 && name_size = 0U
+                by_record := 1
+            if: by_record != 0
+                @lmx: written absence\strip(arena declared)
+                @lmx: target_type L1Graph\type_base\steps(arena written)
+                steps := L1Graph\type_pointer_depth\steps(arena written)
+                # a pointer to void has no target TYPE of its own: its base is void
+                if: target_type = 0
+                    base := "void"
+                    base_size := 4U
+                if: target_type != 0
+                    # a language Array is the characters family over its element TYPE with the axes of its extents (arena_element_axes):
+                    # it has no C header form (L1_spec section 20)
+                    @KernelTypeFields: target_fields (cast: (@KernelTypeFields) target_type\storage)
+                    if: target_fields\family = Types\arena_to_ref_lmx\characters(arena) && target_fields\target != 0
+                        return: array_refusal\print()
+                    @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena target_type)
+                    if: spelled = 0
+                        return: 1
+                    base := (cast: (@char) spelled\storage)
+                    base_size := length(spelled)
+                printed := (cast: (@char) head\storage)
+                printed_size := length(head)
+            if: by_record = 0
+                steps := L1Graph\pointer_depth\leading(arena head)
+                base := (cast: (@char) head\storage) + steps
+                base_size := length(head) - steps
+                if: name_size = 0U
+                    @lmx: value \current
+                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: 1
+                    size_t: first L1Graph\first_active\index(arena value 0U)
+                    if: first >= L1Graph\slots\count(value)
+                        return: 1
+                    @lmx: inner L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+                    if: inner = 0
+                        return: 1
+                    printed := (cast: (@char) inner\storage)
+                    printed_size := length(inner)
+            if: name_size != 0U
+                printed := name
+                printed_size := name_size
+            if: printed = 0 || base = 0
                 return: 1
-            size_t: first L1Graph\first_active\index(arena value 0U)
-            if: first >= L1Graph\slots\count(value)
-                return: 1
-            @lmx: name L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
-            if: name = 0
-                return: 1
-            if: word\write(arena (cast: (@char) head\storage) + depth length(head) - depth) != 0
-                return: 1
-            if: char_put\add(' ') != 0
+            if: protected_target != 0 || (fixed != 0 && steps = 0U)
+                if: text_put\add("const ") != 0
+                    return: 1
+            if: word\write(arena base base_size) != 0 || char_put\add(' ') != 0
                 return: 1
             size_t: k 0U
-            while: k < depth
+            while: k < steps
                 if: char_put\add('*') != 0
                     return: 1
                 k := k + 1U
-            if: depth > 0U && char_put\add(' ') != 0
-                return: 1
-            return: ident_put\write((cast: (@char) name\storage) length(name))
+            if: steps > 0U
+                if: char_put\add(' ') != 0 || (fixed != 0 && text_put\add("const ") != 0)
+                    return: 1
+            return: ident_put\write(printed printed_size)
     ---
     # the declarations of a parameter list, comma separated; an empty list is written as void
     params:
@@ -376,6 +459,74 @@ L1EmitDecl:
                 return: 1
             return: text_put\add(";\n\n")
     ---
+    # one prototype line: the return type (void when there is no return: declaration), the name of the function, and its
+    # parameters in order, void when there are none. The return: declaration is the result; every other declaration of the
+    # element is a parameter
+    prototype_def:
+        @KernelArena: arena
+        @@: element
+        return: int
+        write:
+            if: element = 0
+                return: 1
+            @lmx: name L1Graph\cell_name\lookup(arena element)
+            @lmx: fields \element
+            if: name = 0 || fields = 0 || Records\value\type_of((cast: (@byte) fields)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            size_t: total L1Graph\slots\count(fields)
+            @@: ret_cell 0
+            size_t: i L1Graph\first_active\index(arena fields 0U)
+            while: i < total
+                @@: field L1Graph\slot_at\address(fields i)
+                if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena field) "return") != 0
+                    ret_cell := field
+                i := L1Graph\first_active\index(arena fields i + 1U)
+            if: ret_cell = 0 && (text_put\add("void ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0)
+                return: 1
+            if: ret_cell != 0
+                @lmx: ret_value \ret_cell
+                if: ret_value = 0 || Records\value\type_of((cast: (@byte) ret_value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 1
+                size_t: first L1Graph\first_active\index(arena ret_value 0U)
+                if: first >= L1Graph\slots\count(ret_value)
+                    return: 1
+                if: declaration\write(arena L1Graph\slot_at\address(ret_value first) (cast: (@char) name\storage) length(name)) != 0
+                    return: 1
+            if: text_put\add("(") != 0
+                return: 1
+            size_t: written 0U
+            i := L1Graph\first_active\index(arena fields 0U)
+            while: i < total
+                @@: param L1Graph\slot_at\address(fields i)
+                if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena param) "return") = 0
+                    if: written > 0U && text_put\add(", ") != 0
+                        return: 1
+                    if: declaration\write(arena param) != 0
+                        return: 1
+                    written += 1U
+                i := L1Graph\first_active\index(arena fields i + 1U)
+            if: written = 0U && text_put\add("void") != 0
+                return: 1
+            return: text_put\add(");\n")
+    ---
+    # the prototype lines of a unit: one line for each element of its Structure, in order
+    prototypes:
+        @KernelArena: arena
+        @lmx: elements
+        return: int
+        write:
+            size_t: total 0U
+            size_t: i 0U
+            if: elements != 0
+                total := L1Graph\slots\count(elements)
+                i := L1Graph\first_active\index(arena elements 0U)
+            while: i < total
+                @@: element_cell L1Graph\slot_at\address(elements i)
+                if: element_cell = 0 || prototype_def\write(arena element_cell) != 0
+                    return: 1
+                i := L1Graph\first_active\index(arena elements i + 1U)
+            return: 0
+    ---
     # the jobs: each starts the buffer, writes one text with its parts, and returns it (0 when a part is refused)
     struct_def_text:
         if: begin() = 0 || struct_def\write(arena body) != 0
@@ -399,6 +550,11 @@ L1EmitDecl:
     ---
     enum_def_text:
         if: begin() = 0 || enum_def\write(arena body) != 0
+            return: 0
+        return: out
+    ---
+    prototype_text:
+        if: begin() = 0 || prototypes\write(arena body) != 0
             return: 0
         return: out
     ---

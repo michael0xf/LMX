@@ -22,6 +22,8 @@ L1EmitDeclCheck:
         int: result L1EmitDeclCheck\arena_root\checks(arena)
         if: result = 0
             result := L1EmitDeclCheck\arena_root\enums(arena)
+        if: result = 0
+            result := L1EmitDeclCheck\arena_root\prototype_lines(arena)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 16
@@ -163,6 +165,62 @@ L1EmitDeclCheck:
             @lmx: none_value \none_cell
             if: L1EmitDecl\enum_def_text(arena := arena, body := none_value) != 0
                 return: 47
+            return: 0
+        # the prototype lines of the reference header lm1/build/l1src/p0.lm1.h (its lines 263 to 281), written from the
+        # prototype unit of the same declarations in l1src/p0.h.lm1 (immutable: is the const of the old source)
+        prototype_lines:
+            @lmx: proto_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "prototype:\n    lm_p0_parse_string:\n        immutable: @char: source\n        @@LmP0Document: out_document\n        return: int\n    lm_p0_parse_bytes:\n        immutable: @char: source\n        size_t: source_length\n        @@LmP0Document: out_document\n        return: int\n    lm_p0_parse_file:\n        immutable: @char: path\n        @@LmP0Document: out_document\n        return: int\n    lm_p0_document_destroy:\n        @LmP0Document: document\n    lm_p0_document_root:\n        immutable: @LmP0Document: document\n        return: immutable: @LmP0Node\n    lm_p0_document_mutable_root:\n        @LmP0Document: document\n        return: @LmP0Node\n    lm_p0_document_diagnostic:\n        immutable: @LmP0Document: document\n        return: immutable: @LmP0Diagnostic\n    lm_p0_node_structure:\n        immutable: @LmP0Node: node\n        return: immutable: @LmP0Structure\n    lm_p0_node_frame:\n        immutable: @LmP0Node: node\n        return: immutable: @LmP0Frame\n    lm_p0_node_atom:\n        immutable: @LmP0Node: node\n        return: immutable: @LmP0Text\n    lm_p0_structure_trailer:\n        immutable: @LmP0Structure: structure\n        return: immutable: @LmP0Trailer\n    lm_p0_frame_head:\n        immutable: @LmP0Frame: frame\n        return: immutable: @LmP0Text\n    lm_p0_frame_body:\n        immutable: @LmP0Frame: frame\n        return: immutable: @LmP0Structure\n    lm_p0_frame_trailer:\n        immutable: @LmP0Frame: frame\n        return: immutable: @LmP0Trailer\n    lm_p0_trailer_spelling:\n        immutable: @LmP0Trailer: trailer\n        return: immutable: @LmP0Text\n    lm_p0_trailer_body:\n        immutable: @LmP0Trailer: trailer\n        return: immutable: @LmP0Structure\n    lm_p0_node_kind_class_name:\n        LmP0NodeKind: kind\n        return: immutable: @char\n    lm_p0_dump_alloc:\n        immutable: @LmP0Document: document\n        return: @char\n    lm_p0_free:\n        @void: ptr\n        return: void\n"))
+            if: proto_unit = 0
+                return: 51
+            @@: proto_cell L1Headers\cells\nth(arena proto_unit 0U)
+            if: proto_cell = 0
+                return: 52
+            @lmx: proto_value \proto_cell
+            @char: proto_text L1EmitDecl\prototype_text(arena := arena, body := proto_value)
+            if: proto_text = 0 || L1EmitDeclCheck\same\run(proto_text "int lm_p0_parse_string(const char * source, LmP0Document ** out_document);\nint lm_p0_parse_bytes(const char * source, size_t source_length, LmP0Document ** out_document);\nint lm_p0_parse_file(const char * path, LmP0Document ** out_document);\nvoid lm_p0_document_destroy(LmP0Document * document);\nconst LmP0Node * lm_p0_document_root(const LmP0Document * document);\nLmP0Node * lm_p0_document_mutable_root(LmP0Document * document);\nconst LmP0Diagnostic * lm_p0_document_diagnostic(const LmP0Document * document);\nconst LmP0Structure * lm_p0_node_structure(const LmP0Node * node);\nconst LmP0Frame * lm_p0_node_frame(const LmP0Node * node);\nconst LmP0Text * lm_p0_node_atom(const LmP0Node * node);\nconst LmP0Trailer * lm_p0_structure_trailer(const LmP0Structure * structure);\nconst LmP0Text * lm_p0_frame_head(const LmP0Frame * frame);\nconst LmP0Structure * lm_p0_frame_body(const LmP0Frame * frame);\nconst LmP0Trailer * lm_p0_frame_trailer(const LmP0Frame * frame);\nconst LmP0Text * lm_p0_trailer_spelling(const LmP0Trailer * trailer);\nconst LmP0Structure * lm_p0_trailer_body(const LmP0Trailer * trailer);\nconst char * lm_p0_node_kind_class_name(LmP0NodeKind kind);\nchar * lm_p0_dump_alloc(const LmP0Document * document);\nvoid lm_p0_free(void * ptr);\n") != 0
+                return: 53
+            # the protections of a field: const protects the pointer cell, immutable its target, and both together
+            @lmx: wrap_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: W\n    const: @char: p 0\n    immutable: @char: q 0\n    const: immutable: @char: r 0\n"))
+            if: wrap_unit = 0
+                return: 54
+            @@: wrap_cell L1Headers\cells\nth(arena wrap_unit 0U)
+            if: wrap_cell = 0
+                return: 55
+            @lmx: wrap_value \wrap_cell
+            @char: wrap_text L1EmitDecl\struct_def_text(arena := arena, body := wrap_value)
+            if: wrap_text = 0 || L1EmitDeclCheck\same\run(wrap_text "struct W {\n    char * const p;\n    const char * q;\n    const char * const r;\n};\n\n") != 0
+                return: 56
+            # a bare [] field is a language Array (L1_spec section 20): refused, with its message
+            @lmx: array_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: A\n    []: items 0\n"))
+            if: array_unit = 0
+                return: 57
+            @@: array_cell L1Headers\cells\nth(arena array_unit 0U)
+            if: array_cell = 0
+                return: 58
+            @lmx: array_value \array_cell
+            if: L1EmitDecl\struct_def_text(arena := arena, body := array_value) != 0
+                return: 59
+            # an element with no parameter lists void; with no return: its result is void
+            @lmx: none_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "prototype:\n    lm_init:\n        return: int\n    lm_stop:\n"))
+            if: none_unit = 0
+                return: 61
+            @@: none_cell L1Headers\cells\nth(arena none_unit 0U)
+            if: none_cell = 0
+                return: 62
+            @lmx: none_value \none_cell
+            @char: none_text L1EmitDecl\prototype_text(arena := arena, body := none_value)
+            if: none_text = 0 || L1EmitDeclCheck\same\run(none_text "int lm_init(void);\nvoid lm_stop(void);\n") != 0
+                return: 63
+            # a parameter that is a language Array is refused in a prototype too (L1_spec section 20)
+            @lmx: array_proto L1Graph\read\source(PrinterCheck\arena_text\made(arena "prototype:\n    f:\n        []: items\n"))
+            if: array_proto = 0
+                return: 64
+            @@: array_proto_cell L1Headers\cells\nth(arena array_proto 0U)
+            if: array_proto_cell = 0
+                return: 65
+            @lmx: array_proto_value \array_proto_cell
+            if: L1EmitDecl\prototype_text(arena := arena, body := array_proto_value) != 0
+                return: 66
             return: 0
     ---
     # 0 when the text is the expected text, byte for byte (the C texts are NUL-terminated)

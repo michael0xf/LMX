@@ -1,0 +1,153 @@
+# The statement printer of phase P2 (stage 3, P2-C-BODIES section 7m). An assignment of the L1 text, `head: stream`, is
+# printed as the C statement `head = value;`. The head is the cells from the first to the assignment cell: names, with the
+# path step `\` between two names written unspaced as `->` (own.lm1.c:191: arena->allocations = ...), and a `\` before the
+# first name as the dereference `*p` without parentheses (section 7l.4). The value is printed by L1EmitExpr. A head whose
+# name is composite (a square glued to a word) is refused: the parser loses its body, a defect that waits for the receivers
+# rebase. Names are read from L1Graph; no header cell is read.
+L1EmitStmt:
+    @KernelArena: arena
+    @lmx: unit
+    size_t: first 0U
+    size_t: assign 0U
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    @char: out 0
+    size_t: used 0U
+    size_t: room 0U
+    int: failed 0
+    return: @char
+    rule:
+        return: @char
+        composite_head:
+            return: "a head with a composite name, a square glued to a word, is not printed yet: the parser loses its body"
+        ---
+        head_shape:
+            return: "a head is names joined by the path step, or a dereference before a name"
+        ---
+        no_name:
+            return: "a cell of the head has no name"
+        ---
+        memory:
+            return: "out of memory for a statement text"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node are written into the caller's records while they are empty
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            failed := 1
+            return: 1
+    ---
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            refusal\refuse(rule\memory(), 0)
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    bytes:
+        @char: text
+        size_t: size
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    word:
+        @char: text
+        return: int
+        add:
+            return: bytes\add(text Memory\text\measure(text))
+    ---
+    # the C statement of the assignment cell at index assign, its head from index first: 0 when a form is refused or the
+    # memory is out
+    statement_text:
+        if: unit = 0 || assign < first
+            refusal\refuse(rule\head_shape(), 0)
+            return: 0
+        if: begin() = 0
+            return: 0
+        failed := 0
+        int: previous 0
+        size_t: i first
+        while: i <= assign && failed = 0
+            @@: cell L1Graph\slot_at\address(unit i)
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0
+                refusal\refuse(rule\no_name(), 0)
+            else:
+                if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                    refusal\refuse(rule\composite_head(), name)
+                else:
+                    size_t: size length(name)
+                    int: code 0
+                    if: size = 1U
+                        code := (cast: (int) ((cast: (@byte) name\storage)[0]))
+                    if: size = 1U && code = 92
+                        if: previous = 0
+                            word\add("*")
+                            previous := 3
+                        else:
+                            if: previous = 1
+                                word\add("->")
+                                previous := 2
+                            else:
+                                refusal\refuse(rule\head_shape(), 0)
+                    else:
+                        if: previous = 1
+                            refusal\refuse(rule\head_shape(), 0)
+                        else:
+                            bytes\add((cast: (@char) name\storage) size)
+                            previous := 1
+            i := i + 1U
+        ---
+        if: failed = 0 && previous != 1
+            refusal\refuse(rule\head_shape(), 0)
+        if: failed != 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        word\add(" = ")
+        @@: last L1Graph\slot_at\address(unit assign)
+        @lmx: stream \last
+        @char: value L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := refused_rule, refused_node := refused_node)
+        if: value = 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        word\add(value)
+        Memory\address\free(value)
+        word\add(";")
+        return: out
+    ---
+---

@@ -72,6 +72,7 @@ CASES = {
     "l1_text": "L1TextCheck\\run",
     "l1_state": "L1StateCheck\\run",
     "l1_emit_expr": "L1EmitExprCheck\\run",
+    "l1_emit_stmt": "L1EmitStmtCheck\\run",
     "l1_emit_decl": "L1EmitDeclCheck\\run",
     "l1_emit_header": "L1EmitHeaderCheck\\run",
     "l1_receivers": "L1ReceiversCheck\\run",

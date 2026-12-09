@@ -1,0 +1,99 @@
+include: "<stddef.h>"
+
+# Check of the statement printer (L1EmitStmt, kernel/l1_emit_stmt.lm2) on exact texts: an assignment with a path head or a
+# dereference head is written as the former printer wrote its C statement (lm1/build), a plain assignment keeps its value
+# printer's spelling, and a composite head is refused by the rule that waits for the parser's fix (P2-C-BODIES section 7m).
+# Each failed check returns its own code.
+L1EmitStmtCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1EmitStmtCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_emit_stmt: PASS")
+        return: result
+    arena_root:
+        @KernelArena: arena
+        return: int
+        # the printed statement of a source: its assignment is the last top cell, and the text must be the expected one
+        written:
+            @char: source
+            @char: expected
+            return: int
+            expect:
+                @lmx: text PrinterCheck\arena_text\made(arena source)
+                @lmx: unit L1Graph\read\source(text)
+                if: unit = 0
+                    return: 1
+                size_t: count L1Graph\slots\count(unit)
+                if: count = 0U
+                    return: 2
+                @char: rule 0
+                @lmx: named_node 0
+                size_t: last count - 1U
+                @char: made L1EmitStmt\statement_text(arena := arena, unit := unit, first := 0U, assign := last, refused_rule := @rule, refused_node := @named_node)
+                if: made = 0
+                    return: 3
+                size_t: size Memory\text\measure(expected)
+                if: Memory\text\measure(made) != size || Memory\left_right_count\compare(made expected size) != 0
+                    return: 4
+                return: 0
+        ---
+        # the statement of a source that is refused with the rule that is expected
+        refused:
+            @char: source
+            @char: rule_expected
+            return: int
+            expect:
+                @lmx: text PrinterCheck\arena_text\made(arena source)
+                @lmx: unit L1Graph\read\source(text)
+                if: unit = 0
+                    return: 1
+                size_t: count L1Graph\slots\count(unit)
+                if: count = 0U
+                    return: 2
+                @char: rule 0
+                @lmx: named_node 0
+                size_t: last count - 1U
+                @char: made L1EmitStmt\statement_text(arena := arena, unit := unit, first := 0U, assign := last, refused_rule := @rule, refused_node := @named_node)
+                if: made != 0
+                    return: 5
+                size_t: size Memory\text\measure(rule_expected)
+                if: rule = 0 || Memory\text\measure(rule) != size || Memory\left_right_count\compare(rule rule_expected size) != 0
+                    return: 6
+                return: 0
+        ---
+        checks:
+            # the head of the former build: names joined by the path step, unspaced (own.lm1:75 and own.lm1.c:89)
+            if: written\expect("stack\\items: 0\n" "stack->items = 0;") != 0
+                return: 10
+            # own.lm1:164 and own.lm1.c:191: the head arena->allocations, the value keeps its call spelling
+            if: written\expect("arena\\allocations: lm_own_ptr_stack_new(0)\n" "arena->allocations = lm_own_ptr_stack_new(0);") != 0
+                return: 11
+            # own.lm1:126 and the value of the former build: the expression keeps the spaces of section 7l.3
+            if: written\expect("stack\\count: stack\\count + 1U\n" "stack->count = stack -> count + 1U;") != 0
+                return: 12
+            # a dereference head is written without parentheses (section 7l.4)
+            if: written\expect("\\p: 3\n" "*p = 3;") != 0
+                return: 13
+            # a plain assignment: the value is printed by L1EmitExpr
+            if: written\expect("x: y + 1\n" "x = y + 1;") != 0
+                return: 14
+            # a composite head waits for the parser's fix: refused with its rule, nothing written
+            if: refused\expect("items[index]: 0\n" L1EmitStmt\rule\composite_head()) != 0
+                return: 15
+            return: 0

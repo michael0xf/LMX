@@ -60,6 +60,8 @@ DraftAcceptance:
             return: L1StateCheck\run()
         if: Memory\left_right\compare(selected "l1_emit_expr") = 0
             return: L1EmitExprCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_stmt") = 0
+            return: L1EmitStmtCheck\run()
         if: Memory\left_right\compare(selected "l1_emit_decl") = 0
             return: L1EmitDeclCheck\run()
         if: Memory\left_right\compare(selected "l1_emit_header") = 0

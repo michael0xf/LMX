@@ -824,15 +824,25 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("int: value 5\nint: value other\n")
                         dump_str\add("structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"other\"\n")
-                # 2.8.1.2: levels inside braces begin at zero, so a is the Mix root's field whatever the brace's position (2.5: a deeper continued line)
+                # 2.8.1.2: levels inside braces are measured from column zero (P0, ef55f6b74): a and b at column 8 are one level, so they
+                # are one anonymous Structure in the Mix; the closer at column 4 returns to the opener's level (2.5)
                 # 2.6.4.14 and 2.8.1.18: a blank line inside Mix closes the blocks to the local Mix root and keeps the wrapper; the closer is still needed
                 if: which = 11U
                     if: pos = 0U
                         text_str\add("x:\n    y: {\n        a\n        b\n    }\n")
-                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      MIX structure fields=2\n        atom \"a\"\n        atom \"b\"\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      MIX structure fields=1\n        structure fields=2\n          atom \"a\"\n          atom \"b\"\n")
                     if: pos = 1U
                         text_str\add("x: {\na:\n    b\n\nc}\n")
                         dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      frame head=\"a\" body=structure fields=1\n        atom \"b\"\n      atom \"c\"\n")
+                # 2.8.1.2: levels inside braces are measured from column zero (P0): a line four spaces in is one level, so its fields are
+                # one anonymous Structure in the Mix; a field on the opening line is at level zero beside the Structure
+                if: which = 12U
+                    if: pos = 0U
+                        text_str\add("{\n    a\n    b\n}\n")
+                        dump_str\add("structure fields=1\n  MIX structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n")
+                    if: pos = 1U
+                        text_str\add("{a\n    b}\n")
+                        dump_str\add("structure fields=1\n  MIX structure fields=2\n    atom \"a\"\n    structure fields=1\n      atom \"b\"\n")
         ---
         sign_atom:
             run:
@@ -904,7 +914,7 @@ ParserRandomCheck:
                 segment_forms\run(pick\value(14U))
                 return: text_used
             if: current_family = 13U
-                trailer_forms\run(pick\value(12U))
+                trailer_forms\run(pick\value(13U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))

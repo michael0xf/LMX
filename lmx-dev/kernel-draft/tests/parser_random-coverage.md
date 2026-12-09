@@ -256,7 +256,7 @@ Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser 
 | 2.7.17 | 2.7 | Fences do not nest; a closing fence is required. | 8 | 8 (which 15: an unclosed raw comment) | covered (refusal) |
 | 2.7.18 | 2.7 | Within a Mix document, the closing } ends a line comment: {# )} is valid. | 9 | template 3 | covered |
 | 2.8.1.1 | 2.8.1 | Mix adds marks alongside ordinary fields. | 9 | template 3 | covered |
-| 2.8.1.2 | 2.8.1 | Levels inside braces begin at zero regardless of the opening brace's position. | 13 | 13 (which 11: levels inside braces begin at zero) | covered |
+| 2.8.1.2 | 2.8.1 | Levels inside braces begin at zero regardless of the opening brace's position. | 13 | 13 (which 11 and 12: levels inside braces are measured from column zero) | covered |
 | 2.8.1.3 | 2.8.1 | Quotes, comments and nested forms follow the common rules. | 9 | nested frame; comment | partial (no quotes inside Mix) |
 | 2.8.1.4 | 2.8.1 | Each {...} form is parsed as a separate document. | 9 | template 3 | covered |
 | 2.8.1.5 | 2.8.1 | In {end: blue}, the parser retains a Frame headed by end with the field blue. | 9 | template 3 | covered |

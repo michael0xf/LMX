@@ -262,11 +262,9 @@ ParserRandomCheck:
                     dump_str\add("\"\n")
                     return
                 if: kind = 5U
-                    numspell\run(st_mode[top])
-                    width := text_used - start
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
-                    dump_slice\add(start, width)
+                    numspell\run(st_mode[top])
                     dump_str\add("\"\n")
                     return
                 if: kind = 6U
@@ -422,27 +420,45 @@ ParserRandomCheck:
         numspell:
             size_t: vertical
             run:
-                # 1.3: integers of the C model (decimal, octal, hexadecimal, with suffixes) and floating constants (decimal and
-                # hexadecimal, with exponents and suffixes); a leading dot is written only inside a line, never at the start of a body line
+                # 1.3 and graph_dump.lm2 (floating_width, the decimal group): a number is a typed record, and the dump prints
+                # its value in canonical form. Forms derived here, the type by the C rules (int below 65536 without a suffix;
+                # unsigned int for u, unsigned long for UL, long long for ll, unsigned long long for ULL; double without a
+                # suffix, float for f or F, long double for L or l):
+                #   decimal, octal and hexadecimal integers, with or without the suffixes u, UL, ll, ULL: the decimal digits of
+                #   their value, the suffix is not printed;
+                #   a decimal floating constant with a point, with an optional exponent and suffix: the %g form of its digits,
+                #   the fewest digits that read back, a point appended to a form without a point or an exponent;
+                #   a leading-dot constant .5, written only inside a line (never at the start of a body line): the same form;
+                #   a constant 12e3 without a point: the same form;
+                #   a hexadecimal floating constant 0x1.8p+2: its exact value in the same form.
                 size_t: form pick\value(8U)
                 if: form = 0U
-                    text_num\add(pick\value(10000U))
+                    size_t: plain pick\value(10000U)
+                    text_num\add(plain)
+                    dump_num\add(plain)
                 if: form = 1U
                     text_str\add("0")
                     size_t: octal 1U + pick\value(4U)
+                    size_t: value_o 0U
                     size_t: at 0U
                     while: at < octal
-                        text_byte\add((cast: (char) (48U + pick\value(8U))))
+                        size_t: digit_o pick\value(8U)
+                        text_byte\add((cast: (char) (48U + digit_o)))
+                        value_o := value_o * 8U + digit_o
                         at := at + 1U
+                    dump_num\add(value_o)
                 if: form = 2U
                     text_str\add("0x")
                     size_t: hexes 1U + pick\value(4U)
+                    size_t: value_h 0U
                     size_t: at 0U
                     while: at < hexes
-                        hexdigit\add()
+                        value_h := value_h * 16U + hexdigit\add()
                         at := at + 1U
+                    dump_num\add(value_h)
                 if: form = 3U
-                    text_num\add(pick\value(10000U))
+                    size_t: plain_s pick\value(10000U)
+                    text_num\add(plain_s)
                     size_t: suffix pick\value(4U)
                     if: suffix = 0U
                         text_str\add("u")
@@ -452,48 +468,86 @@ ParserRandomCheck:
                         text_str\add("ll")
                     if: suffix = 3U
                         text_str\add("ULL")
+                    dump_num\add(plain_s)
                 if: form = 4U
-                    text_num\add(pick\value(1000U))
+                    size_t: whole pick\value(1000U)
+                    text_num\add(whole)
                     text_str\add(".")
-                    size_t: fraction pick\value(4U)
+                    size_t: f_digits pick\value(4U)
+                    ulonglong: mant (cast: (ulonglong) whole)
                     size_t: at 0U
-                    while: at < fraction
-                        text_byte\add((cast: (char) (48U + pick\value(10U))))
+                    while: at < f_digits
+                        size_t: dg pick\value(10U)
+                        text_byte\add((cast: (char) (48U + dg)))
+                        mant := mant * 10ULL + (cast: (ulonglong) dg)
                         at := at + 1U
+                    long: expo_sum 0L
                     if: pick\value(2U) = 0U
-                        expo\add()
+                        expo_sum := expo\add()
                     if: pick\value(3U) = 0U
                         fsuffix\add()
+                    floatprint\add(mant, expo_sum - (cast: (long) f_digits))
                 if: form = 5U && vertical = 0U
                     text_str\add(".")
-                    size_t: digits 1U + pick\value(3U)
-                    size_t: at 0U
-                    while: at < digits
-                        text_byte\add((cast: (char) (48U + pick\value(10U))))
-                        at := at + 1U
+                    size_t: f5 1U + pick\value(3U)
+                    ulonglong: mant5 0ULL
+                    size_t: at5 0U
+                    while: at5 < f5
+                        size_t: dg5 pick\value(10U)
+                        text_byte\add((cast: (char) (48U + dg5)))
+                        mant5 := mant5 * 10ULL + (cast: (ulonglong) dg5)
+                        at5 := at5 + 1U
+                    long: expo5 0L
                     if: pick\value(2U) = 0U
-                        expo\add()
-                if: form = 5U && vertical != 0U
-                    text_num\add(pick\value(10000U))
-                if: form = 6U
-                    text_num\add(pick\value(100U))
-                    expo\add()
+                        expo5 := expo\add()
                     if: pick\value(3U) = 0U
                         fsuffix\add()
+                    floatprint\add(mant5, expo5 - (cast: (long) f5))
+                if: form = 5U && vertical != 0U
+                    size_t: plain_v pick\value(10000U)
+                    text_num\add(plain_v)
+                    dump_num\add(plain_v)
+                if: form = 6U
+                    size_t: jv pick\value(100U)
+                    text_num\add(jv)
+                    long: expo6 expo\add()
+                    if: pick\value(3U) = 0U
+                        fsuffix\add()
+                    floatprint\add((cast: (ulonglong) jv), expo6)
                 if: form = 7U
                     text_str\add("0x")
-                    hexdigit\add()
+                    size_t: h1 hexdigit\add()
                     text_str\add(".")
-                    hexdigit\add()
+                    size_t: h2 hexdigit\add()
                     text_str\add("p")
                     size_t: psign pick\value(3U)
+                    size_t: pe pick\value(10U)
                     if: psign = 1U
                         text_str\add("+")
                     if: psign = 2U
                         text_str\add("-")
-                    text_num\add(pick\value(9U))
+                    text_num\add(pe)
+                    ulonglong: m7 (cast: (ulonglong) (16U * h1 + h2))
+                    long: q7 (cast: (long) pe)
+                    if: psign = 2U
+                        q7 := 0L - q7
+                    q7 := q7 - 4L
+                    long: e7 0L
+                    if: q7 >= 0L
+                        size_t: t7 0U
+                        while: t7 < (cast: (size_t) q7)
+                            m7 := m7 * 2ULL
+                            t7 := t7 + 1U
+                    if: q7 < 0L
+                        e7 := q7
+                        size_t: t7b 0U
+                        while: t7b < (cast: (size_t) (0L - q7))
+                            m7 := m7 * 5ULL
+                            t7b := t7b + 1U
+                    floatprint\add(m7, e7)
         ---
         hexdigit:
+            return: size_t
             add:
                 size_t: nibble pick\value(16U)
                 size_t: upper pick\value(2U)
@@ -503,8 +557,10 @@ ParserRandomCheck:
                     text_byte\add((cast: (char) (97U + nibble - 10U)))
                 if: nibble >= 10U && upper != 0U
                     text_byte\add((cast: (char) (65U + nibble - 10U)))
+                return: nibble
         ---
         expo:
+            return: long
             add:
                 size_t: letter pick\value(2U)
                 if: letter = 0U
@@ -512,11 +568,15 @@ ParserRandomCheck:
                 if: letter != 0U
                     text_str\add("E")
                 size_t: sign pick\value(3U)
+                size_t: magnitude pick\value(40U)
+                long: ev (cast: (long) magnitude)
                 if: sign = 1U
                     text_str\add("+")
                 if: sign = 2U
                     text_str\add("-")
-                text_num\add(pick\value(40U))
+                    ev := 0L - ev
+                text_num\add(magnitude)
+                return: ev
         ---
         fsuffix:
             add:
@@ -529,6 +589,104 @@ ParserRandomCheck:
                     text_str\add("L")
                 if: which = 3U
                     text_str\add("l")
+        ---
+        floatprint:
+            ulonglong: mantissa
+            long: exponent
+            add:
+                # the %g form of mantissa times ten to the exponent (floating_width): the fewest significant digits that read
+                # back, trailing zeros of the digits not significant; scientific below 1e-4 or from the tenth power of the digits;
+                # a point appended to a fixed form without a point
+                ulonglong: m mantissa
+                long: e exponent
+                if: m = 0ULL
+                    dump_str\add("0.")
+                    return
+                while: m % 10ULL = 0ULL
+                    m := m / 10ULL
+                    e := e + 1L
+                size_t: k 1U
+                ulonglong: top 1ULL
+                while: m / top >= 10ULL
+                    top := top * 10ULL
+                    k := k + 1U
+                long: x e + (cast: (long) (k - 1U))
+                long: bound 0L
+                bound := bound - 4L
+                size_t: scientific 0U
+                if: x < bound || x >= (cast: (long) k)
+                    scientific := 1U
+                if: scientific != 0U
+                    dump_byte\add((cast: (char) (48ULL + m / top)))
+                    if: k > 1U
+                        dump_str\add(".")
+                    size_t: j 1U
+                    while: j < k
+                        dump_byte\add((cast: (char) (48U + digitat\digit(m, k, j))))
+                        j := j + 1U
+                    if: x < 0L
+                        dump_str\add("e-")
+                    if: x >= 0L
+                        dump_str\add("e+")
+                    long: ax x
+                    if: x < 0L
+                        ax := 0L - x
+                    if: ax < 10L
+                        dump_str\add("0")
+                    dump_num\add((cast: (size_t) ax))
+                if: scientific = 0U && x >= 0L
+                    size_t: whole_end (cast: (size_t) x)
+                    size_t: w 0U
+                    while: w <= whole_end
+                        if: w < k
+                            dump_byte\add((cast: (char) (48U + digitat\digit(m, k, w))))
+                        if: w >= k
+                            dump_str\add("0")
+                        w := w + 1U
+                    if: whole_end + 1U < k
+                        dump_str\add(".")
+                        size_t: fw whole_end + 1U
+                        while: fw < k
+                            dump_byte\add((cast: (char) (48U + digitat\digit(m, k, fw))))
+                            fw := fw + 1U
+                    if: whole_end + 1U >= k
+                        dump_str\add(".")
+                if: scientific = 0U && x < 0L
+                    long: zeros 0L - x
+                    zeros := zeros - 1L
+                    dump_str\add("0.")
+                    size_t: zi 0U
+                    while: zi < (cast: (size_t) zeros)
+                        dump_str\add("0")
+                        zi := zi + 1U
+                    size_t: di 0U
+                    while: di < k
+                        dump_byte\add((cast: (char) (48U + digitat\digit(m, k, di))))
+                        di := di + 1U
+        ---
+        digitat:
+            ulonglong: value
+            size_t: count
+            size_t: at
+            return: size_t
+            digit:
+                if: at >= count
+                    return: 0U
+                size_t: powers count - 1U - at
+                ulonglong: scale 1ULL
+                size_t: r 0U
+                while: r < powers
+                    scale := scale * 10ULL
+                    r := r + 1U
+                return: (cast: (size_t) (value / scale % 10ULL))
+        ---
+        dump_byte:
+            char: value
+            add:
+                @char: one (cast: (@char) Memory\count_size\allocate(1U, 1U))
+                one[0] := value
+                dump_put\add(one, 1U)
+                Memory\address\free(one)
         ---
         # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n \r; a raw line ending is an error (1.4.1)
         ---

@@ -33,6 +33,9 @@ L1EmitStmt:
         no_name:
             return: "a cell of a statement has no name"
         ---
+        no_value:
+            return: "a head with no value is not an assignment: a call with no arguments is not printed yet"
+        ---
         block_form:
             return: "a block needs its condition cells and a vertical body"
         ---
@@ -159,6 +162,7 @@ L1EmitStmt:
                     word\add("return ")
                     @char: value_text L1EmitExpr\expr_text(arena := arena, body := returned, refused_rule := refused_rule, refused_node := refused_node)
                     if: value_text = 0
+                        failed := 1
                         return: end + 1U
                     word\add(value_text)
                     Memory\address\free(value_text)
@@ -214,8 +218,12 @@ L1EmitStmt:
             word\add(" = ")
             @@: valued L1Graph\slot_at\address(source stop)
             @lmx: stream \valued
+            if: L1Graph\slots\count(stream) = 0U
+                refusal\refuse(rule\no_value(), name)
+                return: end + 1U
             @char: text L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := refused_rule, refused_node := refused_node)
             if: text = 0
+                failed := 1
                 return: end + 1U
             word\add(text)
             Memory\address\free(text)

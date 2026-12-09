@@ -120,4 +120,12 @@ L1EmitStmtCheck:
             # three levels, one body each: the frames of the explicit stack are pushed and popped in order
             if: written\expect("if: a\n    if: b\n        if: c\n            return: 1\n" "    if (a) {\n    if (b) {\n    if (c) {\n    return 1;\n    }\n    }\n    }\n") != 0
                 return: 24
+            # a refused expression refuses its statement: no head is printed without its value (the refusal is kept)
+            if: refused\expect("x: a b\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 25
+            if: refused\expect("return: a b\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 26
+            # a head with no value: a call with no arguments has the same graph as an assignment with nothing after it
+            if: refused\expect("g()\n" L1EmitStmt\rule\no_value()) != 0
+                return: 27
             return: 0

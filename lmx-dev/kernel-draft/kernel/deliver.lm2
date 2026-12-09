@@ -10,9 +10,9 @@ Deliver:
         size_t: address 0U
         size_t: payload 1U
         size_t: count 2U
-    Send :: @service_letter_donor
-    Find :: @service_address
-    Turn :: @service_to_int
+    Send :: @Deliver\service_letter_donor
+    Find :: @Deliver\service_address
+    Turn :: @Deliver\service_to_int
     API:
         @Send: send @Deliver\service_letter_donor\post
         @Find: find @Deliver\service_address\find

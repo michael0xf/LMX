@@ -1,6 +1,6 @@
 RunningWork:
-    Call :: @arguments
-    Bridge :: @payload
+    Call :: @RunningWork\arguments
+    Bridge :: @RunningWork\payload
     arguments:
         @: argument
         return: int

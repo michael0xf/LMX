@@ -1,8 +1,8 @@
 include: "<stdio.h>"
 
 ExecutorCheck:
-    Host :: @lexical
-    Body :: @arena_lexical_result
+    Host :: @ExecutorCheck\lexical
+    Body :: @ExecutorCheck\arena_lexical_result
     bindings:
         @Host: awaited @ExecutorCheck\lexical\awaited
         @Body: refusing @ExecutorCheck\arena_lexical_result\refusing

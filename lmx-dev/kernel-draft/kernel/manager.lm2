@@ -1,10 +1,10 @@
 Manager:
-    Init :: @item_to_int
-    Pair :: @item_schedule
-    Take :: @item_to_ref_lmx
-    Count :: @item_to_size_t
-    Step :: @item_now
-    Round :: @item_ticks_now
+    Init :: @Manager\item_to_int
+    Pair :: @Manager\item_schedule
+    Take :: @Manager\item_to_ref_lmx
+    Count :: @Manager\item_to_size_t
+    Step :: @Manager\item_now
+    Round :: @Manager\item_ticks_now
     API:
         @Init: init @Manager\item_to_int\init
         @Pair: add @Manager\item_schedule\add

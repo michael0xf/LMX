@@ -1,7 +1,7 @@
 Thread:
-    Call :: @item_to_int
-    Current :: @ref_lmx
-    Enter :: @payload
+    Call :: @Thread\item_to_int
+    Current :: @Thread\ref_lmx
+    Enter :: @Thread\payload
     API:
         @Call: enter @Thread\item_to_int\enter
         @Call: leave @Thread\item_to_int\leave

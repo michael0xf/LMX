@@ -700,6 +700,7 @@ layout:
         int: shape
         size_t: pointers
         @lmx: target
+        @@: alias
     BindingWork:
         @@: items
         size_t: count

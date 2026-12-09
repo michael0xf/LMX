@@ -1,8 +1,8 @@
 include: "<stdio.h>"
 
 ThreadCheck:
-    Host :: @lexical
-    Body :: @arena_lexical_result
+    Host :: @ThreadCheck\lexical
+    Body :: @ThreadCheck\arena_lexical_result
     bindings:
         @Host: answer @ThreadCheck\lexical\answer
         @Host: success @ThreadCheck\lexical\success

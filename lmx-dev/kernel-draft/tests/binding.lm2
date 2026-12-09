@@ -83,7 +83,8 @@ BindingCheck:
                         @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots platform)
                         if: context != 0
                             used := BindingCheck\arena_root_markup_written_context\bound(arena document\root markup written context)
-                        Memory\address\free(context)
+                        if: context != 0
+                            Binding\walk_to_int\release(context)
                     else:
                         Grammar\arena_group_refusal\locate(arena document\root refusal)
                         used := GrammarCheck\refusal_written\line(refusal written)
@@ -150,7 +151,7 @@ BindingCheck:
                 if: Grammar\arena_entry_to_lmx\result(arena part) != 0
                     used := GrammarCheck\arena_written_used_depth_role_entry\line(arena, written, used, 0U, Names\arena_slot\lookup(arena slot), part)
                     used := BindingCheck\arena_root_part_written_at_scratch\suffix(arena root part written used - 1U scratch)
-                    used := BindingCheck\arena_part_written_used_context\formals(arena part written used context)
+                    used := BindingCheck\arena_part_written_used_context_role\formals(arena part written used context Names\arena_slot\lookup(arena slot))
                     written[used] := '\n'
                     used := used + 1U
                 if: length(part) > Grammar\header\parts && depth + 1U < 64U
@@ -202,17 +203,18 @@ BindingCheck:
                 i := i + 1U
             return: made
     ---
-    arena_part_written_used_context:
+    arena_part_written_used_context_role:
         @KernelArena: arena
         @lmx: part
         @char: written
         size_t: used
         @BindingWalk: context
+        @lmx: role
         return: size_t
-        # for a head bound to a method, ` formals` and the name of each input of what it calls, then ` returns` where it gives a
-        # result: the line after used
+        # for the head of a call that has a DATA, ` formals` and the name of each input of what it calls, then ` returns` where it
+        # gives a result: the line after used
         formals:
-            if: Binding\arena_part_to_int\kind(arena part) != Binding\denotes\method
+            if: Printer\arena_name_word\equals(arena role "call") = 0 || Binding\walk_part_to_int\formals(context part) < 0
                 return: used
             size_t: made used
             @char: word " formals"

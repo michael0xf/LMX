@@ -1,7 +1,7 @@
 include: "<stdio.h>"
 
 ProcessDeadline:
-    Entry :: @payload
+    Entry :: @ProcessDeadline\payload
     arena_deadline:
         @KernelArena: arena
         size_t: deadline

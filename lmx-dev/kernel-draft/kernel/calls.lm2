@@ -1,6 +1,6 @@
 Calls:
-    Body :: @body_data
-    Host :: @host_data
+    Body :: @Calls\body_data
+    Host :: @Calls\host_data
     body_data:
         @KernelArena: arena
         @lmx: lexical

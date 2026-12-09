@@ -860,22 +860,57 @@ call add: -> method 0 0 1 formals d
     # the right side of a named signature is one description of DATA: the address of a template, a group, or TYPEs joined by ->;
     # a value, a call and an operation of values are not, B7
     "signature_forms": ("""probe:
+    SumData:
+        int: a
+        return: int
     Sum :: @SumData
     Sig :: (int: a; int: b; return: int)
     Fun :: int -> (int int)
     Pair :: (int int)
-    SumData:
-        int: a
-        return: int
     return: int
     run:
         return: 0
-""", """alias (Sum :: @SumData) -> type 0 0
-alias (Sig :: (int(a) int(b) return(int))) -> type 0 1
-alias (Fun :: int -> (int int)) -> type 0 2
-alias (Pair :: (int int)) -> type 0 3
-member SumData: -> structure 0 4
+""", """member SumData: -> structure 0 0
+alias (Sum :: @SumData) -> type 0 1
+alias (Sig :: (int(a) int(b) return(int))) -> type 0 2
+alias (Fun :: int -> (int int)) -> type 0 3
+alias (Pair :: (int int)) -> type 0 4
 member run: -> structure 0 6
+"""),
+    # the Structure itself and its lexical ancestors are seen by name from inside, wherever they stand in their level, and a path
+    # through \\ reaches a field that comes later
+    "self_in_data": ("""probe:
+    int: v probe\\w
+    int: w 2
+    return: int
+    run:
+        return: 0
+""", """declaration int: -> variable input 0 0
+name probe -> structure 0
+name w -> variable field 0 1
+declaration int: w 2 -> variable input 0 1
+member run: -> structure 0 3
+"""),
+    # the words of a description are looked up as every word is, back and up: a template that comes later is B1, and is reached by a
+    # path through \ from a lexical ancestor (the author, 29 Nov)
+    "signature_forward": ("""probe:
+    Sum :: @SumData
+    SumData:
+        int: a
+    return: int
+    run:
+        return: 0
+""", "refused B1 0 0 2\n"),
+    "signature_path": ("""probe:
+    Sum :: @probe\\SumData
+    SumData:
+        int: a
+    return: int
+    run:
+        return: 0
+""", """alias (Sum :: @probe \\ SumData) -> type 0 0
+member SumData: -> structure 0 1
+member run: -> structure 0 3
 """),
     "signature_value": ("""probe:
     Sum :: 5
@@ -895,6 +930,64 @@ member run: -> structure 0 6
     run:
         return: 0
 """, "refused B7 0 0 3\n"),
+    # a Structure used as the TYPE of a variable is looked up as every word is, back and up from the declaration, and is what a step
+    # through the variable selects from; a pointer to a named signature is called with the DATA that the signature describes
+    "model_step": ("""probe:
+    Api:
+        int: count
+    @Api: api
+    return: int
+    run:
+        return: api\\count
+""", """member Api: -> structure 0 0
+declaration @Api: -> variable input 0 1
+member run: -> structure 0 3
+name api -> variable input 0 1
+name count -> variable field 0 0 0
+"""),
+    "model_missing": ("""probe:
+    Api:
+        int: count
+    @Api: api
+    return: int
+    run:
+        return: api\\nothere
+""", "refused B2 0 3 0 2\n"),
+    "signature_template_formals": ("""probe:
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\\Adder
+    API:
+        @Add: add
+    @API: api
+    return: int
+    run:
+        api\\add(1 2)
+""", """member Adder: -> structure 0 0
+alias (Add :: @probe \\ Adder) -> type 0 1
+member API: -> structure 0 2
+declaration @API: -> variable input 0 3
+member run: -> structure 0 5
+name api -> variable input 0 3
+call add: -> variable field 0 2 0 formals a b returns
+"""),
+    "signature_group_formals": ("""probe:
+    Add :: (int: a; int: b; return: int)
+    API:
+        @Add: add
+    @API: api
+    return: int
+    run:
+        api\\add(1 2)
+""", """alias (Add :: (int(a) int(b) return(int))) -> type 0 0
+member API: -> structure 0 1
+declaration @API: -> variable input 0 2
+member run: -> structure 0 4
+name api -> variable input 0 2
+call add: -> variable field 0 1 0 formals a b returns
+"""),
     "outside_declared": ("""probe:
     return: int
     run:

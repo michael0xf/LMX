@@ -11,10 +11,10 @@ Post:
         int: inbox 0
         int: outbox 1
         int: staged 2
-    Accept :: @arena_box_target_queue
-    Take :: @box_queue_to_ref_lmx
-    Count :: @box_queue_to_size_t
-    Close :: @arena_box_to_int
+    Accept :: @Post\arena_box_target_queue
+    Take :: @Post\box_queue_to_ref_lmx
+    Count :: @Post\box_queue_to_size_t
+    Close :: @Post\arena_box_to_int
     API:
         @Accept: accept @Post\arena_box_target_queue\call
         @Take: take @Post\box_queue_to_ref_lmx\call

@@ -1,9 +1,9 @@
 ThreadMail:
-    Accept :: @arena_item_target_donor_queue
-    Take :: @item_queue_to_ref_lmx
-    Count :: @item_queue_to_size_t
-    Close :: @arena_item
-    ReceiveAdmit :: @admission
+    Accept :: @ThreadMail\arena_item_target_donor_queue
+    Take :: @ThreadMail\item_queue_to_ref_lmx
+    Count :: @ThreadMail\item_queue_to_size_t
+    Close :: @ThreadMail\arena_item
+    ReceiveAdmit :: @ThreadMail\admission
     API:
         @Accept: accept @ThreadMail\arena_item_target_donor_queue\accept
         @Take: take @ThreadMail\item_queue_to_ref_lmx\take

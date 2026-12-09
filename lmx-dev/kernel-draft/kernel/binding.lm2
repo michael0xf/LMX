@@ -36,6 +36,8 @@ Binding:
         int: number 2
         int: nothing 3
         int: link 4
+        int: model 5
+        int: signature 6
     ---
     int_to_char:
         int: code
@@ -73,8 +75,8 @@ Binding:
         @lmx: target
         return: @BindingWalk
         # the context of the readings of binding, which the walk of a method and the queries (formals, formal, result) read the graph
-        # in: the arena, the roots of the modules, the target and the word layout. 0 where memory is short; it is freed with
-        # Memory\address\free
+        # in: the arena, the roots of the modules, the target, the word layout and room for the levels of a lookup. 0 where memory
+        # is short; it is freed with Binding\walk_to_int\release
         make:
             @BindingWalk: walk (cast: (@BindingWalk) Memory\count_size\allocate(1U sizeof(BindingWalk)))
             if: walk = 0
@@ -83,7 +85,10 @@ Binding:
             walk\roots := roots
             walk\target := target
             walk\layout := Names\arena_bytes_count\intern(arena "layout" 6U)
-            if: walk\layout = 0
+            walk\capacity := 16U
+            walk\levels := (cast: (@BindingLevel) Memory\count_size\allocate(walk\capacity sizeof(BindingLevel)))
+            if: walk\layout = 0 || walk\levels = 0
+                Memory\address\free(walk\levels)
                 Memory\address\free(walk)
                 return: 0
             return: walk
@@ -108,17 +113,14 @@ Binding:
             walk\refusal := refusal
             walk\room := 16U
             walk\frames := (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
-            walk\capacity := 16U
-            walk\levels := (cast: (@BindingLevel) Memory\count_size\allocate(walk\capacity sizeof(BindingLevel)))
             int: outcome -1
-            if: walk\frames != 0 && walk\levels != 0
+            if: walk\frames != 0
                 @@: parts (cast: (@@) markup\storage)
                 outcome := Binding\walk_part_owner_coded\visit(walk (cast: (@lmx) parts[Grammar\header\parts]) group 0)
                 if: outcome = 0
                     outcome := Binding\walk_part_owner_coded\visit(walk (cast: (@lmx) parts[Grammar\header\parts + 1U]) code 1)
             Memory\address\free(walk\frames)
-            Memory\address\free(walk\levels)
-            Memory\address\free(walk)
+            Binding\walk_to_int\release(walk)
             return: outcome
     ---
     walk_part_owner_coded:
@@ -246,8 +248,10 @@ Binding:
                 return: Binding\walk_part_container_to_int\branch(walk part container)
             if: Printer\arena_name_word\equals(arena role "declaration") != 0
                 return: Binding\walk_part_container_to_int\declaration(walk part container)
-            if: Printer\arena_name_word\equals(arena role "alias") != 0 && Binding\walk_part_container_to_int\signature(walk part container) != 0
-                return: 1
+            if: Printer\arena_name_word\equals(arena role "alias") != 0
+                int: described Binding\walk_part_container_to_int\signature(walk part container)
+                if: described != 0
+                    return: described
             int: declared Binding\arena_role_to_int\declared(arena role)
             if: declared != 0
                 @@: slots (cast: (@@) part\storage)
@@ -321,8 +325,8 @@ Binding:
             return: 2
         # the right side of a named signature, Name :: description, is one description of DATA: the address of a template
         # Structure, a group of declarations or of TYPEs, or TYPEs joined by ->; a value, a call or an operation of values is
-        # refused (B7), 1 with the refusal made, 0 otherwise. The words of a description are not looked up: whether a template may
-        # be a field of the level that comes later, as the draft writes them, is the rule of forward visibility
+        # refused (B7), 1 with the refusal made, 0 otherwise; -1 where memory is short. Its words are looked up as every word is, back
+        # and up (B1 where none is seen, B9 outside the first build): a template that comes later is reached by a path through \
         signature:
             @KernelArena: arena walk\arena
             @@: slots (cast: (@@) part\storage)
@@ -334,9 +338,19 @@ Binding:
             @@: fields (cast: (@@) line\storage)
             size_t: past Grammar\arena_list_from_past_to_size_t\stop(arena line 0U length(line))
             size_t: i Grammar\arena_list_from_past_to_size_t\start(arena line 0U length(line)) + 2U
+            int: step 0
             while: i < past
                 @@: side fields + i
                 int: kind Printer\arena_place\field(arena side)
+                # a \ makes the word after it a member of what the path before it names, not a word looked up
+                if: Grammar\arena_place\backslash(arena side) != 0
+                    step := 1
+                    i := i + 1U
+                    continue
+                if: step != 0
+                    step := 0
+                    i := i + 1U
+                    continue
                 int: value (cast: (int) (kind = Printer\field\literal || kind = Printer\field\record || kind = Printer\field\frame))
                 if: kind = Printer\field\atom && Printer\arena_place\operator(arena side) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena side) "->") = 0
                     value := 1
@@ -344,6 +358,18 @@ Binding:
                     walk\refusal\rule := "B7"
                     walk\refusal\slot := side
                     return: 1
+                # the words of the description are looked up as every word is: backward and upward from where they stand
+                if: kind = Printer\field\atom && Printer\arena_place\operator(arena side) = 0
+                    @lmx: word Names\arena_slot\lookup(arena side)
+                    int: found Binding\walk_word_container_first\lookup(walk word line side)
+                    if: found < 0
+                        return: -1
+                    if: found = 0
+                        walk\refusal\rule := "B1"
+                        if: Binding\arena_name_to_int\outside(arena word) != 0
+                            walk\refusal\rule := "B9"
+                        walk\refusal\slot := side
+                        return: 1
                 i := i + 1U
             return: 0
         # a declaration, on the field its node stands on; a modifier outside the first build is refused where it is written
@@ -362,13 +388,20 @@ Binding:
         @lmx: part
         return: @lmx
         # the DATA of what the head that is the node part is bound to: the Structure above the Structure it is called as, a method,
-        # or the one above the receiver where that Structure is a branch of an os receiver; 0 where it is bound to none
+        # or the one above the receiver where that Structure is a branch of an os receiver; where it is a variable that points to a
+        # named signature, the DATA the signature describes; 0 where it is bound to none
         data:
             @KernelArena: arena walk\arena
-            if: Binding\arena_part_to_int\kind(arena part) != Binding\denotes\method
-                return: 0
+            int: kind Binding\arena_part_to_int\kind(arena part)
             @@: target Binding\arena_part_to_ref_ref\target(arena part)
             if: target = 0
+                return: 0
+            # a pointer to a named signature is called with the DATA that the signature describes
+            if: kind = Binding\denotes\variable
+                if: Binding\walk_slot_to_int\shape(walk target) < 0 || walk\shape != Binding\shapes\signature
+                    return: 0
+                return: Binding\walk_slot_to_lmx\template(walk walk\alias)
+            if: kind != Binding\denotes\method
                 return: 0
             @lmx: callee (cast: (@lmx) \target)
             @lmx: data callee\parent
@@ -579,8 +612,11 @@ Binding:
             size_t: i 0U
             while: i < walk\count
                 @BindingLevel: level walk\levels + i
-                # the declarations of the DATA of the method are all seen from its CODE, a later one of CODE is not
+                # the declarations of the DATA of the method are all seen from its CODE, a later one of CODE is not; the Structure
+                # that holds the word is seen by name, as every lexical ancestor is, wherever it stands in its own level
                 size_t: limit level\at
+                if: i != 0U
+                    limit := limit + 1U
                 if: level\coded = 0 && walk\coded != 0
                     limit := length(level\structure)
                 @@: slot Binding\walk_level_limit_word_coded\find(walk level\structure limit tail level\coded)
@@ -962,11 +998,12 @@ Binding:
         @@: slot
         return: int
         # what a step through the variable declared at a slot selects from, as walk_before_to_int says: a record of the layout, or
-        # lmx, whose record is that of the layout, one pointer level at most; a number, or a pointer to nothing, selects nothing
+        # lmx, whose record is that of the layout, or a Structure that is its TYPE, one pointer level at most; a number, or a
+        # pointer to nothing, selects nothing
         owner:
             if: Binding\walk_slot_to_int\shape(walk slot) < 0
                 return: -1
-            if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\link
+            if: walk\shape = Binding\shapes\record || walk\shape = Binding\shapes\link || walk\shape = Binding\shapes\model
                 if: walk\pointers > 1U
                     return: 2
                 return: 1
@@ -974,9 +1011,10 @@ Binding:
                 return: 2
             return: 0
         # what the TYPE of the variable declared at a slot is, as Binding\shapes numbers it, into walk\shape, with the levels of
-        # pointer into walk\pointers and, where it is a record of the layout, or lmx, that record into walk\owner: a Frame names
-        # the TYPE in its head, the @ it starts with are pointers to it, and a record of a layout, or a door that names one, is
-        # the record; -1 where memory is short
+        # pointer into walk\pointers and, where it is a record of the layout, lmx, or a Structure, that into walk\owner, and where it
+        # is a named signature, its slot into walk\alias: a Frame names the TYPE in its head, the @ it starts with are pointers to
+        # it, and a record of a layout, or a door that names one, is the record; a Structure or a signature is looked up as every
+        # word is, back and up from the declaration; -1 where memory is short
         shape:
             @KernelArena: arena walk\arena
             walk\shape := Binding\shapes\unknown
@@ -1008,7 +1046,9 @@ Binding:
             if: Binding\walk_type_to_int\shape(walk Types\arena_spelling\system(arena base)) < 0
                 return: -1
             walk\pointers := walk\pointers + ats
-            return: 0
+            if: walk\shape != Binding\shapes\unknown || Builder\arena_word\base(arena base) != 0
+                return: 0
+            return: Binding\walk_slot_base_to_int\named(walk slot base)
         # what the field at a slot is, bound as a member: a variable that is a field, a Structure, or a TYPE alias
         found:
             walk\place := 0
@@ -1021,6 +1061,93 @@ Binding:
                 walk\place := Binding\stands\field
             walk\slot := slot
             return: 0
+    ---
+    walk_slot_base_to_int:
+        @BindingWalk: walk
+        @@: slot
+        @lmx: base
+        return: int
+        # where the TYPE word of the variable declared at a slot, a Frame, names a Structure or a named signature, looked up back and
+        # up from where it is declared: the shape model, with the Structure in walk\owner, or signature, with the alias in
+        # walk\alias; the rest of the walk is left as it was. 0 where it names neither, -1 where memory is short
+        named:
+            @KernelArena: arena walk\arena
+            if: Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            @lmx: frame (cast: (@lmx) \slot)
+            @lmx: container frame\parent
+            if: container = 0
+                return: 0
+            int: kind walk\kind
+            int: place walk\place
+            @@: held walk\slot
+            int: coded walk\coded
+            walk\coded := 0
+            int: found Binding\walk_word_container_first\lookup(walk base container slot)
+            int: seen walk\kind
+            @@: target walk\slot
+            walk\kind := kind
+            walk\place := place
+            walk\slot := held
+            walk\coded := coded
+            if: found < 0
+                return: -1
+            if: found = 0 || target = 0
+                return: 0
+            int: declares Binding\walk_place_coded_to_int\declares(walk target 0)
+            if: seen = Binding\denotes\structure && declares = Binding\denotes\structure
+                walk\shape := Binding\shapes\model
+                walk\owner := (cast: (@lmx) \target)
+            if: seen = Binding\denotes\type && declares = 3
+                walk\shape := Binding\shapes\signature
+                walk\alias := target
+            return: 0
+    ---
+    walk_slot_to_lmx:
+        @BindingWalk: walk
+        @@: alias
+        return: @lmx
+        # the DATA that a named signature describes, where it names one: the group of declarations it is, or the template Structure
+        # its right side names by a word or by a path from a word, looked up back and up from the signature; 0 where it names none
+        # (TYPEs joined by ->)
+        template:
+            @KernelArena: arena walk\arena
+            @lmx: line (cast: (@lmx) \alias)
+            @@: fields (cast: (@@) line\storage)
+            size_t: past Grammar\arena_list_from_past_to_size_t\stop(arena line 0U length(line))
+            size_t: i Grammar\arena_list_from_past_to_size_t\start(arena line 0U length(line)) + 2U
+            if: i >= past
+                return: 0
+            int: kind Printer\arena_place\field(arena fields + i)
+            if: kind = Printer\field\group
+                return: (cast: (@lmx) fields[i])
+            if: kind != Printer\field\atom || Printer\arena_place\operator(arena fields + i) != 0
+                return: 0
+            int: seen walk\kind
+            int: place walk\place
+            @@: held walk\slot
+            int: coded walk\coded
+            walk\coded := 0
+            @lmx: current 0
+            int: found Binding\walk_word_container_first\lookup(walk Names\arena_slot\lookup(arena fields + i) line fields + i)
+            if: found > 0 && walk\kind = Binding\denotes\structure && walk\slot != 0
+                current := (cast: (@lmx) \walk\slot)
+            i := i + 1U
+            while: current != 0 && i + 1U < past && Grammar\arena_place\backslash(arena fields + i) != 0
+                @lmx: word Names\arena_slot\lookup(arena fields + (i + 1U))
+                size_t: made Binding\walk_level_word_occurrence\count(walk current word 0U)
+                @@: step walk\slot
+                current := 0
+                if: made != 0U && made != (cast: (size_t) -1) && step != 0 && Binding\walk_place_coded_to_int\declares(walk step 0) = Binding\denotes\structure
+                    current := (cast: (@lmx) \step)
+                i := i + 2U
+            if: i < past
+                current := 0
+            walk\kind := seen
+            walk\place := place
+            walk\slot := held
+            walk\coded := coded
+            return: current
     ---
     walk_type_to_int:
         @BindingWalk: walk
@@ -1083,6 +1210,11 @@ Binding:
             if: Binding\walk_slot_to_int\shape(walk walk\slot) < 0
                 return: -1
             return: (cast: (int) (walk\shape = Binding\shapes\number || walk\shape = Binding\shapes\record))
+        # a context made by make, freed: 0
+        release:
+            Memory\address\free(walk\levels)
+            Memory\address\free(walk)
+            return: 0
     ---
     walk_level_word_occurrence:
         @BindingWalk: walk

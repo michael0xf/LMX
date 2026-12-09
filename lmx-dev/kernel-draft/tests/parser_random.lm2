@@ -664,6 +664,46 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("D: (\n    a\n        b\n    c\n)\n")
                         dump_str\add("structure fields=1\n  frame head=\"D\" body=structure fields=3\n    atom \"a\"\n    structure fields=1\n      atom \"b\"\n    atom \"c\"\n")
+                # 1.1.2: each field position is a separate occurrence, even when its name or value is repeated
+                if: which = 7U
+                    if: pos = 0U
+                        text_str\add("values:\n    1\n    1\n")
+                        dump_str\add("structure fields=1\n  frame head=\"values\" body=structure fields=2\n    atom \"1\"\n    atom \"1\"\n")
+                    if: pos = 1U
+                        text_str\add("(a a a)\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"a\"\n    atom \"a\"\n")
+                # 1.2.12: no name is reserved: node is parsed in the same way as field
+                if: which = 8U
+                    if: pos = 0U
+                        text_str\add("node: 5\nfield: 5\n")
+                        dump_str\add("structure fields=2\n  frame head=\"node\" body=structure fields=1\n    atom \"5\"\n  frame head=\"field\" body=structure fields=1\n    atom \"5\"\n")
+                    if: pos = 1U
+                        text_str\add("node\nfield\n")
+                        dump_str\add("structure fields=2\n  atom \"node\"\n  atom \"field\"\n")
+                # 1.3.6: numeric-looking text enclosed in backticks is an exact name; the exact name keeps its backticks in the dump (exact\run)
+                if: which = 9U
+                    if: pos = 0U
+                        text_str\add("`12`\n")
+                        dump_str\add("structure fields=1\n  atom \"`12`\"\n")
+                    if: pos = 1U
+                        text_str\add("`3.5`\n")
+                        dump_str\add("structure fields=1\n  atom \"`3.5`\"\n")
+                # 1.4.1.7: a backslash immediately followed by a physical line ending splices that ending out of the value; spaces on the next line are contents
+                if: which = 10U
+                    if: pos = 0U
+                        text_str\add("\"ab\\\ncd\"\n")
+                        dump_str\add("structure fields=1\n  atom \"\"abcd\"\"\n")
+                    if: pos = 1U
+                        text_str\add("\"a\\\n    b\"\n")
+                        dump_str\add("structure fields=1\n  atom \"\"a    b\"\"\n")
+                # 1.4.1.12: quoted strings separated by spaces after :=, the example str := "a" "b" "c" (ASCII in place of the Cyrillic example)
+                if: which = 11U
+                    if: pos = 0U
+                        text_str\add("str := \"a\" \"b\" \"c\"\n")
+                        dump_str\add("structure fields=1\n  structure fields=5\n    atom \"str\"\n    atom \":=\"\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n    atom \"\"c\"\"\n")
+                    if: pos = 1U
+                        text_str\add("str := \"a\" \"b\"\n")
+                        dump_str\add("structure fields=1\n  structure fields=4\n    atom \"str\"\n    atom \":=\"\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n")
         ---
         sign_atom:
             run:
@@ -732,7 +772,7 @@ ParserRandomCheck:
                 vertical_lines\run(pick\value(4U))
                 return: text_used
             if: current_family = 12U
-                segment_forms\run(pick\value(7U))
+                segment_forms\run(pick\value(12U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))

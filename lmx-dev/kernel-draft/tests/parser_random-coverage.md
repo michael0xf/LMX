@@ -8,14 +8,14 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 209, partial 37, not covered 34, not a parser rule 8.
+Totals over 288 rule rows: covered 214, partial 37, not covered 29, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
 | Rule | Section | Sentence | Family | Kind | Status |
 |---|---|---|---|---|---|
 | 1.1.1 | 1.1 | A Structure retains field order and nesting; the enclosing Structure is the parent of a nested one. | base | 6, 7, 8, 9, 10, 11 | covered |
-| 1.1.2 | 1.1 | Each field position is a separate occurrence, even when its name or value is repeated. | base | - | not covered (repeats happen only by chance) |
+| 1.1.2 | 1.1 | Each field position is a separate occurrence, even when its name or value is repeated. | 12 | 12 (which 7: a repeated name or value is a separate field) | covered |
 | 1.1.3 | 1.1 | Anonymous fields also have their own positions. | base | 6, 8 | covered |
 | 1.1.4 | 1.1 | A primitive value, such as a number, ends the nesting: it does not itself consist of fields. | base | 0-5 | covered |
 | 1.1.5 | 1.1 | A Frame is a form with a head and a body, which is a Structure of fields. | base | 7, 9, 10, 11 | covered |
@@ -33,7 +33,7 @@ Totals over 288 rule rows: covered 209, partial 37, not covered 34, not a parser
 | 1.2.9 | 1.2 | A backslash inside the name is an ordinary character. | 4 | content | covered |
 | 1.2.10 | 1.2 | The closing backtick is required. | 8 | 8 (which 10: the closing backtick is missing) | covered (refusal) |
 | 1.2.11 | 1.2 | The character with code 0 is not allowed in a name. | 8 | 8 (which 11: code 0 inside a name) | covered (refusal) |
-| 1.2.12 | 1.2 | The structural grammar has no reserved names: node is parsed in the same way as field. | base | - | not covered (no reserved-looking names are generated on purpose) |
+| 1.2.12 | 1.2 | The structural grammar has no reserved names: node is parsed in the same way as field. | 12 | 12 (which 8: node and field are parsed alike) | covered |
 | 1.2.13 | 1.2 | The parser takes as a bare name whatever the data grammar does not use for its own structure. | base | 0-3 | covered |
 | 1.2.14 | 1.2 | The forbidden set: space, tab, line breaks, , ; ( ) [ ] { } #, backtick, both quotes, and the signs = : . \ ? + - * / % ! < > \& \| ^ ~. | base | 0-3 (forbidden set) | covered (the dot is handled by 7.3) |
 | 1.2.15 | 1.2 | Every other byte belongs to a word: @, $, _ and every non-ASCII byte too. | base | 0-3; @ runs in 7 | covered |
@@ -44,13 +44,13 @@ Totals over 288 rule rows: covered 209, partial 37, not covered 34, not a parser
 | 1.2.20 | 1.2 | The language narrows names only inside the tree of compiled methods. | - | - | not a parser rule |
 | 1.2.21 | 1.2 | data\field\[getHrenIndex()]name selects an occurrence of the field: an access into described data takes any name. | 7 | 0-3, 6, 15 | partial (path and call inside a square are not generated together) |
 | 1.2.22 | 1.2 | A typed data declaration takes any name as well. | - | - | not a parser rule |
-| 1.2.23 | 1.2 | data\field\name[index] is an array element; data\field\[index]name is an occurrence of the name. | 7 | - | not covered (a square directly after the path backslash) |
+| 1.2.23 | 1.2 | data\field\name[index] is an array element; data\field\[index]name is an occurrence of the name. | 7 | - | not covered (the printed form of a path with a square name is open) |
 | 1.3.1 | 1.3 | Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers, floating constants, suffixes and exponents. | 5 | forms 0-7 | covered |
 | 1.3.2 | 1.3 | Example: 0 123 0123 0x7B 123u 123UL 123ll 0xffULL. | 5 | forms 0-3 | partial (a hexadecimal constant with a suffix is not generated) |
 | 1.3.3 | 1.3 | Example: 1.0 .5 1. 1e9 1.25e-3 1.0f 1.0L 0x1.8p+2 0x1p-4. | 5 | forms 4-7, suffixes | covered |
 | 1.3.4 | 1.3 | Whitespace separates neighboring numeric fields. | 5 | separators | covered |
 | 1.3.5 | 1.3 | Operator characters remain part of the token stream: 1+2 contains two numbers and +. | base, 5 | 17; 5 (family 5 sources); glued by sign_next | covered (words; numbers in family 5 sources) |
-| 1.3.6 | 1.3 | Numeric-looking text enclosed in backticks is an exact name. | 4 | - | not covered |
+| 1.3.6 | 1.3 | Numeric-looking text enclosed in backticks is an exact name. | 12 | 12 (which 9: a numeric-looking exact name) | covered |
 | 1.3.7 | 1.3 | The pair .( starts a depth modifier: its dot is not part of the preceding number. | 7 | depth field | partial (only after a word or a closing bracket, not after a number) |
 | 1.3.8 | 1.3 | Thus 1.(2)+3 begins with number 1, while 1.+2 begins with number 1. | 5, base | 5 (form 13: 1.+2); 17 (sign after the number); 7 not for 1.(2)+3 | partial (1.+2 is covered; 1.(2)+3 is not: a depth field after a number needs the family 5 source to take the depth construct) |
 | 1.3.9 | 1.3 | The ordinary decimals 1.5, .5 and 1. are valid. | 5 | forms 4, 5 | covered |
@@ -65,12 +65,12 @@ Totals over 288 rule rows: covered 209, partial 37, not covered 34, not a parser
 | 1.4.1.4 | 1.4.1 | Examples: "octal A: \101; hex A: \x41; lambda: λ", "grinning face: \U0001F600", L"wide text", 'a'. | 4 | kind 4: quoted_escape, L prefix, char_constant | covered |
 | 1.4.1.5 | 1.4.1 | An octal escape consumes at most three digits; \x takes the hexadecimal digits that follow; \uXXXX and \UXXXXXXXX are universal names. | 4 | kind 4: quoted_escape forms 0-3 | covered |
 | 1.4.1.6 | 1.4.1 | A character constant has a numeric value; multicharacter and wide constants follow the selected C profile. | 4 | kind 4: char_constant | partial (single ASCII letters only; multicharacter and wide constants are not generated) |
-| 1.4.1.7 | 1.4.1 | A backslash immediately followed by a physical line ending splices that ending out of the value. | 4 | - | not covered (the dump is line-based: a physical line break inside an atom needs a dump rule first) |
+| 1.4.1.7 | 1.4.1 | A backslash immediately followed by a physical line ending splices that ending out of the value. | 12 | 12 (which 10: a spliced line ending in a quoted string) | covered |
 | 1.4.1.8 | 1.4.1 | An unescaped physical newline before the closing quote is an error. | 8 | which 4 | covered (refusal) |
 | 1.4.1.9 | 1.4.1 | A closing ordinary quote must be followed by a field boundary. | 8 | 8 (which 12: a closing quote followed by a non-boundary) | covered (refusal) |
 | 1.4.1.10 | 1.4.1 | Adjacent ordinary string literals are separated by a space and remain distinct fields. | 4 | separators | covered |
 | 1.4.1.11 | 1.4.1 | Combining string values is an operation on already parsed data. | - | - | not a parser rule |
-| 1.4.1.12 | 1.4.1 | Example: str := "должен" "стоять" "пробел", with the operator :=. | 4 | - | not covered (the := operator) |
+| 1.4.1.12 | 1.4.1 | Example: str := "должен" "стоять" "пробел", with the operator :=. | 12 | 12 (which 11: quoted strings after := separated by spaces) | covered |
 | 1.4.2.1 | 1.4.2 | Text is enclosed by runs of N identical quotes, where 3 <= N <= 80. | 3, 10 | N = 3..5 (family 3); N = 80 (family 10) | partial (N from 6 to 79 is not generated) |
 | 1.4.2.2 | 1.4.2 | The entire opening run sets N; exactly N matching quotes close the text. | 3, 10 | multiline | covered |
 | 1.4.2.3 | 1.4.2 | The literal begins in the usual position of a field. | 3, 10 | body positions, root | covered |

@@ -1,0 +1,10 @@
+# The same registry with a fact the target refutes: time_t is not an int of four bytes on a data model of eight-byte time_t.
+layout:
+    timespec:
+        foreign: "<time.h>"
+        c.time_t: tv_sec
+        long: tv_nsec
+    time_t:
+        foreign: "<time.h>"
+        scalar: int
+sys\c\layout:

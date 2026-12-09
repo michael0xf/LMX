@@ -399,6 +399,31 @@ tests/), П3 отказывает с B9. Перенос таблицы `throw` (
 ожидается 2) — выход 192. `L1TextCheck\run` — 0; `DraftChecks` — 0; диспетчер `DraftAcceptance` с
 `LMX_KERNEL_TEST_CASE=l1_state` — 0.
 
+## 7h. Внешние записи реестра раскладки (`foreign`)
+
+Форма — L1_spec §21: `foreign: Name` требует определения типа во включённом C-заголовке. Запись реестра `layout:` в файле с
+`sys\c\layout:`, у которой первое утверждение — `foreign: "<заголовок>"`, называет тип, который определяет заголовок. Бутстрап
+([`model.py`](../../lmx-dev/bootstrap/model.py), `_prepare_c_layouts`) принимает два вида:
+- `timespec`: `foreign: "<time.h>"`, поля `c.time_t: tv_sec` и `long: tv_nsec` — факты для шагов путей (P3) и типов (P4); поля
+  не печатаются;
+- `time_t`: `foreign: "<time.h>"`, `scalar: longlong` — знаковое целое фиксированного размера; C-компилятор проверяет факт.
+
+Печать ([`compiler.py`](../../lmx-dev/bootstrap/compiler.py), `c_declarations`): заголовок попадает в список `#include` программы;
+тело `struct` и typedef для внешней записи не печатаются. Для скаляра печатаются проверки времени компиляции
+`typedef char lm_<имя>_size[(sizeof(<тип>) == N) ? 1 : -1];` и `typedef char lm_<имя>_signed[((<тип>)-1 < 0) ? 1 : -1];`: ложный
+факт даёт ошибку C-компиляции, а не прогона. Размер скаляра берётся из факта модели данных; смещения и размер структуры
+внешней записи бутстрап не выводит из полей — их задаёт C ([`layout.py`](../../lmx-dev/bootstrap/layout.py), `Undecided`).
+Записи без `foreign:` печатаются как раньше: тело `struct` и typedef.
+
+Отказы: `scalar:` — единственное утверждение после `foreign:`; запись имеет либо скаляр, либо поля; заголовок — один, в угловых
+скобках.
+
+Проверки: `test_foreign_records_include_their_header_and_check_their_scalar_fact`,
+`test_a_foreign_scalar_fact_the_target_refutes_is_a_c_compile_error`, `test_a_foreign_record_states_its_scalar_or_its_fields_not_both`
+и пробник `test_timespec_fields_written_through_paths_read_back`. В черновике [`kernel/layout.lm2`](../../lmx-dev/kernel-draft/kernel/layout.lm2)
+добавлены `include: "<time.h>"` и записи `timespec` и `time_t`; `L1StateCheck` переведён, собран и запущен на Windows (llp64/win),
+код 0.
+
 ## 8. Таблица тел
 
 | файл | функция | строк | c. | P0 | группа |

@@ -1,6 +1,16 @@
 include: "<stddef.h>"
 include: "<stdint.h>"
+include: "<time.h>"
 layout:
+    # the C types that <time.h> defines: a receiver prints the include and never a body (CORE §0.5); timespec names its
+    # fields, and time_t states its signed integer of eight bytes, which the C compiler checks
+    timespec:
+        foreign: "<time.h>"
+        c.time_t: tv_sec
+        long: tv_nsec
+    time_t:
+        foreign: "<time.h>"
+        scalar: longlong
     lmx:
         @lmx: parent
         size_t: length

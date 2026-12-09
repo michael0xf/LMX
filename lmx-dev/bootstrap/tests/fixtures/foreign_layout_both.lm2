@@ -1,0 +1,7 @@
+# A foreign record states its scalar or its fields, not both: this one refuses.
+layout:
+    timespec:
+        foreign: "<time.h>"
+        scalar: longlong
+        long: tv_nsec
+sys\c\layout:

@@ -105,10 +105,14 @@ class Signature:
 
 @dataclass
 class CLayout:
-    """Written foreign layout facts; never a second runtime object model."""
+    """Written foreign layout facts; never a second runtime object model. A foreign record names a type that a header
+    defines (header, as foreign: "<time.h>"); it has no body, and its fields are facts, or its scalar: is the signed
+    integer TYPE that the C compiler checks."""
     name: str
     scope: Scope
     fields: list[Field] = field(default_factory=list)
+    header: str | None = None
+    scalar: Type | None = None
 
 
 @dataclass
@@ -678,9 +682,23 @@ def _prepare_c_layouts(program: Program) -> None:
         scope = description.scope
         _c_identifier(description.name, scope.node.tokens[0])
         seen = set()
-        if not scope.statements:
+        header = scope.statements[0] if scope.statements and _is_statement(scope.statements[0], "foreign") else None
+        if header is not None:
+            description.header = _foreign_header(header)
+            if description.header not in program.includes:
+                program.includes.append(description.header)
+        scalars = [stmt for stmt in scope.statements if _is_statement(stmt, "scalar")]
+        if scalars:
+            if description.header is None or len(scope.statements) != 2 or scalars[0] is not scope.statements[1]:
+                raise BootstrapError("scalar: is the only statement after foreign: in a foreign record",
+                                     scalars[0].tokens[0])
+            description.scalar = _foreign_scalar(scalars[0])
+            continue
+        if not [stmt for stmt in scope.statements if stmt is not header]:
             raise BootstrapError("a C99 layout needs at least one field", scope.node.tokens[0])
         for index, stmt in enumerate(scope.statements):
+            if stmt is header:
+                continue
             item = declaration(stmt, scope, program, index, foreign=True)
             if item is None or item.init is not None or stmt.children:
                 raise BootstrapError("a C layout field is a typed declaration without an initializer", stmt.tokens[0])
@@ -696,6 +714,8 @@ def _prepare_c_layouts(program: Program) -> None:
             # native layout printing does not replace the written declaration.
             scope.fields[item.name] = item
             program.fields_by_node[id(stmt)] = item
+        if description.header is not None and not description.fields:
+            raise BootstrapError("a foreign record names its scalar: or its fields", scope.node.tokens[0])
 
     done, active = set(), []
     def visit(name: str) -> None:
@@ -715,6 +735,34 @@ def _prepare_c_layouts(program: Program) -> None:
         done.add(name)
     for name in program.c_layouts:
         visit(name)
+
+
+# the signed integer TYPEs that a foreign scalar record may state: their size is the data model's, and C checks it
+SIGNED_SCALARS = frozenset({"schar", "short", "int", "long", "longlong", "ssize_t", "ptrdiff_t", "intptr_t",
+                            "int8_t", "int16_t", "int32_t", "int64_t"})
+
+
+def _is_statement(stmt: Statement, word: str) -> bool:
+    """A statement written `word: ...` at its head, such as the foreign: header of a foreign record."""
+    return bool(stmt.tokens) and stmt.tokens[0].text == word and head_colon(stmt.tokens) == 1
+
+
+def _foreign_header(stmt: Statement) -> str:
+    """The header of `foreign: "<time.h>"`: one header in angle brackets, which the program includes."""
+    tokens = stmt.tokens
+    text = tokens[2].text if len(tokens) == 3 and tokens[2].kind == "string" else ""
+    header = text[1:-1] if text[:1] == '"' and text[-1:] == '"' else text
+    if stmt.children or len(header) < 3 or not (header.startswith("<") and header.endswith(">")):
+        raise BootstrapError('foreign: takes one header in angle brackets, as foreign: "<time.h>"', tokens[0])
+    return header
+
+
+def _foreign_scalar(stmt: Statement) -> Type:
+    """The signed integer TYPE of `scalar: longlong`: the fact that the C compiler checks for a foreign record."""
+    tokens = stmt.tokens
+    if stmt.children or len(tokens) != 3 or tokens[2].kind != "name" or tokens[2].text not in SIGNED_SCALARS:
+        raise BootstrapError("scalar: names one signed integer TYPE of the data model, such as longlong", tokens[0])
+    return Type("scalar", tokens[2].text)
 
 
 def _expr_path(expr: Expr) -> str | None:

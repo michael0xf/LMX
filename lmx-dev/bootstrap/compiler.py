@@ -16,7 +16,7 @@ from model import (Type, Scope, Field, Signature, Program, analyze, declaration,
                    record_through, resolve, string_pointer_record, unqualified)
 from syntax import BootstrapError, Expr, Statement, Token, bare, destination_root, expr_path, literal_value
 from runtime import PRELUDE
-from numeric import NumericABI, guard_c, literal_exact
+from numeric import NumericABI, guard_c, integer_bits, literal_exact
 from semantic import (ASSIGNMENTS, COMPARISONS, LOGICAL, Callee, Measure, Result, analyse, analyse_elements,
                       c_member, condition_refusal, converted, door_callee, place_of, refused, require_storage_type)
 from ctables import (C_ATOMIC, C_CONSTANTS, C_RETURNS, CALLBACK_TYPES, CHAR, DOUBLE, FOREIGN_TYPES, INT, SIZE,
@@ -195,24 +195,33 @@ class Backend:
         return f"lm_entry(lm_entry_table, {self.entry_capacity - 1}u, {target})"
 
     def c_declarations(self) -> str:
-        """Print foreign C records from the existing layout receiver's facts."""
+        """Print the layout receiver's facts. A described record is printed as its struct. A foreign record is defined by
+        its header, which the program includes, so it has no body and no typedef; a foreign scalar is checked by the C
+        compiler, so a platform where the fact is false fails at compilation (CORE §0.5)."""
         descriptions = self.program.c_layouts
-        lines = [f"typedef struct {name} {name};" for name in descriptions]
+        lines = [f"typedef struct {name} {name};" for name, item in descriptions.items() if item.header is None]
         done = set()
         def emit(name):
             if name in done:
                 return
             description = descriptions[name]
-            for item in description.fields:
-                if item.type.kind == "c":
-                    emit(item.type.name)
-            lines.append(f"struct {name} {{")
-            for item in description.fields:
-                lines.append(f"    {self.ctype(item.type)} {item.name};")
-            lines.append("};")
+            if description.header is None:
+                for item in description.fields:
+                    if item.type.kind == "c":
+                        emit(item.type.name)
+                lines.append(f"struct {name} {{")
+                for item in description.fields:
+                    lines.append(f"    {self.ctype(item.type)} {item.name};")
+                lines.append("};")
             done.add(name)
         for name in descriptions:
             emit(name)
+        for name, description in descriptions.items():
+            if description.scalar is not None:
+                ctype = self.ctype(Type("c", name))
+                size = integer_bits(description.scalar.name, self.abi) // self.abi.char_bits
+                lines.append(f"typedef char lm_{name}_size[(sizeof({ctype}) == {size}) ? 1 : -1];")
+                lines.append(f"typedef char lm_{name}_signed[(({ctype})-1 < 0) ? 1 : -1];")
         if self.program.c_tls:
             lines += ["#ifdef _MSC_VER", "#define LMX_THREAD_LOCAL __declspec(thread)", "#else",
                       "#define LMX_THREAD_LOCAL __thread", "#endif"]

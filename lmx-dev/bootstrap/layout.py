@@ -26,6 +26,11 @@ def size_align(type_: Type, program: Program) -> tuple[int, int | None]:
         return 3 * word, word   # the Structure header, struct Lmx { parent, length, storage }
     if type_.kind in ("scalar", "c") and type_.name in SCALARS:
         return _scalar(type_.name, abi)
+    if type_.kind == "c" and type_.name in program.c_layouts and program.c_layouts[type_.name].header is not None:
+        foreign = program.c_layouts[type_.name]
+        if foreign.scalar is None:
+            raise Undecided(f"needs the size of {type_.name!r}, which {foreign.header} defines")
+        return _scalar(foreign.scalar.name, abi)
     if type_.kind == "c" and type_.name in program.c_layouts:
         end = alignment = 0
         for _, offset, size, align in _members(type_.name, program):
@@ -38,6 +43,8 @@ def member_offset(type_: Type, member: str, program: Program) -> int:
     """The offset of a field of a described C TYPE."""
     if type_.name not in program.c_layouts:
         raise Undecided(f"needs the layout of the TYPE {type_.name!r}, which is not written")
+    if program.c_layouts[type_.name].header is not None:
+        raise Undecided(f"needs the offset of {member!r} in {type_.name!r}, which its header defines")
     return next(offset for item, offset, _, _ in _members(type_.name, program) if item.name == member)
 
 

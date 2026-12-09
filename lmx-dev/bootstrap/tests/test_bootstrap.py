@@ -341,6 +341,31 @@ class BootstrapTests(unittest.TestCase):
     def test_timespec_fields_written_through_paths_read_back(self):
         self.native([FIXTURES / "native_timespec.lm2"], {"fields": 1, "arithmetic": 1})
 
+    def test_foreign_records_include_their_header_and_check_their_scalar_fact(self):
+        inputs = [FIXTURES / "foreign_layout.lm2", FIXTURES / "native_timespec.lm2"]
+        self.native(inputs, {"fields": 1, "arithmetic": 1})
+        output = self.work / "foreign.c"
+        self.require_success(self.translate(inputs, output), "LMX to C translation")
+        text = output.read_text(encoding="utf-8")
+        self.assertIn("#include <time.h>", text)
+        self.assertNotIn("struct timespec {", text)
+        self.assertIn("typedef char lm_time_t_size[(sizeof(time_t) == 8) ? 1 : -1];", text)
+
+    def test_a_foreign_scalar_fact_the_target_refutes_is_a_c_compile_error(self):
+        inputs = [FIXTURES / "foreign_layout_refuted.lm2", FIXTURES / "native_timespec.lm2"]
+        output = self.work / "refuted.c"
+        self.require_success(self.translate(inputs, output), "LMX to C translation")
+        compiled = subprocess.run([self.gcc, "-std=c99", "-c", str(output), "-o", str(self.work / "refuted.o")],
+                                  capture_output=True, text=True)
+        self.assertNotEqual(compiled.returncode, 0)
+        self.assertIn("lm_time_t_size", compiled.stderr)
+
+    def test_a_foreign_record_states_its_scalar_or_its_fields_not_both(self):
+        output = self.work / "both.c"
+        process = self.translate([FIXTURES / "foreign_layout_both.lm2", FIXTURES / "native_timespec.lm2"], output)
+        self.assertNotEqual(process.returncode, 0)
+        self.assertIn("scalar: is the only statement after foreign:", process.stderr)
+
     def test_named_copy_and_unconsumed_data_keep_ordinary_roles(self):
         self.native([FIXTURES / "named_copy_data.lm2"], {"value": 41})
 

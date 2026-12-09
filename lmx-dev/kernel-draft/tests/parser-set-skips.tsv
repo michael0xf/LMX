@@ -1,2 +1,4 @@
 record	source	reason
 816	tests/parser/current/quoted_head_square.lmx	quoted_head_square ('s'[1]): 1.4.2 says a closing ordinary quote is followed by a field boundary, while common_composed_head glues the squares to a head as @ is; the port refuses it (diagnostic 18, 1:4). The author decides.
+819	tests/parser/current/square_head_colon_index.lmx	square_head_colon_index (items[index]: 0): the parser drops the square body of a glued square in a statement head (grammar 2.2, 2.5); pending, Sonnet fixes it after the receivers rebase (Opus, 9 Dec)
+820	tests/parser/current/square_head_path_colon_index.lmx	square_head_path_colon_index (stack\items[i]: x): the same defect after a path; pending, Sonnet fixes it after the receivers rebase (Opus, 9 Dec)

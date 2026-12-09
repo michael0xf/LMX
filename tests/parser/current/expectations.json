@@ -5625,5 +5625,19 @@
     "authority": "Derived by hand from html/LMX_grammar.en.md:317 (a colon form opens a body one level deeper when vertical children follow) and 1299-1307: the vertical body v is the one field of the head 's'.",
     "stdout_exact": "structure fields=1\n  frame head=\"'s'\" body=structure fields=1\n    atom \"v\"\n",
     "history": "added by Haiku, 9 Dec, derived by hand from the grammar (not run): the quoted-head list of the lead"
+  },
+  {
+    "path": "tests/parser/current/square_head_colon_index.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from the grammar, not from a run: 2.2 (a nonempty bounded group before a colon is the complete head, retained as the complete head) and 2.5 (arr[index] is the Structure named arr[ with the field index). Written as the author's record prefix_type_and_index_roles writes T[5]: args, with the head text in full.",
+    "stdout_exact": "structure fields=1\n  frame head=\"items[index]\" body=structure fields=1\n    atom \"0\"\n",
+    "history": "added by Haiku, 9 Dec, pending (AWAITING in parser_set_samples.py): the parser drops the square body of a glued square in a statement head (parser.lm2 near 522), as Opus reported on 9 Dec; Sonnet fixes it after the receivers rebase."
+  },
+  {
+    "path": "tests/parser/current/square_head_path_colon_index.lmx",
+    "exit": 0,
+    "authority": "Derived by hand from the grammar, not from a run: 2.2 (a nonempty bounded group before a colon is the complete head, retained as the complete head) and 2.5 (arr[index] is the Structure named arr[ with the field index). Written as the author's record prefix_type_and_index_roles writes T[5]: args, with the head text in full.",
+    "stdout_exact": "structure fields=3\n  atom \"stack\"\n  atom \"\\\"\n  frame head=\"items[i]\" body=structure fields=1\n    atom \"x\"\n",
+    "history": "added by Haiku, 9 Dec, pending (AWAITING in parser_set_samples.py): the parser drops the square body of a glued square in a statement head (parser.lm2 near 522), as Opus reported on 9 Dec; Sonnet fixes it after the receivers rebase."
   }
 ]

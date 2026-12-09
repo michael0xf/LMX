@@ -26,15 +26,15 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures 0U
         size_t: seed_index 0U
-        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
+        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(10U, sizeof(size_t)))
         size_t: zero_at 0U
-        while: zero_at < 8U
+        while: zero_at < 10U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
-        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
+        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(160U, sizeof(size_t)))
         @size_t: code_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
         size_t: zero_hit 0U
-        while: zero_hit < 128U
+        while: zero_hit < 160U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
         size_t: zero_code 0U
@@ -52,6 +52,8 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 5U, "comment lost by the printer")
         ParserRandomCheck\sequence\summary\line(kinds, 6U, "a printed literal reads back with another TYPE")
         ParserRandomCheck\sequence\summary\line(kinds, 7U, "a construct of another family is in the source")
+        ParserRandomCheck\sequence\summary\line(kinds, 8U, "a source the grammar refuses is accepted")
+        ParserRandomCheck\sequence\summary\line(kinds, 9U, "refused as expected (family 8; not a mismatch)")
         ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         @char: total_text ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
@@ -166,7 +168,7 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
-            current_family := 1U + case_index % 7U
+            current_family := 1U + case_index % 8U
             wrapped := 0U
             block_body := 0U
             wrap_blocks := 0U
@@ -204,6 +206,8 @@ ParserRandomCheck:
                         text_str\add("]")
                     if: st_root[top] = 1U
                         text_str\add("\n")
+                    if: current_family = 8U && st_root[top] = 1U
+                        family8_text\add(pick\value(11U))
                     if: st_mode[top] = 1U
                         popped := 1U
                     closed_by := st_closer[top]
@@ -1274,11 +1278,25 @@ ParserRandomCheck:
             run:
                 # one family per source: a construct of another family in it is a generator fault
                 size_t: other 1U
-                while: other < 8U
+                while: other < 9U
                     if: other != current_family && family_used[other] != 0U
                         report\run(7U, "a construct of another family is in the source", "", 0)
                         return
                     other := other + 1U
+                # family 8: the grammar refuses the source, so the parser must refuse it too (any code)
+                if: current_family = 8U
+                    @lmx: refused_graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
+                    if: refused_graph != 0
+                        report\run(8U, "a source the grammar refuses is accepted", "", 0)
+                        return
+                    @P0Document: expected_refusal Parser\arena_source_count\parse(arena, text, text_used)
+                    kinds[9] := kinds[9] + 1U
+                    if: expected_refusal != 0
+                        size_t: expected_code (cast: (size_t) expected_refusal\code)
+                        if: expected_code < 128U
+                            code_hits[expected_code] := code_hits[expected_code] + 1U
+                        Parser\document\close(expected_refusal)
+                    return
                 @lmx: graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                 if: graph = 0
                     @P0Document: refusal Parser\arena_source_count\parse(arena, text, text_used)
@@ -1455,9 +1473,9 @@ ParserRandomCheck:
             @size_t: code_hits
             lines:
                 size_t: kind 0U
-                while: kind < 8U
+                while: kind < 10U
                     size_t: fam 1U
-                    while: fam < 8U
+                    while: fam < 9U
                         size_t: count_hit family_hits[kind * 16U + fam]
                         if: count_hit != 0U
                             @char: kind_text digits\make(kind)
@@ -1515,6 +1533,40 @@ ParserRandomCheck:
                 pending_skip := 0U
                 st_prev[st_top] := 0U
                 st_top := st_top + 1U
+        ---
+        # family 8: one error written after the root; the grammar refuses the source, and the rule is named at each error
+        family8_text:
+            size_t: which
+            add:
+                # 2.5 and 2.6 (end of input): a bracket that needs its closer is not completed at the end of input
+                if: which = 0U
+                    text_str\add("(a b")
+                if: which = 1U
+                    text_str\add("[a")
+                # 1.4.1: a closing ordinary quote is required; an unescaped physical newline before it is an error
+                if: which = 2U
+                    text_str\add("x \"open")
+                # 1.4.2: exactly N matching quotes close the text; a run of three opens and needs three to close
+                if: which = 3U
+                    text_str\add("x \"\"\"open")
+                if: which = 4U
+                    text_str\add("x \"ab\ncd\"")
+                # 1.3 (ANSI C/C99 model): an octal integer has digits 0 to 7, a hexadecimal one needs digits, an exponent needs digits
+                if: which = 5U
+                    text_str\add("x 08")
+                if: which = 6U
+                    text_str\add("x 0x")
+                if: which = 7U
+                    text_str\add("x 1e")
+                # 2.6.1: a marker two or more levels below the deepest open level is refused: a level cannot be skipped
+                if: which = 8U
+                    text_str\add("a\n. .")
+                # 2.5: a closing bracket without an opener is an error
+                if: which = 9U
+                    text_str\add(")")
+                # 2.5: a different closing device cannot supply a missing bracket
+                if: which = 10U
+                    text_str\add("(a]")
         ---
         # the grammar family (1 to 6) of a construct written into the current source, for the report of its mismatch
         family_mark:

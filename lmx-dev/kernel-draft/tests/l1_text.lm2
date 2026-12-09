@@ -1,8 +1,8 @@
 include: "<stddef.h>"
 
 # Check of the phase P2 writer (L1Text, kernel/l1_text.lm2) on exact expected texts: the words and the reserved names, the
-# identifier writer, the C99 string writer, the C spelling of system TYPEs (ctype), and the receiver through include_job
-# (sys\c\include until the new translator). Each failed check returns its own code.
+# identifier writer, the C99 string writer and the C spelling of system TYPEs (ctype); the receivers sys\c are checked by
+# L1ReceiversCheck. Each failed check returns its own code.
 L1TextCheck:
     return: int
     run:
@@ -48,9 +48,6 @@ L1TextCheck:
             @char: escaped L1Text\sink\c99_job(data := "a\"b\\c\n\t?", count := 8U)
             if: escaped = 0 || Memory\left_right_count\compare(escaped "a\\\"b\\\\c\\n\\011\\?" 15U) != 0 || Memory\text\measure(escaped) != 15U
                 return: 19
-            @char: included L1Text\sink\include_job(data := "stdio.h", count := 7U)
-            if: included = 0 || Memory\left_right_count\compare(included "#include <stdio.h>\n" 19U) != 0 || Memory\text\measure(included) != 19U
-                return: 20
             # the paths: a bare name, the extensions of a unit and of a header, the comparison of texts, the normalisation
             if: L1Text\paths\is_bare\test("abc.lm1" 7U) != 1 || L1Text\paths\is_bare\test("/abc" 4U) != 0 || L1Text\paths\is_bare\test("C:x" 3U) != 0 || L1Text\paths\is_bare\test("a/b" 3U) != 0
                 return: 50

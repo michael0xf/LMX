@@ -1,0 +1,298 @@
+# The receivers sys\c of phase C of stage 3, written by the L1 writer of phase P2 with its refusal records, as L1EmitDecl and
+# L1EmitHeader keep them (P2-C-BODIES 7k). The facts are the graph of a unit: an include item and a foreign item hold their header
+# as the first active child of their Structure, and a scalar item of a foreign record holds the name of one system TYPE as its
+# first child (L1_spec 21). sys\c\include prints the #include line of each include item of a unit (CDoorRecords: #include
+# <stdio.h>); the header writer prints each of its includes by the same receiver. sys\c\layout prints, for the foreign records of
+# a C layout registry (layout.lm2), the #include of each header once, a blank line after them, and then for each foreign scalar
+# its C99 compile-time assertions, written as arrays of size one or minus one, and a blank line after each. A receiver never prints
+# the body of a foreign record, and it prints nothing for a record without a foreign item. A part that cannot be written is
+# refused: its rule and the graph name of its node are written into the caller's records while they are empty, and the text is 0.
+L1Receivers:
+    @KernelArena: arena
+    @lmx: unit
+    @lmx: holder
+    @lmx: at_node
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    @char: out 0
+    size_t: used 0U
+    size_t: room 0U
+    return: @char
+    # the texts of the rules a refusal names
+    rule:
+        return: @char
+        path:
+            return: "an include or foreign path is a header name in angle brackets"
+        ---
+        scalar_item:
+            return: "a scalar item needs the foreign item of its record"
+        ---
+        scalar:
+            return: "a foreign scalar names no system TYPE of a signed, unsigned or floating class"
+        ---
+        kind:
+            return: "a foreign scalar has a kind with no C99 check"
+        ---
+        spelling:
+            return: "a system TYPE has no C spelling"
+        ---
+        name:
+            return: "a record has no name, or its name is a reserved word of C99"
+        ---
+        registry:
+            return: "a C layout registry has no layout group"
+        ---
+        memory:
+            return: "out of memory for a receiver text"
+        ---
+    ---
+    # a refusal: its rule and the graph name of the node it refuses, written into the caller's records while they are empty;
+    # the result is 1, the failure of the part
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            return: 1
+    ---
+    # the empty buffer of one job: 0 when it cannot be made (the refusal is recorded)
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            refusal\refuse(rule\memory(), 0)
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    # room for extra bytes and the closing zero, growing the buffer by doubling
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    # count bytes of text at the end of the buffer
+    add:
+        @char: text
+        size_t: size
+        return: int
+        run:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    # a C text, NUL-terminated, at the end of the buffer
+    say:
+        @char: text
+        return: int
+        run:
+            return: add\run(text Memory\text\measure(text))
+    ---
+    # the child of a Structure that is named word, its value; 0 when there is none
+    member:
+        @KernelArena: arena
+        @lmx: structure
+        @char: word
+        size_t: count
+        return: @lmx
+        of:
+            if: structure = 0 || word = 0
+                return: 0
+            @@: cell L1Headers\cells\nth(arena structure 0U)
+            size_t: at 0U
+            while: cell != 0
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena cell) word count) != 0
+                    return: \cell
+                at := at + 1U
+                cell := L1Headers\cells\nth(arena structure at)
+            return: 0
+    ---
+    # the value of the first active child of a Structure (the header of an include or a foreign item), or 0
+    first:
+        @KernelArena: arena
+        @lmx: structure
+        return: @lmx
+        of:
+            if: structure = 0
+                return: 0
+            @@: cell L1Headers\cells\nth(arena structure 0U)
+            if: cell = 0
+                return: 0
+            return: \cell
+    ---
+    # one #include line for the header of an item: the header is a characters or quoted value in angle brackets (at least
+    # three bytes); the line is written at the end of the buffer
+    line:
+        @KernelArena: arena
+        return: int
+        write:
+            @lmx: path first\of(arena holder)
+            if: path = 0 || (Records\value\type_of((cast: (@byte) path)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) path)) != Types\arena_to_ref_lmx\quoted(arena))
+                return: refusal\refuse(rule\path(), at_node)
+            size_t: size length(path)
+            @char: text (cast: (@char) path\storage)
+            if: size < 3U || text[0] != '<' || text[size - 1U] != '>'
+                return: refusal\refuse(rule\path(), at_node)
+            if: say\run("#include ") != 0 || add\run(text size) != 0 || say\run("\n") != 0
+                return: 1
+            return: 0
+    ---
+    # the header of a foreign record is written once: 1 when a record before index before holds the same header
+    earlier:
+        @KernelArena: arena
+        @lmx: registry
+        size_t: before
+        @lmx: path
+        return: int
+        of:
+            size_t: j 0U
+            @@: other L1Headers\cells\nth(arena registry j)
+            while: j < before && other != 0
+                @lmx: other_body \other
+                @lmx: other_foreign member\of(arena other_body "foreign" 7U)
+                if: other_foreign != 0
+                    @lmx: other_path first\of(arena other_foreign)
+                    if: other_path != 0 && path != 0 && length(other_path) = length(path) && Memory\left_right_count\compare((cast: (@char) other_path\storage) (cast: (@char) path\storage) length(path)) = 0
+                        return: 1
+                j := j + 1U
+                other := L1Headers\cells\nth(arena registry j)
+            return: 0
+    ---
+    # a foreign scalar: its size is the size of its C spelling, and its kind is the numeric class of its system TYPE: signed
+    # (x - 1 < 0 in the TYPE) or unsigned (x - 1 > 0); each check is an array of one or of minus one. A floating kind has no such
+    # assertion: the comparison of floating constants is no integer constant expression, so it is refused by the kind rule
+    scalar_check:
+        @KernelArena: arena
+        @lmx: record_name
+        @lmx: holder
+        return: int
+        write:
+            if: record_name = 0 || L1Text\words\reserved\name((cast: (@char) record_name\storage) length(record_name)) != 0
+                return: refusal\refuse(rule\name(), record_name)
+            @@: child L1Headers\cells\nth(arena holder 0U)
+            if: child = 0
+                return: refusal\refuse(rule\scalar(), record_name)
+            @lmx: word L1State\types\word\of(arena child)
+            if: word = 0
+                return: refusal\refuse(rule\scalar(), record_name)
+            @lmx: system Types\arena_bytes_description\get(arena (cast: (@char) word\storage) length(word))
+            if: system = 0
+                return: refusal\refuse(rule\scalar(), record_name)
+            @char: spelled L1Text\ctype\of((cast: (@char) word\storage) length(word))
+            if: spelled = 0
+                return: refusal\refuse(rule\spelling(), record_name)
+            @lmx: numeric Types\item_to_ref_lmx\numeric(system)
+            int: sign 0
+            if: numeric = Types\arena_to_ref_lmx\signed_class(arena)
+                sign := 1
+            if: numeric = Types\arena_to_ref_lmx\unsigned_class(arena)
+                sign := 2
+            if: sign = 0
+                return: refusal\refuse(rule\kind(), record_name)
+            @char: name (cast: (@char) record_name\storage)
+            size_t: size length(record_name)
+            if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_size[(sizeof(") != 0 || add\run(name size) != 0 || say\run(") == sizeof(") != 0 || say\run(spelled) != 0 || say\run(")) ? 1 : -1];\n") != 0
+                return: 1
+            if: sign = 1
+                if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_sign[((") != 0 || add\run(name size) != 0 || say\run(")-1 < (") != 0 || add\run(name size) != 0 || say\run(")0) ? 1 : -1];\n") != 0
+                    return: 1
+            if: sign = 2
+                if: say\run("typedef char lm_check_") != 0 || add\run(name size) != 0 || say\run("_sign[((") != 0 || add\run(name size) != 0 || say\run(")-1 > (") != 0 || add\run(name size) != 0 || say\run(")0) ? 1 : -1];\n") != 0
+                    return: 1
+            if: say\run("\n") != 0
+                return: 1
+            return: 0
+    ---
+    # the text of the include items of a unit (the receiver sys\c\include): one line for each, in their order; 0 when one is refused
+    include_text:
+        if: begin() = 0 || line\write(arena) != 0
+            return: 0
+        return: out
+    ---
+    include_unit_text:
+        if: begin() = 0
+            return: 0
+        size_t: i 0U
+        @@: cell L1Headers\cells\nth(arena unit 0U)
+        while: cell != 0
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: L1Headers\heads\same(arena name "include" 7U) != 0
+                holder := \cell
+                at_node := name
+                if: line\write(arena) != 0
+                    return: 0
+            i := i + 1U
+            cell := L1Headers\cells\nth(arena unit i)
+        return: out
+    ---
+    # the text of a C layout registry (the receiver sys\c\layout): the #include of each foreign header once, then a blank line
+    # when there is one; then for each foreign scalar its assertions and a blank line; 0 when a part is refused
+    layout_unit_text:
+        if: begin() = 0
+            return: 0
+        size_t: i 0U
+        @lmx: registry 0
+        @@: top L1Headers\cells\nth(arena unit 0U)
+        while: top != 0
+            if: registry = 0 && L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena top), "layout", 6U) != 0
+                registry := \top
+            i := i + 1U
+            top := L1Headers\cells\nth(arena unit i)
+        if: registry = 0
+            refusal\refuse(rule\registry(), 0)
+            return: 0
+        size_t: printed 0U
+        size_t: k 0U
+        @@: entry L1Headers\cells\nth(arena registry 0U)
+        while: entry != 0
+            @lmx: body \entry
+            @lmx: foreign member\of(arena body "foreign" 7U)
+            if: foreign != 0
+                @lmx: path first\of(arena foreign)
+                if: earlier\of(arena registry k path) = 0
+                    holder := foreign
+                    at_node := L1Graph\cell_name\lookup(arena entry)
+                    if: line\write(arena) != 0
+                        return: 0
+                    printed := printed + 1U
+            k := k + 1U
+            entry := L1Headers\cells\nth(arena registry k)
+        if: printed > 0U && say\run("\n") != 0
+            return: 0
+        size_t: m 0U
+        @@: scalar_entry L1Headers\cells\nth(arena registry 0U)
+        while: scalar_entry != 0
+            @lmx: scalar_body \scalar_entry
+            @lmx: scalar_of member\of(arena scalar_body "scalar" 6U)
+            if: scalar_of != 0
+                @lmx: scalar_foreign member\of(arena scalar_body "foreign" 7U)
+                @lmx: scalar_name L1Graph\cell_name\lookup(arena scalar_entry)
+                if: scalar_foreign = 0
+                    refusal\refuse(rule\scalar_item(), scalar_name)
+                    return: 0
+                if: scalar_check\write(arena scalar_name scalar_of) != 0
+                    return: 0
+            m := m + 1U
+            scalar_entry := L1Headers\cells\nth(arena registry m)
+        return: out
+    ---

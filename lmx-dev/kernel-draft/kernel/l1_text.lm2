@@ -1,8 +1,8 @@
 # The writer of the L1 text for phase P2 of stage 3: the C reserved words a printed identifier avoids, a growing buffer of one job,
-# the identifier and the C99 string writers, the C spelling of a system TYPE (ctype, the one spelling path of the header), and
-# the receiver sys\c\include (its text). The former writer (l1_backend_text, groups TXT-TEST, TXT-WRITE, STR) kept its calls
-# on P0 nodes; here a word is a text with its count, and a string is its value, written as a C99 string. A diagnostic is a
-# path and a message; its line and column come from the bytes.
+# the identifier and the C99 string writers, and the C spelling of a system TYPE (ctype, the one spelling path of the header).
+# The receivers sys\c (include and layout) are in kernel/l1_receivers.lm2. The former writer (l1_backend_text, groups TXT-TEST,
+# TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a text with its count, and a string is its value, written as a C99
+# string. A diagnostic is a path and a message; its line and column come from the bytes.
 L1Text:
     words:
         equals:
@@ -277,16 +277,6 @@ L1Text:
                     i := i + 1U
                 return: 0
         ---
-        # the receiver sys\c\include: the line #include <name>, for FILE the header <stdio.h>
-        include_line:
-            @char: name
-            size_t: size
-            return: int
-            line:
-                if: text\add("#include <") != 0 || bytes\add(name size) != 0 || text\add(">\n") != 0
-                    return: 1
-                return: 0
-        ---
         # the whole text of one identifier job (0 when the name is refused or the buffer cannot be made)
         ident_job:
             if: begin() = 0
@@ -299,13 +289,6 @@ L1Text:
             if: begin() = 0
                 return: 0
             if: c99\write(data count) != 0
-                return: 0
-            return: out
-        # the whole text of one include line (the receiver sys\c\include)
-        include_job:
-            if: begin() = 0
-                return: 0
-            if: include_line\line(data count) != 0
                 return: 0
             return: out
     ---

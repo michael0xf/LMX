@@ -237,17 +237,10 @@ L1EmitHeader:
             while: item != 0
                 if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "include" 7U) != 0
                     @lmx: value \item
-                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
-                        return: refuse\run("an include is a frame holding its path", named\of(arena item))
-                    # the path is the first active cell of the frame: a string, as the text of the include
-                    size_t: at L1Graph\first_active\index(arena value 0U)
-                    if: at >= L1Graph\slots\count(value)
-                        return: refuse\run("an include is a frame holding its path", named\of(arena item))
-                    @@: path_cell L1Graph\slot_at\address(value at)
-                    @lmx: path \path_cell
-                    if: path = 0 || (Records\value\type_of((cast: (@byte) path)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) path)) != Types\arena_to_ref_lmx\quoted(arena))
-                        return: refuse\run("an include path is a string", named\of(arena item))
-                    if: say\run("#include ") != 0 || add\run((cast: (@char) path\storage) length(path)) != 0 || say\run("\n") != 0
+                    @lmx: node_name named\of(arena item)
+                    # the line of an include is the receiver's (sys\c\include, kernel/l1_receivers.lm2), which checks its header
+                    @char: text L1Receivers\include_text(arena := arena, holder := value, at_node := node_name, refused_rule := refused_rule, refused_node := refused_node)
+                    if: text = 0 || say\run(text) != 0
                         return: 1
                 i := i + 1U
                 item := L1Headers\cells\nth(arena unit i)

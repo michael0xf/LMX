@@ -73,6 +73,9 @@ ChildCheck:
             # the arena finds the same int record by its bytes, which compares the names of the canonical namespace
             if: Types\arena_bytes_description\get(arena "int" 3U) != int_type
                 return: 0
+            # the spelled lookup gives the same record in the arena as in the canonical arena
+            if: Types\arena_spelled_description\get(arena "int") != int_type
+                return: 0
             if: ConversionTable\admits\allowed(arena int_type long_type) != 1
                 return: 0
             if: ConversionTable\admits\allowed(arena void_type int_type) != 0

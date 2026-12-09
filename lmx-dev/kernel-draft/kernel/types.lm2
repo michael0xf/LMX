@@ -468,10 +468,9 @@ Types:
         @char: spelled
         return: @lmx
         get:
-            @@: slot Types\arena_spelled\slot(arena spelled)
-            if: slot = 0
-                return: 0
-            return: (cast: (@lmx) \slot)
+            # the names of the canonical arena are compared by their bytes, as arena_bytes_description does below: the spelling is
+            # neither interned into the arena of the caller nor found by address, so a child arena finds the same system TYPE
+            return: Types\arena_bytes_description\get(arena spelled Memory\text\measure(spelled))
         ---
     # the system TYPE that a spelling of count bytes names: the names bound to the cells of the namespace are compared with it by
     # their length and their bytes, so the spelling is neither measured nor interned into the shared arena; 0 where it names none

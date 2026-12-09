@@ -51,6 +51,10 @@ DraftAcceptance:
             return: MemoryCheck\run()
         if: Memory\left_right\compare(selected "ownership") = 0
             return: OwnershipCheck\run()
+        if: Memory\left_right\compare(selected "child") = 0
+            return: ChildCheck\run()
+        if: Memory\left_right\compare(selected "callback") = 0
+            return: CallbackCheck\check\run()
         if: Memory\left_right\compare(selected "thread") = 0
             return: ThreadCheck\run()
         if: Memory\left_right\compare(selected "running") = 0

@@ -63,6 +63,8 @@ CASES = {
     "mail": "MailCheck\\run",
     "memory": "MemoryCheck\\run",
     "ownership": "OwnershipCheck\\run",
+    "child": "ChildCheck\\run",
+    "callback": "CallbackCheck\\check\\run",
     "thread": "ThreadCheck\\run",
     "running": "RunningCheck\\run",
     "executor": "ExecutorCheck\\R0",

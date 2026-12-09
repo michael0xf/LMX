@@ -2442,7 +2442,7 @@ ParserRandomCheck:
                     if: ascii_choice = 0U
                         code := 1U + pick\value(127U)
                     if: ascii_choice != 0U
-                        code := 128U + pick\value(1114112U - 128U)
+                        code := 128U + pick\value((cast: (size_t) (1114112U - 128U)))
                     if: code >= 55296U && code <= 57343U
                         continue
                     if: quoted = 1U

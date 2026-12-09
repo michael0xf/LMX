@@ -4883,3 +4883,1233 @@ list code
 list frame go
   @Rec<?> => s
   b<int> => t
+== take_declared_unsigned_into_int 554 54
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        int: z u
+list code
+  int:<int>
+list frame int
+  z<?>
+  u<uint>
+== take_declared_double_into_int 554 56
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        int: z r
+list code
+  int:<int>
+list frame int
+  z<?>
+  r<double>
+== take_declared_pointer_into_bare 552 48
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @: z p
+list code
+  @:<@>
+list frame @
+  z<?>
+  p<@int>
+== take_declared_number_into_pointer 555 56
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @int: z a
+list code
+  @int:<@int>
+list frame @int
+  z<?>
+  a<int>
+== refuse_declared_int_into_uchar 556 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        uchar: z a
+refused E16 1 20 0 1
+== refuse_declared_pointer_into_int 554 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        int: z p
+refused E16 1 20 0 1
+== refuse_declared_other_pointer 556 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @char: z p
+refused E16 1 20 0 1
+== refuse_declared_range 560 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        uint8_t: z 300
+refused E16 1 20 0 1
+== refuse_declared_inexact 556 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        int: z 5.5
+refused E16 1 20 0 1
+== refuse_declared_negative_address 556 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @int: z -1
+refused E16 1 20 0 1
+== take_assigned_unsigned 552 37
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := u
+list code
+  (:= a<int> u<uint>)<int>
+== take_assigned_double 552 39
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := r
+list code
+  (:= a<int> r<double>)<int>
+== take_assigned_address 552 38
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := a
+list code
+  (:= p<@int> a<int>)<@int>
+== take_assigned_zero_address 552 38
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := 0
+list code
+  (:= p<@int> 0<int>)<@int>
+== take_assigned_in_range 553 43
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        h := 70
+list code
+  (:= h<ushort> 70<int>)<ushort>
+== take_assigned_string 558 49
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        str := "abc"
+list code
+  (:= str<@char> "abc"<[]char>)<@char>
+== refuse_assigned_int_into_uchar 552 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        k := a
+refused E16 1 20 2
+== refuse_assigned_pointer_into_int 552 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := p
+refused E16 1 20 2
+== refuse_assigned_other_pointer 554 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := str
+refused E16 1 20 2
+== refuse_assigned_negative_address 553 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        p := -1
+refused E16 1 20 2
+== refuse_assigned_inexact 554 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := 5.5
+refused E16 1 20 2
+== refuse_assigned_range 556 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        h := 70000
+refused E16 1 20 2
+== refuse_assigned_string_into_int 556 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := "abc"
+refused E16 1 20 2
+== take_actual_double 557 82
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        two\go(r b)
+list code
+  (\ two<?> go:<int>)<int>
+list frame go
+  r<double> => s
+  b<int> => t
+== refuse_actual_pointer 557 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        two\go(p b)
+refused E16 1 20 2 0
+== refuse_actual_inexact 559 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        two\go(a 5.5)
+refused E16 1 20 2 1
+== refuse_returned_pointer 555 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        return: p
+refused E16 1 20 0 0
+== take_declared_string_into_bare_pointer 556 54
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @: z "abc"
+list code
+  @:<@>
+list frame @
+  z<?>
+  "abc"<[]char>
+== refuse_declared_string_into_other_pointer 560 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @byte: z "abc"
+refused E16 1 20 0 1
+== refuse_actual_string_into_int 561 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        two\go("abc" b)
+refused E16 1 20 2 0

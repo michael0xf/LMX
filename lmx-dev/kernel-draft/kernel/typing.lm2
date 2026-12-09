@@ -47,6 +47,26 @@ Typing:
                     at := at + 1U
                 index := index + 1U
             return: 0
+        # where a place takes a value, the value must be one that the place takes (E16): the initializer of a declaration, the actuals of a
+        # method, the expression of a return of the CODE and the right side of an assignment :=; where the TYPE of either is not known
+        # nothing is refused. The slot of the refusal is the start of the value; the first refused is in the order of the lists, then of
+        # the assignments. 0, or 1 where one is refused, -1 where memory is short
+        admission:
+            @BindingWalk: binding walk\binding
+            @ExpressionNode: scratch (cast: (@ExpressionNode) Memory\count_size\allocate(1U sizeof(ExpressionNode)))
+            if: scratch = 0
+                return: -1
+            int: refused 0
+            size_t: index 0U
+            while: index < binding\list_count && refused = 0
+                refused := Typing\walk_node_size_t_to_int\listed(walk scratch index)
+                index := index + 1U
+            size_t: number 1U
+            while: number <= walk\node_count && refused = 0
+                refused := Typing\walk_size_t_to_int\assigned(walk number)
+                number := number + 1U
+            Memory\address\free(scratch)
+            return: refused
     ---
     walk_index_to_size_t:
         @ExpressionWalk: walk
@@ -622,4 +642,152 @@ Typing:
             if: type = Literal\arena_spelled\system(arena "longlong") || type = Literal\arena_spelled\system(arena "ulonglong")
                 return: 3
             return: 1
+    walk_node_size_t_to_int:
+        @ExpressionWalk: walk
+        @ExpressionNode: scratch
+        size_t: index
+        return: int
+        # the values of the list at index that a place takes, by the field that opened it: 0, or 1 where one is refused (E16), -1 where
+        # memory is short
+        listed:
+            @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            @BindingList: row binding\lists + index
+            size_t: owner walk\lists[index]\owner
+            if: owner = 0U || row\operation != 0 || walk\lists[index]\count = 0U
+                return: 0
+            @ExpressionNode: opener walk\nodes + (owner - 1U)
+            if: Printer\arena_place\field(arena opener\slot) != Printer\field\frame
+                return: 0
+            @lmx: head Names\arena_slot\lookup(arena opener\slot)
+            if: head = 0
+                return: 0
+            if: row\class = Binding\classes\declaring && walk\lists[index]\count >= 2U
+                return: Typing\walk_into_size_t_to_int\taken(walk opener walk\roots[walk\lists[index]\first + 1U])
+            if: row\class = Binding\classes\plain && row\coded != 0 && Printer\arena_name_word\equals(arena head "return") != 0
+                return: returned()
+            if: row\class = Binding\classes\actuals
+                return: actuals()
+            return: 0
+        # the expression of a return, taken by the TYPE the method describes after return in its DATA
+        returned:
+            Typing\walk_made_to_int\described(walk scratch)
+            return: Typing\walk_into_size_t_to_int\taken(walk scratch walk\roots[walk\lists[index]\first])
+        # the actuals of a method, each taken by the TYPE of the input it fills
+        actuals:
+            @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            size_t: owner walk\lists[index]\owner
+            @ExpressionNode: opener walk\nodes + (owner - 1U)
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding opener\slot)
+            if: result = 0 || result\kind != Binding\denotes\method || (result\noun != Binding\nouns\call && result\noun != Binding\nouns\sliced)
+                return: 0
+            size_t: at 0U
+            while: at < walk\lists[index]\count
+                if: Expression\walk_owner_at_to_size_t\place(walk owner at) != 0U
+                    @@: declared Expression\walk_owner_at_to_ref\formal(walk owner at)
+                    if: declared != 0
+                        if: Typing\walk_made_slot_container_to_int\declared(walk scratch declared binding\container) < 0
+                            return: -1
+                        if: Typing\walk_into_size_t_to_int\taken(walk scratch Expression\walk_owner_at_to_size_t\actual(walk owner at)) != 0
+                            return: 1
+                at := at + 1U
+            return: 0
+    ---
+    walk_size_t_to_int:
+        @ExpressionWalk: walk
+        size_t: number
+        return: int
+        # an assignment :=, whose right side the TYPE of the left side takes: 0, or 1 where it does not (E16)
+        assigned:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\infix || Names\arena_slot\lookup(arena made\slot) != walk\assign
+                return: 0
+            @ExpressionNode: into walk\nodes + (made\left - 1U)
+            return: Typing\walk_into_size_t_to_int\taken(walk into made\right)
+        # whether an expression, with the groups that wrap one expression taken off it, is a minus before a literal
+        negated:
+            @KernelArena: arena walk\binding\arena
+            size_t: at Expression\walk_node_to_size_t\unwrapped(walk number)
+            @ExpressionNode: here walk\nodes + (at - 1U)
+            if: here\form != Expression\forms\prefix
+                return: 0
+            return: (cast: (int) (Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here\slot) "-") != 0))
+    ---
+    walk_size_t_to_ref:
+        @ExpressionWalk: walk
+        size_t: number
+        return: @@
+        # the slot of the literal that an expression is, with the groups that wrap one expression taken off it and a minus before it; 0
+        # where it is none
+        literal:
+            @KernelArena: arena walk\binding\arena
+            size_t: at Expression\walk_node_to_size_t\unwrapped(walk number)
+            @ExpressionNode: here walk\nodes + (at - 1U)
+            if: here\form = Expression\forms\prefix
+                if: Typing\walk_size_t_to_int\negated(walk at) = 0
+                    return: 0
+                at := Expression\walk_node_to_size_t\unwrapped(walk here\left)
+                here := walk\nodes + (at - 1U)
+            if: here\form = Expression\forms\operand && Printer\arena_place\field(arena here\slot) = Printer\field\literal
+                return: here\slot
+            return: 0
+    ---
+    walk_into_size_t_to_int:
+        @ExpressionWalk: walk
+        @ExpressionNode: into
+        size_t: root
+        return: int
+        # the value of the expression at root taken by a place of the TYPE of the node into: 0 where it is, 1 where it is not (E16), the
+        # slot being the start of the expression
+        taken:
+            if: admitted() != 0
+                return: 0
+            return: Expression\walk_rule_slot_to_int\refused(walk "E16" Expression\walk_node_to_ref\first(walk root))
+        # whether the place takes the value: a literal by what the TYPE of the place admits of it (the rule of the builder, which keeps the
+        # declaration a tree where it admits none), any other value by the TYPE of its node; a TYPE for a value is E15's, and where the TYPE
+        # of either is not known the place takes it
+        admitted:
+            @KernelArena: arena walk\binding\arena
+            size_t: value Expression\walk_node_to_size_t\unwrapped(walk root)
+            @ExpressionNode: from walk\nodes + (value - 1U)
+            if: from\sort = Expression\sorts\type
+                return: 1
+            @@: literal Typing\walk_size_t_to_ref\literal(walk value)
+            if: literal != 0 && into\type != 0
+                @KernelTypeFields: wanted (cast: (@KernelTypeFields) into\type\storage)
+                # a number, or a character, by what the TYPE of the place admits of its value; a string into a number is none of them, and
+                # into a pointer is the pointer to its first character, which the TYPEs judge
+                if: Types\item_to_ref_lmx\numeric(into\type) != 0 || (wanted\family = Types\arena_to_ref_lmx\pointer(arena) && Typing\arena_made_to_int\number(arena from) != 0)
+                    return: (cast: (int) (Admission\arena_type_literal_negate\record(arena into\type (cast: (@byte) \literal) Typing\walk_size_t_to_int\negated(walk value)) != 0))
+            if: into\type != 0 && from\type != 0
+                return: Admission\arena_into_from_to_int\admitted(arena into\type from\type)
+            if: into\owner != 0 && from\owner != 0
+                return: (cast: (int) (into\owner = from\owner && into\levels = from\levels))
+            if: Typing\arena_made_to_int\number(arena into) != 0 && Typing\arena_made_to_int\pointer(arena from) != 0
+                return: 0
+            return: 1
+    ---
+    walk_made_to_int:
+        @ExpressionWalk: walk
+        @ExpressionNode: made
+        return: int
+        # the TYPE the method being read describes after return in its DATA, into the node; none where it describes none
+        described:
+            @KernelArena: arena walk\binding\arena
+            made\type := 0
+            made\owner := 0
+            made\levels := 0U
+            @lmx: data walk\binding\group
+            if: data = 0
+                return: 0
+            @@: slots (cast: (@@) data\storage)
+            size_t: i 0U
+            while: i < length(data)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + i) "return") != 0
+                    made\type := Builder\arena_head\type(arena (cast: (@lmx) slots[i]))
+                    return: 0
+                i := i + 1U
+            return: 0
 end: Typing

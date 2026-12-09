@@ -418,3 +418,41 @@ Admission:
             if: name = 0 || Records\value\type_of(value) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
                 return: 0
             return: length(name) = 1U && \(cast: (@char) name\storage) = '['
+    ---
+    arena_into_from_to_int:
+        @KernelArena: arena
+        @lmx: into
+        @lmx: from
+        return: int
+        # whether a place of the TYPE into takes a value of the TYPE from, by the descriptions alone (design/stage-3-translator/
+        # P4-EXPRESSIONS.md 7.2): the same TYPE; a number into a number where the table of conversions has the pair and does not forbid
+        # it; a pointer into a pointer that points to the same TYPE, to one that points to nothing or lmx, or from one; a number into a
+        # pointer, an address; an Array into a pointer to its element, or to nothing, as a string is the pointer to its first character
+        # (the rule of the builder for the declaration of one); a pointer into a number never. What the rules do not name is taken, so that
+        # a refusal is one a rule makes: 1 where it is taken, 0 where it is not. A number written as a literal is judged by
+        # Admission\arena_type_literal_negate\record, by what the TYPE of its place admits of its value
+        admitted:
+            if: into = 0 || from = 0 || into = from
+                return: 1
+            @KernelTypeFields: wanted (cast: (@KernelTypeFields) into\storage)
+            @KernelTypeFields: given (cast: (@KernelTypeFields) from\storage)
+            int: number_into (cast: (int) (Types\item_to_ref_lmx\numeric(into) != 0))
+            int: number_from (cast: (int) (Types\item_to_ref_lmx\numeric(from) != 0))
+            if: number_into != 0 && number_from != 0
+                return: ConversionTable\admits\allowed(arena from into)
+            if: number_into != 0 && given\family = Types\arena_to_ref_lmx\pointer(arena)
+                return: 0
+            if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && given\family = Types\arena_to_ref_lmx\characters(arena)
+                @lmx: place_aim (cast: (@lmx) \wanted\target)
+                if: place_aim = 0 || place_aim = Types\arena_to_ref_lmx\structure(arena)
+                    return: 1
+                return: (cast: (int) (place_aim = (cast: (@lmx) \given\target)))
+            if: wanted\family = Types\arena_to_ref_lmx\pointer(arena) && given\family = Types\arena_to_ref_lmx\pointer(arena)
+                @lmx: aimed (cast: (@lmx) \wanted\target)
+                @lmx: given_aim (cast: (@lmx) \given\target)
+                if: aimed = 0 || given_aim = 0 || aimed = given_aim
+                    return: 1
+                if: aimed = Types\arena_to_ref_lmx\structure(arena) || given_aim = Types\arena_to_ref_lmx\structure(arena)
+                    return: 1
+                return: 0
+            return: 1

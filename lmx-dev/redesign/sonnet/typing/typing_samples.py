@@ -263,6 +263,48 @@ STRUCTURES = {
 }
 CASES.update(STRUCTURES)
 
+# a place takes a value of the TYPE it has, or one the table of conversions names for it (7.2): the declaration of a variable, an assignment,
+# an actual, a return. A number goes into a number where the table has the pair and does not forbid it (uint into int, double into int, int
+# into size_t, and not int into uchar, for which it has none), a pointer into a pointer that points to the same TYPE or to nothing, a number
+# into a pointer as an address, and a pointer into no number. A literal is judged by what the TYPE of the place admits of its value, as the
+# builder judges a declaration (S4: no negative address; S5: no inexact value into an integer, nothing past the range); a declaration the
+# builder made a record is not read again. The path is that of the start of the value
+ADMISSION = {
+    "take_declared_unsigned_into_int": case("int: z u", "list code\n  int:<int>\nlist frame int\n  z<?>\n  u<uint>\n"),
+    "take_declared_double_into_int": case("int: z r", "list code\n  int:<int>\nlist frame int\n  z<?>\n  r<double>\n"),
+    "take_declared_pointer_into_bare": case("@: z p", "list code\n  @:<@>\nlist frame @\n  z<?>\n  p<@int>\n"),
+    "take_declared_number_into_pointer": case("@int: z a", "list code\n  @int:<@int>\nlist frame @int\n  z<?>\n  a<int>\n"),
+    "refuse_declared_int_into_uchar": case("uchar: z a", refused_at("E16", 0, 1)),
+    "refuse_declared_pointer_into_int": case("int: z p", refused_at("E16", 0, 1)),
+    "refuse_declared_other_pointer": case("@char: z p", refused_at("E16", 0, 1)),
+    "refuse_declared_range": case("uint8_t: z 300", refused_at("E16", 0, 1)),
+    "refuse_declared_inexact": case("int: z 5.5", refused_at("E16", 0, 1)),
+    "refuse_declared_negative_address": case("@int: z -1", refused_at("E16", 0, 1)),
+    "take_assigned_unsigned": case("a := u", "list code\n  (:= a<int> u<uint>)<int>\n"),
+    "take_assigned_double": case("a := r", "list code\n  (:= a<int> r<double>)<int>\n"),
+    "take_assigned_address": case("p := a", "list code\n  (:= p<@int> a<int>)<@int>\n"),
+    "take_assigned_zero_address": case("p := 0", "list code\n  (:= p<@int> 0<int>)<@int>\n"),
+    "take_assigned_in_range": case("h := 70", "list code\n  (:= h<ushort> 70<int>)<ushort>\n"),
+    "take_assigned_string": case('str := "abc"', 'list code\n  (:= str<@char> "abc"<[]char>)<@char>\n'),
+    "refuse_assigned_int_into_uchar": case("k := a", refused_at("E16", 2)),
+    "refuse_assigned_pointer_into_int": case("a := p", refused_at("E16", 2)),
+    "refuse_assigned_other_pointer": case("p := str", refused_at("E16", 2)),
+    "refuse_assigned_negative_address": case("p := -1", refused_at("E16", 2)),
+    "refuse_assigned_inexact": case("a := 5.5", refused_at("E16", 2)),
+    "refuse_assigned_range": case("h := 70000", refused_at("E16", 2)),
+    "refuse_assigned_string_into_int": case('a := "abc"', refused_at("E16", 2)),
+    "take_actual_double": case("two\\go(r b)", "list code\n  (\\ two<?> go:<int>)<int>\nlist frame go\n  r<double> => s\n  b<int> => t\n"),
+    "refuse_actual_pointer": case("two\\go(p b)", refused_at("E16", 2, 0)),
+    "refuse_actual_inexact": case("two\\go(a 5.5)", refused_at("E16", 2, 1)),
+    "refuse_returned_pointer": case("return: p", refused_at("E16", 0, 0)),
+    # a string is the pointer to its first character: a place that points to nothing takes it, one that points to char does, one that points to
+    # any other TYPE does not, and no number does
+    "take_declared_string_into_bare_pointer": case('@: z "abc"', 'list code\n  @:<@>\nlist frame @\n  z<?>\n  "abc"<[]char>\n'),
+    "refuse_declared_string_into_other_pointer": case('@byte: z "abc"', refused_at("E16", 0, 1)),
+    "refuse_actual_string_into_int": case('two\\go("abc" b)', refused_at("E16", 2, 0)),
+}
+CASES.update(ADMISSION)
+
 
 def main(argv: list[str]) -> None:
     parts = []

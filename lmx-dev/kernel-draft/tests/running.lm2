@@ -332,7 +332,7 @@ RunningCheck:
             return: 59
         # the child's data outgrows what its scratch held: that collection takes only the growth, the next one nothing
         @lmx: crowd Graph\arena_parent_count\create(child_arena child_graph 4096U)
-        uint: at 0U
+        size_t: at 0U
         while: crowd != 0 && at < 4096U
             @int: one RuntimeRecords\arena_value_to_ref_int\make(child_arena 1)
             if: Graph\arena_owner_index_value\put(child_arena, crowd, at, (cast: (@byte) one)) != 0

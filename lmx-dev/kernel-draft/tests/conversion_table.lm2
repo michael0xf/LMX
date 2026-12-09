@@ -1,5 +1,6 @@
 # The conversion table through descriptor addresses: the system TYPEs are found once by their spellings, and every check
-# compares descriptors by address. Each failing check returns its own code.
+# compares descriptors by address. The table is written in the words of the closed set: a pair has a row where the table names it,
+# and is admitted where its row does not forbid it. Each failing check returns its own code.
 ConversionCheck:
     return: int
     run:
@@ -34,7 +35,7 @@ ConversionCheck:
             return: 23
         if: ConversionTable\row\find(arena int_type long_type) = 0
             return: 6
-        if: ConversionTable\admits\allowed(arena int_type long_type) != 0
+        if: ConversionTable\admits\allowed(arena int_type long_type) != 1
             return: 7
         if: ConversionTable\row\find(arena void_type int_type) = 0
             return: 8
@@ -48,4 +49,25 @@ ConversionCheck:
             return: 12
         if: Types\item_to_ref_lmx\numeric(int_type) != Types\arena_to_ref_lmx\signed_class(arena)
             return: 13
+        # a spelling the closed set has not is an error, and stores nothing
+        if: ConversionTable\add\row(arena "u32" "int") != 1 || ConversionTable\add\forbidden(arena "int" "u32") != 1
+            return: 14
+        # a pair the table names is admitted, one it forbids is not, one it does not name is not
+        @lmx: double_type Types\arena_spelled_description\get(arena "double")
+        @lmx: uchar_type Types\arena_spelled_description\get(arena "uchar")
+        @lmx: size_type Types\arena_spelled_description\get(arena "size_t")
+        @lmx: signed_size_type Types\arena_spelled_description\get(arena "ssize_t")
+        @lmx: uint_type Types\arena_spelled_description\get(arena "uint")
+        if: double_type = 0 || uchar_type = 0 || size_type = 0 || signed_size_type = 0 || uint_type = 0
+            return: 15
+        if: ConversionTable\admits\allowed(arena double_type int_type) != 1 || ConversionTable\admits\allowed(arena int_type double_type) != 1
+            return: 16
+        if: ConversionTable\admits\allowed(arena uint_type int_type) != 1 || ConversionTable\admits\allowed(arena int_type size_type) != 1
+            return: 17
+        if: ConversionTable\admits\allowed(arena signed_size_type size_type) != 1
+            return: 18
+        if: ConversionTable\admits\allowed(arena int_type uchar_type) != 0 || ConversionTable\admits\allowed(arena uchar_type int_type) != 0
+            return: 19
+        if: ConversionTable\row\find(arena int_type uchar_type) != 0
+            return: 24
         return: 0

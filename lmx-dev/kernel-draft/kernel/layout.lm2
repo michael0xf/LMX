@@ -89,12 +89,13 @@ layout:
         @: value
         @@: next
         @@: chain
-    # a row of the conversion table: the descriptors of its from and to, its receiver (0: no conversion), and the
-    # previous row of the same from
+    # a row of the conversion table: the descriptors of its from and to, its receiver (0: not authored yet), whether the table forbids
+    # the pair, and the previous row of the same from
     KernelConversionFields:
         @lmx: from
         @lmx: to
         @@: receiver
+        int: forbidden
         @@: next
     KernelReserveFields:
         @@: key

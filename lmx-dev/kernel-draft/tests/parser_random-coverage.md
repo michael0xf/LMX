@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 223, partial 38, not covered 19, not a parser rule 8.
+Totals over 288 rule rows: covered 229, partial 37, not covered 14, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -133,13 +133,13 @@ Totals over 288 rule rows: covered 223, partial 38, not covered 19, not a parser
 | 2.3.6 | 2.3 | Example: (a bc d; efgh sdf; ddg g) has three anonymous child Structures. | 6 | segmented | covered |
 | 2.3.7 | 2.3 | A segment may span several nonblank lines at its level. | 12 | 12 (which 5: a segment spans its lines at its level) | covered |
 | 2.3.8 | 2.3 | Example: (1; 2) and f(1; 2): the region holds two anonymous Structures. | 6 | (1; 2) | partial (f(1; 2), with a Frame body, is not generated) |
-| 2.3.9 | 2.3 | The same rule applies in vertical bodies, square brackets, the document root and a local Mix document. | 12 | 12 (which 4: a semicolon in a vertical body) | partial (vertical bodies covered; square brackets, the root and a local Mix document are not generated) |
+| 2.3.9 | 2.3 | The same rule applies in vertical bodies, square brackets, the document root and a local Mix document. | 12 | 12 (which 4 and 13: a semicolon in a vertical body and at the root) | partial (square brackets and a local Mix document are not generated) |
 | 2.3.10 | 2.3 | A sequence of fields can be written with spaces or commas: f(a b) and f(a, b). | base | separators | covered |
 | 2.3.11 | 2.3 | Ordinary actuals: subtract(right + 1, left) makes the boundary after a computed value clear. | 12 | 12 (which 0: a computed actual between commas) | covered |
-| 2.3.12 | 2.3 | The operator := does not open a short form: f(a := 1 b := 2) and f(a := 1, b := 2). | 12 | 12 (which 1: named actuals between commas) | partial (the comma form covered; the spaced form f(a := 1 b := 2) is open, not generated) |
+| 2.3.12 | 2.3 | The operator := does not open a short form: f(a := 1 b := 2) and f(a := 1, b := 2). | 12 | 12 (which 1 and 12: named actuals with and without commas) | covered |
 | 2.3.13 | 2.3 | A semicolon retains its structural role; it is not an ordinary actual separator. | 12 | 12 (which 2: a semicolon in a head body) | covered |
 | 2.3.14 | 2.3 | Separators inside a nested region belong to that region. | 6 | nested groups | covered |
-| 2.3.15 | 2.3 | One trailing separator is allowed, including at file root. | 12 | 12 (which 3: one trailing separator in bounded bodies) | partial (bounded bodies covered; the file root is open, not generated) |
+| 2.3.15 | 2.3 | One trailing separator is allowed, including at file root. | 12 | 12 (which 3 and 13: one trailing separator in bounded bodies and at the root) | covered |
 | 2.3.16 | 2.3 | Repeated separators a,,c and a;;c preserve a skipped position. | 6 | ,, (family 6); ;; (segmented) | covered |
 | 2.3.17 | 2.3 | Repeated separators a,;c and a;,c preserve a skipped position. | 6 | 6 (segmented: ;; , ;, ;) | covered |
 | 2.3.18 | 2.3 | A leading separator can skip the first position. | 6 | 6 (leading comma skips the first position) | covered |
@@ -148,8 +148,8 @@ Totals over 288 rule rows: covered 223, partial 38, not covered 19, not a parser
 | 2.4.2 | 2.4 | In dotted notation, leading dots set the level; spaces and tabs between them do not change it. | 1 | spaces between dots | partial (no tab between dots) |
 | 2.4.3 | 2.4 | In indented notation, each deeper indentation opens one level regardless of the number of spaces. | 1, 9 | widths; tabs | covered |
 | 2.4.4 | 2.4 | A dedent returns to one of the established levels. | 1 | - | covered |
-| 2.4.5 | 2.4 | Dotted delimiters can also be used with indented notation. | 1 | - | not covered (contradicts 2.4.6 for a dot after indentation; open with the author) |
-| 2.4.6 | 2.4 | A dot after indentation spaces is an ordinary . atom. | 1 | - | not covered (held: 2.4.5 and 2.4.6 conflict for a dot after indentation; open with the author) |
+| 2.4.5 | 2.4 | Dotted delimiters can also be used with indented notation. | 1 | 1 (dotted delimiter lines in dotted notation) | partial (the indented-notation use of dotted delimiters is not generated) |
+| 2.4.6 | 2.4 | A dot after indentation spaces is an ordinary . atom. | 11 | 11 (which 4: a dot after indentation is an atom) | covered |
 | 2.4.7 | 2.4 | The adjacent pair .( starts a modifier. | 7 | depth field | covered (after a word or a closing bracket) |
 | 2.4.8 | 2.4 | Examples: Point with dotted and indented fields put two fields in the body of Point. | 1 | - | covered |
 | 2.4.9 | 2.4 | One physical line can contain several nested Frames, and one Frame can occupy several lines. | 10, 11 | - | covered |
@@ -172,8 +172,8 @@ Totals over 288 rule rows: covered 223, partial 38, not covered 19, not a parser
 | 2.5.5 | 2.5 | A different closing device cannot supply a missing bracket. | 8 | which 7 | covered (refusal) |
 | 2.5.6 | 2.5 | Example D: ( with vertical lines a, b, c nested, d and ) has four fields. | 12 | 12 (which 6: vertical lines inside parentheses, a nested line) | covered |
 | 2.5.7 | 2.5 | Empty () is a bounded Structure. | 6 | fields 0 | covered |
-| 2.5.8 | 2.5 | (): value has the distinct head () and a body containing value; []: value has a symbolic head. | 10 | - | not covered (the dump form of a bounded or symbolic head is open) |
-| 2.5.9 | 2.5 | A nonempty bounded group can be a complete head before a colon, as in (Model): p. | 10 | - | not covered (the dump form of a bounded head before a colon is open) |
+| 2.5.8 | 2.5 | (): value has the distinct head () and a body containing value; []: value has a symbolic head. | 13 | 13 (which 6 to 8: (): value, [], () and x: ()) | covered |
+| 2.5.9 | 2.5 | A nonempty bounded group can be a complete head before a colon, as in (Model): p. | 13 | 13 (which 6: (Model): p, printed by head_text) | covered |
 | 2.5.10 | 2.5 | A closing bracket without an opener is an error. | 8 | which 6 | covered (refusal) |
 | 2.5.11 | 2.5 | A bracket inside Mix cannot close an outer pair: x: a {)} b is invalid. | 8 | 8 (which 8: a bracket inside Mix closes no outer pair) | covered |
 | 2.5.12 | 2.5 | Protected literal and raw-comment contents do not supply structural brackets. | 3, 4, 9 | quotes with brackets; template 2 | covered |
@@ -210,7 +210,7 @@ Totals over 288 rule rows: covered 223, partial 38, not covered 19, not a parser
 | 2.6.1.16 | 2.6.1 | A blank line closes blocks to the document root without opening a new anonymous sibling. | 9 | template 4 | covered |
 | 2.6.2.1 | 2.6.2 | In end: head, the parser retains an ordinary Frame at the level of that line. | 13 | 13 (which 3: end: head as an ordinary Frame at its line) | covered |
 | 2.6.2.2 | 2.6.2 | The handler matches head against the target Frame's complete written head. | - | - | not a parser rule |
-| 2.6.2.3 | 2.6.2 | Example: the head of dataset: harvest is dataset, and the head of []: matrix is []. | 10 | - | not covered (the head []) |
+| 2.6.2.3 | 2.6.2 | Example: the head of dataset: harvest is dataset, and the head of []: matrix is []. | 13 | 13 (which 7: [] and dataset heads) | covered |
 | 2.6.2.4 | 2.6.2 | An exact identifier is matched by its full spelling, including backticks. | 4 | exact heads; dump with backticks | covered (the matching itself is semantic) |
 | 2.6.2.5 | 2.6.2 | Example: D with Point, end: Point and int: y 2 keeps every field's original parent. | 13 | 13 (which 0: D with Point, end and int) | covered |
 | 2.6.2.6 | 2.6.2 | The nesting is also valid without the end field; in stored data, end can simply name a field. | 13 | 13 (which 0: with and without end) | covered |

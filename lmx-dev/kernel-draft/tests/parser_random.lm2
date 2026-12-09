@@ -603,6 +603,10 @@ ParserRandomCheck:
                     dump_indent\add(2U)
                     dump_str\add("atom \"3\"\n")
                     text_str\add("f: - 2\n+ 3\n")
+                # 2.4.6: a dot after indentation before an item is the ordinary atom .; Point's body holds the atom and the Frame int
+                if: which = 4U
+                    text_str\add("Point:\n    . int: x 4\n")
+                    dump_str\add("structure fields=1\n  frame head=\"Point\" body=structure fields=2\n    atom \".\"\n    frame head=\"int\" body=structure fields=2\n      atom \"x\"\n      atom \"4\"\n")
         ---
         segment_forms:
             size_t: which
@@ -656,6 +660,27 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("(a b\nc)\n")
                         dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n")
+                # 2.3.12: with no comma nothing is grouped: f(a := 1 b := 2) is six fields, and f(a := 1 b) is four (the operator takes its neighbours)
+                if: which = 12U
+                    if: pos = 0U
+                        text_str\add("f(a := 1 b := 2)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=6\n    atom \"a\"\n    atom \":=\"\n    atom \"1\"\n    atom \"b\"\n    atom \":=\"\n    atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("f(a := 1 b)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=4\n    atom \"a\"\n    atom \":=\"\n    atom \"1\"\n    atom \"b\"\n")
+                # 2.3.15 and 2.3.9: a trailing separator at the root adds no field, and a line break after a comma bounds the line with no position;
+                # a semicolon at the root divides its line into segments, each an anonymous Structure
+                if: which = 13U
+                    size_t: root_form pick\value(3U)
+                    if: root_form = 0U
+                        text_str\add("a, b,\n")
+                        dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+                    if: root_form = 1U
+                        text_str\add("a,\nb\n")
+                        dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+                    if: root_form = 2U
+                        text_str\add("a; b;\n")
+                        dump_str\add("structure fields=2\n  structure fields=1\n    atom \"a\"\n  structure fields=1\n    atom \"b\"\n")
                 # 2.5.6: vertical lines inside parentheses: a line one level deeper opens a nested Structure, and the lines are fields
                 if: which = 6U
                     if: pos = 0U
@@ -755,6 +780,30 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("a\n\n\nb\n")
                         dump_str\add("structure fields=2\n  atom \"a\"\n  atom \"b\"\n")
+                # 2.5.8 and 2.5.9: a bounded group is a Structure; a group before a colon is the complete head, printed by head_text (graph_dump.lm2)
+                if: which = 6U
+                    if: pos = 0U
+                        text_str\add("(): value\n")
+                        dump_str\add("structure fields=1\n  frame head=\"()\" body=structure fields=1\n    atom \"value\"\n")
+                    if: pos = 1U
+                        text_str\add("(Model): p\n")
+                        dump_str\add("structure fields=1\n  frame head=\"(Model)\" body=structure fields=1\n    atom \"p\"\n")
+                # 2.5.8 and 2.6.2.3: a square head is printed as [], and a named head as its name
+                if: which = 7U
+                    if: pos = 0U
+                        text_str\add("[]: matrix\n")
+                        dump_str\add("structure fields=1\n  frame head=\"[]\" body=structure fields=1\n    atom \"matrix\"\n")
+                    if: pos = 1U
+                        text_str\add("dataset: harvest\n")
+                        dump_str\add("structure fields=1\n  frame head=\"dataset\" body=structure fields=1\n    atom \"harvest\"\n")
+                # 2.5.8: an empty group is a bounded Structure with no fields, and it occupies one field of its body
+                if: which = 8U
+                    if: pos = 0U
+                        text_str\add("()\n")
+                        dump_str\add("structure fields=1\n  structure fields=0\n")
+                    if: pos = 1U
+                        text_str\add("x: ()\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=0\n")
         ---
         sign_atom:
             run:
@@ -820,13 +869,13 @@ ParserRandomCheck:
             after_block := 0U
             # families 9 and 10 are written from their rules as source forms and boundaries (chapters 1, 2 and 7)
             if: current_family = 11U
-                vertical_lines\run(pick\value(4U))
+                vertical_lines\run(pick\value(5U))
                 return: text_used
             if: current_family = 12U
-                segment_forms\run(pick\value(12U))
+                segment_forms\run(pick\value(14U))
                 return: text_used
             if: current_family = 13U
-                trailer_forms\run(pick\value(6U))
+                trailer_forms\run(pick\value(9U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))
@@ -962,7 +1011,7 @@ ParserRandomCheck:
                     kind := 16U
                 # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
                 # before it and to the field after it
-                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && st_nocomma[top] = 1U && pick\value(14U) = 0U
+                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && pick\value(14U) = 0U
                     kind := 17U
                 if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
                     kind := 0U
@@ -1045,7 +1094,7 @@ ParserRandomCheck:
                         text_str\add(" ;")
                     glued := 1U
                 # 1.2 and 1.3: a sign has no separator from a word or a number that ends the number (glue_ok), and the field after a sign has none
-                if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && pick\value(2U) = 0U
+                if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && st_nocomma[top] = 1U && pick\value(2U) = 0U
                     glued := 1U
                 if: sign_next = 1U && st_mode[top] = 0U && st_first[top] = 1U
                     glued := 1U
@@ -1123,6 +1172,16 @@ ParserRandomCheck:
                 if: kind = 17U
                     size_t: sign_at text_used
                     sign_atom\run()
+                    # 2.3: a comma segment that holds a sign at its own level is an anonymous Structure; in a body with commas the sign
+                    # is a segment of one field, and no field is glued to it
+                    if: st_nocomma[top] = 0U
+                        dump_indent\add(depth)
+                        dump_str\add("structure fields=1\n")
+                        dump_indent\add(depth + 1U)
+                        dump_str\add("atom \"")
+                        dump_slice\add(sign_at, text_used - sign_at)
+                        dump_str\add("\"\n")
+                        return
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
                     dump_slice\add(sign_at, text_used - sign_at)

@@ -466,7 +466,7 @@ Whitespace separates fields. `print: getTypedValue values[i]` does not turn into
 
 Passing the named Structures `A` and `C` whole to a method requires a Frame of its own: short `merge: @A @C`, compact `merge(@A @C)`, or an equivalent vertical form. This rule applies to all heads without name-based exceptions. In `b: merge A C`, the body of Frame `b` contains neighboring atoms `merge`, `A`, `C`, not a nested `merge` Frame. P0 forms the complete written structural model without knowing the head's role or consulting its availability, signature, or category. A bare identifier remains an atom and captures no neighboring fields. Subsequent common resolution and consumption belong to [semantics](LMX_semantics.en.md#resolved-head-consumption), not additional P0 grouping rules.
 
-Expression sequences consist of atoms, groups and operators. `print: a+b c` and `print: a + b c` preserve the same source fields. The following rules concern Expression evaluation semantics. The grouper binds a binary operation to one left and one right side: `a + b c` contains separate expressions `a + b` and `c`. A data link S retains its own group; its contents are not inserted into the surrounding sequence. When evaluating an Expression, the runtime removes nested single-element wrappers: `(((1)))` reduces to `1`, while `(((1 2 3)))` reduces to `(1 2 3)`. The second case retains one group containing three elements. The source graph stores everything as written. LMX precedence is a superset of C precedence: every corresponding C operation has identical relative precedence and associativity; additional operations extend the scale. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`. Values are demanded according to the selected operation contract. See [common grouping](LMX_semantics.en.md#expression-structural-grouping).
+Expression sequences consist of atoms, groups and operators. `print: a+b c` and `print: a + b c` preserve the same source fields. The following rules concern Expression evaluation semantics. The grouper binds a binary operation to one left and one right side: `a + b c` contains separate expressions `a + b` and `c`. A data link S retains its own group; its contents are not inserted into the surrounding sequence. When evaluating an Expression, the runtime removes nested single-element wrappers: `(((1)))` reduces to `1`, while `(((1 2 3)))` reduces to `(1 2 3)`. The second case retains one group containing three elements. The source graph stores everything as written. LMX precedence is a superset of C precedence: every corresponding C operation has identical relative precedence and associativity; additional operations extend the scale. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`; `==` itself is not an LMX operation, and the translator refuses it. Values are demanded according to the selected operation contract. See [common grouping](LMX_semantics.en.md#expression-structural-grouping).
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 3105–3105.
 
@@ -490,7 +490,7 @@ Sources: §§4.4, 4.5.2.1, 15.
 
 After a physical newline, a bounded continuation must remain deeper than the opening line: at the corresponding dotted level or a deeper indentation column. A line whose next token is the matching closer may return to the opener level. A written `end:` does not replace a missing `)` or `]`.
 
-Deeper lines and dots inside brackets read as outside brackets. A deeper line opens a nested anonymous Structure instead of continuing a flat field list. A dot after indentation spaces/tabs is an ordinary atom `.`, while dots in the canonical leading zone provide levels ([§15](#levels)); an immediate `.(` is recognized first as an operator/function modifier. The content is parsed like the same lines outside brackets. In form A below, `y` has atom `a` and an anonymous Structure containing `b`; `z` is a sibling.
+Deeper lines and dots inside brackets read as outside brackets. A deeper line opens a nested anonymous Structure instead of continuing a flat field list. A dot after indentation spaces/tabs is an ordinary atom `.`, while dots in the canonical leading zone provide levels ([§15](#levels)); an immediate `.(` is recognized first as an operator/function modifier. A dot directly before a digit starts a number (`.5` is 0.5), wherever it stands. The content is parsed like the same lines outside brackets. In form A below, `y` has atom `a` and an anonymous Structure containing `b`; `z` is a sibling.
 
 ```text
 D: (
@@ -555,7 +555,7 @@ Sources: §§4.2–4.6, 15.0 of the former specification.
 
 A source level is a position in the tree being built, not the language level L1/L2/L3 or an indentation number detached from the rest of the syntax. P0 reads a stream of items and structural events. Colons, brackets, separators, newlines outside shielded literals, and visible markers participate in one model; they do not start independent grammars. A physical line is an input fragment, not a tree container. Several nested Frames can therefore occur on one line, and one Frame can continue over several lines.
 
-The canonical leading zone contains dots, spaces, and tabs; the dot count gives the absolute level, while spaces and tabs do not affect depth. In relaxed notation, an indentation-column stack maps to the same integer levels. The first deeper column creates one next level regardless of the number of added spaces. Dotted delimiters remain valid in relaxed notation. Both spellings describe one tree, not two ways of deciding body ownership. In the ordinary lexical mode, the leading zone stops before an immediate `.(`: it starts an operator/function modifier and does not increase the level counter ([§28](#conditional-slice-grammar)).
+The canonical leading zone contains dots, spaces, and tabs; the dot count gives the absolute level, while spaces and tabs do not affect depth. The zone stops before `.(` and before a dot followed by a digit, which starts a number: `..5` is the number `.5` at level 1. In relaxed notation, an indentation-column stack maps to the same integer levels. The first deeper column creates one next level regardless of the number of added spaces. Dotted delimiters remain valid in relaxed notation. Both spellings describe one tree, not two ways of deciding body ownership. In the ordinary lexical mode, the leading zone stops before an immediate `.(`: it starts an operator/function modifier and does not increase the level counter ([§28](#conditional-slice-grammar)).
 
 ### An increase opens; a cut completes
 
@@ -1554,7 +1554,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     source_level        ::= ? the level determined by the source notation ?
 
-    // Canonical leading dots give the level; the leading zone stops before .(.
+    // Canonical leading dots give the level; the leading zone stops before .( and before
+    // a dot followed by a digit, which starts a number.
     // In indented notation, the established indentation columns give levels.
     // These are the common structural level rules, not fields in the graph.
     // Protected literal and raw-comment contents produce no outer level events.

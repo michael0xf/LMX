@@ -895,7 +895,7 @@ P0 is the only parser. It preserves the written graph, groups and source order; 
 
 An explicitly modified operator retains its base operation's ready precedence, associativity and attached class. Generic `.op` aliases are removed. Whole/indexed square methods use their declared base-family precedence; source delimiters do not evaluate their configuration. See [array expressions](ARRAY_EXPRESSIONS.en.md).
 
-LMX precedence is a superset of C precedence: every operation corresponding to a C operation has identical relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`; additional operations extend the scale. Supported operations have the following relative precedence, strongest first; the directional relation between power and prefix operations is specified separately below. The scale is shared by built-in and user operands. This edition fixes the numeric power priority below without renumbering the other levels.
+LMX precedence is a superset of C precedence: every operation corresponding to a C operation has identical relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==` (`==` itself is not an LMX operation, and the translator refuses it); additional operations extend the scale. Supported operations have the following relative precedence, strongest first; the directional relation between power and prefix operations is specified separately below. The scale is shared by built-in and user operands. This edition fixes the numeric power priority below without renumbering the other levels.
 
 | Level | Operations | Associativity |
 | --- | --- | --- |

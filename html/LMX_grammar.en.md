@@ -179,7 +179,7 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 
 Whitespace separates neighboring numeric fields. Operator characters remain part of the common token stream: `1+2` contains two numbers and `+`. Numeric-looking text enclosed in backticks is an exact name.
 
-The pair `.(` starts a [depth modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid. A number runs as a C preprocessing number does: from its digit, or from a dot and a digit, through the bytes of a word, a dot that `(` does not follow, and a `+` or `-` right after `e`, `E`, `p` or `P`. A spelling that names no number, such as `08`, `0x` or `1e`, is still one field: the builder keeps it as its spelling, like a number that fits no TYPE, and only compilation refuses it.
+The pair `.(` starts a [depth modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid. A dot directly before a digit starts a number wherever it stands, so `.5` is the number 0.5 at the start of a line too (2.4). A number runs as a C preprocessing number does: from its digit, or from a dot and a digit, through the bytes of a word, a dot that `(` does not follow, and a `+` or `-` right after `e`, `E`, `p` or `P`. A spelling that names no number, such as `08`, `0x` or `1e`, is still one field: the builder keeps it as its spelling, like a number that fits no TYPE, and only compilation refuses it.
 
 ### 1.4 Text and character values
 
@@ -389,7 +389,7 @@ A **level** is depth in the tree being written, specified by leading dots or ind
 
 In dotted notation, leading dots set the level; spaces and tabs between them do not change it. In indented notation, each new, deeper indentation opens one level regardless of the number of spaces. A dedent returns to one of the established levels. Dotted delimiters can also be used with indented notation.
 
-A dot after indentation spaces is an ordinary `.` atom; leading dots in canonical notation set levels. The adjacent pair `.(` starts a [modifier](#operation-depth).
+A dot after indentation spaces is an ordinary `.` atom; leading dots in canonical notation set levels. The adjacent pair `.(` starts a [modifier](#operation-depth). A dot directly before a digit is neither a level dot nor an atom: it starts a number (1.3). The leading dots that set a level stop before it, as they stop before `.(`: `.5` at the start of a line is the number 0.5 at level 0, `..5` is the number `.5` at level 1, and the number 5 at level 1 is written `. 5`.
 
 ```lmx
 Point:
@@ -685,7 +685,7 @@ print: 1+2*3
 
 The body retains five fields: `1`, `+`, `2`, `*`, `3`. The exact identifier `` `1+2*3` `` is retained whole as one name. Likewise, `+` and exact `` `+` `` are different tokens: the enclosing backticks belong to the name.
 
-Composite symbols `:=`, `.:`, `**`, `::`, `->` and compound assignments are read whole. For example, `::` does not split into two colons opening nested bodies. The exception for two slice separators belongs specifically to the [square index context](#array-slices).
+Composite symbols `:=`, `.:`, `**`, `::`, `->` and compound assignments are read whole. `==` is not among them: the parser reads it as two `=` atoms, so `a == b` is `a`, `=`, `=`, `b`. The translator refuses it, because LMX has no operation `==`: equality is `=`. For example, `::` does not split into two colons opening nested bodies. The exception for two slice separators belongs specifically to the [square index context](#array-slices).
 
 Prefix and suffix positions are also retained in the source form: `++counter`, `counter++`, `--counter`, `counter--`. Exact `` `++counter` `` remains one atom. When a group precedes or follows a symbol, its boundary is retained: `(a b c) op (d e f)` contains two groups around `op`.
 
@@ -1227,7 +1227,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
 
     source_level        ::= ? the level determined by the source notation ?
 
-    // Canonical leading dots give the level; the leading zone stops before .(.
+    // Canonical leading dots give the level; the leading zone stops before .( and before
+    // a dot followed by a digit, which starts a number.
     // In indented notation, the established indentation columns give levels.
     // These are the common structural level rules, not fields in the graph.
     // Protected literal and raw-comment contents produce no outer level events.

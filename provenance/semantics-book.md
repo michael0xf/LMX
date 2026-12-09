@@ -1234,7 +1234,7 @@ P0 — единственный парсер. Он сохраняет запис
 
 Явно модифицированный оператор сохраняет готовый приоритет, ассоциативность и прижатый класс базовой операции. Общие алиасы `.op` удалены. Целостный/индексный квадратный метод использует объявленный приоритет своего семейства; исходные разделители не вычисляют его настройки. См. [массивные выражения](ARRAY_EXPRESSIONS.ru.md).
 
-Приоритеты LMX являются надмножеством приоритетов C: все аналоги операций C имеют те же относительные приоритеты и ассоциативность. LMX `:=` соответствует присваиванию C `=`, а LMX `=` — сравнению C `==`; дополнительные операции расширяют шкалу. Поддерживаемые операции имеют следующий относительный приоритет, от сильнейшего к слабейшему; направленное отношение степени и префиксов задано отдельно ниже. Шкала общая для встроенных и пользовательских операндов. Эта редакция фиксирует числовой приоритет степени ниже, без перенумерации остальных уровней.
+Приоритеты LMX являются надмножеством приоритетов C: все аналоги операций C имеют те же относительные приоритеты и ассоциативность. LMX `:=` соответствует присваиванию C `=`, а LMX `=` — сравнению C `==` (сам `==` — не операция LMX, и транслятор его отвергает); дополнительные операции расширяют шкалу. Поддерживаемые операции имеют следующий относительный приоритет, от сильнейшего к слабейшему; направленное отношение степени и префиксов задано отдельно ниже. Шкала общая для встроенных и пользовательских операндов. Эта редакция фиксирует числовой приоритет степени ниже, без перенумерации остальных уровней.
 
 | Уровень | Операции | Ассоциативность |
 | --- | --- | --- |
@@ -1786,7 +1786,7 @@ P0 is the only parser. It preserves the written graph, groups and source order; 
 
 An explicitly modified operator retains its base operation's ready precedence, associativity and attached class. Generic `.op` aliases are removed. Whole/indexed square methods use their declared base-family precedence; source delimiters do not evaluate their configuration. See [array expressions](ARRAY_EXPRESSIONS.en.md).
 
-LMX precedence is a superset of C precedence: every operation corresponding to a C operation has identical relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==`; additional operations extend the scale. Supported operations have the following relative precedence, strongest first; the directional relation between power and prefix operations is specified separately below. The scale is shared by built-in and user operands. This edition fixes the numeric power priority below without renumbering the other levels.
+LMX precedence is a superset of C precedence: every operation corresponding to a C operation has identical relative precedence and associativity. LMX `:=` corresponds to C assignment `=`, and LMX `=` to C equality `==` (`==` itself is not an LMX operation, and the translator refuses it); additional operations extend the scale. Supported operations have the following relative precedence, strongest first; the directional relation between power and prefix operations is specified separately below. The scale is shared by built-in and user operands. This edition fixes the numeric power priority below without renumbering the other levels.
 
 | Level | Operations | Associativity |
 | --- | --- | --- |

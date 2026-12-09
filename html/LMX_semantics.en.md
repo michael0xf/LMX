@@ -403,7 +403,7 @@ When Expression is evaluated, the grouper removes single-element wrappers: `(((1
 
 A binary operator is written between one left and one right operand. `(1 + 2 + 3 + 4)` contains three consecutive binary additions. Each side can be one group or Array, whose contents the selected method consumes under its contract. Separate unary operations keep their own one-operand forms.
 
-LMX precedence extends C: every operation with a C counterpart keeps that operation's relative precedence and associativity. The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`. Additional LMX and user-defined operations extend this table. The principal priorities, from stronger to weaker, are:
+LMX precedence extends C: every operation with a C counterpart keeps that operation's relative precedence and associativity. The correspondence follows the operation's meaning: LMX `:=` matches C assignment `=`, and LMX `=` matches C equality `==`; `==` itself is not an LMX operation, and the translator refuses it. Additional LMX and user-defined operations extend this table. The principal priorities, from stronger to weaker, are:
 
 | Family | Operations | Association |
 | --- | --- | --- |

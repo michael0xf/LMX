@@ -3,13 +3,21 @@ include: "<stddef.h>"
 # The strict subparser of the graph, the translator's first stage (design/stage-3-translator/G-SUBPARSER.md): it reads
 # the clean graph of a method's DATA and CODE by the language grammar and gives every item of them a role, and every
 # occurrence in its expressions, as a Structure of its arena named by the role word: [the address of the first slot of
-# the node, the count of its slots, the roles of its parts...]. The occurrences of an expression are left in a stream:
-# which of them an operator binds, and which a condition and a block are, is for the grouper, once the names are
-# resolved. A keyword has its role wherever it stands, with the stream of its body for parts. A square has the stream of
-# its body for parts, and a Frame in it is a frame: an operation, a call or the start of a slice, by what its head names.
-# It refuses, with the rule and the path of the form, what needs no name resolved. It resolves no name and executes
-# nothing; the walk keeps its own stack.
+# the node, the count of its slots, the result of a later stage, the roles of its parts...]. The occurrences of an
+# expression are left in a stream: which of them an operator binds, and which a condition and a block are, is for the
+# grouper, once the names are resolved. A keyword has its role wherever it stands, with the stream of its body for
+# parts. A square has the stream of its body for parts, and a Frame in it is a frame: an operation, a call or the start
+# of a slice, by what its head names. It refuses, with the rule and the path of the form, what needs no name resolved. It
+# resolves no name and executes nothing; the walk keeps its own stack.
 Grammar:
+    # the slots of a node of the markup before its parts: the first slot of the item it stands on, the number of its
+    # slots, and the result a later stage leaves at it (0 until one does)
+    header:
+        size_t: first 0U
+        size_t: count 1U
+        size_t: result 2U
+        size_t: parts 3U
+    ---
     # the kind of a body: the items of CODE or of DATA, the occurrences of an expression, those of a square apart
     kind:
         int: code 0
@@ -410,9 +418,9 @@ Grammar:
                 return: 0
             @lmx: name Names\arena_bytes_count\intern(arena role Memory\text\measure(role))
             @@: slots (cast: (@@) parent\storage)
-            slots[at + 2U] := (cast: (@) made)
+            slots[at + Grammar\header\parts] := (cast: (@) made)
             sys\changeParent(made parent)
-            if: name = 0 || Names\arena_slot_record\bind(arena @slots[at + 2U] name) != 0
+            if: name = 0 || Names\arena_slot_record\bind(arena @slots[at + Grammar\header\parts] name) != 0
                 walk\failed := 1
                 return: 0
             return: made
@@ -426,7 +434,7 @@ Grammar:
         # [first, count, the parts]
         create:
             @KernelArena: arena walk\arena
-            @lmx: made Graph\arena_parent_count\create(arena 0 parts + 2U)
+            @lmx: made Graph\arena_parent_count\create(arena 0 parts + Grammar\header\parts)
             if: made = 0
                 walk\failed := 1
                 return: 0
@@ -654,20 +662,20 @@ Grammar:
             while: 1
                 @GrammarFrame: top frames + depth
                 @lmx: here top\parent
-                if: top\next + 2U >= length(here)
+                if: top\next + Grammar\header\parts >= length(here)
                     if: depth = 0U
                         break
                     depth := depth - 1U
                     continue
                 size_t: index top\next
                 top\next := index + 1U
-                @@: slot (cast: (@@) here\storage) + (index + 2U)
+                @@: slot (cast: (@@) here\storage) + (index + Grammar\header\parts)
                 @lmx: part (cast: (@lmx) \slot)
                 @lmx: role Names\arena_slot\lookup(arena slot)
                 int: step top\steps = 2 || (top\steps = 1 && index != 0U)
                 @char: rule Grammar\arena_role_part_step_to_char\rule(arena role part step)
                 # a depth modifier with nothing after it in its region
-                if: rule = 0 && Printer\arena_name_word\equals(arena role "depth") != 0 && index + 3U = length(here)
+                if: rule = 0 && Printer\arena_name_word\equals(arena role "depth") != 0 && index + Grammar\header\parts + 1U = length(here)
                     rule := "D050"
                 if: rule != 0
                     @@: held (cast: (@@) part\storage)
@@ -675,7 +683,7 @@ Grammar:
                     refusal\slot := (cast: (@@) \(cast: (@@) held[0]))
                     Memory\address\free(frames)
                     return: 1
-                if: length(part) > 2U
+                if: length(part) > Grammar\header\parts
                     if: depth + 1U = room
                         room := 2U * room
                         @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
@@ -774,7 +782,7 @@ Grammar:
                 return: dotted
             # a declared name: a variable, the record of one, or a Structure, but not a door, which no program declares; a
             # declaration with parts has a TYPE for its head
-            if: Grammar\arena_role_to_int\declares(arena role) != 0 || (Printer\arena_name_word\equals(arena role "declaration") != 0 && length(part) = 2U)
+            if: Grammar\arena_role_to_int\declares(arena role) != 0 || (Printer\arena_name_word\equals(arena role "declaration") != 0 && length(part) = Grammar\header\parts)
                 if: Grammar\arena_name\portable(arena name) = 0 && Grammar\arena_name\door(arena name) = 0
                     return: "S9"
             return: 0

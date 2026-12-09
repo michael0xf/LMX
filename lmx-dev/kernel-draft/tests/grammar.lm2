@@ -161,16 +161,16 @@ GrammarCheck:
             nodes[0] := markup
             while: 1
                 @lmx: entry nodes[depth]
-                if: next[depth] + 2U >= length(entry)
+                if: next[depth] + Grammar\header\parts >= length(entry)
                     if: depth = 0U
                         break
                     depth := depth - 1U
                     continue
-                @@: slot (cast: (@@) entry\storage) + (next[depth] + 2U)
+                @@: slot (cast: (@@) entry\storage) + (next[depth] + Grammar\header\parts)
                 next[depth] := next[depth] + 1U
                 @lmx: part (cast: (@lmx) \slot)
                 used := GrammarCheck\arena_written_used_depth_role_entry\line(arena, written, used, depth, Names\arena_slot\lookup(arena slot), part)
-                if: length(part) > 2U && depth + 1U < 64U
+                if: length(part) > Grammar\header\parts && depth + 1U < 64U
                     depth := depth + 1U
                     nodes[depth] := part
                     next[depth] := 0U
@@ -213,7 +213,7 @@ GrammarCheck:
                 Names\arena_slot_record\bind(arena @held[0] Names\arena_slot\lookup(arena first))
                 text := Printer\arena_structure\text(arena frame)
             else:
-                if: length(entry) = 2U && count != 0U
+                if: length(entry) = Grammar\header\parts && count != 0U
                     @lmx: item Graph\arena_parent_count\create(arena 0 count)
                     @@: held (cast: (@@) item\storage)
                     size_t: i 0U

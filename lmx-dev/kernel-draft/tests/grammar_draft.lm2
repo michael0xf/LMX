@@ -229,21 +229,21 @@ GrammarDraftCheck:
             while: 1
                 @GrammarFrame: top stack + depth
                 @lmx: here top\parent
-                if: top\next + 2U >= length(here)
+                if: top\next + Grammar\header\parts >= length(here)
                     if: depth = 0U
                         break
                     depth := depth - 1U
                     continue
                 size_t: index top\next
                 top\next := index + 1U
-                @@: slot (cast: (@@) here\storage) + (index + 2U)
+                @@: slot (cast: (@@) here\storage) + (index + Grammar\header\parts)
                 @lmx: part (cast: (@lmx) \slot)
                 size_t: number GrammarDraftCheck\roles_role\index(roles Names\arena_slot\lookup(arena slot))
                 if: number = (cast: (size_t) -1)
                     unknown := unknown + 1U
                 else:
                     counts[number] := counts[number] + 1U
-                if: length(part) > 2U
+                if: length(part) > Grammar\header\parts
                     if: depth + 1U = room
                         room := 2U * room
                         @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))

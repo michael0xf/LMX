@@ -672,6 +672,9 @@ layout:
         @lmx: before_container
         int: pathats
         size_t: count
+        size_t: first
+        size_t: row
+        int: member
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
     BindingResult:
@@ -685,6 +688,29 @@ layout:
     BindingContract:
         @lmx: name
         int: class
+    # a field of a list the walk read: its slot, its class as an argument of an operation, and what stands before the next field once
+    # it was read; each an Operand class, or Binding fields skipped, which no field of an expression is, or depth, the modifier of
+    # the operation after it. They differ for the Frame that is called as a member of a path, which is the member the step selects
+    # and leaves nothing where it gives no value
+    BindingField:
+        @@: slot
+        int: class
+        int: after
+    # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
+    # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
+    # was read in the CODE of the method, whether it was a square, whether the Frame that holds it gives a value, and the slot of the
+    # field that opened it
+    BindingList:
+        @lmx: list
+        size_t: first
+        size_t: count
+        int: class
+        int: members
+        int: opening
+        int: coded
+        int: squared
+        int: yields
+        @@: opener
     # what Binding refuses: the rule, the slot of the graph where the form starts, and the numbers of the fields from the group of the
     # method down to it, which the caller frees
     BindingRefusal:
@@ -698,7 +724,7 @@ layout:
         size_t: count
         size_t: room
     # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
-    # and its results
+    # its results, and the log of the lists it opened and of the fields of each, which Expression groups
     BindingWalk:
         @KernelArena: arena
         @lmx: roots
@@ -718,6 +744,12 @@ layout:
         size_t: result_room
         @BindingContract: contracts
         size_t: contract_count
+        @BindingField: fields
+        size_t: field_count
+        size_t: field_room
+        @BindingList: lists
+        size_t: list_count
+        size_t: list_room
         int: coded
         int: kind
         int: place
@@ -738,5 +770,54 @@ layout:
         int: push_typing
         int: push_squared
         int: push_yields
+        int: push_member
+    # a sign of the language: its word, the templates it declares (Operand shapes), its priority where it takes two arguments or one
+    # before it, whether it binds to the right, and the priority an argument of its prefix form must have at least
+    ExpressionSign:
+        @lmx: name
+        int: shapes
+        int: priority
+        int: rightward
+        int: threshold
+    # a node of the tree of an expression: the slot of the field it comes from, how it is formed (Expression forms), the nodes it holds
+    # as numbers (1 and up, 0 for none; the argument of a prefix or of a suffix is left), and the slot of the depth modifier it takes
+    ExpressionNode:
+        @@: slot
+        int: form
+        size_t: left
+        size_t: right
+        @@: depth
+    # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions
+    ExpressionStep:
+        size_t: number
+        int: strength
+    # the roots of the expressions of a list: where its numbers begin in the table of roots, and how many they are
+    ExpressionRoots:
+        size_t: first
+        size_t: count
+    # the grouping of the lists that a walk of Binding read: the table of the signs, the row of the words that name an operation, the
+    # nodes, the roots of each list, the stacks of one expression, and the list being grouped with its field, whether an operand
+    # stands before the next field, its class, and the slot of the depth modifier that waits for its operation
+    ExpressionWalk:
+        @BindingWalk: binding
+        @BindingRefusal: refusal
+        @ExpressionSign: signs
+        size_t: sign_count
+        @ExpressionSign: word
+        @ExpressionNode: nodes
+        size_t: node_count
+        @size_t: roots
+        size_t: root_count
+        @ExpressionRoots: lists
+        @size_t: operands
+        size_t: operand_count
+        @ExpressionStep: steps
+        size_t: step_count
+        @BindingList: row
+        @BindingField: fields
+        size_t: here
+        int: have
+        int: held
+        @@: depth
 end: layout
 sys\c\layout:

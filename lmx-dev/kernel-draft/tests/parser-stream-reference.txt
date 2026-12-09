@@ -591,6 +591,34 @@ structure fields=5
     atom "2"
   atom "b.."
   atom "c"
+== number_spellings 29 111 0
+x 08 0x 1e 1e+x 1.2.foo 1..5
+structure fields=7
+  atom "x"
+  atom "08"
+  atom "0x"
+  atom "1e"
+  atom "1e+x"
+  atom "1.2.foo"
+  atom "1..5"
+== depth_parts 35 372 0
+(a, .(2)) f(.(2), b) (a, .(2) + c)
+structure fields=3
+  structure fields=2
+    atom "a"
+    frame head="." body=structure fields=1
+      atom "2"
+  frame head="f" body=structure fields=2
+    frame head="." body=structure fields=1
+      atom "2"
+    atom "b"
+  structure fields=2
+    atom "a"
+    structure fields=3
+      frame head="." body=structure fields=1
+        atom "2"
+      atom "+"
+      atom "c"
 == end_words 35 246 0
 f:
     x

@@ -3214,18 +3214,14 @@ tests/parser/current/depth_joined_call_head_refused.lmxstructure fields=1
   frame head="x" body=structure fields=1
     frame head="a.b" body=structure fields=1
       atom "c"
-== 358 57 103 0 0 0 0 0 0
+== 358 57 79 0 0 0 0 0 0
 tests/parser/current/depth_joined_number_tail_refused.lmxstructure fields=1
-  frame head="x" body=structure fields=3
-    atom "1.2"
-    atom "."
-    atom "foo"
-== 359 54 102 0 0 0 0 0 0
+  frame head="x" body=structure fields=1
+    atom "1.2.foo"
+== 359 54 81 0 0 0 0 0 0
 tests/parser/current/depth_joined_hex_tail_refused.lmxstructure fields=1
-  frame head="x" body=structure fields=3
-    atom "4."
-    atom "."
-    atom "foo"
+  frame head="x" body=structure fields=1
+    atom "0x1p2.foo"
 == 360 56 99 0 0 0 0 0 16
 tests/parser/current/depth_joined_left_space_refused.lmxstructure fields=1
   frame head="x" body=structure fields=3

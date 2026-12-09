@@ -402,8 +402,6 @@ Parser:
                 literal := Literal\arena_text_count\string(document\arena text count)
             else:
                 int: written Literal\text_count\literal(text count)
-                if: written < 0
-                    return: 1
                 if: written != 0
                     literal := Literal\arena_bytes_count\literal(document\arena text count)
                     if: literal = 0

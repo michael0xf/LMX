@@ -136,14 +136,14 @@ ParserOutputCheck:
             @lmx: string (cast: (@lmx) slot_value\at(x 7U))
             if: Records\value\type_of((cast: (@byte) string)) != Types\arena_to_ref_lmx\characters(arena) || length(string) != 3U || parent(string) != x
                 return: 25
-            # a raw series, a block text, and a malformed literal kept as the atom written
+            # a raw series, a malformed string kept as the atom written, and numbers that name none, kept as their spelling
             @lmx: y frame\inside("y{ '''a''b''' \"\\q\" 12ab 0x }")
             if: y = 0 || length(y) != 4U
                 return: 26
             @lmx: raw (cast: (@lmx) slot_value\at(y 0U))
             if: Records\value\type_of((cast: (@byte) raw)) != Types\arena_to_ref_lmx\characters(arena) || length(raw) != 4U || Memory\left_right_count\compare(raw\storage "a''b" 4U) != 0
                 return: 27
-            if: atom_slot\is(y 1U "\"\\q\"") = 0 || atom_slot\is(y 2U "12ab") = 0 || atom_slot\is(y 3U "0x") = 0
+            if: atom_slot\is(y 1U "\"\\q\"") = 0 || spelling_slot\is(y 2U "12ab") = 0 || spelling_slot\is(y 3U "0x") = 0
                 return: 28
             @P0Body: block Parser\document_to_ref_P0Body\body(document)
             Parser\document_body_text_count\word(document block "===\nline\n===" 12U)
@@ -437,6 +437,19 @@ ParserOutputCheck:
             return: int
             is:
                 return: Records\value\type_of(slot_value\at(structure position)) = Types\arena_to_ref_lmx\name(arena) && slot_name\is(structure position word) != 0
+        ---
+        spelling_slot:
+            @lmx: structure
+            size_t: position
+            @char: word
+            return: int
+            is:
+                @byte: value slot_value\at(structure position)
+                if: Records\value\type_of(value) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                    return: 0
+                @@: held (cast: (@@) value)
+                @lmx: characters (cast: (@lmx) \held)
+                return: length(characters) = Memory\text\measure(word) && Memory\left_right_count\compare(characters\storage word length(characters)) = 0
         ---
         absent_slot:
             @lmx: structure

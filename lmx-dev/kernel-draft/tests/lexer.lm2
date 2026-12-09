@@ -4,7 +4,7 @@ include: "<stddef.h>"
 # lexer-reference.txt names each of the author's parser files with a hash of its bytes and a hash of every former answer
 # about it: at each position, in slices of 0 to 3 bytes and to the end of the file. The changes from the former answers:
 # == is no token; a word is every byte outside the grammar's own, with a dot inside it, so the former identifier classes
-# answer by that rule; and the former door atoms of c. and py. are not asked.
+# answer by that rule; a number is a C preprocessing number; and the former door atoms of c. and py. are not asked.
 # lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
 LexerCheck:
     return: int
@@ -14,7 +14,8 @@ LexerCheck:
             return: 1
         if: text_stop\piece("10U," 3U) = 0 || text_stop\piece("0x1F;" 4U) = 0 || text_stop\piece("0x1.8p-2 " 8U) = 0
             return: 2
-        if: text_stop\piece("0x " 1U) = 0 || text_stop\piece("1e " 2U) = 0 || text_stop\piece("7.(2)" 1U) = 0 || text_stop\piece("-5" 1U) = 0
+        # a number is a C preprocessing number, one that names no number too: 0x, 08 and 1e are one piece
+        if: text_stop\piece("0x " 2U) = 0 || text_stop\piece("1e " 2U) = 0 || text_stop\piece("7.(2)" 1U) = 0 || text_stop\piece("-5" 1U) = 0 || text_stop\piece("08 " 2U) = 0 || text_stop\piece("1e+x " 4U) = 0 || text_stop\piece("1.+2" 2U) = 0
             return: 3
         # signs (grammar 3.2): the composite ones are read whole; == is not one of them
         if: text_stop\piece(":=1" 2U) = 0 || text_stop\piece("::(" 2U) = 0 || text_stop\piece("->x" 2U) = 0 || text_stop\piece("**=x" 3U) = 0
@@ -34,9 +35,9 @@ LexerCheck:
         # known, and mid-line a point starts a number
         if: text_stop\piece("a.b c" 3U) = 0 || text_stop\piece("c.x@: p" 4U) = 0 || text_stop\piece("py.math.sqrt(9)" 12U) = 0 || text_stop\piece("c. " 2U) = 0 || text_stop\piece("a..b" 4U) = 0
             return: 10
-        if: text_stop\piece("c.(1)" 1U) = 0 || text_stop\piece("a.:f()" 1U) = 0 || text_stop\piece("a.+" 1U) = 0 || text_stop\piece("a..(1)" 2U) = 0 || text_stop\piece("a.[1]" 2U) = 0 || text_stop\piece("1..5" 2U) = 0 || text_stop\piece(".5e3 " 4U) = 0
+        if: text_stop\piece("c.(1)" 1U) = 0 || text_stop\piece("a.:f()" 1U) = 0 || text_stop\piece("a.+" 1U) = 0 || text_stop\piece("a..(1)" 2U) = 0 || text_stop\piece("a.[1]" 2U) = 0 || text_stop\piece("1..5" 4U) = 0 || text_stop\piece(".5e3 " 4U) = 0
             return: 11
-        if: text_stop\piece("1.2.foo" 3U) = 0 || text_stop\piece(".name" 1U) = 0
+        if: text_stop\piece("1.2.foo" 7U) = 0 || text_stop\piece(".name" 1U) = 0
             return: 12
         # a word is a run of every byte the grammar does not use itself (identifiers): $ and the letters of any script;
         # a number's suffix runs the same way

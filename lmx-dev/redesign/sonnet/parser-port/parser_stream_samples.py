@@ -107,6 +107,16 @@ GRAMMAR = {
     "dot_words": ("[TK..e, []] a..(2) b.. c\n",
                   'structure fields=5\n  Square structure fields=2\n    atom "TK..e"\n    Square structure fields=0\n'
                   '  atom "a."\n  frame head="." body=structure fields=1\n    atom "2"\n  atom "b.."\n  atom "c"\n'),
+    # a number runs as a C preprocessing number; one that names no number is one field (grammar 1.3)
+    "number_spellings": ("x 08 0x 1e 1e+x 1.2.foo 1..5\n",
+                         'structure fields=7\n  atom "x"\n  atom "08"\n  atom "0x"\n  atom "1e"\n  atom "1e+x"\n'
+                         '  atom "1.2.foo"\n  atom "1..5"\n'),
+    # a comma part is grouped for a sign; the depth field .(E) is a Frame, no sign
+    "depth_parts": ("(a, .(2)) f(.(2), b) (a, .(2) + c)\n",
+                    'structure fields=3\n  structure fields=2\n    atom "a"\n    frame head="." body=structure fields=1\n'
+                    '      atom "2"\n  frame head="f" body=structure fields=2\n    frame head="." body=structure fields=1\n'
+                    '      atom "2"\n    atom "b"\n  structure fields=2\n    atom "a"\n    structure fields=3\n'
+                    '      frame head="." body=structure fields=1\n        atom "2"\n      atom "+"\n      atom "c"\n'),
     # end, return and until are ordinary fields where they are written
     "end_words": ("f:\n    x\nend: f\nreturn: 0\nuntil: y\n",
                   'structure fields=4\n  frame head="f" body=structure fields=1\n    atom "x"\n'

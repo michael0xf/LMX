@@ -1097,18 +1097,13 @@ Fields:
             while: ats < length(spelled) && bytes[ats] = '@'
                 ats := ats + 1U
             return: ats < length(spelled) && (Scan\character\is_word_start_byte(bytes[0]) != 0 || bytes[0] = '`')
-        # an atom of a sign, or a Frame headed by one, as .(E) and -: are
+        # an atom of a sign; a Frame is none, whatever heads it, the depth field .(E) too
         sign:
             @KernelArena: arena document\arena
             @lmx: word field\name
-            if: word = 0 || (field\flags & Fields\flag\inactive) != 0
+            if: word = 0 || (field\flags & Fields\flag\inactive) != 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\name(arena)
                 return: 0
-            @lmx: type Records\value\type_of(field\value)
-            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
-            int: atom type = Types\arena_to_ref_lmx\name(arena)
-            if: atom = 0 && type_fields\family != Types\arena_to_ref_lmx\structure(arena)
-                return: 0
-            # a composite word or head is no sign
+            # a composite word is no sign
             if: Records\value\type_of((cast: (@byte) word)) = Types\arena_to_ref_lmx\structure(arena)
                 return: 0
             char: first \(cast: (@char) word\storage)

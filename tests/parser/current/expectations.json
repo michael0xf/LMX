@@ -2339,18 +2339,18 @@
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
-    "authority": "Number rule (Opus, 8 Dec): 1.2 is a well-formed number, so 1.2.foo gives 1.2, ., foo. The refusal of the earlier round is withdrawn. Derived by hand, not run; Sonnet's set run gives the same.",
+    "authority": "Number rule (grammar 1.3, Opus 3165bb085, 8 Dec): a number runs as a C preprocessing number, so 1.2.foo is one field, which names no number and stays as its spelling. Derived by hand from the rule.",
     "exit": 0,
-    "history": "refusal withdrawn: a tree (Opus, 8 Dec; Haiku, 8 Dec)",
+    "history": "refusal withdrawn: a tree (Opus, 8 Dec); one spelling by grammar 1.3 (Sonnet, 8 Dec)",
     "path": "tests/parser/current/depth_joined_number_tail_refused.lmx",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"1.2\"\n    atom \".\"\n    atom \"foo\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"1.2.foo\"\n"
   },
   {
-    "authority": "Number rule (Opus, 8 Dec): 0x1p2 is the value 4, printed 4. (the clean graph keeps no spelling), so 0x1p2.foo gives 4., ., foo. The refusal of the earlier round is withdrawn. Derived by hand, not run; Sonnet's set run gives the same.",
+    "authority": "Number rule (grammar 1.3, Opus 3165bb085, 8 Dec): a number runs as a C preprocessing number, so 0x1p2.foo is one field, which names no number and stays as its spelling. Derived by hand from the rule.",
     "exit": 0,
-    "history": "refusal withdrawn: a tree (Opus, 8 Dec; Haiku, 8 Dec)",
+    "history": "refusal withdrawn: a tree (Opus, 8 Dec); one spelling by grammar 1.3 (Sonnet, 8 Dec)",
     "path": "tests/parser/current/depth_joined_hex_tail_refused.lmx",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"4.\"\n    atom \".\"\n    atom \"foo\"\n"
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"0x1p2.foo\"\n"
   },
   {
     "path": "tests/parser/current/depth_joined_left_space_refused.lmx",

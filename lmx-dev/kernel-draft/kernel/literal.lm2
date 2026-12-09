@@ -14,22 +14,13 @@ Literal:
         const: @char: text
         size_t: count
         return: int
-        # 1 where a word is a number, a character constant or a wide string as written, 0 where it is none, -1 without
-        # memory
+        # 1 where a word is a number, a character constant or a wide string as written, 0 where it is none
         literal:
             if: count = 0U
                 return: 0
+            # a number stands as written, one that names no number too, which compilation refuses (1.3)
             if: Scan\text_end_index_start_to_int\number_at(text count 0U) != 0
-                if: floating_form() != 0
-                    ldouble: value 0
-                    int: read Literal\text_count_value\floating(text count @value)
-                    if: read < 0
-                        return: -1
-                    return: read != 0
-                uint: radix 0U
-                ulonglong: whole 0
-                int: suffix 0
-                return: Literal\text_count_radix_value_suffix\integer(text count @radix @whole @suffix) != 0
+                return: 1
             if: text[0] = '\'' || (count > 1U && text[0] = 'L' && text[1] = '\'')
                 int: universal 0
                 return: Literal\text_count_universal\character(text count @universal) >= 0

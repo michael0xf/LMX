@@ -1,35 +1,100 @@
 include: "<stddef.h>"
 
-# Check of the phase P2 writer (L1Text, kernel/l1_text.lm2): the words and the reserved names, the identifier writer, the
-# C99 string writer and the receiver sys\c\include, each on an exact expected text. Each failed check returns its own code.
+# Check of the phase P2 writer (L1Text, kernel/l1_text.lm2) on exact expected texts: the words and the reserved names, the
+# identifier writer, the C99 string writer, the spelling of the TYPE of two declarations read by l1_graph, and the receiver
+# through include_job (sys\c\include until the new translator). Each failed check returns its own code.
 L1TextCheck:
     return: int
     run:
-        if: L1Text\words\keyword\word("return" 6U) != 1
-            return: 10
-        if: L1Text\words\keyword\word("fn" 2U) != 0
-            return: 11
-        if: L1Text\words\keyword\word("abc" 3U) != 0
-            return: 12
-        if: L1Text\words\reserved\name("C" 1U) != 1
-            return: 13
-        if: L1Text\words\reserved\name("L2" 2U) != 1
-            return: 14
-        if: L1Text\words\reserved\name("Lx" 2U) != 0
-            return: 15
-        @char: ident L1Text\sink\ident_job("abc" 3U)
-        if: ident = 0 || Memory\left_right_count\compare(ident "abc" 3U) != 0 || Memory\text\measure(ident) != 3U
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1TextCheck\arena_root\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 16
-        @char: quoted L1Text\sink\ident_job("`a b`" 5U)
-        if: quoted = 0 || Memory\left_right_count\compare(quoted "a b" 3U) != 0 || Memory\text\measure(quoted) != 3U
-            return: 17
-        if: L1Text\sink\ident_job("C" 1U) != 0
-            return: 18
-        @char: escaped L1Text\sink\c99_job("a\"b\\c\n\t?" 8U)
-        if: escaped = 0 || Memory\left_right_count\compare(escaped "a\\\"b\\\\c\\n\\011\\?" 15U) != 0 || Memory\text\measure(escaped) != 15U
-            return: 19
-        @char: included L1Text\sink\include_job("stdio.h" 7U)
-        if: included = 0 || Memory\left_right_count\compare(included "#include <stdio.h>\n" 19U) != 0 || Memory\text\measure(included) != 19U
-            return: 20
-        Platform\text\line("kernel l1_text: PASS")
-        return: 0
+        if: result = 0
+            Platform\text\line("kernel l1_text: PASS")
+        return: result
+    arena_root:
+        @KernelArena: arena
+        return: int
+        checks:
+            if: L1Text\words\keyword\word("return" 6U) != 1
+                return: 10
+            if: L1Text\words\keyword\word("fn" 2U) != 0
+                return: 11
+            if: L1Text\words\keyword\word("abc" 3U) != 0
+                return: 12
+            if: L1Text\words\reserved\name("C" 1U) != 1
+                return: 13
+            if: L1Text\words\reserved\name("L2" 2U) != 1
+                return: 14
+            if: L1Text\words\reserved\name("Lx" 2U) != 0
+                return: 15
+            @char: ident L1Text\sink\ident_job(data := "abc", count := 3U)
+            if: ident = 0 || Memory\left_right_count\compare(ident "abc" 3U) != 0 || Memory\text\measure(ident) != 3U
+                return: 16
+            @char: quoted L1Text\sink\ident_job(data := "`a b`", count := 5U)
+            if: quoted = 0 || Memory\left_right_count\compare(quoted "a b" 3U) != 0 || Memory\text\measure(quoted) != 3U
+                return: 17
+            if: L1Text\sink\ident_job(data := "C", count := 1U) != 0
+                return: 18
+            @char: escaped L1Text\sink\c99_job(data := "a\"b\\c\n\t?", count := 8U)
+            if: escaped = 0 || Memory\left_right_count\compare(escaped "a\\\"b\\\\c\\n\\011\\?" 15U) != 0 || Memory\text\measure(escaped) != 15U
+                return: 19
+            @char: included L1Text\sink\include_job(data := "stdio.h", count := 7U)
+            if: included = 0 || Memory\left_right_count\compare(included "#include <stdio.h>\n" 19U) != 0 || Memory\text\measure(included) != 19U
+                return: 20
+            # the TYPE of two declarations read by l1_graph: int: x 5 and @int: p 0
+            @lmx: source PrinterCheck\arena_text\made(arena "int: x 5\n@int: p 0\n")
+            if: source = 0
+                return: 40
+            @lmx: root L1Graph\read\source(source)
+            if: root = 0 || L1Graph\slots\count(root) != 2U
+                return: 41
+            @@: first L1Graph\slot_at\address(root 0U)
+            @@: second L1Graph\slot_at\address(root 1U)
+            @lmx: first_type L1Graph\declaration_type\record(arena first)
+            @lmx: second_type L1Graph\declaration_type\record(arena second)
+            if: first_type = 0 || second_type = 0
+                return: 42
+            @char: int_text L1Text\sink\type_job(arena := arena, type := first_type)
+            if: int_text = 0 || Memory\left_right_count\compare(int_text "int" 3U) != 0 || Memory\text\measure(int_text) != 3U
+                return: 43
+            @char: pointer_text L1Text\sink\type_job(arena := arena, type := second_type)
+            if: pointer_text = 0 || Memory\left_right_count\compare(pointer_text "@int" 4U) != 0 || Memory\text\measure(pointer_text) != 4U
+                return: 44
+            # the paths: a bare name, the extensions of a unit and of a header, the comparison of texts, the normalisation
+            if: L1Text\paths\is_bare\test("abc.lm1" 7U) != 1 || L1Text\paths\is_bare\test("/abc" 4U) != 0 || L1Text\paths\is_bare\test("C:x" 3U) != 0 || L1Text\paths\is_bare\test("a/b" 3U) != 0
+                return: 50
+            if: L1Text\paths\is_lm1\test("dir/x.lm1" 9U) != 1 || L1Text\paths\is_lm1\test("x.LM1" 5U) != 1 || L1Text\paths\is_lm1\test("x.lm2" 5U) != 0 || L1Text\paths\is_lm1\test("lm1" 3U) != 0
+                return: 51
+            if: L1Text\paths\is_h_lm1\test("own.h.lm1" 9U) != 1 || L1Text\paths\is_h_lm1\test("own.lm1" 7U) != 0 || L1Text\paths\is_h_lm1\test("own.H.LM1" 9U) != 1
+                return: 52
+            if: L1Text\paths\ieq_prefix\test("A\\B" "a/b" 3U) != 1 || L1Text\paths\ieq_prefix\test("abc" "abd" 3U) != 0
+                return: 53
+            @char: buffer (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: buffer = 0
+                return: 54
+            @char: reason L1Text\paths\norm\walk(buffer 64U "a/./b/../c" 10U)
+            if: reason != 0 || Memory\left_right_count\compare(buffer "a/c" 3U) != 0 || Memory\text\measure(buffer) != 3U
+                return: 55
+            reason := L1Text\paths\norm\walk(buffer 64U "a\\b" 3U)
+            if: reason != 0 || Memory\left_right_count\compare(buffer "a/b" 3U) != 0 || Memory\text\measure(buffer) != 3U
+                return: 56
+            reason := L1Text\paths\norm\walk(buffer 64U "../x" 4U)
+            if: reason = 0 || Memory\left_right_count\compare(reason "source outside the unit root" 28U) != 0
+                return: 57
+            Memory\address\free(buffer)
+            return: 0
+    ---

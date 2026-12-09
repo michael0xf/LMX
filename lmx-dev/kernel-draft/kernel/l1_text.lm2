@@ -1,7 +1,8 @@
 # The writer of the L1 text for phase P2 of stage 3: the words of L1 and its reserved names, a growing buffer of one job,
-# the identifier and the C99 string writers, and the receiver sys\c\include (its text). The former writer (l1_backend_text,
-# groups TXT-TEST, TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a text with its count, and a string is its
-# value, written as a C99 string. A diagnostic is a path and a message; its line and column come from the bytes.
+# the identifier and the C99 string writers, the spelling of a declaration's TYPE, and the receiver sys\c\include (its
+# text). The former writer (l1_backend_text, groups TXT-TEST, TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a
+# text with its count, a TYPE is the one l1_graph reads from a declaration, and a string is its value, written as a C99
+# string. A diagnostic is a path and a message; its line and column come from the bytes.
 # The former keyword list keeps every word but fn and sub, which M1 removed from the language.
 L1Text:
     words:
@@ -33,9 +34,125 @@ L1Text:
                 return: 0
         ---
     ---
-    # One job: the input is the data and its count, the buffer out is begun empty by begin, grown by grow, and returned
-    # as out when the job ends. The actuals of a job fill this group's DATA, so the buffer stays active for its writers.
+    # The paths of imports and includes, as texts with their counts: a bare name, the extensions .lm1 and .h.lm1 (ASCII
+    # letters without regard to case, as the former writer read them), the comparison of two texts where a backslash is
+    # a slash, and the normalisation of a path under its unit root (., .. and the separators). A refused path gives its
+    # reason as a text; 0 is returned for an accepted one.
+    paths:
+        is_bare:
+            @char: text
+            size_t: size
+            return: int
+            test:
+                if: size = 0U || text[0] = 0 || text[0] = '/' || text[0] = '\\'
+                    return: 0
+                if: size > 1U && text[1] = ':'
+                    return: 0
+                size_t: i 0U
+                while: i < size
+                    if: text[i] = '/' || text[i] = '\\'
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        is_lm1:
+            @char: text
+            size_t: size
+            return: int
+            test:
+                if: size < 4U
+                    return: 0
+                if: text[size - 4U] != '.' || (text[size - 3U] != 'l' && text[size - 3U] != 'L') || (text[size - 2U] != 'm' && text[size - 2U] != 'M') || text[size - 1U] != '1'
+                    return: 0
+                return: 1
+        ---
+        is_h_lm1:
+            @char: text
+            size_t: size
+            return: int
+            test:
+                if: size < 6U || L1Text\paths\is_lm1\test(text size) = 0
+                    return: 0
+                if: text[size - 6U] != '.' || (text[size - 5U] != 'h' && text[size - 5U] != 'H') || text[size - 4U] != '.'
+                    return: 0
+                return: 1
+        ---
+        ieq_prefix:
+            @char: a
+            @char: b
+            size_t: n
+            return: int
+            test:
+                size_t: i 0U
+                while: i < n
+                    int: ca (cast: (int) a[i])
+                    int: cb (cast: (int) b[i])
+                    if: ca >= 65 && ca <= 90
+                        ca := ca + 32
+                    if: cb >= 65 && cb <= 90
+                        cb := cb + 32
+                    if: ca = 92
+                        ca := 47
+                    if: cb = 92
+                        cb := 47
+                    if: ca != cb
+                        return: 0
+                    i := i + 1U
+                return: 1
+        ---
+        norm:
+            @char: dst
+            size_t: cap
+            @char: src
+            size_t: size
+            return: @char
+            walk:
+                size_t: i 0U
+                size_t: o 0U
+                size_t: start 0U
+                size_t: seg 0U
+                if: dst = 0 || cap < 2U || src = 0
+                    return: "invalid path"
+                while: i < size
+                    while: i < size && (src[i] = '/' || src[i] = '\\')
+                        i := i + 1U
+                    if: i = size
+                        break
+                    start := i
+                    while: i < size && src[i] != '/' && src[i] != '\\'
+                        i := i + 1U
+                    seg := i - start
+                    if: seg = 1U && src[start] = '.'
+                        continue
+                    if: seg = 2U && src[start] = '.' && src[start + 1U] = '.'
+                        if: o = 0U || (o = 2U && dst[1] = ':')
+                            return: "source outside the unit root"
+                        while: o > 0U && dst[o - 1U] != '/'
+                            o := o - 1U
+                        if: o > 0U
+                            o := o - 1U
+                        continue
+                    if: o != 0U
+                        if: o + 1U >= cap
+                            return: "path too long"
+                        dst[o] := '/'
+                        o := o + 1U
+                    if: seg >= cap - o
+                        return: "path too long"
+                    Memory\destination_source_count\copy(dst + o src + start seg)
+                    o := o + seg
+                dst[o] := 0
+                if: o = 0U
+                    return: "source outside the unit root"
+                return: 0
+        ---
+    ---
+    # One job: the actuals of a job are named (data := ..., count := ..., type := ..., arena := ...) and fill this group's
+    # DATA, so the buffer out stays active for its writers. The buffer is begun empty by begin, grown by grow, and returned
+    # as out when the job ends.
     sink:
+        @KernelArena: arena
+        @lmx: type
         @char: data
         size_t: count
         @char: out 0
@@ -69,14 +186,14 @@ L1Text:
         ---
         bytes:
             @char: text
-            size_t: length
+            size_t: size
             return: int
             add:
-                if: grow\ensure(length) != 0
+                if: grow\ensure(size) != 0
                     return: 1
-                if: length != 0U
-                    Memory\destination_source_count\copy(out + used text length)
-                used := used + length
+                if: size != 0U
+                    Memory\destination_source_count\copy(out + used text size)
+                used := used + size
                 out[used] := 0
                 return: 0
         ---
@@ -100,27 +217,27 @@ L1Text:
         # the identifier as written: a name in backquotes is written without them; a reserved name is refused
         ident:
             @char: name
-            size_t: length
+            size_t: size
             return: int
             write:
-                if: L1Text\words\reserved\name(name length) != 0
+                if: L1Text\words\reserved\name(name size) != 0
                     return: 1
                 size_t: start 0U
-                size_t: n length
+                size_t: n size
                 if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
                     start := 1U
                     n := n - 2U
                 return: bytes\add(name + start n)
         ---
         # a C99 string literal body of the value: quote, question mark and backslash are escaped, LF and CR are written
-        # as \n and \r, and every other byte outside 32..126 as a backslash and three octal digits
+        # as two-character escapes, and every other byte outside 32..126 as a backslash and three octal digits
         c99:
             @char: value
-            size_t: length
+            size_t: size
             return: int
             write:
                 size_t: i 0U
-                while: i < length
+                while: i < size
                     size_t: b (cast: (size_t) (cast: (uchar) value[i]))
                     if: b = 34U
                         if: text\add("\\\"") != 0
@@ -151,13 +268,34 @@ L1Text:
                     i := i + 1U
                 return: 0
         ---
+        # the spelling of a TYPE of a declaration: each pointer step is an @, and the base is the system name of the type;
+        # the steps are walked in a loop, not by recursion. A TYPE of another family is refused (1) for now.
+        type_spelling:
+            return: int
+            write:
+                @lmx: current type
+                while: current != 0
+                    @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                    if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                        if: char_add\add('@') != 0
+                            return: 1
+                        current := (cast: (@lmx) \fields\target)
+                        continue
+                    if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                        return: 1
+                    @lmx: name Types\arena_type_to_ref_lmx\system_name(arena current)
+                    if: name = 0
+                        return: 1
+                    return: bytes\add((cast: (@char) name\storage) length(name))
+                return: 1
+        ---
         # the receiver sys\c\include: the line #include <name>, for FILE the header <stdio.h>
         include_line:
             @char: name
-            size_t: length
+            size_t: size
             return: int
             line:
-                if: text\add("#include <") != 0 || bytes\add(name length) != 0 || text\add(">\n") != 0
+                if: text\add("#include <") != 0 || bytes\add(name size) != 0 || text\add(">\n") != 0
                     return: 1
                 return: 0
         ---
@@ -173,6 +311,13 @@ L1Text:
             if: begin() = 0
                 return: 0
             if: c99\write(data count) != 0
+                return: 0
+            return: out
+        # the whole text of one TYPE spelling job (0 when the type is not written yet)
+        type_job:
+            if: begin() = 0
+                return: 0
+            if: type_spelling\write() != 0
                 return: 0
             return: out
         # the whole text of one include line (the receiver sys\c\include)

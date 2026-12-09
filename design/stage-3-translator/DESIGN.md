@@ -62,7 +62,7 @@
 | C | двери C: записи C-интерфейса, приёмники `sys\c…` | Haiku | проба `c_call_one_actual` возвращает 7 |
 | P3 | связывание | Sonnet | правила `kernel-implementation.en.md` §3.4–3.5 |
 | P4 | выражения | Sonnet | `EXPRESSION_ALGORITHM.md`, CORE §5 |
-| P5 | перевод графа в L1 | Sonnet | случаи черновика, переведённые новым переводчиком, проходят |
+| P5 | перевод графа в L1 | Sonnet | случаи черновика, переведённые новым переводчиком, проходят; вызов вычисляет все actuals по порядку до связывания с DATA ([норма](../../docs/spec/kernel-implementation.en.md#retained-data-frame)): `Probe\pair\sum(1, Probe\pair\sum(10, 20))` = 31, так же вложенный пользовательский оператор |
 | P6 | `sys\compile` и инструмент первой сборки | Sonnet | первая сборка (раздел 5) |
 
 P2 и C идут параллельно с G, P3 и P4. Каждая фаза — модули в `lmx-dev/kernel-draft/kernel/` и свои случаи; каждый

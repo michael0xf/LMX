@@ -631,3 +631,18 @@ differently and one of them names no entry here, or a record names an entry that
 - Missing: the dump of the head `@(P)Model` with its retained group. The text does not say whether the head is written as one string (`frame head="@(P)Model"`) or whether the group becomes a field of the Frame. 4.2 shows the head with its body and gives no dump. Also missing: the colon-free form `@(P)Model`, which no source item of the EBNF covers (`bare_atom_body ::= name`, line 1325).
 - The same gap covers `[](2)@(3): data` in 4.2: two groups, and no dump is given.
 - Today's parse is kept until the author's review.
+
+### Block text as the right operand on the line before (`s :=`) (Haiku, 9 Dec)
+
+- The source, with the block text on the lines after the assignment:
+  ```
+  s :=
+  ===
+  text
+  ===
+  ```
+- The line rule (2.3, 9a72e0851): the line `s :=` holds a sign at its own level, so it is one anonymous Structure, `(s :=)`. A block text has no level of its own (1.4.3), so the text is the next field, beside that Structure. The graph is `(s :=)` and then the text: the assignment has no operand.
+- The former P0, as Opus reads it: `:=` at the end of a line is a short form, and the block becomes its body, so the operand is the block.
+- The draft has no block texts, so nothing is blocked by this case.
+- The author decides between two forms: (a) a line that ends with an operator continues onto the block, a special case of the line rule; (b) the text is named first (`text:` or a block, then `s := text`), so that the line holds a complete operand.
+- Today's parse is kept until the author's review.

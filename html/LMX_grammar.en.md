@@ -380,7 +380,7 @@ code:
     \radix := base
 ```
 
-`values` holds `1`, a Structure with `-` and `2`, and `3`; `code` holds two Structures, one per line. A line at the same level never continues the expression of the line before it; a longer expression goes into brackets or onto deeper lines.
+`values` holds `1`, a Structure with `-` and `2`, and `3`; `code` holds two Structures, one per line. A line at the same level never continues the expression of the line before it; a longer expression goes into brackets or onto deeper lines. A line break bounds an expression but makes no position: a comma at the end of a line is that line's trailing separator, and no position is skipped.
 
 <a id="levels"></a>
 ### 2.4 One tree, two vertical notations

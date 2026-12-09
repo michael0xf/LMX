@@ -83,6 +83,11 @@ EXPECTED_EXIT = {
 # Cases whose ASAN run also detects leaks (a ptraced host cannot run LeakSanitizer: then this case fails, visibly).
 LEAK_CHECKED = ("thread",)
 
+# Cases that ask the host allocator for a size it cannot give and test that the kernel refuses. The contract of the kernel is
+# C's: a host allocator may return NULL, and the kernel refuses. ASAN by default (allocator_may_return_null=0) aborts on such
+# a size instead of returning NULL, which ends the case before the refusal is seen; here it returns NULL, as malloc does.
+REFUSED_ALLOCATION = ("ownership",)
+
 # The acceptance source file. It is a source of every case closure, no longer one translated program: the earlier
 # dispatcher DraftAcceptance\run that reached all cases at once is not translated any more.
 ACCEPTANCE_SOURCE = "lmx-dev/kernel-draft/tests/acceptance.lm2"
@@ -329,7 +334,9 @@ def main(argv=None) -> int:
               "sanitizers": {"enabled": not args.no_sanitizers,
                              "options": [] if args.no_sanitizers else ["address", "undefined"],
                              "leakCheck": [] if args.no_sanitizers else [name for name in chosen if name in LEAK_CHECKED],
-                             "note": "Leaks are detected only in the leakCheck cases; no leak proof is claimed for the others."}}
+                             "refusedAllocation": [] if args.no_sanitizers else [name for name in chosen if name in REFUSED_ALLOCATION],
+                             "note": "Leaks are detected only in the leakCheck cases; no leak proof is claimed for the others. "
+                                     "In the refusedAllocation cases ASAN returns NULL for a size it cannot satisfy, as the host allocator does."}}
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
     before_run = None
@@ -411,7 +418,10 @@ def main(argv=None) -> int:
                 environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
                 environment["LMX_KERNEL_TEST_MODULES"] = draft_modules()
                 if not args.no_sanitizers:
-                    environment["ASAN_OPTIONS"] = "detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")
+                    asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
+                    if name in REFUSED_ALLOCATION:
+                        asan.append("allocator_may_return_null=1")
+                    environment["ASAN_OPTIONS"] = ":".join(asan)
                     environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
                 native_argv = [str(executable)]
                 expected_exit = EXPECTED_EXIT.get(name, {}).get(case_request["target_os"], 0)

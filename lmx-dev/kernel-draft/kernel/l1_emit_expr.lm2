@@ -38,6 +38,10 @@ L1EmitExpr:
     size_t: take 0U
     # the index of the first cell written: a statement printed from its place in a list starts there (0 for a stream)
     size_t: from 0U
+    # the finished walk of the binding of the unit, and the root of the unit: a call bound to a method of the unit is written
+    # by the C name of its full path (section 7q); 0 where no binding is given, and then every call is written as before
+    @BindingWalk: calls 0
+    @lmx: callee_root 0
     return: @char
     # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
     rule:
@@ -541,7 +545,17 @@ L1EmitExpr:
                 if: operand_begin\check(name) != 0
                     return: 1
                 job\operands := job\operands + 1U
-                bytes\add(chars n)
+                @BindingResult: bound 0
+                if: calls != 0
+                    bound := Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    @char: callee L1Callee\text(arena := arena, unit_body := callee_root, result := bound, refused_rule := refused_rule, refused_node := refused_node)
+                    if: callee = 0
+                        return: 1
+                    word\add(callee)
+                    Memory\address\free(callee)
+                else:
+                    bytes\add(chars n)
                 word\add("(")
                 return: push\body(3 value 0)
             # a name with a value that is no stream and no literal is no form of an expression
@@ -560,9 +574,70 @@ L1EmitExpr:
                 @@: cell L1Graph\slot_at\address(job\list job\at)
                 job\at := job\at + 1U
                 if: L1Graph\disabled\named(arena cell) = 0
-                    one\step(cell)
+                    # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
+                    size_t: call_at path_call\of(list := job\list, start := job\at - 1U)
+                    if: call_at != 0U
+                        job\at := call_at + 1U
+                        @@: call_cell L1Graph\slot_at\address(job\list call_at)
+                        one\step(call_cell)
+                    else:
+                        one\step(cell)
         ---
         return: 0
+    ---
+    # the index of the call bound to a method at the end of the path that starts at start in list, or 0 where there is none. The path
+    # is a plain word, then steps and plain words, then the call (section 7q); a Structure cell that is no bound method ends the scan
+    path_call:
+        @lmx: list
+        size_t: start
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            size_t: count L1Graph\slots\count(list)
+            if: start >= count
+                return: 0U
+            @@: first L1Graph\slot_at\address(list start)
+            if: plain_word\check(first) = 0
+                return: 0U
+            size_t: k start + 1U
+            while: k < count
+                @@: cell L1Graph\slot_at\address(list k)
+                @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    return: k
+                if: path_part\check(cell) = 0
+                    return: 0U
+                k := k + 1U
+            return: 0U
+        ---
+    ---
+    # a name cell with no Structure value and no step: the first word of a path
+    plain_word:
+        @@: cell
+        return: int
+        check:
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: length(name) = 1U && (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 0
+            @lmx: value \cell
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: 1
+    ---
+    # a cell that may stand inside a path: a step, or a plain word
+    path_part:
+        @@: cell
+        return: int
+        check:
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: length(name) = 1U && (cast: (int) ((cast: (@byte) name\storage)[0])) = 92
+                return: 1
+            return: plain_word\check(cell)
     ---
     # the text of the stream of body, without brackets around it: 0 when a form is refused or the memory is out
     expr_text:

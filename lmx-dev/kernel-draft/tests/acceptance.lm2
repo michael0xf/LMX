@@ -84,4 +84,6 @@ DraftAcceptance:
             return: L1PlatformCheck\run()
         if: Memory\left_right\compare(selected "l1_unit") = 0
             return: L1UnitCheck\run()
+        if: Memory\left_right\compare(selected "l1_callee") = 0
+            return: L1CalleeCheck\run()
         return: 251

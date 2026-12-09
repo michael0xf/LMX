@@ -12,17 +12,21 @@ L1Unit:
     @char: source
     @@char: refused_rule 0
     @@lmx: refused_node 0
+    # the finished walk of the binding of the unit (section 7q): the calls of the bodies are written by the C names of the methods
+    @BindingWalk: calls 0
+    # the work of the binding of the unit (section 7q): the entries and the methods they call are the functions of the unit
+    @BindingWork: work 0
     return: @char
     # the text of the unit, or 0 when a part is refused (the refusal is in the caller's records)
     write:
         @char: head L1EmitHeader\write(arena := arena, unit := declarations, source := source, guard := 0, refused_rule := refused_rule, refused_node := refused_node)
         if: head = 0
             return: 0
-        @char: statics L1EmitFn\unit_text(arena := arena, unit_body := methods, prototypes := 1, refused_rule := refused_rule, refused_node := refused_node)
+        @char: statics L1EmitFn\unit_text(arena := arena, unit_body := methods, prototypes := 1, work := work, refused_rule := refused_rule, refused_node := refused_node)
         if: statics = 0
             Memory\address\free(head)
             return: 0
-        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, refused_rule := refused_rule, refused_node := refused_node)
+        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, calls := calls, work := work, refused_rule := refused_rule, refused_node := refused_node)
         if: functions = 0
             Memory\address\free(head)
             Memory\address\free(statics)

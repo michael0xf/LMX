@@ -24,6 +24,10 @@ L1EmitStmt:
     @L1StmtFrame: frames 0
     size_t: depth 0U
     size_t: capacity 0U
+    # the finished walk of the binding of the unit and the root of the unit (section 7q), given by the caller: a call bound to a
+    # method of the unit is written by the C name of the method; 0 where no binding is given, and every call is written as before
+    @BindingWalk: calls 0
+    @lmx: callee_root 0
     return: @char
     rule:
         return: @char
@@ -271,7 +275,7 @@ L1EmitStmt:
                                     if: previous = 3
                                         refusal\refuse(rule\deref_step(), part_name)
                                     else:
-                                        @char: index_text L1EmitExpr\expr_text(arena := arena, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node)
+                                        @char: index_text L1EmitExpr\expr_text(arena := arena, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                                         if: index_text = 0
                                             failed := 1
                                         else:
@@ -319,7 +323,7 @@ L1EmitStmt:
             if: deref_head != 0
                 word\add(")")
             word\add(" = ")
-            @char: value_text L1EmitExpr\expr_text(arena := arena, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node)
+            @char: value_text L1EmitExpr\expr_text(arena := arena, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: end + 1U
@@ -391,7 +395,7 @@ L1EmitStmt:
             if: typed != 0
                 value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
             else:
-                value_text := L1EmitExpr\expr_text(arena := arena, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node)
+                value_text := L1EmitExpr\expr_text(arena := arena, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: 1
@@ -423,7 +427,14 @@ L1EmitStmt:
                 if: local_at\write(source := source, index := invoked) != 0
                     failed := 1
                 return: invoked + 1U
-            if: at < invoked
+            # a call of a method of the unit is written at its path by the C name of the method (section 7q): the expression below writes
+            # the path and skips its cells, so the prefix is not written here
+            int: method_call 0
+            if: calls != 0 && composite\check(name) = 0
+                @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, cell)
+                if: bound != 0 && bound\noun = Binding\nouns\call && bound\kind = Binding\denotes\method
+                    method_call := 1
+            if: at < invoked && method_call = 0
                 if: prefix\write(source := source, from := at, to := invoked) != 0
                     return: invoked + 1U
                 if: head_state = 3
@@ -437,7 +448,7 @@ L1EmitStmt:
                 if: prefix\write(source := name, from := 0U, to := L1Graph\slots\count(name)) != 0
                     return: invoked + 1U
                 @lmx: value \cell
-                @char: actuals L1EmitExpr\actuals_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                @char: actuals L1EmitExpr\actuals_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                 if: actuals = 0
                     failed := 1
                     return: invoked + 1U
@@ -445,7 +456,10 @@ L1EmitStmt:
                 Memory\address\free(actuals)
                 word\add(";\n")
                 return: invoked + 1U
-            @char: call_text L1EmitExpr\expr_text(arena := arena, body := source, from := invoked, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node)
+            size_t: from_at invoked
+            if: method_call != 0
+                from_at := at
+            @char: call_text L1EmitExpr\expr_text(arena := arena, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: call_text = 0
                 failed := 1
                 return: invoked + 1U
@@ -471,7 +485,7 @@ L1EmitStmt:
                 @lmx: returned \cell
                 if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
                     word\add("return ")
-                    @char: value_text L1EmitExpr\expr_text(arena := arena, body := returned, refused_rule := refused_rule, refused_node := refused_node)
+                    @char: value_text L1EmitExpr\expr_text(arena := arena, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                     if: value_text = 0
                         failed := 1
                         return: end + 1U
@@ -554,7 +568,7 @@ L1EmitStmt:
                 word\add("if (")
             else:
                 word\add("while (")
-            @char: condition_text L1EmitExpr\expr_text(arena := arena, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node)
+            @char: condition_text L1EmitExpr\expr_text(arena := arena, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: condition_text = 0
                 return: 1
             word\add(condition_text)

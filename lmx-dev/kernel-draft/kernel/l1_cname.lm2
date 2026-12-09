@@ -1,0 +1,128 @@
+# The C name of a method by its full path (P2-C-BODIES section 7n; section 7q for the calls of a method): l_ + the readable part of the
+# path + _ + the FNV-1a 64-bit hash of the whole path in 16 lowercase hexadecimal digits. The readable part is the first 40 bytes of
+# the path, and each byte that is not a letter, a digit or the underscore is written as _. One method has this one name wherever it
+# is named: its function, its prototype, and every call of it. The text is a new buffer, which the caller frees; 0 when memory is out.
+L1CName:
+    @char: out 0
+    size_t: used 0U
+    size_t: room 0U
+    # the inputs of name: the full path of the method and its length, given by the caller as named actuals
+    @char: path 0
+    size_t: path_count 0U
+    return: @char
+    # the empty buffer of a name
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    # room for extra bytes and the closing zero, growing the buffer by doubling
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: 1
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    # count bytes of text at the end of the buffer
+    bytes:
+        @char: text
+        size_t: size
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    # a NUL-terminated text at the end of the buffer
+    word:
+        @char: text
+        return: int
+        add:
+            return: bytes\add(text Memory\text\measure(text))
+    ---
+    # the digits of a hexadecimal number, from 0 to f
+    digit_table:
+        return: @char
+        text:
+            return: "0123456789abcdef"
+        ---
+    ---
+    # the FNV-1a hash of count bytes, 64 bits: the offset basis 0xcbf29ce484222325 and the prime 0x100000001b3, each written as
+    # two 32-bit halves; the product wraps as unsigned machine arithmetic does
+    fnv:
+        @char: path
+        size_t: count
+        return: uint64_t
+        hash:
+            uint64_t: h
+            uint64_t: prime
+            size_t: k 0U
+            h := ((cast: (uint64_t) 3421674724U) << 32U) | (cast: (uint64_t) 2216829733U)
+            prime := ((cast: (uint64_t) 256U) << 32U) | (cast: (uint64_t) 435U)
+            while: k < count
+                h := (h ^ (cast: (uint64_t) ((cast: (@byte) path)[k]))) * prime
+                k := k + 1U
+            return: h
+    ---
+    # the 16 lowercase hexadecimal digits of value, the most significant first
+    hex16:
+        uint64_t: value
+        return: int
+        write:
+            @char: digits digit_table\text()
+            size_t: k 0U
+            while: k < 16U
+                size_t: shift (15U - k) * 4U
+                uint64_t: nibble
+                nibble := (value >> (cast: (uint64_t) shift)) & (cast: (uint64_t) 15U)
+                if: bytes\add(digits + (cast: (size_t) nibble) 1U) != 0
+                    return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # the readable part of a path: a letter, a digit or the underscore is kept and every other byte is written as _; only the
+    # first 40 bytes of the path are read
+    readable:
+        @char: path
+        size_t: count
+        return: int
+        write:
+            size_t: k 0U
+            while: k < count && k < 40U
+                int: value
+                value := (cast: (int) ((cast: (@byte) path)[k]))
+                if: (value >= 48 && value <= 57) || (value >= 65 && value <= 90) || (value >= 97 && value <= 122) || value = 95
+                    if: bytes\add(path + k 1U) != 0
+                        return: 1
+                else:
+                    if: bytes\add("_" 1U) != 0
+                        return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # the C name of the method whose full path is path (path_count bytes), as a new text: a flat entry, since callers in other
+    # modules reach it with named actuals and the buffer is the root's (section 7q)
+    name:
+        if: begin() = 0 || word\add("l_") != 0 || readable\write(path path_count) != 0 || bytes\add("_" 1U) != 0 || hex16\write(fnv\hash(path path_count)) != 0
+            return: 0
+        return: out
+    ---
+---

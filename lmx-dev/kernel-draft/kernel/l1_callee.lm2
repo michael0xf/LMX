@@ -1,0 +1,53 @@
+# The C name of the method that a call is bound to (P2-C-BODIES section 7q). The binding result of the call head gives the target cell and
+# the container that holds it; the path of the method is the full path of its container, then the name of the target, and the name
+# is the C name of that path (L1CName, the rule of section 7n). The printer takes the result from the walk of the unit, which the
+# driver has bound once; a result that is not a call of a method is refused. The text is a new buffer that the caller frees.
+L1Callee:
+    @KernelArena: arena
+    @lmx: unit_body 0
+    @BindingResult: result 0
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    return: @char
+    rule:
+        return: @char
+        not_a_method:
+            return: "a call is bound to no method of the unit"
+        ---
+        no_name:
+            return: "a method that a call is bound to has no name"
+        ---
+        memory:
+            return: "out of memory for the name of a called method"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node it refuses, written into the caller's records while they are empty
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            return: 1
+    ---
+    # the C name of the method the call is bound to, as a new text; 0 where refused
+    text:
+        if: result = 0 || result\noun != Binding\nouns\call || result\kind != Binding\denotes\method
+            refusal\refuse(rule\not_a_method(), 0)
+            return: 0
+        @lmx: target_name L1Graph\cell_name\lookup(arena result\target)
+        if: target_name = 0 || length(target_name) = 0U
+            refusal\refuse(rule\no_name(), 0)
+            return: 0
+        @char: path L1Path\of(arena := arena, unit_body := unit_body, structure := result\container, leaf := target_name, refused_rule := refused_rule, refused_node := refused_node)
+        if: path = 0
+            return: 0
+        size_t: path_count Memory\text\measure(path)
+        @char: name L1CName\name(path := path, path_count := path_count)
+        Memory\address\free(path)
+        return: name
+    ---
+---

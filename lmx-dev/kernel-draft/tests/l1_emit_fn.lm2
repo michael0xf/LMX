@@ -68,7 +68,21 @@ L1EmitFnCheck:
             @lmx: two_groups L1Graph\read\source(PrinterCheck\arena_text\made(arena "refusal:\n    refuse:\n        return\nother:\n    refuse:\n        return\n"))
             if: two_groups = 0
                 return: 20
-            @char: two_text L1EmitFn\unit_text(arena := arena, unit_body := two_groups)
+            # the functions of the unit are the work of its binding (section 7q): both refuse methods are entries here
+            @BindingWork: two_work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: two_work = 0
+                return: 23
+            @@: two_first_cell L1Graph\slot_at\address(two_groups 0U)
+            @lmx: two_first \two_first_cell
+            @@: two_first_method L1Graph\slot_at\address(two_first 0U)
+            @lmx: two_method_a \two_first_method
+            @@: two_second_cell L1Graph\slot_at\address(two_groups 1U)
+            @lmx: two_second \two_second_cell
+            @@: two_second_method L1Graph\slot_at\address(two_second 0U)
+            @lmx: two_method_b \two_second_method
+            if: Binding\work_method\add(two_work two_method_a) < 0 || Binding\work_method\add(two_work two_method_b) < 0
+                return: 24
+            @char: two_text L1EmitFn\unit_text(arena := arena, unit_body := two_groups, work := two_work)
             if: two_text = 0
                 return: 21
             if: same\run(two_text "static void l_refusal_refuse_5a30c5f8e27c3d09(void)\n{\n    return;\n}\nstatic void l_other_refuse_9078d1d6313f35df(void)\n{\n    return;\n}\n") != 0

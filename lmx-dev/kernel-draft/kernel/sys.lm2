@@ -1,5 +1,7 @@
 # The operators of the language a program reaches under sys. Their operand is a Structure, and the arena is the one of
 # the current Thread, which holds the operand.
+# The operators the translator reads itself (sys\alignof, sys\c\zero, ...) are no members here: their contracts are the table of the
+# receivers, Binding\receivers (design/stage-3-translator/P3-BINDING.md 3.6).
 sys:
     # fromLmx: a source text, a char array; toLmx: a Structure
     @lmx: operand

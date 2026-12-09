@@ -31,6 +31,8 @@ DATA = """    int: a 1
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -263,6 +265,15 @@ STRUCTURES = {
 }
 CASES.update(STRUCTURES)
 
+# the first argument of sys\alignof and of sys\c\zero is a TYPE, a Structure of the program too, as that of cast and sizeof is; the first is a
+# size_t, the second a value of the TYPE it takes
+SYSTEM = {
+    "alignof_system_type": case("sys\\alignof(int)", "list code\n  (\\ sys<?> alignof:<size_t>)<size_t>\nlist frame alignof\n  int<TYPE int>\n"),
+    "alignof_structure": case("sys\\alignof(Rec)", "list code\n  (\\ sys<?> alignof:<size_t>)<size_t>\nlist frame alignof\n  Rec<TYPE Rec>\n"),
+    "zero_structure": case("sys\\c\\zero(Rec)", "list code\n  (\\ (\\ sys<?> c<?>)<?> zero:<Rec>)<Rec>\nlist frame zero\n  Rec<TYPE Rec>\n"),
+}
+CASES.update(SYSTEM)
+
 # a place takes a value of the TYPE it has, or one the table of conversions names for it (7.2): the declaration of a variable, an assignment,
 # an actual, a return. A number goes into a number where the table has the pair and does not forbid it (uint into int, double into int, int
 # into size_t, and not int into uchar, for which it has none), a pointer into a pointer that points to the same TYPE or to nothing, a number
@@ -304,6 +315,21 @@ ADMISSION = {
     "refuse_actual_string_into_int": case('two\\go("abc" b)', refused_at("E16", 2, 0)),
 }
 CASES.update(ADMISSION)
+
+# one TYPE is another over the fields of their descriptions, not the spelling that names them (the book, admission): uint and uint32_t are
+# one, of one kind and one width, and no row is asked for; uint and size_t are two, of two widths, and the table has no row for the pair; a
+# character is no integer of its width, and char and uchar are two
+SAME = {
+    "take_same_fields_assigned": case("x32 := u", "list code\n  (:= x32<uint32_t> u<uint>)<uint32_t>\n"),
+    "take_same_fields_declared": case("uint32_t: z u", "list code\n  uint32_t:<uint32_t>\nlist frame uint32_t\n  z<?>\n  u<uint>\n"),
+    "take_same_fields_pointer": case("@uint32_t: z pu", "list code\n  @uint32_t:<@uint32_t>\nlist frame @uint32_t\n  z<?>\n  pu<@uint>\n"),
+    "take_table_pair_of_another_width": case("n := x32", "list code\n  (:= n<size_t> x32<uint32_t>)<size_t>\n"),
+    "refuse_other_width_assigned": case("n := u", refused_at("E16", 2)),
+    "refuse_other_width_declared": case("size_t: z u", refused_at("E16", 0, 1)),
+    "refuse_other_width_pointer": case("@size_t: z pu", refused_at("E16", 0, 1)),
+    "refuse_character_is_no_integer": case("ch := k", refused_at("E16", 2)),
+}
+CASES.update(SAME)
 
 
 def main(argv: list[str]) -> None:

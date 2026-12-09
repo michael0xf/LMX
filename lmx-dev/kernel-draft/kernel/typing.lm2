@@ -173,7 +173,7 @@ Typing:
                 return: Expression\walk_node_to_size_t\inner(walk number)
             if: field = Printer\field\frame && made\opens != 0U && walk\lists[made\opens - 1U]\count != 0U
                 @lmx: head Names\arena_slot\lookup(arena made\slot)
-                if: head != 0 && Printer\arena_name_word\equals(arena head "cast") != 0
+                if: head != 0 && (Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0)
                     return: walk\roots[walk\lists[made\opens - 1U]\first]
             return: 0U
     ---
@@ -275,11 +275,11 @@ Typing:
             @lmx: head Names\arena_slot\lookup(arena made\slot)
             if: head = 0
                 return: 0
-            if: Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "length") != 0
+            if: Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "alignof") != 0
                 made\sort := Expression\sorts\value
                 made\type := Types\arena_to_ref_lmx\size(arena)
                 return: 0
-            if: Printer\arena_name_word\equals(arena head "cast") != 0
+            if: Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0
                 made\sort := Expression\sorts\value
                 size_t: taken Typing\walk_number_index_to_size_t\child(walk number 0U)
                 if: taken != 0U

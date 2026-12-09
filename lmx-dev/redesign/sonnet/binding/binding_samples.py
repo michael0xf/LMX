@@ -1223,6 +1223,69 @@ name a -> variable input 0 0
     run:
         "s": 1
 """, "refused B1 0 1 0\n"),
+    # a door word that names a record of the layout is a TYPE wherever a TYPE is read: the head of a declaration, the first argument of
+    # sys\c\zero, of sys\alignof and of sizeof, and the value of a local that sys\c\zero gives (P3 3.4); the layout is a root of the walk
+    "door_type_places": ("""layout:
+    timespec:
+        foreign: "<time.h>"
+        long: tv_sec
+probe:
+    return: int
+    run:
+        c.timespec: spec sys\\c\\zero(c.timespec)
+        size_t: width sizeof(c.timespec)
+        size_t: bound sys\\alignof(c.timespec)
+        size_t: value sys\\c\\zero(c.timespec)
+        return: 0
+""", """declaration c.timespec: -> variable local 1 1 0
+name sys -> system
+name c.timespec -> type 0 0
+declaration size_t: -> variable local 1 1 1
+call sizeof: -> system
+name c.timespec -> type 0 0
+declaration size_t: -> variable local 1 1 2
+name sys -> system
+name c.timespec -> type 0 0
+declaration size_t: -> variable local 1 1 3
+name sys -> system
+name c.timespec -> type 0 0
+"""),
+    # the first argument of sys\alignof and of sys\c\zero is a TYPE as that of cast and sizeof is (the one table of the receivers): a
+    # system TYPE is one, and a Structure of the program is a TYPE and no address
+    "sys_first_argument_is_a_type": ("""Rec:
+    int: m 1
+probe:
+    return: int
+    run:
+        sys\\alignof(int)
+        sys\\alignof(@)
+        sys\\alignof(Rec)
+        sys\\c\\zero(Rec)
+        sizeof(Rec)
+        return: 0
+""", """name sys -> system
+name int -> type
+name sys -> system
+name @ -> type
+name sys -> system
+name Rec -> type 0
+name sys -> system
+name Rec -> type 0
+call sizeof: -> system
+name Rec -> type 0
+"""),
+    # the second argument of sys\c\callback is read as it comes
+    "sys_callback_second_argument_is_a_value": ("""probe:
+    int: v 1
+    return: int
+    run:
+        sys\\c\\callback(v v)
+        return: 0
+""", """declaration int: v 1 -> variable input 0 0
+name sys -> system
+name v -> variable input 0 0
+name v -> variable input 0 0
+"""),
 }
 
 

@@ -162,14 +162,15 @@ Binding:
                 Binding\walk_to_int\release(walk)
                 return: 0
             # the receivers that read their arguments as they come, the one that takes a branch of the target, the modifier of the first
-            # build, the two whose first argument is a TYPE, and the forms of the language that are called as a Structure is
+            # build, the four whose first argument is a TYPE (cast and sizeof, and the operators sys\alignof and sys\c\zero, which are
+            # read by the word they are called with), and the forms of the language that are called as a Structure is
             if: Binding\walk_text_class_to_int\rows(walk "if else while until return end break continue" Binding\receivers\plain) != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             if: Binding\walk_text_class_to_int\rows(walk "os" Binding\receivers\platform) != 0 || Binding\walk_text_class_to_int\rows(walk "const" Binding\receivers\modifier) != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
-            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "length parent" Binding\receivers\system) != 0
+            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof alignof zero" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "length parent" Binding\receivers\system) != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             return: walk
@@ -925,7 +926,12 @@ Binding:
             int: outcome member()
             if: outcome = 1 || outcome < 0
                 return: outcome
-            Binding\walk_top_list_to_int\push(walk top body Binding\classes\actuals 0 Binding\openings\frame)
+            # a step that no declaration of the program tells, sys\alignof(T) and sys\c\zero(T), reads its first argument as a TYPE where the
+            # table of the receivers says the operator takes one
+            int: class Binding\classes\actuals
+            if: outcome = 2 && Binding\walk_name_to_int\receiver(walk Names\arena_slot\lookup(arena slot)) = Binding\receivers\typed
+                class := Binding\classes\typed
+            Binding\walk_top_list_to_int\push(walk top body class 0 Binding\openings\frame)
             walk\push_member := 1
             if: outcome = 0
                 walk\push_yields := Binding\walk_to_int\yields(walk)
@@ -989,8 +995,8 @@ Binding:
             Binding\walk_top_list_to_int\push(walk top (cast: (@lmx) \taken) Binding\classes\plain top\members Binding\openings\frame)
             walk\push_yields := 0
             return: 0
-        # cast and sizeof, whose first argument is a TYPE, and length and parent, whose arguments come as they are written: the head
-        # is bound as a word of the language is
+        # cast and sizeof (and alignof and zero, called as a step under sys), whose first argument is a TYPE, and length and parent,
+        # whose arguments come as they are written: the head is bound as a word of the language is
         systemic:
             @KernelArena: arena walk\arena
             @lmx: head Names\arena_slot\lookup(arena slot)

@@ -1,4 +1,4 @@
-== lit_int 547 19
+== lit_int 582 19
 Rec:
     int: m 1
     long: wide 2L
@@ -16,6 +16,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -39,7 +41,7 @@ probe:
         1
 list code
   1<int>
-== lit_uint 548 21
+== lit_uint 583 21
 Rec:
     int: m 1
     long: wide 2L
@@ -57,6 +59,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -80,7 +84,7 @@ probe:
         1U
 list code
   1U<uint>
-== lit_long 548 21
+== lit_long 583 21
 Rec:
     int: m 1
     long: wide 2L
@@ -98,6 +102,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -121,7 +127,7 @@ probe:
         2L
 list code
   2L<long>
-== lit_ulong 549 23
+== lit_ulong 584 23
 Rec:
     int: m 1
     long: wide 2L
@@ -139,6 +145,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -162,7 +170,7 @@ probe:
         3UL
 list code
   3UL<ulong>
-== lit_longlong 549 26
+== lit_longlong 584 26
 Rec:
     int: m 1
     long: wide 2L
@@ -180,6 +188,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -203,7 +213,7 @@ probe:
         4LL
 list code
   4LL<longlong>
-== lit_ulonglong 550 28
+== lit_ulonglong 585 28
 Rec:
     int: m 1
     long: wide 2L
@@ -221,6 +231,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -244,7 +256,7 @@ probe:
         5ULL
 list code
   5ULL<ulonglong>
-== lit_double 549 24
+== lit_double 584 24
 Rec:
     int: m 1
     long: wide 2L
@@ -262,6 +274,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -285,7 +299,7 @@ probe:
         1.5
 list code
   1.5<double>
-== lit_float 550 24
+== lit_float 585 24
 Rec:
     int: m 1
     long: wide 2L
@@ -303,6 +317,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -326,7 +342,7 @@ probe:
         1.5F
 list code
   1.5f<float>
-== lit_ldouble 550 26
+== lit_ldouble 585 26
 Rec:
     int: m 1
     long: wide 2L
@@ -344,6 +360,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -367,7 +385,7 @@ probe:
         1.5L
 list code
   1.5L<ldouble>
-== lit_char 549 22
+== lit_char 584 22
 Rec:
     int: m 1
     long: wide 2L
@@ -385,6 +403,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -408,7 +428,7 @@ probe:
         'a'
 list code
   'a'<char>
-== lit_hex 550 22
+== lit_hex 585 22
 Rec:
     int: m 1
     long: wide 2L
@@ -426,6 +446,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -449,7 +471,7 @@ probe:
         0x10
 list code
   0x10<int>
-== lit_hex_unsigned 556 30
+== lit_hex_unsigned 591 30
 Rec:
     int: m 1
     long: wide 2L
@@ -467,6 +489,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -490,7 +514,7 @@ probe:
         0x80000000
 list code
   0x80000000U<uint>
-== lit_octal 549 21
+== lit_octal 584 21
 Rec:
     int: m 1
     long: wide 2L
@@ -508,6 +532,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -531,7 +557,7 @@ probe:
         010
 list code
   010<int>
-== lit_string 551 26
+== lit_string 586 26
 Rec:
     int: m 1
     long: wide 2L
@@ -549,6 +575,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -572,7 +600,7 @@ probe:
         "abc"
 list code
   "abc"<[]char>
-== word_int 547 19
+== word_int 582 19
 Rec:
     int: m 1
     long: wide 2L
@@ -590,6 +618,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -613,7 +643,7 @@ probe:
         a
 list code
   a<int>
-== word_uint 547 20
+== word_uint 582 20
 Rec:
     int: m 1
     long: wide 2L
@@ -631,6 +661,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -654,7 +686,7 @@ probe:
         u
 list code
   u<uint>
-== word_ulong 548 22
+== word_ulong 583 22
 Rec:
     int: m 1
     long: wide 2L
@@ -672,6 +704,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -695,7 +729,7 @@ probe:
         ul
 list code
   ul<ulong>
-== word_size 547 22
+== word_size 582 22
 Rec:
     int: m 1
     long: wide 2L
@@ -713,6 +747,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -736,7 +772,7 @@ probe:
         n
 list code
   n<size_t>
-== word_char 548 21
+== word_char 583 21
 Rec:
     int: m 1
     long: wide 2L
@@ -754,6 +790,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -777,7 +815,7 @@ probe:
         ch
 list code
   ch<char>
-== word_uchar 547 21
+== word_uchar 582 21
 Rec:
     int: m 1
     long: wide 2L
@@ -795,6 +833,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -818,7 +858,7 @@ probe:
         k
 list code
   k<uchar>
-== word_ushort 547 22
+== word_ushort 582 22
 Rec:
     int: m 1
     long: wide 2L
@@ -836,6 +876,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -859,7 +901,7 @@ probe:
         h
 list code
   h<ushort>
-== word_double 547 22
+== word_double 582 22
 Rec:
     int: m 1
     long: wide 2L
@@ -877,6 +919,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -900,7 +944,7 @@ probe:
         r
 list code
   r<double>
-== word_float_without_value 547 21
+== word_float_without_value 582 21
 Rec:
     int: m 1
     long: wide 2L
@@ -918,6 +962,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -941,7 +987,7 @@ probe:
         g
 list code
   g<float>
-== word_pointer 547 20
+== word_pointer 582 20
 Rec:
     int: m 1
     long: wide 2L
@@ -959,6 +1005,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -982,7 +1030,7 @@ probe:
         p
 list code
   p<@int>
-== word_pointer_pointer 548 22
+== word_pointer_pointer 583 22
 Rec:
     int: m 1
     long: wide 2L
@@ -1000,6 +1048,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1023,7 +1073,7 @@ probe:
         pp
 list code
   pp<@@int>
-== word_pointer_to_char 549 23
+== word_pointer_to_char 584 23
 Rec:
     int: m 1
     long: wide 2L
@@ -1041,6 +1091,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1064,7 +1116,7 @@ probe:
         str
 list code
   str<@char>
-== word_array 549 24
+== word_array 584 24
 Rec:
     int: m 1
     long: wide 2L
@@ -1082,6 +1134,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1105,7 +1159,7 @@ probe:
         arr
 list code
   arr<[4]int>
-== word_pointer_to_structure 547 20
+== word_pointer_to_structure 582 20
 Rec:
     int: m 1
     long: wide 2L
@@ -1123,6 +1177,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1146,7 +1202,7 @@ probe:
         q
 list code
   q<@Rec>
-== word_address 548 21
+== word_address 583 21
 Rec:
     int: m 1
     long: wide 2L
@@ -1164,6 +1220,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1187,7 +1245,7 @@ probe:
         @a
 list code
   @a<@int>
-== word_address_of_pointer 548 22
+== word_address_of_pointer 583 22
 Rec:
     int: m 1
     long: wide 2L
@@ -1205,6 +1263,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1228,7 +1288,7 @@ probe:
         @p
 list code
   @p<@@int>
-== add_int 551 35
+== add_int 586 35
 Rec:
     int: m 1
     long: wide 2L
@@ -1246,6 +1306,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1269,7 +1331,7 @@ probe:
         a + b
 list code
   (+ a<int> b<int>)<int>
-== add_unsigned 551 37
+== add_unsigned 586 37
 Rec:
     int: m 1
     long: wide 2L
@@ -1287,6 +1349,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1310,7 +1374,7 @@ probe:
         a + u
 list code
   (+ a<int> u<uint>)<uint>
-== add_double 551 41
+== add_double 586 41
 Rec:
     int: m 1
     long: wide 2L
@@ -1328,6 +1392,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1351,7 +1417,7 @@ probe:
         a + r
 list code
   (+ a<int> r<double>)<double>
-== add_float 551 39
+== add_float 586 39
 Rec:
     int: m 1
     long: wide 2L
@@ -1369,6 +1435,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1392,7 +1460,7 @@ probe:
         a + g
 list code
   (+ a<int> g<float>)<float>
-== add_floats_wider 551 43
+== add_floats_wider 586 43
 Rec:
     int: m 1
     long: wide 2L
@@ -1410,6 +1478,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1433,7 +1503,7 @@ probe:
         g + r
 list code
   (+ g<float> r<double>)<double>
-== add_floats_same 551 41
+== add_floats_same 586 41
 Rec:
     int: m 1
     long: wide 2L
@@ -1451,6 +1521,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1474,7 +1546,7 @@ probe:
         g + g
 list code
   (+ g<float> g<float>)<float>
-== add_floating_literal 553 45
+== add_floating_literal 588 45
 Rec:
     int: m 1
     long: wide 2L
@@ -1492,6 +1564,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1515,7 +1589,7 @@ probe:
         g + 1.5
 list code
   (+ g<float> 1.5<double>)<double>
-== add_chars_promoted 553 39
+== add_chars_promoted 588 39
 Rec:
     int: m 1
     long: wide 2L
@@ -1533,6 +1607,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1556,7 +1632,7 @@ probe:
         ch + ch
 list code
   (+ ch<char> ch<char>)<int>
-== add_narrow_unsigned_promoted 551 40
+== add_narrow_unsigned_promoted 586 40
 Rec:
     int: m 1
     long: wide 2L
@@ -1574,6 +1650,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1597,7 +1675,7 @@ probe:
         k + h
 list code
   (+ k<uchar> h<ushort>)<int>
-== add_wider_size 551 41
+== add_wider_size 586 41
 Rec:
     int: m 1
     long: wide 2L
@@ -1615,6 +1693,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1638,7 +1718,7 @@ probe:
         a + n
 list code
   (+ a<int> n<size_t>)<size_t>
-== add_unsigned_wider_size 551 42
+== add_unsigned_wider_size 586 42
 Rec:
     int: m 1
     long: wide 2L
@@ -1656,6 +1736,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1679,7 +1761,7 @@ probe:
         u + n
 list code
   (+ u<uint> n<size_t>)<size_t>
-== add_signed_unsigned_long 552 40
+== add_signed_unsigned_long 587 40
 Rec:
     int: m 1
     long: wide 2L
@@ -1697,6 +1779,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1720,7 +1804,7 @@ probe:
         a + ul
 list code
   (+ a<int> ul<ulong>)<ulong>
-== add_unsigned_unsigned_long 552 41
+== add_unsigned_unsigned_long 587 41
 Rec:
     int: m 1
     long: wide 2L
@@ -1738,6 +1822,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1761,7 +1847,7 @@ probe:
         u + ul
 list code
   (+ u<uint> ul<ulong>)<ulong>
-== add_literals 552 38
+== add_literals 587 38
 Rec:
     int: m 1
     long: wide 2L
@@ -1779,6 +1865,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1802,7 +1890,7 @@ probe:
         1 + 2U
 list code
   (+ 1<int> 2U<uint>)<uint>
-== multiply_double 551 41
+== multiply_double 586 41
 Rec:
     int: m 1
     long: wide 2L
@@ -1820,6 +1908,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1843,7 +1933,7 @@ probe:
         r * a
 list code
   (* r<double> a<int>)<double>
-== divide_unsigned 551 37
+== divide_unsigned 586 37
 Rec:
     int: m 1
     long: wide 2L
@@ -1861,6 +1951,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1884,7 +1976,7 @@ probe:
         a / u
 list code
   (/ a<int> u<uint>)<uint>
-== remainder_int 551 35
+== remainder_int 586 35
 Rec:
     int: m 1
     long: wide 2L
@@ -1902,6 +1994,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1925,7 +2019,7 @@ probe:
         a % b
 list code
   (% a<int> b<int>)<int>
-== priority_inner_type 555 54
+== priority_inner_type 590 54
 Rec:
     int: m 1
     long: wide 2L
@@ -1943,6 +2037,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -1966,7 +2062,7 @@ probe:
         a + b * u
 list code
   (+ a<int> (* b<int> u<uint>)<uint>)<uint>
-== bit_or 551 37
+== bit_or 586 37
 Rec:
     int: m 1
     long: wide 2L
@@ -1984,6 +2080,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2007,7 +2105,7 @@ probe:
         a | u
 list code
   (| a<int> u<uint>)<uint>
-== bit_and_promoted 551 40
+== bit_and_promoted 586 40
 Rec:
     int: m 1
     long: wide 2L
@@ -2025,6 +2123,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2048,7 +2148,7 @@ probe:
         k & h
 list code
   (& k<uchar> h<ushort>)<int>
-== bit_xor 551 35
+== bit_xor 586 35
 Rec:
     int: m 1
     long: wide 2L
@@ -2066,6 +2166,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2089,7 +2191,7 @@ probe:
         a ^ b
 list code
   (^ a<int> b<int>)<int>
-== shift_is_its_left 552 37
+== shift_is_its_left 587 37
 Rec:
     int: m 1
     long: wide 2L
@@ -2107,6 +2209,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2130,7 +2234,7 @@ probe:
         a << u
 list code
   (<< a<int> u<uint>)<int>
-== shift_unsigned_left 552 38
+== shift_unsigned_left 587 38
 Rec:
     int: m 1
     long: wide 2L
@@ -2148,6 +2252,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2171,7 +2277,7 @@ probe:
         u << a
 list code
   (<< u<uint> a<int>)<uint>
-== shift_narrow_left_promoted 552 38
+== shift_narrow_left_promoted 587 38
 Rec:
     int: m 1
     long: wide 2L
@@ -2189,6 +2295,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2212,7 +2320,7 @@ probe:
         k >> 1
 list code
   (>> k<uchar> 1<int>)<int>
-== minus_int 548 32
+== minus_int 583 32
 Rec:
     int: m 1
     long: wide 2L
@@ -2230,6 +2338,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2253,7 +2363,7 @@ probe:
         -a
 list code
   (pre - a<int>)<int>
-== minus_narrow_promoted 548 34
+== minus_narrow_promoted 583 34
 Rec:
     int: m 1
     long: wide 2L
@@ -2271,6 +2381,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2294,7 +2406,7 @@ probe:
         -k
 list code
   (pre - k<uchar>)<int>
-== minus_unsigned 548 34
+== minus_unsigned 583 34
 Rec:
     int: m 1
     long: wide 2L
@@ -2312,6 +2424,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2335,7 +2449,7 @@ probe:
         -u
 list code
   (pre - u<uint>)<uint>
-== plus_double 548 38
+== plus_double 583 38
 Rec:
     int: m 1
     long: wide 2L
@@ -2353,6 +2467,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2376,7 +2492,7 @@ probe:
         +r
 list code
   (pre + r<double>)<double>
-== complement_narrow_promoted 548 35
+== complement_narrow_promoted 583 35
 Rec:
     int: m 1
     long: wide 2L
@@ -2394,6 +2510,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2417,7 +2535,7 @@ probe:
         ~h
 list code
   (pre ~ h<ushort>)<int>
-== compare_less 551 35
+== compare_less 586 35
 Rec:
     int: m 1
     long: wide 2L
@@ -2435,6 +2553,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2458,7 +2578,7 @@ probe:
         a < b
 list code
   (< a<int> b<int>)<int>
-== compare_equal 551 35
+== compare_equal 586 35
 Rec:
     int: m 1
     long: wide 2L
@@ -2476,6 +2596,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2499,7 +2621,7 @@ probe:
         a = b
 list code
   (= a<int> b<int>)<int>
-== compare_different 552 37
+== compare_different 587 37
 Rec:
     int: m 1
     long: wide 2L
@@ -2517,6 +2639,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2540,7 +2664,7 @@ probe:
         a != u
 list code
   (!= a<int> u<uint>)<int>
-== compare_double 552 39
+== compare_double 587 39
 Rec:
     int: m 1
     long: wide 2L
@@ -2558,6 +2682,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2581,7 +2707,7 @@ probe:
         r >= a
 list code
   (>= r<double> a<int>)<int>
-== compare_pointer 551 36
+== compare_pointer 586 36
 Rec:
     int: m 1
     long: wide 2L
@@ -2599,6 +2725,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2622,7 +2750,7 @@ probe:
         p = 0
 list code
   (= p<@int> 0<int>)<int>
-== logical_and 552 36
+== logical_and 587 36
 Rec:
     int: m 1
     long: wide 2L
@@ -2640,6 +2768,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2663,7 +2793,7 @@ probe:
         a && b
 list code
   (&& a<int> b<int>)<int>
-== logical_or_double 552 39
+== logical_or_double 587 39
 Rec:
     int: m 1
     long: wide 2L
@@ -2681,6 +2811,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2704,7 +2836,7 @@ probe:
         a || r
 list code
   (|| a<int> r<double>)<int>
-== logical_not 548 35
+== logical_not 583 35
 Rec:
     int: m 1
     long: wide 2L
@@ -2722,6 +2854,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2745,7 +2879,7 @@ probe:
         !r
 list code
   (pre ! r<double>)<int>
-== pointer_plus 551 37
+== pointer_plus 586 37
 Rec:
     int: m 1
     long: wide 2L
@@ -2763,6 +2897,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2786,7 +2922,7 @@ probe:
         p + 1
 list code
   (+ p<@int> 1<int>)<@int>
-== pointer_plus_size 551 40
+== pointer_plus_size 586 40
 Rec:
     int: m 1
     long: wide 2L
@@ -2804,6 +2940,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2827,7 +2965,7 @@ probe:
         p + n
 list code
   (+ p<@int> n<size_t>)<@int>
-== number_plus_pointer 551 37
+== number_plus_pointer 586 37
 Rec:
     int: m 1
     long: wide 2L
@@ -2845,6 +2983,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2868,7 +3008,7 @@ probe:
         1 + p
 list code
   (+ 1<int> p<@int>)<@int>
-== pointer_minus 551 37
+== pointer_minus 586 37
 Rec:
     int: m 1
     long: wide 2L
@@ -2886,6 +3026,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2909,7 +3051,7 @@ probe:
         p - 1
 list code
   (- p<@int> 1<int>)<@int>
-== pointer_difference 551 43
+== pointer_difference 586 43
 Rec:
     int: m 1
     long: wide 2L
@@ -2927,6 +3069,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2950,7 +3094,7 @@ probe:
         p - p
 list code
   (- p<@int> p<@int>)<ptrdiff_t>
-== number_minus_pointer_is_none 551 34
+== number_minus_pointer_is_none 586 34
 Rec:
     int: m 1
     long: wide 2L
@@ -2968,6 +3112,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -2991,7 +3137,7 @@ probe:
         a - p
 list code
   (- a<int> p<@int>)<?>
-== dereference 548 33
+== dereference 583 33
 Rec:
     int: m 1
     long: wide 2L
@@ -3009,6 +3155,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3032,7 +3180,7 @@ probe:
         \p
 list code
   (pre \ p<@int>)<int>
-== dereference_twice_apart 549 36
+== dereference_twice_apart 584 36
 Rec:
     int: m 1
     long: wide 2L
@@ -3050,6 +3198,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3073,7 +3223,7 @@ probe:
         \pp
 list code
   (pre \ pp<@@int>)<@int>
-== dereference_char 550 37
+== dereference_char 585 37
 Rec:
     int: m 1
     long: wide 2L
@@ -3091,6 +3241,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3114,7 +3266,7 @@ probe:
         \str
 list code
   (pre \ str<@char>)<char>
-== dereference_of_a_number_is_none 548 30
+== dereference_of_a_number_is_none 583 30
 Rec:
     int: m 1
     long: wide 2L
@@ -3132,6 +3284,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3155,7 +3309,7 @@ probe:
         \a
 list code
   (pre \ a<int>)<?>
-== path_member 549 36
+== path_member 584 36
 Rec:
     int: m 1
     long: wide 2L
@@ -3173,6 +3327,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3196,7 +3352,7 @@ probe:
         q\m
 list code
   (\ q<@Rec> m<int>)<int>
-== path_member_long 552 41
+== path_member_long 587 41
 Rec:
     int: m 1
     long: wide 2L
@@ -3214,6 +3370,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3237,7 +3395,7 @@ probe:
         q\wide
 list code
   (\ q<@Rec> wide<long>)<long>
-== path_address 550 39
+== path_address 585 39
 Rec:
     int: m 1
     long: wide 2L
@@ -3255,6 +3413,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3278,7 +3438,7 @@ probe:
         @q\m
 list code
   (\ @q<@@Rec> m<int>)<@int>
-== path_through_a_group 553 37
+== path_through_a_group 588 37
 Rec:
     int: m 1
     long: wide 2L
@@ -3296,6 +3456,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3319,7 +3481,7 @@ probe:
         inner\m
 list code
   (\ inner<?> m<int>)<int>
-== index_pointer 550 42
+== index_pointer 585 42
 Rec:
     int: m 1
     long: wide 2L
@@ -3337,6 +3499,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3362,7 +3526,7 @@ list code
   p[]<int>
 list square
   1<int>
-== index_array 552 44
+== index_array 587 44
 Rec:
     int: m 1
     long: wide 2L
@@ -3380,6 +3544,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3405,7 +3571,7 @@ list code
   arr[]<int>
 list square
   a<int>
-== index_pointer_pointer 551 44
+== index_pointer_pointer 586 44
 Rec:
     int: m 1
     long: wide 2L
@@ -3423,6 +3589,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3448,7 +3616,7 @@ list code
   pp[]<@int>
 list square
   0<int>
-== index_char 552 45
+== index_char 587 45
 Rec:
     int: m 1
     long: wide 2L
@@ -3466,6 +3634,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3491,7 +3661,7 @@ list code
   str[]<char>
 list square
   b<int>
-== assign_int 552 36
+== assign_int 587 36
 Rec:
     int: m 1
     long: wide 2L
@@ -3509,6 +3679,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3532,7 +3704,7 @@ probe:
         a := b
 list code
   (:= a<int> b<int>)<int>
-== assign_sum 556 54
+== assign_sum 591 54
 Rec:
     int: m 1
     long: wide 2L
@@ -3550,6 +3722,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3573,7 +3747,7 @@ probe:
         a := b + u
 list code
   (:= a<int> (+ b<int> u<uint>)<uint>)<int>
-== assign_add_double 552 42
+== assign_add_double 587 42
 Rec:
     int: m 1
     long: wide 2L
@@ -3591,6 +3765,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3614,7 +3790,7 @@ probe:
         r += a
 list code
   (+= r<double> a<int>)<double>
-== assign_pointer 552 38
+== assign_pointer 587 38
 Rec:
     int: m 1
     long: wide 2L
@@ -3632,6 +3808,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3655,7 +3833,7 @@ probe:
         p := 0
 list code
   (:= p<@int> 0<int>)<@int>
-== increment_before 550 33
+== increment_before 585 33
 Rec:
     int: m 1
     long: wide 2L
@@ -3673,6 +3851,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3696,7 +3876,7 @@ probe:
         ++ a
 list code
   (pre ++ a<int>)<int>
-== increment_after 550 34
+== increment_after 585 34
 Rec:
     int: m 1
     long: wide 2L
@@ -3714,6 +3894,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3737,7 +3919,7 @@ probe:
         a ++
 list code
   (post ++ a<int>)<int>
-== conditional_same 555 42
+== conditional_same 590 42
 Rec:
     int: m 1
     long: wide 2L
@@ -3755,6 +3937,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3778,7 +3962,7 @@ probe:
         a ? b : 1
 list code
   (? a<int> b<int> 1<int>)<int>
-== conditional_converted 555 48
+== conditional_converted 590 48
 Rec:
     int: m 1
     long: wide 2L
@@ -3796,6 +3980,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3819,7 +4005,7 @@ probe:
         a ? b : r
 list code
   (? a<int> b<int> r<double>)<double>
-== conditional_pointers 555 45
+== conditional_pointers 590 45
 Rec:
     int: m 1
     long: wide 2L
@@ -3837,6 +4023,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3860,7 +4048,7 @@ probe:
         a ? p : p
 list code
   (? a<int> p<@int> p<@int>)<@int>
-== conditional_pointer_or_number_is_none 555 41
+== conditional_pointer_or_number_is_none 590 41
 Rec:
     int: m 1
     long: wide 2L
@@ -3878,6 +4066,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3901,7 +4091,7 @@ probe:
         a ? p : 0
 list code
   (? a<int> p<@int> 0<int>)<?>
-== group_wrapped 553 64
+== group_wrapped 588 64
 Rec:
     int: m 1
     long: wide 2L
@@ -3919,6 +4109,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3944,7 +4136,7 @@ list code
   (a + u)<uint>
 list group
   (+ a<int> u<uint>)<uint>
-== group_as_argument 557 79
+== group_as_argument 592 79
 Rec:
     int: m 1
     long: wide 2L
@@ -3962,6 +4154,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -3987,7 +4181,7 @@ list code
   (* (a + b)<int> u<uint>)<uint>
 list group
   (+ a<int> b<int>)<int>
-== cast_system 561 103
+== cast_system 596 103
 Rec:
     int: m 1
     long: wide 2L
@@ -4005,6 +4199,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4033,7 +4229,7 @@ list frame cast
   a<int>
 list group
   uchar<TYPE uchar>
-== cast_pointer 561 104
+== cast_pointer 596 104
 Rec:
     int: m 1
     long: wide 2L
@@ -4051,6 +4247,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4079,7 +4277,7 @@ list frame cast
   p<@int>
 list group
   @char<TYPE @char>
-== cast_structure 562 102
+== cast_structure 597 102
 Rec:
     int: m 1
     long: wide 2L
@@ -4097,6 +4295,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4125,7 +4325,7 @@ list frame cast
   str<@char>
 list group
   @Rec<TYPE @Rec>
-== cast_of_a_sign 561 111
+== cast_of_a_sign 596 111
 Rec:
     int: m 1
     long: wide 2L
@@ -4143,6 +4343,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4171,7 +4373,7 @@ list frame cast
   (pre - a<int>)<int>
 list group
   uint<TYPE uint>
-== cast_literal 562 108
+== cast_literal 597 108
 Rec:
     int: m 1
     long: wide 2L
@@ -4189,6 +4391,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4217,7 +4421,7 @@ list frame cast
   1<int>
 list group
   double<TYPE double>
-== sizeof_type 557 62
+== sizeof_type 592 62
 Rec:
     int: m 1
     long: wide 2L
@@ -4235,6 +4439,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4260,7 +4466,7 @@ list code
   sizeof:<size_t>
 list frame sizeof
   int<TYPE int>
-== sizeof_value 555 55
+== sizeof_value 590 55
 Rec:
     int: m 1
     long: wide 2L
@@ -4278,6 +4484,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4303,7 +4511,7 @@ list code
   sizeof:<size_t>
 list frame sizeof
   a<int>
-== length_array 557 60
+== length_array 592 60
 Rec:
     int: m 1
     long: wide 2L
@@ -4321,6 +4529,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4346,7 +4556,7 @@ list code
   length:<size_t>
 list frame length
   arr<[4]int>
-== call_returns_int 557 79
+== call_returns_int 592 79
 Rec:
     int: m 1
     long: wide 2L
@@ -4364,6 +4574,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4390,7 +4602,7 @@ list code
 list frame go
   a<int> => s
   b<int> => t
-== call_returns_double 554 56
+== call_returns_double 589 56
 Rec:
     int: m 1
     long: wide 2L
@@ -4408,6 +4620,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4432,7 +4646,7 @@ probe:
 list code
   (\ pure<?> h:<double>)<double>
 list frame h
-== call_returns_nothing_told 555 60
+== call_returns_nothing_told 590 60
 Rec:
     int: m 1
     long: wide 2L
@@ -4450,6 +4664,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4475,7 +4691,7 @@ list code
   (\ util<?> g:<?>)<?>
 list frame g
   a<int> => s
-== declaration_with_expression 558 69
+== declaration_with_expression 593 69
 Rec:
     int: m 1
     long: wide 2L
@@ -4493,6 +4709,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4519,7 +4737,7 @@ list code
 list frame int
   z<?>
   (+ a<int> b<int>)<int>
-== refuse_type_as_actual 559 21
+== refuse_type_as_actual 594 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4537,6 +4755,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4558,8 +4778,8 @@ probe:
     return: int
     run:
         two\go(int b)
-refused E15 1 20 2 0
-== refuse_type_as_second_actual 559 21
+refused E15 1 22 2 0
+== refuse_type_as_second_actual 594 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4577,6 +4797,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4598,8 +4820,8 @@ probe:
     return: int
     run:
         two\go(a int)
-refused E15 1 20 2 1
-== refuse_type_as_initializer 556 21
+refused E15 1 22 2 1
+== refuse_type_as_initializer 591 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4617,6 +4839,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4638,8 +4862,8 @@ probe:
     return: int
     run:
         int: z int
-refused E15 1 20 0 1
-== refuse_type_as_cast_value 561 21
+refused E15 1 22 0 1
+== refuse_type_as_cast_value 596 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4657,6 +4881,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4678,8 +4904,8 @@ probe:
     return: int
     run:
         cast: (int) int
-refused E15 1 20 0 1
-== refuse_type_as_length 557 21
+refused E15 1 22 0 1
+== refuse_type_as_length 592 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4697,6 +4923,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4718,8 +4946,8 @@ probe:
     return: int
     run:
         length(int)
-refused E15 1 20 0 0
-== refuse_type_as_return 557 21
+refused E15 1 22 0 0
+== refuse_type_as_return 592 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4737,6 +4965,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4758,8 +4988,8 @@ probe:
     return: int
     run:
         return: int
-refused E15 1 20 0 0
-== refuse_type_as_index 552 21
+refused E15 1 22 0 0
+== refuse_type_as_index 587 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4777,6 +5007,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4798,8 +5030,8 @@ probe:
     return: int
     run:
         p[int]
-refused E15 1 20 0 0
-== refuse_pointer_type_as_actual 561 21
+refused E15 1 22 0 0
+== refuse_pointer_type_as_actual 596 21
 Rec:
     int: m 1
     long: wide 2L
@@ -4817,6 +5049,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4838,8 +5072,8 @@ probe:
     return: int
     run:
         two\go(@char b)
-refused E15 1 20 2 0
-== structure_address_is_a_value_as_actual 560 80
+refused E15 1 22 2 0
+== structure_address_is_a_value_as_actual 595 80
 Rec:
     int: m 1
     long: wide 2L
@@ -4857,6 +5091,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4883,7 +5119,7 @@ list code
 list frame go
   @Rec<?> => s
   b<int> => t
-== take_declared_unsigned_into_int 554 54
+== alignof_system_type 597 83
 Rec:
     int: m 1
     long: wide 2L
@@ -4901,6 +5137,143 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        sys\alignof(int)
+list code
+  (\ sys<?> alignof:<size_t>)<size_t>
+list frame alignof
+  int<TYPE int>
+== alignof_structure 597 83
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        sys\alignof(Rec)
+list code
+  (\ sys<?> alignof:<size_t>)<size_t>
+list frame alignof
+  Rec<TYPE Rec>
+== zero_structure 596 83
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        sys\c\zero(Rec)
+list code
+  (\ (\ sys<?> c<?>)<?> zero:<Rec>)<Rec>
+list frame zero
+  Rec<TYPE Rec>
+== take_declared_unsigned_into_int 589 54
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4927,7 +5300,7 @@ list code
 list frame int
   z<?>
   u<uint>
-== take_declared_double_into_int 554 56
+== take_declared_double_into_int 589 56
 Rec:
     int: m 1
     long: wide 2L
@@ -4945,6 +5318,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -4971,7 +5346,7 @@ list code
 list frame int
   z<?>
   r<double>
-== take_declared_pointer_into_bare 552 48
+== take_declared_pointer_into_bare 587 48
 Rec:
     int: m 1
     long: wide 2L
@@ -4989,6 +5364,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5015,7 +5392,7 @@ list code
 list frame @
   z<?>
   p<@int>
-== take_declared_number_into_pointer 555 56
+== take_declared_number_into_pointer 590 56
 Rec:
     int: m 1
     long: wide 2L
@@ -5033,6 +5410,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5059,7 +5438,7 @@ list code
 list frame @int
   z<?>
   a<int>
-== refuse_declared_int_into_uchar 556 21
+== refuse_declared_int_into_uchar 591 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5077,6 +5456,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5098,8 +5479,8 @@ probe:
     return: int
     run:
         uchar: z a
-refused E16 1 20 0 1
-== refuse_declared_pointer_into_int 554 21
+refused E16 1 22 0 1
+== refuse_declared_pointer_into_int 589 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5117,6 +5498,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5138,8 +5521,8 @@ probe:
     return: int
     run:
         int: z p
-refused E16 1 20 0 1
-== refuse_declared_other_pointer 556 21
+refused E16 1 22 0 1
+== refuse_declared_other_pointer 591 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5157,6 +5540,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5178,8 +5563,8 @@ probe:
     return: int
     run:
         @char: z p
-refused E16 1 20 0 1
-== refuse_declared_range 560 21
+refused E16 1 22 0 1
+== refuse_declared_range 595 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5197,6 +5582,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5218,8 +5605,8 @@ probe:
     return: int
     run:
         uint8_t: z 300
-refused E16 1 20 0 1
-== refuse_declared_inexact 556 21
+refused E16 1 22 0 1
+== refuse_declared_inexact 591 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5237,6 +5624,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5258,8 +5647,8 @@ probe:
     return: int
     run:
         int: z 5.5
-refused E16 1 20 0 1
-== refuse_declared_negative_address 556 21
+refused E16 1 22 0 1
+== refuse_declared_negative_address 591 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5277,6 +5666,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5298,8 +5689,8 @@ probe:
     return: int
     run:
         @int: z -1
-refused E16 1 20 0 1
-== take_assigned_unsigned 552 37
+refused E16 1 22 0 1
+== take_assigned_unsigned 587 37
 Rec:
     int: m 1
     long: wide 2L
@@ -5317,6 +5708,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5340,7 +5733,7 @@ probe:
         a := u
 list code
   (:= a<int> u<uint>)<int>
-== take_assigned_double 552 39
+== take_assigned_double 587 39
 Rec:
     int: m 1
     long: wide 2L
@@ -5358,6 +5751,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5381,7 +5776,7 @@ probe:
         a := r
 list code
   (:= a<int> r<double>)<int>
-== take_assigned_address 552 38
+== take_assigned_address 587 38
 Rec:
     int: m 1
     long: wide 2L
@@ -5399,6 +5794,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5422,7 +5819,7 @@ probe:
         p := a
 list code
   (:= p<@int> a<int>)<@int>
-== take_assigned_zero_address 552 38
+== take_assigned_zero_address 587 38
 Rec:
     int: m 1
     long: wide 2L
@@ -5440,6 +5837,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5463,7 +5862,7 @@ probe:
         p := 0
 list code
   (:= p<@int> 0<int>)<@int>
-== take_assigned_in_range 553 43
+== take_assigned_in_range 588 43
 Rec:
     int: m 1
     long: wide 2L
@@ -5481,6 +5880,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5504,7 +5905,7 @@ probe:
         h := 70
 list code
   (:= h<ushort> 70<int>)<ushort>
-== take_assigned_string 558 49
+== take_assigned_string 593 49
 Rec:
     int: m 1
     long: wide 2L
@@ -5522,6 +5923,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5545,7 +5948,7 @@ probe:
         str := "abc"
 list code
   (:= str<@char> "abc"<[]char>)<@char>
-== refuse_assigned_int_into_uchar 552 19
+== refuse_assigned_int_into_uchar 587 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5563,6 +5966,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5584,8 +5989,8 @@ probe:
     return: int
     run:
         k := a
-refused E16 1 20 2
-== refuse_assigned_pointer_into_int 552 19
+refused E16 1 22 2
+== refuse_assigned_pointer_into_int 587 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5603,6 +6008,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5624,8 +6031,8 @@ probe:
     return: int
     run:
         a := p
-refused E16 1 20 2
-== refuse_assigned_other_pointer 554 19
+refused E16 1 22 2
+== refuse_assigned_other_pointer 589 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5643,6 +6050,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5664,8 +6073,8 @@ probe:
     return: int
     run:
         p := str
-refused E16 1 20 2
-== refuse_assigned_negative_address 553 19
+refused E16 1 22 2
+== refuse_assigned_negative_address 588 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5683,6 +6092,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5704,8 +6115,8 @@ probe:
     return: int
     run:
         p := -1
-refused E16 1 20 2
-== refuse_assigned_inexact 554 19
+refused E16 1 22 2
+== refuse_assigned_inexact 589 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5723,6 +6134,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5744,8 +6157,8 @@ probe:
     return: int
     run:
         a := 5.5
-refused E16 1 20 2
-== refuse_assigned_range 556 19
+refused E16 1 22 2
+== refuse_assigned_range 591 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5763,6 +6176,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5784,8 +6199,8 @@ probe:
     return: int
     run:
         h := 70000
-refused E16 1 20 2
-== refuse_assigned_string_into_int 556 19
+refused E16 1 22 2
+== refuse_assigned_string_into_int 591 19
 Rec:
     int: m 1
     long: wide 2L
@@ -5803,6 +6218,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5824,8 +6241,8 @@ probe:
     return: int
     run:
         a := "abc"
-refused E16 1 20 2
-== take_actual_double 557 82
+refused E16 1 22 2
+== take_actual_double 592 82
 Rec:
     int: m 1
     long: wide 2L
@@ -5843,6 +6260,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5869,7 +6288,7 @@ list code
 list frame go
   r<double> => s
   b<int> => t
-== refuse_actual_pointer 557 21
+== refuse_actual_pointer 592 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5887,6 +6306,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5908,8 +6329,8 @@ probe:
     return: int
     run:
         two\go(p b)
-refused E16 1 20 2 0
-== refuse_actual_inexact 559 21
+refused E16 1 22 2 0
+== refuse_actual_inexact 594 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5927,6 +6348,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5948,8 +6371,8 @@ probe:
     return: int
     run:
         two\go(a 5.5)
-refused E16 1 20 2 1
-== refuse_returned_pointer 555 21
+refused E16 1 22 2 1
+== refuse_returned_pointer 590 21
 Rec:
     int: m 1
     long: wide 2L
@@ -5967,6 +6390,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -5988,8 +6413,8 @@ probe:
     return: int
     run:
         return: p
-refused E16 1 20 0 0
-== take_declared_string_into_bare_pointer 556 54
+refused E16 1 22 0 0
+== take_declared_string_into_bare_pointer 591 54
 Rec:
     int: m 1
     long: wide 2L
@@ -6007,6 +6432,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -6033,7 +6460,7 @@ list code
 list frame @
   z<?>
   "abc"<[]char>
-== refuse_declared_string_into_other_pointer 560 21
+== refuse_declared_string_into_other_pointer 595 21
 Rec:
     int: m 1
     long: wide 2L
@@ -6051,6 +6478,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -6072,8 +6501,8 @@ probe:
     return: int
     run:
         @byte: z "abc"
-refused E16 1 20 0 1
-== refuse_actual_string_into_int 561 21
+refused E16 1 22 0 1
+== refuse_actual_string_into_int 596 21
 Rec:
     int: m 1
     long: wide 2L
@@ -6091,6 +6520,8 @@ probe:
     @int: p
     @@int: pp
     @char: str
+    uint32_t: x32 5U
+    @uint: pu
     [4]int: arr
     @Rec: q
     inner:
@@ -6112,4 +6543,350 @@ probe:
     return: int
     run:
         two\go("abc" b)
-refused E16 1 20 2 0
+refused E16 1 22 2 0
+== take_same_fields_assigned 589 49
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        x32 := u
+list code
+  (:= x32<uint32_t> u<uint>)<uint32_t>
+== take_same_fields_declared 594 69
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        uint32_t: z u
+list code
+  uint32_t:<uint32_t>
+list frame uint32_t
+  z<?>
+  u<uint>
+== take_same_fields_pointer 596 74
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @uint32_t: z pu
+list code
+  @uint32_t:<@uint32_t>
+list frame @uint32_t
+  z<?>
+  pu<@uint>
+== take_table_pair_of_another_width 589 49
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        n := x32
+list code
+  (:= n<size_t> x32<uint32_t>)<size_t>
+== refuse_other_width_assigned 587 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        n := u
+refused E16 1 22 2
+== refuse_other_width_declared 592 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        size_t: z u
+refused E16 1 22 0 1
+== refuse_other_width_pointer 594 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @size_t: z pu
+refused E16 1 22 0 1
+== refuse_character_is_no_integer 588 19
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        ch := k
+refused E16 1 22 2

@@ -228,13 +228,11 @@ ParserRandomCheck:
                 size_t: width 0U
                 size_t: fields 0U
                 if: kind = 14U
-                    blocktext\run()
-                    after_block := 1U
-                    width := text_used - start
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
-                    dump_slice\add(start, width)
+                    blocktext\run()
                     dump_str\add("\"\n")
+                    after_block := 1U
                     return
                 if: kind < 4U
                     word\run(0U)
@@ -247,9 +245,12 @@ ParserRandomCheck:
                 if: kind = 4U
                     size_t: shape pick\value(3U)
                     if: shape = 0U
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"")
                         multiline\run()
-                    if: shape != 0U
-                        quoted\run()
+                        dump_str\add("\"\n")
+                        return
+                    quoted\run()
                     width := text_used - start
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
@@ -408,10 +409,30 @@ ParserRandomCheck:
                     index := index + 1U
                 text_str\add("\"")
         ---
+        canon:
+            size_t: code
+            @char: bytes
+            size_t: count
+            add:
+                # the string form of the dump (graph_dump.lm2, quoted): NUL, LF, CR and TAB are escaped, the mark " and the backslash too
+                if: code = 0U
+                    dump_str\add("\\0")
+                if: code = 10U
+                    dump_str\add("\\n")
+                if: code = 13U
+                    dump_str\add("\\r")
+                if: code = 9U
+                    dump_str\add("\\t")
+                if: code = 34U || code = 92U
+                    dump_str\add("\\")
+                    dump_put\add(bytes, count)
+                if: code != 0U && code != 9U && code != 10U && code != 13U && code != 34U && code != 92U
+                    dump_put\add(bytes, count)
+        ---
         multiline:
             run:
-                # 1.4.2: a run of N quotes opens and closes the text; an interior run of M > N quotes loses one quote
-                # in the value, a run of N would close the text and is not written; the text starts and ends with other characters
+                # 1.4.2: the value is the text between the opening and the closing run; an interior run of M > N marks
+                # loses one mark (M = N would close the text, it is not written); the dump prints the value in its string form
                 size_t: which pick\value(2U)
                 size_t: marks 3U + pick\value(3U)
                 size_t: mark 34U
@@ -430,7 +451,9 @@ ParserRandomCheck:
                         size_t: code codepoint\draw(0U, 1U)
                         while: code = mark
                             code := codepoint\draw(0U, 1U)
+                        size_t: at_c text_used
                         utf8\put(code)
+                        canon\add(code, text + at_c, text_used - at_c)
                         k := k + 1U
                     if: piece + 1U < pieces
                         size_t: run_marks 0U
@@ -441,9 +464,17 @@ ParserRandomCheck:
                             run_marks := marks + 2U
                         if: choice > 1U
                             run_marks := 1U + pick\value(marks - 1U)
+                        size_t: value_marks run_marks
+                        if: run_marks > marks
+                            value_marks := run_marks - 1U
+                        size_t: first_mark text_used
                         at := 0U
                         while: at < run_marks
                             utf8\put(mark)
+                            at := at + 1U
+                        at := 0U
+                        while: at < value_marks
+                            canon\add(mark, text + first_mark, 1U)
                             at := at + 1U
                     piece := piece + 1U
                 at := 0U
@@ -453,7 +484,8 @@ ParserRandomCheck:
         ---
         blocktext:
             run:
-                # 1.4.3: two pure lines of N '=' enclose the raw text; a line of M > N signs is content and loses one in the value
+                # 1.4.3: two pure lines of N '=' enclose the raw lines; the fences are not in the value, nor the line end before
+                # the closing fence; the value is the lines joined by LF; a line of M > N signs loses one sign in the value
                 size_t: fence_marks 3U + pick\value(3U)
                 size_t: at 0U
                 while: at < fence_marks
@@ -470,16 +502,33 @@ ParserRandomCheck:
                         while: at < signs
                             utf8\put(61U)
                             at := at + 1U
+                        at := 0U
+                        while: at + 1U < signs
+                            dump_str\add("=")
+                            at := at + 1U
                     if: shape != 0U
                         if: pick\value(2U) = 0U
                             text_str\add("  ")
-                        word\run(0U)
+                            dump_str\add("  ")
+                        size_t: chars 1U + pick\value(6U)
+                        size_t: k 0U
+                        while: k < chars
+                            size_t: code 32U + pick\value(94U)
+                            if: code = 61U
+                                code := 62U
+                            size_t: at_c text_used
+                            utf8\put(code)
+                            canon\add(code, text + at_c, text_used - at_c)
+                            k := k + 1U
                     text_str\add("\n")
+                    if: line + 1U < lines
+                        dump_str\add("\\n")
                     line := line + 1U
                 at := 0U
                 while: at < fence_marks
                     utf8\put(61U)
                     at := at + 1U
+        ---
         ---
         # a scalar value: printable ASCII or a scalar above 127, never a surrogate; for a word (quoted = 0) also not a
         # forbidden byte, and for the first byte of a word not a digit and not a dot

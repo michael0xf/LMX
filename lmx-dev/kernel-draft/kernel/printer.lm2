@@ -571,7 +571,9 @@ Printer:
                 Printer\state_number_base\radix(state number 16ULL)
             else:
                 if: family = Types\arena_to_ref_lmx\octal(arena)
-                    Printer\state_word\write(state "0")
+                    # the prefix 0 and the significant octal digits, of which zero has none
+                    if: number != 0ULL
+                        Printer\state_word\write(state "0")
                     Printer\state_number_base\radix(state number 8ULL)
                 else:
                     Printer\state_number\decimal(state number)

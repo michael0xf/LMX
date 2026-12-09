@@ -552,7 +552,9 @@ GraphDump:
                     value_radix\digits(value 16)
                 else:
                     if: family = Types\arena_to_ref_lmx\octal(arena)
-                        word\add("0")
+                        # the prefix 0 and the significant octal digits, of which zero has none
+                        if: value != 0ULL
+                            word\add("0")
                         value_radix\digits(value 8)
                     else:
                         decimal\add(value)

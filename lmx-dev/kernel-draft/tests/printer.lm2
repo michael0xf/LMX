@@ -77,6 +77,10 @@ PrinterCheck:
                 if: Records\value\type_of((cast: (@byte) places[i])) != Types\arena_to_ref_lmx\literal_spelling(arena) || Names\arena_slot\lookup(arena @places[i]) != 0
                     return: 27
                 i := i + 1U
+            # a zero written in the octal form, as 0 is, prints as the single digit 0
+            @lmx: zeros sys\toLmx(sys\fromLmx(PrinterCheck\arena_text\made(arena "f(0 00 010 0u 0x0)\n")))
+            if: zeros = 0 || length(zeros) != 17U || Memory\left_right_count\compare(zeros\storage "f: 0 0 010 0U 0x0" 17U) != 0
+                return: 30
             # rows, [...] or groups as those a ; parts, agree with the axes as the translator requires: the first five are
             # records, the last four are trees (rows of unequal length, rows among elements, rows against an extent, and
             # a count no extent divides)

@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The strict subparser of the graph (design/stage-3-translator/G-SUBPARSER.md): each case of grammar-reference.txt
 # (lmx-dev/redesign/sonnet/grammar/grammar_samples.py) is a group whose method run is read with the group as its DATA,
 # and the markup written as the case holds it: a line per node, its parts two spaces deeper, after a leaf the text of its
-# item, and after a call, a member or a branch the name of its Frame.
+# item, and after a call, a declaration, a member or a branch the head of its Frame.
 GrammarCheck:
     return: int
     run:
@@ -158,9 +158,16 @@ GrammarCheck:
             @@: first (cast: (@@) \(cast: (@@) slots[0]))
             size_t: count \(cast: (@size_t) slots[1])
             @lmx: text 0
-            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0 || Printer\arena_name_word\equals(arena role "call") != 0
-                if: count = 1U
-                    text := Names\arena_slot\lookup(arena first)
+            int: framed 0
+            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0 || Printer\arena_name_word\equals(arena role "call") != 0 || Printer\arena_name_word\equals(arena role "declaration") != 0
+                framed := count = 1U && Records\value\type_of((cast: (@byte) first[0])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena first) != 0
+            if: framed != 0
+                # the head of a Frame as toLmx writes it, its body left out
+                @lmx: frame Graph\arena_parent_count\create(arena 0 1U)
+                @@: held (cast: (@@) frame\storage)
+                held[0] := (cast: (@) Graph\arena_parent_count\create(arena 0 0U))
+                Names\arena_slot_record\bind(arena @held[0] Names\arena_slot\lookup(arena first))
+                text := Printer\arena_structure\text(arena frame)
             else:
                 if: length(entry) = 2U && count != 0U
                     @lmx: item Graph\arena_parent_count\create(arena 0 count)

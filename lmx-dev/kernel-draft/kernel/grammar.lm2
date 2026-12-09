@@ -4,8 +4,9 @@ include: "<stddef.h>"
 # the clean graph of a method's DATA and CODE by the language grammar and gives every item of them a role, and every
 # occurrence in its expressions, as a Structure of its arena named by the role word: [the address of the first slot of
 # the node, the count of its slots, the roles of its parts...]. The occurrences of an expression are left in a stream:
-# which of them an operator binds is for the grouper, once the names are resolved. It resolves no name and executes
-# nothing; the walk keeps its own stack.
+# which of them an operator binds, and which a condition and a block are, is for the grouper, once the names are
+# resolved. A keyword has its role wherever it stands, with the stream of its body for parts. It resolves no name and
+# executes nothing; the walk keeps its own stack.
 Grammar:
     kind:
         int: code 0
@@ -137,10 +138,7 @@ Grammar:
                 named\leaf("declaration")
                 return
             if: kind = Printer\field\frame
-                if: data != 0
-                    data_frame()
-                else:
-                    code_frame()
+                Grammar\walk_parent_at_list_index_data\frame(walk parent at list from data)
                 return
             if: kind = Printer\field\group
                 @lmx: group (cast: (@lmx) \place)
@@ -150,84 +148,12 @@ Grammar:
                 named\leaf("value")
                 return
             if: kind = Printer\field\atom
-                @lmx: word Names\arena_slot\lookup(arena place)
-                if: Printer\arena_name_word\equals(arena word "return") != 0
-                    named\leaf("return")
-                    return
-                if: Printer\arena_name_word\equals(arena word "break") != 0
-                    named\leaf("break")
-                    return
-                if: Printer\arena_name_word\equals(arena word "continue") != 0
-                    named\leaf("continue")
-                    return
-                if: Printer\arena_name_word\equals(arena word "end") != 0
-                    named\leaf("end")
+                @char: word Grammar\arena_name_to_char\keyword(arena Names\arena_slot\lookup(arena place))
+                if: word != 0
+                    named\leaf(word)
                     return
                 ---
             named\occurrences("expression")
-        data_frame:
-            @KernelArena: arena walk\arena
-            @lmx: head Names\arena_slot\lookup(arena (cast: (@@) list\storage) + from)
-            if: Printer\arena_name_word\equals(arena head "return") != 0
-                named\leaf("result")
-                return
-            if: Printer\arena_name_word\equals(arena head "os") != 0
-                platform()
-                return
-            if: Grammar\arena_name\declares(arena head) != 0
-                named\leaf("declaration")
-                return
-            named\leaf("member")
-        code_frame:
-            @KernelArena: arena walk\arena
-            @@: place (cast: (@@) list\storage) + from
-            @lmx: head Names\arena_slot\lookup(arena place)
-            @lmx: body (cast: (@lmx) \place)
-            if: Printer\arena_name_word\equals(arena head "if") != 0
-                named\conditional("if")
-                return
-            if: Printer\arena_name_word\equals(arena head "while") != 0
-                named\conditional("while")
-                return
-            if: Printer\arena_name_word\equals(arena head "else") != 0
-                @lmx: otherwise named_parts\made("else" 1U)
-                if: otherwise != 0
-                    Grammar\walk_parent_at_role_list_from_past_data\block(walk otherwise 0U "block" body 0U length(body) Grammar\kind\code)
-                return
-            if: Printer\arena_name_word\equals(arena head "until") != 0
-                named_part\whole("until" "condition")
-                return
-            if: Printer\arena_name_word\equals(arena head "return") != 0
-                named_part\whole("return" "expression")
-                return
-            if: Printer\arena_name_word\equals(arena head "end") != 0
-                named\leaf("end")
-                return
-            if: Printer\arena_name_word\equals(arena head "os") != 0
-                platform()
-                return
-            if: Grammar\arena_name\declares(arena head) != 0
-                named\leaf("declaration")
-                return
-            named\call()
-        # os: a branch for each target, its body in the place of the os Frame
-        platform:
-            @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
-            @@: slots (cast: (@@) body\storage)
-            size_t: parts Grammar\arena_list_from_past_to_size_t\items(walk\arena body 0U length(body))
-            @lmx: os named_parts\made("os" parts)
-            size_t: branch 0U
-            size_t: i 0U
-            while: os != 0 && i < length(body) && branch < parts
-                if: Grammar\arena_place\skipped(walk\arena slots + i) = 0
-                    @lmx: one Grammar\walk_parent_at_role_first_count_parts\put(walk os branch "branch" slots + i 1U 1U)
-                    if: one != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(walk\arena)
-                        @lmx: chosen (cast: (@lmx) slots[i])
-                        Grammar\walk_parent_at_role_list_from_past_data\block(walk one 0U "block" chosen 0U length(chosen) data)
-                    ---
-                    branch := branch + 1U
-                i := i + 1U
-            ---
         named:
             @char: role
             leaf:
@@ -235,55 +161,6 @@ Grammar:
             # the item with the occurrences of its fields as parts
             occurrences:
                 Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role (cast: (@@) list\storage) + from past - from list from past)
-            # a call: the occurrences of the body of its Frame are its parts
-            call:
-                @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
-                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at "call" (cast: (@@) list\storage) + from 1U body 0U length(body))
-            # if and while: the condition, an expression chain from the first field, then the block of what follows it
-            conditional:
-                @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
-                @@: slots (cast: (@@) body\storage)
-                size_t: end Grammar\arena_list_from_past_to_size_t\condition(walk\arena body 0U length(body))
-                size_t: first Grammar\arena_list_from_past_to_size_t\start(walk\arena body end length(body))
-                size_t: stop Grammar\arena_list_from_past_to_size_t\stop(walk\arena body first length(body))
-                size_t: parts 1U
-                if: first < stop
-                    parts := 2U
-                @lmx: made named_parts\made(role parts)
-                if: made = 0
-                    return
-                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 0U "condition" slots end body 0U end)
-                if: parts = 1U
-                    return
-                # the deeper lines of the Frame are one group, whose fields are the block
-                @lmx: block body
-                if: stop - first = 1U && Printer\arena_place\field(walk\arena slots + first) = Printer\field\group
-                    block := (cast: (@lmx) slots[first])
-                    first := 0U
-                    stop := length(block)
-                Grammar\walk_parent_at_role_list_from_past_data\block(walk made 1U "block" block first stop Grammar\kind\code)
-        named_parts:
-            @char: role
-            size_t: parts
-            return: @lmx
-            # a Frame's role with room for parts
-            made:
-                return: Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role (cast: (@@) list\storage) + from 1U parts)
-        named_part:
-            @char: role
-            @char: part
-            # a Frame whose whole body is its one part, none where it holds no item
-            whole:
-                @lmx: body (cast: (@lmx) (cast: (@@) list\storage)[from])
-                size_t: first Grammar\arena_list_from_past_to_size_t\start(walk\arena body 0U length(body))
-                size_t: stop Grammar\arena_list_from_past_to_size_t\stop(walk\arena body first length(body))
-                size_t: parts 0U
-                if: first < stop
-                    parts := 1U
-                @lmx: made named_parts\made(role parts)
-                if: made != 0 && parts != 0U
-                    Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 0U part (cast: (@@) body\storage) + first stop - first body first stop)
-                ---
         body_first_stop:
             @lmx: body
             size_t: first
@@ -305,6 +182,88 @@ Grammar:
                     named\leaf(chosen)
                 else:
                     Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at chosen (cast: (@@) list\storage) + from past - from body first stop)
+    ---
+    walk_parent_at_list_index_data:
+        @GrammarWalk: walk
+        @lmx: parent
+        size_t: at
+        @lmx: list
+        size_t: index
+        int: data
+        # a Frame as a node: a result, a member, an os, a declaration, or else the role of its keyword or a call, with the
+        # occurrences of its body as parts
+        frame:
+            @KernelArena: arena walk\arena
+            @@: place (cast: (@@) list\storage) + index
+            @lmx: head Names\arena_slot\lookup(arena place)
+            if: data != 0 && Printer\arena_name_word\equals(arena head "return") != 0
+                Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "result" place 1U 0U)
+                return
+            if: Printer\arena_name_word\equals(arena head "os") != 0
+                platform()
+                return
+            if: Grammar\arena_name\declares(arena head) != 0
+                declaration()
+                return
+            if: data != 0
+                Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "member" place 1U 0U)
+                return
+            @char: word Grammar\arena_name_to_char\keyword(arena head)
+            if: word = 0
+                word := "call"
+            named\stream(word)
+        # a declaration Frame: a modifier holds declarations, a TYPE its declared name and the value written after it
+        declaration:
+            @KernelArena: arena walk\arena
+            @@: place (cast: (@@) list\storage) + index
+            @lmx: body (cast: (@lmx) \place)
+            @@: slots (cast: (@@) body\storage)
+            if: Grammar\arena_name\modifier(arena Names\arena_slot\lookup(arena place)) != 0
+                size_t: items Grammar\arena_list_from_past_to_size_t\items(arena body 0U length(body))
+                @lmx: held Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "declaration" place 1U items)
+                if: held != 0 && items != 0U
+                    Grammar\walk_list_from_past_into_kind\push(walk body 0U length(body) held data)
+                return
+            size_t: name Grammar\arena_list_from_past_to_size_t\start(arena body 0U length(body))
+            size_t: first Grammar\arena_list_from_past_to_size_t\start(arena body name + 1U length(body))
+            size_t: stop Grammar\arena_list_from_past_to_size_t\stop(arena body first length(body))
+            size_t: parts 0U
+            if: name < length(body)
+                parts := 1U
+            if: first < stop
+                parts := 2U
+            @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "declaration" place 1U parts)
+            if: made = 0 || parts = 0U
+                return
+            Grammar\walk_parent_at_role_first_count_parts\put(walk made 0U "declared" slots + name 1U 0U)
+            if: parts = 2U
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 1U "value" slots + first stop - first body first stop)
+        # os: a branch for each target, its body in the place of the os Frame
+        platform:
+            @@: place (cast: (@@) list\storage) + index
+            @lmx: body (cast: (@lmx) \place)
+            @@: slots (cast: (@@) body\storage)
+            size_t: parts Grammar\arena_list_from_past_to_size_t\items(walk\arena body 0U length(body))
+            @lmx: os Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "os" place 1U parts)
+            size_t: branch 0U
+            size_t: i 0U
+            while: os != 0 && i < length(body) && branch < parts
+                if: Grammar\arena_place\skipped(walk\arena slots + i) = 0
+                    @lmx: one Grammar\walk_parent_at_role_first_count_parts\put(walk os branch "branch" slots + i 1U 1U)
+                    if: one != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(walk\arena)
+                        @lmx: chosen (cast: (@lmx) slots[i])
+                        Grammar\walk_parent_at_role_list_from_past_data\block(walk one 0U "block" chosen 0U length(chosen) data)
+                    ---
+                    branch := branch + 1U
+                i := i + 1U
+            ---
+        named:
+            @char: role
+            # a Frame whose parts are the occurrences of its body
+            stream:
+                @@: place (cast: (@@) list\storage) + index
+                @lmx: body (cast: (@lmx) \place)
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
     ---
     walk_parent_at_role_list_from_past_data:
         @GrammarWalk: walk
@@ -386,14 +345,17 @@ Grammar:
         size_t: at
         @lmx: list
         size_t: index
-        # the node of the field at index into part at of parent; a Frame or a group has the occurrences of its body as parts,
-        # a word written with a prefix the parts of its name
+        # the node of the field at index into part at of parent; a Frame is a keyword, a declaration or a call, a group has
+        # the occurrences of its fields as parts, a word written with a prefix the parts of its name
         single:
             @KernelArena: arena walk\arena
             @@: place (cast: (@@) list\storage) + index
-            @char: role Grammar\arena_list_at_past_to_char\role(arena list index index + 1U)
             int: kind Printer\arena_place\field(arena place)
-            if: kind = Printer\field\frame || kind = Printer\field\group
+            if: kind = Printer\field\frame
+                Grammar\walk_parent_at_list_index_data\frame(walk parent at list index Grammar\kind\code)
+                return
+            @char: role Grammar\arena_list_at_past_to_char\role(arena list index index + 1U)
+            if: kind = Printer\field\group
                 @lmx: body (cast: (@lmx) \place)
                 Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
                 return
@@ -487,28 +449,6 @@ Grammar:
                 made := made + 1U
                 i := Grammar\arena_list_at_past_to_size_t\span(arena list i past)
             return: made
-        # past the expression chain from the first field: operands joined by signs, with the prefixes, depths and free
-        # squares of their operands
-        condition:
-            @@: slots (cast: (@@) list\storage)
-            int: operand 1
-            size_t: end from
-            size_t: i from
-            while: i < past
-                int: kind Printer\arena_place\field(arena slots + i)
-                if: Grammar\arena_place\skipped(arena slots + i) != 0 || kind = Printer\field\depth
-                    i := i + 1U
-                    continue
-                if: Printer\arena_place\operator(arena slots + i) != 0
-                    operand := 1
-                else:
-                    if: operand = 0 && Admission\arena_value_name\square(arena, (cast: (@byte) slots[i]), Names\arena_slot\lookup(arena slots + i)) = 0
-                        break
-                    operand := 0
-                    ---
-                i := i + 1U
-                end := i
-            return: end
         # the first field that is not skipped, past where none is
         start:
             @@: slots (cast: (@@) list\storage)
@@ -600,6 +540,9 @@ Grammar:
             if: kind = Printer\field\atom
                 if: Printer\arena_place\operator(arena place) != 0
                     return: "operator"
+                @char: word Grammar\arena_name_to_char\keyword(arena Names\arena_slot\lookup(arena place))
+                if: word != 0
+                    return: word
                 return: "name"
             if: kind = Printer\field\depth
                 return: "depth"
@@ -664,10 +607,41 @@ Grammar:
         backslash:
             return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0
     ---
+    arena_name_to_char:
+        @KernelArena: arena
+        @lmx: name
+        return: @char
+        # the keyword of the language a name is, 0 where it is none
+        keyword:
+            if: Printer\arena_name_word\equals(arena name "if") != 0
+                return: "if"
+            if: Printer\arena_name_word\equals(arena name "else") != 0
+                return: "else"
+            if: Printer\arena_name_word\equals(arena name "while") != 0
+                return: "while"
+            if: Printer\arena_name_word\equals(arena name "until") != 0
+                return: "until"
+            if: Printer\arena_name_word\equals(arena name "return") != 0
+                return: "return"
+            if: Printer\arena_name_word\equals(arena name "end") != 0
+                return: "end"
+            if: Printer\arena_name_word\equals(arena name "break") != 0
+                return: "break"
+            if: Printer\arena_name_word\equals(arena name "continue") != 0
+                return: "continue"
+            return: 0
+    ---
     arena_name:
         @KernelArena: arena
         @lmx: name
         return: int
+        # a modifier, which holds declarations
+        modifier:
+            if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "dynamic") != 0
+                return: 1
+            if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
+                return: 1
+            return: Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0
         # a head that declares: a modifier, a system TYPE, or a TYPE written as a prefix, @ or [...] before its base
         declares:
             if: Printer\arena_name\composite(arena name) != 0
@@ -676,11 +650,7 @@ Grammar:
                 if: Builder\word\ats(first) != 0U
                     return: 1
                 return: Admission\arena_value_name\square(arena, (cast: (@byte) parts[0]), first)
-            if: Printer\arena_name_word\equals(arena name "const") != 0 || Printer\arena_name_word\equals(arena name "dynamic") != 0
-                return: 1
-            if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
-                return: 1
-            if: Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0
+            if: modifier() != 0
                 return: 1
             size_t: ats Builder\word\ats(name)
             if: ats != 0U && ats < length(name)

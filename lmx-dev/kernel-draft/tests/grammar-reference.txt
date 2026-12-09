@@ -1,4 +1,4 @@
-== declarations 202 297
+== declarations 202 389
 probe:
     int: x
     @char: name
@@ -15,18 +15,25 @@ data
   declaration int: x
   declaration @char: name
   declaration [4]int: table
-  declaration const: int: limit 10
+  declaration const:
+    declaration int: limit 10
   result return: int
-  member run
+  member run:
 code
   declaration int: y 5
-  declaration size_t: i y + 1
-  declaration @Model: m
-  declaration uninit: int: u
-  return
-    expression
+  declaration size_t:
+    declared i
+    value
       name y
-== control 232 529
+      operator +
+      literal 1
+  declaration @Model:
+    declared m
+  declaration uninit:
+    declaration int: u
+  return
+    name y
+== control 232 415
 probe:
     size_t: n
     return: int
@@ -43,38 +50,34 @@ probe:
 data
   declaration size_t: n
   result return: int
-  member run
+  member run:
 code
   declaration size_t: i 0U
   while
-    condition
-      name i
-      operator <
-      name n
-    block
+    name i
+    operator <
+    name n
+    group
       if
-        condition
-          name i
-          operator =
-          literal 3U
-        block
+        name i
+        operator =
+        literal 3U
+        group
           break
       else
-        block
-          expression
-            name i
-            operator :=
-            name i
-            operator +
-            literal 1U
+        name i
+        operator :=
+        name i
+        operator +
+        literal 1U
   until
-    condition
-      name i
-      operator =
-      name n
+    name i
+    operator =
+    name n
   return
-  end end: run
-== calls 118 321
+  end
+    name run
+== calls 118 303
 probe:
     return: int
     run:
@@ -85,31 +88,30 @@ probe:
         return: f(x) + 1
 data
   result return: int
-  member run
+  member run:
 code
-  call f
+  call f:
     literal 1
   call
     path
       name a
       name b
-      call c
+      call c:
         name x
   expression
     name x
     operator :=
-    call h
+    call h:
   expression
     path
       name p
       name q
   return
-    expression
-      call f
-        name x
-      operator +
-      literal 1
-== data 218 248
+    call f:
+      name x
+    operator +
+    literal 1
+== data 218 235
 probe:
     Pair :: (int int)
     os:
@@ -127,20 +129,19 @@ probe:
 data
   alias (Pair :: (int int))
   os
-    branch win
+    branch win:
       block
         declaration int: h 1
-    branch default
+    branch default:
       block
         declaration int: h 2
-  member inner
+  member inner:
   result return: int
-  member run
+  member run:
 code
   return
-    expression
-      literal 0
-== one_line 97 98
+    literal 0
+== one_line 97 99
 probe:
     # DATA
     return: int
@@ -150,13 +151,13 @@ probe:
         x := 1 {mark}
 data
   result return: int
-  member run
+  member run:
 code
   expression
     name x
     operator :=
     literal 1
-== conditions 203 697
+== conditions 203 540
 probe:
     return: int
     run:
@@ -169,54 +170,47 @@ probe:
             return: 1
 data
   result return: int
-  member run
+  member run:
 code
   if
-    condition
-      operator !
-      name flag
-      operator &&
-      path
-        name p
-        name next
-      operator !=
-      literal 0
-    block
-      call f
+    operator !
+    name flag
+    operator &&
+    path
+      name p
+      name next
+    operator !=
+    literal 0
+    call f:
   while
-    condition
-      operator -
+    operator -
+    name x
+    operator <
+    literal 0
+    group
       name x
-      operator <
-      literal 0
-    block
-      expression
-        name x
-        operator :=
-        name x
-        operator +
-        literal 1
-  if
-    condition
-      index a[i]
-      operator ?
+      operator :=
+      name x
+      operator +
       literal 1
-      operator :
-      literal 0
-    block
-      call g
   if
-    condition
-      group
-        name x
-      square [0]
-      operator =
-      literal 1
-    block
+    index a[i]
+    operator ?
+    literal 1
+    operator :
+    literal 0
+    group
+      call g:
+  if
+    group
+      name x
+    square [0]
+    operator =
+    literal 1
+    group
       return
-        expression
-          literal 1
-== paths 146 563
+        literal 1
+== paths 146 564
 probe:
     return: int
     run:
@@ -229,7 +223,7 @@ probe:
         @s\t := 5
 data
   result return: int
-  member run
+  member run:
 code
   expression
     path
@@ -270,7 +264,7 @@ code
       name t
     operator :=
     literal 5
-== actuals 77 191
+== actuals 77 195
 probe:
     return: int
     run:
@@ -278,15 +272,15 @@ probe:
         g(h(1) 2, (b c))
 data
   result return: int
-  member run
+  member run:
 code
-  call f
+  call f:
     name a
     operator :=
     literal 5
     name u
-  call g
-    call h
+  call g:
+    call h:
       literal 1
     literal 2
     group

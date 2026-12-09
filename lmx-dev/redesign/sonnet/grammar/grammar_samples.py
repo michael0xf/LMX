@@ -3,17 +3,16 @@ r"""The expected results of tests/grammar.lm2 (stage 3, phase G): the roles of a
 usage: python -I -B grammar_samples.py OUT_FILE
 
 A case is a group whose method run is read with the group as its DATA. The markup is written by hand from the rules of
-design/stage-3-translator/G-SUBPARSER.md, never taken from a run; the text after a leaf is the item as toLmx prints it,
-its lines joined by spaces.
-OUT_FILE is tests/grammar-reference.txt: for each case a line `== name source-bytes markup-bytes`, then the source and the
-markup.
+design/stage-3-translator/G-SUBPARSER.md, never taken from a run; the text after a leaf is the item as toLmx prints it, its
+lines joined by spaces, and after a call, a declaration, a member or a branch the head of its Frame. OUT_FILE is
+tests/grammar-reference.txt: for each case a line `== name source-bytes markup-bytes`, then the source and the markup.
 """
 import pathlib
 import sys
 
 CASES = {
-    # declarations of DATA and of CODE: records, TYPE heads and modifiers; a result; a member
-    "declarations": ("""probe:
+    # declarations of DATA and of CODE: records, TYPE heads with a value and modifiers holding declarations; a result; a member
+    "declarations": (r"""probe:
     int: x
     @char: name
     [4]int: table
@@ -25,24 +24,31 @@ CASES = {
         @Model: m
         uninit: int: u
         return: y
-""", """data
+""", r"""data
   declaration int: x
   declaration @char: name
   declaration [4]int: table
-  declaration const: int: limit 10
+  declaration const:
+    declaration int: limit 10
   result return: int
-  member run
+  member run:
 code
   declaration int: y 5
-  declaration size_t: i y + 1
-  declaration @Model: m
-  declaration uninit: int: u
-  return
-    expression
+  declaration size_t:
+    declared i
+    value
       name y
+      operator +
+      literal 1
+  declaration @Model:
+    declared m
+  declaration uninit:
+    declaration int: u
+  return
+    name y
 """),
-    # control: while with a block, if and else, break, until, a bare return and end
-    "control": ("""probe:
+    # control: a keyword has its role with the stream of its body, a block is a group in it; a bare return and end
+    "control": (r"""probe:
     size_t: n
     return: int
     run:
@@ -55,79 +61,74 @@ code
         until: i = n
         return
         end: run
-""", """data
+""", r"""data
   declaration size_t: n
   result return: int
-  member run
+  member run:
 code
   declaration size_t: i 0U
   while
-    condition
-      name i
-      operator <
-      name n
-    block
+    name i
+    operator <
+    name n
+    group
       if
-        condition
-          name i
-          operator =
-          literal 3U
-        block
+        name i
+        operator =
+        literal 3U
+        group
           break
       else
-        block
-          expression
-            name i
-            operator :=
-            name i
-            operator +
-            literal 1U
+        name i
+        operator :=
+        name i
+        operator +
+        literal 1U
   until
-    condition
-      name i
-      operator =
-      name n
+    name i
+    operator =
+    name n
   return
-  end end: run
+  end
+    name run
 """),
     # calls by name and by path, and expressions, each a statement of its own; the occurrences of a call are those of its body
-    "calls": ("""probe:
+    "calls": (r"""probe:
     return: int
     run:
         f(1)
-        a\\b\\c(x)
+        a\b\c(x)
         x := h()
-        (p\\q)
+        (p\q)
         return: f(x) + 1
-""", """data
+""", r"""data
   result return: int
-  member run
+  member run:
 code
-  call f
+  call f:
     literal 1
   call
     path
       name a
       name b
-      call c
+      call c:
         name x
   expression
     name x
     operator :=
-    call h
+    call h:
   expression
     path
       name p
       name q
   return
-    expression
-      call f
-        name x
-      operator +
-      literal 1
+    call f:
+      name x
+    operator +
+    literal 1
 """),
     # alias, os branches, whose bodies are DATA there, and a group member
-    "data": ("""probe:
+    "data": (r"""probe:
     Pair :: (int int)
     os:
         win:
@@ -141,116 +142,108 @@ code
     return: int
     run:
         return: 0
-""", """data
+""", r"""data
   alias (Pair :: (int int))
   os
-    branch win
+    branch win:
       block
         declaration int: h 1
-    branch default
+    branch default:
       block
         declaration int: h 2
-  member inner
+  member inner:
   result return: int
-  member run
+  member run:
 code
   return
-    expression
-      literal 0
+    literal 0
 """),
     # a body of one line that holds a sign is one expression; comments, a disabled Frame and marks are no items
-    "one_line": ("""probe:
+    "one_line": (r"""probe:
     # DATA
     return: int
     run:
         # CODE
         #skip: 1
         x := 1 {mark}
-""", """data
+""", r"""data
   result return: int
-  member run
+  member run:
 code
   expression
     name x
     operator :=
     literal 1
 """),
-    # a condition is the chain from the first field: operands joined by signs, prefixes, indexes and a conditional
-    "conditions": ("""probe:
+    # the body of if and while is one stream: no cut where a condition ends and a block begins, whatever the operators are
+    "conditions": (r"""probe:
     return: int
     run:
-        if: ! flag && p\\next != 0 f()
+        if: ! flag && p\next != 0 f()
         while: - x < 0
             x := x + 1
         if: a[i] ? 1 : 0
             g()
         if: (x) [0] = 1
             return: 1
-""", """data
+""", r"""data
   result return: int
-  member run
+  member run:
 code
   if
-    condition
-      operator !
-      name flag
-      operator &&
-      path
-        name p
-        name next
-      operator !=
-      literal 0
-    block
-      call f
+    operator !
+    name flag
+    operator &&
+    path
+      name p
+      name next
+    operator !=
+    literal 0
+    call f:
   while
-    condition
-      operator -
+    operator -
+    name x
+    operator <
+    literal 0
+    group
       name x
-      operator <
-      literal 0
-    block
-      expression
-        name x
-        operator :=
-        name x
-        operator +
-        literal 1
-  if
-    condition
-      index a[i]
-      operator ?
+      operator :=
+      name x
+      operator +
       literal 1
-      operator :
-      literal 0
-    block
-      call g
   if
-    condition
-      group
-        name x
-      square [0]
-      operator =
-      literal 1
-    block
+    index a[i]
+    operator ?
+    literal 1
+    operator :
+    literal 0
+    group
+      call g:
+  if
+    group
+      name x
+    square [0]
+    operator =
+    literal 1
+    group
       return
-        expression
-          literal 1
+        literal 1
 """),
     # a path: a root and the steps after each \; a square and the name after it are one composite step, written glued or
     # apart; a leading \ is a sign of its own
-    "paths": ("""probe:
+    "paths": (r"""probe:
     return: int
     run:
-        a\\b\\c
-        p\\[1]q\\r
-        p \\ [1] q
-        (@s)\\t
-        v[i]\\w
-        \\x := \\y
-        @s\\t := 5
-""", """data
+        a\b\c
+        p\[1]q\r
+        p \ [1] q
+        (@s)\t
+        v[i]\w
+        \x := \y
+        @s\t := 5
+""", r"""data
   result return: int
-  member run
+  member run:
 code
   expression
     path
@@ -280,10 +273,10 @@ code
       index v[i]
       name w
   expression
-    operator \\
+    operator \
     name x
     operator :=
-    operator \\
+    operator \
     name y
   expression
     path
@@ -293,22 +286,22 @@ code
     literal 5
 """),
     # actuals are the occurrences of the body of a call, adjacent values are not joined, a group holds its own
-    "actuals": ("""probe:
+    "actuals": (r"""probe:
     return: int
     run:
         f(a := 5 u)
         g(h(1) 2, (b c))
-""", """data
+""", r"""data
   result return: int
-  member run
+  member run:
 code
-  call f
+  call f:
     name a
     operator :=
     literal 5
     name u
-  call g
-    call h
+  call g:
+    call h:
       literal 1
     literal 2
     group

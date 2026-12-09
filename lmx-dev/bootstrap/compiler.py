@@ -1355,7 +1355,8 @@ class Body:
 
     def saved(self, value: Value) -> Value:
         if value.type.kind == "void":
-            raise BootstrapError("a procedure has no value", self.scope.node.tokens[0])
+            word = "a void place has no value" if value.place else "a procedure has no value"
+            raise BootstrapError(word, self.scope.node.tokens[0])
         return Value(self.temp(value.type, value.code), value.type, scope=value.scope)
 
     def field(self, field: Field, *, graph=False) -> Value:

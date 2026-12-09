@@ -350,6 +350,11 @@ UNARY: dict[str, Operator] = {
 CONST_WRITE = "a const place is not written"
 
 
+def void_refusal(operand: Result) -> str:
+    """The word for an operand of type void: a void place has no value; a procedure, which a call names, has none either."""
+    return "a void place has no value" if operand.place else "a procedure has no value"
+
+
 def _side_refusal(role: str, node: Expr, side: Result, writes: bool = False) -> BootstrapError | None:
     """A side's own refusal, else what its role requires of it; `writes`: the operator writes its PLACE side."""
     if side.refusal is not None or side.type is None:
@@ -362,7 +367,7 @@ def _side_refusal(role: str, node: Expr, side: Result, writes: bool = False) -> 
             return BootstrapError(CONST_WRITE, node.token)
         return None
     if side.type.kind == "void":
-        return BootstrapError("a procedure has no value", node.token)
+        return BootstrapError(void_refusal(side), node.token)
     if role == CONDITION:
         message = condition_refusal(side.type)
         return BootstrapError(message, node.token) if message else None
@@ -436,7 +441,7 @@ def _cast(env, node):
         return Result(refusal=inner.refusal or error)
     refusal = inner.refusal
     if refusal is None and inner.type is not None and inner.type.kind == "void":
-        refusal = BootstrapError("a procedure has no value", node.token)
+        refusal = BootstrapError(void_refusal(inner), node.token)
     target = unqualified(target)
     return Result(target, refusal=refusal, static=_static_cast(env.abi, inner.static, target))
 

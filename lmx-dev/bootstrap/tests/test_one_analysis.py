@@ -48,19 +48,32 @@ TEMPLATE = """probe:
 
 ARITHMETIC = "pointer arithmetic requires an integer offset or a pointer difference"
 
+HOLE_TEMPLATE = """probe:
+    Hole:
+        @: v 0
+    Quiet:
+        step:
+            return
+    return: int
+    run:
+        Hole: h
+        {statement}
+        return: 0
+"""
 
-def translated(statement):
+
+def translated(statement, template=TEMPLATE):
     """The C of the probe, through the passes of the command line: the model, the flow check and the compiler."""
-    program = analyze([("t.lm2", TEMPLATE.format(statement=statement))], abi=ABI, entry="probe\\run",
+    program = analyze([("t.lm2", template.format(statement=statement))], abi=ABI, entry="probe\\run",
                       target_os="linux")
     entry = resolve(program.roots[0], "probe\\run", program)
     validate_entry(program, entry)
     return Backend(program, ABI).compile(entry, [])
 
 
-def refusal(statement):
+def refusal(statement, template=TEMPLATE):
     try:
-        translated(statement)
+        translated(statement, template)
     except BootstrapError as error:
         return error.message
     return None
@@ -273,6 +286,16 @@ class RecordOrTree(unittest.TestCase):
                 self.translated(f"return: probe\\Keep\\{name}")
             self.assertEqual(raised.exception.message, f"read of uninitialized place {name!r}")
 
+
+
+class VoidWords(unittest.TestCase):
+    def test_a_void_place_and_a_procedure_have_their_own_words(self):
+        for expression, message in (
+                ("(cast: (int) \\h\\v)", "a void place has no value"),
+                ("(cast: (int) Quiet\\step())", "a procedure has no value"),
+                ("!Quiet\\step()", "a procedure has no value")):
+            with self.subTest(expression):
+                self.assertEqual(refusal(f"int: m ({expression})", HOLE_TEMPLATE), message)
 
 if __name__ == "__main__":
     unittest.main()

@@ -697,5 +697,11 @@ layout:
         @lmx: placed
         @lmx: owner
         int: guarded
+        int: shape
+        size_t: pointers
+    BindingWork:
+        @@: items
+        size_t: count
+        size_t: room
 end: layout
 sys\c\layout:

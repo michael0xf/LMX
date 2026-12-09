@@ -218,6 +218,24 @@ code
   return
     literal 0
 """),
+    # a branch of os that is no Structure has no block: it is a branch node of its own, which binding refuses (B8)
+    "os_bare": (r"""probe:
+    return: int
+    run:
+        os:
+            linux:
+                int: z 1
+            default
+""", r"""data
+  result return: int
+  member run:
+code
+  os
+    branch linux:
+      block
+        declaration int: z 1
+    branch default
+"""),
     # a body of one line that holds a sign is one expression; comments, a disabled Frame and marks are no items
     "one_line": (r"""probe:
     # DATA

@@ -266,8 +266,12 @@ Grammar:
             size_t: i 0U
             while: os != 0 && i < length(body) && branch < parts
                 if: Grammar\arena_place\skipped(walk\arena slots + i) = 0
-                    @lmx: one Grammar\walk_parent_at_role_first_count_parts\put(walk os branch "branch" slots + i 1U 1U)
-                    if: one != 0 && Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(walk\arena)
+                    # a branch holds its block when it is a Structure; any other field is a branch with no body, which binding refuses
+                    size_t: held 0U
+                    if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(walk\arena)
+                        held := 1U
+                    @lmx: one Grammar\walk_parent_at_role_first_count_parts\put(walk os branch "branch" slots + i 1U held)
+                    if: one != 0 && held != 0U
                         @lmx: chosen (cast: (@lmx) slots[i])
                         Grammar\walk_parent_at_role_list_from_past_data\block(walk one 0U "block" chosen 0U length(chosen) data)
                     ---

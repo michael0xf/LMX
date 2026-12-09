@@ -1,12 +1,11 @@
 include: "<stddef.h>"
 
 # The gate of Binding on the draft itself (design/stage-3-translator/P3-BINDING.md): the modules which the check names in
-# LMX_KERNEL_TEST_MODULES are built as graphs in one arena, as the translator will have them. A module and each Structure of it
-# is read as DATA; a Frame whose body is statements, the CODE of a method, is read with the Structure it stands in as its DATA.
-# Which Frame is a method is the call tree's to say (phase P3c); until it is known, a Frame that holds no Frame of statements is
-# taken for one. The Frames of the keywords and the declarations are read with their method. Every word the draft writes as a
-# reference must be bound; the refusals are printed, with the module and the head of the Frame, and the check fails while one
-# stands. The number of the readings bound is printed.
+# LMX_KERNEL_TEST_MODULES are built as graphs in one arena, as the translator will have them. The methods are the call tree: the method
+# run of each Structure at the root of a module is an entry, and a Structure that a bound method calls, or whose address it writes, is
+# the next (Binding\arena_markup_work\callees), each read once as CODE with the Structure it stands in as its DATA. What no call reaches
+# is a group, or is not compiled. Every word the draft writes as a reference must be bound; the refusals are printed, with the module
+# and the name of the method, and the check fails while one stands. The number of the methods bound is printed.
 BindingDraftCheck:
     return: int
     run:
@@ -44,17 +43,36 @@ BindingDraftCheck:
             at := end
             if: modules[at] = ';'
                 at := at + 1U
-        size_t: frames 0U
-        size_t: refused 0U
+        @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+        @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+        if: work = 0 || refusal = 0
+            return: 2
+        work\items := 0
+        work\count := 0U
+        work\room := 0U
         size_t: at_module 0U
         while: at_module < built
             @@: fields (cast: (@@) roots\storage)
-            @lmx: module (cast: (@lmx) fields[at_module])
-            @char: path BindingDraftCheck\modules_at\path(modules at_module)
-            refused := refused + BindingDraftCheck\arena_module_path_roots_bound\frames(arena module path roots @frames)
-            Memory\address\free(path)
+            if: BindingDraftCheck\arena_root_work\entries(arena (cast: (@lmx) fields[at_module]) work) != 0
+                return: 2
             at_module := at_module + 1U
-        Platform\text_code\line("frames bound:" (cast: (int) frames))
+        size_t: methods 0U
+        size_t: refused 0U
+        size_t: next 0U
+        while: next < work\count
+            @@: items work\items
+            @lmx: method (cast: (@lmx) items[next])
+            next := next + 1U
+            int: outcome BindingDraftCheck\arena_roots_method_modules_work_refusal\read(arena roots method modules work refusal)
+            if: outcome < 0
+                return: 2
+            if: outcome = 0
+                methods := methods + 1U
+            refused := refused + (cast: (size_t) outcome)
+        Platform\text_code\line("methods bound:" (cast: (int) methods))
+        Memory\address\free(work\items)
+        Memory\address\free(work)
+        Memory\address\free(refusal)
         size_t: closing 0U
         while: closing < built
             Parser\document\close((cast: (@P0Document) documents[closing]))
@@ -116,127 +134,61 @@ BindingDraftCheck:
             documents[number] := (cast: (@) document)
             return: 0U
     ---
-    arena_module_path_roots_bound:
+    arena_root_work:
         @KernelArena: arena
-        @lmx: module
-        @char: path
-        @lmx: roots
-        @size_t: bound
-        return: size_t
-        # the refusals of the Frames of a module, depth first, printed; the Frames bound are added to bound
-        frames:
-            size_t: refused 0U
-            size_t: room 16U
-            @GrammarFrame: stack (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
-            @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
-            if: stack = 0 || refusal = 0
-                return: 1U
-            @lmx: empty Graph\arena_parent_count\create(arena 0 0U)
-            if: empty = 0
-                return: 1U
-            refused := refused + BindingDraftCheck\arena_roots_data_code_head_path_refusal_bound\read(arena roots module empty 0 path refusal bound)
-            stack\parent := module
-            size_t: depth 0U
-            while: 1
-                @GrammarFrame: top stack + depth
-                @lmx: here top\parent
-                if: top\next >= length(here)
-                    if: depth = 0U
-                        break
-                    depth := depth - 1U
-                    continue
-                size_t: index top\next
-                top\next := index + 1U
-                @@: slots (cast: (@@) here\storage)
-                if: Records\value\type_of((cast: (@byte) slots[index])) != Types\arena_to_ref_lmx\structure(arena)
-                    continue
-                @lmx: body (cast: (@lmx) slots[index])
-                if: Printer\arena_place\field(arena slots + index) = Printer\field\frame
-                    @lmx: head Names\arena_slot\lookup(arena slots + index)
-                    # the body of a keyword is read with its method, a declaration is no method
-                    if: Grammar\arena_name_to_char\keyword(arena head) != 0 || Grammar\arena_place\declaring(arena slots + index) != 0
-                        continue
-                    # a body of statements is a method, read with the Structure it stands in as its DATA; any other is read as DATA
-                    # and holds the methods
-                    if: BindingDraftCheck\arena_body_to_int\method(arena body) != 0
-                        refused := refused + BindingDraftCheck\arena_roots_data_code_head_path_refusal_bound\read(arena roots here body head path refusal bound)
-                        continue
-                    refused := refused + BindingDraftCheck\arena_roots_data_code_head_path_refusal_bound\read(arena roots body empty head path refusal bound)
-                if: depth + 1U = room
-                    room := 2U * room
-                    @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
-                    if: grown = 0
-                        refused := refused + 1U
-                        break
-                    Memory\destination_source_count\copy(grown stack (depth + 1U) * sizeof(GrammarFrame))
-                    Memory\address\free(stack)
-                    stack := grown
-                depth := depth + 1U
-                @GrammarFrame: pushed stack + depth
-                pushed\parent := body
-                pushed\next := 0U
-            Memory\address\free(stack)
-            Memory\address\free(refusal\path)
-            Memory\address\free(refusal)
-            return: refused
-    ---
-    arena_roots_data_code_head_path_refusal_bound:
-        @KernelArena: arena
-        @lmx: roots
-        @lmx: data
-        @lmx: code
-        @lmx: head
-        @char: path
-        @GrammarRefusal: refusal
-        @size_t: bound
-        return: size_t
-        # one reading, printed where it is refused: the markup of the DATA and the CODE bound among the roots; 1 where it is
-        # refused or cannot be made, and bound[0] counts the others
-        read:
-            refusal\rule := 0
-            @lmx: markup Grammar\arena_data_code_refusal\markup(arena data code refusal)
-            if: markup = 0 || Binding\arena_roots_group_code_markup_refusal\bind(arena roots data code markup refusal) != 0
-                BindingDraftCheck\arena_head_path_refusal\say(arena head path refusal)
-                return: 1U
-            bound[0] := bound[0] + 1U
-            return: 0U
-    ---
-    arena_body_to_int:
-        @KernelArena: arena
-        @lmx: body
+        @lmx: root
+        @BindingWork: work
         return: int
-        # whether the body of a Frame is the CODE of a method: none of the Frames in it holds statements, as a Structure does
-        method:
-            @@: slots (cast: (@@) body\storage)
+        # the method run of each Structure at the root of a module is an entry of the call tree: 0, or -1 where memory is short
+        entries:
+            @lmx: name Names\arena_bytes_count\intern(arena "run" 3U)
+            if: name = 0
+                return: -1
+            @@: slots (cast: (@@) root\storage)
             size_t: i 0U
-            while: i < length(body)
-                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
-                    @lmx: head Names\arena_slot\lookup(arena slots + i)
-                    if: Grammar\arena_name_to_char\keyword(arena head) = 0 && Printer\arena_name_word\equals(arena head "os") = 0 && Grammar\arena_place\declaring(arena slots + i) = 0 && Grammar\arena_place\skipped(arena slots + i) = 0
-                        if: BindingDraftCheck\arena_frame_to_int\statements(arena (cast: (@lmx) slots[i])) != 0
-                            return: 0
-                i := i + 1U
-            return: 1
-    ---
-    arena_frame_to_int:
-        @KernelArena: arena
-        @lmx: frame
-        return: int
-        # whether a Frame holds statements: a record, the Frame of a keyword or of a declaration, which the actuals of a call do
-        # not
-        statements:
-            @@: slots (cast: (@@) frame\storage)
-            size_t: i 0U
-            while: i < length(frame)
-                int: kind Printer\arena_place\field(arena slots + i)
-                if: kind = Printer\field\record
-                    return: 1
-                if: kind = Printer\field\frame
-                    @lmx: head Names\arena_slot\lookup(arena slots + i)
-                    if: Grammar\arena_name_to_char\keyword(arena head) != 0 || Printer\arena_name_word\equals(arena head "os") != 0 || Grammar\arena_place\declaring(arena slots + i) != 0
-                        return: 1
+            while: i < length(root)
+                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
+                    @@: found Names\arena_structure_name_index\field(arena (cast: (@lmx) slots[i]) name 0U)
+                    if: found != 0 && Records\value\type_of((cast: (@byte) \found)) = Types\arena_to_ref_lmx\structure(arena)
+                        if: Binding\work_method\add(work (cast: (@lmx) \found)) < 0
+                            return: -1
                 i := i + 1U
             return: 0
+    ---
+    arena_roots_method_modules_work_refusal:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: method
+        @char: modules
+        @BindingWork: work
+        @GrammarRefusal: refusal
+        return: int
+        # one method of the call tree read as CODE with the Structure it stands in as its DATA, and bound among the roots: 0 where it
+        # is bound, its callees added to work, 1 where it is refused, printed, -1 where memory is short
+        read:
+            @lmx: data method\parent
+            if: data = 0
+                return: 0
+            refusal\rule := 0
+            @lmx: markup Grammar\arena_data_code_refusal\markup(arena data method refusal)
+            if: markup != 0 && Binding\arena_roots_group_code_markup_refusal\bind(arena roots data method markup refusal) = 0
+                return: Binding\arena_markup_work\callees(arena markup work)
+            # the module the method stands in is the root above it; its name is that of its field
+            @lmx: top method
+            while: top\parent != 0
+                top := top\parent
+            @@: held (cast: (@@) roots\storage)
+            size_t: number 0U
+            while: number < length(roots) && (cast: (@lmx) held[number]) != top
+                number := number + 1U
+            @char: path BindingDraftCheck\modules_at\path(modules number)
+            size_t: position Binding\arena_list_child_to_size_t\position(arena data method)
+            @lmx: head 0
+            if: position < length(data)
+                head := Names\arena_slot\lookup(arena (cast: (@@) data\storage) + position)
+            BindingDraftCheck\arena_head_path_refusal\say(arena head path refusal)
+            Memory\address\free(path)
+            return: 1
     ---
     arena_head_path_refusal:
         @KernelArena: arena

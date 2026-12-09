@@ -117,6 +117,7 @@ name Later -> structure 1
     run:
         return: sizeof(int)
 """, """member run: -> structure 0 1
+call sizeof: -> system
 name int -> type
 """),
     "door_word": ("""probe:
@@ -143,6 +144,7 @@ probe:
     run:
         return: sizeof(Rec)
 """, """member run: -> structure 1 1
+call sizeof: -> system
 name Rec -> type 0 0
 """),
     # a declaration under a modifier is seen from the level of the modifier
@@ -220,6 +222,7 @@ name y -> variable local 0 1 0 0
         return: sizeof(Pair)
 """, """alias (Pair :: (int int)) -> type 0 0
 member run: -> structure 0 2
+call sizeof: -> system
 name Pair -> type 0 0
 """),
     # a variable of a Structure above the method, and one of the root of the module
@@ -272,12 +275,18 @@ name p -> variable local 0 2 0
     "labels": ("""probe:
     int: p 1
     int: q 2
+    f:
+        int: a
+        int: b
+        return: int
     return: int
     run:
         f(a := p, b := q)
 """, """declaration int: p 1 -> variable input 0 0
 declaration int: q 2 -> variable input 0 1
-member run: -> structure 0 3
+member f: -> structure 0 2
+member run: -> structure 0 4
+call f: -> method 0 2
 name p -> variable input 0 0
 name q -> variable input 0 1
 """),
@@ -302,11 +311,16 @@ name tv_sec -> variable field 0 0 1
     # the label of an actual and a step of a path are no references
     "label": ("""probe:
     int: p 1
+    f:
+        int: a
+        return: int
     return: int
     run:
         f(a := p)
 """, """declaration int: p 1 -> variable input 0 0
-member run: -> structure 0 2
+member f: -> structure 0 1
+member run: -> structure 0 3
+call f: -> method 0 1
 name p -> variable input 0 0
 """),
     # a step of a path is no reference: it names a member of what the step before it denotes
@@ -452,7 +466,7 @@ name f -> structure 0 0 1
 """, """member s: -> structure 0 0
 member run: -> structure 0 2
 name s -> structure 0 0
-call [0]f: -> structure 0 0 0
+call [0]f: -> method 0 0 0
 """),
     # an occurrence beyond the ones there are names no member, B2
     "path_occurrence_missing": ("""probe:
@@ -522,6 +536,160 @@ name sys -> system
 name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
+"""),
+    # the head of a call is a word of its own: the Structure it names is the target, and the call is bound to it, as a method
+    "call_head": ("""probe:
+    f:
+        int: x
+        return: int
+    return: int
+    run:
+        f(1)
+        f: 2
+""", """member f: -> structure 0 0
+member run: -> structure 0 2
+call f: -> method 0 0
+call f: -> method 0 0
+"""),
+    # by a path, whose steps are members of the Structures before them, the last one being the target
+    "call_path": ("""probe:
+    g:
+        h:
+            return: int
+    return: int
+    run:
+        int: x 0
+        g\\h(1)
+        x := g\\h()
+""", """member g: -> structure 0 0
+member run: -> structure 0 2
+declaration int: x 0 -> variable local 0 2 0
+name g -> structure 0 0
+call h: -> method 0 0 0
+name x -> variable local 0 2 0
+name g -> structure 0 0
+call h: -> method 0 0 0
+"""),
+    # a pointer to a Structure is called as what it points to, and so is a pointer to nothing
+    "call_pointer": ("""probe:
+    @lmx: link
+    return: int
+    run:
+        link(1)
+""", """declaration @lmx: link -> variable input 0 0
+member run: -> structure 0 2
+call link: -> variable input 0 0
+"""),
+    # the doors and the forms of the language are called as they are
+    "call_door_system": ("""probe:
+    return: int
+    run:
+        c.puts("x")
+        sizeof(int)
+""", """member run: -> structure 0 1
+call c.puts: -> door
+call sizeof: -> system
+name int -> type
+"""),
+    # the head of a call is seen like any word: nowhere, B1
+    "call_unknown": ("""probe:
+    return: int
+    run:
+        nothere(1)
+""", "refused B1 0 1 0\n"),
+    # a number cannot be called, B6, nor a record of the layout, nor a TYPE alias, a named signature being no implementation
+    "call_number": ("""probe:
+    int: v 5
+    return: int
+    run:
+        v(1)
+""", "refused B6 0 2 0\n"),
+    "call_record": ("""layout:
+    Rec:
+        int: a
+probe:
+    return: int
+    run:
+        Rec(1)
+""", "refused B6 1 1 0\n"),
+    "call_alias": ("""probe:
+    Pair :: (int int)
+    return: int
+    run:
+        Pair(1 2)
+""", "refused B6 0 2 0\n"),
+    # a step is called as its owner's member, and a member that is a number cannot be: B6
+    "call_step": ("""layout:
+    Rec:
+        int: left
+        @lmx: link
+probe:
+    @Rec: p
+    return: int
+    run:
+        p\\link(1)
+""", """declaration @Rec: -> variable input 1 0
+member run: -> structure 1 2
+name p -> variable input 1 0
+call link: -> variable field 0 0 1
+"""),
+    "call_step_number": ("""layout:
+    Rec:
+        int: left
+probe:
+    @Rec: p
+    return: int
+    run:
+        p\\left(1)
+""", "refused B6 1 2 2\n"),
+    # a TYPE has no members and is no value: the steps after the group that holds it are the path of what it is applied to, as C
+    # reads (T)*p, and the TYPE stands as its own field. Where the group holds a value, they are steps of the value
+    "type_then_path": ("""layout:
+    Rec:
+        @lmx: entries
+probe:
+    @Rec: fields
+    return: int
+    run:
+        @lmx: held (cast: (@lmx) \\fields\\entries)
+""", """declaration @Rec: -> variable input 1 0
+member run: -> structure 1 2
+declaration @lmx: -> variable local 1 2 0
+call cast: -> system
+name @lmx -> type
+name fields -> variable input 1 0
+name entries -> variable field 0 0 0
+"""),
+    "type_then_unknown": ("""probe:
+    return: int
+    run:
+        @lmx: held (cast: (@lmx) \\nothere\\entries)
+""", "refused B1 0 1 0 1 0 2\n"),
+    # the words outside the first build are refused where they are written, as calls, as modifiers and as names; a name that the
+    # program declares is its own
+    "outside_call": ("""probe:
+    return: int
+    run:
+        for: 1
+""", "refused B9 0 1 0\n"),
+    "outside_modifier": ("""probe:
+    return: int
+    run:
+        dynamic: int: q 1
+""", "refused B9 0 1 0\n"),
+    "outside_name": ("""probe:
+    return: int
+    run:
+        return: node
+""", "refused B9 0 1 0 0\n"),
+    "outside_declared": ("""probe:
+    return: int
+    run:
+        int: test 1
+        return: test
+""", """member run: -> structure 0 1
+declaration int: test 1 -> variable local 0 1 0
+name test -> variable local 0 1 0
 """),
 }
 

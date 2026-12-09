@@ -197,6 +197,23 @@ data
 code
   return
     literal 0
+== os_bare 108 128
+probe:
+    return: int
+    run:
+        os:
+            linux:
+                int: z 1
+            default
+data
+  result return: int
+  member run:
+code
+  os
+    branch linux:
+      block
+        declaration int: z 1
+    branch default
 == one_line 97 99
 probe:
     # DATA

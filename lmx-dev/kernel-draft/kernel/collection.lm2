@@ -210,6 +210,27 @@ Collection:
             state_head:
                 @lmx: state
                 @@: head
+                # an entry of a chunk that stays, whose Array goes with its chunk, names no Array
+                owned:
+                    @CollectionFields: context (cast: (@CollectionFields) state\storage)
+                    @KernelArena: arena (cast: (@KernelArena) \context\arena)
+                    @KernelSet: chunks (cast: (@KernelSet) \context\chunks)
+                    @KernelChunk: chunk arena\first
+                    while: chunk != 0
+                        if: set_value\contains(chunks chunk) != 0
+                            @KernelOwned: end Arena\chunk_to_ref_KernelOwned\end(chunk)
+                            size_t: i 0U
+                            while: i < chunk\owned
+                                @KernelOwned: entry end - (i + 1U)
+                                if: entry\owner != 0
+                                    @KernelChunk: held state_chunk\find(state, (cast: (@byte) entry\owner) - sizeof(@), sizeof(@))
+                                    if: held != 0 && set_value\contains(chunks held) = 0
+                                        entry\owner := 0
+                                    ---
+                                i += 1U
+                            ---
+                        chunk := chunk\next
+                    ---
                 associations:
                     @lmx: item (cast: (@lmx) \head)
                     @KernelAssociationFields: tail 0
@@ -281,6 +302,7 @@ Collection:
                     return: 1
                 Names\head_index\rechain(roots\slot_names roots\slot_index)
                 Names\head_index\rechain(roots\declarations roots\declaration_index)
+                state_head\owned(state)
                 @KernelChunk: chunk arena\first
                 @KernelChunk: previous 0
                 int: swept 0
@@ -522,7 +544,15 @@ Collection:
                 return: 0
             if: state_address\swept(state value) = 0
                 return: 0
-            return: arena_set_value\add((cast: (@KernelArena) \fields\scratch), (cast: (@KernelSet) \fields\queue), value)
+            # a pointer into the storage of an Array holds the Array, which holds its storage, its length and its parent
+            @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\held((cast: (@KernelArena) \fields\arena), (cast: (@byte) value))
+            @: held value
+            if: region != 0
+                held := region\owner
+                if: state_address\swept(state held) = 0
+                    return: 0
+                ---
+            return: arena_set_value\add((cast: (@KernelArena) \fields\scratch), (cast: (@KernelSet) \fields\queue), held)
         ---
     state_value_ref_byte_to_int:
         @lmx: state
@@ -623,15 +653,13 @@ Collection:
                     size_t: width Types\item\bytes(target)
                     if: scalar = 0
                         return: 0
+                    if: Arena\arena_address_to_ref_KernelOwned\held(arena scalar) != 0
+                        return: state_value_ref_to_int\push(state scalar)
                     if: state_address\swept(state scalar) != 0 && state_chunk\find(state scalar width) = 0
                         return: 1
                     return: state_address_count\keep(state scalar width)
                 ---
                 return: state_value_ref_to_int\push(state, \pointer)
-            # the characters a string record points at stay; they carry no TYPE of their own
-            if: family = Types\arena_to_ref_lmx\string_literal(arena)
-                @@: first (cast: (@@) value)
-                return: state_address_count\keep(state, (cast: (@byte) \first), Types\item\string_bytes(type))
             if: family = Types\arena_to_ref_lmx\structure(arena) || family = Types\arena_to_ref_lmx\meta(arena) || family = Types\arena_to_ref_lmx\characters(arena)
                 return: state_item_family\scan(state, (cast: (@lmx) value), family)
             # any other record is a leaf: by its family its bytes hold no reference

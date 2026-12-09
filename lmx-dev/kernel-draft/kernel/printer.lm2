@@ -453,15 +453,31 @@ Printer:
             if: colon = 0
                 Printer\state_word\write(state ")")
     ---
+    arena_type_address:
+        @KernelArena: arena
+        @lmx: type
+        @byte: address
+        return: @lmx
+        # the Array of characters whose first one address is, where the pointer TYPE type points at its characters, or 0
+        string:
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            @lmx: element (cast: (@lmx) \type_fields\target)
+            if: element != Types\arena_to_ref_lmx\character(arena) && element != Literal\arena_spelled\system(arena "wchar_t")
+                return: 0
+            @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(arena address)
+            if: region = 0 || region\start != address || Arrays\arena_description\dense(arena Records\value\type_of((cast: (@byte) region\owner))) != element
+                return: 0
+            return: region\owner
+    ---
     arena_value:
         @KernelArena: arena
         @byte: value
         return: @lmx
-        # the TYPE a record's declaration writes: an absent value and a string pointer write their target
+        # the TYPE a record's declaration writes: an absent value writes its target
         head:
             @lmx: type Records\value\type_of(value)
             @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
-            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena) || fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+            if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
                 return: (cast: (@lmx) \fields\target)
             return: type
     ---
@@ -514,14 +530,6 @@ Printer:
             @KernelArena: arena state\arena
             @lmx: type Records\value\type_of(value)
             @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
-            if: fields\family = Types\arena_to_ref_lmx\string_literal(arena)
-                @lmx: shape (cast: (@lmx) \fields\axes)
-                @@: extents (cast: (@@) shape\storage)
-                @lmx: pointer (cast: (@lmx) \fields\target)
-                @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
-                @@: first (cast: (@@) value)
-                Printer\state_units_count_element\string(state, (cast: (@byte) \first), \(cast: (@size_t) extents[0]), (cast: (@lmx) \pointer_fields\target))
-                return
             if: fields\family = Types\arena_to_ref_lmx\characters(arena)
                 @lmx: array (cast: (@lmx) value)
                 @lmx: element Arrays\arena_description\dense(arena type)
@@ -588,9 +596,19 @@ Printer:
         @PrinterState: state
         @byte: place
         @lmx: type
-        # a value of a scalar or pointer TYPE as a declaration writes it: a negative number with its minus
+        # a value of a scalar or pointer TYPE as a declaration writes it: a negative number with its minus, and a pointer
+        # to the first character of an Array of its characters as the string
         scalar:
             @KernelArena: arena state\arena
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            if: type_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                @@: pointed (cast: (@@) place)
+                @lmx: array Printer\arena_type_address\string(arena type (cast: (@byte) \pointed))
+                if: array != 0
+                    @lmx: element (cast: (@lmx) \type_fields\target)
+                    Printer\state_units_count_element\string(state, (cast: (@byte) array\storage), length(array), element)
+                    return
+                ---
             if: type = Types\arena_to_ref_lmx\character(arena)
                 Printer\state_word\write(state "'")
                 Printer\state_code_mark_wide\character(state Printer\source_width\read(place 1U) '\'' 0)

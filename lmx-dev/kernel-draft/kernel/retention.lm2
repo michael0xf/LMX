@@ -129,9 +129,16 @@ Retention:
             admit:
                 if: target = 0 || arena_value\type(owner target) != 0
                     return: 0
-                @lmx: description owner_value\read(owner target)
-                if: description != 0
-                    return: scratch_owner_records_value\record(scratch owner records target)
+                # a pointer into the storage of an Array holds the Array, and its storage holds the target
+                @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(owner target)
+                if: region != 0
+                    if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) region\owner)) != 0
+                        return: 1
+                    ---
+                else:
+                    if: owner_value\read(owner target) != 0
+                        return: scratch_owner_records_value\record(scratch owner records target)
+                    ---
                 size_t: index length(pointers)
                 if: Arrays\arena_item_count\resize(scratch, pointers, index + 1U) != 0
                     return: 1
@@ -160,15 +167,6 @@ Retention:
                         if: scratch_owner_records_pointers_target\admit(scratch, owner, records, pointers, (cast: (@byte) \target)) != 0
                             return: 0
                         ---
-                    # the characters of a string record are held with it
-                    if: type\family = Types\arena_to_ref_lmx\string_literal(owner)
-                        @@: first (cast: (@@) value)
-                        size_t: held Types\item\string_bytes(description)
-                        if: \first != 0 && arena_address_count\inside(owner, (cast: (@byte) \first), held) = 0
-                            return: 0
-                        if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) \first), 0, held) != 0
-                            return: 0
-                        ---
                     if: type\family = Types\arena_to_ref_lmx\structure(owner) || type\family = Types\arena_to_ref_lmx\characters(owner)
                         @lmx: item (cast: (@lmx) value)
                         if: scratch_owner_records_value\record(scratch, owner, records, (cast: (@byte) parent(item))) != 0
@@ -182,10 +180,15 @@ Retention:
                         size_t: width Types\item\bytes(element)
                         if: length(item) > (cast: (size_t) -1) / width
                             return: 0
-                        if: length(item) != 0U
-                            if: arena_address_count\inside(owner, (cast: (@byte) item\storage), length(item) * width) = 0
+                        # the whole storage of an Array: its elements and what stands past them, as the NUL of a string
+                        size_t: extent length(item) * width
+                        @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(owner, (cast: (@byte) item\storage))
+                        if: region != 0 && region\owner = item
+                            extent := region\bytes
+                        if: extent != 0U
+                            if: arena_address_count\inside(owner, (cast: (@byte) item\storage), extent) = 0
                                 return: 0
-                            if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) item\storage), 0, length(item) * width) != 0
+                            if: scratch_records_value_description_count\append(scratch, records, (cast: (@byte) item\storage), 0, extent) != 0
                                 return: 0
                             ---
                         @@: slots (cast: (@@) item\storage)

@@ -434,20 +434,34 @@ PrinterCheck:
             if: family = Types\arena_to_ref_lmx\characters(arena)
                 @lmx: x (cast: (@lmx) left)
                 @lmx: y (cast: (@lmx) right)
-                size_t: width Types\item\bytes(Arrays\arena_description\dense(arena type))
-                # an empty string has no storage to compare
-                return: length(x) = length(y) && (length(x) = 0U || Memory\left_right_count\compare(x\storage, y\storage, length(x) * width) = 0)
-            if: family = Types\arena_to_ref_lmx\string_literal(arena)
-                @lmx: shape (cast: (@lmx) \fields\axes)
-                @@: extents (cast: (@@) shape\storage)
-                size_t: units \(cast: (@size_t) extents[0])
-                @@: x (cast: (@@) left)
-                @@: y (cast: (@@) right)
-                @lmx: pointer (cast: (@lmx) \fields\target)
-                @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
-                size_t: width Types\item\bytes((cast: (@lmx) \pointer_fields\target))
-                return: units = 0U || Memory\left_right_count\compare(\x, \y, units * width) = 0
+                @lmx: element Arrays\arena_description\dense(arena type)
+                size_t: width Types\item\bytes(element)
+                if: length(x) != length(y)
+                    return: 0
+                @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
+                if: element_fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                    # an empty string has no storage to compare
+                    return: length(x) = 0U || Memory\left_right_count\compare(x\storage, y\storage, length(x) * width) = 0
+                size_t: i 0U
+                while: i < length(x)
+                    if: PrinterCheck\arena_type_left_right\pointers(arena, element, (cast: (@byte) x\storage) + i * width, (cast: (@byte) y\storage) + i * width) = 0
+                        return: 0
+                    i := i + 1U
+                return: 1
+            if: family = Types\arena_to_ref_lmx\pointer(arena)
+                return: pointers()
             @lmx: sized type
             if: family = Types\arena_to_ref_lmx\quoted(arena) || family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena)
                 sized := (cast: (@lmx) \fields\target)
             return: Memory\left_right_count\compare(left right Types\item\bytes(sized)) = 0
+        # two pointers: the same string where one points at the first character of an Array, else the same address
+        pointers:
+            @@: x_pointed (cast: (@@) left)
+            @@: y_pointed (cast: (@@) right)
+            @lmx: x_string Printer\arena_type_address\string(arena type (cast: (@byte) \x_pointed))
+            @lmx: y_string Printer\arena_type_address\string(arena type (cast: (@byte) \y_pointed))
+            if: x_string = 0 || y_string = 0
+                return: x_string = y_string && \x_pointed = \y_pointed
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+            size_t: width Types\item\bytes((cast: (@lmx) \type_fields\target))
+            return: length(x_string) = length(y_string) && (length(x_string) = 0U || Memory\left_right_count\compare(x_string\storage, y_string\storage, length(x_string) * width) = 0)

@@ -18,6 +18,7 @@ Checkpoint:
             saved\arena := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena)
             saved\last := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\last)
             saved\used := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\used)
+            saved\owned := RuntimeRecords\arena_value_to_ref_size_t\make(scratch arena\last\owned)
             saved\root := RuntimeRecords\arena_value_to_ref_ref\make(scratch arena\root)
             saved\ready := RuntimeRecords\arena_value_to_ref_int\make(scratch arena\ready)
             saved\slot_names := RuntimeRecords\arena_value_to_ref_ref\make(scratch, \roots\slot_names)
@@ -60,6 +61,7 @@ Checkpoint:
             Memory\cell_value\release(@last\next 0)
             arena\last := last
             last\used := \saved\used
+            last\owned := \saved\owned
             while: chunk != 0
                 @KernelChunk: next chunk\next
                 Memory\address\free(chunk\bytes)

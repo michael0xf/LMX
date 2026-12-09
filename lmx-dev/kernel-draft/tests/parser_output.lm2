@@ -215,7 +215,7 @@ ParserOutputCheck:
             []@char: strings ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }"]
             # elements that are no admitted literals, too few or many, a group as the whole value, rows among elements and
             # rows against an extent
-            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] @ char >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
+            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] @ int >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
             if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
                 return: 51
             # a Frame after a \ ends a path and declares nothing
@@ -246,7 +246,16 @@ ParserOutputCheck:
             @byte: spelled slot_text\first("< [ ] char >{ s [ 'a' 98 ] }")
             if: array_text\is("< [ ] char >{ s [ 'a' 98 ] }" 2U) = 0 || Memory\left_right_count\compare((cast: (@lmx) spelled)\storage, "ab", 2U) != 0
                 return: 58
-            # a graph write into a string record stores the address and leaves a record of its declared @char
+            # an Array of pointers to characters holds the address of each string's first character
+            @byte: names slot_text\first("< [ ] @ char >{ s [ \"ab\" \"c\" ] }")
+            if: names = 0 || length((cast: (@lmx) names)) != 2U
+                return: 67
+            @@: held_names (cast: (@@) ((cast: (@lmx) names)\storage))
+            @lmx: char_pointer Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+            @lmx: second Printer\arena_type_address\string(arena char_pointer (cast: (@byte) held_names[1]))
+            if: second = 0 || length(second) != 1U || Memory\left_right_count\compare(held_names[0], "ab", 3U) != 0
+                return: 68
+            # a graph write into a string pointer stores the address
             @lmx: retyped text_to_ref_lmx\structure("@char{ s \"ab\" }")
             @byte: held (cast: (@byte) slot_value\at(retyped 0U))
             @byte: pointed slot_text\first("char{ x 'x' }")
@@ -498,11 +507,11 @@ ParserOutputCheck:
                 if: value = 0
                     return: 0
                 @lmx: type Records\value\type_of(value)
-                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
-                if: type_fields\family != Types\arena_to_ref_lmx\string_literal(arena) || \type_fields\target != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
+                if: type != Types\arena_item\pointer(arena Types\arena_to_ref_lmx\character(arena))
                     return: 0
                 @@: first (cast: (@@) value)
-                return: Types\item\string_bytes(type) = count + 1U && Memory\left_right_count\compare(\first, characters, count + 1U) = 0
+                @lmx: array Printer\arena_type_address\string(arena type (cast: (@byte) \first))
+                return: array != 0 && length(array) = count && Memory\left_right_count\compare(\first, characters, count + 1U) = 0
         ---
         values_text:
             @char: text

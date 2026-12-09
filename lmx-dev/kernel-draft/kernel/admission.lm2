@@ -51,8 +51,7 @@ Admission:
                 source := @narrow
             return: Records\arena_description_source\write(arena type source)
         # a string for a pointer to its characters: the string's Array of fixed extent is made in the arena, one NUL past
-        # the extent for the C door, and the record, typed «string of n characters» over the pointer, holds the address of
-        # its first character
+        # the extent for the C door, and the record of the pointer TYPE holds the address of its first character
         pointer_string:
             @lmx: written Records\value\type_of(literal)
             @lmx: character Arrays\arena_description\dense(arena written)
@@ -62,13 +61,12 @@ Admission:
             @lmx: string (cast: (@lmx) literal)
             size_t: count length(string)
             @lmx: made Admission\arena_element_count\terminated(arena character count)
-            @lmx: described Types\arena_target_count\string_literal(arena type count)
-            if: made = 0 || described = 0
+            if: made = 0
                 return: 0
             if: count != 0U
                 Memory\destination_source_count\copy(made\storage, string\storage, count * Types\item\bytes(character))
             @: first made\storage
-            return: Records\arena_description_source\write(arena described @first)
+            return: Records\arena_description_source\write(arena type @first)
         # a string for an Array of its own characters, as many as the extents admit: equal for a fixed extent, any for a
         # dynamic one
         array_string:
@@ -189,7 +187,7 @@ Admission:
                         return: (cast: (size_t) -1)
                     item := (cast: (@byte) slots[row\next])
                     name := Names\arena_slot\lookup(walk\arena @slots[row\next])
-                if: name != 0 || Admission\arena_value\number(walk\arena item) = 0
+                if: name != 0 || (Admission\arena_value\number(walk\arena item) = 0 && Admission\arena_value\string(walk\arena item) = 0)
                     return: (cast: (size_t) -1)
                 if: walk\made != 0 && Admission\walk_item_negate_count\put(walk item negate placed) != 0
                     return: (cast: (size_t) -1)

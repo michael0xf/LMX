@@ -259,7 +259,7 @@ GraphDump:
                 @lmx: type Records\value\type_of(value)
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 @lmx: head type
-                if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena) || type_fields\family = Types\arena_to_ref_lmx\string_literal(arena)
+                if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
                     head := (cast: (@lmx) \type_fields\target)
                 size_t: atoms written\values(value)
                 indent\add(\indent_at)
@@ -295,8 +295,6 @@ GraphDump:
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\absent_size(arena)
                     return: 0U
-                if: type_fields\family = Types\arena_to_ref_lmx\string_literal(arena)
-                    return: 1U
                 if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                     @lmx: array (cast: (@lmx) written)
                     if: Admission\arena_type_count_storage\defaulted(arena type length(array) array\storage) != 0
@@ -416,6 +414,14 @@ GraphDump:
             @lmx: typed
             @byte: place
             add:
+                @KernelTypeFields: typed_fields (cast: (@KernelTypeFields) typed\storage)
+                if: typed_fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    @@: pointed (cast: (@@) place)
+                    @lmx: string Printer\arena_type_address\string(arena typed (cast: (@byte) \pointed))
+                    if: string != 0
+                        string_count_element\add((cast: (@byte) string\storage), length(string), (cast: (@lmx) \typed_fields\target))
+                        return
+                    ---
                 if: typed = Types\arena_to_ref_lmx\character(arena)
                     word\add("'")
                     quoted\add((cast: (long) \(cast: (@char) place)), '\'')
@@ -567,20 +573,12 @@ GraphDump:
                 if: name_word\equals(spelling "ulonglong")
                     word\add("ULL")
                 ---
-            # the value of a declaration record: a string, of an Array or of a string record, or a scalar
+            # the value of a declaration record: a string of an Array, a scalar or a pointer
             declared:
                 @lmx: type Records\value\type_of(literal)
                 @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
                 if: type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                     add()
-                    return
-                if: type_fields\family = Types\arena_to_ref_lmx\string_literal(arena)
-                    @lmx: shape (cast: (@lmx) \type_fields\axes)
-                    @@: extents (cast: (@@) shape\storage)
-                    @lmx: pointer (cast: (@lmx) \type_fields\target)
-                    @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
-                    @@: first (cast: (@@) literal)
-                    string_count_element\add((cast: (@byte) \first), \(cast: (@size_t) extents[0]), (cast: (@lmx) \pointer_fields\target))
                     return
                 typed_value\add(type literal)
         ---

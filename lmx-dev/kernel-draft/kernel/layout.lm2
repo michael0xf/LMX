@@ -36,8 +36,6 @@ layout:
         @lmx: hex
         @lmx: octal
         @lmx: quoted
-        # the literal family of a string given to a pointer
-        @lmx: string_literal
         # the TYPE of a literal left as written: a pointer of its own to the characters of its spelling
         @lmx: literal_spelling
         @lmx: signed_class
@@ -321,6 +319,13 @@ layout:
         @byte: bytes
         # a chunk of the eternal chain (an immutable branch); the collector judges only the other chain
         int: sealed
+        # the Arrays whose storage lies in the chunk, as entries at its end, in the order of their storage
+        size_t: owned
+    # the storage of an Array in a chunk: where it begins, the bytes taken for it and the Array that took it
+    KernelOwned:
+        @byte: start
+        size_t: bytes
+        @lmx: owner
     KernelArena:
         @KernelChunk: first
         @KernelChunk: last
@@ -334,6 +339,7 @@ layout:
         @KernelArena: scratch
         @KernelChunk: mark
         size_t: mark_used
+        size_t: mark_owned
         int: warm
         @KernelPages: pages
     # The chunks of an arena by the 4 KiB pages their bytes cover, built and read by its one user: linear probing,
@@ -485,6 +491,7 @@ layout:
         @@: arena
         @@: last
         @size_t: used
+        @size_t: owned
         @@: root
         @int: ready
         @@: slot_names

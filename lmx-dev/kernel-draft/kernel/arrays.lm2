@@ -223,7 +223,7 @@ Arrays:
                 new_capacity += padding
             if: item_size = 0U || new_capacity > (cast: (size_t) -1) / item_size
                 return: 1
-            @byte: backing Arena\arena_count_alignment\allocate(arena, new_capacity * item_size, Types\item\alignment(target))
+            @byte: backing Arena\arena_count_alignment_owner\allocate(arena, new_capacity * item_size, Types\item\alignment(target), item)
             if: backing = 0
                 return: 1
             if: length(item) != 0U

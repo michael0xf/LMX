@@ -276,8 +276,7 @@ Types:
             roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            roots\string_literal := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0 || roots\string_literal = 0
+            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                 return: 1
             []@char: spellings ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t" "lmx"]
             roots\types := Graph\arena_parent_count\create(arena arena\root length(spellings))
@@ -796,9 +795,6 @@ Types:
         quoted:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\quoted
-        string_literal:
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            return: roots\string_literal
         literal_spelling:
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             return: roots\literal_spelling
@@ -835,32 +831,6 @@ Types:
         alignment:
             @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
             return: \fields\alignment
-        # for the TYPE of a string record: the bytes its value points at, the characters and the NUL past them
-        string_bytes:
-            @KernelTypeFields: fields (cast: (@KernelTypeFields) item\storage)
-            @lmx: shape (cast: (@lmx) \fields\axes)
-            @@: extents (cast: (@@) shape\storage)
-            @lmx: pointer (cast: (@lmx) \fields\target)
-            @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
-            @lmx: character (cast: (@lmx) \pointer_fields\target)
-            return: (\(cast: (@size_t) extents[0]) + 1U) * Types\item\bytes(character)
-        ---
-    arena_target_count:
-        @KernelArena: arena
-        @lmx: target
-        size_t: count
-        return: @lmx
-        # the TYPE of the record a string given to a pointer makes: «string of count characters» over the pointer TYPE
-        # target, one for each count; every consumer of the value reads it as target
-        string_literal:
-            @lmx: shape Graph\arena_parent_count\create(arena 0 1U)
-            if: shape = 0
-                return: 0
-            @@: extents (cast: (@@) shape\storage)
-            extents[0] := Records\arena_description_source\write(arena, Types\arena_to_ref_lmx\size(arena), @count)
-            if: extents[0] = 0
-                return: 0
-            return: Types\arena_family_bytes_alignment_target_shape_requirements\intern(arena, Types\arena_to_ref_lmx\string_literal(arena), sizeof(@), sys\alignof(@), target, shape, 0)
         ---
     arena_item_to_size_t:
         @KernelArena: arena
@@ -969,19 +939,10 @@ Types:
                 if: requirements != 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                     return: 0
                 int: literal family = arena_to_ref_lmx\decimal(canonical) || family = arena_to_ref_lmx\hex(canonical) || family = arena_to_ref_lmx\octal(canonical) || family = arena_to_ref_lmx\quoted(canonical)
-                int: string family = arena_to_ref_lmx\string_literal(canonical)
-                if: literal = 0 && string = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
+                if: literal = 0 && family != arena_to_ref_lmx\pointer(canonical) && family != arena_to_ref_lmx\characters(canonical) && family != arena_to_ref_lmx\absent_size(canonical)
                     return: 0
                 if: literal != 0
                     if: Types\arena_type_to_int\scalar(canonical target) = 0 || bytes != Types\item\bytes(target) || alignment != Types\item\alignment(target) || shape != 0
-                        return: 0
-                    ---
-                # a string over a pointer to its characters, its one extent their count
-                if: string != 0
-                    if: target = 0 || bytes != sizeof(@) || alignment != sys\alignof(@) || shape = 0 || length(shape) != 1U
-                        return: 0
-                    @KernelTypeFields: pointed (cast: (@KernelTypeFields) target\storage)
-                    if: pointed\family != arena_to_ref_lmx\pointer(canonical) || Types\arena_type_to_int\scalar(canonical, (cast: (@lmx) \pointed\target)) = 0
                         return: 0
                     ---
                 if: family = arena_to_ref_lmx\pointer(canonical) && (bytes != sizeof(@) || alignment != sys\alignof(@) || shape != 0)

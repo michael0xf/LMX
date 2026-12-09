@@ -206,41 +206,20 @@ GraphTransfer:
                 if: owner = 0
                     \fields\error := 3
                     return: 0
+                # a pointer into the storage of an Array: the Array goes, or is shared, and the pointer keeps its place
+                @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(owner target)
+                if: region != 0
+                    @lmx: array region\owner
+                    @byte: copied context_value\copy(context, (cast: (@byte) array))
+                    if: copied = 0
+                        return: 0
+                    if: copied = (cast: (@byte) array)
+                        return: target
+                    @lmx: made (cast: (@lmx) copied)
+                    return: (cast: (@byte) made\storage) + (cast: (size_t) ((cast: (uintptr_t) target) - (cast: (uintptr_t) array\storage)))
                 if: GraphTransfer\owner_value\description(owner target) != 0
                     return: context_value\copy(context target)
                 return: target
-            ---
-        context_characters:
-            @lmx: context
-            @byte: first
-            size_t: bytes
-            return: @byte
-            # the characters of a string record, copied once; other pointers into them follow the copy. A value that is no
-            # address in the source is refused as a pointer's is
-            copy:
-                if: first = 0
-                    return: 0
-                @byte: mapped context_source\find(context first)
-                if: mapped != 0
-                    return: mapped
-                @TransferFields: fields (cast: (@TransferFields) context\storage)
-                @KernelArena: owner arena_address\find((cast: (@KernelArena) \fields\source), first)
-                if: owner = 0 || Retention\arena_address_count\inside(owner first bytes) = 0
-                    \fields\error := 3
-                    return: 0
-                @KernelArena: destination (cast: (@KernelArena) \fields\destination)
-                int: sealed (cast: (int) (\fields\materialize != 0))
-                if: sealed != 0
-                    Retention\arena_to_int\open(destination)
-                @byte: made Arena\arena_count_alignment\allocate(destination bytes sys\alignof(@))
-                if: sealed != 0
-                    Retention\arena_to_int\close(destination)
-                if: made = 0
-                    return: 0
-                Memory\destination_source_count\copy(made first bytes)
-                if: context_source_value_description_bytes\append(context first made 0 bytes) != 0
-                    return: 0
-                return: made
             ---
         # with materialize set, a copy may read a source whose Thread runs (an external preparation, queued:
         # HANDOFF.md#external-copy)
@@ -286,24 +265,30 @@ GraphTransfer:
                 return: absent
             if: family = Types\arena_to_ref_lmx\structure(source_arena) || family = Types\arena_to_ref_lmx\characters(source_arena)
                 @lmx: old (cast: (@lmx) source)
+                size_t: element_size sizeof(@)
+                if: family = Types\arena_to_ref_lmx\characters(source_arena)
+                    @lmx: element (cast: (@lmx) \type_fields\target)
+                    element_size := Types\item\bytes(element)
+                # the whole storage of an Array goes: its elements and what stands past them, as the NUL of a string
+                size_t: taken length(old)
+                @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(owner, (cast: (@byte) old\storage))
+                if: region != 0 && region\owner = old
+                    taken := region\bytes / element_size
                 int: sealed (cast: (int) (\fields\materialize != 0))
                 if: sealed != 0
                     Retention\arena_to_int\open(destination)
-                @lmx: copied Records\arena_description_parent_count\create(destination description parent(old) length(old))
+                @lmx: copied Records\arena_description_parent_count\create(destination description parent(old) taken)
                 if: sealed != 0
                     Retention\arena_to_int\close(destination)
                 if: copied = 0 || context_source_value_description_bytes\append(session, source, (cast: (@byte) copied), description, sizeof(lmx)) != 0
                     \fields\error := 1
                     return: 0
-                size_t: element_size sizeof(@)
-                if: family = Types\arena_to_ref_lmx\characters(source_arena)
-                    @lmx: element (cast: (@lmx) \type_fields\target)
-                    element_size := Types\item\bytes(element)
-                if: length(old) != 0U
-                    if: old\storage = 0 || context_source_value_description_bytes\append(session, (cast: (@byte) old\storage), (cast: (@byte) copied\storage), 0, length(old) * element_size) != 0
+                copied\length := length(old)
+                if: taken != 0U
+                    if: old\storage = 0 || context_source_value_description_bytes\append(session, (cast: (@byte) old\storage), (cast: (@byte) copied\storage), 0, taken * element_size) != 0
                         \fields\error := 1
                         return: 0
-                    Memory\destination_source_count\copy(copied\storage, old\storage, length(old) * element_size)
+                    Memory\destination_source_count\copy(copied\storage, old\storage, taken * element_size)
                 if: parent(old) != 0
                     @byte: parent context_value\copy(session, (cast: (@byte) old\parent))
                     if: parent = 0
@@ -374,15 +359,6 @@ GraphTransfer:
                 @@: before (cast: (@@) source)
                 @@: after (cast: (@@) copied)
                 \after := context_target\copy(session, (cast: (@byte) \before))
-            if: family = Types\arena_to_ref_lmx\string_literal(source_arena)
-                @@: before (cast: (@@) source)
-                @@: after (cast: (@@) copied)
-                \after := context_characters\copy(session, (cast: (@byte) \before), Types\item\string_bytes(description))
-                if: \before != 0 && \after = 0
-                    if: \fields\error = 0
-                        \fields\error := 1
-                    return: 0
-                ---
             return: copied
         ---
     context:

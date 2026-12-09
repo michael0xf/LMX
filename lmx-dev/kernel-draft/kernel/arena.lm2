@@ -23,6 +23,7 @@ Arena:
             arena\scratch := 0
             arena\mark := 0
             arena\mark_used := 0U
+            arena\mark_owned := 0U
             arena\warm := 0
             arena\pages := 0
             return: arena
@@ -33,6 +34,16 @@ Arena:
         size_t: alignment
         return: @byte
         allocate:
+            return: Arena\arena_count_alignment_owner\allocate(arena count alignment 0)
+    ---
+    arena_count_alignment_owner:
+        @KernelArena: arena
+        size_t: count
+        size_t: alignment
+        @lmx: owner
+        return: @byte
+        # count bytes; where owner is an Array, they are its storage, entered at the end of their chunk
+        allocate:
             if: arena = 0 || count = 0U || alignment = 0U
                 return: 0
             if: (alignment & (alignment - 1U)) != 0U
@@ -41,19 +52,22 @@ Arena:
             if: arena\run != 0
                 tail := arena\eternal_last
             if: tail != 0
-                @byte: available Arena\arena_count_alignment\chunk\take(tail)
+                @byte: available Arena\arena_count_alignment_owner\chunk\take(tail)
                 if: available != 0
                     return: available
                 # the chunks a rewind left after the tail are filled again before the heap is asked
                 while: arena\run = 0 && tail\next != 0
                     tail := tail\next
                     arena\last := tail
-                    available := Arena\arena_count_alignment\chunk\take(tail)
+                    available := Arena\arena_count_alignment_owner\chunk\take(tail)
                     if: available != 0
                         return: available
                     ---
             ---
             size_t: extra alignment - 1U
+            if: owner != 0
+                # the byte before owned storage, and its entry, aligned
+                extra := extra + sizeof(KernelOwned) + sizeof(@)
             size_t: maximum (cast: (size_t) -1)
             if: count > maximum - extra
                 return: 0
@@ -72,11 +86,12 @@ Arena:
             chunk\used := 0U
             chunk\bytes := bytes
             chunk\sealed := (cast: (int) (arena\run != 0))
+            chunk\owned := 0U
             # a scratch that outgrows what its earlier collections used: both heap blocks of this chunk are growth
             if: arena\warm != 0
                 Memory\observed\growth()
                 Memory\observed\growth()
-            @byte: result Arena\arena_count_alignment\chunk\take(chunk)
+            @byte: result Arena\arena_count_alignment_owner\chunk\take(chunk)
             if: result = 0
                 Memory\address\free(bytes)
                 Memory\address\free(chunk)
@@ -103,13 +118,36 @@ Arena:
             take:
                 if: chunk\bytes = 0 || chunk\used > chunk\capacity
                     return: 0
-                @byte: start chunk\bytes + chunk\used
+                # the entries of the owned storage stand at the end of the chunk
+                size_t: entries chunk\owned
+                if: owner != 0
+                    entries := entries + 1U
+                size_t: top chunk\capacity
+                if: entries != 0U
+                    top := chunk\capacity - chunk\capacity % sizeof(@)
+                    if: entries > top / sizeof(KernelOwned)
+                        return: 0
+                    top := top - entries * sizeof(KernelOwned)
+                # owned storage begins past the end of what stands before it, so that no address is both: the value of a
+                # record without payload, or one past another Array, and its first byte
+                size_t: from chunk\used
+                if: owner != 0
+                    from := from + 1U
+                if: from > top
+                    return: 0
+                @byte: start chunk\bytes + from
                 size_t: remainder (cast: (size_t) (cast: (uintptr_t) start)) & (alignment - 1U)
                 size_t: padding (alignment - remainder) & (alignment - 1U)
-                size_t: remaining chunk\capacity - chunk\used
+                size_t: remaining top - from
                 if: padding > remaining || count > remaining - padding
                     return: 0
-                chunk\used := chunk\used + padding + count
+                chunk\used := from + padding + count
+                if: owner != 0
+                    @KernelOwned: entry Arena\chunk_to_ref_KernelOwned\end(chunk) - entries
+                    entry\start := start + padding
+                    entry\bytes := count
+                    entry\owner := owner
+                    chunk\owned := entries
                 return: start + padding
     ---
     arena:
@@ -157,15 +195,18 @@ Arena:
             # the state a rewind returns this arena to
             arena\mark := arena\last
             arena\mark_used := arena\last\used
+            arena\mark_owned := arena\last\owned
         rewind:
             # Every record made since the mark is gone; the chunks stay and are filled again. For an arena its owner alone
             # uses, whose root tables did not change since the mark: the scratch of a collection
             @KernelChunk: chunk arena\mark
             chunk\used := arena\mark_used
+            chunk\owned := arena\mark_owned
             arena\last := chunk
             while: chunk\next != 0
                 chunk := chunk\next
                 chunk\used := 0U
+                chunk\owned := 0U
     ---
     chunk:
         @KernelChunk: chunk
@@ -176,6 +217,39 @@ Arena:
                 Memory\address\free(chunk\bytes)
                 Memory\address\free(chunk)
                 chunk := next_chunk
+    ---
+    chunk_to_ref_KernelOwned:
+        @KernelChunk: chunk
+        return: @KernelOwned
+        # the end of the entries of the owned storage of a chunk, entry i the one i + 1 before it
+        end:
+            return: (cast: (@KernelOwned) (chunk\bytes + (chunk\capacity - chunk\capacity % sizeof(@))))
+    ---
+    chunk_address_to_ref_KernelOwned:
+        @KernelChunk: chunk
+        @byte: address
+        return: @KernelOwned
+        # the owned storage of the chunk that holds address, one past its bytes included, or 0: the entries stand in the
+        # order of their storage, and one whose Array has taken other storage since is passed over
+        find:
+            uintptr_t: at (cast: (uintptr_t) address)
+            @KernelOwned: end Arena\chunk_to_ref_KernelOwned\end(chunk)
+            size_t: low 0U
+            size_t: high chunk\owned
+            while: low < high
+                size_t: middle low + (high - low) / 2U
+                @KernelOwned: probe end - (middle + 1U)
+                if: (cast: (uintptr_t) probe\start) <= at
+                    low := middle + 1U
+                else:
+                    high := middle
+                ---
+            if: low = 0U
+                return: 0
+            @KernelOwned: entry end - low
+            if: entry\owner = 0 || at - (cast: (uintptr_t) entry\start) > entry\bytes || (cast: (@byte) entry\owner\storage) != entry\start
+                return: 0
+            return: entry
     ---
     pages:
         @KernelPages: pages
@@ -337,6 +411,28 @@ Arena:
         held:
             return: (cast: (int) (Arena\arena_address_count_to_ref_KernelChunk\probe(arena address count) != 0))
         ---
+    arena_address_to_ref_KernelOwned:
+        @KernelArena: arena
+        @byte: address
+        return: @KernelOwned
+        # the Array storage that holds address, asked by the one user of the arena
+        held:
+            @KernelChunk: chunk Arena\arena_address_count_to_ref_KernelChunk\probe(arena address 0U)
+            if: chunk = 0
+                return: 0
+            return: Arena\chunk_address_to_ref_KernelOwned\find(chunk address)
+        # the same, asked by any reader: a walk of both chains
+        read:
+            if: arena = 0 || address = 0
+                return: 0
+            Memory\observed\search()
+            @KernelChunk: chunk Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\first) address 0U)
+            if: chunk = 0
+                chunk := Arena\head_address_count_to_ref_KernelChunk\find(Memory\cell\acquire(@arena\eternal_first) address 0U)
+            if: chunk = 0
+                return: 0
+            return: Arena\chunk_address_to_ref_KernelOwned\find(chunk address)
+    ---
     arena_address:
         @KernelArena: arena
         @byte: address

@@ -871,6 +871,77 @@ Expression:
         root:
             return: walk\roots[walk\lists[index]\first + number]
     ---
+    walk_stack_size_t_to_size_t:
+        @ExpressionWalk: walk
+        @size_t: stack
+        @size_t: top
+        return: size_t
+        # the next node to do in the walk over the nodes of an expression, post-order, from the stack of what waits for its arguments (the
+        # root put on it, top its height): the number of a node that is not done and whose arguments all are, 0 where the walk is over. The
+        # nodes a node waits for are put on the stack. The caller does the node, marks it done and asks again; the step holds no state
+        # of its own, so that Typing and Extent, one of which is called from inside the other's, walk the same way
+        next:
+            while: \top != 0U
+                size_t: number stack[\top - 1U]
+                if: walk\nodes[number - 1U]\done != 0
+                    \top := \top - 1U
+                    continue
+                size_t: pending 0U
+                size_t: which 0U
+                while: which < 3U
+                    size_t: child Expression\walk_number_index_to_size_t\child(walk number which)
+                    if: child != 0U && walk\nodes[child - 1U]\done = 0
+                        \top := \top + 1U
+                        stack[\top - 1U] := child
+                        pending := pending + 1U
+                    which := which + 1U
+                if: pending = 0U
+                    return: number
+            return: 0U
+    ---
+    walk_number_index_to_size_t:
+        @ExpressionWalk: walk
+        size_t: number
+        size_t: index
+        return: size_t
+        # the node that a node waits for at index, whose TYPE and static integer it is made of: the arguments of an operation, the arms of a
+        # conditional, the expression a group wraps, the TYPE of a cast and the expression it takes, the argument of a sizeof and of an
+        # alignof; 0 where there is none
+        child:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            if: made\form = Expression\forms\infix
+                if: index = 0U
+                    return: made\left
+                if: index = 1U
+                    return: made\right
+                return: 0U
+            if: made\form = Expression\forms\prefix || made\form = Expression\forms\suffix || made\form = Expression\forms\subscript
+                if: index = 0U
+                    return: made\left
+                return: 0U
+            if: made\form = Expression\forms\conditional
+                if: index = 0U
+                    return: made\left
+                if: index = 1U
+                    return: made\right
+                return: made\second
+            if: made\form != Expression\forms\operand || index > 1U
+                return: 0U
+            int: field Printer\arena_place\field(arena made\slot)
+            if: field = Printer\field\group && index = 0U
+                return: Expression\walk_node_to_size_t\inner(walk number)
+            if: field = Printer\field\frame && made\opens != 0U && walk\lists[made\opens - 1U]\count != 0U
+                @lmx: head Names\arena_slot\lookup(arena made\slot)
+                if: head = 0
+                    return: 0U
+                size_t: first walk\lists[made\opens - 1U]\first
+                if: index = 0U && (Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0 || Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "alignof") != 0)
+                    return: walk\roots[first]
+                if: index = 1U && walk\lists[made\opens - 1U]\count > 1U && Printer\arena_name_word\equals(arena head "cast") != 0
+                    return: walk\roots[first + 1U]
+            return: 0U
+    ---
     walk_node_to_int:
         @ExpressionWalk: walk
         size_t: number

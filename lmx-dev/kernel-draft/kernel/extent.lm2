@@ -159,7 +159,7 @@ Extent:
         @ExpressionWalk: walk
         size_t: root
         return: int
-        # the nodes under the root of an expression done, each after the nodes it is made of, read with a stack of what waits for them: 0,
+        # the nodes under the root of an expression done, each after the nodes it is made of, in the order that Expression gives them: 0,
         # or -1 where memory is short
         tree:
             size_t: room 3U * walk\node_count + 3U
@@ -168,26 +168,13 @@ Extent:
                 return: -1
             size_t: top 1U
             stack[0] := root
-            while: top != 0U
-                size_t: number stack[top - 1U]
-                if: walk\nodes[number - 1U]\done != 0
-                    top := top - 1U
-                    continue
-                size_t: pending 0U
-                size_t: which 0U
-                while: which < 3U
-                    size_t: child Typing\walk_number_index_to_size_t\child(walk number which)
-                    if: child != 0U && walk\nodes[child - 1U]\done = 0
-                        stack[top] := child
-                        top := top + 1U
-                        pending := pending + 1U
-                    which := which + 1U
-                if: pending = 0U
-                    if: Extent\walk_number_to_int\compute(walk number) < 0
-                        Memory\address\free(stack)
-                        return: -1
-                    walk\nodes[number - 1U]\done := 1
-                    top := top - 1U
+            size_t: number Expression\walk_stack_size_t_to_size_t\next(walk stack @top)
+            while: number != 0U
+                if: Extent\walk_number_to_int\compute(walk number) < 0
+                    Memory\address\free(stack)
+                    return: -1
+                walk\nodes[number - 1U]\done := 1
+                number := Expression\walk_stack_size_t_to_size_t\next(walk stack @top)
             Memory\address\free(stack)
             return: 0
     ---

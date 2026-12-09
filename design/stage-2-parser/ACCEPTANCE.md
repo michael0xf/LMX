@@ -60,7 +60,7 @@ Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; t
 | B1 `void` spelled in the parser | done | `79c55da4b` (named in its commit message) |
 | B2 counting `@` as pointers in a word | done for the count; the reading kept | `79c55da4b` removed `word_to_size_t`; `@` glued to its word is part of that word (square blog, 8 Dec, Opus's note of the author: `@type` and `@ type` differ) |
 | B3 `@` run keeps a prefix chain over atoms | kept | Opus, 8 Dec (group 1), with A3: «[] повторяют поведение @ везде» |
-| C1 comma part holding a sign becomes a group | kept | the author, 8 Dec: «Да, правильно» (`LMX_blog/2026-12-08-comma-wraps-operator-part.md`); the comma is never stored |
+| C1 comma part holding a sign becomes a group | removed | the author, 9 Dec: «Запятая это просто разделитель!!!!»; the former P0 is the reference (`LMX_blog/2026-12-09-old-parser-is-the-reference.md`) |
 | C2 operator-sign test | done | `b0e501956`: one list of signs (`Text\value\is_sign`); `operator_sign` removed |
 | C3 depth operator bytes | open: decided, code pending | Opus, 8 Dec (group 3): the list goes; before `(` only a word makes a call head, from the one forbidden set; Sonnet |
 | C4 call and colon heads; no call after an operator byte | open: decided, code pending | Opus, 8 Dec (group 3): the colon and call forms kept (grammar 2.1); the exception goes with C3; Sonnet |

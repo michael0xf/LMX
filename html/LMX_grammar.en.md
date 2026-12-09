@@ -330,7 +330,7 @@ Parentheses mark the boundaries of an anonymous LMX group: it is an Array and a 
 | `f(a (1 2 3) b)` | Three fields; the middle one is a Structure |
 
 <a id="empty-colon"></a>
-An empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`. A body containing `()` has one field and remains different:
+An empty `f:` and an explicitly empty vertical body have the same empty Frame as `f()`. A bracket opens an anonymous Structure wherever it stands, so `f: ()` is `f(())` and `f: () ()` is `f(()())`:
 
 ```lmx
 f:
@@ -367,20 +367,6 @@ In both cases the parenthesized region contains two anonymous Structures, `(1)` 
 A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)`. Ordinary actuals follow this rule: `subtract(right left)` supplies two simple values, and `subtract(right + 1, left)` makes the boundary after a computed value clear. The operator `:=` does not open a short form: `f(a := 1 b := 2)` and `f(a := 1, b := 2)` each supply two named actuals. A semicolon retains its structural role; it is not an ordinary actual separator.
 
 Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
-
-A comma ends an expression: a comma segment that holds a sign at its own level becomes an anonymous Structure of its fields, so `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals; a list without commas, such as `f(a + b)`, stays as its fields. A Frame is one field whatever its head, and a sign inside it does not count. In a vertical body of more than one line a line break separates as a comma does: a line that holds a sign at its own level becomes such a Structure, so that the sign cannot join the line before it, and a line without one stays as it is; a body of one line stays as its fields, like a list without commas. A line that holds only comments, Mix marks or disabled structures is not counted, since no reading of the fields counts them.
-
-```lmx
-values:
-    1
-    -2
-    3
-code:
-    x := 1
-    \radix := base
-```
-
-`values` holds `1`, a Structure with `-` and `2`, and `3`; `code` holds two Structures, one per line. A line at the same level never continues the expression of the line before it; a longer expression goes into brackets or onto deeper lines. A line break bounds an expression but makes no position: a comma at the end of a line is that line's trailing separator, and no position is skipped.
 
 <a id="levels"></a>
 ### 2.4 One tree, two vertical notations
@@ -450,7 +436,7 @@ D: (
 )
 ```
 
-The body of `D` holds one field, the parenthesized Structure, and that Structure has four fields: `a`, `b`, an anonymous Structure with the single field `c`, then `d`. The line containing `c` creates a nested Structure because it is one level deeper. The line containing `d` returns to the level of `a` and `b`.
+`D: ( … )` is `D(( … ))`: the bracket opens an anonymous Structure, as everywhere. It has four fields: `a`, `b`, an anonymous Structure with the single field `c`, then `d`. The line containing `c` creates a nested Structure because it is one level deeper. The line containing `d` returns to the level of `a` and `b`.
 
 Empty `()` is a bounded Structure. `(): value` instead has the distinct head `()` and a body containing `value`, just as `[]: value` has a symbolic head. A nonempty bounded group can also be a complete head before a colon, as in `(Model): p`; the group is retained as the complete head.
 
@@ -1117,7 +1103,7 @@ The EBNF records the forms described above. `::=` introduces a rule, `|` separat
 
 Lexical classes follow the rules for [names](#identifiers), [literals](#c-strings), [raw blocks](#raw-quotes) and [comments](#comments). Line endings outside protected forms follow the common [level rules](#levels): a blank physical line completes blocks to the local root and resets the level to 0.
 
-The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` contains one field, an empty Structure. The parameters `PREFIX`, `GROUP` and `INDEX` distinguish a square prefix, a standalone group and an index suffix. The rule `expression ::= source_region` uses the same content rules. Single-element wrappers are removed during evaluation under the [Expression rules](LMX_semantics.en.md#expression-structural-grouping); the source graph retains every group.
+The graph retains every written group. Empty `f()`, `f:` and vertical forms have the same empty body; `f: ()` is `f(())`. The parameters `PREFIX`, `GROUP` and `INDEX` distinguish a square prefix, a standalone group and an index suffix. The rule `expression ::= source_region` uses the same content rules. Single-element wrappers are removed during evaluation under the [Expression rules](LMX_semantics.en.md#expression-structural-grouping); the source graph retains every group.
 
 ```ebnf
     program             ::= { empty_line | physical_item }

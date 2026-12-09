@@ -105,8 +105,9 @@ class DocsAudit:
     def command(self, name: str, argv: list[str], run: Path, cancel: Event) -> dict:
         log = run / (name + ".log")
         started = time.monotonic()
+        # check_docs.py reads every tracked file: 70-185 s on this machine under load, so the limit is not 180 s
         state, code = execute(argv, self.root, self.environment(),
-                              log, 180, cancel, 0)
+                              log, 600, cancel, 0)
         raw = log.read_text(encoding="utf-8", errors="replace") if log.is_file() else ""
         lines = raw.splitlines()
         useful = [line for line in lines if line.strip() and not line.startswith(" ")]

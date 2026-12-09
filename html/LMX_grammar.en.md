@@ -599,7 +599,7 @@ Within a Mix document, the closing `}` ends a line comment. Consequently `{# )}`
 
 #### 2.8.1 Local source and attachment
 
-Mix adds marks alongside ordinary fields. Levels inside braces begin at zero regardless of the opening brace’s position. Quotes, comments and nested forms follow the common rules.
+Mix adds marks alongside ordinary fields. Levels inside braces begin at zero regardless of the opening brace’s position, and they are measured from column zero, as in any document: lines indented under `y: {` stand one level below the local root and form an anonymous Structure in the Mix, while lines at column zero are its fields. Quotes, comments and nested forms follow the common rules.
 
 Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a Frame headed by `end` with the field `blue`. The Mix handler reads this document as a mark that closes the latest active range with value `blue`.
 

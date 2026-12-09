@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 190, partial 36, not covered 54, not a parser rule 8.
+Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -192,9 +192,9 @@ Totals over 288 rule rows: covered 190, partial 36, not covered 54, not a parser
 | 2.6.7 | 2.6 | Table: a blank physical line completes all blocks down to the root. | 9 | template 4 | covered |
 | 2.6.8 | 2.6 | Table: end of input completes remaining forms that need no matching closing bracket. | 1, 8 | open tails at the end; refusal of unclosed brackets | covered |
 | 2.6.9 | 2.6 | After an ordinary newline, nesting depends on the next line's level and the open forms. | 1 | - | covered |
-| 2.6.1.1 | 2.6.1 | A line containing only level dots, optionally followed by a comment, marks its own level K. | 1 | dotted markers | partial (no comment after the dots) |
+| 2.6.1.1 | 2.6.1 | A line containing only level dots, optionally followed by a comment, marks its own level K. | 1 | 1 (a line of level dots, with or without a comment) | covered |
 | 2.6.1.2 | 2.6.1 | If children at K + 1 follow, a marker opens an anonymous Structure at K. | 1 | kind 12 with children | covered |
-| 2.6.1.3 | 2.6.1 | Otherwise a marker separates or closes a section. | 1 | - | not covered (every generated marker has children) |
+| 2.6.1.3 | 2.6.1 | Otherwise a marker separates or closes a section. | 1 | 1 (a dots-only line separates the section and adds no field) | covered |
 | 2.6.1.4 | 2.6.1 | One marker can complete the preceding anonymous section and begin the next. | 1 | consecutive fences | covered |
 | 2.6.1.5 | 2.6.1 | A marker one level below the deepest open level opens the anonymous Structure field itself, written after a scalar. | 1 | kind 13 with a marker | covered |
 | 2.6.1.6 | 2.6.1 | A level is open when a Frame left open on a line above holds it, or an earlier item line at that level opened it. | 1, 10, 11 | - | covered |
@@ -202,8 +202,8 @@ Totals over 288 rule rows: covered 190, partial 36, not covered 54, not a parser
 | 2.6.1.8 | 2.6.1 | Example: a / . / . . b / c gives a, an anonymous Structure holding b, and c. | 1 | dotted markers | covered |
 | 2.6.1.9 | 2.6.1 | After a: x, the marker stands at the open level of a. | 1, 10 | - | covered |
 | 2.6.1.10 | 2.6.1 | A fence of 3 to 80 dashes after the leading zone serves the same purpose as a marker. | 1, 10 | 3 and 80 dashes | covered |
-| 2.6.1.11 | 2.6.1 | A fence can be followed by horizontal whitespace, a # comment and separately attached Mix markup. | 1 | - | not covered |
-| 2.6.1.12 | 2.6.1 | An ordinary item such as else: or return: is written separately from the fence. | 1 | - | not covered |
+| 2.6.1.11 | 2.6.1 | A fence can be followed by horizontal whitespace, a # comment and separately attached Mix markup. | 1 | 1 (a comment after the fence; Mix markup after the fence is not generated) | partial (a comment after a fence is covered; attached Mix markup after a fence is not) |
+| 2.6.1.12 | 2.6.1 | An ordinary item such as else: or return: is written separately from the fence. | 1 | 1 (a fence followed by an item on its own line) | covered |
 | 2.6.1.13 | 2.6.1 | Example: match: value with indented fences delimits two anonymous child sections. | 1 | - | covered |
 | 2.6.1.14 | 2.6.1 | The final fence at level 0 completes match as a whole. | 1 | - | covered |
 | 2.6.1.15 | 2.6.1 | An anonymous section ends at the applicable lower level, another marker, a bounded delimiter, a blank line or EOF. | 1, 6, 9 | - | covered |

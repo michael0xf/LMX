@@ -71,6 +71,10 @@ ParserRandomCheck:
         size_t: st_top 0U
         size_t: failures 0U
         size_t: case_index 0U
+        @size_t: st_level 0
+        @size_t: st_prev 0
+        size_t: popped 0U
+        size_t: dotted 0U
         run:
             state := seed
             st_mode := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
@@ -80,6 +84,8 @@ ParserRandomCheck:
             st_indent := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_first := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_root := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_level := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             case_index := 0U
             failures := 0U
             while: case_index < 64U
@@ -93,6 +99,8 @@ ParserRandomCheck:
             Memory\address\free(st_indent)
             Memory\address\free(st_first)
             Memory\address\free(st_root)
+            Memory\address\free(st_level)
+            Memory\address\free(st_prev)
             Memory\address\free(text)
             Memory\address\free(dump)
             return: failures
@@ -101,11 +109,14 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
+            # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
+            # in indented notation each deeper indentation opens one level, whatever its width
+            dotted := pick\value(2U)
             size_t: roots 1U + pick\value(6U)
             dump_str\add("structure fields=")
             dump_num\add(roots)
             dump_str\add("\n")
-            push\add(0U, 1U, roots, 1U, 0U, 1U)
+            push\add(0U, 1U, roots, 1U, 0U, 1U, 0U)
             while: st_top != 0U
                 size_t: top st_top - 1U
                 if: st_left[top] = 0U
@@ -115,30 +126,55 @@ ParserRandomCheck:
                         text_str\add("]")
                     if: st_root[top] = 1U
                         text_str\add("\n")
+                    if: st_mode[top] = 1U
+                        popped := 1U
                     st_top := top
                     continue
                 size_t: depth st_depth[top]
                 size_t: last 0U
                 if: st_left[top] = 1U
                     last := 1U
+                size_t: kind pick\value(14U)
+                if: depth >= 6U || st_top >= 60U
+                    kind := pick\value(6U)
+                if: st_mode[top] = 0U && kind >= 11U
+                    kind := 0U
+                if: st_mode[top] = 0U && kind = 10U && last = 0U
+                    kind := 0U
+                # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
+                if: kind = 13U && st_prev[top] = 0U
+                    kind := 0U
+                if: kind = 13U
+                    st_left[top] := st_left[top] - 1U
+                    st_first[top] := 1U
+                    dump_indent\add(depth)
+                    dump_str\add("structure fields=")
+                    size_t: anon_fields 1U + pick\value(3U)
+                    dump_num\add(anon_fields)
+                    dump_str\add("\n")
+                    push\add(0U, 1U, anon_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                    st_prev[top] := 0U
+                    continue
                 if: st_mode[top] = 1U
+                    # 2.6: a fence at the level that stays open completes the open tail; no field
+                    if: popped = 1U && pick\value(3U) = 0U
+                        text_str\add("\n")
+                        prefix\add(top)
+                        text_str\add("---")
                     if: st_first[top] = 1U || st_root[top] = 0U
                         if: pick\value(4U) = 0U
                             text_str\add("  ")
                         text_str\add("\n")
-                        indent_text\add(st_indent[top])
+                        prefix\add(top)
                 if: st_mode[top] = 0U && st_first[top] = 1U
                     separator\run()
+                popped := 0U
                 st_first[top] := 1U
                 st_left[top] := st_left[top] - 1U
-                size_t: kind pick\value(12U)
-                if: depth >= 6U || st_top >= 60U
-                    kind := pick\value(6U)
-                if: st_mode[top] = 0U && kind = 11U
-                    kind := 0U
-                if: st_mode[top] = 0U && kind = 10U && last = 0U
-                    kind := 0U
                 field\run(kind, depth, top)
+                st_prev[top] := 0U
+                if: kind < 6U
+                    st_prev[top] := 1U
             return: text_used
         # one field of the body on top: its text goes to the source, its dump lines to the expected dump
         field:
@@ -146,6 +182,19 @@ ParserRandomCheck:
             size_t: depth
             size_t: top
             run:
+                # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
+                if: kind = 12U
+                    if: dotted = 0U || st_level[top] = 0U
+                        text_str\add("---")
+                    if: dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
+                        text_str\add("---")
+                    size_t: marker_fields 1U + pick\value(3U)
+                    dump_indent\add(depth)
+                    dump_str\add("structure fields=")
+                    dump_num\add(marker_fields)
+                    dump_str\add("\n")
+                    push\add(0U, 1U, marker_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                    return
                 size_t: start text_used
                 size_t: width 0U
                 size_t: fields 0U
@@ -180,7 +229,7 @@ ParserRandomCheck:
                     dump_str\add("structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
-                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U)
+                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 7U
                     word\run(1U)
@@ -193,7 +242,7 @@ ParserRandomCheck:
                     dump_str\add("\" body=structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
-                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U)
+                    push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 8U
                     text_str\add("[")
@@ -202,7 +251,7 @@ ParserRandomCheck:
                     dump_str\add("Square structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
-                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U)
+                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 9U
                     word\run(1U)
@@ -215,7 +264,7 @@ ParserRandomCheck:
                     dump_str\add("[\" body=structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
-                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U)
+                    push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 10U
                     word\run(1U)
@@ -228,7 +277,7 @@ ParserRandomCheck:
                     dump_str\add("\" body=structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
-                    push\add(0U, 0U, fields, depth + 1U, 0U, 0U)
+                    push\add(0U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 word\run(1U)
                 width := text_used - start
@@ -240,7 +289,7 @@ ParserRandomCheck:
                 dump_str\add("\" body=structure fields=")
                 dump_num\add(fields)
                 dump_str\add("\n")
-                push\add(0U, 1U, fields, depth + 1U, st_indent[top] + 4U, 0U)
+                push\add(0U, 1U, fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
         # the separator of two fields in one inline body: spaces, a tab or a comma, with optional spaces around it
         ---
         separator:
@@ -466,6 +515,7 @@ ParserRandomCheck:
             size_t: depth
             size_t: indent
             size_t: root
+            size_t: level
             add:
                 if: st_top >= 64U
                     return
@@ -476,6 +526,8 @@ ParserRandomCheck:
                 st_indent[st_top] := indent
                 st_first[st_top] := 0U
                 st_root[st_top] := root
+                st_level[st_top] := level
+                st_prev[st_top] := 0U
                 st_top := st_top + 1U
         ---
         pick:
@@ -554,6 +606,25 @@ ParserRandomCheck:
                 while: columns != 0U
                     dump_str\add(" ")
                     columns := columns - 1U
+        ---
+        dots:
+            size_t: count
+            add:
+                size_t: at 0U
+                while: at < count
+                    if: at != 0U
+                        text_str\add(" ")
+                    text_str\add(".")
+                    at := at + 1U
+        ---
+        prefix:
+            size_t: top
+            add:
+                if: dotted = 0U
+                    indent_text\add(st_indent[top])
+                if: dotted != 0U && st_level[top] != 0U
+                    dots\add(st_level[top])
+                    text_str\add(" ")
         ---
         indent_text:
             size_t: columns

@@ -44,6 +44,9 @@ MemoryCheck:
         result := canonical_to_int\elements(canonical)
         if: result != 0
             return: result
+        result := canonical_to_int\past(canonical)
+        if: result != 0
+            return: result
         if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 4
         Platform\text\line("kernel memory: PASS")
@@ -214,6 +217,56 @@ MemoryCheck:
         # A plain pointer to a scalar addresses dense storage, whose elements carry no TYPE. A collection keeps the chunk its
         # target lies in by the TYPE the pointer carries, never by a TYPE it reads from the target, and releases that chunk
         # once no root reaches it
+        # A pointer one past the storage of an Array is the Array's, as the owned region of the arena says: a retention holds it, a copy
+        # puts it one past the copied storage, at the same offset, and a collection keeps the Array that only it holds and lets it go
+        # with the pointer. The end of the bytes of an ordinary record is no pointer into it: only the storage of an Array has one
+        past:
+            @KernelArena: arena Message\canonical_chunk_size\open(canonical 1024U)
+            @KernelArena: other Message\canonical_chunk_size\open(canonical 1024U)
+            @KernelArena: scratch Message\canonical_chunk_size\open(canonical 1024U)
+            if: arena = 0 || other = 0 || scratch = 0
+                return: 130
+            @lmx: graph Graph\arena_parent_count\create(arena 0 1U)
+            if: graph = 0 || Message\arena_graph\plain(arena graph) = 0 || Message\arena_graph\plain(other other\root) = 0 || Message\arena_graph\plain(scratch scratch\root) = 0
+                return: 131
+            @byte: before Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            @lmx: array Admission\arena_element_count\terminated(arena, Types\arena_to_ref_lmx\integer(arena), 3000U)
+            @byte: behind Arena\arena_count_alignment\allocate(arena 2000U sys\alignof(@))
+            if: before = 0 || array = 0 || behind = 0
+                return: 132
+            @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\read(arena, (cast: (@byte) array\storage))
+            if: region = 0 || region\owner != array
+                return: 133
+            @byte: first region\start
+            @byte: beyond region\start + region\bytes
+            @lmx: int_pointer Types\arena_item\pointer(arena Types\arena_to_ref_lmx\integer(arena))
+            @byte: record Records\arena_description_source\write(arena int_pointer @beyond)
+            if: int_pointer = 0 || record = 0 || Graph\arena_owner_index_value\put(arena graph 0U record) != 0
+                return: 134
+            if: Retention\scratch_owner_branch\collect(scratch arena graph) = 0
+                return: 135
+            @lmx: copied GraphTransfer\source_destination_graph_eternal_roots\copy(arena other graph 0)
+            if: copied = 0
+                return: 136
+            @@: slots (cast: (@@) copied\storage)
+            @@: moved (cast: (@@) slots[0])
+            @byte: address (cast: (@byte) \moved)
+            @KernelOwned: copied_region Arena\arena_address_to_ref_KernelOwned\read(other address)
+            if: copied_region = 0 || copied_region\bytes != region\bytes || address != copied_region\start + copied_region\bytes || address = beyond
+                return: 137
+            if: Collection\arena_thread\collect(arena 0) != 0
+                return: 138
+            @KernelOwned: kept Arena\arena_address_to_ref_KernelOwned\read(arena beyond)
+            if: kept = 0 || kept\owner != array || Arena\arena_address\held_value(arena, (cast: (@byte) array)) != 1
+                return: 139
+            @lmx: spare Graph\arena_parent_count\create(arena 0 0U)
+            if: spare = 0 || Graph\arena_owner_index_value\put(arena graph 0U (cast: (@byte) spare)) != 0 || Collection\arena_thread\collect(arena 0) != 0
+                return: 140
+            if: Arena\arena_address\owns_address(arena first) != 0
+                return: 141
+            if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(other) != 0 || Ownership\arena\release(arena) != 0
+                return: 142
+            return: 0
         scalars:
             @KernelArena: arena Message\canonical_chunk_size\open(canonical 1024U)
             if: arena = 0

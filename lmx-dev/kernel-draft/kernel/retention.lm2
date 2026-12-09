@@ -64,7 +64,8 @@ Retention:
                 @lmx: row (cast: (@lmx) slots[index])
                 @RetentionVisitFields: fields (cast: (@RetentionVisitFields) row\storage)
                 uintptr_t: beginning (cast: (uintptr_t) \fields\value)
-                if: address = beginning || (address > beginning && address - beginning < \fields\bytes)
+                # the storage of an Array has no description of its own: its range holds the end of its bytes too
+                if: Arena\address_start_bytes_storage\inside(address, beginning, \fields\bytes, (cast: (int) (\fields\description = 0))) != 0
                     return: 1
                 index += 1U
             return: 0

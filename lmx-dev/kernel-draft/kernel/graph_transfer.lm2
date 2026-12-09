@@ -121,7 +121,8 @@ GraphTransfer:
                 @lmx: row (cast: (@lmx) rows[index])
                 @TransferPairFields: pair (cast: (@TransferPairFields) row\storage)
                 uintptr_t: start (cast: (uintptr_t) \pair\source)
-                if: address = start || (address > start && address - start < \pair\bytes)
+                # the pair of the storage of an Array has no description of its own: it answers for the end of its bytes too
+                if: Arena\address_start_bytes_storage\inside(address, start, \pair\bytes, (cast: (int) (\pair\description = 0))) != 0
                     return: (cast: (@byte) \pair\value) + (address - start)
                 index += 1U
             return: 0

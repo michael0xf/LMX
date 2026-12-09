@@ -225,6 +225,23 @@ Arena:
         end:
             return: (cast: (@KernelOwned) (chunk\bytes + (chunk\capacity - chunk\capacity % sizeof(@))))
     ---
+    address_start_bytes_storage:
+        uintptr_t: address
+        uintptr_t: start
+        size_t: bytes
+        int: storage
+        return: int
+        # Whether an address lies in the bytes that begin at start. The bytes of a record end with its last byte: what stands one
+        # past them belongs to the record next to it. The storage of an Array ends one past its last byte too: that is the address
+        # a pointer one past the Array holds, and the owned region of the arena says the same. The one place of this boundary: the
+        # lookup of an owned region, a retention and a copy ask it, and a blanket end-inclusive test would take a neighbour's record
+        inside:
+            if: address = start
+                return: 1
+            if: address < start
+                return: 0
+            return: (cast: (int) (address - start < bytes || (storage != 0 && address - start = bytes)))
+    ---
     chunk_address_to_ref_KernelOwned:
         @KernelChunk: chunk
         @byte: address
@@ -247,7 +264,7 @@ Arena:
             if: low = 0U
                 return: 0
             @KernelOwned: entry end - low
-            if: entry\owner = 0 || at - (cast: (uintptr_t) entry\start) > entry\bytes || (cast: (@byte) entry\owner\storage) != entry\start
+            if: entry\owner = 0 || Arena\address_start_bytes_storage\inside(at, (cast: (uintptr_t) entry\start), entry\bytes, 1) = 0 || (cast: (@byte) entry\owner\storage) != entry\start
                 return: 0
             return: entry
     ---

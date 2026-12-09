@@ -18,8 +18,21 @@ L1State:
                     return: 0
                 return: Types\arena_spelled_description\get(canonical text) != 0
         ---
+        # a TYPE name: a system TYPE of the kernel's table, or a header type declared in the job
+        name:
+            @KernelArena: arena
+            @lmx: state
+            @char: text
+            size_t: count
+            return: int
+            test:
+                if: L1State\types\system\name(arena text count) != 0
+                    return: 1
+                return: L1Headers\types\has\test(arena state text count) != 0
+        ---
         head_unknown:
             @KernelArena: arena
+            @lmx: state
             @char: text
             size_t: count
             return: int
@@ -31,7 +44,7 @@ L1State:
                     start := 2U
                 if: text[start] < 'A' || text[start] > 'Z'
                     return: 0
-                if: start = 0U && L1State\types\system\name(arena text count) != 0
+                if: start = 0U && L1State\types\name\test(arena state text count) != 0
                     return: 0
                 return: 1
         ---
@@ -54,6 +67,7 @@ L1State:
         # a frame at a position is a TYPE when its first field names one, is a pointer, or is const
         frame_is_type:
             @KernelArena: arena
+            @lmx: state
             @lmx: frame
             return: int
             test:
@@ -68,7 +82,7 @@ L1State:
                     return: 0
                 @lmx: spelled L1State\types\word\of(arena cell)
                 if: spelled != 0
-                    return: L1State\types\system\name(arena (cast: (@char) spelled\storage) length(spelled)) != 0
+                    return: L1State\types\name\test(arena state (cast: (@char) spelled\storage) length(spelled)) != 0
                 if: Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                     return: 0
                 @lmx: head L1Graph\cell_name\lookup(arena cell)
@@ -76,7 +90,7 @@ L1State:
                     return: 0
                 if: L1Graph\pointer_depth\leading(arena head) != 0U || L1Graph\head_equals\same(arena head "const") != 0
                     return: 1
-                return: L1State\types\system\name(arena (cast: (@char) head\storage) length(head)) != 0
+                return: L1State\types\name\test(arena state (cast: (@char) head\storage) length(head)) != 0
         ---
     ---
     # The search for a frame named word: the Structures of the graph are walked on an explicit stack of indexes, which
@@ -134,16 +148,19 @@ L1State:
             return: found
         ---
     ---
-    # The state of one writer job is one record of the arena: its cells hold the heads of the two lists kept in the arena,
-    # the imports being read (cell 0, the active stack) and the imports read (cell 1, the done list). An item is a record
-    # of two cells: its name (cell 0, interned, so that equal paths are the same record) and the next item (cell 1).
+    # The state of one writer job is one record of the arena: its cells hold the heads of the lists kept in the arena. Cell 0
+    # is the stack of the imports being read, cell 1 the imports read, cell 2 the header types declared, cell 3 the names
+    # emitted for the importing unit, cell 4 the header units loaded by the platform. The names of paths and types are
+    # interned, so equal names are the same record.
+    job:
+        @KernelArena: arena
+        return: @lmx
+        create:
+            return: RuntimeRecords\arena_parent_count\create_shape(arena arena\root 5U)
+    ---
+    # The imports: an item of the stack and of the done list is a record of two cells, its name (cell 0, interned) and the
+    # next item (cell 1).
     imports:
-        job:
-            @KernelArena: arena
-            return: @lmx
-            create:
-                return: RuntimeRecords\arena_parent_count\create_shape(arena arena\root 2U)
-        ---
         # push the path on the active stack (active != 0) or on the done list
         push:
             @KernelArena: arena

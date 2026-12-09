@@ -30,6 +30,9 @@ L1StateCheck:
         return: int
         checks:
             # the TYPE names: the kernel's table spells them; a name it does not spell is not a TYPE
+            @lmx: state L1State\job\create(arena)
+            if: state = 0
+                return: 6
             if: L1State\types\system\name(arena "int" 3U) != 1 || L1State\types\system\name(arena "size_t" 6U) != 1 || L1State\types\system\name(arena "uintptr_t" 9U) != 1
                 return: 10
             if: L1State\types\system\name(arena "FILE" 4U) != 0 || L1State\types\system\name(arena "u8" 2U) != 0 || L1State\types\system\name(arena "Foo" 3U) != 0
@@ -37,9 +40,9 @@ L1StateCheck:
             if: L1State\types\system\name(arena "" 0U) != 0
                 return: 12
             # the unknown heads: an uppercase head that is not a TYPE, after an optional c. door
-            if: L1State\types\head_unknown\test(arena "Foo" 3U) != 1 || L1State\types\head_unknown\test(arena "c.FILE" 6U) != 1
+            if: L1State\types\head_unknown\test(arena state "Foo" 3U) != 1 || L1State\types\head_unknown\test(arena state "c.FILE" 6U) != 1
                 return: 13
-            if: L1State\types\head_unknown\test(arena "int" 3U) != 0 || L1State\types\head_unknown\test(arena "c.int" 5U) != 0 || L1State\types\head_unknown\test(arena "@int" 4U) != 0
+            if: L1State\types\head_unknown\test(arena state "int" 3U) != 0 || L1State\types\head_unknown\test(arena state "c.int" 5U) != 0 || L1State\types\head_unknown\test(arena state "@int" 4U) != 0
                 return: 14
             # the search for the frame L1 in sources read through the one parser
             @lmx: marked L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1:\n    int: x 5\n"))
@@ -60,20 +63,19 @@ L1StateCheck:
             @@: untyped_cell L1Graph\slot_at\address(untyped_frame L1Graph\first_active\index(arena untyped_frame 0U))
             @lmx: typed_body \typed_cell
             @lmx: untyped_body \untyped_cell
-            if: L1State\types\frame_is_type\test(arena typed_body) != 1 || L1State\types\frame_is_type\test(arena untyped_body) != 0
+            if: L1State\types\frame_is_type\test(arena state typed_body) != 1 || L1State\types\frame_is_type\test(arena state untyped_body) != 0
                 return: 24
             # the imports: the active stack and the done list keep paths apart; pop leaves the last active path; reset
             # forgets both lists
-            @lmx: job L1State\imports\job\create(arena)
-            if: job = 0 || L1State\imports\push\entry(arena job "a.lm1" 5U 1) != 0 || L1State\imports\found\entry(arena job "a.lm1" 5U 1) != 1
+            if: state = 0 || L1State\imports\push\entry(arena state "a.lm1" 5U 1) != 0 || L1State\imports\found\entry(arena state "a.lm1" 5U 1) != 1
                 return: 60
-            if: L1State\imports\found\entry(arena job "b.lm1" 5U 1) != 0 || L1State\imports\push\entry(arena job "b.lm1" 5U 0) != 0
+            if: L1State\imports\found\entry(arena state "b.lm1" 5U 1) != 0 || L1State\imports\push\entry(arena state "b.lm1" 5U 0) != 0
                 return: 61
-            if: L1State\imports\found\entry(arena job "b.lm1" 5U 0) != 1 || L1State\imports\found\entry(arena job "b.lm1" 5U 1) != 0
+            if: L1State\imports\found\entry(arena state "b.lm1" 5U 0) != 1 || L1State\imports\found\entry(arena state "b.lm1" 5U 1) != 0
                 return: 62
-            if: L1State\imports\pop\entry(job) != 0 || L1State\imports\found\entry(arena job "a.lm1" 5U 1) != 0
+            if: L1State\imports\pop\entry(state) != 0 || L1State\imports\found\entry(arena state "a.lm1" 5U 1) != 0
                 return: 63
-            if: L1State\imports\reset\entry(job) != 0 || L1State\imports\found\entry(arena job "b.lm1" 5U 0) != 0
+            if: L1State\imports\reset\entry(state) != 0 || L1State\imports\found\entry(arena state "b.lm1" 5U 0) != 0
                 return: 64
             # the bare import: the directory of the source with the file name; no directory gives the file name; a drive
             # gives the drive with the file name; a backslash is kept as written
@@ -89,5 +91,71 @@ L1StateCheck:
             @lmx: back L1State\imports\resolve\bare(arena "dir\\own.lm1" 11U "x.lm1" 5U)
             if: back = 0 || length(back) != 9U || Memory\left_right_count\compare((cast: (@char) back\storage) "dir\\x.lm1" 9U) != 0
                 return: 68
+            # the header units: a form is registered by its name and kind; a repeated name is refused; a type alias is
+            # registered, and the other forms are refused by a text
+            @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Point\n    int: x 0\n    int: y 0\nenum: Color\n    red 0\n    green 1\ntype: Index size_t\n"))
+            if: unit = 0
+                return: 70
+            if: L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 0U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 1U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 2U)) != 0
+                return: 71
+            if: L1Headers\types\has\test(arena state "Point" 5U) != 1 || L1Headers\types\kind_of\get(arena state "Point" 5U) != L1Headers\kinds\of(arena "struct" 6U)
+                return: 72
+            if: L1Headers\types\kind_of\get(arena state "Color" 5U) != L1Headers\kinds\of(arena "enum" 4U) || L1Headers\types\has\test(arena state "Index" 5U) != 1
+                return: 73
+            if: L1Headers\check\item(arena state L1Headers\cells\nth(arena unit 0U)) = 0
+                return: 74
+            @lmx: refused L1Graph\read\source(PrinterCheck\arena_text\made(arena "union: X\nfn: f\nif: x\nint: g 0\n"))
+            if: refused = 0
+                return: 75
+            if: Memory\left_right_count\compare((cast: (@char) (L1Headers\check\item(arena state L1Headers\cells\nth(arena refused 0U)))), "union", 5U) != 0 || Memory\text\measure(L1Headers\check\item(arena state L1Headers\cells\nth(arena refused 0U))) != 5U
+                return: 76
+            if: Memory\text\measure(L1Headers\check\item(arena state L1Headers\cells\nth(arena refused 1U))) != 28U || Memory\text\measure(L1Headers\check\item(arena state L1Headers\cells\nth(arena refused 3U))) != 28U
+                return: 77
+            if: Memory\text\measure(L1Headers\check\item(arena state L1Headers\cells\nth(arena refused 2U))) != 15U
+                return: 78
+            # the fields and their dependencies: a field of a registered struct type by value waits for its emission; a
+            # pointer to it is no dependency; the structure is ready when its by-value dependencies are emitted
+            @lmx: line L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Line\n    Point: a 0\n    @Point: b 0\n"))
+            if: line = 0
+                return: 90
+            @lmx: line_body \(L1Headers\cells\nth(arena line 0U))
+            @lmx: line_fields L1Headers\frame\fields\of(arena line_body)
+            if: line_fields = 0
+                return: 91
+            @@: field_a L1Headers\cells\nth(arena line_fields 0U)
+            @@: field_b L1Headers\cells\nth(arena line_fields 1U)
+            @lmx: spell_a L1Headers\spell\head(arena field_a)
+            @lmx: spell_b L1Headers\spell\head(arena field_b)
+            if: spell_a = 0 || length(spell_a) != 5U || Memory\left_right_count\compare((cast: (@char) spell_a\storage), "Point", 5U) != 0
+                return: 92
+            if: spell_b = 0 || length(spell_b) != 6U || Memory\left_right_count\compare((cast: (@char) spell_b\storage), "@Point", 6U) != 0
+                return: 93
+            if: L1Headers\deps\first_unready\of(arena state field_a) = 0 || L1Headers\deps\first_unready\of(arena state field_b) != 0
+                return: 94
+            if: L1Headers\deps\struct_ready\of(arena state line_body) != 0
+                return: 95
+            @lmx: point Names\arena_bytes_count\intern(arena "Point" 5U)
+            if: L1Headers\emitted\add\run(arena state point) != 0
+                return: 96
+            if: L1Headers\deps\first_unready\of(arena state field_a) != 0 || L1Headers\deps\struct_ready\of(arena state line_body) != 1
+                return: 97
+            # the names of a unit are emitted by mark; a loaded unit is found again by its path
+            if: L1Headers\emitted\mark\run(arena state unit) != 0
+                return: 100
+            @lmx: color Names\arena_bytes_count\intern(arena "Color" 5U)
+            if: L1Headers\emitted\has\test(arena state color) != 1
+                return: 101
+            if: L1Headers\loaded\add\run(arena state "a.h.lm1" 7U unit) != 0 || L1Headers\loaded\root\get(arena state "a.h.lm1" 7U) != unit
+                return: 110
+            # a function pointer: its three parts are its name, its parameters and its return type; with parameters and a
+            # return type that are not registered header types it is ready
+            @lmx: fp L1Graph\read\source(PrinterCheck\arena_text\made(arena "fnptr: F (int: a 0) int\n"))
+            if: fp = 0
+                return: 120
+            @lmx: fp_body \(L1Headers\cells\nth(arena fp 0U))
+            if: L1Headers\check\item(arena state L1Headers\cells\nth(arena fp 0U)) != 0
+                return: 121
+            if: L1Headers\frame\fnptr_parts\test(arena fp_body) != 0 || L1Headers\deps\fnptr_ready\of(arena state fp_body) != 1
+                return: 122
             return: 0
     ---

@@ -9,6 +9,7 @@ L1Headers:
         @KernelArena: arena
         @lmx: head
         @char: word
+        size_t: count
         return: int
         # the head of a cell is the word, or the word between the backquotes of a name written so
         same:
@@ -20,7 +21,6 @@ L1Headers:
             if: n >= 2U && bytes[0] = '`' && bytes[n - 1U] = '`'
                 start := 1U
                 n := n - 2U
-            size_t: count Memory\text\measure(word)
             return: n = count && Memory\left_right_count\compare(bytes + start word count) = 0
     ---
     # the nth active cell of a Structure (a disabled cell is not counted), or 0 when there is none
@@ -225,7 +225,7 @@ L1Headers:
                     @lmx: head L1Graph\cell_name\lookup(arena cell)
                     if: head = 0
                         continue
-                    if: L1Headers\heads\same(arena head "struct") = 0 && L1Headers\heads\same(arena head "enum") = 0 && L1Headers\heads\same(arena head "fnptr") = 0 && L1Headers\heads\same(arena head "type") = 0 && L1Headers\heads\same(arena head "foreign") = 0
+                    if: L1Headers\heads\same(arena head "struct" 6U) = 0 && L1Headers\heads\same(arena head "enum" 4U) = 0 && L1Headers\heads\same(arena head "fnptr" 5U) = 0 && L1Headers\heads\same(arena head "type" 4U) = 0 && L1Headers\heads\same(arena head "foreign" 7U) = 0
                         continue
                     @lmx: name L1Headers\frame\name\of(arena body)
                     if: name != 0 && L1Headers\emitted\add\run(arena state name) != 0
@@ -301,7 +301,7 @@ L1Headers:
                 @@: at cell
                 @lmx: value \at
                 @lmx: head L1Graph\cell_name\lookup(arena at)
-                while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "const") != 0
+                while: value != 0 && head != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "const" 5U) != 0
                     @@: first L1Headers\cells\nth(arena value 0U)
                     if: first = 0
                         return: 0
@@ -351,7 +351,7 @@ L1Headers:
                 if: value = 0
                     return: 0
                 @lmx: head L1Graph\cell_name\lookup(arena cell)
-                if: head = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Headers\heads\same(arena head "immutable") = 0
+                if: head = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Headers\heads\same(arena head "immutable" 9U) = 0
                     @lmx: dep L1Headers\byval\field\name(arena state cell)
                     if: dep != 0 && L1Headers\emitted\has\test(arena state dep) = 0
                         return: dep
@@ -374,7 +374,7 @@ L1Headers:
                     positions[depth - 1U] := at + 1U
                     @lmx: inner \item
                     @lmx: inner_head L1Graph\cell_name\lookup(arena item)
-                    if: inner != 0 && inner_head != 0 && Records\value\type_of((cast: (@byte) inner)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena inner_head "immutable") != 0
+                    if: inner != 0 && inner_head != 0 && Records\value\type_of((cast: (@byte) inner)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena inner_head "immutable" 9U) != 0
                         if: depth = room
                             room := room * 2U
                             @@lmx: wider (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
@@ -462,19 +462,19 @@ L1Headers:
                 return: "executable body"
             if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                 return: "unsupported header unit form"
-            if: L1Headers\heads\same(arena head "struct") != 0 || L1Headers\heads\same(arena head "enum") != 0 || L1Headers\heads\same(arena head "fnptr") != 0
+            if: L1Headers\heads\same(arena head "struct" 6U) != 0 || L1Headers\heads\same(arena head "enum" 4U) != 0 || L1Headers\heads\same(arena head "fnptr" 5U) != 0
                 @lmx: name L1Headers\frame\name\of(arena value)
                 if: name = 0
                     return: "type missing name"
                 return: L1Headers\types\add\run(arena state (cast: (@char) name\storage) length(name) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
-            if: L1Headers\heads\same(arena head "foreign") != 0
+            if: L1Headers\heads\same(arena head "foreign" 7U) != 0
                 @lmx: foreign_name L1Headers\frame\name\of(arena value)
                 if: foreign_name = 0
                     return: "foreign type missing name"
                 return: L1Headers\types\add\run(arena state (cast: (@char) foreign_name\storage) length(foreign_name) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
-            if: L1Headers\heads\same(arena head "include") != 0
+            if: L1Headers\heads\same(arena head "include" 7U) != 0 || L1Headers\heads\same(arena head "external" 8U) != 0 || L1Headers\heads\same(arena head "prototype" 9U) != 0
                 return: 0
-            if: L1Headers\heads\same(arena head "type") != 0
+            if: L1Headers\heads\same(arena head "type" 4U) != 0
                 @@: first_part L1Headers\cells\nth(arena value 0U)
                 if: first_part = 0
                     return: "type alias missing name"
@@ -495,7 +495,7 @@ L1Headers:
                     if: after_tag != 0
                         after_tag := 0
                     else:
-                        if: L1Headers\heads\same(arena word_part "enum") != 0 || L1Headers\heads\same(arena word_part "struct") != 0 || L1Headers\heads\same(arena word_part "union") != 0
+                        if: L1Headers\heads\same(arena word_part "enum" 4U) != 0 || L1Headers\heads\same(arena word_part "struct" 6U) != 0 || L1Headers\heads\same(arena word_part "union" 5U) != 0
                             after_tag := 1
                         else:
                             if: L1State\types\name\test(arena state chars n) = 0
@@ -503,11 +503,11 @@ L1Headers:
                     at := at + 1U
                     part := L1Headers\cells\nth(arena value at)
                 return: L1Headers\types\add\run(arena state (cast: (@char) alias\storage) length(alias) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
-            if: L1Headers\heads\same(arena head "if") != 0 || L1Headers\heads\same(arena head "while") != 0 || L1Headers\heads\same(arena head "for") != 0 || L1Headers\heads\same(arena head "switch") != 0 || L1Headers\heads\same(arena head "goto") != 0 || L1Headers\heads\same(arena head "throw") != 0 || L1Headers\heads\same(arena head "return") != 0
+            if: L1Headers\heads\same(arena head "if" 2U) != 0 || L1Headers\heads\same(arena head "while" 5U) != 0 || L1Headers\heads\same(arena head "for" 3U) != 0 || L1Headers\heads\same(arena head "switch" 6U) != 0 || L1Headers\heads\same(arena head "goto" 4U) != 0 || L1Headers\heads\same(arena head "throw" 5U) != 0 || L1Headers\heads\same(arena head "return" 6U) != 0
                 return: "executable body"
-            if: L1Headers\heads\same(arena head "predef") != 0
+            if: L1Headers\heads\same(arena head "predef" 6U) != 0
                 return: 0
-            if: L1Headers\heads\same(arena head "external") != 0 || L1Headers\heads\same(arena head "import") != 0 || L1Headers\heads\same(arena head "os") != 0 || L1Headers\heads\same(arena head "ifdef") != 0
+            if: L1Headers\heads\same(arena head "import" 6U) != 0 || L1Headers\heads\same(arena head "os" 2U) != 0 || L1Headers\heads\same(arena head "ifdef" 5U) != 0
                 return: "executable body"
             return: "unsupported header unit form"
     ---    # the walk of a unit and of the headers it imports, in the order of its items: an import walks its headers first, depth
@@ -623,7 +623,7 @@ L1Headers:
                     continue
                 @lmx: head L1Graph\cell_name\lookup(arena cell)
                 @lmx: value \cell
-                if: head != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "predef") != 0
+                if: head != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "predef" 6U) != 0
                     pendings[top] := value
                     atoms[top] := 0U
                     continue
@@ -722,7 +722,7 @@ L1Headers:
                     @lmx: head L1Graph\cell_name\lookup(arena cell)
                     if: head = 0
                         continue
-                    if: L1Headers\heads\same(arena head "struct") != 0
+                    if: L1Headers\heads\same(arena head "struct" 6U) != 0
                         @lmx: name L1Headers\frame\name\of(arena body)
                         if: name = 0 || L1Headers\emitted\has\test(arena state name) != 0
                             continue
@@ -738,7 +738,7 @@ L1Headers:
                             field_at := field_at + 1U
                             field := L1Headers\cells\nth(arena fields field_at)
                         continue
-                    if: L1Headers\heads\same(arena head "fnptr") != 0
+                    if: L1Headers\heads\same(arena head "fnptr" 5U) != 0
                         @lmx: fname L1Headers\frame\name\of(arena body)
                         if: fname = 0 || L1Headers\emitted\has\test(arena state fname) != 0 || L1Headers\frame\fnptr_parts\test(arena body) != 0
                             continue

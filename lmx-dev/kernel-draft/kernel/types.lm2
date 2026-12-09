@@ -473,6 +473,32 @@ Types:
                 return: 0
             return: (cast: (@lmx) \slot)
         ---
+    # the system TYPE that a spelling of count bytes names: the names bound to the cells of the namespace are compared with it by
+    # their length and their bytes, so the spelling is neither measured nor interned into the shared arena; 0 where it names none
+    arena_bytes_description:
+        @KernelArena: arena
+        @char: spelled
+        size_t: count
+        return: @lmx
+        get:
+            if: spelled = 0 || count = 0U
+                return: 0
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) canonical\root\storage)
+            @lmx: types roots\types
+            if: types = 0
+                return: 0
+            @@: slots (cast: (@@) types\storage)
+            size_t: i 0U
+            while: i < length(types)
+                @lmx: name Names\arena_slot\lookup(canonical @slots[i])
+                if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) spelled count) = 0
+                    return: (cast: (@lmx) slots[i])
+                i := i + 1U
+            return: 0
+        ---
     # the system TYPE the canonical string spelling names; 0 where it names none
     arena_spelling:
         @KernelArena: arena

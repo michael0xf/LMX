@@ -225,5 +225,27 @@ L1StateCheck:
                 return: 165
             if: L1State\methods\coded\run(arena (cast: (@lmx) methods_slots[4])) = 0U
                 return: 166
+            # the system names are read to their count: the spelling of count bytes names a TYPE, not the bytes past it
+            if: L1State\types\system\name(arena "intx" 3U) != 1 || L1State\types\system\name(arena "int" 2U) != 0
+                return: 170
+            # the header forms external and prototype are carried, under the names section 21 of L1_spec gives them
+            @lmx: forms_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "external: f\nprototype: g\n"))
+            if: forms_unit = 0
+                return: 180
+            if: L1Headers\check\item(arena state L1Headers\cells\nth(arena forms_unit 0U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena forms_unit 1U)) != 0
+                return: 181
+            # a method by its path: the Structure the path names is registered with the declarations of its parent as its arity
+            @lmx: register_state L1State\job\create(arena)
+            @lmx: register_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1T:\n    @char: bytes\n    size_t: count\n    equals:\n        @char: word\n        return: int\n        text:\n            size_t: n 0\n            return: count = n\n"))
+            if: register_state = 0 || register_unit = 0
+                return: 190
+            if: L1State\methods\register\run(arena register_state register_unit "L1T\\equals\\text" 15U) != 0
+                return: 191
+            if: L1State\methods\find\get(arena register_state "L1T\\equals\\text" 15U) != 1
+                return: 192
+            if: L1State\methods\register\run(arena register_state register_unit "L1T\\equals\\text" 15U) != 3
+                return: 193
+            if: L1State\methods\register\run(arena register_state register_unit "L1T\\nope" 7U) != 1
+                return: 194
             return: 0
     ---

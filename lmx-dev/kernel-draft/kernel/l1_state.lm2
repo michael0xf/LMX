@@ -13,11 +13,8 @@ L1State:
             name:
                 if: text = 0 || count = 0U
                     return: 0
-                # the table of system TYPEs lives in the canonical arena, as the other Types methods read it
-                @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
-                if: canonical = 0
-                    return: 0
-                return: Types\arena_spelled_description\get(canonical text) != 0
+                # the table of system TYPEs is read by its counted bytes: no measuring of the text, no interning into the arena
+                return: Types\arena_bytes_description\get(arena text count) != 0
         ---
         # a TYPE name: a system TYPE of the kernel's table, or a header type declared in the job
         name:
@@ -337,5 +334,75 @@ L1State:
                     count := count + 1U
                 return: count
         ---
+        # the named Structure of a Structure with the name of text: a segment of a path, from the root through the groups
+        child:
+            @KernelArena: arena
+            @lmx: structure
+            @char: text
+            size_t: count
+            return: @lmx
+            get:
+                if: structure = 0 || text = 0 || count = 0U
+                    return: 0
+                size_t: total L1Graph\slots\count(structure)
+                size_t: at 0U
+                while: at < total
+                    @@: cell L1Graph\slot_at\address(structure at)
+                    at := at + 1U
+                    if: L1Graph\disabled\named(arena cell) != 0
+                        continue
+                    @lmx: value \cell
+                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    @lmx: name L1Graph\cell_name\lookup(arena cell)
+                    if: name != 0 && length(name) = count && Memory\left_right_count\compare((cast: (@char) name\storage) text count) = 0
+                        return: value
+                return: 0
+        ---
+        # the arity of a method by its path: the Structure is found by its segments from the root; its parent gives the DATA,
+        # which are the parent's declarations in order (not its nested Structures, and not its result return:); the method is
+        # registered with that arity. The closure of the calls in its CODE is P3a, not this. Returns 0 on success, 1 where the
+        # path names no Structure, 2 where the grammar refuses the pair or memory is short, 3 where the path is registered.
+        register:
+            @KernelArena: arena
+            @lmx: state
+            @lmx: root
+            @char: path
+            size_t: count
+            return: int
+            run:
+                if: state = 0 || root = 0 || path = 0 || count = 0U
+                    return: 1
+                @lmx: parent root
+                @lmx: current root
+                size_t: at 0U
+                while: at < count
+                    size_t: start at
+                    while: at < count && path[at] != '\\'
+                        at := at + 1U
+                    size_t: width at - start
+                    if: width = 0U
+                        return: 1
+                    parent := current
+                    current := L1State\methods\child\get(arena current path + start width)
+                    if: current = 0
+                        return: 1
+                    if: at < count
+                        at := at + 1U
+                @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+                if: refusal = 0
+                    return: 2
+                @lmx: markup Grammar\arena_data_code_refusal\markup(arena parent current refusal)
+                Memory\address\free(refusal)
+                if: markup = 0
+                    return: 2
+                @@: slots (cast: (@@) markup\storage)
+                size_t: arity L1State\methods\declared\run(arena (cast: (@lmx) slots[3]))
+                int: added L1State\methods\add\run(arena state path count arity)
+                if: added = 1
+                    return: 3
+                if: added != 0
+                    return: 2
+                return: 0
         ---
     ---

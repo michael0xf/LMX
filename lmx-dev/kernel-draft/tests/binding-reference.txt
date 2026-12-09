@@ -938,6 +938,85 @@ declaration @API: -> variable input 0 2
 member run: -> structure 0 4
 name api -> variable input 0 2
 call add: -> variable field 0 1 0 formals a b returns
+== index_base 70 108 0
+probe:
+    return: int
+    run:
+        int: a 0
+        return: a[1]
+member run: -> structure 0 1
+declaration int: a 0 -> variable local 0 1 0
+index a[] -> variable local 0 1 0
+== index_unknown 59 19 0
+probe:
+    return: int
+    run:
+        return: nothere[1]
+refused B1 0 1 0 0
+== frame_head 104 160 0
+probe:
+    lo:
+        return: int
+    return: int
+    run:
+        int: v 0
+        return: v[lo(): 2]
+member lo: -> structure 0 0
+member run: -> structure 0 2
+declaration int: v 0 -> variable local 0 2 0
+index v[] -> variable local 0 2 0
+frame lo: -> method 0 0
+== frame_unknown 81 21 0
+probe:
+    return: int
+    run:
+        int: v 0
+        return: v[nothere(): 2]
+refused B1 0 1 1 0 0
+== operator_binary 129 219 0
+probe:
+    int: left
+    int: depth
+    int: right
+    return: int
+    plus:
+        return: 1
+    run:
+        return: 1 plus 2
+declaration int: left -> variable input 0 0
+declaration int: depth -> variable input 0 1
+declaration int: right -> variable input 0 2
+member plus: -> structure 0 4
+member run: -> structure 0 5
+name plus -> operator 0 4
+== operator_prefix 111 173 0
+probe:
+    int: depth
+    int: right
+    return: int
+    neg:
+        return: 1
+    run:
+        return: neg 2
+declaration int: depth -> variable input 0 0
+declaration int: right -> variable input 0 1
+member neg: -> structure 0 3
+member run: -> structure 0 4
+name neg -> operator 0 3
+== operator_no_depth 114 175 0
+probe:
+    int: left
+    int: right
+    return: int
+    plus:
+        return: 1
+    run:
+        return: 1 plus 2
+declaration int: left -> variable input 0 0
+declaration int: right -> variable input 0 1
+member plus: -> structure 0 3
+member run: -> structure 0 4
+name plus -> structure 0 3
 == outside_declared 73 111 0
 probe:
     return: int

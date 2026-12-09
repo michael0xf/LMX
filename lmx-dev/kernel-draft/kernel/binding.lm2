@@ -21,6 +21,7 @@ Binding:
         int: door 5
         int: method 6
         int: branch 7
+        int: operator 8
     ---
     stands:
         int: input 1
@@ -56,6 +57,8 @@ Binding:
                 return: "method"
             if: code = Binding\denotes\branch
                 return: "branch"
+            if: code = Binding\denotes\operator
+                return: "operator"
             return: "door"
         # the word of a place
         place:
@@ -237,11 +240,19 @@ Binding:
                     return: 0
                 if: how = 2
                     return: Binding\walk_part_container_first_to_int\declare(walk part walk\placed walk\opener)
+                @BindingFrame: top walk\frames + walk\depth
+                # a word that stands alone in an expression is the word of an operation where what it names takes the template of one
+                if: top\class != 1
+                    return: Binding\walk_part_container_head_to_int\resolve(walk part container 4)
                 return: Binding\walk_part_container_head_to_int\resolve(walk part container 0)
             if: Printer\arena_name_word\equals(arena role "call") != 0
                 if: how != 0
                     return: 0
                 return: Binding\walk_part_container_to_int\head(walk part container)
+            if: Printer\arena_name_word\equals(arena role "index") != 0 || Printer\arena_name_word\equals(arena role "frame") != 0
+                if: how != 0
+                    return: 0
+                return: Binding\walk_part_container_role_to_int\base(walk part container role)
             if: Printer\arena_name_word\equals(arena role "os") != 0
                 return: Binding\walk_part_container_to_int\platform(walk part container)
             if: Printer\arena_name_word\equals(arena role "branch") != 0
@@ -261,6 +272,27 @@ Binding:
                 if: Binding\walk_part_to_int\bound(walk part) = 0
                     return: -1
             return: 0
+    ---
+    walk_part_container_role_to_int:
+        @BindingWalk: walk
+        @lmx: part
+        @lmx: container
+        @lmx: role
+        return: int
+        # the word that an index, a[, or a Frame in a square starts with, bound as a word is: the Frame is a method where it names a
+        # Structure, and it may be a value, which a slice starts with, so that nothing refuses it
+        base:
+            @KernelArena: arena walk\arena
+            @@: slots (cast: (@@) part\storage)
+            @@: first (cast: (@@) \(cast: (@@) slots[0]))
+            @lmx: word Names\arena_slot\lookup(arena first)
+            if: word = 0 || Printer\arena_name\composite(arena word) != 0
+                return: 0
+            if: Printer\arena_name_word\equals(arena role "frame") != 0
+                if: Binding\walk_place_to_int\typed(walk first) != 0
+                    return: 0
+                return: Binding\walk_part_container_head_to_int\resolve(walk part container 3)
+            return: Binding\walk_part_container_head_to_int\resolve(walk part container 2)
     ---
     walk_part_container_to_int:
         @BindingWalk: walk
@@ -403,17 +435,7 @@ Binding:
                 return: Binding\walk_slot_to_lmx\template(walk walk\alias)
             if: kind != Binding\denotes\method
                 return: 0
-            @lmx: callee (cast: (@lmx) \target)
-            @lmx: data callee\parent
-            # a branch of an os receiver stands in the place of the receiver: its DATA is that of the level the receiver stands in
-            while: data != 0 && data\parent != 0 && data\parent\parent != 0
-                @lmx: receiver data\parent
-                @lmx: level receiver\parent
-                size_t: at Binding\arena_list_child_to_size_t\position(arena level receiver)
-                if: at >= length(level) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) level\storage) + at) "os") = 0
-                    break
-                data := level
-            return: data
+            return: Binding\walk_slot_to_lmx\data(walk target)
     ---
     walk_part_size_t_to_ref:
         @BindingWalk: walk
@@ -492,7 +514,9 @@ Binding:
         int: head
         return: int
         # a word that is a reference, or the head of a call: it is bound to what it denotes, or refused where it is seen nowhere
-        # (B1, or B9 where it is a word outside the first build) or, as a head, cannot be called (B6)
+        # (B1, or B9 where it is a word outside the first build) or, as a head, cannot be called (B6). head says how it stands: 0 as
+        # a reference, 1 as the head of a call, 2 as the word an index starts with, 3 as the head of a Frame in a square, 4 as a word
+        # that stands alone in an expression, which names an operation where what it denotes takes the template of one
         resolve:
             @KernelArena: arena walk\arena
             @@: slots (cast: (@@) part\storage)
@@ -500,6 +524,11 @@ Binding:
             @lmx: word Names\arena_slot\lookup(arena first)
             if: word = 0
                 return: 0
+            # an index is written glued to its word: a[ is the word a with the square that follows it
+            if: head = 2 && length(word) > 1U && (cast: (@char) word\storage)[length(word) - 1U] = '['
+                word := Names\arena_bytes_count\intern(arena (cast: (@char) word\storage) length(word) - 1U)
+                if: word = 0
+                    return: -1
             int: found Binding\walk_word_container_first\lookup(walk word container first)
             if: found < 0
                 return: -1
@@ -509,7 +538,7 @@ Binding:
                     walk\refusal\rule := "B9"
                 walk\refusal\slot := first
                 return: 1
-            if: head != 0
+            if: head = 1
                 int: refused Binding\walk_to_int\callable(walk)
                 if: refused < 0
                     return: -1
@@ -517,8 +546,10 @@ Binding:
                     walk\refusal\rule := "B6"
                     walk\refusal\slot := first
                     return: 1
-                if: walk\kind = Binding\denotes\structure
-                    walk\kind := Binding\denotes\method
+            if: (head = 1 || head = 3) && walk\kind = Binding\denotes\structure
+                walk\kind := Binding\denotes\method
+            if: head = 4 && walk\kind = Binding\denotes\structure && Builder\word\ats(word) = 0U && Binding\walk_to_int\operator(walk) != 0
+                walk\kind := Binding\denotes\operator
             if: Binding\walk_part_to_int\bound(walk part) = 0
                 return: -1
             return: 0
@@ -905,6 +936,8 @@ Binding:
                 return: Binding\denotes\type
             if: Printer\arena_name_word\equals(arena word "method") != 0
                 return: Binding\denotes\method
+            if: Printer\arena_name_word\equals(arena word "operator") != 0
+                return: Binding\denotes\operator
             return: 0
         # how many pointers the word of a node is written with, @ before it
         ats:
@@ -1105,14 +1138,28 @@ Binding:
     ---
     walk_slot_to_lmx:
         @BindingWalk: walk
-        @@: alias
+        @@: slot
         return: @lmx
+        # the DATA of the Structure at a slot, called: the Structure above it, or the one above the receiver where that Structure is a
+        # branch of an os receiver, which stands in the place of the receiver
+        data:
+            @KernelArena: arena walk\arena
+            @lmx: callee (cast: (@lmx) \slot)
+            @lmx: level callee\parent
+            while: level != 0 && level\parent != 0 && level\parent\parent != 0
+                @lmx: receiver level\parent
+                @lmx: above receiver\parent
+                size_t: at Binding\arena_list_child_to_size_t\position(arena above receiver)
+                if: at >= length(above) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at) "os") = 0
+                    break
+                level := above
+            return: level
         # the DATA that a named signature describes, where it names one: the group of declarations it is, or the template Structure
         # its right side names by a word or by a path from a word, looked up back and up from the signature; 0 where it names none
         # (TYPEs joined by ->)
         template:
             @KernelArena: arena walk\arena
-            @lmx: line (cast: (@lmx) \alias)
+            @lmx: line (cast: (@lmx) \slot)
             @@: fields (cast: (@@) line\storage)
             size_t: past Grammar\arena_list_from_past_to_size_t\stop(arena line 0U length(line))
             size_t: i Grammar\arena_list_from_past_to_size_t\start(arena line 0U length(line)) + 2U
@@ -1210,6 +1257,25 @@ Binding:
             if: Binding\walk_slot_to_int\shape(walk walk\slot) < 0
                 return: -1
             return: (cast: (int) (walk\shape = Binding\shapes\number || walk\shape = Binding\shapes\record))
+        # whether the Structure at walk\slot is what a word of an operation names: its DATA declares the fields of the template of
+        # an operation, left, depth and right of a binary one, depth and right of a prefix one, left and depth of a suffix one
+        operator:
+            @KernelArena: arena walk\arena
+            @lmx: data Binding\walk_slot_to_lmx\data(walk walk\slot)
+            if: data = 0
+                return: 0
+            @lmx: left Names\arena_bytes_count\intern(arena "left" 4U)
+            @lmx: depth Names\arena_bytes_count\intern(arena "depth" 5U)
+            @lmx: right Names\arena_bytes_count\intern(arena "right" 5U)
+            if: left = 0 || depth = 0 || right = 0
+                return: 0
+            # counting the fields of the DATA sets the slot of the walk, which the word being bound still stands at
+            @@: held walk\slot
+            int: has_left (cast: (int) (Binding\walk_level_word_occurrence\count(walk data left 0U) != 0U))
+            int: has_depth (cast: (int) (Binding\walk_level_word_occurrence\count(walk data depth 0U) != 0U))
+            int: has_right (cast: (int) (Binding\walk_level_word_occurrence\count(walk data right 0U) != 0U))
+            walk\slot := held
+            return: (cast: (int) (has_depth != 0 && (has_left != 0 || has_right != 0)))
         # a context made by make, freed: 0
         release:
             Memory\address\free(walk\levels)

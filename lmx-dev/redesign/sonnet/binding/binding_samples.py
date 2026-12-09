@@ -988,6 +988,87 @@ member run: -> structure 0 4
 name api -> variable input 0 2
 call add: -> variable field 0 1 0 formals a b returns
 """),
+    # the word an index starts with is bound as a word is, and the head of a Frame in a square is bound as a method where it names a
+    # Structure (it may be a value, a slice starts with)
+    "index_base": ("""probe:
+    return: int
+    run:
+        int: a 0
+        return: a[1]
+""", """member run: -> structure 0 1
+declaration int: a 0 -> variable local 0 1 0
+index a[] -> variable local 0 1 0
+"""),
+    "index_unknown": ("""probe:
+    return: int
+    run:
+        return: nothere[1]
+""", "refused B1 0 1 0 0\n"),
+    "frame_head": ("""probe:
+    lo:
+        return: int
+    return: int
+    run:
+        int: v 0
+        return: v[lo(): 2]
+""", """member lo: -> structure 0 0
+member run: -> structure 0 2
+declaration int: v 0 -> variable local 0 2 0
+index v[] -> variable local 0 2 0
+frame lo: -> method 0 0
+"""),
+    "frame_unknown": ("""probe:
+    return: int
+    run:
+        int: v 0
+        return: v[nothere(): 2]
+""", "refused B1 0 1 1 0 0\n"),
+    # a word is the word of an operation where what it names has the template of one in its DATA: left, depth and right (binary),
+    # depth and right (prefix), left and depth (suffix); a call of it is a call
+    "operator_binary": ("""probe:
+    int: left
+    int: depth
+    int: right
+    return: int
+    plus:
+        return: 1
+    run:
+        return: 1 plus 2
+""", """declaration int: left -> variable input 0 0
+declaration int: depth -> variable input 0 1
+declaration int: right -> variable input 0 2
+member plus: -> structure 0 4
+member run: -> structure 0 5
+name plus -> operator 0 4
+"""),
+    "operator_prefix": ("""probe:
+    int: depth
+    int: right
+    return: int
+    neg:
+        return: 1
+    run:
+        return: neg 2
+""", """declaration int: depth -> variable input 0 0
+declaration int: right -> variable input 0 1
+member neg: -> structure 0 3
+member run: -> structure 0 4
+name neg -> operator 0 3
+"""),
+    "operator_no_depth": ("""probe:
+    int: left
+    int: right
+    return: int
+    plus:
+        return: 1
+    run:
+        return: 1 plus 2
+""", """declaration int: left -> variable input 0 0
+declaration int: right -> variable input 0 1
+member plus: -> structure 0 3
+member run: -> structure 0 4
+name plus -> structure 0 3
+"""),
     "outside_declared": ("""probe:
     return: int
     run:

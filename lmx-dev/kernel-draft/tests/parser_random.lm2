@@ -321,6 +321,8 @@ ParserRandomCheck:
                     family_mark\add(3U)
                     size_t: atom_depth depth
                     if: wrapped = 1U
+                        # the frame counts this block, not its parent: the parent field the loop took for it is given back
+                        st_left[top] := st_left[top] + 1U
                         dump_indent\add(depth + 1U)
                         dump_str\add("structure fields=1\n")
                         atom_depth := depth + 2U

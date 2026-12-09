@@ -607,6 +607,13 @@ layout:
         size_t: operands
         size_t: ops
         int: deref_wait
+    # a frame of the statement printer (L1EmitStmt): a body open in the walk, its list, the next index of it, its count of
+    # cells, and whether its end writes a closing brace (the body of a block does, the root list does not)
+    L1StmtFrame:
+        @lmx: list
+        size_t: at
+        size_t: count
+        int: closes
     # an axis in the walk of an Array literal: its written extent, and the rows and the elements of a row at its depth,
     # (size_t) -1 until one is known
     AdmissionAxis:

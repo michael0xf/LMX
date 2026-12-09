@@ -1,9 +1,10 @@
 # The statement printer of phase P2 (stage 3, P2-C-BODIES section 7m). A list of statements of the L1 text is printed as
-# C lines, each at the indentation of the enclosing body: an assignment `head: stream` as `head = value;`, the head joined
-# by the path step as `->` and a leading step as the dereference `*p`; `return` with or without a value; and the blocks
-# `if` and `while`, whose frame body holds the condition cells and then a vertical body of statements (the body is a
-# plain argument, printed flat at the block's indentation, as the former printer wrote it). A composite head, a block in a
-# body and a form not printed here are refused, with the rule that names the refusal. No header cell or G cell is read.
+# C lines at one indentation: an assignment `head: stream` as `head = value;`, the head joined by the path step as `->` and
+# a leading step as the dereference `*p`; `return` with or without a value; and the blocks `if` and `while`, whose frame
+# holds the condition cells and then a vertical body. A body is printed flat, at the indentation of its block, as the
+# former printer wrote it (lm1/build, l1trans.lm1.c:187-189). The walk keeps the bodies in an explicit stack of frames, so
+# a nested block never recurses. A composite head and a block without its vertical body are refused, with the rule that
+# names the refusal. No header cell or G cell is read.
 L1EmitStmt:
     @KernelArena: arena
     @lmx: list
@@ -16,6 +17,10 @@ L1EmitStmt:
     size_t: used 0U
     size_t: room 0U
     int: failed 0
+    # the frames of the walk: one for each body open, the one on top last; depth is their count
+    @L1StmtFrame: frames 0
+    size_t: depth 0U
+    size_t: capacity 0U
     return: @char
     rule:
         return: @char
@@ -27,9 +32,6 @@ L1EmitStmt:
         ---
         no_name:
             return: "a cell of a statement has no name"
-        ---
-        nested_block:
-            return: "a block inside a body is not printed in this slice: a body holds assignments and returns"
         ---
         block_form:
             return: "a block needs its condition cells and a vertical body"
@@ -150,9 +152,6 @@ L1EmitStmt:
             if: composite\check(name) != 0
                 refusal\refuse(rule\composite_head(), name)
                 return: end + 1U
-            if: name_is\check(name "if") != 0 || name_is\check(name "while") != 0
-                refusal\refuse(rule\nested_block(), name)
-                return: end + 1U
             spaces\add()
             if: name_is\check(name "return") != 0
                 @lmx: returned \cell
@@ -223,29 +222,59 @@ L1EmitStmt:
             word\add(";\n")
             return: stop + 1U
     ---
-    # a block `if` or `while` at index at of the list: its condition, its body printed flat, and its closing brace
-    block_at:
+    # a frame is pushed on top of the walk: its list, the index it starts at, its count of cells, and whether its end writes
+    # the closing brace of its block (a body does, the root list does not)
+    push_frame:
+        @lmx: source
         size_t: at
-        size_t: end
-        return: size_t
+        size_t: count
+        int: closes
+        return: int
+        body:
+            if: depth = capacity
+                size_t: wider 2U * capacity + 16U
+                @L1StmtFrame: grown (cast: (@L1StmtFrame) Memory\count_size\allocate(wider sizeof(L1StmtFrame)))
+                if: grown = 0
+                    return: refusal\refuse(rule\memory(), 0)
+                if: depth != 0U
+                    Memory\destination_source_count\copy(grown frames depth * sizeof(L1StmtFrame))
+                if: frames != 0
+                    Memory\address\free(frames)
+                frames := grown
+                capacity := wider
+            @L1StmtFrame: fresh frames + depth
+            fresh\list := source
+            fresh\at := at
+            fresh\count := count
+            fresh\closes := closes
+            depth := depth + 1U
+            return: 0
+    ---
+    # a block at index at of the source: its header is written (the condition by L1EmitExpr, with the take limit of the
+    # condition cells), and its body is pushed as a frame whose end writes the closing brace; a block without a vertical
+    # body is refused (1)
+    block_open:
+        @lmx: source
+        size_t: at
+        return: int
         run:
-            @@: cell L1Graph\slot_at\address(list at)
+            @@: cell L1Graph\slot_at\address(source at)
             @lmx: name L1Graph\cell_name\lookup(arena cell)
             @lmx: frame \cell
             if: Records\value\type_of((cast: (@byte) frame)) != Types\arena_to_ref_lmx\structure(arena)
                 refusal\refuse(rule\block_form(), name)
-                return: end + 1U
+                return: 1
             size_t: count L1Graph\slots\count(frame)
             if: count < 2U
                 refusal\refuse(rule\block_form(), name)
-                return: end + 1U
-            @@: body_cell L1Graph\slot_at\address(frame count - 1U)
+                return: 1
+            size_t: condition_cells count - 1U
+            @@: body_cell L1Graph\slot_at\address(frame condition_cells)
             @lmx: body_name L1Graph\cell_name\lookup(arena body_cell)
             @lmx: body \body_cell
             if: body_name != 0 || Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
                 refusal\refuse(rule\block_form(), name)
-                return: end + 1U
-            size_t: condition_cells count - 1U
+                return: 1
             spaces\add()
             if: name_is\check(name "if") != 0
                 word\add("if (")
@@ -253,22 +282,16 @@ L1EmitStmt:
                 word\add("while (")
             @char: condition_text L1EmitExpr\expr_text(arena := arena, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node)
             if: condition_text = 0
-                return: end + 1U
+                return: 1
             word\add(condition_text)
             Memory\address\free(condition_text)
             word\add(") {\n")
             size_t: body_count L1Graph\slots\count(body)
-            size_t: body_last body_count - 1U
-            size_t: m 0U
-            while: m < body_count && failed = 0
-                m := statement_at\run(body m body_last)
-            if: failed != 0
-                return: end + 1U
-            spaces\add()
-            word\add("}\n")
-            return: at + 1U
+            return: push_frame\body(source := body, at := 0U, count := body_count, closes := 1)
     ---
-    # the C lines of the statements of the list from index first to index last, each at the indentation: 0 when refused
+    # the C lines of the statements of the list from index first to index last, each at the indentation: 0 when refused.
+    # The walk keeps the bodies of the blocks in the explicit stack of frames: a block pushes its body, and a body whose
+    # statements are all written ends with its closing brace, so a nested block never recurses
     block_text:
         if: list = 0 || last < first
             refusal\refuse(rule\head_shape(), 0)
@@ -276,14 +299,35 @@ L1EmitStmt:
         if: begin() = 0
             return: 0
         failed := 0
-        size_t: i first
-        while: i <= last && failed = 0
-            @@: cell L1Graph\slot_at\address(list i)
-            @lmx: name L1Graph\cell_name\lookup(arena cell)
-            if: name != 0 && (name_is\check(name "if") != 0 || name_is\check(name "while") != 0)
-                i := block_at\run(i last)
+        depth := 0U
+        size_t: root_count last + 1U
+        if: push_frame\body(source := list, at := first, count := root_count, closes := 0) != 0
+            failed := 1
+        while: depth != 0U && failed = 0
+            size_t: top depth - 1U
+            @L1StmtFrame: frame frames + top
+            if: frame\at >= frame\count
+                if: frame\closes != 0
+                    spaces\add()
+                    word\add("}\n")
+                depth := top
             else:
-                i := statement_at\run(list i last)
+                size_t: stop frame\count - 1U
+                @@: cell L1Graph\slot_at\address(frame\list frame\at)
+                @lmx: name L1Graph\cell_name\lookup(arena cell)
+                if: name != 0 && (name_is\check(name "if") != 0 || name_is\check(name "while") != 0)
+                    size_t: block_index frame\at
+                    frame\at := frame\at + 1U
+                    if: block_open\run(source := frame\list, at := block_index) != 0
+                        failed := 1
+                else:
+                    frame\at := statement_at\run(source := frame\list, at := frame\at, end := stop)
+        ---
+        if: frames != 0
+            Memory\address\free(frames)
+        frames := 0
+        capacity := 0U
+        depth := 0U
         if: failed != 0
             Memory\address\free(out)
             out := 0

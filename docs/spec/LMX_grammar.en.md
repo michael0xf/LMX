@@ -284,6 +284,18 @@ The text may contain any characters, including the character with code 0. A word
 
 The value contains the lines `===` and `====`. A closing fence is required; fences do not nest.
 
+The fences stand at column zero and give a block text no level of its own: it is read like a line one level below the innermost open head, that is, as the body of `x:`, or after a short Frame `a: b` as an anonymous Structure beside `b`, or one level below a preceding marker. Where no head is open, it is a field of the document root.
+
+```lmx
+x:
+===
+text
+===
+y
+```
+
+`text` is the body of `x`; `y` is a root field.
+
 All three raw forms can carry bytes of a selected text representation. `utf8`, `utf16`, `utf32`, and width markers are ordinary data/methods, not special P0 rules. Encoding validation and transcoding belong to the consumer.
 
 **Source excerpt** — `Lingvamyxa_spec.txt`, 2495–2496.

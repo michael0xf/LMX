@@ -331,6 +331,17 @@ SAME = {
 }
 CASES.update(SAME)
 
+# int and long hold on each host whatever its data model: where long is as wide as int (llp64) they are one TYPE by their fields, and where it
+# is wider (lp64) the table has the rows that admit them both ways (the widening and the narrowing the run checks); a uint is no long on either
+INTLONG = {
+    "take_int_into_long_declared": case("long: z a", "list code\n  long:<long>\nlist frame long\n  z<?>\n  a<int>\n"),
+    "take_long_into_int_declared": case("int: z q\\wide", "list code\n  int:<int>\nlist frame int\n  z<?>\n  (\\ q<@Rec> wide<long>)<long>\n"),
+    "take_long_into_int_assigned": case("a := q\\wide", "list code\n  (:= a<int> (\\ q<@Rec> wide<long>)<long>)<int>\n"),
+    "take_int_into_long_assigned": case("q\\wide := a", "list code\n  (:= (\\ q<@Rec> wide<long>)<long> a<int>)<long>\n"),
+    "refuse_uint_into_long": case("long: z u", refused_at("E16", 0, 1)),
+}
+CASES.update(INTLONG)
+
 # the contract of an assignment := (E8; the book, 14.2): the left side is a place, or a group of places that a group of as many values
 # answers by position; the path is that of the start of the left side that is no place, or of the sign where the groups do not match. A group
 # value into one place is no E8: it is an lmx, and the TYPE of the place judges it

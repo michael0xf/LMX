@@ -70,4 +70,28 @@ ConversionCheck:
             return: 19
         if: ConversionTable\row\find(arena int_type uchar_type) != 0
             return: 24
+        # int and long on each data model, whatever the host: the TYPEs are one description by their fields where long is as wide as int
+        # (llp64: no row is asked for) and two where it is wider (lp64: the rows admit the pair both ways, the widening and the narrowing
+        # the run checks); a signed and an unsigned one are two on both, and the table names no row between uint and long
+        @KernelTypeFields: long_fields (cast: (@KernelTypeFields) long_type\storage)
+        @KernelTypeFields: int_fields (cast: (@KernelTypeFields) int_type\storage)
+        size_t: host_width \long_fields\bytes
+        size_t: int_width \int_fields\bytes
+        \long_fields\bytes := int_width
+        if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 1
+            return: 25
+        if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
+            return: 26
+        if: Admission\arena_into_from_to_int\admitted(arena long_type uint_type) != 0
+            return: 27
+        \long_fields\bytes := int_width + int_width
+        if: Admission\arena_left_right_to_int\same(arena int_type long_type) != 0
+            return: 28
+        if: ConversionTable\row\find(arena int_type long_type) = 0 || ConversionTable\row\find(arena long_type int_type) = 0
+            return: 29
+        if: Admission\arena_into_from_to_int\admitted(arena int_type long_type) != 1 || Admission\arena_into_from_to_int\admitted(arena long_type int_type) != 1
+            return: 30
+        if: Admission\arena_into_from_to_int\admitted(arena long_type uint_type) != 0
+            return: 31
+        \long_fields\bytes := host_width
         return: 0

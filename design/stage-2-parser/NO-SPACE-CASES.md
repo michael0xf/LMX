@@ -613,3 +613,21 @@ differently and one of them names no entry here, or a record names an entry that
 - The new parser's trees for these two sources were not run here (the kernel draft is not built on this machine). The parser set has one record with a quoted head, record 118 (`tests/parser/current/string_mark_not_in_head.lmx`, source `"a{b}": c`), expected `frame head=""a{b}"" body=structure fields=1` with the atom `c`. Its authority is the executor's reading: a quoted token in the position of a name is a head, not a string atom, and it has no marks. By that reading the new parser gives the tree of the former P0 for both sources; no record covers `"s"(1)`.
 - The EBNF line (`html/LMX_grammar.en.md`, line 1274): `head_base           ::= bare_identifier | exact_identifier`. No quoted literal is a head base in the author's grammar.
 - Today's parse is kept until the author's review.
+
+### Square glued before a word (`[2]field`) (Haiku, 8 Dec)
+
+- The two sources: `[2]field` (glued) and `[2] field` (spaced). Only the spacing rule of 2.5 separates them.
+- 2.5 says that a square region «can stand alone, precede a head or follow another item», and that a square glued to a word «belongs to that word», as `@` does. Its examples show the square after the word (`arr[index]`) and the spaced square after a word (`arr [index]`). None shows a square glued before a word without a colon.
+- 6.1, for the path `s\[2]field`: «the square region and the name `field` form one step for the translator; in the graph the square stays glued to `field`, as the prefix of a composite head does (4.2)». The text names no tree for that glued square.
+- The EBNF: `head ::= { prefix_form } head_base` (line 1296) takes a `square_prefix` (line 1311), and `common_composed_head` (line 1319) keeps the squares glued to a head. A composed head needs its colon: `colon_frame_body ::= head ":"` (line 1278). Without a colon, `bare_atom_body ::= name` (line 1325) covers a bare name only. So `[2]field` without a colon has no source item in the EBNF.
+- Missing: the tree of the glued square in A, whether a Square Structure followed by the atom `field`, one atom, or a head with a prefix. Also the tree of the path step `s\[2]field`. The tree of B is derived by analogy with 2.5's `arr [index]`: a Square Structure with the atom `2`, then the atom `field`. No run has confirmed it, and it is not run here.
+- Today's parse is kept until the author's review.
+
+### Attached round group after `@` (`@(P)Model`) (Haiku, 8 Dec)
+
+- The source: `@(P)Model: pointer` (4.2), and the same head without its colon, `@(P)Model`.
+- 4.2: «An attached round group can follow an `@` or `[]` prefix. It is retained with that prefix», with the example `@(P)Model: pointer`, and «The contents follow the same rules as an ordinary group and can include expressions and nested forms». 4.1 and 2.5: a bounded group can be the complete head before a colon, as in `(Model): p`, and «the group is retained as the complete head».
+- The EBNF: `attached_at_prefix ::= "@" bounded_structure` (line 1314) and `head ::= { prefix_form } head_base` (line 1296). The comments at lines 1315–1317 say that prefixes and their attached groups are retained as written and that a bounded head retains its complete group.
+- Missing: the dump of the head `@(P)Model` with its retained group. The text does not say whether the head is written as one string (`frame head="@(P)Model"`) or whether the group becomes a field of the Frame. 4.2 shows the head with its body and gives no dump. Also missing: the colon-free form `@(P)Model`, which no source item of the EBNF covers (`bare_atom_body ::= name`, line 1325).
+- The same gap covers `[](2)@(3): data` in 4.2: two groups, and no dump is given.
+- Today's parse is kept until the author's review.

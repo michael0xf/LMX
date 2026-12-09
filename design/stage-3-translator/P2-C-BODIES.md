@@ -1,0 +1,332 @@
+# Этап 3, фазы P2 и C: опись тел девяти файлов
+
+**Статус.** Черновик Haiku, 9 декабря 2026. Шаг 1 по поручению ведущего (Opus) после принятия [записки](P2-C-NOTE.md):
+опись тел и границы групп до кода. Таблицы созданы скриптом из текущего checkout, где девять файлов совпадают с
+`31cf94bcc`; суждения о судьбе групп записаны в колонке «судьба».
+
+## 1. Что описано
+
+- Девять файлов — эффективные источники по журналу [module-ledger](../../lmx-dev/kernel-draft/module-ledger.json)
+  (поле `source`): три L1-файла — из оверлея `dev/leaf_writer/opus/l1/tree1c/src/l2src/`, шесть других — базовые
+  файлы `selfbuild/src/l2src/`.
+- Тел `fn:`/`sub:`: 193 (190 `fn:` и 3 `sub:`). Файлы `convert` и `primitive` — таблицы без
+  тел; их переход уже сделан в P1 (`kernel/types.lm2`, `kernel/conversion_table.lm2`), здесь они не переносятся.
+- `lmx_implements.lm2` не входит в девять файлов. Его записи ABI идут в фазу C (решение Опуса, пункт 6 ответа);
+  опись его тел — при переходе к фазе C.
+- Смысл тела — по имени, по строке `Original: l1src/l1trans.lm1:N` (место в старом источнике L1) и по телу. Тела
+  прочитаны полностью только в двух случаях: `l1_scan_l1` и `l1_discard_temp`; по началу (10–30 строк) —
+  `l1_emit_item`, `l1_emit_fn`, `l1_emit_l1_body`. Остальные отнесены к группам по имени, комментарию и вызовам;
+  построчное чтение — при переписывании модуля.
+- Счётчики: `c.` — все обращения `c.` в теле. Из них `c.LmP0*`, `c.LM_P0*` и `c.lm_p0_*` — P0-типы и P0-парсер;
+  `c.l1_*` — соседние функции через дверь; остальные — библиотека, платформа и компилятор. P0 — все вхождения `P0`
+  и `p0` в теле. `dirty` — все вхождения слова `dirty`.
+
+## 2. Итоги по файлам
+
+| файл | fn | sub | строк файла | c. | из них P0 (`c.LmP0*`, `c.LM_P0*`, `c.lm_p0_*`) | из них соседние (`c.l1_*`) | прочие `c.` | P0 (все вхождения) | `dirty` |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `l1_backend_text` | 77 | 1 | 1792 | 310 | 222 | 1 | 87 | 222 | 0 |
+| `l1_backend_state_helpers` | 50 | 2 | 1810 | 769 | 238 | 472 | 59 | 248 | 0 |
+| `l1_backend_emit` | 53 | 0 | 3908 | 2775 | 1190 | 1069 | 516 | 1190 | 0 |
+| `l1_backend_platform_posix` | 3 | 0 | 18 | 2 | 0 | 0 | 2 | 0 | 0 |
+| `l1_backend_platform_win` | 3 | 0 | 22 | 2 | 0 | 0 | 2 | 0 | 0 |
+| `convert` | — | — | 126 | — | — | — | — | — | — |
+| `primitive` | — | — | 52 | — | — | — | — | — | — |
+| `l2_libc` | 2 | 0 | 11 | 6 | 0 | 0 | 6 | 0 | 0 |
+| `l2_machine_types` | 2 | 0 | 22 | 4 | 1 | 0 | 3 | 1 | 0 |
+| **Итого** | **190** | **3** | **7761** | **3868** | **1651** | **1542** | **675** | **1661** | **0** |
+
+В трёх больших файлах обращений `c.` всего 3854: к P0 (типы и парсер) — 1650, вызовы соседних
+функций через дверь — 1542, библиотека, платформа и компилятор — 662. К P0 (типам или парсеру)
+обращаются 150 из 193 тел.
+
+## 3. Группы и их судьба
+
+Тела разнесены по 22 группам; каждая группа уходит в один новый модуль или в одну фазу. Все
+193 тел входят в группы ровно один раз (проверка скриптом, см. раздел 9).
+
+| код | группа | тел | строк | c. | P0 | модуль в новом переводе | судьба | правила |
+|---|---|---:|---:|---:|---:|---|---|---|
+| TXT-TEST | проверки текста, ключевых слов и имён | 17 | 268 | 31 | 20 | l1_text | переписать чистыми методами текста; `c.` не нужен | M5, M8 |
+| TXT-WRITE | писатель текста | 7 | 98 | 17 | 5 | l1_text | переписать; вывод сразу в буфер писателя, без грязных меток (M9) | M9 |
+| ERR | диагностика | 1 | 11 | 3 | 1 | l1_text | переписать; текст ошибки с путём узла графа | M2 |
+| PATH | пути и имена файлов | 11 | 247 | 42 | 19 | l1_text | переписать; без `c.`, на методах строк | M5 |
+| STR | строки C99 и блочный текст | 7 | 196 | 12 | 4 | l1_text | переписать печать строк; блок — по норме 1.4.3 грамматики (ограждения из N знаков `=`, 3 ≤ N ≤ 80), а не по старому правилу N с двумя знаками ограждения | M5, норма 1.4.3 |
+| GRAPH | доступ к узлам графа вместо P0 | 11 | 109 | 49 | 44 | l1_graph (новый) | новый модуль: чтение графа через методы узла, структуры и поля; замена `c.LmP0*` | M2, M5 |
+| REG-FN | реестр `fn:`/`sub:` и `throw`/`catch` | 19 | 471 | 175 | 53 | l1_state | M1: реестр `fn:`/`sub:` не переносится; анализ `throw` и `catch` переписывается по методам графа | M1, M2 |
+| TYPE | имена типов | 3 | 103 | 58 | 18 | l1_state | переписать; типы — записи LMX (P1), без числовых кодов (M8) | M8 |
+| VALID | проверки узлов перед печатью | 7 | 256 | 123 | 57 | l1_state | переписать; проверки закрывающих трейлеров (`end`, `return`) становятся проверками обычных узлов по правилу от 6 декабря; `fn`-закрытие уходит с M1 | M1, правило трейлеров |
+| IMP-STATE | стек импорта и поиск импорта | 5 | 148 | 57 | 20 | l1_state | переписать на записях; разрешение голых имён — P2 (импорт остаётся в P2 по решению Опуса) | M5 |
+| HDR-REG | реестр заголовков: типы, зависимости, циклы | 23 | 687 | 339 | 131 | l1_state | переписать на записях; порядок печати заголовков по готовности зависимостей; заголовки остаются в P2; `l1_hdr_register_path` (7 вызовов парсера P0) — вопрос 4 | M2, M8, M10 |
+| HDR-EMIT | печать заголовков (`struct:`, `enum:`, `fnptr:`, `type:`) | 8 | 501 | 314 | 149 | l1_emit_decl | переписать печать из узлов L1 по L1_spec §17; заголовки остаются в P2 | M10 |
+| IMP-EMIT | печать `include` и `import` | 5 | 280 | 251 | 107 | l1_emit_decl | переписать печать; разбор импортируемого файла (`l1_emit_imported`, 18 вызовов парсера P0) — вопрос 4 | M2, M5 |
+| EXPR | выражения, вызовы и присваивания по индексу | 13 | 957 | 441 | 201 | l1_emit_expr | переписать на узлах графа; порядок actual — по правилу P5; разбор квадратных скобок через `c.lm_p0_*` (5 вызовов в `l1_emit_assign_index`) уходит в фазу G (строгий подпарсер) | M2, M5 |
+| DECL | объявления, массивы, макросы, верхний уровень | 22 | 1433 | 826 | 370 | l1_emit_decl | переписать печать объявлений; C-декларации печатаются из записей; верхний диспетчер `l1_emit_item` — здесь | M2, M5, M10 |
+| STMT | операторы, блоки, `switch`, `goto`, тела функций | 7 | 629 | 557 | 268 | l1_emit_stmt | переписать печать операторов; печать тела метода (`l1_emit_fn`) — вопрос 3 к Опусу | M1, M2, M5 |
+| THROW-EMIT | печать `throw`, `catch`, `finally` | 7 | 244 | 173 | 76 | l1_emit_stmt | переписать по реестру групп REG-FN; `fn:`-часть не переносится (M1) | M1, M2 |
+| SCAN | обход графа: есть ли кадр `L1` | 1 | 19 | 6 | 6 | l1_state | переписать обход на графе (P0-дерево здесь не нужно) | M2 |
+| PLAT | платформа: пути, рабочий каталог, замена файла, `os:` | 8 | 86 | 35 | 11 | l1_platform | одна часть с ветвями `os:` (как kernel/platform.lm2); `c.` — только здесь (M5) | M5 |
+| DRV | драйвер, CLI, временные файлы | 7 | 383 | 349 | 100 | P6 (драйвер и CLI) | в P6 по решению Опуса; разбор через `c.lm_p0_parse_*` заменяется `sys\fromLmx` (DESIGN §1) | M2 |
+| CDOOR | двери C: библиотечные доступы и `ptrdiff_t` | 3 | 12 | 8 | 1 | фаза C | записи C-интерфейса и приёмники `sys\c…` (фаза C) | M5 |
+| P5 | разность указателей | 1 | 8 | 2 | 0 | фаза P5 | не переносится в C: отложено до P5 (решение Опуса) | M3, M8 |
+| **Итого** | | **193** | **7146** | **3868** | **1661** | | | |
+
+## 4. Наблюдения, которые меняют перенос
+
+1. **P0 заменяется графом (M2).** 150 из 193 тел обращаются к P0-типам или P0-парсеру; в трёх
+   больших файлах это 1650 обращений. В новом переводе узлы читаются через методы графа: для этого модуль
+   `l1_graph` (группа GRAPH, 11 тел). В записке его не было — вопрос 1 ниже.
+2. **Разбор файлов внутри тел.** Вызовы парсера P0 (`c.lm_p0_*`) — 61 в 5 телах:
+   `l1_emit_imported` (18), `l1_translate_unit` (16), `l1_translate_header` (15), `l1_hdr_register_path` (7), `l1_emit_assign_index` (5). Драйверы (P6) заменяют разбор на `sys\fromLmx` (DESIGN §1). Импорт в `l1_emit_imported` и
+   `l1_hdr_register_path` и квадратный разбор в `l1_emit_assign_index` — отдельные решения (вопросы 4 и 5).
+3. **`fn:`/`sub:` не переносятся (M1).** Реестр функций и анализ `throw` (группа REG-FN, 19 тел) и печать
+   `fn:` (`l1_emit_fn`) построены на `fn:`/`sub:`. В новой семантике тело — это метод с DATA и CODE. Реестр
+   переписывается по методам графа; сам `fn:`/`sub:` не переносится.
+4. **Закрывающие трейлеры.** `l1_validate_end_trailer` и `l1_validate_fn_close` проверяют закрытие `fn:` и `end:`.
+   По правилу от 6 декабря `end` и `return` — обычные узлы, а закрытие блока делается отступом. Поэтому эти проверки
+   переписываются как проверки обычных узлов или уходят вместе с `fn:`.
+5. **Блочный текст.** Старое правило N с двумя знаками ограждения (`l1_python_triple_quote` и `l1_emit_triple_body`,
+   группа STR) не служит образцом. Норма 1.4.3 грамматики задаёт блок между двумя строками из N знаков `=` при
+   3 ≤ N ≤ 80; ограждения стоят у нулевой колонки. Печать блока идёт по 1.4.3.
+6. **Заголовки (группы HDR-REG и HDR-EMIT, 31 тел).** Остаются в P2 (решение Опуса). Печатаются из узлов L1
+   (`struct:`, `enum:`, `fnptr:`, `type:`; L1_spec §17). Двери C печатают из записей (CORE §0.5). Две дороги печати
+   одних деклараций — вопрос 2.
+7. **Вызовы через дверь внутри модуля (M5).** Вызовов `c.l1_*` — 1542; это обычные вызовы соседних
+   функций. В новых модулях они станут обычными вызовами; `c.` останется в платформе и в дверях фазы C.
+8. **Грязных меток (M9) в девяти файлах нет.** Слово `dirty` не встречается ни в одном теле; M9 относится к фронтенду
+   (`l2_frontend_*`). Писатель и так пишет вывод сразу в буфер.
+
+## 5. Тела вне фаз P2 и C
+
+- **Драйвер и CLI (группа DRV, 7 тел) — в P6** по решению Опуса: `l1_translate*`, `l1_cli_main`,
+  `l1_commit_temp`, `l1_unit_id_from_source`. Драйвер разбирает файлы через P0-парсер (`l1_translate_unit`,
+  `l1_translate_header`); в новом пути это `sys\fromLmx`. `l1_discard_temp` (удаление временного файла при сбое) я
+  отнёс к DRV сам: в решении Опуса его нет; вопрос 6.
+- **Фаза C:** `l1_stdout`, `l1_stderr` (двери библиотеки) и `lm_compiler_ptrdiff_type` (запись `ptrdiff_t`).
+- **Фаза P5:** `lm_compiler_pointer_difference`. Его проверки прежнего компилятора в C не переносятся.
+
+## 6. Вопросы ведущему
+
+1. **Модуль `l1_graph`.** Подтвердить: P2 вводит его для доступа к узлам вместо `c.LmP0*` (группа GRAPH, 11 тел,
+   плюс чтение узлов в группах EXPR, DECL и STMT). Порядок P2 при этом: `l1_graph` перед `l1_text`.
+2. **Печать заголовков.** Подтвердить: заголовки печатаются из узлов L1 в P2, двери C — из записей в фазе C. Два пути
+   не сливаются.
+3. **Печать тела метода (`l1_emit_fn`, группа STMT).** Какая фаза владеет печатью тела метода в L1: P2 по L1_spec
+   §11–12 (фрейм вызова) или P5? До ответа `l1_emit_fn` в P2 не пишется.
+4. **Импорт и заголовки с разбором файлов.** `l1_emit_imported` (18 вызовов парсера) и `l1_hdr_register_path` (7)
+   читают импортируемый файл. В новом пути это чтение графа через `sys\fromLmx`. Кто владеет разбором импорта: P2 или
+   P6?
+5. **Квадратный разбор.** `l1_emit_assign_index` (5 вызовов парсера) разбирает квадратные скобки. Подтвердить, что
+   этот разбор уходит в фазу G (строгий подпарсер графа), а не в P2.
+6. **`l1_discard_temp` в P6.** Подтвердить отнесение (раздел 5).
+7. **Блок по норме 1.4.3.** Подтвердить, что печать блоков идёт по 1.4.3, а не по старому правилу N (группа STR).
+
+## 7. Порядок после описи
+
+По записке: фаза C первой (записи и приёмники, проба `c_call_one_actual` → 7), затем P2 в порядке `l1_graph`,
+`l1_text`, `l1_state`, `l1_emit_expr`, `l1_emit_decl`, `l1_emit_stmt`, `l1_platform`. Прогон прежнего `l1trans` на
+шести входах — эталон для P2. Он выполняется после конца прогона приёмки на WSL, по поручению Опуса.
+
+## 8. Таблица тел
+
+| файл | функция | строк | c. | P0 | группа |
+|---|---|---:|---:|---:|---|
+| `l1_backend_text` | `l1_text_eq` | 9 | 3 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_head_is` | 18 | 3 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_ident_is_reserved` | 5 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_span_is_reserved` | 9 | 0 | 0 | TXT-TEST |
+| `l1_backend_text` | `l1_text_starts` | 9 | 3 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_is_keyword` | 61 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_ident_to_buf` | 16 | 2 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_is_payload_int` | 5 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_count_catch_params` | 13 | 3 | 3 | REG-FN |
+| `l1_backend_text` | `l1_write_text` | 9 | 3 | 1 | TXT-WRITE |
+| `l1_backend_text` | `l1_write_cstr` | 7 | 2 | 0 | TXT-WRITE |
+| `l1_backend_text` | `l1_write_span` | 11 | 2 | 0 | TXT-WRITE |
+| `l1_backend_text` | `l1_write_type_spelling` | 23 | 3 | 2 | TXT-WRITE |
+| `l1_backend_text` | `l1_write_ident` | 14 | 3 | 2 | TXT-WRITE |
+| `l1_backend_text` | `l1_error` | 11 | 3 | 1 | ERR |
+| `l1_backend_text` | `l1_node_ignored` | 9 | 4 | 4 | GRAPH |
+| `l1_backend_text` | `l1_first_active_field` | 9 | 7 | 7 | GRAPH |
+| `l1_backend_text` | `l1_error_if_extra_fields` | 7 | 3 | 3 | GRAPH |
+| `l1_backend_text` | `l1_pointer_pointee_is_const_frame` | 11 | 6 | 6 | GRAPH |
+| `l1_backend_text` | `l1_nodes_adjacent` | 5 | 2 | 2 | GRAPH |
+| `l1_backend_text` | `l1_glue_pair` | 11 | 2 | 2 | TXT-TEST |
+| `l1_backend_text` | `l1_scan_l1` | 19 | 6 | 6 | SCAN |
+| `l1_backend_text` | `l1_discard_temp` | 7 | 3 | 0 | DRV |
+| `l1_backend_text` | `l1_slash_prefix_len` | 8 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_pointer_depth` | 10 | 1 | 1 | GRAPH |
+| `l1_backend_text` | `l1_emit_stars` | 7 | 1 | 0 | TXT-WRITE |
+| `l1_backend_text` | `l1_emit_prefixed_path` | 15 | 3 | 2 | PATH |
+| `l1_backend_text` | `l1_c_ident_from` | 51 | 3 | 2 | TXT-TEST |
+| `l1_backend_text` | `l1_c_atom_nested_receiver` | 86 | 2 | 1 | EXPR |
+| `l1_backend_text` | `l1_c_ident` | 19 | 4 | 2 | TXT-TEST |
+| `l1_backend_text` | `l1_head_looks_assignable_target` | 12 | 1 | 1 | EXPR |
+| `l1_backend_text` | `l1_emit_c99_bytes` | 52 | 2 | 0 | STR |
+| `l1_backend_text` | `l1_emit_c99_string` | 7 | 1 | 0 | STR |
+| `l1_backend_text` | `l1_emit_block_string_body` | 8 | 2 | 0 | STR |
+| `l1_backend_text` | `l1_python_triple_quote` | 29 | 2 | 2 | STR |
+| `l1_backend_text` | `l1_block_atom_form` | 50 | 1 | 1 | STR |
+| `l1_backend_text` | `l1_block_fence_length` | 10 | 1 | 1 | STR |
+| `l1_backend_text` | `l1_emit_triple_body` | 40 | 3 | 0 | STR |
+| `l1_backend_text` | `l1_assign_index_close` | 45 | 1 | 1 | EXPR |
+| `l1_backend_text` | `l1_last_active_field` | 13 | 7 | 7 | GRAPH |
+| `l1_backend_text` | `l1_active_field` | 7 | 6 | 6 | GRAPH |
+| `l1_backend_text` | `l1_emit_atom_c` | 7 | 3 | 2 | EXPR |
+| `l1_backend_text` | `l1_is_unary_prefix_atom` | 5 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_is_infix_atom` | 11 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_is_incdec_atom` | 5 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_emit_include` | 43 | 6 | 5 | IMP-EMIT |
+| `l1_backend_text` | `l1_write_bracket_extent` | 19 | 3 | 2 | DECL |
+| `l1_backend_text` | `l1_emit_goto` | 27 | 11 | 10 | STMT |
+| `l1_backend_text` | `l1_emit_catch_params` | 44 | 22 | 19 | THROW-EMIT |
+| `l1_backend_text` | `l1_copy_quoted` | 16 | 2 | 1 | PATH |
+| `l1_backend_text` | `l1_path_is_bare` | 15 | 0 | 0 | PATH |
+| `l1_backend_text` | `l1_resolve_bare_import` | 37 | 8 | 0 | IMP-STATE |
+| `l1_backend_text` | `l1_path_capacity` | 6 | 0 | 0 | PATH |
+| `l1_backend_text` | `l1_path_text_delete` | 6 | 3 | 1 | PATH |
+| `l1_backend_text` | `l1_import_path_text` | 43 | 28 | 14 | PATH |
+| `l1_backend_text` | `l1_write_ifdef_condition` | 19 | 3 | 2 | DECL |
+| `l1_backend_text` | `l1_ident_same` | 23 | 3 | 2 | TXT-TEST |
+| `l1_backend_text` | `l1_validate_fn_close` | 29 | 11 | 11 | VALID |
+| `l1_backend_text` | `l1_validate_end_trailer` | 17 | 7 | 7 | VALID |
+| `l1_backend_text` | `l1_emit_define_repl_structure` | 52 | 10 | 9 | DECL |
+| `l1_backend_text` | `l1_path_is_lm1` | 26 | 1 | 0 | PATH |
+| `l1_backend_text` | `l1_path_is_lm2` | 26 | 1 | 0 | PATH |
+| `l1_backend_text` | `l1_text_is_receiver` | 3 | 1 | 1 | TXT-TEST |
+| `l1_backend_text` | `l1_imp_find` | 13 | 4 | 2 | IMP-STATE |
+| `l1_backend_text` | `l1_hdr_kind_label` | 7 | 0 | 0 | HDR-REG |
+| `l1_backend_text` | `l1_hdr_name_list_has` | 12 | 2 | 0 | HDR-REG |
+| `l1_backend_text` | `l1_hdr_name_list_add` | 28 | 4 | 0 | HDR-REG |
+| `l1_backend_text` | `l1_path_is_h_lm1` | 25 | 1 | 0 | PATH |
+| `l1_backend_text` | `l1_path_norm_into` | 45 | 3 | 1 | PATH |
+| `l1_backend_text` | `l1_ascii_ieq_prefix` | 24 | 0 | 0 | PATH |
+| `l1_backend_text` | `l1_write_guard_escape` | 27 | 3 | 0 | TXT-WRITE |
+| `l1_backend_text` | `l1_hdr_frame_name` | 11 | 8 | 8 | HDR-REG |
+| `l1_backend_text` | `l1_hdr_validate_end_name` | 15 | 7 | 7 | HDR-REG |
+| `l1_backend_text` | `l1_hdr_fields_structure` | 16 | 10 | 10 | HDR-REG |
+| `l1_backend_text` | `l1_emit_hdr_struct_forward` | 11 | 3 | 2 | HDR-EMIT |
+| `l1_backend_text` | `l1_emit_hdr_enum` | 59 | 14 | 13 | HDR-EMIT |
+| `l1_backend_text` | `l1_hdr_fnptr_parts` | 26 | 6 | 6 | HDR-REG |
+| `l1_backend_text` | `l1_emit_hdr_type_alias` | 36 | 11 | 10 | HDR-EMIT |
+| `l1_backend_state_helpers` | `l1_is_type_name` | 69 | 46 | 10 | TYPE |
+| `l1_backend_state_helpers` | `l1_head_is_unknown_type` | 15 | 2 | 1 | TYPE |
+| `l1_backend_state_helpers` | `l1_throw_reset` | 31 | 16 | 2 | REG-FN |
+| `l1_backend_state_helpers` | `l1_throw_intern` | 19 | 8 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_arity_bind` | 16 | 5 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_find` | 13 | 6 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_grow` | 41 | 10 | 0 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_ensure` | 25 | 9 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_add_throw` | 19 | 3 | 0 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_is_throwing` | 8 | 2 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_register_frame` | 105 | 27 | 18 | REG-FN |
+| `l1_backend_state_helpers` | `l1_fn_register_node` | 28 | 17 | 7 | REG-FN |
+| `l1_backend_state_helpers` | `l1_cur_has_throw` | 10 | 2 | 0 | REG-FN |
+| `l1_backend_state_helpers` | `l1_catch_find` | 21 | 8 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_catch_push` | 17 | 9 | 1 | REG-FN |
+| `l1_backend_state_helpers` | `l1_catch_pop` | 9 | 3 | 0 | REG-FN |
+| `l1_backend_state_helpers` | `l1_node_is_block_string` | 5 | 3 | 2 | GRAPH |
+| `l1_backend_state_helpers` | `l1_atom_is_raw_string` | 9 | 3 | 2 | GRAPH |
+| `l1_backend_state_helpers` | `l1_emit_atom_node` | 23 | 9 | 3 | EXPR |
+| `l1_backend_state_helpers` | `l1_at_frame_is_type` | 19 | 10 | 7 | TYPE |
+| `l1_backend_state_helpers` | `l1_emit_type_token` | 79 | 43 | 12 | DECL |
+| `l1_backend_state_helpers` | `l1_emit_param` | 130 | 65 | 22 | DECL |
+| `l1_backend_state_helpers` | `l1_emit_param_list` | 22 | 9 | 4 | DECL |
+| `l1_backend_state_helpers` | `l1_emit_throw_channel` | 9 | 4 | 0 | THROW-EMIT |
+| `l1_backend_state_helpers` | `l1_fin_pop_depth` | 11 | 6 | 2 | REG-FN |
+| `l1_backend_state_helpers` | `l1_register_catches` | 33 | 18 | 8 | REG-FN |
+| `l1_backend_state_helpers` | `l1_record_throws` | 33 | 16 | 6 | REG-FN |
+| `l1_backend_state_helpers` | `l1_catch_find_code` | 19 | 7 | 0 | REG-FN |
+| `l1_backend_state_helpers` | `l1_frame_is_repeatable` | 24 | 7 | 4 | GRAPH |
+| `l1_backend_state_helpers` | `l1_unit_item_ok` | 35 | 27 | 1 | VALID |
+| `l1_backend_state_helpers` | `l1_validate_external_body` | 41 | 17 | 7 | VALID |
+| `l1_backend_state_helpers` | `l1_validate_switch` | 50 | 27 | 12 | VALID |
+| `l1_backend_state_helpers` | `l1_validate_implicit_structure` | 16 | 4 | 4 | VALID |
+| `l1_backend_state_helpers` | `l1_validate_implicit_node` | 68 | 30 | 15 | VALID |
+| `l1_backend_state_helpers` | `l1_imp_push` | 66 | 25 | 10 | IMP-STATE |
+| `l1_backend_state_helpers` | `l1_imp_pop` | 10 | 6 | 3 | IMP-STATE |
+| `l1_backend_state_helpers` | `l1_imp_reset` | 22 | 14 | 5 | IMP-STATE |
+| `l1_backend_state_helpers` | `l1_hdr_mark_unit_emitted` | 34 | 23 | 6 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_type_reset` | 11 | 4 | 0 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_type_has` | 19 | 7 | 1 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_kind_of_cstr` | 19 | 5 | 0 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_type_add` | 65 | 18 | 2 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_field_byval_name` | 29 | 10 | 6 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_emit_hdr_fnptr` | 49 | 20 | 8 | HDR-EMIT |
+| `l1_backend_state_helpers` | `l1_hdr_type_node_byval_name` | 13 | 5 | 4 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_field_node_deps_ready` | 27 | 10 | 4 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_field_first_unready` | 26 | 9 | 4 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_struct_deps_ready` | 14 | 5 | 4 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_fnptr_deps_ready` | 30 | 14 | 7 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_cycle_msg` | 12 | 4 | 0 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_diagnose_cycle` | 70 | 42 | 17 | HDR-REG |
+| `l1_backend_state_helpers` | `l1_hdr_check_item` | 112 | 70 | 11 | HDR-REG |
+| `l1_backend_emit` | `l1_emit_call_frame` | 47 | 18 | 4 | EXPR |
+| `l1_backend_emit` | `l1_emit_assign_index` | 19 | 19 | 15 | EXPR |
+| `l1_backend_emit` | `l1_emit_assign_head` | 106 | 29 | 2 | EXPR |
+| `l1_backend_emit` | `l1_emit_expr` | 154 | 84 | 41 | EXPR |
+| `l1_backend_emit` | `l1_emit_expr_range` | 150 | 85 | 42 | EXPR |
+| `l1_backend_emit` | `l1_emit_cast` | 63 | 42 | 21 | EXPR |
+| `l1_backend_emit` | `l1_emit_one_expr` | 227 | 141 | 65 | EXPR |
+| `l1_backend_emit` | `l1_emit_arg_list` | 18 | 7 | 3 | EXPR |
+| `l1_backend_emit` | `l1_emit_inits` | 52 | 25 | 15 | DECL |
+| `l1_backend_emit` | `l1_emit_c_array` | 183 | 110 | 44 | DECL |
+| `l1_backend_emit` | `l1_emit_bracket_array` | 108 | 63 | 29 | DECL |
+| `l1_backend_emit` | `l1_emit_for_init` | 36 | 24 | 14 | STMT |
+| `l1_backend_emit` | `l1_emit_data_decl` | 85 | 36 | 14 | DECL |
+| `l1_backend_emit` | `l1_emit_immutable` | 91 | 41 | 21 | DECL |
+| `l1_backend_emit` | `l1_emit_thread_local` | 44 | 22 | 7 | DECL |
+| `l1_backend_emit` | `l1_emit_repeat_scalar` | 38 | 20 | 9 | DECL |
+| `l1_backend_emit` | `l1_emit_repeat_pointer` | 61 | 36 | 17 | DECL |
+| `l1_backend_emit` | `l1_emit_repeat_array` | 79 | 51 | 26 | DECL |
+| `l1_backend_emit` | `l1_emit_define` | 160 | 75 | 27 | DECL |
+| `l1_backend_emit` | `l1_emit_extern_decl` | 17 | 9 | 4 | DECL |
+| `l1_backend_emit` | `l1_emit_hdr_field_decl` | 121 | 63 | 24 | HDR-EMIT |
+| `l1_backend_emit` | `l1_emit_hdr_struct_def` | 29 | 17 | 7 | HDR-EMIT |
+| `l1_backend_emit` | `l1_hdr_register_unit` | 48 | 32 | 14 | HDR-REG |
+| `l1_backend_emit` | `l1_hdr_register_path` | 43 | 44 | 20 | HDR-REG |
+| `l1_backend_emit` | `l1_emit_clause_stmts` | 14 | 7 | 4 | STMT |
+| `l1_backend_emit` | `l1_emit_switch` | 72 | 71 | 34 | STMT |
+| `l1_backend_emit` | `l1_emit_finallies` | 23 | 12 | 5 | THROW-EMIT |
+| `l1_backend_emit` | `l1_emit_throw_leave` | 8 | 7 | 0 | THROW-EMIT |
+| `l1_backend_emit` | `l1_emit_throw_dispatch` | 37 | 20 | 4 | THROW-EMIT |
+| `l1_backend_emit` | `l1_emit_throw` | 57 | 49 | 23 | THROW-EMIT |
+| `l1_backend_emit` | `l1_emit_catch` | 66 | 59 | 25 | THROW-EMIT |
+| `l1_backend_emit` | `l1_emit_stmt` | 246 | 298 | 129 | STMT |
+| `l1_backend_emit` | `l1_emit_block` | 64 | 37 | 23 | STMT |
+| `l1_backend_emit` | `l1_emit_fn` | 170 | 109 | 54 | STMT |
+| `l1_backend_emit` | `l1_getcwd_owned` | 19 | 7 | 0 | PLAT |
+| `l1_backend_emit` | `l1_emit_os` | 37 | 24 | 11 | PLAT |
+| `l1_backend_emit` | `l1_emit_ifdef_body` | 15 | 9 | 5 | DECL |
+| `l1_backend_emit` | `l1_emit_ifdef` | 60 | 39 | 18 | DECL |
+| `l1_backend_emit` | `l1_emit_l1_body` | 42 | 30 | 17 | DECL |
+| `l1_backend_emit` | `l1_emit_implicit_l1` | 15 | 19 | 10 | DECL |
+| `l1_backend_emit` | `l1_hdr_include_path` | 12 | 7 | 3 | IMP-EMIT |
+| `l1_backend_emit` | `l1_emit_imported` | 133 | 141 | 57 | IMP-EMIT |
+| `l1_backend_emit` | `l1_emit_import` | 30 | 29 | 16 | IMP-EMIT |
+| `l1_backend_emit` | `l1_emit_item` | 62 | 108 | 56 | DECL |
+| `l1_backend_emit` | `l1_unit_id_from_source` | 121 | 105 | 15 | DRV |
+| `l1_backend_emit` | `l1_commit_temp` | 11 | 12 | 0 | DRV |
+| `l1_backend_emit` | `l1_emit_hdr_prototype` | 28 | 19 | 11 | HDR-EMIT |
+| `l1_backend_emit` | `l1_hdr_emit_predef_includes` | 62 | 68 | 26 | IMP-EMIT |
+| `l1_backend_emit` | `l1_emit_header_unit` | 168 | 167 | 74 | HDR-EMIT |
+| `l1_backend_emit` | `l1_translate_header` | 93 | 101 | 41 | DRV |
+| `l1_backend_emit` | `l1_translate_unit` | 105 | 107 | 44 | DRV |
+| `l1_backend_emit` | `l1_translate` | 5 | 1 | 0 | DRV |
+| `l1_backend_emit` | `l1_cli_main` | 41 | 20 | 0 | DRV |
+| `l1_backend_platform_posix` | `l1_replace_file` | 5 | 1 | 0 | PLAT |
+| `l1_backend_platform_posix` | `l1_getcwd` | 3 | 1 | 0 | PLAT |
+| `l1_backend_platform_posix` | `l1_path_is_absolute` | 5 | 0 | 0 | PLAT |
+| `l1_backend_platform_win` | `l1_replace_file` | 5 | 1 | 0 | PLAT |
+| `l1_backend_platform_win` | `l1_getcwd` | 3 | 1 | 0 | PLAT |
+| `l1_backend_platform_win` | `l1_path_is_absolute` | 9 | 0 | 0 | PLAT |
+| `l2_libc` | `l1_stdout` | 3 | 3 | 0 | CDOOR |
+| `l2_libc` | `l1_stderr` | 3 | 3 | 0 | CDOOR |
+| `l2_machine_types` | `lm_compiler_ptrdiff_type` | 6 | 2 | 1 | CDOOR |
+| `l2_machine_types` | `lm_compiler_pointer_difference` | 8 | 2 | 0 | P5 |
+
+## 9. Проверка
+
+- Все 193 тел разнесены по группам: ни одного пропуска и ни одного повтора (скрипт).
+- Суммы по группам совпадают с суммами по файлам: строк тел 7146; `c.` 3868; P0 1661;
+  `dirty` 0.

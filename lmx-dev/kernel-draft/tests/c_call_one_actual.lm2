@@ -1,0 +1,14 @@
+# Probe c_call_one_actual (stage 3, phase C): a C door call with one actual, its result received by a declared
+# reference. The door is `c.name`; its actual is an already evaluated value (L2_spec §20). The probe returns 7
+# when the C result is 7. The former probe (selfbuild/tests/cdoor/c_call_one_actual.lm2) also called strdup,
+# strcmp, malloc and free; those calls need the string and pointer rules of the door and come later.
+include: "<stdlib.h>"
+
+CDoorProbe:
+    return: int
+    run:
+        long: magnitude 0
+        magnitude := c.labs(-7)
+        if: magnitude != 7
+            return: 80
+        return: 7

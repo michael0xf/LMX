@@ -179,7 +179,7 @@ Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal intege
 
 Whitespace separates neighboring numeric fields. Operator characters remain part of the common token stream: `1+2` contains two numbers and `+`. Numeric-looking text enclosed in backticks is an exact name.
 
-The pair `.(` starts a [depth modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid.
+The pair `.(` starts a [depth modifier](#operation-depth): its dot is not part of the preceding number. Thus `1.(2)+3` begins with number `1`, while `1.+2` begins with number `1.`. The ordinary decimals `1.5`, `.5` and `1.` are valid. A number runs as a C preprocessing number does: from its digit, or from a dot and a digit, through the bytes of a word, a dot that `(` does not follow, and a `+` or `-` right after `e`, `E`, `p` or `P`. A spelling that names no number, such as `08`, `0x` or `1e`, is still one field: the builder keeps it as its spelling, like a number that fits no TYPE, and only compilation refuses it.
 
 ### 1.4 Text and character values
 

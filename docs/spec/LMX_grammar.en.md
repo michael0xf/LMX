@@ -972,7 +972,7 @@ After parsing, Python name and attribute lookup determine the target in the sele
 
 `c.name` is an explicit C-surface form, not an ordinary LMX field. A compact token beginning with `c.` continues to an LMX boundary: horizontal space, newline, `,`, `;`, `(`, `)`, `:`, comment start, or item end. Dotted continuations remain C surface; calls and indices use bounded forms in the common stream. Names following `c.` pass through the common raw C door; particular C names have no separate registration or special parsing ([L2](L2_spec_en.md#lowlevel-abi)).
 
-In an evaluated call, C functions and macros receive already evaluated L2 values, not L2 expression text for substitution. Literal `c.sizeof` has the role of a C operator rather than a function call; expanding an arbitrary macro into `sizeof` does not give it this role. This is a semantic distinction after common expression preparation, not special parsing of a C name; the evaluation contract is specified in [L2 §20](L2_spec_en.md#lowlevel-abi) (author clarification of 2026-10-22).
+In an evaluated call, C functions and macros receive already evaluated L2 values, not L2 expression text for substitution. `c.sizeof` is a C door like any `c.name`; in the kernel the `c.*` doors serve only as the cores of LMX wrappers, `sizeof` among them (the author, 9 Dec).
 
 Type heads such as `int`, `char`, and `size_t` do not require `c.`. An unresolved ordinary name does not automatically become a C name. `c.` is not universal declarator, label, or C-tag syntax. `C:` separately accepts explicitly supplied string text; a string does not become code merely by appearing within `L1:`, `L2:`, or `L3:`.
 

@@ -175,8 +175,8 @@ remain target-machine concerns under L2, and a foreign pointer is not automatica
 graph record.
 
 Keep target os branch selection before semantic processing of unselected branches. Foreign-call
-actuals are evaluated once in LMX written order before a function/macro receives the values;
-literal c.sizeof keeps its own C operator rules. Direct C-compatible exports use their explicit
+actuals are evaluated once in LMX written order before a function/macro receives the values.
+Direct C-compatible exports use their explicit
 contract and do not require hidden root/Message/arena singletons. These boundaries use the same
 parser, name resolution, admission, and generator as other machine L2 code.
 

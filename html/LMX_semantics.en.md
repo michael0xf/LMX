@@ -3074,7 +3074,7 @@ The interpreter executes the constructed LMX graph, not source text or L1. Each 
 
 Function and macro calls through `c.name` receive already evaluated L2 values. Arguments are evaluated once in ordinary LMX order, even when a C macro uses a parameter several times or does not read it at all. LMX source-expression text is not substituted into the macro body.
 
-Literal `c.sizeof` has the role of a C operator. After common preparation, its operand follows C99 `sizeof` rules: for an ordinary type without variable size, `c.sizeof(touch())` does not call touch. A macro expanding to sizeof retains the ordinary rule of receiving already evaluated arguments. Thus, with `#define BYTES(x) sizeof(x)`, `c.BYTES(touch())` first calls touch once. Variably modified types follow the corresponding C99 rules.
+`c.sizeof` is a C door like any `c.name`; in the kernel the `c.*` doors serve only as the cores of LMX wrappers, `sizeof` among them (the author, 9 Dec).
 
 Primitive type names `int`, `char` and `size_t` are used without the `c.` prefix. A foreign symbol is requested explicitly; an unknown LMX name is not automatically sent to C. The separate method `C:` accepts an explicitly supplied string containing C text. Representation and machine contracts are covered by the [L2 machine-interface reference](../docs/spec/L2_spec_en.md#lowlevel-abi).
 

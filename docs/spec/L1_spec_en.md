@@ -240,8 +240,7 @@ The built-in launch forms retain their explicit inputs:
 | `C(args)` | C | Commonly processed written arguments | actual parent(C) |
 
 `call`'s parameters are `args` and `code`; `call(code := @C)` supplies the
-required target explicitly. It executes C itself, without looking for a child
-named code. No call substitutes another DATA parent. `NewContainer: ExistingCode`
+required target explicitly. No call substitutes another DATA parent. `NewContainer: ExistingCode`
 retains a link to ExistingCode and its original parent; copying that link does
 not clone or reparent the method. `node` retains its actual lexical source.
 

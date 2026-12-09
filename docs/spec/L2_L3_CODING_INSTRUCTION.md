@@ -576,9 +576,7 @@ Each call form executes the selected target `C` with `parent(C)` as its only DAT
 | `C(args)` | Written actuals admitted by the common algorithm |
 
 `call` has parameters `args` and `code`. The one-argument form requires code;
-the two-argument form requires both. `call(code := C)` fixes its single actual
-without an E reading. `call` executes C itself and does not search for a child
-named code.
+the two-argument form requires both.
 
 The separate DATA argument, the builtin `data` name, `fncall`, and executable
 `fn`/`sub` definitions are removed. Ordinary user names follow their current

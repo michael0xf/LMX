@@ -659,8 +659,7 @@ The built-in launch forms retain their explicit inputs:
 | `C(args)` | C | Commonly processed written arguments | actual parent(C) |
 
 `call`'s parameters are `args` and `code`; `call(code := @C)` supplies the
-required target explicitly. It executes C itself, without looking for a child
-named code. No call substitutes another DATA parent. `NewContainer: ExistingCode`
+required target explicitly. No call substitutes another DATA parent. `NewContainer: ExistingCode`
 retains a link to ExistingCode and its original parent; copying that link does
 not clone or reparent the method. `node` retains its actual lexical source.
 
@@ -1202,8 +1201,7 @@ graph without retranslating it.
 The machine C door keeps its existing explicit contract: foreign functions/macros receive L2
 arguments evaluated once in written order, not substituted source expressions. A macro expanding
 to sizeof does not suppress an argument effect already required by the foreign-call contract.
-Literal `c.sizeof` retains the C operator role and its C99 evaluation rules, including applicable
-variably modified types. Target `os` selection occurs before semantic processing of unselected
+Target `os` selection occurs before semantic processing of unselected
 branches; those branches contribute no name resolution, dependencies, checks, or generated code.
 It does not require equal branch interfaces or a second satisfies mechanism.
 

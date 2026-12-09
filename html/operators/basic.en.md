@@ -103,7 +103,6 @@ Each actor has a conversion table inherited by child actors. Compiled L2 calls `
 | --- | --- |
 | `L2: body` | Establish an L2 code region. |
 | `c.name(args)` | Call a native function through its adapter. |
-| `c.sizeof(expression)` | Apply C99 `sizeof` rules to the operand. |
 | `C: text` | Supply explicitly written C text. |
 | `cast: (T) value` | Perform a machine cast to T. |
 | `include`, `predef` | Include explicitly listed dependencies in the written order. |

@@ -194,7 +194,7 @@ Resize:
 | `sys\assert`, `sys\endturn`, `print/log/error` | Сохранить вид диагностики, system exit, cleanup; не делать всё recoverable throw. |
 | `post`, `ask`, `answer`, `timeout`, `undelivered`, `unanswered`, `send`, `receive` | Exchange DATA, отложенные вызовы/handlers, Message owner; подготовка целого описания до publish. |
 | `adopt`, `independent: msg newParent` | Message identities/владение; preflight и отсутствие частичной публикации. |
-| `L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.sizeof`, `c.name`, `synchronized` | Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей. |
+| `L1/L2/L3`, `include`, `predef`, `os`, `cast`, `c.name`, `synchronized` | Конкретные DATA/TYPE/NAME/BODY-роли и границы профилей. |
 | Пользовательские операнды | Настоящие DATA, режим, приоритет, результат; receiver ведёт в тот же метод. |
 | Дополнительные библиотеки/провайдеры | Та же классификация; отсутствующий provider не объявляется реализованным. |
 

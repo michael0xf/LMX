@@ -725,10 +725,10 @@ ParserRandomCheck:
                 if: which = 11U
                     if: pos = 0U
                         text_str\add("str := \"a\" \"b\" \"c\"\n")
-                        dump_str\add("structure fields=1\n  structure fields=5\n    atom \"str\"\n    atom \":=\"\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n    atom \"\"c\"\"\n")
+                        dump_str\add("structure fields=5\n  atom \"str\"\n  atom \":=\"\n  atom \"\"a\"\"\n  atom \"\"b\"\"\n  atom \"\"c\"\"\n")
                     if: pos = 1U
                         text_str\add("str := \"a\" \"b\"\n")
-                        dump_str\add("structure fields=1\n  structure fields=4\n    atom \"str\"\n    atom \":=\"\n    atom \"\"a\"\"\n    atom \"\"b\"\"\n")
+                        dump_str\add("structure fields=4\n  atom \"str\"\n  atom \":=\"\n  atom \"\"a\"\"\n  atom \"\"b\"\"\n")
         ---
         trailer_forms:
             size_t: which
@@ -808,10 +808,10 @@ ParserRandomCheck:
                 if: which = 9U
                     if: pos = 0U
                         text_str\add("Name :: description\n")
-                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"Name\"\n    atom \"::\"\n    atom \"description\"\n")
+                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
                     if: pos = 1U
                         text_str\add("Name::description\n")
-                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"Name\"\n    atom \"::\"\n    atom \"description\"\n")
+                        dump_str\add("structure fields=3\n  atom \"Name\"\n  atom \"::\"\n  atom \"description\"\n")
                 # 7.2.1.3, 7.2.1.4, 7.2.1.5: int: value 5 is a terminal primitive field, printed as the Frame of its type; int: value other is a Frame with two fields
                 if: which = 10U
                     if: pos = 0U

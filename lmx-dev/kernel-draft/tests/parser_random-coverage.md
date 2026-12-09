@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 237, partial 37, not covered 6, not a parser rule 8.
+Totals over 288 rule rows: covered 237, partial 37, not covered 5, not a parser rule 9.
 
 ## 1. Structures and elementary values
 
@@ -44,7 +44,7 @@ Totals over 288 rule rows: covered 237, partial 37, not covered 6, not a parser 
 | 1.2.20 | 1.2 | The language narrows names only inside the tree of compiled methods. | - | - | not a parser rule |
 | 1.2.21 | 1.2 | data\field\[getHrenIndex()]name selects an occurrence of the field: an access into described data takes any name. | 7 | 0-3, 6, 15 | partial (path and call inside a square are not generated together) |
 | 1.2.22 | 1.2 | A typed data declaration takes any name as well. | - | - | not a parser rule |
-| 1.2.23 | 1.2 | data\field\name[index] is an array element; data\field\[index]name is an occurrence of the name. | 7 | - | not covered (the printed form of a path with a square name is open) |
+| 1.2.23 | 1.2 | data\field\name[index] is an array element; data\field\[index]name is an occurrence of the name. | 7 | - | not covered (waiting for the printer task: the canonical print of a path with a square name) |
 | 1.3.1 | 1.3 | Numeric literals use the ANSI C/C99 model: decimal, octal and hexadecimal integers, floating constants, suffixes and exponents. | 5 | forms 0-7 | covered |
 | 1.3.2 | 1.3 | Example: 0 123 0123 0x7B 123u 123UL 123ll 0xffULL. | 5 | forms 0-3 | partial (a hexadecimal constant with a suffix is not generated) |
 | 1.3.3 | 1.3 | Example: 1.0 .5 1. 1e9 1.25e-3 1.0f 1.0L 0x1.8p+2 0x1p-4. | 5 | forms 4-7, suffixes | covered |
@@ -219,7 +219,7 @@ Totals over 288 rule rows: covered 237, partial 37, not covered 6, not a parser 
 | 2.6.2.9 | 2.6.2 | In Mix, the marks {end: value} and {end} close markup ranges under the Mix rules. | 9 | {end: blue} in template 3 | partial ({end} is not generated) |
 | 2.6.3.1 | 2.6.3 | return in DATA describes a method's result; in CODE it returns from the method. | 13 | 13 (which 1: return as an ordinary field) | partial (the parser part; the method meaning is semantic) |
 | 2.6.3.2 | 2.6.3 | Example: SquareData with return: int and square: return: x * x. | 13 | 13 (which 1: SquareData with return and square) | covered |
-| 2.6.3.3 | 2.6.3 | A return after a call, if or else at the same body level executes in the method containing them. | - | - | not covered (execution after a call: a semantic rule, to classify) |
+| 2.6.3.3 | 2.6.3 | A return after a call, if or else at the same body level executes in the method containing them. | - | - | not a parser rule (outside the parser: the semantics of a return after a call) |
 | 2.6.3.4 | 2.6.3 | until: condition remains at its written level. | 13 | 13 (which 2: until at its written level) | covered |
 | 2.6.3.5 | 2.6.3 | Completion by indentation, a fence, a blank line or EOF only bounds the body and supplies no return value. | 1, 9 | - | covered |
 | 2.6.4.1 | 2.6.4 | A blank physical line closes all open blocks to the document root and resets the level to 0. | 9 | template 4 | covered |

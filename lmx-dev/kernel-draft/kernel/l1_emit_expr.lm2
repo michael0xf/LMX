@@ -1,0 +1,508 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+# The expression printer of phase P2 of stage 3 (L1_spec 22; design/stage-3-translator/P2-C-BODIES.md, section 7l). It writes
+# the C text of one stream of the clean graph of L1 text in the stream's own order. C's relative priorities are kept, since
+# LMX keeps them for C's operations, so a stream is written flat: a name as it is spelt, a system TYPE by its C spelling
+# (L1Text ctype); an operator as its C operator, an expression's spacing around the binary ones (a step is " -> ", an equality
+# " == "); a group, a call, a square and a cast with the brackets the graph writes, a cast as ((T)operand); a decimal integer
+# with the suffix of its TYPE. The grouping that is P4's decision is not made here: a form whose C text would need a bracket
+# or an extent that the graph does not write is refused with its rule, and so is each form that this slice does not write.
+# The walk is iterative: a stack of the streams open, one job each, as in the printer, so no depth of the graph takes depth
+# of the C stack.
+L1EmitExpr:
+    @KernelArena: arena
+    @lmx: body
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    # the text being written, its bytes used and its room
+    @char: out 0
+    size_t: used 0U
+    size_t: room 0U
+    # the jobs: one for each stream open, the one on top last
+    @L1ExprJob: jobs 0
+    size_t: count 0U
+    size_t: capacity 0U
+    # the kind of the last token: 0 an operand, otherwise an operator, a prefix, an open or a comma, after which an operand comes
+    int: last_kind 1
+    # 1 right after a prefix dereference, 2 when the last operand is the one it dereferences
+    int: deref_state 0
+    # 1 when the last token is the name sys, whose operations are refused here
+    int: sys_name 0
+    int: failed 0
+    return: @char
+    # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
+    rule:
+        return: @char
+        literal:
+            return: "a character, string, hexadecimal, octal or floating literal is not written in this slice"
+        ---
+        literal_type:
+            return: "a number of this TYPE is not written in this slice: only decimal integers of the C integer TYPEs"
+        ---
+        deref_step:
+            return: "a dereference followed by a step, an index, a call or ++ needs the grouping of P4 (section 7l)"
+        ---
+        deref_call:
+            return: "a call of a dereferenced callee needs the grouping of P4 (section 7l)"
+        ---
+        assign:
+            return: "an assignment is written only as the first operator of its stream, with one operand before it (section 7l)"
+        ---
+        sys_path:
+            return: "the sys operations are not written in this slice (section 7l)"
+        ---
+        cast_type:
+            return: "a cast TYPE that is not one system TYPE name is not written in this slice"
+        ---
+        reserved:
+            return: "an identifier is a reserved word of C99"
+        ---
+        operator_missing:
+            return: "an operator stands where its operand is missing, or where no operand may stand"
+        ---
+        empty:
+            return: "an empty cell or an empty stream"
+        ---
+        memory:
+            return: "out of memory for an expression text"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node it refuses are written into the caller's records while they are
+    # empty; the stream stops, and the result is 1
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            failed := 1
+            return: 1
+    ---
+    # the empty buffer of the text: 0 when it cannot be made
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            refusal\refuse(rule\memory(), 0)
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    # room for extra bytes and the closing zero, the buffer grown by doubling
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refusal\refuse(rule\memory(), 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    bytes:
+        @char: text
+        size_t: size
+        return: int
+        add:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    word:
+        @char: text
+        return: int
+        add:
+            return: bytes\add(text Memory\text\measure(text))
+    ---
+    # the words of the operators that are written with a space on each side, by their C spelling in the graph
+    operator_list:
+        @char: chars
+        size_t: n
+        return: int
+        binary:
+            []@char: spellings ["+" "*" "/" "%" "<" ">" "&" "|" "^" "!=" "<=" ">=" "==" "&&" "||" "<<" ">>"]
+            size_t: k 0U
+            while: k < length(spellings)
+                if: L1Text\words\equals\text(chars n spellings[k]) != 0
+                    return: 1
+                k := k + 1U
+            return: 0
+    ---
+    # the job stack: a job for a stream, group, square, call, actual or cast body, pushed on top
+    push:
+        int: kind
+        @lmx: list
+        int: wait
+        return: int
+        body:
+            if: count = capacity
+                size_t: wider 2U * capacity + 16U
+                @L1ExprJob: grown (cast: (@L1ExprJob) Memory\count_size\allocate(wider sizeof(L1ExprJob)))
+                if: grown = 0
+                    return: refusal\refuse(rule\memory(), 0)
+                if: count != 0U
+                    Memory\destination_source_count\copy(grown jobs count * sizeof(L1ExprJob))
+                if: jobs != 0
+                    Memory\address\free(jobs)
+                jobs := grown
+                capacity := wider
+            @L1ExprJob: job jobs + count
+            job\kind := kind
+            job\list := list
+            job\at := 0U
+            job\operands := 0U
+            job\ops := 0U
+            job\deref_wait := wait
+            count := count + 1U
+            last_kind := 1
+            return: 0
+    ---
+    # the stream on top ends: its closing bracket is written, and what it made is an operand of the job below it
+    close:
+        size_t: top count - 1U
+        @L1ExprJob: job jobs + top
+        int: kind job\kind
+        int: wait job\deref_wait
+        count := top
+        if: kind = 1 || kind = 3 || kind = 5
+            word\add(")")
+        if: kind = 2
+            word\add("]")
+        last_kind := 0
+        deref_state := 0
+        if: kind = 1 && wait != 0
+            deref_state := 2
+        return: 0
+    ---
+    # an operand is written: it counts in the job on top, and it is the last token
+    operand_done:
+        int: was_deref
+        return: int
+        mark:
+            @L1ExprJob: job jobs + (count - 1U)
+            job\operands := job\operands + 1U
+            last_kind := 0
+            deref_state := 0
+            if: was_deref = 1
+                deref_state := 2
+            return: 0
+    ---
+    # a name written as it is, which must be an identifier of C99 (a system TYPE is written by its C spelling)
+    ident_operand:
+        @char: chars
+        size_t: n
+        int: was_deref
+        return: int
+        write:
+            if: last_kind = 0
+                return: refusal\refuse(rule\operator_missing(), 0)
+            @char: spelled L1Text\ctype\of(chars n)
+            if: spelled != 0
+                word\add(spelled)
+            else:
+                if: L1Text\words\reserved\name(chars n) != 0
+                    return: refusal\refuse(rule\reserved(), 0)
+                bytes\add(chars n)
+            if: L1Text\words\equals\text(chars n "sys") != 0
+                sys_name := 1
+            return: operand_done\mark(was_deref)
+    ---
+    # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE
+    literal_number:
+        @lmx: value
+        int: was_deref
+        return: int
+        write:
+            @lmx: kind_type Records\value\type_of((cast: (@byte) value))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
+                return: refusal\refuse(rule\literal(), 0)
+            @lmx: target (cast: (@lmx) \fields\target)
+            if: target = 0 || Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: refusal\refuse(rule\literal(), 0)
+            @lmx: target_name Types\arena_type_to_ref_lmx\system_name(arena target)
+            if: target_name = 0
+                return: refusal\refuse(rule\literal_type(), 0)
+            @char: spelled L1Text\ctype\of((cast: (@char) target_name\storage) length(target_name))
+            if: spelled = 0
+                return: refusal\refuse(rule\literal_type(), 0)
+            []@char: c_names ["int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long"]
+            []@char: suffixes ["" "U" "L" "UL" "LL" "ULL"]
+            size_t: spelled_n Memory\text\measure(spelled)
+            size_t: k 0U
+            int: found 0
+            while: found = 0 && k < length(c_names)
+                if: L1Text\words\equals\text(spelled spelled_n c_names[k]) != 0
+                    found := 1
+                else:
+                    k := k + 1U
+            if: found = 0
+                return: refusal\refuse(rule\literal_type(), 0)
+            # the bytes of the record, least significant first
+            ulonglong: number 0ULL
+            ulonglong: place 1ULL
+            size_t: width Types\item\bytes(target)
+            @byte: data (cast: (@byte) value)
+            size_t: at 0U
+            while: at < width
+                number := number + (cast: (ulonglong) data[at]) * place
+                place := place * 256ULL
+                at := at + 1U
+            size_t: digits_count 1U
+            ulonglong: rest number / 10ULL
+            while: rest != 0ULL
+                digits_count := digits_count + 1U
+                rest := rest / 10ULL
+            if: grow\ensure(digits_count) != 0
+                return: 1
+            @char: digit_chars "0123456789"
+            ulonglong: left number
+            at := 0U
+            while: at < digits_count
+                out[used + digits_count - 1U - at] := digit_chars[(cast: (size_t) (left % 10ULL))]
+                left := left / 10ULL
+                at := at + 1U
+            used := used + digits_count
+            out[used] := 0
+            word\add(suffixes[k])
+            return: operand_done\mark(was_deref)
+    ---
+    # an atom: a name with its operator or its identifier, with the operand it is; the spelling of each operator is its C one
+    atom:
+        @lmx: name
+        int: was_deref
+        int: was_sys
+        return: int
+        classify:
+            @char: chars (cast: (@char) name\storage)
+            size_t: n length(name)
+            if: n = 0U
+                return: refusal\refuse(rule\empty(), 0)
+            # an assignment is the first operator of its stream, with exactly one operand before it
+            if: n = 2U && chars[0] = ':' && chars[1] = '='
+                @L1ExprJob: job jobs + (count - 1U)
+                if: job\operands != 1U || job\ops != 0U || last_kind != 0
+                    return: refusal\refuse(rule\assign(), name)
+                job\ops := 1U
+                word\add(" = ")
+                last_kind := 1
+                deref_state := 0
+                return: 0
+            # a step after an operand; a dereference before one
+            if: n = 1U && chars[0] = '\\'
+                if: last_kind = 0
+                    if: was_sys != 0
+                        return: refusal\refuse(rule\sys_path(), name)
+                    if: was_deref = 2
+                        return: refusal\refuse(rule\deref_step(), name)
+                    word\add(" -> ")
+                    last_kind := 1
+                    deref_state := 0
+                    return: 0
+                word\add("*")
+                last_kind := 1
+                deref_state := 1
+                return: 0
+            # the address of a name, written as one word or as @ and the name
+            if: n = 1U && chars[0] = '@'
+                if: last_kind = 0
+                    return: refusal\refuse(rule\operator_missing(), name)
+                word\add("&")
+                last_kind := 1
+                return: 0
+            if: n > 1U && chars[0] = '@'
+                if: last_kind = 0
+                    return: refusal\refuse(rule\operator_missing(), name)
+                word\add("&")
+                return: ident_operand\write(chars + 1U n - 1U was_deref)
+            if: n = 1U && chars[0] = '='
+                if: last_kind = 0
+                    word\add(" == ")
+                    job_ops_up()
+                    last_kind := 1
+                    return: 0
+                return: refusal\refuse(rule\operator_missing(), name)
+            if: n = 1U && chars[0] = '-'
+                if: last_kind = 0
+                    word\add(" - ")
+                    job_ops_up()
+                    last_kind := 1
+                    return: 0
+                word\add("-")
+                job_ops_up()
+                last_kind := 1
+                return: 0
+            if: n = 1U && (chars[0] = '!' || chars[0] = '~')
+                if: last_kind = 0
+                    return: refusal\refuse(rule\operator_missing(), name)
+                bytes\add(chars 1U)
+                job_ops_up()
+                last_kind := 1
+                return: 0
+            if: n = 2U && ((chars[0] = '+' && chars[1] = '+') || (chars[0] = '-' && chars[1] = '-'))
+                bytes\add(chars 2U)
+                if: last_kind = 0
+                    if: was_deref = 2
+                        return: refusal\refuse(rule\deref_step(), name)
+                    deref_state := 0
+                    return: 0
+                job_ops_up()
+                last_kind := 1
+                return: 0
+            if: operator_list\binary(chars n) != 0
+                if: last_kind = 0
+                    word\add(" ")
+                    bytes\add(chars n)
+                    word\add(" ")
+                    job_ops_up()
+                    last_kind := 1
+                    return: 0
+                return: refusal\refuse(rule\operator_missing(), name)
+            return: ident_operand\write(chars n was_deref)
+    ---
+    # the operator on top counts one more operator: an assignment needs none before it
+    job_ops_up:
+        @L1ExprJob: job jobs + (count - 1U)
+        job\ops := job\ops + 1U
+        return: 0
+    ---
+    # the text of one cell of the job on top
+    one:
+        @@: cell
+        return: int
+        step:
+            size_t: top count - 1U
+            @L1ExprJob: job jobs + top
+            int: kind job\kind
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            @lmx: value \cell
+            int: was_deref deref_state
+            int: was_sys sys_name
+            deref_state := 0
+            sys_name := 0
+            # the children of a call are its actuals, each after a comma; a group among them is one actual
+            if: kind = 3
+                if: job\operands != 0U
+                    word\add(", ")
+                    last_kind := 1
+                if: name = 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    job\operands := job\operands + 1U
+                    return: push\body(4 value 0)
+            if: name = 0 && value = 0
+                return: refusal\refuse(rule\empty(), 0)
+            # a group, opened by (; a dereference before it applies to the whole group
+            if: name = 0
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    job\operands := job\operands + 1U
+                    word\add("(")
+                    return: push\body(1 value (was_deref = 1))
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\quoted(arena)
+                    return: refusal\refuse(rule\literal(), 0)
+                return: literal_number\write(value was_deref)
+            # a square, a cast or a call: the name with its structure
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                @char: chars (cast: (@char) name\storage)
+                size_t: n length(name)
+                if: n >= 1U && chars[n - 1U] = '['
+                    if: was_deref != 0
+                        return: refusal\refuse(rule\deref_step(), name)
+                    if: n > 1U
+                        job\operands := job\operands + 1U
+                        bytes\add(chars n - 1U)
+                    word\add("[")
+                    return: push\body(2 value 0)
+                if: n = 4U && chars[0] = 'c' && chars[1] = 'a' && chars[2] = 's' && chars[3] = 't'
+                    if: was_deref != 0
+                        return: refusal\refuse(rule\deref_step(), name)
+                    if: L1Graph\slots\count(value) = 0U
+                        return: refusal\refuse(rule\cast_type(), name)
+                    @@: type_cell L1Graph\slot_at\address(value 0U)
+                    @lmx: type_value \type_cell
+                    if: type_value = 0 || Records\value\type_of((cast: (@byte) type_value)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(type_value) != 1U
+                        return: refusal\refuse(rule\cast_type(), name)
+                    @@: inner L1Graph\slot_at\address(type_value 0U)
+                    @lmx: inner_name L1Graph\cell_name\lookup(arena inner)
+                    @lmx: inner_value \inner
+                    if: inner_name = 0 || (inner_value != 0 && Records\value\type_of((cast: (@byte) inner_value)) != Types\arena_to_ref_lmx\name(arena))
+                        return: refusal\refuse(rule\cast_type(), name)
+                    @char: spelled L1Text\ctype\of((cast: (@char) inner_name\storage) length(inner_name))
+                    if: spelled = 0
+                        return: refusal\refuse(rule\cast_type(), name)
+                    job\operands := job\operands + 1U
+                    word\add("((")
+                    word\add(spelled)
+                    word\add(")")
+                    if: push\body(5 value 0) != 0
+                        return: 1
+                    @L1ExprJob: body_job jobs + (count - 1U)
+                    body_job\at := 1U
+                    return: 0
+                if: was_deref != 0
+                    return: refusal\refuse(rule\deref_call(), name)
+                job\operands := job\operands + 1U
+                bytes\add(chars n)
+                word\add("(")
+                return: push\body(3 value 0)
+            # a name with a value that is no stream and no literal is no form of an expression
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\name(arena)
+                return: atom\classify(name was_deref was_sys)
+            return: refusal\refuse(rule\operator_missing(), name)
+    ---
+    # the walk: the job on top takes its next cell, until the stack is empty or a form is refused
+    run:
+        while: count != 0U && failed = 0
+            size_t: top count - 1U
+            @L1ExprJob: job jobs + top
+            if: job\at >= L1Graph\slots\count(job\list)
+                close()
+            else:
+                @@: cell L1Graph\slot_at\address(job\list job\at)
+                job\at := job\at + 1U
+                if: L1Graph\disabled\named(arena cell) = 0
+                    one\step(cell)
+        ---
+        return: 0
+    ---
+    # the text of the stream of body, without brackets around it: 0 when a form is refused or the memory is out
+    expr_text:
+        if: body = 0
+            refusal\refuse(rule\empty(), 0)
+            return: 0
+        if: begin() = 0
+            return: 0
+        count := 0U
+        capacity := 0U
+        jobs := 0
+        last_kind := 1
+        deref_state := 0
+        sys_name := 0
+        failed := 0
+        if: push\body(0 body 0) = 0
+            run()
+        if: jobs != 0
+            Memory\address\free(jobs)
+        jobs := 0
+        count := 0U
+        capacity := 0U
+        if: failed != 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        return: out
+    ---
+---

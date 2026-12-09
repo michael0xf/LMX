@@ -58,4 +58,6 @@ DraftAcceptance:
             return: L1TextCheck\run()
         if: Memory\left_right\compare(selected "l1_state") = 0
             return: L1StateCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_expr") = 0
+            return: L1EmitExprCheck\run()
         return: 251

@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 172, partial 35, not covered 73, not a parser rule 8.
+Totals over 288 rule rows: covered 177, partial 35, not covered 68, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -126,10 +126,10 @@ Totals over 288 rule rows: covered 172, partial 35, not covered 73, not a parser
 | 2.2.11 | 2.2 | Headless atoms, sequences of operator tokens and empty groups can all be fields of a body. | base | 17 (sign atoms in sequences), 0-3, 6 | covered (sign atoms in sequences) |
 | 2.2.12 | 2.2 | An empty group occupies one field; a missing field and a field containing an empty group produce different Structures. | 6 | fields 0; skipped positions | covered |
 | 2.3.1 | 2.3 | A comma separates fields within the current form. | base | separators | covered |
-| 2.3.2 | 2.3 | If a short Frame is open at the current depth, a semicolon closes it. | 10 | - | not covered |
+| 2.3.2 | 2.3 | If a short Frame is open at the current depth, a semicolon closes it. | 10 | 10 (a short Frame inline followed by ;) | covered |
 | 2.3.3 | 2.3 | In a bounded body with no open short form, a semicolon divides the contents into segments, each an anonymous Structure. | 6 | segmented | partial (vertical bodies and the root are not generated) |
 | 2.3.4 | 2.3 | Example: head: arg0, arg1 gives head two fields. | 10 | comma in a short form | covered |
-| 2.3.5 | 2.3 | Example: head: arg0; arg1 ends the short form before arg1. | 10 | - | not covered |
+| 2.3.5 | 2.3 | Example: head: arg0; arg1 ends the short form before arg1. | 10 | 10 (head: arg0; arg1) | covered |
 | 2.3.6 | 2.3 | Example: (a bc d; efgh sdf; ddg g) has three anonymous child Structures. | 6 | segmented | covered |
 | 2.3.7 | 2.3 | A segment may span several nonblank lines at its level. | 6 | - | not covered |
 | 2.3.8 | 2.3 | Example: (1; 2) and f(1; 2): the region holds two anonymous Structures. | 6 | (1; 2) | partial (f(1; 2), with a Frame body, is not generated) |
@@ -141,8 +141,8 @@ Totals over 288 rule rows: covered 172, partial 35, not covered 73, not a parser
 | 2.3.14 | 2.3 | Separators inside a nested region belong to that region. | 6 | nested groups | covered |
 | 2.3.15 | 2.3 | One trailing separator is allowed, including at file root. | base | - | not covered |
 | 2.3.16 | 2.3 | Repeated separators a,,c and a;;c preserve a skipped position. | 6 | ,, (family 6); ;; (segmented) | covered |
-| 2.3.17 | 2.3 | Repeated separators a,;c and a;,c preserve a skipped position. | 6 | - | not covered |
-| 2.3.18 | 2.3 | A leading separator can skip the first position. | 6 | - | not covered |
+| 2.3.17 | 2.3 | Repeated separators a,;c and a;,c preserve a skipped position. | 6 | 6 (segmented: ;; , ;, ;) | covered |
+| 2.3.18 | 2.3 | A leading separator can skip the first position. | 6 | 6 (leading comma skips the first position) | covered |
 | 2.3.19 | 2.3 | Positions are retained: a later field does not move into the skipped position. | 6 | PositionalSkip | covered |
 | 2.4.1 | 2.4 | A level is depth in the tree, specified by leading dots or indentation. | 1 | dotted and indented | covered |
 | 2.4.2 | 2.4 | In dotted notation, leading dots set the level; spaces and tabs between them do not change it. | 1 | spaces between dots | partial (no tab between dots) |
@@ -185,7 +185,7 @@ Totals over 288 rule rows: covered 172, partial 35, not covered 73, not a parser
 | 2.5.18 | 2.5 | Whether such a square indexes the item before it is decided by the translator. | - | - | not a parser rule |
 | 2.6.1 | 2.6 | A structural boundary determines where a body ends; a decrease to an established level is sufficient in DATA and CODE. | 1 | - | covered |
 | 2.6.2 | 2.6 | The parser retains written end and return forms as fields. | - | - | not covered |
-| 2.6.3 | 2.6 | Table: ; with an open short form completes that short form. | 10 | - | not covered |
+| 2.6.3 | 2.6 | Table: ; with an open short form completes that short form. | 10 | 10 (; completes the open short form) | covered |
 | 2.6.4 | 2.6 | Table: a matching ) or ] completes its bounded region. | 6, 8 | - | covered |
 | 2.6.5 | 2.6 | Table: a decrease to an established source level completes the intervening vertical blocks. | 1 | - | covered |
 | 2.6.6 | 2.6 | Table: a level marker or --- fence completes the open tail down to the marker's level. | 1, 10 | kind 12 | covered |

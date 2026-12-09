@@ -104,6 +104,7 @@ ParserRandomCheck:
         size_t: expect_refused 0U
         size_t: escape_value 0U
         size_t: char_at 0U
+        size_t: escape_guard 0U
         size_t: sign_next 0U
         size_t: num_end 0U
         size_t: glue_ok 0U
@@ -517,6 +518,15 @@ ParserRandomCheck:
                     prev_word := 0U
                     st_top := top
                     continue
+                # 2.3: a leading separator can skip the first position: the body starts with a comma, and the skipped position comes first
+                if: st_skip[top] = 1U && st_first[top] = 0U && st_mode[top] = 0U && st_left[top] >= 2U && pick\value(2U) = 0U
+                    family_mark\add(6U)
+                    text_str\add(",")
+                    dump_indent\add(st_depth[top])
+                    dump_str\add("PositionalSkip atom \"\"\n")
+                    st_skip[top] := 0U
+                    st_left[top] := st_left[top] - 1U
+                    continue
                 # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
                 if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U
                     family_mark\add(6U)
@@ -536,7 +546,9 @@ ParserRandomCheck:
                     kind := pick\value(6U)
                 if: st_mode[top] = 0U && kind >= 11U
                     kind := 0U
-                if: st_mode[top] = 0U && kind = 10U && last = 0U
+                # 2.3 and 2.6: a short Frame inline is closed by a semicolon when a field follows it; as the last field of the tail
+                # of another short Frame it is refused here, so that the semicolon closes the form it follows
+                if: st_mode[top] = 0U && kind = 10U && last = 1U && st_closer[top] = 0U
                     kind := 0U
                 # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
                 if: kind = 13U && st_prev[top] = 0U
@@ -598,7 +610,7 @@ ParserRandomCheck:
                     kind := 0U
                 # 2.3 and 6.1: in family 7 a plain field of an inline body may be a segment that starts with a sign after a comma;
                 # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
-                if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && pick\value(3U) = 0U
+                if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && st_short[top] = 0U && pick\value(3U) = 0U
                     kind := 16U
                 # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
                 # before it and to the field after it
@@ -662,6 +674,16 @@ ParserRandomCheck:
                             prefix\add(top)
                 # 2.5: a square after a closing bracket is a free [ with or without a space; 6.1: a glued path has no separator
                 size_t: glued 0U
+                # 2.3: a semicolon closes an open short Frame at this depth (2.6: ; with an open short form completes that form)
+                if: st_short[top] = 1U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
+                    size_t: semi_pick pick\value(3U)
+                    if: semi_pick = 0U
+                        text_str\add(";")
+                    if: semi_pick = 1U
+                        text_str\add("; ")
+                    if: semi_pick = 2U
+                        text_str\add(" ;")
+                    glued := 1U
                 # 1.2 and 1.3: a sign has no separator from a word or a number that ends the number (glue_ok), and the field after a sign has none
                 if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && pick\value(2U) = 0U
                     glued := 1U
@@ -1505,7 +1527,14 @@ ParserRandomCheck:
                         a := a + 1U
                     if: s + 1U < real
                         if: skip_at = 0U && s = 0U
-                            text_str\add(";;")
+                            # 2.3: repeated separators keep a skipped position: ;; and the mixed forms ,; and ;,
+                            size_t: skip_sep pick\value(3U)
+                            if: skip_sep = 0U
+                                text_str\add(";;")
+                            if: skip_sep = 1U
+                                text_str\add(",;")
+                            if: skip_sep = 2U
+                                text_str\add(";,")
                             dump_indent\add(depth + 1U)
                             dump_str\add("PositionalSkip atom \"\"\n")
                         if: skip_at != 0U || s != 0U
@@ -1536,6 +1565,8 @@ ParserRandomCheck:
                         utf8\put(escape_value)
                         canon\add(escape_value, text + at_e, text_used - at_e)
                         text_used := at_e
+                        if: escape_guard = 1U
+                            canon\add(122U, text + (at_e - 1U), 1U)
                     if: escape != 0U
                         if: wide != 0U
                             code := 32U + pick\value(95U)
@@ -1572,6 +1603,7 @@ ParserRandomCheck:
                 # 1.4.1: an octal escape takes at most three digits (values 0 to 127); a hexadecimal escape takes the hexadecimal digits
                 # that follow, so a plain z follows it; a universal name takes four digits after \u and eight after \U; the simple
                 # escapes are those of C; a wide string takes every form but the eight-digit one, whose value is above 0xFFFF
+                escape_guard := 0U
                 size_t: form pick\value(5U)
                 if: wide != 0U && form = 3U
                     form := 0U
@@ -1593,6 +1625,8 @@ ParserRandomCheck:
                         text_byte\add((cast: (char) (48U + x2)))
                     if: x2 >= 10U
                         text_byte\add((cast: (char) (87U + x2)))
+                    # 1.4.1: the guard z is an ordinary character of the string, so the caller writes it into the value after the escape
+                    escape_guard := 1U
                     text_str\add("z")
                     escape_value := x1 * 16U + x2
                 if: form = 2U

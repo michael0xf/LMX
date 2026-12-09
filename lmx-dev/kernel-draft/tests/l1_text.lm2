@@ -29,16 +29,12 @@ L1TextCheck:
         @KernelArena: arena
         return: int
         checks:
-            if: L1Text\words\keyword\word("return" 6U) != 1
+            if: L1Text\words\reserved\name("int" 3U) != 1 || L1Text\words\reserved\name("return" 6U) != 1
                 return: 10
-            if: L1Text\words\keyword\word("fn" 2U) != 0
+            if: L1Text\words\reserved\name("fn" 2U) != 0 || L1Text\words\reserved\name("abc" 3U) != 0
                 return: 11
-            if: L1Text\words\keyword\word("abc" 3U) != 0
-                return: 12
-            if: L1Text\words\reserved\name("C" 1U) != 1
+            if: L1Text\words\reserved\name("C" 1U) != 0 || L1Text\words\reserved\name("L2" 2U) != 0
                 return: 13
-            if: L1Text\words\reserved\name("L2" 2U) != 1
-                return: 14
             if: L1Text\words\reserved\name("Lx" 2U) != 0
                 return: 15
             @char: ident L1Text\sink\ident_job(data := "abc", count := 3U)
@@ -47,7 +43,7 @@ L1TextCheck:
             @char: quoted L1Text\sink\ident_job(data := "`a b`", count := 5U)
             if: quoted = 0 || Memory\left_right_count\compare(quoted "a b" 3U) != 0 || Memory\text\measure(quoted) != 3U
                 return: 17
-            if: L1Text\sink\ident_job(data := "C", count := 1U) != 0
+            if: L1Text\sink\ident_job(data := "int", count := 3U) != 0
                 return: 18
             @char: escaped L1Text\sink\c99_job(data := "a\"b\\c\n\t?", count := 8U)
             if: escaped = 0 || Memory\left_right_count\compare(escaped "a\\\"b\\\\c\\n\\011\\?" 15U) != 0 || Memory\text\measure(escaped) != 15U

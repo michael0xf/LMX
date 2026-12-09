@@ -1,9 +1,8 @@
-# The writer of the L1 text for phase P2 of stage 3: the words of L1 and its reserved names, a growing buffer of one job,
+# The writer of the L1 text for phase P2 of stage 3: the C reserved words a printed identifier avoids, a growing buffer of one job,
 # the identifier and the C99 string writers, the spelling of a declaration's TYPE, and the receiver sys\c\include (its
 # text). The former writer (l1_backend_text, groups TXT-TEST, TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a
 # text with its count, a TYPE is the one l1_graph reads from a declaration, and a string is its value, written as a C99
 # string. A diagnostic is a path and a message; its line and column come from the bytes.
-# The former keyword list keeps every word but fn and sub, which M1 removed from the language.
 L1Text:
     words:
         equals:
@@ -15,22 +14,18 @@ L1Text:
                 size_t: n Memory\text\measure(word)
                 return: count = n && Memory\left_right_count\compare(bytes word count) = 0
         ---
+        # the C reserved words (C99): a printed identifier that is one of them must not be written, so it is refused
         reserved:
             @char: bytes
             size_t: count
             return: int
             name:
-                return: L1Text\words\equals\text(bytes count "C") != 0 || L1Text\words\equals\text(bytes count "L1") != 0 || L1Text\words\equals\text(bytes count "L2") != 0 || L1Text\words\equals\text(bytes count "L3") != 0
-        ---
-        keyword:
-            @char: bytes
-            size_t: count
-            return: int
-            word:
-                if: L1Text\words\equals\text(bytes count "include") != 0 || L1Text\words\equals\text(bytes count "import") != 0 || L1Text\words\equals\text(bytes count "predef") != 0 || L1Text\words\equals\text(bytes count "os") != 0 || L1Text\words\equals\text(bytes count "external") != 0 || L1Text\words\equals\text(bytes count "prototype") != 0 || L1Text\words\equals\text(bytes count "return") != 0 || L1Text\words\equals\text(bytes count "end") != 0 || L1Text\words\equals\text(bytes count "L1") != 0 || L1Text\words\equals\text(bytes count "L2") != 0 || L1Text\words\equals\text(bytes count "L3") != 0
-                    return: 1
-                if: L1Text\words\equals\text(bytes count "if") != 0 || L1Text\words\equals\text(bytes count "else") != 0 || L1Text\words\equals\text(bytes count "while") != 0 || L1Text\words\equals\text(bytes count "for") != 0 || L1Text\words\equals\text(bytes count "break") != 0 || L1Text\words\equals\text(bytes count "continue") != 0 || L1Text\words\equals\text(bytes count "switch") != 0 || L1Text\words\equals\text(bytes count "case") != 0 || L1Text\words\equals\text(bytes count "default") != 0 || L1Text\words\equals\text(bytes count "goto") != 0 || L1Text\words\equals\text(bytes count "throw") != 0 || L1Text\words\equals\text(bytes count "catch") != 0 || L1Text\words\equals\text(bytes count "finally") != 0 || L1Text\words\equals\text(bytes count "throws") != 0 || L1Text\words\equals\text(bytes count "immutable") != 0 || L1Text\words\equals\text(bytes count "thread_local") != 0
-                    return: 1
+                []@char: names ["auto" "break" "case" "char" "const" "continue" "default" "do" "double" "else" "enum" "extern" "float" "for" "goto" "if" "inline" "int" "long" "register" "restrict" "return" "short" "signed" "sizeof" "static" "struct" "switch" "typedef" "union" "unsigned" "void" "volatile" "while" "_Bool" "_Complex" "_Imaginary"]
+                size_t: i 0U
+                while: i < length(names)
+                    if: L1Text\words\equals\text(bytes count names[i]) != 0
+                        return: 1
+                    i := i + 1U
                 return: 0
         ---
     ---

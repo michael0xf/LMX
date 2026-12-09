@@ -1,7 +1,8 @@
-# The state of the L1 writer for phase P2 of stage 3, on the clean graph (L1Graph reads it): the TYPE names, the search for
-# an L1 frame, and (next) the import stack and the header registry. A name is a TYPE when the kernel's closed table of
-# system TYPEs spells it; the former list of C names of the old compiler is not carried, since C names reach L1 only
-# through the doors c.* and the receivers sys\c\... (decision 9 of the lead). The walks are explicit stacks, not recursion.
+# The state of the L1 writer for phase P2 of stage 3, on the clean graph (L1Graph reads it): the TYPE names, the job record
+# with its lists (the import stack and the done list, the header types, the emitted names, the loaded units, the methods by
+# path). A name is a TYPE when the kernel's closed table of system TYPEs spells it; the former list of C names of the old
+# compiler is not carried, since C names reach L1 only through the doors c.* and the receivers sys\c\... (decision 9 of
+# the lead). The walks are explicit stacks, not recursion.
 L1State:
     types:
         system:
@@ -93,70 +94,15 @@ L1State:
                 return: L1State\types\name\test(arena state (cast: (@char) head\storage) length(head)) != 0
         ---
     ---
-    # The search for a frame named word: the Structures of the graph are walked on an explicit stack of indexes, which
-    # grows when it is full. A named cell holding a Structure is a frame; its body is not searched, as in the old writer.
-    scan:
-        @KernelArena: arena
-        @lmx: root
-        @char: word
-        return: int
-        frame:
-            size_t: room 16U
-            @@lmx: branches (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
-            @size_t: at_index (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-            size_t: depth 1U
-            size_t: found 0
-            branches[0] := root
-            at_index[0] := 0U
-            while: depth != 0U
-                @lmx: branch branches[depth - 1U]
-                size_t: at at_index[depth - 1U]
-                if: at >= L1Graph\slots\count(branch)
-                    depth := depth - 1U
-                    continue
-                at_index[depth - 1U] := at + 1U
-                @@: cell L1Graph\slot_at\address(branch at)
-                if: L1Graph\disabled\named(arena cell) != 0
-                    continue
-                @lmx: value \cell
-                if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
-                    continue
-                @lmx: name L1Graph\cell_name\lookup(arena cell)
-                if: name != 0
-                    if: L1Graph\head_equals\same(arena name word) != 0
-                        found := 1
-                        break
-                    continue
-                if: depth = room
-                    room := room * 2U
-                    @@lmx: wider (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
-                    @size_t: wider_at (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
-                    size_t: k 0U
-                    while: k < depth
-                        wider[k] := branches[k]
-                        wider_at[k] := at_index[k]
-                        k := k + 1U
-                    Memory\address\free(branches)
-                    Memory\address\free(at_index)
-                    branches := wider
-                    at_index := wider_at
-                branches[depth] := value
-                at_index[depth] := 0U
-                depth := depth + 1U
-            Memory\address\free(branches)
-            Memory\address\free(at_index)
-            return: found
-        ---
-    ---
     # The state of one writer job is one record of the arena: its cells hold the heads of the lists kept in the arena. Cell 0
     # is the stack of the imports being read, cell 1 the imports read, cell 2 the header types declared, cell 3 the names
-    # emitted for the importing unit, cell 4 the header units loaded by the platform. The names of paths and types are
+    # emitted for the importing unit, cell 4 the header units loaded by the platform, cell 5 the methods by path. The names of paths and types are
     # interned, so equal names are the same record.
     job:
         @KernelArena: arena
         return: @lmx
         create:
-            return: RuntimeRecords\arena_parent_count\create_shape(arena arena\root 5U)
+            return: RuntimeRecords\arena_parent_count\create_shape(arena arena\root 6U)
     ---
     # The imports: an item of the stack and of the done list is a record of two cells, its name (cell 0, interned) and the
     # next item (cell 1).
@@ -273,5 +219,123 @@ L1State:
                 @lmx: name Names\arena_bytes_count\intern(arena joined total)
                 Memory\address\free(joined)
                 return: name
+        ---
+    ---
+    # The methods of a unit, by path. A method is a named Structure that holds CODE (an item that is not a declaration, a
+    # result or a member); its DATA is the fields of its parent, and its arity is the number of the parent's declarations,
+    # the roles G marks in the markup of the pair. A group holds no CODE and is walked for its members. The list of the
+    # methods is cell 5 of the job: nodes of three cells (path, arity, next); a path is interned.
+    methods:
+        find:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            return: int
+            get:
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                if: name = 0 || state = 0
+                    return: -1
+                @@: heads (cast: (@@) state\storage)
+                @lmx: item (cast: (@lmx) heads[5])
+                while: item != 0
+                    @@: cells (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = name
+                        return: (cast: (int) (cast: (size_t) cells[1]))
+                    item := (cast: (@lmx) cells[2])
+                return: -1
+        ---
+        add:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            size_t: arity
+            return: int
+            run:
+                if: state = 0
+                    return: 2
+                if: L1State\methods\find\get(arena state path count) >= 0
+                    return: 1
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
+                if: name = 0 || item = 0
+                    return: 2
+                @@: heads (cast: (@@) state\storage)
+                @@: cells (cast: (@@) item\storage)
+                cells[0] := (cast: (@) name)
+                cells[1] := (cast: (@) arity)
+                cells[2] := heads[5]
+                heads[5] := (cast: (@) item)
+                return: 0
+        ---
+        # the name of a method under its group: the prefix, a backslash, the name of the method; the prefix is 0 at the top
+        join:
+            @KernelArena: arena
+            @lmx: prefix
+            @lmx: head
+            return: @lmx
+            run:
+                if: head = 0
+                    return: 0
+                size_t: prefix_count 0U
+                size_t: gap 0U
+                if: prefix != 0
+                    prefix_count := length(prefix)
+                    gap := 1U
+                size_t: total prefix_count + gap + length(head)
+                @char: buffer (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+                if: buffer = 0
+                    return: 0
+                if: prefix != 0
+                    Memory\destination_source_count\copy(buffer (cast: (@char) prefix\storage) prefix_count)
+                    buffer[prefix_count] := '\\'
+                Memory\destination_source_count\copy(buffer + prefix_count + gap (cast: (@char) head\storage) length(head))
+                buffer[total] := 0
+                @lmx: name Names\arena_bytes_count\intern(arena buffer total)
+                Memory\address\free(buffer)
+                return: name
+        ---
+        # the declarations of a part of the markup: its items with the role declaration (G's roles of the DATA of a method)
+        declared:
+            @KernelArena: arena
+            @lmx: part
+            return: size_t
+            run:
+                if: part = 0
+                    return: 0
+                size_t: count 0U
+                size_t: at Grammar\header\parts
+                size_t: total length(part)
+                while: at < total
+                    @@: place (cast: (@@) part\storage) + at
+                    at := at + 1U
+                    @lmx: role Names\arena_slot\lookup(arena place)
+                    if: role != 0 && (cast: (@lmx) \place) != 0 && Printer\arena_name_word\equals(arena role "declaration") != 0
+                        count := count + 1U
+                return: count
+        ---
+        # the items of CODE of a part of the markup: those that are neither a declaration, a result nor a member
+        coded:
+            @KernelArena: arena
+            @lmx: part
+            return: size_t
+            run:
+                if: part = 0
+                    return: 0
+                size_t: count 0U
+                size_t: at Grammar\header\parts
+                size_t: total length(part)
+                while: at < total
+                    @@: place (cast: (@@) part\storage) + at
+                    at := at + 1U
+                    if: (cast: (@lmx) \place) = 0
+                        continue
+                    @lmx: role Names\arena_slot\lookup(arena place)
+                    if: role != 0 && (Printer\arena_name_word\equals(arena role "declaration") != 0 || Printer\arena_name_word\equals(arena role "result") != 0 || Printer\arena_name_word\equals(arena role "member") != 0)
+                        continue
+                    count := count + 1U
+                return: count
+        ---
         ---
     ---

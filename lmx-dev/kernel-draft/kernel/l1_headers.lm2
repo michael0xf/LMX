@@ -1,6 +1,7 @@
 # The header registry of the L1 writer for phase P2 of stage 3 (the former l1_hdr_* bodies, group HDR-REG): the header types
-# declared by the forms struct, enum, fnptr, foreign and type (an alias); the names emitted for the importing unit; the
-# header units loaded by the platform; and the dependencies of a declaration by value, which decide the order of printing.
+# declared by the forms struct, enum, fnptr and type (L1_spec 17) and foreign (L1_spec 21); the forms include and predef
+# (L1_spec 21) are accepted, predef walks its header; the names emitted for the importing unit; the header units loaded by
+# the platform; and the dependencies of a declaration by value, which decide the order of printing.
 # A kind is the word of the form itself (struct, enum, fnptr, foreign, type), never a numeric code. A check returns its
 # problem as a text, and 0 when the item is accepted. The state of the job is the record of L1State (job).
 L1Headers:
@@ -461,10 +462,6 @@ L1Headers:
                 return: "executable body"
             if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
                 return: "unsupported header unit form"
-            if: L1Headers\heads\same(arena head "union") != 0
-                return: "union"
-            if: L1Headers\heads\same(arena head "define") != 0
-                return: 0
             if: L1Headers\heads\same(arena head "struct") != 0 || L1Headers\heads\same(arena head "enum") != 0 || L1Headers\heads\same(arena head "fnptr") != 0
                 @lmx: name L1Headers\frame\name\of(arena value)
                 if: name = 0
@@ -475,21 +472,7 @@ L1Headers:
                 if: foreign_name = 0
                     return: "foreign type missing name"
                 return: L1Headers\types\add\run(arena state (cast: (@char) foreign_name\storage) length(foreign_name) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
-            if: L1Headers\heads\same(arena head "extern") != 0
-                return: 0
-            if: L1Headers\heads\same(arena head "thread_local") != 0
-                @@: first L1Headers\cells\nth(arena value 0U)
-                if: first = 0
-                    return: "thread_local expects declarations"
-                @lmx: ch L1Headers\spell\head(arena first)
-                if: ch = 0
-                    return: "thread_local expects declarations"
-                @char: chars (cast: (@char) ch\storage)
-                size_t: n length(ch)
-                if: L1Headers\heads\same(arena ch "const") != 0 || L1Graph\pointer_depth\leading(arena ch) != 0U || L1State\types\name\test(arena state chars n) != 0 || L1Headers\heads\same(arena ch "foreign") != 0 || (n >= 2U && chars[0] = '[' && chars[1] = ']')
-                    return: 0
-                return: "thread_local does not qualify this form"
-            if: L1Headers\heads\same(arena head "include") != 0 || L1Headers\heads\same(arena head "prototype") != 0 || L1Headers\heads\same(arena head "ifndef-default") != 0
+            if: L1Headers\heads\same(arena head "include") != 0
                 return: 0
             if: L1Headers\heads\same(arena head "type") != 0
                 @@: first_part L1Headers\cells\nth(arena value 0U)
@@ -640,7 +623,7 @@ L1Headers:
                     continue
                 @lmx: head L1Graph\cell_name\lookup(arena cell)
                 @lmx: value \cell
-                if: head != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "import") != 0
+                if: head != 0 && value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && L1Headers\heads\same(arena head "predef") != 0
                     pendings[top] := value
                     atoms[top] := 0U
                     continue

@@ -531,7 +531,7 @@ directly to a C array is an implementation state to remove.
 <a id="lowlevel-expression"></a>
 ## 22. Expressions and control
 
-L1 lowers C arithmetic, logic, bitwise operations, `++/--`, and ordinary control flow. Source `=` in a comparison becomes `==`; `target: expression` is assignment. `switch` permits C fallthrough, unlike L3 `match`. L1 `throw/catch/finally` with a machine service payload does not define typed L2/L3 failures.
+L1 lowers C arithmetic, logic, bitwise operations, `++/--`, and ordinary control flow. Source `=` in a comparison becomes `==`; assignment is `target := expression` (§19). `target: expression` is the same Frame as `target(expression)`, a call, because the clean graph keeps no written form ([grammar 2.2](../../html/LMX_grammar.en.md#empty-colon): `f: ()` is `f(())`). `switch` permits C fallthrough, unlike L3 `match`. L1 `throw/catch/finally` with a machine service payload does not define typed L2/L3 failures.
 
 <a id="lowlevel-sync"></a>
 ## 23. Synchronization

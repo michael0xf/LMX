@@ -54,4 +54,6 @@ DraftAcceptance:
             return: CDoorProbe\run()
         if: Memory\left_right\compare(selected "l1_graph") = 0
             return: L1GraphCheck\run()
+        if: Memory\left_right\compare(selected "l1_text") = 0
+            return: L1TextCheck\run()
         return: 251

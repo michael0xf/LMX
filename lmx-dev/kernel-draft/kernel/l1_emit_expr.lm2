@@ -241,16 +241,107 @@ L1EmitExpr:
             # an operand after an operand: a comma between two actuals of a call, otherwise refused
             if: operand_begin\check(0) != 0
                 return: 1
-            @char: spelled L1Text\ctype\of(chars n)
+            # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it, so the printer does too
+            if: n > 0U && ((cast: (int) chars[0]) = 34 || (cast: (int) chars[0]) = 39)
+                return: refusal\refuse(rule\literal(), 0)
+            # c.name is the foreign C symbol (L1_spec section 21): the symbol is written without its door
+            @char: word_text chars
+            size_t: word_size n
+            if: n > 2U && chars[0] = 'c' && chars[1] = '.'
+                word_text := chars + 2U
+                word_size := n - 2U
+            @char: spelled L1Text\ctype\of(word_text word_size)
             if: spelled != 0
                 word\add(spelled)
             else:
-                if: L1Text\words\reserved\name(chars n) != 0
+                if: L1Text\words\reserved\name(word_text word_size) != 0
                     return: refusal\refuse(rule\reserved(), 0)
-                bytes\add(chars n)
-            if: L1Text\words\equals\text(chars n "sys") != 0
+                bytes\add(word_text word_size)
+            if: L1Text\words\equals\text(word_text word_size "sys") != 0
                 sys_name := 1
             return: operand_done\mark(was_deref)
+    ---
+    # a name written as C: the door c. names a foreign C symbol (L1_spec section 21), which is written without the door
+    door_name:
+        @char: chars
+        size_t: n
+        return: int
+        write:
+            if: n > 2U && chars[0] = 'c' && chars[1] = '.'
+                return: bytes\add(chars + 2U n - 2U)
+            return: bytes\add(chars n)
+    ---
+    # a text or a character constant as a C literal of the same bytes (L1_spec section 22): a value of the characters type is a
+    # text, of its Array of bytes; a value of the quoted type is a character constant, of its one char (its value 1)
+    quoted_literal:
+        @lmx: value
+        int: character
+        int: was_deref
+        return: int
+        write:
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: quoted_text\write(value character) != 0
+                return: 1
+            return: operand_done\mark(was_deref)
+    ---
+    # the delimiter, the spelling of each byte, the delimiter. 1 where the memory is out or the output is refused
+    quoted_text:
+        @lmx: value
+        int: character
+        return: int
+        write:
+            @char: piece (cast: (@char) Memory\count_size\allocate(4U 1U))
+            if: piece = 0
+                return: 1
+            char: delimiter 34
+            if: character != 0
+                delimiter := 39
+            size_t: total 1U
+            if: character = 0
+                total := length(value)
+            piece[0] := delimiter
+            if: bytes\add(piece 1U) != 0
+                Memory\address\free(piece)
+                return: 1
+            # the bytes of a text are its Array's; a character constant keeps its one byte in its record, where digits reads too
+            @byte: data (cast: (@byte) value\storage)
+            if: character != 0
+                data := (cast: (@byte) value)
+            size_t: i 0U
+            while: i < total
+                int: code (cast: (int) data[i])
+                size_t: spelled_n byte_spelled\write(piece code)
+                if: bytes\add(piece spelled_n) != 0
+                    Memory\address\free(piece)
+                    return: 1
+                i := i + 1U
+            piece[0] := delimiter
+            if: bytes\add(piece 1U) != 0
+                Memory\address\free(piece)
+                return: 1
+            Memory\address\free(piece)
+            return: 0
+    ---
+    # the spelling of one byte into piece (four bytes at least), returning its length: a printable ASCII byte as it is, the characters
+    # " ' and \ with a backslash before, every other byte as a fixed three-digit octal escape (the rule of compiler.py quote)
+    byte_spelled:
+        @char: piece
+        int: code
+        return: size_t
+        write:
+            if: code = 34 || code = 39 || code = 92
+                piece[0] := 92
+                piece[1] := (cast: (char) code)
+                return: 2U
+            if: code >= 32 && code < 127
+                piece[0] := (cast: (char) code)
+                return: 1U
+            piece[0] := 92
+            piece[1] := (cast: (char) (48 + code / 64))
+            piece[2] := (cast: (char) (48 + (code / 8) % 8))
+            piece[3] := (cast: (char) (48 + code % 8))
+            return: 4U
     ---
     # a number of an integer TYPE of the decimal family, written as its digits and the suffix of its C TYPE, in an operand
     literal_number:
@@ -495,8 +586,15 @@ L1EmitExpr:
                     job\operands := job\operands + 1U
                     word\add("(")
                     return: push\body(1 value (was_deref = 1))
-                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena) || Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\quoted(arena)
-                    return: refusal\refuse(rule\literal(), 0)
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\characters(arena)
+                    return: quoted_literal\write(value 0 was_deref)
+                # a character constant is a quoted TYPE over char: its one byte (L1_spec section 22)
+                @lmx: kind_type Records\value\type_of((cast: (@byte) value))
+                if: kind_type != 0
+                    @KernelTypeFields: kind_fields (cast: (@KernelTypeFields) kind_type\storage)
+                    # a narrow character constant holds one byte; a wide one holds wchar_t, which is never one byte
+                    if: kind_fields\family = Types\arena_to_ref_lmx\quoted(arena) && Types\item\bytes(kind_type) = 1U
+                        return: quoted_literal\write(value 1 was_deref)
                 return: literal_number\write(value was_deref)
             # a square, a cast or a call: the name with its structure
             if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
@@ -526,7 +624,13 @@ L1EmitExpr:
                     @lmx: inner_value \inner
                     if: inner_name = 0 || (inner_value != 0 && Records\value\type_of((cast: (@byte) inner_value)) != Types\arena_to_ref_lmx\name(arena))
                         return: refusal\refuse(rule\cast_type(), name)
-                    @char: spelled L1Text\ctype\of((cast: (@char) inner_name\storage) length(inner_name))
+                    # a pointer type is its base name with one star for each leading @ (L1_spec section 19): (T *), (T **)
+                    size_t: stars L1Graph\pointer_depth\leading(arena inner_name)
+                    @char: base_text 0
+                    base_text := (cast: (@char) inner_name\storage) + stars
+                    size_t: base_size 0U
+                    base_size := length(inner_name) - stars
+                    @char: spelled L1Text\ctype\of(base_text base_size)
                     if: spelled = 0
                         return: refusal\refuse(rule\cast_type(), name)
                     if: operand_begin\check(name) != 0
@@ -534,6 +638,12 @@ L1EmitExpr:
                     job\operands := job\operands + 1U
                     word\add("((")
                     word\add(spelled)
+                    if: stars > 0U
+                        word\add(" ")
+                        size_t: star 0U
+                        while: star < stars
+                            word\add("*")
+                            star := star + 1U
                     word\add(")")
                     if: push\body(5 value 0) != 0
                         return: 1
@@ -555,7 +665,8 @@ L1EmitExpr:
                     word\add(callee)
                     Memory\address\free(callee)
                 else:
-                    bytes\add(chars n)
+                    if: door_name\write(chars n) != 0
+                        return: 1
                 word\add("(")
                 return: push\body(3 value 0)
             # a name with a value that is no stream and no literal is no form of an expression

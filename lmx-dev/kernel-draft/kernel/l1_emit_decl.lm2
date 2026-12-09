@@ -278,6 +278,10 @@ L1EmitDecl:
                 steps := L1Graph\pointer_depth\leading(arena head)
                 base := (cast: (@char) head\storage) + steps
                 base_size := length(head) - steps
+                # a door name c.T is the foreign C type T, written without its door (L1_spec section 21)
+                if: base_size > 2U && base[0] = 'c' && base[1] = '.'
+                    base := base + 2U
+                    base_size := base_size - 2U
                 if: name = 0
                     @lmx: value \current
                     if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)

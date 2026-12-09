@@ -107,6 +107,17 @@ L1EmitStmtCheck:
             # the header and the flat body of a while block (buildCore.lm1.c:387-388)
             if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
                 return: 20
+            # break and continue are ordinary control flow (L1_spec section 22)
+            if: written\expect("while: length > 0U\n    break\n" "    while (length > 0U) {\n    break;\n    }\n") != 0
+                return: 47
+            if: written\expect("while: length > 0U\n    continue\n" "    while (length > 0U) {\n    continue;\n    }\n") != 0
+                return: 48
+            # c.name is the foreign C symbol (L1_spec section 21): the door is not written
+            if: written\expect("c.labs(-7)\n" "    labs(-7);\n") != 0
+                return: 49
+            # a type that is a door c.T is written as its C name (L1_spec section 21)
+            if: written\expect("@c.FILE: f\n" "    FILE * f;\n") != 0
+                return: 50
             # a square glued after a word is the head of a call: its parts are written, then its actuals (records 819 and 820)
             if: written\expect("items[index]: 0\n" "    items[index](0);\n") != 0
                 return: 21

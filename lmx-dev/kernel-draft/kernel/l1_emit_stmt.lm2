@@ -468,6 +468,18 @@ L1EmitStmt:
             word\add(";\n")
             return: invoked + 1U
     ---
+    # a word written alone: its cell holds no children: no value, a link to a name, or a Structure without slots
+    bare_word:
+        @@: cell
+        return: int
+        check:
+            @lmx: value \cell
+            if: value = 0
+                return: 1
+            if: Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            return: L1Graph\slots\count(value) = 0U
+    ---
     # one statement of the list from index at to end, written at the indentation; the index after it is returned
     statement_at:
         @lmx: source
@@ -494,6 +506,13 @@ L1EmitStmt:
                     word\add(";\n")
                 else:
                     word\add("return;\n")
+                return: at + 1U
+            # a word written alone is ordinary control flow (L1_spec section 22): break; and continue;
+            if: name_is\check(name "break") != 0 && bare_word\check(cell) != 0
+                word\add("break;\n")
+                return: at + 1U
+            if: name_is\check(name "continue") != 0 && bare_word\check(cell) != 0
+                word\add("continue;\n")
                 return: at + 1U
             # a typed record is a declaration (int: x 5 keeps int in its record): a local, written in place (section 7n)
             @lmx: declared L1Graph\declaration_type\record(arena cell)

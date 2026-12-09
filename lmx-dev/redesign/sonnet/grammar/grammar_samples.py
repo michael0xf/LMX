@@ -2,7 +2,9 @@ r"""The expected results of tests/grammar.lm2 (stage 3, phase G): the roles of a
 
 usage: python -I -B grammar_samples.py OUT_FILE
 
-A case is a group whose method run is read with the group as its DATA. The markup is written by hand from the rules of
+A case is a group whose method run is read with the group as its DATA. A refused case holds the line `refused RULE path`: the
+rule, and the numbers of the fields from the group down to the slot where the refused form starts (a one-line body stays
+flat, so the form of `run: x: a.b` is field 0 of the field 1 of the group, and its argument field 0 of it: 1 0 0). The markup is written by hand from the rules of
 design/stage-3-translator/G-SUBPARSER.md, never taken from a run; the text after a leaf is the item as toLmx prints it, its
 lines joined by spaces, and after a call, a declaration, a member or a branch the head of its Frame. OUT_FILE is
 tests/grammar-reference.txt: for each case a line `== name source-bytes markup-bytes`, then the source and the markup.
@@ -511,6 +513,43 @@ code
     operator +
     name b
 """),
+    # what the dot refusals leave: a door with its tail, an exact name, a step of a path, and the operator .:
+    "doors": (r"""probe:
+    return: int
+    run:
+        x := c.sqrt(9)
+        y := py.math.sqrt(9) + `a.b`
+        z := data\file.txt
+        c := a .: b
+""", r"""data
+  result return: int
+  member run:
+code
+  expression
+    name x
+    operator :=
+    call c.sqrt:
+      literal 9
+  expression
+    name y
+    operator :=
+    call py.math.sqrt:
+      literal 9
+    operator +
+    name `a.b`
+  expression
+    name z
+    operator :=
+    path
+      name data
+      name file.txt
+  expression
+    name c
+    operator :=
+    name a
+    operator .:
+    name b
+"""),
     # actuals are the occurrences of the body of a call, adjacent values are not joined, a group holds its own
     "actuals": (r"""probe:
     return: int
@@ -535,6 +574,46 @@ code
       name c
 """),
 }
+
+
+# a method whose CODE is the given lines
+def method(*lines: str) -> str:
+    return "probe:\n    return: int\n    run:\n" + "".join(f"        {line}\n" for line in lines)
+
+
+# what is refused without a name resolved: (case, the source, the rule, the path of fields). The empty door as a head, `c.: x 1`,
+# is not here: the parser reads `.:` as one token, so it is `c`, `.:` and `x 1`; and `x: c.(1)` is the word `c` and a depth
+# modifier, a refusal of D050, where the former P0 said D036
+REFUSALS = [
+    ("refuse_dotted_word", method("x: a.b"), "D049", (1, 0, 0)),
+    ("refuse_dotted_path", method("x: a.b.c"), "D049", (1, 0, 0)),
+    ("refuse_dotted_root", method(r"x: a.Lib\T"), "D049", (1, 0, 0)),
+    ("refuse_dotted_head", method("x: pyx.abs(1)"), "D049", (1, 0, 0)),
+    ("refuse_dotted_member", "probe:\n    return: int\n    a.b: x\n    run:\n        return: 0\n", "D049", (1,)),
+    ("refuse_dot_after_space", method("x: a .b"), "D049", (1, 0, 1)),
+    ("refuse_dot_before_sign", method("a .+ b"), "D049", (1, 1)),
+    ("refuse_dot_after_group", method("x: (a b).+"), "D049", (1, 0, 1)),
+    ("refuse_dot_after_call", method("x: f(a).b"), "D049", (1, 0, 1)),
+    ("refuse_dot_after_index", method("x: a[1].b"), "D049", (1, 0, 1)),
+    ("refuse_door_empty", method("x: c."), "D036", (1, 0, 0)),
+    ("refuse_door_empty_py", method("x: py."), "D036", (1, 0, 0)),
+    ("refuse_door_empty_group", method("x: c. (1)"), "D036", (1, 0, 0)),
+    ("refuse_door_empty_square", method("x: c.[1]"), "D036", (1, 0, 0)),
+    ("refuse_door_empty_nested", method("x: (c.; a)"), "D036", (1, 0, 0, 0, 0)),
+    ("refuse_door_empty_dot", method("x: c. .abs(-7)"), "D036", (1, 0, 0)),
+    ("refuse_depth_last", method("x: a .(0)"), "D050", (1, 0, 1)),
+    ("refuse_depth_alone", method("a .(0)"), "D050", (1, 1)),
+    ("refuse_depth_door", method("x: c.(1)"), "D050", (1, 0, 1)),
+    ("refuse_string_head", method('"s": 1'), "S1", (1, 0)),
+    ("refuse_spelling_big", method("x: 99999999999999999999"), "S3", (1, 0, 0)),
+    ("refuse_spelling_tail", method("x: 1.2.foo"), "S3", (1, 0, 0)),
+    ("refuse_spelling_exponent", method("x: 1e999"), "S3", (1, 0, 0)),
+    ("refuse_spelling_octal", method("x: 08"), "S3", (1, 0, 0)),
+    ("refuse_spelling_hex", method("x: 0x"), "S3", (1, 0, 0)),
+    ("refuse_spelling_char", method("x: '\\x100'"), "S3", (1, 0, 0)),
+]
+for name, source, rule, path in REFUSALS:
+    CASES[name] = (source, f"refused {rule} {' '.join(map(str, path))}\n")
 
 
 def main(argv: list[str]) -> None:

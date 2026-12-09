@@ -3,7 +3,8 @@ include: "<stddef.h>"
 # The strict subparser of the graph (design/stage-3-translator/G-SUBPARSER.md): each case of grammar-reference.txt
 # (lmx-dev/redesign/sonnet/grammar/grammar_samples.py) is a group whose method run is read with the group as its DATA,
 # and the markup written as the case holds it: a line per node, its parts two spaces deeper, after a leaf the text of its
-# item, and after a call, a declaration, a member, a branch, a frame, an index or a square the head of its Frame or square.
+# item, and after a call, a declaration, a member, a branch, a frame, an index or a square the head of its Frame or square;
+# a refused case is the line refused, its rule and the numbers of the path of its slot.
 GrammarCheck:
     return: int
     run:
@@ -69,24 +70,67 @@ GrammarCheck:
                 return: 0
             int: same 0
             @char: written (cast: (@char) Memory\count_size\allocate(65536U 1U))
-            if: written != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+            @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+            if: written != 0 && refusal != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
                 # the first field is the group, whose method run is read with it as DATA
                 @lmx: group (cast: (@lmx) (cast: (@@) document\root\storage)[0])
                 @lmx: code GrammarCheck\arena_group\method(arena group)
                 if: code != 0
-                    @lmx: markup Grammar\arena_data_code\markup(arena group code)
+                    @lmx: markup Grammar\arena_data_code_refusal\markup(arena group code refusal)
+                    size_t: used 0U
                     if: markup != 0
-                        size_t: used GrammarCheck\arena_markup_written\render(arena markup written)
-                        same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
-                        if: same = 0
-                            Platform\text\line(written)
-                        ---
+                        used := GrammarCheck\arena_markup_written\render(arena markup written)
+                    else:
+                        used := GrammarCheck\refusal_written\line(refusal written)
+                    same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
+                    if: same = 0
+                        Platform\text\line(written)
                     ---
                 ---
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
             Memory\address\free(written)
             Parser\document\close(document)
             Arena\arena\release(arena)
             return: same
+    ---
+    refusal_written:
+        @GrammarRefusal: refusal
+        @char: written
+        return: size_t
+        # the line of a refusal: its rule, and after a space each the numbers of the path of its slot; nothing where there is none
+        line:
+            written[0] := 0
+            if: refusal\rule = 0
+                return: 0U
+            @char: head "refused "
+            size_t: made Memory\text\measure(head)
+            Memory\destination_source_count\copy(written head made)
+            size_t: size Memory\text\measure(refusal\rule)
+            Memory\destination_source_count\copy(written + made refusal\rule size)
+            made := made + size
+            size_t: i 0U
+            while: i < refusal\count
+                written[made] := ' '
+                made := made + 1U
+                size_t: value refusal\path[i]
+                size_t: digits 1U
+                size_t: scale value
+                while: scale >= 10U
+                    scale := scale / 10U
+                    digits := digits + 1U
+                size_t: at made + digits
+                while: at > made
+                    at := at - 1U
+                    written[at] := (cast: (char) ('0' + (cast: (int) (value % 10U))))
+                    value := value / 10U
+                made := made + digits
+                i := i + 1U
+            written[made] := '\n'
+            made := made + 1U
+            written[made] := 0
+            return: made
     ---
     arena_group:
         @KernelArena: arena

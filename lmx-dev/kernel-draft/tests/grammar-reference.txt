@@ -487,6 +487,42 @@ code
         name a
     operator +
     name b
+== doors 139 390
+probe:
+    return: int
+    run:
+        x := c.sqrt(9)
+        y := py.math.sqrt(9) + `a.b`
+        z := data\file.txt
+        c := a .: b
+data
+  result return: int
+  member run:
+code
+  expression
+    name x
+    operator :=
+    call c.sqrt:
+      literal 9
+  expression
+    name y
+    operator :=
+    call py.math.sqrt:
+      literal 9
+    operator +
+    name `a.b`
+  expression
+    name z
+    operator :=
+    path
+      name data
+      name file.txt
+  expression
+    name c
+    operator :=
+    name a
+    operator .:
+    name b
 == actuals 77 195
 probe:
     return: int
@@ -509,3 +545,160 @@ code
     group
       name b
       name c
+== refuse_dotted_word 47 19
+probe:
+    return: int
+    run:
+        x: a.b
+refused D049 1 0 0
+== refuse_dotted_path 49 19
+probe:
+    return: int
+    run:
+        x: a.b.c
+refused D049 1 0 0
+== refuse_dotted_root 51 19
+probe:
+    return: int
+    run:
+        x: a.Lib\T
+refused D049 1 0 0
+== refuse_dotted_head 54 19
+probe:
+    return: int
+    run:
+        x: pyx.abs(1)
+refused D049 1 0 0
+== refuse_dotted_member 61 15
+probe:
+    return: int
+    a.b: x
+    run:
+        return: 0
+refused D049 1
+== refuse_dot_after_space 48 19
+probe:
+    return: int
+    run:
+        x: a .b
+refused D049 1 0 1
+== refuse_dot_before_sign 47 17
+probe:
+    return: int
+    run:
+        a .+ b
+refused D049 1 1
+== refuse_dot_after_group 51 19
+probe:
+    return: int
+    run:
+        x: (a b).+
+refused D049 1 0 1
+== refuse_dot_after_call 50 19
+probe:
+    return: int
+    run:
+        x: f(a).b
+refused D049 1 0 1
+== refuse_dot_after_index 50 19
+probe:
+    return: int
+    run:
+        x: a[1].b
+refused D049 1 0 1
+== refuse_door_empty 46 19
+probe:
+    return: int
+    run:
+        x: c.
+refused D036 1 0 0
+== refuse_door_empty_py 47 19
+probe:
+    return: int
+    run:
+        x: py.
+refused D036 1 0 0
+== refuse_door_empty_group 50 19
+probe:
+    return: int
+    run:
+        x: c. (1)
+refused D036 1 0 0
+== refuse_door_empty_square 49 19
+probe:
+    return: int
+    run:
+        x: c.[1]
+refused D036 1 0 0
+== refuse_door_empty_nested 51 23
+probe:
+    return: int
+    run:
+        x: (c.; a)
+refused D036 1 0 0 0 0
+== refuse_door_empty_dot 55 19
+probe:
+    return: int
+    run:
+        x: c. .abs(-7)
+refused D036 1 0 0
+== refuse_depth_last 50 19
+probe:
+    return: int
+    run:
+        x: a .(0)
+refused D050 1 0 1
+== refuse_depth_alone 47 17
+probe:
+    return: int
+    run:
+        a .(0)
+refused D050 1 1
+== refuse_depth_door 49 19
+probe:
+    return: int
+    run:
+        x: c.(1)
+refused D050 1 0 1
+== refuse_string_head 47 15
+probe:
+    return: int
+    run:
+        "s": 1
+refused S1 1 0
+== refuse_spelling_big 64 17
+probe:
+    return: int
+    run:
+        x: 99999999999999999999
+refused S3 1 0 0
+== refuse_spelling_tail 51 17
+probe:
+    return: int
+    run:
+        x: 1.2.foo
+refused S3 1 0 0
+== refuse_spelling_exponent 49 17
+probe:
+    return: int
+    run:
+        x: 1e999
+refused S3 1 0 0
+== refuse_spelling_octal 46 17
+probe:
+    return: int
+    run:
+        x: 08
+refused S3 1 0 0
+== refuse_spelling_hex 46 17
+probe:
+    return: int
+    run:
+        x: 0x
+refused S3 1 0 0
+== refuse_spelling_char 51 17
+probe:
+    return: int
+    run:
+        x: '\x100'
+refused S3 1 0 0

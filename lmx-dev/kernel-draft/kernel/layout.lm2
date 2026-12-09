@@ -622,7 +622,8 @@ layout:
     BuilderStep:
         @lmx: structure
         size_t: next
-    # the walk of Grammar: its arena and the bodies waiting for their roles, of items (0 CODE, 1 DATA) or of occurrences (2)
+    # the walk of Grammar: its arena and the bodies waiting for their roles, of items (0 CODE, 1 DATA) or of occurrences (2,
+    # 3 in a square); the kind of the body being read is the walk's own, for a Frame in a square is read apart
     GrammarStep:
         @lmx: list
         size_t: from
@@ -636,5 +637,18 @@ layout:
         size_t: capacity
         int: failed
         int: kind
+    # a node of the markup the refusal pass has open, the next of its parts, and whether its parts are steps, which take any
+    # name: 1 after the root of a path, 2 all of a word written with a prefix
+    GrammarFrame:
+        @lmx: parent
+        size_t: next
+        int: steps
+    # what Grammar refuses: the rule, the slot of the graph where the form starts, and the numbers of the fields from the
+    # group of the method down to it, which the caller frees
+    GrammarRefusal:
+        @char: rule
+        @@: slot
+        @size_t: path
+        size_t: count
 end: layout
 sys\c\layout:

@@ -142,6 +142,12 @@ GRAMMAR = {
                       '      atom "a"\n      atom ":="\n      atom "1"\n    structure fields=2\n'
                       '      structure fields=3\n        atom "b"\n        atom ":="\n        atom "2"\n'
                       '      structure fields=3\n        atom "c"\n        atom ":="\n        atom "3"\n'),
+    # a line of disabled Frames alone counts as none
+    "line_disabled": ("g:\n    #a: 1\n    x := 1\nh:\n    x := 1\n    #a: 1\n    y\n",
+                      'structure fields=2\n  frame head="g" body=structure fields=4\n    frame head="#a" body=structure fields=1\n'
+                      '      atom "1"\n    atom "x"\n    atom ":="\n    atom "1"\n  frame head="h" body=structure fields=3\n'
+                      '    structure fields=3\n      atom "x"\n      atom ":="\n      atom "1"\n'
+                      '    frame head="#a" body=structure fields=1\n      atom "1"\n    atom "y"\n'),
     # one line stays as written, and the lines of a bracket group or a Mix are its fields
     "line_alone": ("g:\n    - x\nf(a +\n    -b)\n{c\n-d}\n",
                    'structure fields=3\n  frame head="g" body=structure fields=2\n    atom "-"\n    atom "x"\n'

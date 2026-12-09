@@ -696,6 +696,29 @@ structure fields=1
         atom "c"
         atom ":="
         atom "3"
+== line_disabled 54 341 0
+g:
+    #a: 1
+    x := 1
+h:
+    x := 1
+    #a: 1
+    y
+structure fields=2
+  frame head="g" body=structure fields=4
+    frame head="#a" body=structure fields=1
+      atom "1"
+    atom "x"
+    atom ":="
+    atom "1"
+  frame head="h" body=structure fields=3
+    structure fields=3
+      atom "x"
+      atom ":="
+      atom "1"
+    frame head="#a" body=structure fields=1
+      atom "1"
+    atom "y"
 == line_alone 32 243 0
 g:
     - x

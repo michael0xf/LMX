@@ -42,12 +42,18 @@ Fields:
         @P0Body: body
         # In a vertical body a line break separates as a comma does (html/LMX_grammar.en.md#separators, "2.3 Fields,
         # segments and missing positions"): where a line starts or the body ends, the line before it is marked on its
-        # first field, and the lines are grouped as the body closes. The deeper lines of a line are in it.
+        # first field, and the lines are grouped as the body closes. The deeper lines of a line are in it; a line of
+        # comments, marks and disabled Frames alone counts as none.
         line:
             if: body\count > body\line_from
                 @P0Field: first body\fields + body\line_from
                 first\flags := first\flags | Fields\flag\line
-                body\lines := body\lines + 1U
+                size_t: active body\line_from
+                while: active < body\count && (body\fields[active]\flags & Fields\flag\inactive) != 0
+                    active := active + 1U
+                if: active < body\count
+                    body\lines := body\lines + 1U
+                ---
             body\line_from := body\count
     document_body_level_text_count_line_column_to_int:
         @P0Document: document

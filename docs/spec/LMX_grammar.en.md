@@ -407,6 +407,8 @@ Inside parentheses, in square-bracket regions read by the common parser, and in 
 
 Repeated separators `a,,c`, `a;;c`, `a,;c`, `a;,c` denote a positional skip where the context admits empty positions; a leading separator may skip the first position. P0 preserves the skip without shifting the other arguments. A consumer admits it only for an argument with an allowed default, otherwise reporting an error. `()` is a present empty Structure, not a skip.
 
+A comma ends an Expression ([grouping](EXPRESSION_GROUPING.md)), and an Expression is a Structure. So a comma part that is an expression of several fields, one that holds a sign at its own level, becomes an anonymous Structure of its fields: `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals, and `f(a + 1, b)` holds `(a + 1)` and `b`. A part of one field stays that field, and a list without commas stays as its fields: `f(a b, c)` holds `a`, `b` and `c`, and `f(a -b)` holds `a`, `-` and `b`, a subtraction. A Frame is one field whatever its head. The parser knows the signs; a word operator is found later by binding. A semicolon, unlike the comma, makes every segment an anonymous Structure. A line break adds no boundary: the lines of a vertical body are one sequence of fields, and an expression that must not continue onto the next line is ended by a comma.
+
 **Source excerpt** — `Lingvamyxa_spec.txt`, 2950–2950.
 
 ````text

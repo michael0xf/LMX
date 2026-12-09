@@ -368,6 +368,8 @@ A sequence of fields can be written with spaces or commas: `f(a b)` and `f(a, b)
 
 Separators inside a nested region belong to that region. One trailing separator is allowed, including at file root. Repeated separators such as `a,,c`, `a;;c`, `a,;c` and `a;,c` preserve a skipped position; a leading separator can skip the first. Positions are retained: a later field does not move into the skipped position.
 
+A comma ends an Expression ([grouping](../docs/spec/EXPRESSION_GROUPING.md)), and an Expression is a Structure. So a comma part that is an expression of several fields, one that holds a sign at its own level, becomes an anonymous Structure of its fields: `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals, and `f(a + 1, b)` holds `(a + 1)` and `b`. A part of one field stays that field, and a list without commas stays as its fields: `f(a b, c)` holds `a`, `b` and `c`, and `f(a -b)` holds `a`, `-` and `b`, a subtraction. A Frame is one field whatever its head. The parser knows the signs; a word operator is found later by binding. A semicolon, unlike the comma, makes every segment an anonymous Structure. A line break adds no boundary: the lines of a vertical body are one sequence of fields, and an expression that must not continue onto the next line is ended by a comma.
+
 <a id="levels"></a>
 ### 2.4 One tree, two vertical notations
 

@@ -7,19 +7,16 @@ ProcessDeadline:
         size_t: deadline
         return: @lmx
         arm:
+            # the deadline is kept absolute: the watcher starts when its OS thread runs, and must not add that delay (A6)
             if: deadline = 0U
                 return: 0
-            size_t: wait Clock\deadline_now_to_size_t\milliseconds(deadline Clock\size_t\now())
-            size_t: maximum (cast: (size_t) Platform\uint\maximum()) - 1U
-            if: wait > maximum
-                wait := maximum
             @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(ProcessDeadlineFields) / sizeof(@))
             if: item = 0
                 return: 0
             @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
             fields\thread := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             fields\callback := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
-            fields\wait_ms := RuntimeRecords\arena_value_to_ref_uint\make(arena, (cast: (uint) wait))
+            fields\deadline := RuntimeRecords\arena_value_to_ref_size_t\make(arena, deadline)
             fields\signaled := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             fields\armed := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0
@@ -63,7 +60,7 @@ ProcessDeadline:
             Memory\address\free(handle)
             \fields\thread := 0
             \fields\callback := 0
-            \fields\wait_ms := 0U
+            \fields\deadline := 0U
             \fields\armed := 0
             return: 0
         ---
@@ -81,10 +78,10 @@ ProcessDeadline:
             if: item = 0 || item\storage = 0 || length(item) != sizeof(ProcessDeadlineFields) / sizeof(@)
                 return: 1
             @ProcessDeadlineFields: fields (cast: (@ProcessDeadlineFields) item\storage)
-            size_t: limit Clock\size_t\now() + \fields\wait_ms
+            size_t: limit \fields\deadline
             while: Memory\flag\acquire(fields\signaled) = 0
                 size_t: remaining 0U
-                if: \fields\wait_ms != 0U
+                if: \fields\deadline != 0U
                     remaining := Clock\deadline_now_to_size_t\milliseconds(limit Clock\size_t\now())
                 if: remaining = 0U
                     break

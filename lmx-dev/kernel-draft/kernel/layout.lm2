@@ -538,7 +538,8 @@ layout:
     ProcessDeadlineFields:
         @@: thread
         @@: callback
-        @uint: wait_ms
+        # the absolute monotonic deadline the executor gave; the watcher reads the time left from it (A6)
+        @size_t: deadline
         @int: signaled
         @int: armed
     RetentionVisitFields:

@@ -4,23 +4,27 @@ include: "<stdlib.h>"
 include: "<string.h>"
 
 # Memory and atomic access for the rest of the kernel. The C door stands only in these bodies: the same methods are the
-# ones L3 provides without it.
+# ones L3 provides without it. C takes a valid pointer for every argument of memcpy, memmove, memset and memcmp, even
+# where it reads or writes no byte (7.24.1); a count of 0 therefore does nothing, whatever the pointers are.
 Memory:
     destination_source_count:
         @: destination
         @: source
         size_t: count
         copy:
-            c.memcpy(destination source count)
+            if: count != 0U
+                c.memcpy(destination source count)
         move:
-            c.memmove(destination source count)
+            if: count != 0U
+                c.memmove(destination source count)
         ---
     destination_value_count:
         @: destination
         int: value
         size_t: count
         fill:
-            c.memset(destination value count)
+            if: count != 0U
+                c.memset(destination value count)
         ---
     left_right_count:
         @: left
@@ -28,6 +32,8 @@ Memory:
         size_t: count
         return: int
         compare:
+            if: count = 0U
+                return: 0
             return: c.memcmp(left right count)
         ---
     left_right:

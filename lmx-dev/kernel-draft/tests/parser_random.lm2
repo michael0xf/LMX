@@ -104,6 +104,9 @@ ParserRandomCheck:
         size_t: expect_refused 0U
         size_t: escape_value 0U
         size_t: char_at 0U
+        size_t: sign_next 0U
+        size_t: num_end 0U
+        size_t: glue_ok 0U
         size_t: after_group 0U
         size_t: wrapped 0U
         size_t: block_body 0U
@@ -413,6 +416,39 @@ ParserRandomCheck:
                         quote_k := quote_k + 1U
                     dump_str\add("b\"\"\n")
         ---
+        sign_atom:
+            run:
+                # 1.2: a sign is an atom of its own; the signs here are those of the grammar except : . \ , ; ( ) [ ] { } # and the quotes
+                size_t: sign pick\value(14U)
+                if: sign = 0U
+                    text_str\add("=")
+                if: sign = 1U
+                    text_str\add("?")
+                if: sign = 2U
+                    text_str\add("+")
+                if: sign = 3U
+                    text_str\add("-")
+                if: sign = 4U
+                    text_str\add("*")
+                if: sign = 5U
+                    text_str\add("/")
+                if: sign = 6U
+                    text_str\add("%")
+                if: sign = 7U
+                    text_str\add("!")
+                if: sign = 8U
+                    text_str\add("<")
+                if: sign = 9U
+                    text_str\add(">")
+                if: sign = 10U
+                    text_str\add("&")
+                if: sign = 11U
+                    text_str\add("|")
+                if: sign = 12U
+                    text_str\add("^")
+                if: sign = 13U
+                    text_str\add("~")
+        ---
         one_source:
             text_used := 0U
             dump_used := 0U
@@ -458,6 +494,7 @@ ParserRandomCheck:
                 size_t: top st_top - 1U
                 if: st_left[top] = 0U
                     after_group := 0U
+                    sign_next := 0U
                     if: st_closer[top] != 0U && st_first[top] = 1U && current_family = 6U && pick\value(3U) = 0U
                         family_mark\add(6U)
                         text_str\add(",")
@@ -563,6 +600,14 @@ ParserRandomCheck:
                 # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
                 if: kind = 0U && current_family = 7U && path_left = 0U && path_forced = 0U && st_mode[top] = 0U && st_first[top] = 1U && pick\value(3U) = 0U
                     kind := 16U
+                # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
+                # before it and to the field after it
+                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && pick\value(14U) = 0U
+                    kind := 17U
+                if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
+                    kind := 0U
+                    if: current_family = 5U && pick\value(2U) = 0U
+                        kind := 5U
                 if: kind = 13U
                     family_mark\add(1U)
                     st_left[top] := st_left[top] - 1U
@@ -617,6 +662,12 @@ ParserRandomCheck:
                             prefix\add(top)
                 # 2.5: a square after a closing bracket is a free [ with or without a space; 6.1: a glued path has no separator
                 size_t: glued 0U
+                # 1.2 and 1.3: a sign has no separator from a word or a number that ends the number (glue_ok), and the field after a sign has none
+                if: kind = 17U && glue_ok = 1U && st_mode[top] = 0U && st_first[top] = 1U && pick\value(2U) = 0U
+                    glued := 1U
+                if: sign_next = 1U && st_mode[top] = 0U && st_first[top] = 1U
+                    glued := 1U
+                    sign_next := 0U
                 if: closed_by != 0U && kind = 8U && current_family = 7U
                     glued := 1U
                 if: path_forced = 1U && path_glue = 0U
@@ -660,6 +711,9 @@ ParserRandomCheck:
                 prev_word := 0U
                 if: kind < 4U
                     prev_word := 1U
+                glue_ok := 0U
+                if: kind < 4U || (kind = 5U && num_end <= 1U)
+                    glue_ok := 1U
                 depth_next := 0U
                 if: anon_first = 1U && top = anon_first_at
                     anon_first := 0U
@@ -680,6 +734,16 @@ ParserRandomCheck:
                     text_str\add("\\")
                     dump_indent\add(depth)
                     dump_str\add("atom \"\\\"\n")
+                    return
+                # 1.2: a sign is one atom, written as its character; it may be glued to the field after it (sign_next)
+                if: kind = 17U
+                    size_t: sign_at text_used
+                    sign_atom\run()
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(sign_at, text_used - sign_at)
+                    dump_str\add("\"\n")
+                    sign_next := pick\value(2U)
                     return
                 # 2.3 and 6.1: a segment of family 7 that starts with a sign after a comma is one anonymous Structure, whose
                 # header is at this depth and whose two fields, the sign and its name, are one level below
@@ -1057,20 +1121,24 @@ ParserRandomCheck:
                 #   without trailing zeros), a point appended to a form without a point or an exponent, no suffix;
                 #   a leading-dot constant .5 is written only inside a line, never at the start of a body line; 12e3 has no point.
                 family_mark\add(5U)
+                # 1.3: a number that ends with a digit or a point takes a sign after it; num_end 0 digits, 1 a point, 2 neither
+                num_end := 2U
                 size_t: form pick\value(8U)
                 # 1.3: a literal no TYPE can hold stays a literal spelling leaf, printed as written: now and then one is written
                 if: pick\value(10U) = 0U
                     form := 8U + pick\value(2U)
                 # 1.3: a spelling that names no number is one field, kept as its spelling and printed as written
                 if: pick\value(12U) = 0U
-                    form := 10U + pick\value(3U)
+                    form := 10U + pick\value(4U)
                 if: form = 0U
+                    num_end := 0U
                     size_t: plain pick\value(10000U)
                     if: pick\value(8U) = 0U
                         plain := 0U
                     text_num\add(plain)
                     dump_num\add(plain)
                 if: form = 1U
+                    num_end := 0U
                     text_str\add("0")
                     size_t: octal pick\value(5U)
                     size_t: value_o 0U
@@ -1220,6 +1288,14 @@ ParserRandomCheck:
                     size_t: spell_1e text_used
                     text_str\add("1e")
                     dump_slice\add(spell_1e, text_used - spell_1e)
+                # 1.3: 1.+2 begins with the number 1., a decimal number with a point and no digits after it
+                if: form = 13U
+                    size_t: whole13 pick\value(1000U)
+                    text_num\add(whole13)
+                    text_str\add(".")
+                    dump_num\add(whole13)
+                    dump_str\add(".")
+                    num_end := 1U
                 if: form = 9U
                     # an integer beyond ulonglong: twenty-one to twenty-four digits and no suffix, its spelling printed as written
                     size_t: wide_at text_used

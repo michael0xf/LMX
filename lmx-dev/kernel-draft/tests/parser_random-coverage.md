@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 169, partial 35, not covered 76, not a parser rule 8.
+Totals over 288 rule rows: covered 172, partial 35, not covered 73, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -40,7 +40,7 @@ Totals over 288 rule rows: covered 169, partial 35, not covered 76, not a parser
 | 1.2.16 | 1.2 | A dot inside a word is a byte of the word, and a word does not start with a digit. | base | 0-3 | covered |
 | 1.2.17 | 1.2 | @x is one word and @ x is two words, @ and x. | base, 7 | 0-3; @ runs in 7 | covered |
 | 1.2.18 | 1.2 | The parser takes as a name or a head whatever its syntax does not forbid. | base | 7, 10, 11 | covered |
-| 1.2.19 | 1.2 | The parser knows no unary operators: a sign is an atom of its own, and 1 +2 is 1, +, 2. | 7 | 15 (only the backslash) | not covered (no sign atoms other than the backslash) |
+| 1.2.19 | 1.2 | The parser knows no unary operators: a sign is an atom of its own, and 1 +2 is 1, +, 2. | base | 17 (sign_atom), glued to the field before or after by sign_next | covered |
 | 1.2.20 | 1.2 | The language narrows names only inside the tree of compiled methods. | - | - | not a parser rule |
 | 1.2.21 | 1.2 | data\field\[getHrenIndex()]name selects an occurrence of the field: an access into described data takes any name. | 7 | 0-3, 6, 15 | partial (path and call inside a square are not generated together) |
 | 1.2.22 | 1.2 | A typed data declaration takes any name as well. | - | - | not a parser rule |
@@ -49,10 +49,10 @@ Totals over 288 rule rows: covered 169, partial 35, not covered 76, not a parser
 | 1.3.2 | 1.3 | Example: 0 123 0123 0x7B 123u 123UL 123ll 0xffULL. | 5 | forms 0-3 | partial (a hexadecimal constant with a suffix is not generated) |
 | 1.3.3 | 1.3 | Example: 1.0 .5 1. 1e9 1.25e-3 1.0f 1.0L 0x1.8p+2 0x1p-4. | 5 | forms 4-7, suffixes | covered |
 | 1.3.4 | 1.3 | Whitespace separates neighboring numeric fields. | 5 | separators | covered |
-| 1.3.5 | 1.3 | Operator characters remain part of the token stream: 1+2 contains two numbers and +. | 5 | - | not covered (no operator tokens) |
+| 1.3.5 | 1.3 | Operator characters remain part of the token stream: 1+2 contains two numbers and +. | base, 5 | 17; 5 (family 5 sources); glued by sign_next | covered (words; numbers in family 5 sources) |
 | 1.3.6 | 1.3 | Numeric-looking text enclosed in backticks is an exact name. | 4 | - | not covered |
 | 1.3.7 | 1.3 | The pair .( starts a depth modifier: its dot is not part of the preceding number. | 7 | depth field | partial (only after a word or a closing bracket, not after a number) |
-| 1.3.8 | 1.3 | Thus 1.(2)+3 begins with number 1, while 1.+2 begins with number 1. | 7 | - | not covered |
+| 1.3.8 | 1.3 | Thus 1.(2)+3 begins with number 1, while 1.+2 begins with number 1. | 5, base | 5 (form 13: 1.+2); 17 (sign after the number); 7 not for 1.(2)+3 | partial (1.+2 is covered; 1.(2)+3 is not: a depth field after a number needs the family 5 source to take the depth construct) |
 | 1.3.9 | 1.3 | The ordinary decimals 1.5, .5 and 1. are valid. | 5 | forms 4, 5 | covered |
 | 1.3.10 | 1.3 | A number runs as a C preprocessing number does, through the bytes of a word, with + or - right after e, E, p or P. | 5 | forms 6, 7, 12 | partial (a number directly followed by word bytes is not generated) |
 | 1.3.11 | 1.3 | A spelling that names no number, such as 08, 0x or 1e, is still one field. | 5 | forms 10-12 | covered |
@@ -123,7 +123,7 @@ Totals over 288 rule rows: covered 169, partial 35, not covered 76, not a parser
 | 2.2.8 | 2.2 | An empty opening-line tail can receive a nonempty vertical body. | 11 | - | covered |
 | 2.2.9 | 2.2 | Bare f, without a colon or attached body, remains one atom. | base | 0-3 | covered |
 | 2.2.10 | 2.2 | Parentheses, colons and source levels determine nesting. | base | - | covered |
-| 2.2.11 | 2.2 | Headless atoms, sequences of operator tokens and empty groups can all be fields of a body. | base, 6 | - | partial (operator-token sequences are not generated) |
+| 2.2.11 | 2.2 | Headless atoms, sequences of operator tokens and empty groups can all be fields of a body. | base | 17 (sign atoms in sequences), 0-3, 6 | covered (sign atoms in sequences) |
 | 2.2.12 | 2.2 | An empty group occupies one field; a missing field and a field containing an empty group produce different Structures. | 6 | fields 0; skipped positions | covered |
 | 2.3.1 | 2.3 | A comma separates fields within the current form. | base | separators | covered |
 | 2.3.2 | 2.3 | If a short Frame is open at the current depth, a semicolon closes it. | 10 | - | not covered |

@@ -1,10 +1,10 @@
 include: "<stddef.h>"
 
 # Check of the statement printer (L1EmitStmt, kernel/l1_emit_stmt.lm2) on exact texts: the lines of statements at the
-# indentation of a body (lm1/build spells them at the same indentation): assignments with a path or a dereference head,
-# return with and without a value, the blocks if and while, nested blocks, and the refusals of a composite head and of a
-# block without its vertical body
-# (P2-C-BODIES section 7m). Each failed check returns its own code.
+# indentation of a body (lm1/build spells them at the same indentation): := assignments with a path, a dereference, a
+# square or a plain head (L1_spec section 19); calls, which are every frame with a body (so x: a b is the call x(a, b));
+# return with and without a value; the blocks if and while; nested blocks; and the refusals of a composite head, of a
+# block without its body, of a refused value, and of the limits of := (section 7m). Each failed check returns its own code.
 L1EmitStmtCheck:
     return: int
     run:
@@ -79,21 +79,20 @@ L1EmitStmtCheck:
                 return: 0
         ---
         checks:
-            # an assignment with a path head: the head is unspaced, the value keeps the spaces of section 7l.3
-            if: written\expect("stack\\items: 0\n" "    stack->items = 0;\n") != 0
+            # := assignments (L1_spec section 19): a path head is unspaced, the value keeps the spaces of section 7l.3
+            if: written\expect("stack\\items := 0\n" "    stack->items = 0;\n") != 0
                 return: 10
-            if: written\expect("arena\\allocations: lm_own_ptr_stack_new(0)\n" "    arena->allocations = lm_own_ptr_stack_new(0);\n") != 0
+            if: written\expect("arena\\allocations := lm_own_ptr_stack_new(0)\n" "    arena->allocations = lm_own_ptr_stack_new(0);\n") != 0
                 return: 11
-            if: written\expect("stack\\count: stack\\count + 1U\n" "    stack->count = stack -> count + 1U;\n") != 0
+            if: written\expect("stack\\count := stack\\count + 1U\n" "    stack->count = stack -> count + 1U;\n") != 0
                 return: 12
-            # a dereference head is written without parentheses (section 7l.4)
-            if: written\expect("\\p: 3\n" "    *p = 3;\n") != 0
+            # a dereference head is written in parentheses, as the table of section 19 gives it: (*p) = value
+            if: written\expect("\\p := 3\n" "    (*p) = 3;\n") != 0
                 return: 13
-            # a plain assignment: the value is printed by L1EmitExpr
-            if: written\expect("x: y + 1\n" "    x = y + 1;\n") != 0
+            if: written\expect("x := y + 1\n" "    x = y + 1;\n") != 0
                 return: 14
-            # two statements of one body, each on its own line at the body's indentation (l1trans.lm1.c:89-90)
-            if: written\expect("stack\\items: 0\nstack\\count: 0U\n" "    stack->items = 0;\n    stack->count = 0U;\n") != 0
+            # two calls: each call cell ends its statement, so the second one starts after the first
+            if: written\expect("stack\\items(0)\nstack\\count(0U)\n" "    stack->items(0);\n    stack->count(0U);\n") != 0
                 return: 15
             # return with and without a value
             if: written\expect("return\n" "    return;\n") != 0
@@ -105,10 +104,10 @@ L1EmitStmtCheck:
                 return: 18
             if: written\expect("if: arena = 0\n    return\n" "    if (arena == 0) {\n    return;\n    }\n") != 0
                 return: 19
-            # the header and the flat body of a while block (buildCore.lm1.c:387-388); the body is printed as in an if block
-            if: written\expect("while: length > 0U\n    length: length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
+            # the header and the flat body of a while block (buildCore.lm1.c:387-388)
+            if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
                 return: 20
-            # refusals: a composite head, and a block whose header has no vertical body (block_form)
+            # refusals: a composite head of a call (the parser keeps no body for it), and a block without its vertical body
             if: refused\expect("items[index]: 0\n" L1EmitStmt\rule\composite_head()) != 0
                 return: 21
             if: refused\expect("if: a\n" L1EmitStmt\rule\block_form()) != 0
@@ -120,12 +119,44 @@ L1EmitStmtCheck:
             # three levels, one body each: the frames of the explicit stack are pushed and popped in order
             if: written\expect("if: a\n    if: b\n        if: c\n            return: 1\n" "    if (a) {\n    if (b) {\n    if (c) {\n    return 1;\n    }\n    }\n    }\n") != 0
                 return: 24
-            # a refused expression refuses its statement: no head is printed without its value (the refusal is kept)
-            if: refused\expect("x: a b\n" L1EmitExpr\rule\operator_missing()) != 0
+            # a frame with a body is a call, whatever its spelling: x: a b is the call x(a, b) (grammar 2.3: f(a b) is f(a, b))
+            if: written\expect("x: a b\n" "    x(a, b);\n") != 0
                 return: 25
-            if: refused\expect("return: a b\n" L1EmitExpr\rule\operator_missing()) != 0
+            if: written\expect("x: y + 1\n" "    x(y + 1);\n") != 0
                 return: 26
-            # a head with no value: a call with no arguments has the same graph as an assignment with nothing after it
-            if: refused\expect("g()\n" L1EmitStmt\rule\no_value()) != 0
+            if: written\expect("g()\n" "    g();\n") != 0
                 return: 27
+            # the := forms of section 19, each with the C spelling of its table row
+            if: written\expect("p := @x\n" "    p = &x;\n") != 0
+                return: 28
+            if: written\expect("a[i] := v\n" "    a[i] = v;\n") != 0
+                return: 29
+            if: written\expect("\\p := v + 1\n" "    (*p) = v + 1;\n") != 0
+                return: 30
+            # a refused expression refuses its statement: no head is printed without its value
+            if: refused\expect("x := a b\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 31
+            if: refused\expect("return: a b\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 32
+            # the limits of := (section 7m): the graph gives a := statement no end, so its value runs to the end of the list and
+            # a statement after it meets the value where two operands meet, and is refused there
+            if: refused\expect("stack\\count := 0U\nf(0)\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 33
+            if: refused\expect("p := 1\nq := 2\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 34
+            # regressions of the operand rule: a number and a call after an operand are refused, not written together
+            if: refused\expect("x := a 1\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 35
+            if: refused\expect("x := f(a) g(b)\n" L1EmitExpr\rule\operator_missing()) != 0
+                return: 36
+            # the rules that no case has shown yet: a := with no value, a bare name, a call through a dereference, and a step
+            # after a dereferenced name (7l.4, items 4 and 10)
+            if: refused\expect("x :=\n" L1EmitStmt\rule\no_value()) != 0
+                return: 37
+            if: refused\expect("x\n" L1EmitStmt\rule\not_a_statement()) != 0
+                return: 38
+            if: refused\expect("\\p(3)\n" L1EmitStmt\rule\deref_call()) != 0
+                return: 39
+            if: refused\expect("\\p\\q := 1\n" L1EmitStmt\rule\deref_step()) != 0
+                return: 40
             return: 0

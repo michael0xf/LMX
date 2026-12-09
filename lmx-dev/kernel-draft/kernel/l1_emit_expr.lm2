@@ -31,9 +31,11 @@ L1EmitExpr:
     # 1 when the last token is the name sys, whose operations are refused here
     int: sys_name 0
     int: failed 0
-    # the number of cells of the stream that are written, counted from its first; 0 writes all of them (a condition
-    # written before the body cells of its frame uses this limit)
+    # the index that the written cells stop before, counted from the first cell of the stream; 0 writes to its end (a
+    # condition written before the body cells of its frame uses this limit)
     size_t: take 0U
+    # the index of the first cell written: a statement printed from its place in a list starts there (0 for a stream)
+    size_t: from 0U
     return: @char
     # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
     rule:
@@ -209,6 +211,20 @@ L1EmitExpr:
                 deref_state := 2
             return: 0
     ---
+    # an operand begins here: after another operand, a comma goes between two actuals of a call (the children of a job of kind
+    # 3); any other operand after an operand is refused, since an operator stands between two operands
+    operand_begin:
+        @lmx: named
+        return: int
+        check:
+            @L1ExprJob: begin_job jobs + (count - 1U)
+            if: last_kind = 0 && begin_job\kind = 3
+                word\add(", ")
+                last_kind := 1
+            if: last_kind = 0
+                return: refusal\refuse(rule\operator_missing(), named)
+            return: 0
+    ---
     # a name written as it is, which must be an identifier of C99 (a system TYPE is written by its C spelling)
     ident_operand:
         @char: chars
@@ -216,13 +232,9 @@ L1EmitExpr:
         int: was_deref
         return: int
         write:
-            # a comma between two actuals of a call: a name after an operand, when the job on top is the call's children
-            @L1ExprJob: comma_job jobs + (count - 1U)
-            if: last_kind = 0 && comma_job\kind = 3
-                word\add(", ")
-                last_kind := 1
-            if: last_kind = 0
-                return: refusal\refuse(rule\operator_missing(), 0)
+            # an operand after an operand: a comma between two actuals of a call, otherwise refused
+            if: operand_begin\check(0) != 0
+                return: 1
             @char: spelled L1Text\ctype\of(chars n)
             if: spelled != 0
                 word\add(spelled)
@@ -240,11 +252,9 @@ L1EmitExpr:
         int: was_deref
         return: int
         write:
-            # a comma between two actuals of a call, as for a name
-            @L1ExprJob: literal_comma jobs + (count - 1U)
-            if: last_kind = 0 && literal_comma\kind = 3
-                word\add(", ")
-                last_kind := 1
+            # an operand after an operand: a comma between two actuals of a call, otherwise refused
+            if: operand_begin\check(0) != 0
+                return: 1
             @lmx: kind_type Records\value\type_of((cast: (@byte) value))
             @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
             if: fields\family != Types\arena_to_ref_lmx\decimal(arena)
@@ -445,6 +455,8 @@ L1EmitExpr:
             # a group, opened by (; a dereference before it applies to the whole group
             if: name = 0
                 if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                    if: operand_begin\check(name) != 0
+                        return: 1
                     job\operands := job\operands + 1U
                     word\add("(")
                     return: push\body(1 value (was_deref = 1))
@@ -459,6 +471,8 @@ L1EmitExpr:
                     if: was_deref != 0
                         return: refusal\refuse(rule\deref_step(), name)
                     if: n > 1U
+                        if: operand_begin\check(name) != 0
+                            return: 1
                         job\operands := job\operands + 1U
                         bytes\add(chars n - 1U)
                     word\add("[")
@@ -480,6 +494,8 @@ L1EmitExpr:
                     @char: spelled L1Text\ctype\of((cast: (@char) inner_name\storage) length(inner_name))
                     if: spelled = 0
                         return: refusal\refuse(rule\cast_type(), name)
+                    if: operand_begin\check(name) != 0
+                        return: 1
                     job\operands := job\operands + 1U
                     word\add("((")
                     word\add(spelled)
@@ -491,6 +507,8 @@ L1EmitExpr:
                     return: 0
                 if: was_deref != 0
                     return: refusal\refuse(rule\deref_call(), name)
+                if: operand_begin\check(name) != 0
+                    return: 1
                 job\operands := job\operands + 1U
                 bytes\add(chars n)
                 word\add("(")
@@ -530,6 +548,8 @@ L1EmitExpr:
         sys_name := 0
         failed := 0
         if: push\body(0 body 0) = 0
+            @L1ExprJob: root jobs
+            root\at := from
             run()
         if: jobs != 0
             Memory\address\free(jobs)
@@ -537,6 +557,7 @@ L1EmitExpr:
         count := 0U
         capacity := 0U
         take := 0U
+        from := 0U
         if: failed != 0
             Memory\address\free(out)
             out := 0

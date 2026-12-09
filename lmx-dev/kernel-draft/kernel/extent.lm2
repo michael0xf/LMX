@@ -1,0 +1,231 @@
+include: "<stddef.h>"
+
+# The extent of an Array TYPE that a head writes as an expression of records alone, [2 * 3]int or [sizeof(int)]char (design/stage-3-translator/
+# P4-EXPRESSIONS.md, section 8; the gap S8 of COMPILE-REFUSALS). The builder works before the names are bound, so the log that the one grouper
+# of Expression reads, which Binding writes for a method from what it bound, is written here from the records themselves: a number or a
+# character is a value, a sign is an operation, a word written as a system TYPE is a TYPE, a group is a value that opens a list, and so is a
+# sizeof, whose list is the expression or the TYPE it takes. A field that is none of them, a word of the program, a string, a square, a call,
+# makes the square no extent of records alone, and the builder keeps its tree (it is not an error). Then the grouping is Expression's, the
+# TYPE of each node is the rule of Typing for that form, and the static integer is Static's, so that nothing is decided twice; only the walk
+# over the nodes is written again here, because the walk of Typing reaches the head of a declaration, which reaches this module. The
+# integer must be a value that a size_t holds. A square that is static and not defined (Static states) is none to the builder, and is
+# refused where a head is read with its extent (E18).
+Extent:
+    arena_square_to_ref_byte:
+        @KernelArena: arena
+        @lmx: square
+        return: @byte
+        # the record of the size_t that a square writes, with the sign and the magnitude that the expression it holds has; 0 where it is
+        # none, or negative, or too great
+        folded:
+            @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: found = 0
+                return: 0
+            @byte: made 0
+            if: Extent\arena_square_result_to_int\evaluate(arena square found) = Static\states\known
+                found\type := Types\arena_to_ref_lmx\size(arena)
+                made := Static\arena_value_to_ref_byte\record(arena found)
+            Memory\address\free(found)
+            return: made
+    ---
+    arena_square_result_to_int:
+        @KernelArena: arena
+        @lmx: square
+        @StaticValue: result
+        return: int
+        # the static integer of the expression that a square holds, in result, and its state (Static states): none where the square holds
+        # no expression of records alone, or more than one
+        evaluate:
+            result\state := Static\states\none
+            result\negative := 0
+            result\magnitude := 0ULL
+            result\type := 0
+            @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena 0 0)
+            if: context = 0
+                return: result\state
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @ExpressionWalk: grouping 0
+            if: refusal != 0 && Extent\walk_square_to_int\read(context square) = 0
+                grouping := Expression\binding_to_ref_walk\make(context)
+            if: grouping != 0
+                if: Expression\walk_refusal_to_int\group(grouping refusal) = 0 && grouping\lists[0]\count = 1U
+                    size_t: root grouping\roots[grouping\lists[0]\first]
+                    if: Extent\walk_size_t_to_int\tree(grouping root) = 0
+                        Memory\destination_source_count\copy(result grouping\values + (root - 1U) sizeof(StaticValue))
+                Expression\walk_to_int\release(grouping)
+            Memory\address\free(refusal)
+            Binding\walk_to_int\release(context)
+            return: result\state
+    ---
+    arena_slot_to_int:
+        @KernelArena: arena
+        @@: slot
+        return: int
+        # the class of the field at a slot as an argument of an operation (Operand classes), told by its record alone; Binding fields
+        # skipped where it is a comment; -1 where it is a field that an expression of records alone has none of
+        class:
+            int: kind Printer\arena_place\field(arena slot)
+            if: kind = Printer\field\comment || kind = Printer\field\skip
+                return: Binding\fields\skipped
+            if: kind = Printer\field\literal
+                if: Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) \slot)) = 0
+                    return: -1
+                return: Operand\class\value
+            if: kind = Printer\field\group
+                return: Operand\class\value
+            if: kind = Printer\field\frame
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "sizeof") != 0
+                    return: Operand\class\value
+                return: -1
+            if: kind != Printer\field\atom
+                return: -1
+            if: Printer\arena_place\operator(arena slot) != 0
+                return: Operand\class\operation
+            if: Builder\arena_word\base(arena Names\arena_slot\lookup(arena slot)) != 0
+                return: Operand\class\type
+            return: -1
+    ---
+    walk_square_to_int:
+        @BindingWalk: walk
+        @lmx: square
+        return: int
+        # the log of the lists of an expression of records alone, as Binding writes it for a method: the list the square is, then the list
+        # of each group and of each sizeof, in the order they are opened, with the class of each field; the walk of a stack, so that no
+        # depth of the expression overflows. 0 where it is written, 1 where a field is none that such an expression has, or memory is short
+        read:
+            @KernelArena: arena walk\arena
+            size_t: room 8U
+            @BindingFrame: frames (cast: (@BindingFrame) Memory\count_size\allocate(room sizeof(BindingFrame)))
+            if: frames = 0
+                return: 1
+            frames\list := square
+            frames\class := Binding\classes\plain
+            frames\opening := Binding\openings\group
+            if: Binding\walk_row_to_int\reserved(walk frames) != 0
+                Memory\address\free(frames)
+                return: 1
+            size_t: depth 1U
+            while: depth != 0U
+                @BindingFrame: top frames + (depth - 1U)
+                if: top\next >= length(top\list)
+                    depth := depth - 1U
+                    continue
+                size_t: at top\next
+                top\next := top\next + 1U
+                @@: slots (cast: (@@) top\list\storage)
+                int: class Extent\arena_slot_to_int\class(arena slots + at)
+                if: class < 0
+                    Memory\address\free(frames)
+                    return: 1
+                @BindingField: field walk\fields + (top\first + at)
+                field\class := class
+                field\after := class
+                int: kind Printer\arena_place\field(arena slots + at)
+                if: class = Binding\fields\skipped || (kind != Printer\field\group && kind != Printer\field\frame)
+                    continue
+                # the field opens a list: the group of a parenthesis, the body of a sizeof
+                if: depth = room
+                    @BindingFrame: grown (cast: (@BindingFrame) Memory\count_size\allocate(2U * room sizeof(BindingFrame)))
+                    if: grown = 0
+                        Memory\address\free(frames)
+                        return: 1
+                    Memory\destination_source_count\copy(grown frames room * sizeof(BindingFrame))
+                    Memory\address\free(frames)
+                    frames := grown
+                    room := 2U * room
+                    top := frames + (depth - 1U)
+                @BindingFrame: inner frames + depth
+                inner\list := (cast: (@lmx) slots[at])
+                inner\next := 0U
+                inner\class := Binding\classes\plain
+                inner\opening := Binding\openings\group
+                inner\members := 0
+                inner\squared := 0
+                inner\yields := 0
+                inner\opener := slots + at
+                if: kind = Printer\field\frame
+                    inner\class := Binding\classes\typed
+                    inner\opening := Binding\openings\frame
+                if: Binding\walk_row_to_int\reserved(walk inner) != 0
+                    Memory\address\free(frames)
+                    return: 1
+                # the table of fields may have moved when the rows were reserved: the field that opens the list is found again
+                walk\fields[top\first + at]\opens := inner\row + 1U
+                depth := depth + 1U
+            Memory\address\free(frames)
+            return: 0
+    ---
+    walk_size_t_to_int:
+        @ExpressionWalk: walk
+        size_t: root
+        return: int
+        # the nodes under the root of an expression done, each after the nodes it is made of, read with a stack of what waits for them: 0,
+        # or -1 where memory is short
+        tree:
+            size_t: room 3U * walk\node_count + 3U
+            @size_t: stack (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
+            if: stack = 0
+                return: -1
+            size_t: top 1U
+            stack[0] := root
+            while: top != 0U
+                size_t: number stack[top - 1U]
+                if: walk\nodes[number - 1U]\done != 0
+                    top := top - 1U
+                    continue
+                size_t: pending 0U
+                size_t: which 0U
+                while: which < 3U
+                    size_t: child Typing\walk_number_index_to_size_t\child(walk number which)
+                    if: child != 0U && walk\nodes[child - 1U]\done = 0
+                        stack[top] := child
+                        top := top + 1U
+                        pending := pending + 1U
+                    which := which + 1U
+                if: pending = 0U
+                    if: Extent\walk_number_to_int\compute(walk number) < 0
+                        Memory\address\free(stack)
+                        return: -1
+                    walk\nodes[number - 1U]\done := 1
+                    top := top - 1U
+            Memory\address\free(stack)
+            return: 0
+    ---
+    walk_number_to_int:
+        @ExpressionWalk: walk
+        size_t: number
+        return: int
+        # the TYPE and the static integer of the node at number, made of those of the nodes it holds, which are done: by the rules of
+        # Typing for each form an expression of records alone has, and by the spelling for a system TYPE written as an operand and for a
+        # sizeof, which no word of the program can be here
+        compute:
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            int: outcome 0
+            if: made\form = Expression\forms\infix
+                outcome := Typing\walk_number_closed_to_int\infix(walk number)
+            if: made\form = Expression\forms\prefix
+                outcome := Typing\walk_number_closed_to_int\prefix(walk number)
+            if: made\form = Expression\forms\conditional
+                outcome := Typing\walk_number_closed_to_int\conditional(walk number)
+            if: made\form = Expression\forms\operand
+                outcome := operand()
+            if: outcome < 0
+                return: outcome
+            return: Typing\walk_number_closed_to_int\valued(walk number)
+        # a number or a character, a group, a word written as a system TYPE, a sizeof
+        operand:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            int: field Printer\arena_place\field(arena made\slot)
+            if: field = Printer\field\literal
+                return: Typing\walk_number_closed_to_int\literal(walk number)
+            if: field = Printer\field\group
+                return: Typing\walk_number_closed_to_int\grouped(walk number)
+            if: field = Printer\field\atom
+                made\sort := Expression\sorts\type
+                made\type := Builder\arena_word\base(arena Names\arena_slot\lookup(arena made\slot))
+                return: 0
+            made\sort := Expression\sorts\value
+            made\type := Types\arena_to_ref_lmx\size(arena)
+            return: 0
+end: Extent

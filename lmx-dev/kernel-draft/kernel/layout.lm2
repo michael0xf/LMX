@@ -797,6 +797,13 @@ layout:
         int: push_squared
         int: push_yields
         int: push_member
+    # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
+    # or logical TYPE it is a value of
+    StaticValue:
+        int: state
+        int: negative
+        ulonglong: magnitude
+        @lmx: type
     # a sign of the language: its word, the templates it declares (Operand shapes), its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Expression kinds)
@@ -872,6 +879,7 @@ layout:
         @ExpressionFormal: formals
         size_t: formal_room
         @ExpressionNode: nodes
+        @StaticValue: values
         size_t: node_count
         @size_t: roots
         size_t: root_count

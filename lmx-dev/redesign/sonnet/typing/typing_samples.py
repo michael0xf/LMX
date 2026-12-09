@@ -342,6 +342,16 @@ INTLONG = {
 }
 CASES.update(INTLONG)
 
+# the head of a declaration that writes an extent that is static and not defined is refused (E18), at the Frame: a division by zero, a shift
+# by the width or more, a result that no int holds. The builder keeps such a declaration as a tree, so that it is the typing that refuses it
+EXTENTS = {
+    "refuse_extent_division_by_zero": case("[1 / 0]int: z", refused_at("E18", 0)),
+    "refuse_extent_shift_by_the_width": case("[1 << 99]int: z", refused_at("E18", 0)),
+    "refuse_extent_overflow": case("[2147483647 + 1]int: z", refused_at("E18", 0)),
+    "refuse_extent_second_axis": case("[2][1 % 0]int: z", refused_at("E18", 0)),
+}
+CASES.update(EXTENTS)
+
 # the contract of an assignment := (E8; the book, 14.2): the left side is a place, or a group of places that a group of as many values
 # answers by position; the path is that of the start of the left side that is no place, or of the sign where the groups do not match. A group
 # value into one place is no E8: it is an lmx, and the TYPE of the place judges it

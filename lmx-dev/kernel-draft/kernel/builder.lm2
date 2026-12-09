@@ -203,7 +203,8 @@ Builder:
         @@: squares
         size_t: count
         return: @lmx
-        # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer literal
+        # the Array of element with the axes of count squares, each empty (an unwritten extent) or one integer: a literal, or an
+        # expression of records alone that Extent reads
         array:
             @lmx: axes Graph\arena_parent_count\create(arena 0 count)
             if: axes = 0
@@ -224,12 +225,13 @@ Builder:
         extent:
             if: length(square) = 0U
                 return: Records\arena_description\intern(arena Types\arena_to_ref_lmx\absent_size(arena))
+            # an expression of records alone, [2 * 3] or [sizeof(int)], is a static integer, which the one grouper and Static read
             if: length(square) != 1U
-                return: 0
+                return: Extent\arena_square_to_ref_byte\folded(arena square)
             @@: only (cast: (@@) square\storage)
             @byte: written (cast: (@byte) only[0])
             if: Admission\arena_value\number(arena written) = 0
-                return: 0
+                return: Extent\arena_square_to_ref_byte\folded(arena square)
             @lmx: literal Records\value\type_of(written)
             @KernelTypeFields: literal_fields (cast: (@KernelTypeFields) literal\storage)
             if: Types\item_to_ref_lmx\numeric((cast: (@lmx) \literal_fields\target)) = Types\arena_to_ref_lmx\floating_class(arena)

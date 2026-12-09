@@ -389,6 +389,7 @@ Expression:
             Memory\address\free(walk\signs)
             Memory\address\free(walk\word)
             Memory\address\free(walk\nodes)
+            Memory\address\free(walk\values)
             Memory\address\free(walk\roots)
             Memory\address\free(walk\actuals)
             Memory\address\free(walk\formals)
@@ -449,12 +450,13 @@ Expression:
                     widest := binding\lists[i]\count
                 i := i + 1U
             walk\nodes := (cast: (@ExpressionNode) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionNode)))
+            walk\values := (cast: (@StaticValue) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(StaticValue)))
             walk\roots := (cast: (@size_t) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(size_t)))
             walk\actuals := (cast: (@ExpressionActual) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionActual)))
             walk\lists := (cast: (@ExpressionRoots) Memory\count_size\allocate(count + 1U sizeof(ExpressionRoots)))
             walk\operands := (cast: (@size_t) Memory\count_size\allocate(widest + 1U sizeof(size_t)))
             walk\steps := (cast: (@ExpressionStep) Memory\count_size\allocate(widest + 1U sizeof(ExpressionStep)))
-            if: walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0 || walk\lists = 0 || walk\operands = 0 || walk\steps = 0
+            if: walk\nodes = 0 || walk\values = 0 || walk\roots = 0 || walk\actuals = 0 || walk\lists = 0 || walk\operands = 0 || walk\steps = 0
                 return: -1
             walk\node_count := 0U
             walk\root_count := 0U
@@ -876,6 +878,12 @@ Expression:
         # how the node at number is formed (Expression forms)
         form:
             return: walk\nodes[number - 1U]\form
+        # whether the value of a node is a static integer (Static states): none, known, or a constant expression whose evaluation is not
+        # defined; and where it is known, whether it is below zero. The typing gives it, after the TYPE
+        state:
+            return: walk\values[number - 1U]\state
+        negative:
+            return: walk\values[number - 1U]\negative
         # whether a node is a Frame in a square whose head is a value, with which a slice starts, and which the colon after it and the
         # rest of the square go on from
         starts:
@@ -1005,6 +1013,14 @@ Expression:
                     break
                 at := inside
             return: at
+    ---
+    walk_node_to_ulonglong:
+        @ExpressionWalk: walk
+        size_t: number
+        return: ulonglong
+        # the magnitude of the static integer of a node, where its state is known
+        magnitude:
+            return: walk\values[number - 1U]\magnitude
     ---
     walk_node_to_lmx:
         @ExpressionWalk: walk

@@ -39,9 +39,23 @@ Typing:
             int: outcome Typing\walk_to_int\assign(walk)
             if: outcome != 0
                 return: outcome
-            if: Typing\walk_to_int\values(walk) != 0 || Typing\walk_to_int\places(walk) != 0
+            if: Typing\walk_to_int\values(walk) != 0 || Typing\walk_to_int\places(walk) != 0 || Typing\walk_to_int\extents(walk) != 0
                 return: 1
             return: Typing\walk_to_int\admission(walk)
+        # the extents of the heads of declarations that are static and not defined (E18): a Frame whose head writes a square that holds an
+        # expression of records alone, [1 / 0]int: a or [1 << 99]int: a. The builder keeps such a declaration as a tree, as it keeps what
+        # is no extent of a size_t, and nobody else reads the square; the slot of the refusal is the Frame's. 0, or 1 where one is refused
+        extents:
+            @KernelArena: arena walk\binding\arena
+            size_t: number 1U
+            while: number <= walk\node_count
+                @ExpressionNode: made walk\nodes + (number - 1U)
+                if: made\form = Expression\forms\operand && Printer\arena_place\field(arena made\slot) = Printer\field\frame
+                    @lmx: head Names\arena_slot\lookup(arena made\slot)
+                    if: head != 0 && Printer\arena_name\composite(arena head) != 0 && Typing\arena_lmx_to_int\undefined(arena head) != 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E18" made\slot)
+                number := number + 1U
+            return: 0
         # where a value is required, an expression that is a TYPE is refused (E15): the actuals of a method, the initializer of a
         # declaration, the expression of a cast after its TYPE, of a length, of a return in the CODE of a method, of an index or of a slice;
         # the slot of the field of the expression is the refusal's. 0, or 1 where one is refused
@@ -166,7 +180,8 @@ Typing:
         size_t: index
         return: size_t
         # the node that a node waits for at index, whose TYPE it is made of: the arguments of an operation, the arms of a conditional,
-        # the expression a group wraps, the TYPE of a cast; 0 where there is none
+        # the expression a group wraps, the TYPE of a cast and the expression it takes, the argument of a sizeof and of an alignof, whose
+        # value is that of its TYPE; 0 where there is none
         child:
             @KernelArena: arena walk\binding\arena
             @ExpressionNode: made walk\nodes + (number - 1U)
@@ -186,48 +201,57 @@ Typing:
                 if: index = 1U
                     return: made\right
                 return: made\second
-            if: made\form != Expression\forms\operand || index != 0U
+            if: made\form != Expression\forms\operand || index > 1U
                 return: 0U
             int: field Printer\arena_place\field(arena made\slot)
-            if: field = Printer\field\group
+            if: field = Printer\field\group && index = 0U
                 return: Expression\walk_node_to_size_t\inner(walk number)
             if: field = Printer\field\frame && made\opens != 0U && walk\lists[made\opens - 1U]\count != 0U
                 @lmx: head Names\arena_slot\lookup(arena made\slot)
-                if: head != 0 && (Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0)
-                    return: walk\roots[walk\lists[made\opens - 1U]\first]
+                if: head = 0
+                    return: 0U
+                size_t: first walk\lists[made\opens - 1U]\first
+                if: index = 0U && (Printer\arena_name_word\equals(arena head "cast") != 0 || Printer\arena_name_word\equals(arena head "zero") != 0 || Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "alignof") != 0)
+                    return: walk\roots[first]
+                if: index = 1U && walk\lists[made\opens - 1U]\count > 1U && Printer\arena_name_word\equals(arena head "cast") != 0
+                    return: walk\roots[first + 1U]
             return: 0U
     ---
     walk_number_to_int:
         @ExpressionWalk: walk
         size_t: number
         return: int
-        # the TYPE of the node at number, made of the TYPEs of the nodes it holds, which are typed already: 0, or -1 where memory is short
+        # the TYPE of the node at number, made of the TYPEs of the nodes it holds, which are typed already, and then its static value,
+        # made of the values of the same nodes (section 8: one pass gives both): 0, or -1 where memory is short
         compute:
             @ExpressionNode: made walk\nodes + (number - 1U)
+            int: outcome 0
             if: made\form = Expression\forms\operand || made\form = Expression\forms\head
-                return: operand()
+                outcome := operand()
             if: made\form = Expression\forms\infix
-                return: infix()
+                outcome := Typing\walk_number_closed_to_int\infix(walk number)
             if: made\form = Expression\forms\prefix
-                return: prefix()
+                outcome := Typing\walk_number_closed_to_int\prefix(walk number)
             if: made\form = Expression\forms\suffix
-                return: suffix()
+                outcome := suffix()
             if: made\form = Expression\forms\subscript
-                return: subscript()
+                outcome := subscript()
             if: made\form = Expression\forms\conditional
-                return: conditional()
-            return: 0
+                outcome := Typing\walk_number_closed_to_int\conditional(walk number)
+            if: outcome < 0
+                return: outcome
+            return: Typing\walk_number_closed_to_int\valued(walk number)
         # an operand: a literal, a word, a group, a Frame, a word glued to a square, or the declaration of a variable
         operand:
             @KernelArena: arena walk\binding\arena
             @ExpressionNode: made walk\nodes + (number - 1U)
             int: field Printer\arena_place\field(arena made\slot)
             if: field = Printer\field\literal
-                return: literal()
+                return: Typing\walk_number_closed_to_int\literal(walk number)
             if: field = Printer\field\atom || made\form = Expression\forms\head
                 return: word()
             if: field = Printer\field\group
-                return: grouped()
+                return: Typing\walk_number_closed_to_int\grouped(walk number)
             if: field = Printer\field\frame
                 return: framed()
             if: field = Printer\field\square
@@ -235,21 +259,6 @@ Typing:
             if: field = Printer\field\record
                 made\sort := Expression\sorts\value
                 return: Typing\walk_made_slot_container_to_int\declared(walk made made\slot 0)
-            return: 0
-        # a literal is of the TYPE it is written with: a number or a character constant of the TYPE its record holds, a string of its
-        # Array; a spelling no TYPE holds is of none
-        literal:
-            @KernelArena: arena walk\binding\arena
-            @ExpressionNode: made walk\nodes + (number - 1U)
-            made\sort := Expression\sorts\value
-            @lmx: written Records\value\type_of((cast: (@byte) \made\slot))
-            @KernelTypeFields: fields (cast: (@KernelTypeFields) written\storage)
-            @lmx: family fields\family
-            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
-                made\type := (cast: (@lmx) \fields\target)
-                return: 0
-            if: family = Types\arena_to_ref_lmx\characters(arena)
-                made\type := written
             return: 0
         # a word: a variable is of the TYPE it was declared with, with a pointer for each @ it starts with; a TYPE is that TYPE, written;
         # a method called by its word is of what it returns
@@ -276,16 +285,6 @@ Typing:
                 return: 0
             if: result\kind = Binding\denotes\method
                 return: Typing\walk_made_result_to_int\returned(walk made result)
-            return: 0
-        # a group that wraps one expression is that expression
-        grouped:
-            @ExpressionNode: made walk\nodes + (number - 1U)
-            size_t: inside Expression\walk_node_to_size_t\inner(walk number)
-            if: inside = 0U
-                return: 0
-            @ExpressionNode: held walk\nodes + (inside - 1U)
-            Typing\made_other_to_int\copy(made held)
-            made\sort := held\sort
             return: 0
         # a Frame: sizeof and length give a size_t, a cast the TYPE it takes, a method what it returns, a declaration the TYPE it declares
         framed:
@@ -327,6 +326,55 @@ Typing:
             if: Typing\walk_made_slot_container_to_int\declared(walk made result\target result\container) < 0
                 return: -1
             return: Typing\arena_made_to_int\element(arena made)
+        # an increment after its argument is of what it increments
+        suffix:
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @ExpressionNode: held walk\nodes + (made\left - 1U)
+            made\sort := Expression\sorts\value
+            Typing\made_other_to_int\copy(made held)
+            return: 0
+        # a free square after a value: the element of what the value is
+        subscript:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @ExpressionNode: held walk\nodes + (made\left - 1U)
+            made\sort := Expression\sorts\value
+            Typing\made_other_to_int\copy(made held)
+            return: Typing\arena_made_to_int\element(arena made)
+    ---
+    # the forms of the closed set, which the nodes of an expression of records alone have as well as those of the code of a method: a number
+    # or a character written, a group, an operation of two arguments or of one, a conditional, and the static integer of each. They are a
+    # group of their own because Extent drives them from inside the typing of a declaration (the head of a declaration may write an extent),
+    # while the group above is active; a group is not entered twice
+    walk_number_closed_to_int:
+        @ExpressionWalk: walk
+        size_t: number
+        return: int
+        # a literal is of the TYPE it is written with: a number or a character constant of the TYPE its record holds, a string of its
+        # Array; a spelling no TYPE holds is of none
+        literal:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            made\sort := Expression\sorts\value
+            @lmx: written Records\value\type_of((cast: (@byte) \made\slot))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) written\storage)
+            @lmx: family fields\family
+            if: family = Types\arena_to_ref_lmx\decimal(arena) || family = Types\arena_to_ref_lmx\hex(arena) || family = Types\arena_to_ref_lmx\octal(arena) || family = Types\arena_to_ref_lmx\quoted(arena)
+                made\type := (cast: (@lmx) \fields\target)
+                return: 0
+            if: family = Types\arena_to_ref_lmx\characters(arena)
+                made\type := written
+            return: 0
+        # a group that wraps one expression is that expression
+        grouped:
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            size_t: inside Expression\walk_node_to_size_t\inner(walk number)
+            if: inside = 0U
+                return: 0
+            @ExpressionNode: held walk\nodes + (inside - 1U)
+            Typing\made_other_to_int\copy(made held)
+            made\sort := held\sort
+            return: 0
         # an operation with two arguments
         infix:
             @KernelArena: arena walk\binding\arena
@@ -348,7 +396,7 @@ Typing:
                 made\type := Types\arena_to_ref_lmx\integer(arena)
                 return: 0
             if: sign\kind = Expression\kinds\shift
-                made\type := Typing\arena_type_to_ref_lmx\promoted(arena left\type)
+                made\type := Static\arena_type_to_ref_lmx\promoted(arena left\type)
                 return: 0
             if: sign\kind != Expression\kinds\arithmetic && sign\kind != Expression\kinds\bitwise
                 return: 0
@@ -365,7 +413,7 @@ Typing:
             if: Typing\arena_made_to_int\pointer(arena left) != 0 && Typing\arena_made_to_int\pointer(arena right) != 0 && minus != 0
                 made\type := Literal\arena_spelled\system(arena "ptrdiff_t")
                 return: 0
-            made\type := Typing\arena_left_right_to_ref_lmx\arithmetic(arena left\type right\type)
+            made\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena left\type right\type)
             return: 0
         # an operation with one argument after it: a dereference, an address, a sign, a complement, a negation, an increment
         prefix:
@@ -389,23 +437,8 @@ Typing:
                 made\type := Types\arena_to_ref_lmx\integer(arena)
                 return: 0
             if: sign\kind = Expression\kinds\arithmetic || sign\kind = Expression\kinds\bitwise
-                made\type := Typing\arena_type_to_ref_lmx\promoted(arena held\type)
+                made\type := Static\arena_type_to_ref_lmx\promoted(arena held\type)
             return: 0
-        # an increment after its argument is of what it increments
-        suffix:
-            @ExpressionNode: made walk\nodes + (number - 1U)
-            @ExpressionNode: held walk\nodes + (made\left - 1U)
-            made\sort := Expression\sorts\value
-            Typing\made_other_to_int\copy(made held)
-            return: 0
-        # a free square after a value: the element of what the value is
-        subscript:
-            @KernelArena: arena walk\binding\arena
-            @ExpressionNode: made walk\nodes + (number - 1U)
-            @ExpressionNode: held walk\nodes + (made\left - 1U)
-            made\sort := Expression\sorts\value
-            Typing\made_other_to_int\copy(made held)
-            return: Typing\arena_made_to_int\element(arena made)
         # a conditional is of the TYPE both arms have, or of the usual arithmetic conversions of the two where both are numbers
         conditional:
             @KernelArena: arena walk\binding\arena
@@ -417,7 +450,100 @@ Typing:
                 Typing\made_other_to_int\copy(made first)
                 return: 0
             if: Typing\arena_made_to_int\number(arena first) != 0 && Typing\arena_made_to_int\number(arena other) != 0
-                made\type := Typing\arena_left_right_to_ref_lmx\arithmetic(arena first\type other\type)
+                made\type := Static\arena_left_right_to_ref_lmx\arithmetic(arena first\type other\type)
+            return: 0
+        # the node as a static integer (Static), a cell of the node as its TYPE is: a number or a character written, the size and the
+        # alignment of a TYPE, a cast of a static integer, an operation on those that are, a conditional, a group that wraps one
+        # expression. A TYPE written as an operand, a node of a TYPE that is not known and any other are none. The value of an operation
+        # is made in the TYPE the node was given above
+        valued:
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @StaticValue: here walk\values + (number - 1U)
+            here\state := Static\states\none
+            here\negative := 0
+            here\magnitude := 0ULL
+            here\type := made\type
+            if: made\type = 0 || made\sort != Expression\sorts\value
+                return: 0
+            if: made\form = Expression\forms\operand
+                return: operand_valued()
+            if: made\form = Expression\forms\infix
+                return: infix_valued()
+            if: made\form = Expression\forms\prefix
+                return: prefix_valued()
+            if: made\form = Expression\forms\conditional
+                return: conditional_valued()
+            return: 0
+        operand_valued:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @StaticValue: here walk\values + (number - 1U)
+            int: field Printer\arena_place\field(arena made\slot)
+            if: field = Printer\field\literal
+                Static\arena_record_result_to_int\literal(arena (cast: (@byte) \made\slot) here)
+                return: 0
+            if: field = Printer\field\group
+                size_t: inside Expression\walk_node_to_size_t\inner(walk number)
+                if: inside != 0U
+                    Memory\destination_source_count\copy(here walk\values + (inside - 1U) sizeof(StaticValue))
+                return: 0
+            if: field = Printer\field\frame
+                return: framed_valued()
+            return: 0
+        # sizeof and alignof of a TYPE or of a value, and a cast of a static integer to an integer TYPE
+        framed_valued:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @StaticValue: here walk\values + (number - 1U)
+            @lmx: head Names\arena_slot\lookup(arena made\slot)
+            if: head = 0 || made\opens = 0U || walk\lists[made\opens - 1U]\count = 0U
+                return: 0
+            size_t: first walk\roots[walk\lists[made\opens - 1U]\first]
+            if: Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "alignof") != 0
+                if: walk\lists[made\opens - 1U]\count != 1U
+                    return: 0
+                @ExpressionNode: shown walk\nodes + (first - 1U)
+                if: Printer\arena_name_word\equals(arena head "sizeof") != 0
+                    Static\arena_type_result_to_int\sized(arena shown\type here)
+                    return: 0
+                Static\arena_type_result_to_int\aligned(arena shown\type here)
+                return: 0
+            if: Printer\arena_name_word\equals(arena head "cast") != 0 && walk\lists[made\opens - 1U]\count = 2U
+                size_t: taken walk\roots[walk\lists[made\opens - 1U]\first + 1U]
+                Static\arena_type_operand_result_to_int\converted(arena made\type walk\values + (taken - 1U) here)
+                return: 0
+            return: 0
+        # an operation with two arguments is the operation of its sign; the step of a path is what it selects, which is a static integer
+        # where it is a call that is one (sys\alignof(int))
+        infix_valued:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @StaticValue: here walk\values + (number - 1U)
+            @ExpressionSign: sign Expression\walk_slot_to_ref_sign\of(walk made\slot)
+            if: sign != 0 && sign\kind = Expression\kinds\step && made\right != 0U
+                Memory\destination_source_count\copy(here walk\values + (made\right - 1U) sizeof(StaticValue))
+                return: 0
+            int: code Static\arena_name_to_int\operator(arena Names\arena_slot\lookup(arena made\slot))
+            if: code = Static\operators\none || made\left = 0U || made\right = 0U
+                return: 0
+            Static\arena_code_left_right_result_to_int\binary(arena code walk\values + (made\left - 1U) walk\values + (made\right - 1U) here)
+            return: 0
+        prefix_valued:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @StaticValue: here walk\values + (number - 1U)
+            int: code Static\arena_name_to_int\operator(arena Names\arena_slot\lookup(arena made\slot))
+            if: code = Static\operators\none || made\left = 0U
+                return: 0
+            Static\arena_code_operand_result_to_int\unary(arena code walk\values + (made\left - 1U) here)
+            return: 0
+        conditional_valued:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            @StaticValue: here walk\values + (number - 1U)
+            if: made\left = 0U || made\right = 0U || made\second = 0U
+                return: 0
+            Static\arena_condition_first_second_result_to_int\chosen(arena walk\values + (made\left - 1U) walk\values + (made\right - 1U) walk\values + (made\second - 1U) here)
             return: 0
     ---
     walk_size_t_to_size_t:
@@ -589,88 +715,6 @@ Typing:
                 made\levels := made\levels + count
             return: 0
     ---
-    arena_type_to_ref_lmx:
-        @KernelArena: arena
-        @lmx: type
-        return: @lmx
-        # the unsigned TYPE of a signed one of the same rank: of an int, a long and a long long; none for any other
-        unsigned_of:
-            if: type = Types\arena_to_ref_lmx\integer(arena)
-                return: Types\arena_to_ref_lmx\unsigned_integer(arena)
-            if: type = Literal\arena_spelled\system(arena "long")
-                return: Types\arena_to_ref_lmx\long_integer(arena)
-            if: type = Literal\arena_spelled\system(arena "longlong")
-                return: Literal\arena_spelled\system(arena "ulonglong")
-            return: 0
-        # what a number of TYPE type is promoted to: an int where it is narrower, itself where it is not; none for what is no number
-        promoted:
-            if: type = 0 || Types\item_to_ref_lmx\numeric(type) = 0
-                return: 0
-            if: Types\item_to_ref_lmx\numeric(type) = Types\arena_to_ref_lmx\floating_class(arena)
-                return: type
-            if: Types\item\bytes(type) < Types\item\bytes(Types\arena_to_ref_lmx\integer(arena))
-                return: Types\arena_to_ref_lmx\integer(arena)
-            return: type
-    ---
-    arena_left_right_to_ref_lmx:
-        @KernelArena: arena
-        @lmx: left
-        @lmx: right
-        return: @lmx
-        # the usual arithmetic conversions of C99 (6.3.1.8) on two numbers: the wider floating one, else the wider integer one after
-        # the promotions, the unsigned one where both are as wide; none where one is no number
-        arithmetic:
-            if: left = 0 || right = 0 || Types\item_to_ref_lmx\numeric(left) = 0 || Types\item_to_ref_lmx\numeric(right) = 0
-                return: 0
-            @lmx: floating Types\arena_to_ref_lmx\floating_class(arena)
-            int: left_floating (cast: (int) (Types\item_to_ref_lmx\numeric(left) = floating))
-            int: right_floating (cast: (int) (Types\item_to_ref_lmx\numeric(right) = floating))
-            if: left_floating != 0 || right_floating != 0
-                if: left_floating = 0
-                    return: right
-                if: right_floating = 0
-                    return: left
-                if: Types\item\bytes(right) > Types\item\bytes(left)
-                    return: right
-                return: left
-            @lmx: wide Typing\arena_type_to_ref_lmx\promoted(arena left)
-            @lmx: other Typing\arena_type_to_ref_lmx\promoted(arena right)
-            if: wide = other
-                return: wide
-            if: Types\item\bytes(wide) > Types\item\bytes(other)
-                return: wide
-            if: Types\item\bytes(other) > Types\item\bytes(wide)
-                return: other
-            # as wide, of one sign: the one of the higher rank
-            if: Types\item_to_ref_lmx\numeric(wide) = Types\item_to_ref_lmx\numeric(other)
-                if: Typing\arena_type_to_int\rank(arena other) > Typing\arena_type_to_int\rank(arena wide)
-                    return: other
-                return: wide
-            # as wide, of two signs: the unsigned one where its rank is not lower, else the unsigned of the signed one
-            @lmx: unsigned_one wide
-            @lmx: signed_one other
-            if: Types\item_to_ref_lmx\numeric(wide) != Types\arena_to_ref_lmx\unsigned_class(arena)
-                unsigned_one := other
-                signed_one := wide
-            if: Typing\arena_type_to_int\rank(arena unsigned_one) >= Typing\arena_type_to_int\rank(arena signed_one)
-                return: unsigned_one
-            @lmx: counterpart Typing\arena_type_to_ref_lmx\unsigned_of(arena signed_one)
-            if: counterpart != 0
-                return: counterpart
-            return: unsigned_one
-    ---
-    arena_type_to_int:
-        @KernelArena: arena
-        @lmx: type
-        return: int
-        # the rank of an integer TYPE among those of one width and sign, as C orders them: an int, a long, a long long; any other TYPE
-        # keeps that of an int
-        rank:
-            if: type = Literal\arena_spelled\system(arena "long") || type = Literal\arena_spelled\system(arena "ulong")
-                return: 2
-            if: type = Literal\arena_spelled\system(arena "longlong") || type = Literal\arena_spelled\system(arena "ulonglong")
-                return: 3
-            return: 1
     walk_node_size_t_to_int:
         @ExpressionWalk: walk
         @ExpressionNode: scratch
@@ -722,6 +766,26 @@ Typing:
                             return: 1
                 at := at + 1U
             return: 0
+    ---
+    arena_lmx_to_int:
+        @KernelArena: arena
+        @lmx: head
+        return: int
+        # whether a square of a head holds an expression of records alone whose evaluation is not defined: 1 where one does
+        undefined:
+            @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: found = 0
+                return: 0
+            @@: parts (cast: (@@) head\storage)
+            int: refused 0
+            size_t: i 0U
+            while: i < length(head) && refused = 0
+                if: Admission\arena_value_name\square(arena, (cast: (@byte) parts[i]), Names\arena_slot\lookup(arena parts + i)) != 0
+                    if: Extent\arena_square_result_to_int\evaluate(arena (cast: (@lmx) parts[i]) found) = Static\states\undefined
+                        refused := 1
+                i := i + 1U
+            Memory\address\free(found)
+            return: refused
     ---
     walk_size_t_to_int:
         @ExpressionWalk: walk

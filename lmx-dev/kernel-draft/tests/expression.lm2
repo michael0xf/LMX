@@ -255,7 +255,7 @@ ExpressionCheck:
                 top := top - 1U
                 size_t: item stack[top]
                 if: item >= 2097152U
-                    used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item - 2097152U written used)
+                    used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item - 2097152U written used typed)
                     continue
                 if: item >= 1048576U
                     written[used] := (cast: (char) (item - 1048576U))
@@ -268,7 +268,7 @@ ExpressionCheck:
                     if: Expression\walk_node_to_ref\depth(grouping item) != 0
                         used := ExpressionCheck\written_used_text\add(written used " depth")
                     if: typed != 0
-                        used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item written used)
+                        used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item written used typed)
                     continue
                 # the colon that separates the parts of a slice stands as a root of its own
                 if: form = Expression\forms\separator
@@ -279,7 +279,7 @@ ExpressionCheck:
                 if: form = Expression\forms\head
                     used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
                     if: typed != 0
-                        used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item written used)
+                        used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item written used typed)
                     continue
                 @lmx: sign Names\arena_slot\lookup(arena slot)
                 written[used] := '('
@@ -341,6 +341,7 @@ ExpressionCheck:
         size_t: item
         @char: written
         size_t: used
+        int: mode
         return: size_t
         # the TYPE of a node, after its text: between < and >, TYPE and a space first where the node is a TYPE written as an operand; the
         # TYPE as a head writes it, or the Structure of the program that the node is a value of, @ for each pointer over it; ? where
@@ -367,6 +368,26 @@ ExpressionCheck:
             if: type = 0 && owner = 0
                 written[used] := '?'
                 used := used + 1U
+            # the static integer of the node, where the case asks for the values: a space and the number, or ! where it is not defined
+            int: state Expression\walk_node_to_int\state(grouping item)
+            if: mode = 2 && state != Static\states\none
+                written[used] := ' '
+                used := used + 1U
+                if: state = Static\states\undefined
+                    written[used] := '!'
+                    used := used + 1U
+                else:
+                    if: Expression\walk_node_to_int\negative(grouping item) != 0
+                        written[used] := '-'
+                        used := used + 1U
+                    ulonglong: magnitude Expression\walk_node_to_ulonglong\magnitude(grouping item)
+                    ulonglong: scale 1ULL
+                    while: magnitude / scale >= 10ULL
+                        scale := scale * 10ULL
+                    while: scale != 0ULL
+                        written[used] := (cast: (char) ('0' + (cast: (int) (magnitude / scale % 10ULL))))
+                        used := used + 1U
+                        scale := scale / 10ULL
             written[used] := '>'
             return: used + 1U
     ---

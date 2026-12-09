@@ -235,7 +235,11 @@ ParserRandomCheck:
                     after_block := 1U
                     return
                 if: kind < 4U
-                    word\run(0U)
+                    size_t: how_atom pick\value(4U)
+                    if: how_atom = 0U
+                        exact\run()
+                    if: how_atom != 0U
+                        word\run(0U)
                     width := text_used - start
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
@@ -282,10 +286,7 @@ ParserRandomCheck:
                     push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 7U
-                    # 2.7: a # right before the head of a Frame disables the Frame, its head is written #name
-                    if: pick\value(5U) = 0U
-                        text_str\add("#")
-                    word\run(1U)
+                    headword\run(pick\value(8U))
                     width := text_used - start
                     text_str\add("(")
                     fields := pick\value(4U)
@@ -320,10 +321,7 @@ ParserRandomCheck:
                     push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 10U
-                    # 2.7: a # right before the head of a Frame disables the Frame, its head is written #name
-                    if: pick\value(5U) = 0U
-                        text_str\add("#")
-                    word\run(1U)
+                    headword\run(pick\value(8U))
                     width := text_used - start
                     text_str\add(": ")
                     fields := 1U + pick\value(3U)
@@ -335,10 +333,7 @@ ParserRandomCheck:
                     dump_str\add("\n")
                     push\add(0U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
-                # 2.7: a # right before the head of a Frame disables the Frame, its head is written #name
-                if: pick\value(5U) = 0U
-                    text_str\add("#")
-                word\run(1U)
+                headword\run(pick\value(8U))
                 width := text_used - start
                 text_str\add(":")
                 fields := pick\value(4U)
@@ -384,6 +379,46 @@ ParserRandomCheck:
                         code := 97U
                     utf8\put(code)
                     index := index + 1U
+        ---
+        exact:
+            run:
+                # 1.2: an exact identifier is the whole token from its opening backtick to its closing one, backticks included;
+                # a doubled backtick inside keeps both characters; code 0 and line breaks are not written here
+                size_t: empty pick\value(8U)
+                text_str\add("`")
+                if: empty = 0U
+                    text_str\add("`")
+                    return
+                size_t: count 1U + pick\value(6U)
+                size_t: doubled pick\value(3U)
+                size_t: k 0U
+                while: k < count
+                    size_t: code 32U + pick\value(95U)
+                    if: code = 96U
+                        code := 97U
+                    size_t: wide pick\value(4U)
+                    if: wide = 0U
+                        code := codepoint\draw(0U, 1U)
+                        while: code < 160U || code = 8232U || code = 8233U
+                            code := codepoint\draw(0U, 1U)
+                    if: k = 1U && count >= 3U && doubled = 0U
+                        text_str\add("``")
+                    if: k != 1U || count < 3U || doubled != 0U
+                        utf8\put(code)
+                    k := k + 1U
+                text_str\add("`")
+        ---
+        headword:
+            size_t: how
+            run:
+                # 2.7: a # right before the head of a Frame disables it, its head is written #name; 1.2: a head may be an exact name
+                if: how = 0U
+                    text_str\add("#")
+                if: how = 1U
+                    exact\run()
+                if: how != 1U
+                    word\run(1U)
+        ---
         # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n \r; a raw line ending is an error (1.4.1)
         ---
         quoted:

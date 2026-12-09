@@ -157,5 +157,56 @@ L1StateCheck:
                 return: 121
             if: L1Headers\frame\fnptr_parts\test(arena fp_body) != 0 || L1Headers\deps\fnptr_ready\of(arena state fp_body) != 1
                 return: 122
+            # the walk: an import walks its header first, its names are emitted and the outer struct is ready; the header
+            # imported twice is walked once; a cycle and a header that is not loaded are refused by a text
+            @lmx: walk_state L1State\job\create(arena)
+            @lmx: header_b L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: Inner\n    int: n 0\n"))
+            if: walk_state = 0 || header_b = 0
+                return: 130
+            if: L1Headers\loaded\add\run(arena walk_state "b.h.lm1" 7U header_b) != 0
+                return: 131
+            @lmx: main_a L1Graph\read\source(PrinterCheck\arena_text\made(arena "import: \"b.h.lm1\"\nimport: \"b.h.lm1\"\nstruct: Outer\n    Inner: i 0\n"))
+            @lmx: main_a_name Names\arena_bytes_count\intern(arena "a.h.lm1" 7U)
+            if: main_a = 0
+                return: 132
+            if: L1Headers\walk\unit(arena walk_state main_a main_a_name) != 0
+                return: 133
+            if: L1Headers\types\has\test(arena walk_state "Inner" 5U) != 1 || L1Headers\types\has\test(arena walk_state "Outer" 5U) != 1
+                return: 134
+            @lmx: inner_name Names\arena_bytes_count\intern(arena "Inner" 5U)
+            if: L1Headers\emitted\has\test(arena walk_state inner_name) != 1
+                return: 135
+            @@: outer_cell L1Headers\cells\nth(arena main_a 2U)
+            if: L1Headers\deps\struct_ready\of(arena walk_state L1Headers\frame\fields\of(arena (cast: (@lmx) \outer_cell))) != 1
+                return: 136
+            @lmx: cycle_state L1State\job\create(arena)
+            @lmx: header_c L1Graph\read\source(PrinterCheck\arena_text\made(arena "import: \"c.h.lm1\"\nstruct: Cyc\n    int: z 0\n"))
+            if: cycle_state = 0 || header_c = 0 || L1Headers\loaded\add\run(arena cycle_state "c.h.lm1" 7U header_c) != 0
+                return: 137
+            @lmx: main_c L1Graph\read\source(PrinterCheck\arena_text\made(arena "import: \"c.h.lm1\"\n"))
+            @lmx: main_c_name Names\arena_bytes_count\intern(arena "m.h.lm1" 7U)
+            if: main_c = 0
+                return: 138
+            @char: cycle_message L1Headers\walk\unit(arena cycle_state main_c main_c_name)
+            if: cycle_message = 0 || Memory\text\measure(cycle_message) != 12U || Memory\left_right_count\compare(cycle_message, "import cycle", 12U) != 0
+                return: 139
+            @lmx: missing_state L1State\job\create(arena)
+            @lmx: main_z L1Graph\read\source(PrinterCheck\arena_text\made(arena "import: \"zz.h.lm1\"\n"))
+            if: missing_state = 0 || main_z = 0
+                return: 140
+            @char: missing_message L1Headers\walk\unit(arena missing_state main_z main_c_name)
+            if: missing_message = 0 || Memory\text\measure(missing_message) != 18U || Memory\left_right_count\compare(missing_message, "cannot read import", 18U) != 0
+                return: 141
+            # the cycle: a struct that waits for a struct not yet emitted is reported with both names
+            @lmx: cyc_state L1State\job\create(arena)
+            @lmx: cyc_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "struct: A\n    B: b 0\nstruct: B\n    int: n 0\n"))
+            if: cyc_state = 0 || cyc_unit = 0
+                return: 150
+            @lmx: cyc_name Names\arena_bytes_count\intern(arena "c.h.lm1" 7U)
+            if: L1Headers\walk\unit(arena cyc_state cyc_unit cyc_name) != 0
+                return: 151
+            @char: cyc_message L1Headers\cycles\diagnose\run(arena cyc_state cyc_unit)
+            if: cyc_message = 0 || Memory\text\measure(cyc_message) != 64U || Memory\left_right_count\compare(cyc_message, "by-value cycle between struct A and struct B; make one a pointer", 64U) != 0
+                return: 152
             return: 0
     ---

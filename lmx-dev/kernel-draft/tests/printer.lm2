@@ -232,6 +232,7 @@ PrinterCheck:
             size_t: at 0U
             size_t: failed 0U
             size_t: equal 0U
+            size_t: refused 0U
             while: at < count && failed < 4U
                 size_t: end PrinterCheck\reference_count_at\line_end(reference count at)
                 size_t: size end - at - 3U
@@ -244,16 +245,41 @@ PrinterCheck:
                     Memory\destination_source_count\copy(source + size, reference + at + 3U, end - at - 3U)
                     size := size + end - at - 3U
                     at := end + 1U
+                # a source the parser refuses passes only when its list entry holds the marker =x CODE with the same code;
+                # any other refusal fails, and so does a marker on a source that reads
+                int: marked 0
+                int: wanted 0
+                if: PrinterCheck\reference_count_at_mark\marked(reference count at "=x ") != 0
+                    marked := 1
+                    wanted := PrinterCheck\reference_marker\code(reference count at)
+                    at := PrinterCheck\reference_count_at\line_end(reference count at) + 1U
                 source[size] := 0
-                int: trip PrinterCheck\arena_source_count_label\trip(arena source size source)
-                if: trip = 0
-                    equal := equal + 1U
-                if: trip = 1
+                int: refusal PrinterCheck\arena_source_count_label\refusal(arena source size source)
+                if: refusal < 0
+                    Platform\text\line("the parser could not run on the square source:")
+                    Platform\text\line(source)
                     failed := failed + 1U
+                if: refusal > 0 && (marked = 0 || refusal != wanted)
+                    Platform\text_code\line("an unexpected refusal of the square source, code" refusal)
+                    Platform\text\line(source)
+                    failed := failed + 1U
+                if: marked != 0 && refusal = 0
+                    Platform\text\line("a square source marked as refused reads:")
+                    Platform\text\line(source)
+                    failed := failed + 1U
+                if: marked != 0 && refusal > 0 && refusal = wanted
+                    refused := refused + 1U
+                if: marked = 0 && refusal = 0
+                    int: trip PrinterCheck\arena_source_count_label\trip(arena source size source)
+                    if: trip = 0
+                        equal := equal + 1U
+                    if: trip = 1
+                        failed := failed + 1U
                 ---
             Memory\address\free(source)
             Memory\address\free(reference)
             Platform\text_code\line("square sources printed and read back:" (cast: (int) equal))
+            Platform\text_code\line("square sources refused as marked:" (cast: (int) refused))
             if: failed != 0U || equal < 40U
                 return: 14
             return: 0
@@ -279,6 +305,20 @@ PrinterCheck:
         # whether the line at at starts with the 3 bytes of mark
         marked:
             return: at + 3U <= count && Memory\left_right_count\compare(reference + at mark 3U) = 0
+    ---
+    # the code of an expected refusal: the marker =x CODE REASON on the line at at
+    reference_marker:
+        @char: reference
+        size_t: count
+        size_t: at
+        return: int
+        code:
+            size_t: i at + 3U
+            int: value 0
+            while: i < count && reference[i] >= '0' && reference[i] <= '9'
+                value := value * 10 + (cast: (int) (reference[i] - '0'))
+                i := i + 1U
+            return: value
     ---
     arena_text:
         @KernelArena: arena
@@ -316,6 +356,15 @@ PrinterCheck:
         size_t: count
         @char: label
         return: int
+        # the parser's code for the source: 0 when it reads, the code of its refusal otherwise, -1 when the parser cannot run
+        refusal:
+            @P0Document: first Parser\arena_source_count\parse(arena source count)
+            if: first = 0
+                return: -1
+            int: code (cast: (int) first\code)
+            Parser\document\close(first)
+            return: code
+        ---
         # the clean graph of a source that reads, as sys\fromLmx reads it, printed and read again: 0 where the two are
         # equal, 1 where not, 2 where the source is refused
         trip:

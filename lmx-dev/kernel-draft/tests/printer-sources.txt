@@ -34,6 +34,7 @@
 == r: S\[5]name
 == #(a b)
 == #a\b: 1
+=x 6 a path is an atom stream: # is glued to the word a, which heads no structure (author, 8 Dec: «#abc пусть будет ошибкой»)
 == #[*: 1:0] A
 == #a: x[1:2]
 == r: values[1:2:3:4]

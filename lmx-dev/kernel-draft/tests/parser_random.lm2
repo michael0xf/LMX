@@ -7,7 +7,7 @@ include: "<stddef.h>"
 # Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
 # The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
 # A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
-# One family per source: source i has the family 1 + i mod 6 (the families numbered in the comments below) and the base
+# One family per source: source i has the family 1 + i mod 10 (the families numbered in the comments below) and the base
 # constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
 ParserRandomCheck:
     return: int
@@ -101,6 +101,7 @@ ParserRandomCheck:
         size_t: pending_skip 0U
         size_t: popped 0U
         size_t: current_family 0U
+        size_t: expect_refused 0U
         size_t: wrapped 0U
         size_t: block_body 0U
         size_t: block_body_at 0U
@@ -138,8 +139,8 @@ ParserRandomCheck:
             st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
-            # one slot for each family 0..8: the families are numbered 1..8 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(9U, sizeof(size_t)))
+            # one slot for each family 0..10: the families are numbered 1..10 and the other-family gate reads every slot
+            family_used := (cast: (@size_t) Memory\count_size\allocate(11U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -168,11 +169,250 @@ ParserRandomCheck:
             Memory\address\free(dump)
             return: failures
         # one source and its expected dump, written with an explicit stack of open bodies (no recursion)
+        repeat_byte:
+            size_t: amount
+            size_t: code
+            run:
+                size_t: at 0U
+                while: at < amount
+                    text_byte\add((cast: (char) code))
+                    at := at + 1U
+        ---
+        ending:
+            run:
+                size_t: kind_e pick\value(3U)
+                if: kind_e = 0U
+                    text_str\add("\n")
+                if: kind_e = 1U
+                    repeat_byte\run(1U, 13U)
+                if: kind_e = 2U
+                    repeat_byte\run(1U, 13U)
+                    text_str\add("\n")
+        ---
+        fence:
+            size_t: which_family
+            run:
+                # 2.6.1: a fence has 3 to 80 dashes; family 10 writes both ends of that range
+                size_t: dashes 3U
+                if: which_family = 10U && pick\value(2U) = 0U
+                    dashes := 80U
+                repeat_byte\run(dashes, 45U)
+        ---
+        source_form:
+            size_t: which
+            run:
+                family_mark\add(9U)
+                # 7.1: LF, CR and CRLF line endings are retained as written, and one source may mix them
+                if: which = 0U
+                    dump_str\add("structure fields=3\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"a\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"n\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"b\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"c\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"d\"\n")
+                    text_str\add("a")
+                    ending\run()
+                    text_str\add("n:")
+                    ending\run()
+                    text_str\add("    b")
+                    ending\run()
+                    text_str\add("    c")
+                    ending\run()
+                    text_str\add("d")
+                    ending\run()
+                # 2.4: tabs and spaces are indentation; each deeper indentation opens one level whatever its width
+                if: which = 1U
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"p\" body=structure fields=1\n")
+                    dump_indent\add(2U)
+                    dump_str\add("frame head=\"n\" body=structure fields=2\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"r\"\n")
+                    dump_indent\add(3U)
+                    dump_str\add("atom \"s\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"t\" body=structure fields=2\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"u\"\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"v\"\n")
+                    text_str\add("p:\n\tn:\n\t\tr\n\t\ts\nt:\n   u\n   v\n")
+                # 2.7: a pure column-zero line of N asterisks (3 to 80) opens a raw file comment and an equally long pure line closes it;
+                # inside, brackets, indentation, a blank line, a shorter run and a word of more than N asterisks are text
+                if: which = 2U
+                    size_t: stars_n 3U + pick\value(78U)
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"x\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"y\"\n")
+                    text_str\add("x\n")
+                    repeat_byte\run(stars_n, 42U)
+                    if: pick\value(2U) = 0U
+                        text_str\add(" ")
+                    text_str\add("\n")
+                    text_str\add("( [ ) ]\n")
+                    text_str\add("    f: {x\n")
+                    text_str\add("w")
+                    repeat_byte\run(stars_n + 1U + pick\value(3U), 42U)
+                    text_str\add("w\n")
+                    text_str\add("\n")
+                    repeat_byte\run(stars_n - 1U, 42U)
+                    text_str\add("\n")
+                    text_str\add("--- inside\n")
+                    repeat_byte\run(stars_n, 42U)
+                    text_str\add("\t\n")
+                    text_str\add("y\n")
+                # 2.7 and 2.8: inside a Mix document the closing brace ends a line comment, so {# )} is one mark with no fields;
+                # an inline mark belongs to the field sequence of its body
+                if: which = 3U
+                    size_t: mix_pick pick\value(2U)
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"x\" body=structure fields=3\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"a\"\n")
+                    if: mix_pick = 0U
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=0\n")
+                        text_str\add("x: a {# )} b\n")
+                    if: mix_pick = 1U
+                        dump_indent\add(2U)
+                        dump_str\add("MIX structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("frame head=\"end\" body=structure fields=1\n")
+                        dump_indent\add(4U)
+                        dump_str\add("atom \"blue\"\n")
+                        text_str\add("x: a {end: blue} b\n")
+                    dump_indent\add(2U)
+                    dump_str\add("atom \"b\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"z\"\n")
+                    text_str\add("z\n")
+                # 2.6.4: a blank physical line, empty or of spaces and tabs, closes every block to the root; a later line with the
+                # old indentation is a root field
+                if: which = 4U
+                    size_t: variant pick\value(2U)
+                    size_t: blank_kind pick\value(4U)
+                    if: variant = 0U
+                        dump_str\add("structure fields=3\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"n0\" body=structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("frame head=\"n1\" body=structure fields=1\n")
+                        dump_indent\add(3U)
+                        dump_str\add("atom \"leaf\"\n")
+                        text_str\add("n0:\n    n1:\n        leaf\n")
+                    if: variant = 1U
+                        dump_str\add("structure fields=3\n")
+                        dump_indent\add(1U)
+                        dump_str\add("frame head=\"n0\" body=structure fields=1\n")
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"leaf\"\n")
+                        text_str\add("n0:\n    leaf\n")
+                    if: blank_kind = 1U
+                        text_str\add("  ")
+                    if: blank_kind = 2U
+                        text_str\add("\t")
+                    if: blank_kind = 3U
+                        text_str\add("  \t")
+                    text_str\add("\n")
+                    if: variant = 0U
+                        text_str\add("        leaf2\n")
+                    if: variant = 1U
+                        text_str\add("    leaf2\n")
+                    text_str\add("next\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"leaf2\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"next\"\n")
+        ---
+        boundary:
+            size_t: which
+            run:
+                family_mark\add(10U)
+                # 2.4: each deeper indentation opens one level; fifty levels are fifty colon frames, each the only field of its parent
+                if: which = 0U
+                    size_t: level 0U
+                    dump_str\add("structure fields=1\n")
+                    while: level < 50U
+                        repeat_byte\run(2U * level, 32U)
+                        text_str\add("c")
+                        text_num\add(level)
+                        text_str\add(":\n")
+                        dump_indent\add(level + 1U)
+                        dump_str\add("frame head=\"c")
+                        dump_num\add(level)
+                        dump_str\add("\" body=structure fields=1\n")
+                        level := level + 1U
+                    repeat_byte\run(100U, 32U)
+                    text_str\add("leaf\n")
+                    dump_indent\add(51U)
+                    dump_str\add("atom \"leaf\"\n")
+                # 1.2: a bare name is a run of bytes; this one is 4000 bytes long
+                if: which = 1U
+                    size_t: word_at text_used
+                    repeat_byte\run(4000U, 97U)
+                    text_str\add("\n")
+                    text_str\add("last\n")
+                    dump_str\add("structure fields=2\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(word_at, 4000U)
+                    dump_str\add("\"\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"last\"\n")
+                # 2.3: fields in one body are separated by spaces; this body has 500 of them
+                if: which = 2U
+                    size_t: fieldn 0U
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(1U)
+                    dump_str\add("frame head=\"f\" body=structure fields=500\n")
+                    text_str\add("f:")
+                    while: fieldn < 500U
+                        text_str\add(" v")
+                        text_num\add(fieldn)
+                        dump_indent\add(2U)
+                        dump_str\add("atom \"v")
+                        dump_num\add(fieldn)
+                        dump_str\add("\"\n")
+                        fieldn := fieldn + 1U
+                    text_str\add("\n")
+                # 1.4.2: exactly N quotes close the text, and an interior run of M > N quotes loses one: N is 80, M is 81
+                if: which = 3U
+                    dump_str\add("structure fields=2\n")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("hello")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"\"hello\"\"\n")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("a")
+                    repeat_byte\run(81U, 34U)
+                    text_str\add("b")
+                    repeat_byte\run(80U, 34U)
+                    text_str\add("\n")
+                    dump_indent\add(1U)
+                    dump_str\add("atom \"\"a")
+                    size_t: quote_k 0U
+                    while: quote_k < 80U
+                        dump_str\add("\"")
+                        quote_k := quote_k + 1U
+                    dump_str\add("b\"\"\n")
+        ---
         one_source:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
-            current_family := 1U + case_index % 8U
+            current_family := 1U + case_index % 10U
+            expect_refused := 0U
             wrapped := 0U
             block_body := 0U
             wrap_blocks := 0U
@@ -184,7 +424,7 @@ ParserRandomCheck:
             depth_next := 0U
             prev_word := 0U
             size_t: fam_clear 0U
-            while: fam_clear < 9U
+            while: fam_clear < 11U
                 family_used[fam_clear] := 0U
                 fam_clear := fam_clear + 1U
             popped := 0U
@@ -195,6 +435,13 @@ ParserRandomCheck:
                 dotted := pick\value(2U)
             rec_used := 0U
             after_block := 0U
+            # families 9 and 10 are written from their rules as source forms and boundaries (chapters 1, 2 and 7)
+            if: current_family = 9U
+                source_form\run(pick\value(5U))
+                return: text_used
+            if: current_family = 10U && pick\value(2U) = 0U
+                boundary\run(pick\value(4U))
+                return: text_used
             size_t: roots 1U + pick\value(6U)
             dump_str\add("structure fields=")
             dump_num\add(roots)
@@ -214,6 +461,11 @@ ParserRandomCheck:
                         text_str\add("\n")
                     if: current_family = 8U && st_root[top] = 1U
                         family8_text\add(pick\value(8U))
+                    if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
+                        # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
+                        repeat_byte\run(81U, 45U)
+                        text_str\add("\n")
+                        expect_refused := 1U
                     if: st_mode[top] = 1U
                         popped := 1U
                     closed_by := st_closer[top]
@@ -295,7 +547,9 @@ ParserRandomCheck:
                     kind := 10U
                 if: kind = 11U && current_family = 3U && pick\value(3U) != 0U
                     kind := 10U
-                if: kind >= 12U && kind <= 13U && current_family != 1U
+                if: kind = 13U && current_family != 1U
+                    kind := 0U
+                if: kind = 12U && current_family != 1U && current_family != 10U
                     kind := 0U
                 # 2.3 and 6.1: in family 7 a plain field of an inline body may be a segment that starts with a sign after a comma;
                 # the segment is one anonymous Structure of the sign and its name, written with its own comma (kind 16)
@@ -442,11 +696,11 @@ ParserRandomCheck:
                     return
                 # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
                 if: kind = 12U
-                    family_mark\add(1U)
+                    family_mark\add(current_family)
                     if: dotted = 0U || st_level[top] = 0U
-                        text_str\add("---")
+                        fence\run(current_family)
                     if: dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
-                        text_str\add("---")
+                        fence\run(current_family)
                     size_t: marker_fields 1U + pick\value(3U)
                     dump_indent\add(depth)
                     dump_str\add("structure fields=")
@@ -1367,13 +1621,13 @@ ParserRandomCheck:
             run:
                 # one family per source: a construct of another family in it is a generator fault
                 size_t: other 1U
-                while: other < 9U
+                while: other < 11U
                     if: other != current_family && family_used[other] != 0U
                         report\run(7U, "a construct of another family is in the source", "", 0)
                         return
                     other := other + 1U
-                # family 8: the grammar refuses the source, so the parser must refuse it too (any code)
-                if: current_family = 8U
+                # family 8, and a family 10 source with an 81-dash line: the grammar refuses the source, so the parser must refuse it too (any code)
+                if: current_family = 8U || expect_refused = 1U
                     @lmx: refused_graph sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, text, text_used)))
                     if: refused_graph != 0
                         report\run(8U, "a source the grammar refuses is accepted", "", 0)
@@ -1564,7 +1818,7 @@ ParserRandomCheck:
                 size_t: kind 0U
                 while: kind < 10U
                     size_t: fam 1U
-                    while: fam < 9U
+                    while: fam < 11U
                         size_t: count_hit family_hits[kind * 16U + fam]
                         if: count_hit != 0U
                             @char: kind_text digits\make(kind)

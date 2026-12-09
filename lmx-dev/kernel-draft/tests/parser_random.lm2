@@ -488,9 +488,9 @@ ParserRandomCheck:
                 # the suffix of its TYPE, value_radix; floating_width). TYPE by the C99 model: an integer without a suffix is int
                 # when it fits; u is uint, UL ulong, ll longlong, ULL ulonglong; a floating constant is double without a suffix,
                 # float for f or F, long double for L or l. Forms derived here:
-                #   decimal integer: its decimal digits, then the suffix of its TYPE (U, UL, LL, ULL; none for int); a plain
-                #   decimal starts with a digit from 1, since a lone 0 is an octal constant of C99;
-                #   octal integer: 0 and the lowercase digits of its value without leading zeros (00 for zero), no suffix;
+                #   decimal integer: its decimal digits, then the suffix of its TYPE (U, UL, LL, ULL; none for int);
+                #   octal integer: 0 and the lowercase significant digits of its value, no suffix; zero has none, so the
+                #   octal constant zero is spelled and printed 0 (C99; the printers print 00 today: a finding for toLmx, counted here);
                 #   hexadecimal integer: 0x and the lowercase digits of its value without leading zeros (0x0 for zero), no suffix;
                 #   floating constant: the %g form of its value with the fewest digits that read back (the digits of the literal
                 #   without trailing zeros), a point appended to a form without a point or an exponent, no suffix;
@@ -498,12 +498,14 @@ ParserRandomCheck:
                 family_mark\add(5U)
                 size_t: form pick\value(8U)
                 if: form = 0U
-                    size_t: plain 1U + pick\value(9999U)
+                    size_t: plain pick\value(10000U)
+                    if: pick\value(8U) = 0U
+                        plain := 0U
                     text_num\add(plain)
                     dump_num\add(plain)
                 if: form = 1U
                     text_str\add("0")
-                    size_t: octal 1U + pick\value(4U)
+                    size_t: octal pick\value(5U)
                     size_t: value_o 0U
                     size_t: at 0U
                     while: at < octal
@@ -512,7 +514,8 @@ ParserRandomCheck:
                         value_o := value_o * 8U + digit_o
                         at := at + 1U
                     dump_str\add("0")
-                    radix_text\add((cast: (ulonglong) value_o), 8ULL)
+                    if: value_o != 0U
+                        radix_text\add((cast: (ulonglong) value_o), 8ULL)
                 if: form = 2U
                     text_str\add("0x")
                     size_t: hexes 1U + pick\value(4U)
@@ -524,7 +527,9 @@ ParserRandomCheck:
                     dump_str\add("0x")
                     radix_text\add((cast: (ulonglong) value_h), 16ULL)
                 if: form = 3U
-                    size_t: plain_s 1U + pick\value(9999U)
+                    size_t: plain_s pick\value(10000U)
+                    if: pick\value(8U) = 0U
+                        plain_s := 0U
                     text_num\add(plain_s)
                     dump_num\add(plain_s)
                     size_t: suffix pick\value(4U)
@@ -575,7 +580,9 @@ ParserRandomCheck:
                         fsuffix\add()
                     floatprint\add(mant5, expo5 - (cast: (long) f5))
                 if: form = 5U && vertical != 0U
-                    size_t: plain_v 1U + pick\value(9999U)
+                    size_t: plain_v pick\value(10000U)
+                    if: pick\value(8U) = 0U
+                        plain_v := 0U
                     text_num\add(plain_v)
                     dump_num\add(plain_v)
                 if: form = 6U

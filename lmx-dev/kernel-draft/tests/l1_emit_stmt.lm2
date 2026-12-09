@@ -183,11 +183,11 @@ L1EmitStmtCheck:
             if: written\expect("p := v,\nq := w\n" "    p = v;\n    q = w;\n") != 0
                 return: 41
             # a declaration in a body is a local written in place: its line TYPE name; and its initializer as an assignment (section 7n)
-            if: written\expect("size_t: k 0U\n" "    size_t k;\n    k = 0U;\n") != 0
+            if: written\expect("size_t: k 0U\n" "    size_t k = 0U;\n") != 0
                 return: 42
             if: written\expect("@char: text\n" "    char * text;\n") != 0
                 return: 43
             # a Structure named by a TYPE: its first part is the name, and the rest is the expression of the value
-            if: written\expect("size_t: stop frame\\count - 1U\n" "    size_t stop;\n    stop = frame -> count - 1U;\n") != 0
+            if: written\expect("size_t: stop frame\\count - 1U\n" "    size_t stop = frame -> count - 1U;\n") != 0
                 return: 44
             return: 0

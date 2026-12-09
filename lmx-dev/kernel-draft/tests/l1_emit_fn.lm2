@@ -138,7 +138,7 @@ L1EmitFnCheck:
             @char: local_text L1EmitFn\function_text(arena := arena, function_data := local_group, function_code := local_method_code, function_method := local_method_name, function_path := "counting\\count_twice", function_exported := 1)
             if: local_text = 0
                 return: 51
-            if: same\run(local_text "unsigned int count_twice(void)\n{\n    unsigned int total;\n    total = 0U;\n    int step;\n    unsigned long wide;\n    wide = total_count + 1U;\n    return total;\n}\n") != 0
+            if: same\run(local_text "unsigned int count_twice(void)\n{\n    unsigned int total = 0U;\n    int step;\n    unsigned long wide = total_count + 1U;\n    return total;\n}\n") != 0
                 return: 52
             # an external group exports its method under the written name, and a prototype group gives no function (section 21)
             @lmx: export_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "external:\n    lm_exported:\n        return\nprototype:\n    lm_declared:\n        return: size_t\n        size_t: x\n"))

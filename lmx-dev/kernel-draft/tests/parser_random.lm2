@@ -100,6 +100,8 @@ ParserRandomCheck:
         size_t: popped 0U
         size_t: current_family 0U
         size_t: wrapped 0U
+        size_t: block_body 0U
+        size_t: block_body_at 0U
         size_t: dotted 0U
         @char: rec 0
         size_t: rec_used 0U
@@ -153,6 +155,7 @@ ParserRandomCheck:
             st_top := 0U
             current_family := 1U + case_index % 6U
             wrapped := 0U
+            block_body := 0U
             size_t: fam_clear 0U
             while: fam_clear < 8U
                 family_used[fam_clear] := 0U
@@ -224,10 +227,16 @@ ParserRandomCheck:
                 if: st_short[top] = 2U
                     kind := 14U
                     wrapped := 1U
+                # 1.4.3: the first field of the body of a vertical head in family 3 is its block text
+                if: block_body = 1U && top = block_body_at
+                    kind := 14U
+                    block_body := 0U
                 # one family per source: a construct of family f is written only in a source of family f, else its base form
                 if: kind = 5U && current_family != 5U
                     kind := 0U
-                if: kind = 11U && current_family != 1U
+                if: kind = 11U && current_family != 1U && current_family != 3U
+                    kind := 10U
+                if: kind = 11U && current_family = 3U && pick\value(3U) != 0U
                     kind := 10U
                 if: kind >= 12U && kind <= 13U && current_family != 1U
                     kind := 0U
@@ -246,7 +255,7 @@ ParserRandomCheck:
                     continue
                 if: st_mode[top] = 1U
                     # 2.6: a fence at the level that stays open completes the open tail; no field
-                    if: popped = 1U && pick\value(3U) = 0U
+                    if: popped = 1U && current_family = 1U && pick\value(3U) = 0U
                         text_str\add("\n")
                         prefix\add(top)
                         text_str\add("---")
@@ -450,15 +459,22 @@ ParserRandomCheck:
                 headword\run(pick\value(8U))
                 width := text_used - start
                 text_str\add(":")
-                fields := pick\value(4U)
+                size_t: head_fields pick\value(4U)
+                # 1.4.3, the reference record block: in family 3 the body of the head is its block text alone, read one level
+                # below the head; the other families write a vertical body of family 1
+                if: current_family = 3U
+                    head_fields := 1U
+                    block_body := 1U
+                    block_body_at := st_top
                 dump_indent\add(depth)
                 dump_str\add("frame head=\"")
                 dump_slice\add(start, width)
                 dump_str\add("\" body=structure fields=")
-                dump_num\add(fields)
+                dump_num\add(head_fields)
                 dump_str\add("\n")
-                family_mark\add(1U)
-                push\add(0U, 1U, fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
+                if: current_family = 1U
+                    family_mark\add(1U)
+                push\add(0U, 1U, head_fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
         # the separator of two fields in one inline body: spaces, a tab or a comma, with optional spaces around it
         ---
         separator:
@@ -557,6 +573,9 @@ ParserRandomCheck:
                 #   a leading-dot constant .5 is written only inside a line, never at the start of a body line; 12e3 has no point.
                 family_mark\add(5U)
                 size_t: form pick\value(8U)
+                # 1.3: a literal no TYPE can hold stays a literal spelling leaf, printed as written: now and then one is written
+                if: pick\value(10U) = 0U
+                    form := 8U + pick\value(2U)
                 if: form = 0U
                     size_t: plain pick\value(10000U)
                     if: pick\value(8U) = 0U
@@ -683,6 +702,35 @@ ParserRandomCheck:
                             m7 := m7 * 5ULL
                             t7b := t7b + 1U
                     floatprint\add(m7, e7)
+                if: form = 8U
+                    # an f or F literal beyond the range of float: forty digits and a point, its spelling printed as written
+                    size_t: over_at text_used
+                    size_t: over_digit 0U
+                    while: over_digit < 40U
+                        size_t: over_value pick\value(10U)
+                        if: over_digit = 0U && over_value = 0U
+                            over_value := 1U
+                        text_byte\add((cast: (char) (48U + over_value)))
+                        over_digit := over_digit + 1U
+                    text_str\add(".0")
+                    size_t: over_suffix pick\value(2U)
+                    if: over_suffix = 0U
+                        text_str\add("F")
+                    if: over_suffix != 0U
+                        text_str\add("f")
+                    dump_slice\add(over_at, text_used - over_at)
+                if: form = 9U
+                    # an integer beyond ulonglong: twenty-one to twenty-four digits and no suffix, its spelling printed as written
+                    size_t: wide_at text_used
+                    size_t: wide_digits 21U + pick\value(4U)
+                    size_t: wide_digit 0U
+                    while: wide_digit < wide_digits
+                        size_t: wide_value pick\value(10U)
+                        if: wide_digit = 0U && wide_value = 0U
+                            wide_value := 1U
+                        text_byte\add((cast: (char) (48U + wide_value)))
+                        wide_digit := wide_digit + 1U
+                    dump_slice\add(wide_at, text_used - wide_at)
         ---
         # the digits of a value in a radix, lowercase, without leading zeros (graph_dump.lm2, value_radix; zero is one digit)
         radix_text:

@@ -1697,3 +1697,866 @@ probe:
         x Outer\Inner\plus 2 * 3
 list code
   (plus x (* 2 3))
+== cond_basic 407 29
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := a ? b : c
+list code
+  (:= x (? a b c))
+== cond_else_chain 410 30
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        a ? b : c ? d : e
+list code
+  (? a b (? c d e))
+== cond_then_nested 410 30
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        a ? b ? c : d : e
+list code
+  (? a (? b c d) e)
+== cond_priorities 414 40
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        a + b ? c * d : e - f
+list code
+  (? (+ a b) (* c d) (- e f))
+== cond_assign_first_arm 412 36
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        a ? v := b : w := c
+list code
+  (:= (? a (:= v b) w) c)
+== cond_two_expressions 420 34
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        a ? b : c
+        d ? e : f
+list code
+  (? a b c)
+  (? d e f)
+== cond_group 408 53
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        (a ? b : c) + d
+list code
+  (+ (a ? b : c) d)
+list group
+  (? a b c)
+== refuse_cond_missing_colon 406 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        return: a ? b
+refused E1 0 15 0 1
+== refuse_cond_missing_condition 408 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        return: ? b : c
+refused E2 0 15 0 0
+== refuse_cond_missing_first 408 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        return: a ? : b
+refused E3 0 15 0 1
+== refuse_cond_missing_else 408 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        return: a ? b :
+refused E4 0 15 0 1
+== refuse_colon_alone 403 18
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := a : b
+refused E5 0 15 3
+== slice_start_stop 406 47
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[a : b]
+list code
+  (:= x p[])
+list square
+  a
+  :
+  b
+== slice_open_ends 404 47
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[::2]
+list code
+  (:= x p[])
+list square
+  :
+  :
+  2
+== slice_open_stop 403 43
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[1:]
+list code
+  (:= x p[])
+list square
+  1
+  :
+== slice_three_parts 406 55
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[1:2:3]
+list code
+  (:= x p[])
+list square
+  1
+  :
+  2
+  :
+  3
+== slice_expressions 412 59
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[a + 1:b * 2]
+list code
+  (:= x p[])
+list square
+  (+ a 1)
+  :
+  (* b 2)
+== slice_conditional 412 55
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[a ? 1 : 2:6]
+list code
+  (:= x p[])
+list square
+  (? a 1 2)
+  :
+  6
+== slice_conditional_group 416 80
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[(a ? 1 : 2) : 6]
+list code
+  (:= x p[])
+list square
+  (a ? 1 : 2)
+  :
+  6
+list group
+  (? a 1 2)
+== index_one 402 39
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[a]
+list code
+  (:= x p[])
+list square
+  a
+== array_literal 405 46
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := [1 2 3]
+list code
+  (:= x [])
+list square
+  1
+  2
+  3
+== refuse_slice_third_separator 408 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[1:2:3:4]
+refused E6 0 15 2 5
+== refuse_slice_outer_conditional 408 18
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := a ? p[2:6]
+refused E1 0 15 3
+== refuse_slice_inner_conditional 417 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := a ? p[b ? 1] : p[2]
+refused E1 0 15 4 1
+== refuse_slice_else_empty 412 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[a ? 1 : : 6]
+refused E4 0 15 2 1
+== refuse_slice_double_colon 411 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    return: int
+    run:
+        x := p[a ? 1 :: 2]
+refused E4 0 15 2 1

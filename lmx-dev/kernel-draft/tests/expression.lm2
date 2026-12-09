@@ -5,8 +5,9 @@ include: "<stddef.h>"
 # the lists the walk read grouped by Expression, the module of the source being the only one. The expected text is, for each list
 # read in the CODE of the method, in the order of the graph, the line of the list, `list` and its kind, then a line for each of its
 # expressions, indented by two spaces: an operand is its text, an operation is (sign left right), (pre sign argument) or (post sign
-# argument), a free square after a value is (index base), and a depth modifier the operation takes ends it with ` depth`; or the
-# line of a refusal, `refused RULE path`, the path that of its slot.
+# argument), a free square after a value is (index base), a conditional is (? condition first second), a colon that separates the parts
+# of a slice is `:` among the expressions of the list of the square, and a depth modifier the operation takes ends its node with
+# ` depth`; or the line of a refusal, `refused RULE path`, the path that of its slot.
 ExpressionCheck:
     return: int
     run:
@@ -194,6 +195,11 @@ ExpressionCheck:
                 if: form = Expression\forms\operand
                     used := ExpressionCheck\arena_slot_written_used\operand(arena slot written used)
                     continue
+                # the colon that separates the parts of a slice stands as a root of its own
+                if: form = Expression\forms\separator
+                    written[used] := ':'
+                    used := used + 1U
+                    continue
                 @lmx: sign Names\arena_slot\lookup(arena slot)
                 written[used] := '('
                 used := used + 1U
@@ -215,7 +221,12 @@ ExpressionCheck:
                         k := k - 1U
                         stack[top] := 1048576U + (cast: (size_t) tag[k])
                         top := top + 1U
-                if: form = Expression\forms\infix
+                if: form = Expression\forms\conditional
+                    stack[top] := Expression\walk_node_to_size_t\second(grouping item)
+                    top := top + 1U
+                    stack[top] := 1048576U + (cast: (size_t) ' ')
+                    top := top + 1U
+                if: form = Expression\forms\infix || form = Expression\forms\conditional
                     stack[top] := Expression\walk_node_to_size_t\right(grouping item)
                     top := top + 1U
                     stack[top] := 1048576U + (cast: (size_t) ' ')

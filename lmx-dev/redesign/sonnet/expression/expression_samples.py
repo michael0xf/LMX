@@ -169,6 +169,46 @@ PATHS = {
 }
 CASES.update(PATHS)
 
+# a question mark and its colon make a conditional that binds to the right above the assignments; the colon closes the nearest
+# question mark that still waits for it in the list, and the first arm is a whole expression
+CONDITIONALS = {
+    "cond_basic": case("x := a ? b : c", "list code\n  (:= x (? a b c))\n"),
+    "cond_else_chain": case("a ? b : c ? d : e", "list code\n  (? a b (? c d e))\n"),
+    "cond_then_nested": case("a ? b ? c : d : e", "list code\n  (? a (? b c d) e)\n"),
+    "cond_priorities": case("a + b ? c * d : e - f", "list code\n  (? (+ a b) (* c d) (- e f))\n"),
+    "cond_assign_first_arm": case("a ? v := b : w := c", "list code\n  (:= (? a (:= v b) w) c)\n"),
+    "cond_two_expressions": case("a ? b : c\nd ? e : f", "list code\n  (? a b c)\n  (? d e f)\n"),
+    "cond_group": case("(a ? b : c) + d", "list code\n  (+ (a ? b : c) d)\nlist group\n  (? a b c)\n"),
+    # the refusals of the records 270 to 272, and the colon with no question mark
+    "refuse_cond_missing_colon": case("return: a ? b", "refused E1 0 %d 0 1\n" % RUN),
+    "refuse_cond_missing_condition": case("return: ? b : c", "refused E2 0 %d 0 0\n" % RUN),
+    "refuse_cond_missing_first": case("return: a ? : b", "refused E3 0 %d 0 1\n" % RUN),
+    "refuse_cond_missing_else": case("return: a ? b :", "refused E4 0 %d 0 1\n" % RUN),
+    "refuse_colon_alone": case("x := a : b", "refused E5 0 %d 3\n" % RUN),
+}
+CASES.update(CONDITIONALS)
+
+# in a square a colon that closes no question mark separates the parts of a slice, which are the expressions of the list of the square
+# with the colons between them; a third separator is refused (E6), and a question mark that no colon of its own square closes is E1.
+# A colon glued to a name or to a group makes a Frame (grammar 5.5.1), so that the colons after names and groups are written apart
+SLICES = {
+    "slice_start_stop": case("x := p[a : b]", "list code\n  (:= x p[])\nlist square\n  a\n  :\n  b\n"),
+    "slice_open_ends": case("x := p[::2]", "list code\n  (:= x p[])\nlist square\n  :\n  :\n  2\n"),
+    "slice_open_stop": case("x := p[1:]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n"),
+    "slice_three_parts": case("x := p[1:2:3]", "list code\n  (:= x p[])\nlist square\n  1\n  :\n  2\n  :\n  3\n"),
+    "slice_expressions": case("x := p[a + 1:b * 2]", "list code\n  (:= x p[])\nlist square\n  (+ a 1)\n  :\n  (* b 2)\n"),
+    "slice_conditional": case("x := p[a ? 1 : 2:6]", "list code\n  (:= x p[])\nlist square\n  (? a 1 2)\n  :\n  6\n"),
+    "slice_conditional_group": case("x := p[(a ? 1 : 2) : 6]", "list code\n  (:= x p[])\nlist square\n  (a ? 1 : 2)\n  :\n  6\nlist group\n  (? a 1 2)\n"),
+    "index_one": case("x := p[a]", "list code\n  (:= x p[])\nlist square\n  a\n"),
+    "array_literal": case("x := [1 2 3]", "list code\n  (:= x [])\nlist square\n  1\n  2\n  3\n"),
+    "refuse_slice_third_separator": case("x := p[1:2:3:4]", "refused E6 0 %d 2 5\n" % RUN),
+    "refuse_slice_outer_conditional": case("x := a ? p[2:6]", "refused E1 0 %d 3\n" % RUN),
+    "refuse_slice_inner_conditional": case("x := a ? p[b ? 1] : p[2]", "refused E1 0 %d 4 1\n" % RUN),
+    "refuse_slice_else_empty": case("x := p[a ? 1 : : 6]", "refused E4 0 %d 2 1\n" % RUN),
+    "refuse_slice_double_colon": case("x := p[a ? 1 :: 2]", "refused E4 0 %d 2 1\n" % RUN),
+}
+CASES.update(SLICES)
+
 def main(argv: list[str]) -> None:
     parts = []
     for name, (text, expected) in CASES.items():

@@ -6,8 +6,11 @@ include: "<stddef.h>"
 # after a value begins the next expression, a sign that has no argument on one side but a value on the other is unary on that side
 # where it declares that template, and an assignment is an operation like any other. The tree of an expression is made of nodes, in
 # a table of the walk, and its root is one of the roots of the list. The step \ of a path is a sign of the priority of a suffix, and a
-# free square after a value indexes it. Where a sign has no template for the arguments it stands between, the grouping refuses (E7);
-# a depth modifier with no operation after it is refused (E9).
+# free square after a value indexes it. A question mark and the colon that closes it make a conditional, as a colon closes the nearest
+# question mark that still waits for it in the same list; a colon that closes none separates the parts of a slice, in a square. Where a
+# sign has no template for the arguments it stands between, the grouping refuses (E7), where a question mark has no colon (E1), no
+# condition (E2), no first arm (E3) or no second arm (E4), or a colon no question mark (E5), where a slice has a third separator (E6),
+# and a depth modifier with no operation after it is refused (E9).
 Expression:
     # how a node of the tree of an expression is formed
     forms:
@@ -16,6 +19,8 @@ Expression:
         int: prefix 3
         int: suffix 4
         int: subscript 5
+        int: conditional 6
+        int: separator 7
     ---
     binding_to_ref_walk:
         @BindingWalk: binding
@@ -36,9 +41,19 @@ Expression:
                 return: 0
             walk\word\priority := 100
             walk\word\threshold := 130
+            @KernelArena: arena binding\arena
+            walk\question := Names\arena_bytes_count\intern(arena "?" 1U)
+            walk\colon := Names\arena_bytes_count\intern(arena ":" 1U)
+            walk\twice := Names\arena_bytes_count\intern(arena "::" 2U)
+            if: walk\question = 0 || walk\colon = 0 || walk\twice = 0
+                Expression\walk_to_int\release(walk)
+                return: 0
             int: refused 0
             # the assignments and the alias, which bind to the right below all the rest
             refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\shapes\bilateral 10 1 0)
+            # the conditional binds to the right above the assignments, and its colon is a sign that takes no argument of its own
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "?" Operand\shapes\bilateral 15 1 0)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk ":" 0 15 0 0)
             refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "||" Operand\shapes\bilateral 20 0 0)
             refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "&&" Operand\shapes\bilateral 30 0 0)
             refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "|" Operand\shapes\bilateral 40 0 0)
@@ -220,6 +235,8 @@ Expression:
             @ExpressionStep: step walk\steps + walk\step_count
             step\number := Expression\walk_slot_form_to_size_t\made(walk slot form)
             step\strength := strength
+            step\open := 0
+            step\base := 0U
             walk\step_count := walk\step_count + 1U
             return: 0
     ---
@@ -252,6 +269,9 @@ Expression:
             while: walk\step_count != 0U
                 @ExpressionStep: top walk\steps + (walk\step_count - 1U)
                 int: pop 0
+                # a question mark that waits for its colon is reduced by that colon alone
+                if: top\open != 0
+                    break
                 if: top\strength > priority
                     pop := 1
                 if: top\strength = priority && rightward = 0 && walk\nodes[top\number - 1U]\form = Expression\forms\infix
@@ -271,6 +291,15 @@ Expression:
             walk\step_count := walk\step_count - 1U
             @ExpressionStep: step walk\steps + walk\step_count
             @ExpressionNode: made walk\nodes + (step\number - 1U)
+            # a question mark that no colon closed
+            if: step\open != 0
+                return: Expression\walk_rule_slot_to_int\refused(walk "E1" made\slot)
+            # a conditional takes its second arm from above the operands that stood before it and its first arm
+            if: made\form = Expression\forms\conditional
+                if: walk\operand_count <= step\base
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E4" made\slot)
+                walk\operand_count := walk\operand_count - 1U
+                made\second := walk\operands[walk\operand_count]
             size_t: needed 1U
             if: made\form = Expression\forms\infix
                 needed := 2U
@@ -302,7 +331,8 @@ Expression:
         return: int
         # groups the expressions of every list the walk of Binding read, in the order they were opened; where one is refused the
         # refusal names the rule and the slot of the field. The tables are sized by what was read: no list holds more fields than the
-        # widest, and no field makes more than one node. 0 where all are grouped, 1 where one is refused, -1 where memory is short
+        # widest, and no field makes more than two nodes (a :: is two separators). 0 where all are grouped, 1 where one is refused, -1
+        # where memory is short
         group:
             walk\refusal := refusal
             @BindingWalk: binding walk\binding
@@ -313,8 +343,8 @@ Expression:
                 if: binding\lists[i]\count > widest
                     widest := binding\lists[i]\count
                 i := i + 1U
-            walk\nodes := (cast: (@ExpressionNode) Memory\count_size\allocate(binding\field_count + 1U sizeof(ExpressionNode)))
-            walk\roots := (cast: (@size_t) Memory\count_size\allocate(binding\field_count + 1U sizeof(size_t)))
+            walk\nodes := (cast: (@ExpressionNode) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionNode)))
+            walk\roots := (cast: (@size_t) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(size_t)))
             walk\lists := (cast: (@ExpressionRoots) Memory\count_size\allocate(count + 1U sizeof(ExpressionRoots)))
             walk\operands := (cast: (@size_t) Memory\count_size\allocate(widest + 1U sizeof(size_t)))
             walk\steps := (cast: (@ExpressionStep) Memory\count_size\allocate(widest + 1U sizeof(ExpressionStep)))
@@ -345,6 +375,7 @@ Expression:
             walk\have := 0
             walk\held := Operand\class\absent
             walk\depth := 0
+            walk\separators := 0U
             @ExpressionRoots: roots walk\lists + index
             roots\first := walk\root_count
             walk\here := 0U
@@ -372,7 +403,18 @@ Expression:
         # what stands before it and what comes after it (Operand); a bilateral one reduces what binds tighter and waits for its right
         # argument, a prefix one begins an expression, which a value before it ends, and a suffix one takes the operand before it
         operation:
+            @KernelArena: arena walk\binding\arena
             @@: slot walk\fields[walk\here]\slot
+            @lmx: word Names\arena_slot\lookup(arena slot)
+            if: word = walk\question
+                return: question()
+            if: word = walk\colon
+                return: colon()
+            # in a square a :: is two colons, the first of which may close a question mark
+            if: word = walk\twice && walk\row\squared != 0
+                if: colon() != 0
+                    return: 1
+                return: colon()
             @ExpressionSign: sign Expression\walk_slot_to_ref_sign\of(walk slot)
             int: shapes Expression\walk_slot_to_int\shapes(walk slot)
             int: left walk\held
@@ -402,6 +444,56 @@ Expression:
                 return: 1
             walk\have := 1
             walk\held := Operand\class\value
+            return: 0
+        # a question mark: the condition is the value before it, and what binds tighter than a conditional is reduced into it. It waits
+        # open for its colon, which alone reduces it; no condition is E2
+        question:
+            @@: slot walk\fields[walk\here]\slot
+            if: walk\have = 0 || walk\held != Operand\class\value
+                return: Expression\walk_rule_slot_to_int\refused(walk "E2" slot)
+            if: Expression\walk_priority_rightward_to_int\reduced(walk 15 1) != 0
+                return: 1
+            Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\conditional 15)
+            @ExpressionStep: step walk\steps + (walk\step_count - 1U)
+            step\open := 1
+            step\base := walk\operand_count
+            walk\have := 0
+            return: 0
+        # a colon: it closes the nearest question mark that still waits for it, and what stands above that one is reduced into its
+        # first arm, which is an expression that is not empty (E3); with none waiting, in a square it separates the parts of a slice
+        # and anywhere else it is refused (E5)
+        colon:
+            @@: slot walk\fields[walk\here]\slot
+            size_t: at walk\step_count
+            while: at != 0U && walk\steps[at - 1U]\open = 0
+                at := at - 1U
+            if: at = 0U
+                if: walk\row\squared = 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E5" slot)
+                return: separated()
+            while: walk\step_count > at
+                if: Expression\walk_to_int\reduce(walk) != 0
+                    return: 1
+            @ExpressionStep: step walk\steps + (at - 1U)
+            @ExpressionNode: made walk\nodes + (step\number - 1U)
+            if: walk\operand_count <= step\base
+                return: Expression\walk_rule_slot_to_int\refused(walk "E3" made\slot)
+            walk\operand_count := walk\operand_count - 1U
+            made\right := walk\operands[walk\operand_count]
+            step\open := 0
+            walk\have := 0
+            return: 0
+        # a colon of a square that closes no question mark: the part before it ends, and the colon is a root of its own between the
+        # parts; a third separator is E6
+        separated:
+            @@: slot walk\fields[walk\here]\slot
+            if: finish() != 0
+                return: 1
+            walk\separators := walk\separators + 1U
+            if: walk\separators > 2U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E6" slot)
+            walk\roots[walk\root_count] := Expression\walk_slot_form_to_size_t\made(walk slot Expression\forms\separator)
+            walk\root_count := walk\root_count + 1U
             return: 0
         # an operand, the field being read, which no operation takes: where an operand stands before it, a second expression begins,
         # but for a free square after a value, which indexes it. What stands before the next field is what the operand leaves, which for
@@ -492,9 +584,12 @@ Expression:
         # the left argument of a node, or the argument of a prefix and of a suffix, as a node; 0 where it has none
         left:
             return: walk\nodes[number - 1U]\left
-        # the right argument of a node
+        # the right argument of a node, the first arm of a conditional
         right:
             return: walk\nodes[number - 1U]\right
+        # the second arm of a conditional
+        second:
+            return: walk\nodes[number - 1U]\second
     ---
     walk_node_to_ref:
         @ExpressionWalk: walk

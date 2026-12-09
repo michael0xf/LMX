@@ -789,17 +789,22 @@ layout:
         int: rightward
         int: threshold
     # a node of the tree of an expression: the slot of the field it comes from, how it is formed (Expression forms), the nodes it holds
-    # as numbers (1 and up, 0 for none; the argument of a prefix or of a suffix is left), and the slot of the depth modifier it takes
+    # as numbers (1 and up, 0 for none; the argument of a prefix or of a suffix is left, the condition of a conditional is left, its
+    # first branch right and its second branch second), and the slot of the depth modifier it takes
     ExpressionNode:
         @@: slot
         int: form
         size_t: left
         size_t: right
+        size_t: second
         @@: depth
-    # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions
+    # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions;
+    # a question mark waits open for its colon, which no operation reduces, and holds the number of the operands that stood before it
     ExpressionStep:
         size_t: number
         int: strength
+        int: open
+        size_t: base
     # the roots of the expressions of a list: where its numbers begin in the table of roots, and how many they are
     ExpressionRoots:
         size_t: first
@@ -813,6 +818,9 @@ layout:
         @ExpressionSign: signs
         size_t: sign_count
         @ExpressionSign: word
+        @lmx: question
+        @lmx: colon
+        @lmx: twice
         @ExpressionNode: nodes
         size_t: node_count
         @size_t: roots
@@ -828,5 +836,6 @@ layout:
         int: have
         int: held
         @@: depth
+        size_t: separators
 end: layout
 sys\c\layout:

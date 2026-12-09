@@ -1287,12 +1287,10 @@ ParserRandomCheck:
                 if: kind = 17U
                     size_t: sign_at text_used
                     sign_atom\run()
-                    # 2.3: a comma segment that holds a sign at its own level is an anonymous Structure; in a body with commas the sign
-                    # is a segment of one field, and no field is glued to it
+                    # 2.3: a comma part of one field stays that field; in a body with commas the sign is a segment of one field,
+                    # an atom, and no field is glued to it
                     if: st_nocomma[top] = 0U
                         dump_indent\add(depth)
-                        dump_str\add("structure fields=1\n")
-                        dump_indent\add(depth + 1U)
                         dump_str\add("atom \"")
                         dump_slice\add(sign_at, text_used - sign_at)
                         dump_str\add("\"\n")

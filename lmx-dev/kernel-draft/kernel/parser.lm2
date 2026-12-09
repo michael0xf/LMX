@@ -841,8 +841,6 @@ Parser:
                     out_of_memory()
                     return: Parser\step\stopped
                 return: Parser\step\advanced
-            context\part_start := inner\part_start
-            context\commas := inner\commas
             context\at := context\end
             if: Fields\document_to_int\resume(document) = 1
                 Parser\document_line_start_line_end\blank_after_open_pair(document outer\line_start outer\line_end)

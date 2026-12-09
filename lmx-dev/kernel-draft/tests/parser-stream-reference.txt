@@ -710,6 +710,103 @@ structure fields=1
       atom "+"
       atom "1"
     atom "b"
+== comma_expressions 53 543 0
+f(a, -b)
+f(a + 1, b)
+f(a b - c, d)
+f(a b, c)
+f(a -b)
+structure fields=5
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      atom "-"
+      atom "b"
+  frame head="f" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom "+"
+      atom "1"
+    atom "b"
+  frame head="f" body=structure fields=3
+    atom "a"
+    structure fields=3
+      atom "b"
+      atom "-"
+      atom "c"
+    atom "d"
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "-"
+    atom "b"
+== comma_between 15 154 0
+f(a, b + c, d)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    structure fields=3
+      atom "b"
+      atom "+"
+      atom "c"
+    atom "d"
+== comma_body 55 351 0
+f:
+    int: n 1
+    x := y,
+    \\p := m
+    return: 0
+structure fields=1
+  frame head="f" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "1"
+    structure fields=3
+      atom "x"
+      atom ":="
+      atom "y"
+    structure fields=4
+      atom "\"
+      atom "p"
+      atom ":="
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "0"
+== comma_segments 21 257 0
+f(a - b, c d; e - f)
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=3
+      structure fields=3
+        atom "a"
+        atom "-"
+        atom "b"
+      atom "c"
+      atom "d"
+    structure fields=3
+      atom "e"
+      atom "-"
+      atom "f"
+== comma_skipped 10 153 0
+f(a,, -b)
+structure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    PositionalSkip atom ""
+    structure fields=2
+      atom "-"
+      atom "b"
+== comma_trailing 10 128 0
+f(a - b,)
+structure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=3
+      atom "a"
+      atom "-"
+      atom "b"
 == group_nested 24 146 0
 f(g(a
         b)

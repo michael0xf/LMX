@@ -161,9 +161,6 @@ layout:
         # a [...] of a run glued after a word, which belongs to it, and a part of a run that is a prefix of the next one
         int: suffix
         int: prefixing
-        # the field where the part after the last separator starts, and whether commas part the list since its last ;
-        size_t: part_start
-        int: commas
         # the Structure a % precedes, which takes the % into its name
         int: disabled
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner
@@ -292,14 +289,12 @@ layout:
         size_t: start_column
         # what it reads (Parser\form): the source, a bracket group or a Mix document
         int: form
-        # of a bracket group: the kind of its fields, the prefix of the line of its bracket, whether a line has given
-        # the column of its level 0, and the comma parts its lines share
+        # of a bracket group: the kind of its fields, the prefix of the line of its bracket, and whether a line has given
+        # the column of its level 0
         int: item_kind
         size_t: group_indent
         size_t: group_dots
         int: based
-        size_t: part_start
-        int: commas
         # the form an item or a line leaves to be read in a stream of its own
         @P0Context: nested
         # the layout line being read, and its marks still to read before its event

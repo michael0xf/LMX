@@ -147,6 +147,44 @@ GRAMMAR = {
     "group_comma": ("f(a + 1,\n    b)\n",
                     'structure fields=1\n  frame head="f" body=structure fields=2\n    structure fields=3\n'
                     '      atom "a"\n      atom "+"\n      atom "1"\n    atom "b"\n'),
+    # a comma separates expressions (grammar 2.3): the one before it and the one after it become a Structure where they hold
+    # several fields, and a value right after a value begins the next expression, so a comma gathers nothing earlier
+    "comma_expressions": ("f(a, -b)\nf(a + 1, b)\nf(a b - c, d)\nf(a b, c)\nf(a -b)\n",
+                          'structure fields=5\n'
+                          '  frame head="f" body=structure fields=2\n    atom "a"\n    structure fields=2\n'
+                          '      atom "-"\n      atom "b"\n'
+                          '  frame head="f" body=structure fields=2\n    structure fields=3\n      atom "a"\n'
+                          '      atom "+"\n      atom "1"\n    atom "b"\n'
+                          '  frame head="f" body=structure fields=3\n    atom "a"\n    structure fields=3\n'
+                          '      atom "b"\n      atom "-"\n      atom "c"\n    atom "d"\n'
+                          '  frame head="f" body=structure fields=3\n    atom "a"\n    atom "b"\n    atom "c"\n'
+                          '  frame head="f" body=structure fields=3\n    atom "a"\n    atom "-"\n    atom "b"\n'),
+    # an expression between two commas is one Structure, once
+    "comma_between": ("f(a, b + c, d)\n",
+                      'structure fields=1\n  frame head="f" body=structure fields=3\n    atom "a"\n'
+                      '    structure fields=3\n      atom "b"\n      atom "+"\n      atom "c"\n    atom "d"\n'),
+    # in a vertical body the comma groups the expression before it and the one after it, never the declarations and the
+    # lines around them (grammar 2.3)
+    "comma_body": ("f:\n    int: n 1\n    x := y,\n    \\p := m\n    return: 0\n",
+                   'structure fields=1\n  frame head="f" body=structure fields=4\n'
+                   '    frame head="int" body=structure fields=2\n      atom "n"\n      atom "1"\n'
+                   '    structure fields=3\n      atom "x"\n      atom ":="\n      atom "y"\n'
+                   '    structure fields=4\n      atom "\\"\n      atom "p"\n      atom ":="\n      atom "m"\n'
+                   '    frame head="return" body=structure fields=1\n      atom "0"\n'),
+    # a ; parts the segments, and the comma parts of a segment end with it
+    "comma_segments": ("f(a - b, c d; e - f)\n",
+                       'structure fields=1\n  frame head="f" body=structure fields=2\n    structure fields=3\n'
+                       '      structure fields=3\n        atom "a"\n        atom "-"\n        atom "b"\n'
+                       '      atom "c"\n      atom "d"\n    structure fields=3\n      atom "e"\n      atom "-"\n'
+                       '      atom "f"\n'),
+    # a missing position stands between two commas; the expression after it begins after a comma
+    "comma_skipped": ("f(a,, -b)\n",
+                      'structure fields=1\n  frame head="f" body=structure fields=3\n    atom "a"\n'
+                      '    PositionalSkip atom ""\n    structure fields=2\n      atom "-"\n      atom "b"\n'),
+    # one trailing separator is allowed and holds no position
+    "comma_trailing": ("f(a - b,)\n",
+                       'structure fields=1\n  frame head="f" body=structure fields=1\n    structure fields=3\n'
+                       '      atom "a"\n      atom "-"\n      atom "b"\n'),
     "group_nested": ("f(g(a\n        b)\n    c)\n",
                      'structure fields=1\n  frame head="f" body=structure fields=2\n'
                      '    frame head="g" body=structure fields=2\n      atom "a"\n      atom "b"\n    atom "c"\n'),

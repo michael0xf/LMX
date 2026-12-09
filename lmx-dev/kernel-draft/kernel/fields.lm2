@@ -36,6 +36,8 @@ Fields:
         int: blank 32
         # a comment, a Mix mark or a block disabled by #, which no reading of the fields counts
         int: inactive 64
+        # a comma stands after the field (a separated field may be followed by a ; that closes a short form instead)
+        int: comma 128
     document_body_level_text_count_line_column_to_int:
         @P0Document: document
         @P0Body: body
@@ -66,10 +68,7 @@ Fields:
             if: item = 0
                 return: Parser\document_to_int\out_of_memory(document)
             item\body := body
-            item\part_start := body\count
             if: grouped != 0
-                item\part_start := stream\part_start
-                item\commas := stream\commas
                 # a field is expected after a separator, a skipped position or a Frame its ; closed
                 item\expect_field := 1
                 @P0Field: last Fields\document_body_to_ref_P0Field\last_active(document body)
@@ -267,9 +266,10 @@ Fields:
                 return: past < context\end && text[past] = '['
             # a [...] the field reader reads as one, not a bare prefix of a head
             return: text[i] = '[' && Scan\document_slice_end_index_implicit_to_int\explicit_frame(document, context\slice, context\end, i, 1) = 0
-        # A separator (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"). The graph never holds the comma: a part between commas that holds a sign becomes a
-        # group (PORT, the comma rule), and one without stays as its fields. A ; also closes a short form or a
-        # headless group, and parts the segments of a body.
+        # A separator (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"). The graph never holds the comma:
+        # the field before it is marked, and the body groups the expressions that adjoin a comma as it closes
+        # (Fields\document_body_to_int\commaed). A ; also closes a short form or a headless group, and parts the segments of a
+        # body.
         separator:
             size_t: at context\at
             char: sign context\slice\text[at]
@@ -277,9 +277,8 @@ Fields:
             @P0Field: last Fields\document_body_to_ref_P0Field\last_active(document context\body)
             if: last != 0
                 last\flags := last\flags | Fields\flag\separated
-            if: (sign = ',' || context\commas != 0) && comma_part() != 0
-                return: 1
-            context\commas := sign = ','
+                if: sign = ','
+                    last\flags := last\flags | Fields\flag\comma
             if: sign = ';' && (context\kind = Fields\kind\list || context\kind = Fields\kind\colon)
                 context\closed := 1
                 return: ended()
@@ -294,11 +293,7 @@ Fields:
                     closing\flags := closing\flags | Fields\flag\semicolon
                 ---
             context\expect_field := empties
-            context\part_start := context\body\count
             return: 0
-        # the part since the last separator, grouped where it holds a sign
-        comma_part:
-            return: Fields\document_body_from_to_int\part(document context\body context\part_start)
         # a comment runs to the end of its line
         comment:
             @P0Stream: stream document\stream
@@ -503,15 +498,8 @@ Fields:
             int: shares context\kind = Fields\kind\colon || context\kind = Fields\kind\list
             if: shares = 0 && context\returned = 0 && context\at < context\end && context\slice\text[context\at] = ')'
                 return: fault\refused(context\at, 33, "unmatched closing parenthesis")
-            # the comma parts of a group that goes on over lines end where the group does
-            int: goes_on stream\context_count = 1U && stream\form = Parser\form\group && stream\item_level = 0U
-            if: goes_on = 0 && context\commas != 0 && comma_part() != 0
-                return: 1
             stream\context_count := stream\context_count - 1U
             if: stream\context_count = 0U
-                if: goes_on != 0
-                    stream\part_start := context\part_start
-                    stream\commas := context\commas
                 return: 0
             @P0Context: below stream\contexts[stream\context_count - 1U]
             return: Fields\document_child_below_to_int\hand(document context below)
@@ -751,19 +739,9 @@ Fields:
                 made\flags := Fields\flag\inactive
             if: child\closed != 0
                 made\flags := made\flags | Fields\flag\closed | Fields\flag\semicolon
-                if: parts_end() != 0
-                    return: 1
-                ---
             below\expect_field := child\closed != 0 && below\kind != Fields\kind\item
             if: child\closed != 0 && below\kind = Fields\kind\item
                 below\headless := 1
-            return: 0
-        # the ; that closed a short form also ends the comma parts of the one below
-        parts_end:
-            if: below\commas != 0 && Fields\document_context_to_int\comma_part(document below) != 0
-                return: 1
-            below\commas := 0
-            below\part_start := below\body\count
             return: 0
         # whether only Frames stand between the child and the item, the bottom context
         lineage:
@@ -785,9 +763,6 @@ Fields:
             if: child\closed != 0
                 @P0Field: group below\body\fields + (below\body\count - 1U)
                 group\flags := Fields\flag\semicolon
-                if: parts_end() != 0
-                    return: 1
-                ---
             below\expect_field := 0
             below\headless := below\kind = Fields\kind\item && child\closed != 0
             below\at := child\at
@@ -936,6 +911,36 @@ Fields:
             @P0Field: part body\fields + i
             part\name := Parser\document_head_to_ref_lmx\disabled(document part\name)
             return: part\name = 0
+        # The expressions a comma separates, grouped where they hold several fields (html/LMX_grammar.en.md, "2.3 Fields,
+        # segments and missing positions"). The body is read in parts between its separators: of a part that ends at a
+        # comma its last expression is grouped, of one that begins after a comma its first. A value right after a value
+        # begins the next expression, so a comma never gathers earlier expressions or declarations into its Structure.
+        # The fields are written once into a body of their own, which then stands for the body. 0 done, 1 where memory is
+        # short.
+        commaed:
+            int: commas 0
+            size_t: i 0U
+            while: i < body\count && commas = 0
+                if: Fields\field_to_int\comma(body\fields + i) != 0
+                    commas := 1
+                i := i + 1U
+            if: commas = 0
+                return: 0
+            @P0Body: into Parser\document_to_ref_P0Body\body(document)
+            if: into = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            size_t: first 0U
+            while: first < body\count
+                size_t: last first
+                while: last + 1U < body\count && Fields\field_to_int\boundary(body\fields + last) = 0
+                    last := last + 1U
+                if: Fields\document_body_first_last_to_int\written(document body first last into) != 0
+                    return: 1
+                first := last + 1U
+            body\fields := into\fields
+            body\count := into\count
+            body\capacity := into\capacity
+            return: 0
     ---
     document_body_head_owner_slot_to_int:
         @P0Document: document
@@ -1005,6 +1010,8 @@ Fields:
         # segments and missing positions"); a blank line bounds the segments. The body itself where no ; parts any two of
         # its fields.
         segmented:
+            if: Fields\document_body_to_int\commaed(document body) != 0
+                return: 0
             int: parted 0
             size_t: i 0U
             while: i < body\count
@@ -1029,52 +1036,130 @@ Fields:
                 first := stop
             return: made
     ---
-    document_body_from_to_int:
+    document_body_first_last_to_int:
         @P0Document: document
         @P0Body: body
-        size_t: from
+        size_t: first
+        size_t: last
+        @P0Body: into
         return: int
-        # the fields of body from there, where they hold a sign, as if written in parentheses; the comments and marks
-        # before the first and after the last stay outside it
-        part:
-            size_t: first from
-            size_t: past body\count
-            while: first < past && (body\fields[first]\flags & Fields\flag\inactive) != 0
-                first := first + 1U
-            while: past > first && (body\fields[past - 1U]\flags & Fields\flag\inactive) != 0
-                past := past - 1U
+        # the part [first, last] of body, between its separators, written into `into`: 0, or 1 where memory is short
+        written:
+            int: after first > 0U && Fields\field_to_int\comma(body\fields + (first - 1U)) != 0
+            int: before Fields\field_to_int\comma(body\fields + last) != 0
+            # the fields that count: the comments and marks between them belong to no expression
+            size_t: from first
+            while: from <= last && (body\fields[from]\flags & Fields\flag\inactive) != 0
+                from := from + 1U
+            size_t: to last
+            while: to > from && (body\fields[to]\flags & Fields\flag\inactive) != 0
+                to := to - 1U
+            # where the first expression ends and the last begins: between two values that stand side by side. A depth
+            # modifier .(E) is the field of the operation or call after it, no value of its own: it begins the expression it
+            # stands in
+            size_t: stop to
+            size_t: begin from
+            int: found 0
+            size_t: at Fields\document_body_index_to_size_t\counting(document body from)
+            while: from <= last && at <= to
+                size_t: next Fields\document_body_index_to_size_t\counting(document body at + 1U)
+                if: next > to
+                    break
+                if: Fields\document_field_to_int\sign(document, body\fields + at) = 0 && Fields\document_field_to_int\sign(document, body\fields + next) = 0
+                    if: found = 0
+                        stop := at
+                    found := 1
+                    begin := Fields\document_body_index_to_size_t\active(document body at + 1U)
+                at := next
+            # the two ranges to group, as many as the commas ask: one expression between two commas is grouped once
+            size_t: beyond last + 1U
+            size_t: a beyond
+            size_t: b beyond
+            size_t: c beyond
+            size_t: d beyond
+            if: from <= last && after != 0
+                a := from
+                b := stop
+            if: from <= last && before != 0 && (after = 0 || found != 0)
+                c := begin
+                d := to
             size_t: i first
-            while: i < past && Fields\document_field_to_int\sign(document, body\fields + i) = 0
-                i := i + 1U
-            if: i >= past
-                return: 0
-            @P0Body: group Parser\document_to_ref_P0Body\body(document)
-            @P0Body: after Parser\document_to_ref_P0Body\body(document)
-            if: group = 0 || after = 0
-                return: Parser\document_to_int\out_of_memory(document)
-            i := first
-            while: i < past
-                if: Fields\document_body_field_to_int\copied(document, group, body\fields + i) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                i := i + 1U
-            while: i < body\count
-                if: Fields\document_body_field_to_int\copied(document, after, body\fields + i) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                i := i + 1U
-            @P0Field: end group\fields + (group\count - 1U)
-            int: bounds end\flags & (Fields\flag\separated | Fields\flag\semicolon | Fields\flag\closed)
-            body\count := first
-            @lmx: made Parser\document_body_to_ref_lmx\made(document group)
-            if: made = 0 || Parser\document_body_value_name\field(document, body, (cast: (@byte) made), 0) != 0
-                return: Parser\document_to_int\out_of_memory(document)
-            @P0Field: whole body\fields + (body\count - 1U)
-            whole\flags := bounds
-            i := 0U
-            while: i < after\count
-                if: Fields\document_body_field_to_int\copied(document, body, after\fields + i) != 0
+            while: i <= last
+                if: i = a && Fields\document_body_from_to_size_t\counted(document body a b) >= 2U
+                    if: Fields\document_body_from_to_into_to_int\grouped(document body a b into) != 0
+                        return: 1
+                    i := b + 1U
+                    continue
+                if: i = c && Fields\document_body_from_to_size_t\counted(document body c d) >= 2U
+                    if: Fields\document_body_from_to_into_to_int\grouped(document body c d into) != 0
+                        return: 1
+                    i := d + 1U
+                    continue
+                if: Fields\document_body_field_to_int\copied(document, into, body\fields + i) != 0
                     return: Parser\document_to_int\out_of_memory(document)
                 i := i + 1U
             return: 0
+    ---
+    document_body_from_to_size_t:
+        @P0Document: document
+        @P0Body: body
+        size_t: from
+        size_t: to
+        return: size_t
+        # how many fields of body from, up to to, count in an expression: no comment, mark or depth modifier among them
+        counted:
+            size_t: found 0U
+            size_t: i from
+            while: i <= to
+                if: (body\fields[i]\flags & Fields\flag\inactive) = 0 && Fields\document_field_to_int\depth(document, body\fields + i) = 0
+                    found := found + 1U
+                i := i + 1U
+            return: found
+    ---
+    document_body_from_to_into_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: from
+        size_t: to
+        @P0Body: into
+        return: int
+        # the fields [from, to] of body as one field of into, as if written in parentheses; it keeps the separators that
+        # ended its last field
+        grouped:
+            @P0Body: group Parser\document_to_ref_P0Body\body(document)
+            if: group = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            size_t: i from
+            while: i <= to
+                if: Fields\document_body_field_to_int\copied(document, group, body\fields + i) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            int: bounds body\fields[to]\flags & (Fields\flag\separated | Fields\flag\semicolon | Fields\flag\closed | Fields\flag\comma)
+            @lmx: made Parser\document_body_to_ref_lmx\made(document group)
+            if: made = 0 || Parser\document_body_value_name\field(document, into, (cast: (@byte) made), 0) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Field: whole into\fields + (into\count - 1U)
+            whole\flags := bounds
+            return: 0
+    ---
+    document_body_index_to_size_t:
+        @P0Document: document
+        @P0Body: body
+        size_t: index
+        return: size_t
+        # the first field of body from index on that is no comment or mark; the count where there is none
+        active:
+            size_t: i index
+            while: i < body\count && (body\fields[i]\flags & Fields\flag\inactive) != 0
+                i := i + 1U
+            return: i
+        # the first field of body from index on that counts in an expression, no comment, mark or depth modifier; the count
+        # where there is none
+        counting:
+            size_t: i index
+            while: i < body\count && ((body\fields[i]\flags & Fields\flag\inactive) != 0 || Fields\document_field_to_int\depth(document, body\fields + i) != 0)
+                i := i + 1U
+            return: i
     ---
     document_field_to_int:
         @P0Document: document
@@ -1102,6 +1187,15 @@ Fields:
             while: ats < length(spelled) && bytes[ats] = '@'
                 ats := ats + 1U
             return: ats < length(spelled) && (Scan\character\is_word_start_byte(bytes[0]) != 0 || bytes[0] = '`')
+        # the depth modifier .(E): a Frame headed by the one byte .
+        depth:
+            @KernelArena: arena document\arena
+            @lmx: head field\name
+            if: head = 0 || (field\flags & Fields\flag\inactive) != 0 || Records\value\type_of(field\value) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena) || length(head) != 1U
+                return: 0
+            return: \(cast: (@char) head\storage) = '.'
         # an atom of a sign; a Frame is none, whatever heads it, the depth field .(E) too
         sign:
             @KernelArena: arena document\arena
@@ -1120,6 +1214,14 @@ Fields:
         # a skipped position and a Frame its own ; closed stand as they are
         standalone:
             return: (field\flags & Fields\flag\skipped) != 0 || (field\flags & Fields\flag\closed) != 0
+        # a field that ends a part of its body: before a separator, the position a skipped field holds, a Frame its own ; closed
+        boundary:
+            return: (field\flags & (Fields\flag\separated | Fields\flag\skipped | Fields\flag\closed)) != 0
+        # a comma stands after the field; a skipped position stands between two separators, and a comma follows it unless a ; does
+        comma:
+            if: (field\flags & Fields\flag\comma) != 0
+                return: 1
+            return: (field\flags & Fields\flag\skipped) != 0 && (field\flags & Fields\flag\semicolon) = 0
         # a ; that parts segments
         parting:
             return: (field\flags & Fields\flag\separated) != 0 && (field\flags & Fields\flag\semicolon) != 0 && standalone() = 0

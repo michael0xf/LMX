@@ -141,7 +141,7 @@ Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser 
 | 2.3.14 | 2.3 | Separators inside a nested region belong to that region. | 6 | nested groups | covered |
 | 2.3.15 | 2.3 | One trailing separator is allowed, including at file root. | 12 | 12 (which 3 and 13: one trailing separator in bounded bodies and at the root) | covered |
 | 2.3.16 | 2.3 | Repeated separators a,,c and a;;c preserve a skipped position. | 6 | ,, (family 6); ;; (segmented) | covered |
-| 2.3.17 | 2.3 | Repeated separators a,;c and a;,c preserve a skipped position. | 6 | 6 (segmented: ;; , ;, ;) | covered |
+| 2.3.17 | 2.3 | Repeated separators a,;c and a;,c preserve a skipped position. | 6 | 6 (segmented: ;; and ;, with a skipped position; a comma before ; is flat) | covered |
 | 2.3.18 | 2.3 | A leading separator can skip the first position. | 6 | 6 (leading comma skips the first position) | covered |
 | 2.3.19 | 2.3 | Positions are retained: a later field does not move into the skipped position. | 6 | PositionalSkip | covered |
 | 2.4.1 | 2.4 | A level is depth in the tree, specified by leading dots or indentation. | 1 | dotted and indented | covered |

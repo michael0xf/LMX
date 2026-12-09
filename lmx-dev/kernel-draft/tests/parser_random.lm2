@@ -1055,9 +1055,9 @@ ParserRandomCheck:
                 size_t: sign_ok 0U
                 if: st_nocomma[top] = 1U
                     sign_ok := 1U
-                if: st_nocomma[top] = 0U && current_family != 6U && st_first[top] = 1U
+                if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_first[top] = 1U
                     sign_ok := 1U
-                if: st_nocomma[top] = 0U && current_family != 6U && st_left[top] >= 2U
+                if: st_nocomma[top] = 0U && current_family != 6U && st_short[top] = 0U && st_left[top] >= 2U
                     sign_ok := 1U
                 if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && sign_ok = 1U && pick\value(14U) = 0U
                     kind := 17U
@@ -1977,12 +1977,58 @@ ParserRandomCheck:
                 dump_put\add(one, 1U)
                 Memory\address\free(one)
         ---
+        flat_skip:
+            size_t: depth
+            run:
+                family_mark\add(6U)
+                size_t: n0 1U + pick\value(3U)
+                size_t: n1 1U + pick\value(3U)
+                text_str\add("(")
+                dump_indent\add(depth)
+                dump_str\add("structure fields=")
+                dump_num\add(n0 + 1U + n1)
+                dump_str\add("\n")
+                size_t: a 0U
+                while: a < n0
+                    if: a > 0U
+                        text_str\add(" ")
+                    size_t: start text_used
+                    word\run(0U)
+                    size_t: width text_used - start
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    a := a + 1U
+                text_str\add(",;")
+                dump_indent\add(depth + 1U)
+                dump_str\add("PositionalSkip atom \"\"\n")
+                size_t: b 0U
+                while: b < n1
+                    if: b > 0U
+                        text_str\add(" ")
+                    size_t: start_b text_used
+                    word\run(0U)
+                    size_t: width_b text_used - start_b
+                    dump_indent\add(depth + 1U)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start_b, width_b)
+                    dump_str\add("\"\n")
+                    b := b + 1U
+                text_str\add(")")
+        ---
         segmented:
             size_t: depth
             run:
                 family_mark\add(6U)
                 # 2.3: in a bounded body with no open short form, a semicolon divides the contents into segments, each an
                 # anonymous Structure; repeated semicolons keep a skipped position, written PositionalSkip between the segments
+                # 2.3 (P0, as Sonnet reads it): a comma followed by a semicolon keeps the skipped position, and the semicolon after that
+                # position divides nothing: the two groups are fields of the body, flat, with the PositionalSkip between them
+                size_t: comma_first pick\value(3U)
+                if: comma_first = 0U
+                    flat_skip\run(depth)
+                    return
                 size_t: real 2U + pick\value(2U)
                 size_t: skip_at pick\value(3U)
                 size_t: segs real
@@ -2014,13 +2060,11 @@ ParserRandomCheck:
                         a := a + 1U
                     if: s + 1U < real
                         if: skip_at = 0U && s = 0U
-                            # 2.3: repeated separators keep a skipped position: ;; and the mixed forms ,; and ;,
-                            size_t: skip_sep pick\value(3U)
+                            # 2.3: repeated separators keep a skipped position: ;; and ;, (a comma before a semicolon is flat, flat_skip above)
+                            size_t: skip_sep pick\value(2U)
                             if: skip_sep = 0U
                                 text_str\add(";;")
                             if: skip_sep = 1U
-                                text_str\add(",;")
-                            if: skip_sep = 2U
                                 text_str\add(";,")
                             dump_indent\add(depth + 1U)
                             dump_str\add("PositionalSkip atom \"\"\n")

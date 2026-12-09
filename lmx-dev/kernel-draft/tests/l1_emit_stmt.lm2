@@ -1,9 +1,9 @@
 include: "<stddef.h>"
 
-# Check of the statement printer (L1EmitStmt, kernel/l1_emit_stmt.lm2) on exact texts: an assignment with a path head or a
-# dereference head is written as the former printer wrote its C statement (lm1/build), a plain assignment keeps its value
-# printer's spelling, and a composite head is refused by the rule that waits for the parser's fix (P2-C-BODIES section 7m).
-# Each failed check returns its own code.
+# Check of the statement printer (L1EmitStmt, kernel/l1_emit_stmt.lm2) on exact texts: the lines of statements at the
+# indentation of a body (lm1/build spells them at the same indentation): assignments with a path or a dereference head,
+# return with and without a value, the blocks if and while, and the refusals of a composite head and of a nested block
+# (P2-C-BODIES section 7m). Each failed check returns its own code.
 L1EmitStmtCheck:
     return: int
     run:
@@ -29,7 +29,7 @@ L1EmitStmtCheck:
     arena_root:
         @KernelArena: arena
         return: int
-        # the printed statement of a source: its assignment is the last top cell, and the text must be the expected one
+        # the C lines of a source at indent 4: the text of its statements, which must be the expected one
         written:
             @char: source
             @char: expected
@@ -42,10 +42,10 @@ L1EmitStmtCheck:
                 size_t: count L1Graph\slots\count(unit)
                 if: count = 0U
                     return: 2
+                size_t: last count - 1U
                 @char: rule 0
                 @lmx: named_node 0
-                size_t: last count - 1U
-                @char: made L1EmitStmt\statement_text(arena := arena, unit := unit, first := 0U, assign := last, refused_rule := @rule, refused_node := @named_node)
+                @char: made L1EmitStmt\block_text(arena := arena, list := unit, first := 0U, last := last, indent := 4U, refused_rule := @rule, refused_node := @named_node)
                 if: made = 0
                     return: 3
                 size_t: size Memory\text\measure(expected)
@@ -53,7 +53,7 @@ L1EmitStmtCheck:
                     return: 4
                 return: 0
         ---
-        # the statement of a source that is refused with the rule that is expected
+        # the statements of a source that are refused with the rule that is expected
         refused:
             @char: source
             @char: rule_expected
@@ -66,10 +66,10 @@ L1EmitStmtCheck:
                 size_t: count L1Graph\slots\count(unit)
                 if: count = 0U
                     return: 2
+                size_t: last count - 1U
                 @char: rule 0
                 @lmx: named_node 0
-                size_t: last count - 1U
-                @char: made L1EmitStmt\statement_text(arena := arena, unit := unit, first := 0U, assign := last, refused_rule := @rule, refused_node := @named_node)
+                @char: made L1EmitStmt\block_text(arena := arena, list := unit, first := 0U, last := last, indent := 4U, refused_rule := @rule, refused_node := @named_node)
                 if: made != 0
                     return: 5
                 size_t: size Memory\text\measure(rule_expected)
@@ -78,22 +78,38 @@ L1EmitStmtCheck:
                 return: 0
         ---
         checks:
-            # the head of the former build: names joined by the path step, unspaced (own.lm1:75 and own.lm1.c:89)
-            if: written\expect("stack\\items: 0\n" "stack->items = 0;") != 0
+            # an assignment with a path head: the head is unspaced, the value keeps the spaces of section 7l.3
+            if: written\expect("stack\\items: 0\n" "    stack->items = 0;\n") != 0
                 return: 10
-            # own.lm1:164 and own.lm1.c:191: the head arena->allocations, the value keeps its call spelling
-            if: written\expect("arena\\allocations: lm_own_ptr_stack_new(0)\n" "arena->allocations = lm_own_ptr_stack_new(0);") != 0
+            if: written\expect("arena\\allocations: lm_own_ptr_stack_new(0)\n" "    arena->allocations = lm_own_ptr_stack_new(0);\n") != 0
                 return: 11
-            # own.lm1:126 and the value of the former build: the expression keeps the spaces of section 7l.3
-            if: written\expect("stack\\count: stack\\count + 1U\n" "stack->count = stack -> count + 1U;") != 0
+            if: written\expect("stack\\count: stack\\count + 1U\n" "    stack->count = stack -> count + 1U;\n") != 0
                 return: 12
             # a dereference head is written without parentheses (section 7l.4)
-            if: written\expect("\\p: 3\n" "*p = 3;") != 0
+            if: written\expect("\\p: 3\n" "    *p = 3;\n") != 0
                 return: 13
             # a plain assignment: the value is printed by L1EmitExpr
-            if: written\expect("x: y + 1\n" "x = y + 1;") != 0
+            if: written\expect("x: y + 1\n" "    x = y + 1;\n") != 0
                 return: 14
-            # a composite head waits for the parser's fix: refused with its rule, nothing written
-            if: refused\expect("items[index]: 0\n" L1EmitStmt\rule\composite_head()) != 0
+            # two statements of one body, each on its own line at the body's indentation (l1trans.lm1.c:89-90)
+            if: written\expect("stack\\items: 0\nstack\\count: 0U\n" "    stack->items = 0;\n    stack->count = 0U;\n") != 0
                 return: 15
+            # return with and without a value
+            if: written\expect("return\n" "    return;\n") != 0
+                return: 16
+            if: written\expect("return: 1\n" "    return 1;\n") != 0
+                return: 17
+            # a block with a bare return and with a value (l1trans.lm1.c:187-189 and 200-202)
+            if: written\expect("if: arena = 0\n    return: 1\n" "    if (arena == 0) {\n    return 1;\n    }\n") != 0
+                return: 18
+            if: written\expect("if: arena = 0\n    return\n" "    if (arena == 0) {\n    return;\n    }\n") != 0
+                return: 19
+            # the header and the flat body of a while block (buildCore.lm1.c:387-388); the body is printed as in an if block
+            if: written\expect("while: length > 0U\n    length: length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
+                return: 20
+            # refusals: a composite head, and a block inside a body
+            if: refused\expect("items[index]: 0\n" L1EmitStmt\rule\composite_head()) != 0
+                return: 21
+            if: refused\expect("if: a\n    if: b\n        return: 1\n" L1EmitStmt\rule\nested_block()) != 0
+                return: 22
             return: 0

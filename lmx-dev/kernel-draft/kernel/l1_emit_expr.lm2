@@ -31,6 +31,9 @@ L1EmitExpr:
     # 1 when the last token is the name sys, whose operations are refused here
     int: sys_name 0
     int: failed 0
+    # the number of cells of the stream that are written, counted from its first; 0 writes all of them (a condition
+    # written before the body cells of its frame uses this limit)
+    size_t: take 0U
     return: @char
     # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
     rule:
@@ -487,7 +490,7 @@ L1EmitExpr:
         while: count != 0U && failed = 0
             size_t: top count - 1U
             @L1ExprJob: job jobs + top
-            if: job\at >= L1Graph\slots\count(job\list)
+            if: job\at >= L1Graph\slots\count(job\list) || (top = 0U && take != 0U && job\at >= take)
                 close()
             else:
                 @@: cell L1Graph\slot_at\address(job\list job\at)
@@ -518,6 +521,7 @@ L1EmitExpr:
         jobs := 0
         count := 0U
         capacity := 0U
+        take := 0U
         if: failed != 0
             Memory\address\free(out)
             out := 0

@@ -1,14 +1,15 @@
-# The statement printer of phase P2 (stage 3, P2-C-BODIES section 7m). An assignment of the L1 text, `head: stream`, is
-# printed as the C statement `head = value;`. The head is the cells from the first to the assignment cell: names, with the
-# path step `\` between two names written unspaced as `->` (own.lm1.c:191: arena->allocations = ...), and a `\` before the
-# first name as the dereference `*p` without parentheses (section 7l.4). The value is printed by L1EmitExpr. A head whose
-# name is composite (a square glued to a word) is refused: the parser loses its body, a defect that waits for the receivers
-# rebase. Names are read from L1Graph; no header cell is read.
+# The statement printer of phase P2 (stage 3, P2-C-BODIES section 7m). A list of statements of the L1 text is printed as
+# C lines, each at the indentation of the enclosing body: an assignment `head: stream` as `head = value;`, the head joined
+# by the path step as `->` and a leading step as the dereference `*p`; `return` with or without a value; and the blocks
+# `if` and `while`, whose frame body holds the condition cells and then a vertical body of statements (the body is a
+# plain argument, printed flat at the block's indentation, as the former printer wrote it). A composite head, a block in a
+# body and a form not printed here are refused, with the rule that names the refusal. No header cell or G cell is read.
 L1EmitStmt:
     @KernelArena: arena
-    @lmx: unit
+    @lmx: list
     size_t: first 0U
-    size_t: assign 0U
+    size_t: last 0U
+    size_t: indent 0U
     @@char: refused_rule 0
     @@lmx: refused_node 0
     @char: out 0
@@ -22,10 +23,16 @@ L1EmitStmt:
             return: "a head with a composite name, a square glued to a word, is not printed yet: the parser loses its body"
         ---
         head_shape:
-            return: "a head is names joined by the path step, or a dereference before a name"
+            return: "a head is names joined by the path step, or a dereference before a name, and ends at an assignment"
         ---
         no_name:
-            return: "a cell of the head has no name"
+            return: "a cell of a statement has no name"
+        ---
+        nested_block:
+            return: "a block inside a body is not printed in this slice: a body holds assignments and returns"
+        ---
+        block_form:
+            return: "a block needs its condition cells and a vertical body"
         ---
         memory:
             return: "out of memory for a statement text"
@@ -89,65 +96,198 @@ L1EmitStmt:
         add:
             return: bytes\add(text Memory\text\measure(text))
     ---
-    # the C statement of the assignment cell at index assign, its head from index first: 0 when a form is refused or the
-    # memory is out
-    statement_text:
-        if: unit = 0 || assign < first
+    # the indentation of a line: indent spaces
+    spaces:
+        return: int
+        add:
+            size_t: k 0U
+            while: k < indent
+                bytes\add(" " 1U)
+                k := k + 1U
+            return: 0
+    ---
+    # the name is the word: equal length and equal bytes; the name is not a composite Structure here
+    name_is:
+        @lmx: name
+        @char: word
+        return: int
+        check:
+            if: name = 0
+                return: 0
+            size_t: size Memory\text\measure(word)
+            if: length(name) != size
+                return: 0
+            size_t: k 0U
+            while: k < size
+                if: (cast: (int) ((cast: (@byte) name\storage)[k])) != (cast: (int) ((cast: (@byte) word)[k]))
+                    return: 0
+                k := k + 1U
+            return: 1
+    ---
+    # the name is a composite Structure (a head with a square, or a path), not a canonical string
+    composite:
+        @lmx: name
+        return: int
+        check:
+            if: name = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            return: 0
+    ---
+    # one statement of the list from index at to end, written at the indentation; the index after it is returned
+    statement_at:
+        @lmx: source
+        size_t: at
+        size_t: end
+        return: size_t
+        run:
+            @@: cell L1Graph\slot_at\address(source at)
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0
+                refusal\refuse(rule\no_name(), 0)
+                return: end + 1U
+            if: composite\check(name) != 0
+                refusal\refuse(rule\composite_head(), name)
+                return: end + 1U
+            if: name_is\check(name "if") != 0 || name_is\check(name "while") != 0
+                refusal\refuse(rule\nested_block(), name)
+                return: end + 1U
+            spaces\add()
+            if: name_is\check(name "return") != 0
+                @lmx: returned \cell
+                if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
+                    word\add("return ")
+                    @char: value_text L1EmitExpr\expr_text(arena := arena, body := returned, refused_rule := refused_rule, refused_node := refused_node)
+                    if: value_text = 0
+                        return: end + 1U
+                    word\add(value_text)
+                    Memory\address\free(value_text)
+                    word\add(";\n")
+                else:
+                    word\add("return;\n")
+                return: at + 1U
+            # the head: the cells up to the first cell whose value is a stream, the assignment cell
+            size_t: stop at
+            int: found 0
+            while: stop <= end && found = 0
+                @@: probe L1Graph\slot_at\address(source stop)
+                @lmx: probe_value \probe
+                if: Records\value\type_of((cast: (@byte) probe_value)) = Types\arena_to_ref_lmx\structure(arena)
+                    found := 1
+                else:
+                    stop := stop + 1U
+            if: found = 0
+                refusal\refuse(rule\head_shape(), 0)
+                return: end + 1U
+            int: previous 0
+            size_t: k at
+            while: k <= stop && failed = 0
+                @@: part L1Graph\slot_at\address(source k)
+                @lmx: part_name L1Graph\cell_name\lookup(arena part)
+                if: part_name = 0
+                    refusal\refuse(rule\no_name(), 0)
+                else:
+                    if: composite\check(part_name) != 0
+                        refusal\refuse(rule\composite_head(), part_name)
+                    else:
+                        if: length(part_name) = 1U && (cast: (int) ((cast: (@byte) part_name\storage)[0])) = 92
+                            if: previous = 0
+                                word\add("*")
+                                previous := 3
+                            else:
+                                if: previous = 1
+                                    word\add("->")
+                                    previous := 2
+                                else:
+                                    refusal\refuse(rule\head_shape(), 0)
+                        else:
+                            if: previous = 1
+                                refusal\refuse(rule\head_shape(), 0)
+                            else:
+                                bytes\add((cast: (@char) part_name\storage) length(part_name))
+                                previous := 1
+                k := k + 1U
+            if: failed = 0 && previous != 1
+                refusal\refuse(rule\head_shape(), 0)
+            if: failed != 0
+                return: end + 1U
+            word\add(" = ")
+            @@: valued L1Graph\slot_at\address(source stop)
+            @lmx: stream \valued
+            @char: text L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := refused_rule, refused_node := refused_node)
+            if: text = 0
+                return: end + 1U
+            word\add(text)
+            Memory\address\free(text)
+            word\add(";\n")
+            return: stop + 1U
+    ---
+    # a block `if` or `while` at index at of the list: its condition, its body printed flat, and its closing brace
+    block_at:
+        size_t: at
+        size_t: end
+        return: size_t
+        run:
+            @@: cell L1Graph\slot_at\address(list at)
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            @lmx: frame \cell
+            if: Records\value\type_of((cast: (@byte) frame)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), name)
+                return: end + 1U
+            size_t: count L1Graph\slots\count(frame)
+            if: count < 2U
+                refusal\refuse(rule\block_form(), name)
+                return: end + 1U
+            @@: body_cell L1Graph\slot_at\address(frame count - 1U)
+            @lmx: body_name L1Graph\cell_name\lookup(arena body_cell)
+            @lmx: body \body_cell
+            if: body_name != 0 || Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), name)
+                return: end + 1U
+            size_t: condition_cells count - 1U
+            spaces\add()
+            if: name_is\check(name "if") != 0
+                word\add("if (")
+            else:
+                word\add("while (")
+            @char: condition_text L1EmitExpr\expr_text(arena := arena, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node)
+            if: condition_text = 0
+                return: end + 1U
+            word\add(condition_text)
+            Memory\address\free(condition_text)
+            word\add(") {\n")
+            size_t: body_count L1Graph\slots\count(body)
+            size_t: body_last body_count - 1U
+            size_t: m 0U
+            while: m < body_count && failed = 0
+                m := statement_at\run(body m body_last)
+            if: failed != 0
+                return: end + 1U
+            spaces\add()
+            word\add("}\n")
+            return: at + 1U
+    ---
+    # the C lines of the statements of the list from index first to index last, each at the indentation: 0 when refused
+    block_text:
+        if: list = 0 || last < first
             refusal\refuse(rule\head_shape(), 0)
             return: 0
         if: begin() = 0
             return: 0
         failed := 0
-        int: previous 0
         size_t: i first
-        while: i <= assign && failed = 0
-            @@: cell L1Graph\slot_at\address(unit i)
+        while: i <= last && failed = 0
+            @@: cell L1Graph\slot_at\address(list i)
             @lmx: name L1Graph\cell_name\lookup(arena cell)
-            if: name = 0
-                refusal\refuse(rule\no_name(), 0)
+            if: name != 0 && (name_is\check(name "if") != 0 || name_is\check(name "while") != 0)
+                i := block_at\run(i last)
             else:
-                if: Records\value\type_of((cast: (@byte) name)) = Types\arena_to_ref_lmx\structure(arena)
-                    refusal\refuse(rule\composite_head(), name)
-                else:
-                    size_t: size length(name)
-                    int: code 0
-                    if: size = 1U
-                        code := (cast: (int) ((cast: (@byte) name\storage)[0]))
-                    if: size = 1U && code = 92
-                        if: previous = 0
-                            word\add("*")
-                            previous := 3
-                        else:
-                            if: previous = 1
-                                word\add("->")
-                                previous := 2
-                            else:
-                                refusal\refuse(rule\head_shape(), 0)
-                    else:
-                        if: previous = 1
-                            refusal\refuse(rule\head_shape(), 0)
-                        else:
-                            bytes\add((cast: (@char) name\storage) size)
-                            previous := 1
-            i := i + 1U
-        ---
-        if: failed = 0 && previous != 1
-            refusal\refuse(rule\head_shape(), 0)
+                i := statement_at\run(list i last)
         if: failed != 0
             Memory\address\free(out)
             out := 0
             return: 0
-        word\add(" = ")
-        @@: last L1Graph\slot_at\address(unit assign)
-        @lmx: stream \last
-        @char: value L1EmitExpr\expr_text(arena := arena, body := stream, refused_rule := refused_rule, refused_node := refused_node)
-        if: value = 0
-            Memory\address\free(out)
-            out := 0
-            return: 0
-        word\add(value)
-        Memory\address\free(value)
-        word\add(";")
         return: out
     ---
 ---

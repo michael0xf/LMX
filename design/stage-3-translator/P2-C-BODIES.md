@@ -680,6 +680,28 @@ A and struct B; make one a pointer».
 - **Точки входа.** Группы модуля вызываются только изнутри модуля, потому что их состояние — корневые поля модуля (`out`, `names`). Снаружи вызываются плоские точки входа: `c_name_of`, `function_text` (один метод), `unit_text` (единица: группы по порядку, имена регистрируются в одном вызове), `unit_begin`. Входы передаются именованными аргументами корневых полей (`function_data`, `function_code`, `function_method`, `function_path`, `function_exported`, `unit_body`).
 - **Экспорт.** Группа `external` экспортирует свои методы под записанными именами и без `static` (`unit_text`; `function_text` с `function_exported`). Группа `prototype` содержит только объявления: их пишет заголовок (`prototypes`), функции из неё не печатаются. Прочие методы — `static` с именем по пути (L1_spec §21: `external` описывает экспорт, `prototype` — объявление).
 
+## 7o. Платформа (`kernel/l1_platform.lm2`)
+
+Группа PLAT (замена файла, текущий каталог, абсолютный путь, условие `os:` из `l1_emit_os`). Модуль `L1Platform`:
+- `os:` с ветвями `win` и `default`: переводчик связывает только ветвь цели. `win` — `c.MoveFileExA(tmp, out, 1U)` (замена существующего
+  файла, как в прежнем переводчике), `default` — `c.rename`. Абсолютный путь по правилу цели: на Win32 — два разделителя в начале
+  (`//`, `\\`, `/\`, `\/`) или `X:` с разделителем; на POSIX — `/` в начале. Правила совпадают с прежними `l1_path_is_absolute`.
+- `getcwd_owned` растёт по `ERANGE` и отдаёт текст, который вызывающий освобождает; `Platform\buffer_size\current` — `getcwd`/`_getcwd`.
+- `conditional` склеивает `#ifdef _WIN32`, текст ветви `win`, `#else`, текст ветви `default` и `#endif` (замена `l1_emit_os`).
+  Сборка единицы из этих текстов ещё не написана.
+- Ветви `os:` закрываются отступом, без `---`. Переводчик привязывает `---` к самому глубокому открытому оператору; хвост на ветви
+  отвергается правилом «an os branch is a platform name followed by a colon».
+- `MoveFileExA` (BOOL) и `ERANGE` добавлены в таблицу ABI `lmx-dev/bootstrap/ctables.py`: без записи переводчик отказывает
+  «needs an explicit bootstrap ABI description». Результат `MoveFileExA` приводится к `int`: сравнение значения внешнего типа с нулём
+  отвергается как структурное.
+
+Проверка `L1PlatformCheck` (`tests/l1_platform.lm2`):
+- Windows (`llp64`/`win`): перевод, сборка MinGW, запуск — код 0, `kernel l1_platform: PASS`.
+- POSIX (`lp64`/`linux`): перевод проходит; в C нет `MoveFileExA`, есть `rename`. Синтаксическая проверка — MinGW с моделью `llp64`
+  (`-fsyntax-only`, код 0). Запуск — на WSL: проверка текущего каталога требует абсолютного пути `/…`.
+- Не зарегистрирована в `tests/acceptance.lm2` и в `check_kernel_draft.py` (как `l1_emit_fn`): решение ведущего.
+- Проверки `l1_emit_stmt`, `l1_emit_fn`, `l1_emit_expr`, `l1_emit_decl` на Windows — код 0 и `PASS` после правки таблицы ABI.
+
 ## 8. Таблица тел
 
 | файл | функция | строк | c. | P0 | группа |

@@ -66,7 +66,7 @@ for _name in ("pthread_create pthread_join pthread_detach pthread_equal pthread_
 C_RETURNS.update({"pthread_self": Type("c", "pthread_t"), "Sleep": VOID,
     "GetCurrentThreadId": Type("c", "DWORD"), "GetTickCount64": Type("c", "ULONGLONG"),
     "GetLastError": Type("c", "DWORD"), "WaitForSingleObject": Type("c", "DWORD"),
-    "CloseHandle": Type("c", "BOOL"), "CreateThread": Type("c", "HANDLE"),
+    "CloseHandle": Type("c", "BOOL"), "MoveFileExA": Type("c", "BOOL"), "CreateThread": Type("c", "HANDLE"),
     "InitializeCriticalSection": VOID, "DeleteCriticalSection": VOID,
     "EnterCriticalSection": VOID, "LeaveCriticalSection": VOID,
     "InitializeConditionVariable": VOID, "SleepConditionVariableCS": Type("c", "BOOL"),
@@ -77,7 +77,7 @@ C_RETURNS.update({"pthread_self": Type("c", "pthread_t"), "Sleep": VOID,
     "lmx_count_allocation": VOID, "lmx_count_growth": VOID, "lmx_count_search": VOID, "lmx_count_name_row": VOID})
 C_RETURNS.update({"opendir": Type("pointer"), "readdir": Type("pointer", "", Type("c", "dirent")),
                   "closedir": INT})
-C_CONSTANTS.update({name: INT for name in ("CLOCK_REALTIME", "CLOCK_MONOTONIC", "ETIMEDOUT", "EBUSY", "EINTR", "errno", "PTHREAD_MUTEX_RECURSIVE")})
+C_CONSTANTS.update({name: INT for name in ("CLOCK_REALTIME", "CLOCK_MONOTONIC", "ETIMEDOUT", "EBUSY", "EINTR", "ERANGE", "errno", "PTHREAD_MUTEX_RECURSIVE")})
 C_CONSTANTS.update({name: Type("c", "DWORD") for name in ("INFINITE", "WAIT_OBJECT_0", "WAIT_TIMEOUT")})
 C_CONSTANTS.update({"lmx_callback_posix": Type("c", "LmxPosixCallback"),
                     "lmx_callback_win32": Type("c", "LmxWin32Callback")})

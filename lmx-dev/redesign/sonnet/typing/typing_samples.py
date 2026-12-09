@@ -1,0 +1,277 @@
+r"""The expected results of tests/typing.lm2 (stage 3, phase P4d): the TYPE of every node of the expressions of a method.
+
+usage: python -I -B typing_samples.py OUT_FILE
+
+A case is the code of the method run of a group `probe`, whose DATA holds the words the code may use (DATA) and which follows a Structure
+Rec the TYPEs may name; the parser reads it, Binding binds the words, Expression groups the fields of every list read in the CODE of the
+method and Typing gives each node its TYPE. The expectation is the one of expression_samples.py (a line `list` and its kind for each list,
+then a line for each expression of it, an operation as (sign left right), (pre sign argument), (post sign argument) or (? c a b)), with
+the TYPE of each node written after its text, between < and >: the TYPE as a head writes it (a @ for each pointer, [n] for each axis of an
+Array, then the name of the system TYPE), the Structure of the program a value is, or points to, written with its @, TYPE and a space
+first where the node is a TYPE written as an operand, ? where nothing is known of it. Every expectation is written by hand from the rules
+of design/stage-3-translator/P4-EXPRESSIONS.md 7.1 (the usual arithmetic conversions of C99 6.3.1.8, on the widths of the targets llp64
+and lp64: no case mixes types whose result the target tells apart), never taken from a run. OUT_FILE is tests/typing-reference.txt:
+for each case a line `== name source-bytes expected-bytes`, then the source and the expectation.
+"""
+import pathlib
+import sys
+
+# the Structure the TYPEs may name, and the fields of the DATA of the group probe; the method run is the one after them
+REC = "Rec:\n    int: m 1\n    long: wide 2L\n"
+DATA = """    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+"""
+
+
+# the number of the field of probe that is the method run, which follows the fields of its DATA, and probe follows the Structure Rec
+RUN = sum(1 for line in DATA.split("\n") if line.startswith("    ") and not line.startswith("     "))
+
+
+def refused_at(rule: str, *fields: int) -> str:
+    return f"refused {rule} 1 {RUN} " + " ".join(str(f) for f in fields) + "\n"
+
+
+def source(code: str) -> str:
+    lines = "".join("        " + line + "\n" for line in code.split("\n"))
+    return REC + "probe:\n" + DATA + "    run:\n" + lines
+
+
+def case(code: str, expected: str):
+    return (source(code), expected)
+
+
+def one(code: str, typed: str):
+    """a case of one expression in the code, written typed"""
+    return case(code, "list code\n  " + typed + "\n")
+
+
+CASES = {}
+
+# a literal is of the TYPE its record has in the builder (Literal, P1): by its suffix and, without one, by what holds its value (int, then
+# uint for hex and octal); a string is the Array []char of its characters, whose extent is not part of its TYPE. The printer writes the
+# floating suffix in lower case and the U of an unsigned one, as toLmx does
+LITERALS = {
+    "lit_int": one("1", "1<int>"),
+    "lit_uint": one("1U", "1U<uint>"),
+    "lit_long": one("2L", "2L<long>"),
+    "lit_ulong": one("3UL", "3UL<ulong>"),
+    "lit_longlong": one("4LL", "4LL<longlong>"),
+    "lit_ulonglong": one("5ULL", "5ULL<ulonglong>"),
+    "lit_double": one("1.5", "1.5<double>"),
+    "lit_float": one("1.5F", "1.5f<float>"),
+    "lit_ldouble": one("1.5L", "1.5L<ldouble>"),
+    "lit_char": one("'a'", "'a'<char>"),
+    "lit_hex": one("0x10", "0x10<int>"),
+    "lit_hex_unsigned": one("0x80000000", "0x80000000U<uint>"),
+    "lit_octal": one("010", "010<int>"),
+    "lit_string": one('"abc"', '"abc"<[]char>'),
+}
+CASES.update(LITERALS)
+
+# a word is of the TYPE it was declared with, with a pointer for each @ it starts with; a Structure is told by its name and the pointers
+WORDS = {
+    "word_int": one("a", "a<int>"),
+    "word_uint": one("u", "u<uint>"),
+    "word_ulong": one("ul", "ul<ulong>"),
+    "word_size": one("n", "n<size_t>"),
+    "word_char": one("ch", "ch<char>"),
+    "word_uchar": one("k", "k<uchar>"),
+    "word_ushort": one("h", "h<ushort>"),
+    "word_double": one("r", "r<double>"),
+    "word_float_without_value": one("g", "g<float>"),
+    "word_pointer": one("p", "p<@int>"),
+    "word_pointer_pointer": one("pp", "pp<@@int>"),
+    "word_pointer_to_char": one("str", "str<@char>"),
+    "word_array": one("arr", "arr<[4]int>"),
+    "word_pointer_to_structure": one("q", "q<@Rec>"),
+    "word_address": one("@a", "@a<@int>"),
+    "word_address_of_pointer": one("@p", "@p<@@int>"),
+}
+CASES.update(WORDS)
+
+# an operation of C takes the usual arithmetic conversions (6.3.1.8): floating before integer, the wider one, the unsigned one where both
+# are as wide; what is narrower than an int is promoted to one first
+ARITHMETIC = {
+    "add_int": one("a + b", "(+ a<int> b<int>)<int>"),
+    "add_unsigned": one("a + u", "(+ a<int> u<uint>)<uint>"),
+    "add_double": one("a + r", "(+ a<int> r<double>)<double>"),
+    "add_float": one("a + g", "(+ a<int> g<float>)<float>"),
+    "add_floats_wider": one("g + r", "(+ g<float> r<double>)<double>"),
+    "add_floats_same": one("g + g", "(+ g<float> g<float>)<float>"),
+    "add_floating_literal": one("g + 1.5", "(+ g<float> 1.5<double>)<double>"),
+    "add_chars_promoted": one("ch + ch", "(+ ch<char> ch<char>)<int>"),
+    "add_narrow_unsigned_promoted": one("k + h", "(+ k<uchar> h<ushort>)<int>"),
+    "add_wider_size": one("a + n", "(+ a<int> n<size_t>)<size_t>"),
+    "add_unsigned_wider_size": one("u + n", "(+ u<uint> n<size_t>)<size_t>"),
+    "add_signed_unsigned_long": one("a + ul", "(+ a<int> ul<ulong>)<ulong>"),
+    "add_unsigned_unsigned_long": one("u + ul", "(+ u<uint> ul<ulong>)<ulong>"),
+    "add_literals": one("1 + 2U", "(+ 1<int> 2U<uint>)<uint>"),
+    "multiply_double": one("r * a", "(* r<double> a<int>)<double>"),
+    "divide_unsigned": one("a / u", "(/ a<int> u<uint>)<uint>"),
+    "remainder_int": one("a % b", "(% a<int> b<int>)<int>"),
+    "priority_inner_type": one("a + b * u", "(+ a<int> (* b<int> u<uint>)<uint>)<uint>"),
+    "bit_or": one("a | u", "(| a<int> u<uint>)<uint>"),
+    "bit_and_promoted": one("k & h", "(& k<uchar> h<ushort>)<int>"),
+    "bit_xor": one("a ^ b", "(^ a<int> b<int>)<int>"),
+    "shift_is_its_left": one("a << u", "(<< a<int> u<uint>)<int>"),
+    "shift_unsigned_left": one("u << a", "(<< u<uint> a<int>)<uint>"),
+    "shift_narrow_left_promoted": one("k >> 1", "(>> k<uchar> 1<int>)<int>"),
+    "minus_int": one("-a", "(pre - a<int>)<int>"),
+    "minus_narrow_promoted": one("-k", "(pre - k<uchar>)<int>"),
+    "minus_unsigned": one("-u", "(pre - u<uint>)<uint>"),
+    "plus_double": one("+r", "(pre + r<double>)<double>"),
+    "complement_narrow_promoted": one("~h", "(pre ~ h<ushort>)<int>"),
+}
+CASES.update(ARITHMETIC)
+
+# a comparison and a logical operation are an int, whatever they take
+LOGICAL = {
+    "compare_less": one("a < b", "(< a<int> b<int>)<int>"),
+    "compare_equal": one("a = b", "(= a<int> b<int>)<int>"),
+    "compare_different": one("a != u", "(!= a<int> u<uint>)<int>"),
+    "compare_double": one("r >= a", "(>= r<double> a<int>)<int>"),
+    "compare_pointer": one("p = 0", "(= p<@int> 0<int>)<int>"),
+    "logical_and": one("a && b", "(&& a<int> b<int>)<int>"),
+    "logical_or_double": one("a || r", "(|| a<int> r<double>)<int>"),
+    "logical_not": one("!r", "(pre ! r<double>)<int>"),
+}
+CASES.update(LOGICAL)
+
+# a pointer is moved by a number, two pointers are told apart by a ptrdiff_t; a dereference is what the pointer points to, an address
+# a pointer to what it takes
+POINTERS = {
+    "pointer_plus": one("p + 1", "(+ p<@int> 1<int>)<@int>"),
+    "pointer_plus_size": one("p + n", "(+ p<@int> n<size_t>)<@int>"),
+    "number_plus_pointer": one("1 + p", "(+ 1<int> p<@int>)<@int>"),
+    "pointer_minus": one("p - 1", "(- p<@int> 1<int>)<@int>"),
+    "pointer_difference": one("p - p", "(- p<@int> p<@int>)<ptrdiff_t>"),
+    "number_minus_pointer_is_none": one("a - p", "(- a<int> p<@int>)<?>"),
+    "dereference": one("\\p", "(pre \\ p<@int>)<int>"),
+    "dereference_twice_apart": one("\\pp", "(pre \\ pp<@@int>)<@int>"),
+    "dereference_char": one("\\str", "(pre \\ str<@char>)<char>"),
+    "dereference_of_a_number_is_none": one("\\a", "(pre \\ a<int>)<?>"),
+}
+CASES.update(POINTERS)
+
+# a step of a path is of the TYPE of its last member, with the pointers its first word starts with taken of the whole path
+PATHS = {
+    "path_member": one("q\\m", "(\\ q<@Rec> m<int>)<int>"),
+    "path_member_long": one("q\\wide", "(\\ q<@Rec> wide<long>)<long>"),
+    "path_address": one("@q\\m", "(\\ @q<@@Rec> m<int>)<@int>"),
+    "path_through_a_group": one("inner\\m", "(\\ inner<?> m<int>)<int>"),
+}
+CASES.update(PATHS)
+
+# an index is the element of an Array of one axis or of what a pointer points to; the word glued to its square is typed by the word
+INDEXES = {
+    "index_pointer": case("p[1]", "list code\n  p[]<int>\nlist square\n  1<int>\n"),
+    "index_array": case("arr[a]", "list code\n  arr[]<int>\nlist square\n  a<int>\n"),
+    "index_pointer_pointer": case("pp[0]", "list code\n  pp[]<@int>\nlist square\n  0<int>\n"),
+    "index_char": case("str[b]", "list code\n  str[]<char>\nlist square\n  b<int>\n"),
+}
+CASES.update(INDEXES)
+
+# an assignment is of the TYPE of its left side, an increment of what it increments, a conditional of the TYPE of its arms
+ASSIGNMENTS = {
+    "assign_int": one("a := b", "(:= a<int> b<int>)<int>"),
+    "assign_sum": one("a := b + u", "(:= a<int> (+ b<int> u<uint>)<uint>)<int>"),
+    "assign_add_double": one("r += a", "(+= r<double> a<int>)<double>"),
+    "assign_pointer": one("p := 0", "(:= p<@int> 0<int>)<@int>"),
+    "increment_before": one("++ a", "(pre ++ a<int>)<int>"),
+    "increment_after": one("a ++", "(post ++ a<int>)<int>"),
+    "conditional_same": one("a ? b : 1", "(? a<int> b<int> 1<int>)<int>"),
+    "conditional_converted": one("a ? b : r", "(? a<int> b<int> r<double>)<double>"),
+    "conditional_pointers": one("a ? p : p", "(? a<int> p<@int> p<@int>)<@int>"),
+    "conditional_pointer_or_number_is_none": one("a ? p : 0", "(? a<int> p<@int> 0<int>)<?>"),
+}
+CASES.update(ASSIGNMENTS)
+
+# a group that wraps one expression is that expression; a cast is the TYPE it takes, sizeof and length a size_t, a TYPE is told as written
+FORMS = {
+    "group_wrapped": case("(a + u)", "list code\n  (a + u)<uint>\nlist group\n  (+ a<int> u<uint>)<uint>\n"),
+    "group_as_argument": case("(a + b) * u", "list code\n  (* (a + b)<int> u<uint>)<uint>\nlist group\n  (+ a<int> b<int>)<int>\n"),
+    "cast_system": case("cast: (uchar) a", "list code\n  cast:<uchar>\nlist frame cast\n  (uchar)<TYPE uchar>\n  a<int>\nlist group\n  uchar<TYPE uchar>\n"),
+    "cast_pointer": case("cast: (@char) p", "list code\n  cast:<@char>\nlist frame cast\n  (@char)<TYPE @char>\n  p<@int>\nlist group\n  @char<TYPE @char>\n"),
+    "cast_structure": case("cast: (@Rec) str", "list code\n  cast:<@Rec>\nlist frame cast\n  (@Rec)<TYPE @Rec>\n  str<@char>\nlist group\n  @Rec<TYPE @Rec>\n"),
+    "cast_of_a_sign": case("cast: (uint) -a", "list code\n  cast:<uint>\nlist frame cast\n  (uint)<TYPE uint>\n  (pre - a<int>)<int>\nlist group\n  uint<TYPE uint>\n"),
+    "cast_literal": case("cast: (double) 1", "list code\n  cast:<double>\nlist frame cast\n  (double)<TYPE double>\n  1<int>\nlist group\n  double<TYPE double>\n"),
+    "sizeof_type": case("sizeof: int", "list code\n  sizeof:<size_t>\nlist frame sizeof\n  int<TYPE int>\n"),
+    "sizeof_value": case("sizeof: a", "list code\n  sizeof:<size_t>\nlist frame sizeof\n  a<int>\n"),
+    "length_array": case("length(arr)", "list code\n  length:<size_t>\nlist frame length\n  arr<[4]int>\n"),
+}
+CASES.update(FORMS)
+
+# a call is of what its method describes after return, none where it describes none; a declaration is of the TYPE it declares
+CALLS = {
+    "call_returns_int": case("two\\go(a b)", "list code\n  (\\ two<?> go:<int>)<int>\nlist frame go\n  a<int> => s\n  b<int> => t\n"),
+    "call_returns_double": case("pure\\h()", "list code\n  (\\ pure<?> h:<double>)<double>\nlist frame h\n"),
+    "call_returns_nothing_told": case("util\\g(a)", "list code\n  (\\ util<?> g:<?>)<?>\nlist frame g\n  a<int> => s\n"),
+    "declaration_with_expression": case("int: z a + b", "list code\n  int:<int>\nlist frame int\n  z<?>\n  (+ a<int> b<int>)<int>\n"),
+}
+CASES.update(CALLS)
+
+# a TYPE where a value is required is refused (E15): the actuals of a method, the initializer of a declaration, what a cast takes after its
+# TYPE, a length, a return of the CODE, an index; where none is required it is the TYPE it is (sizeof, the first of a cast). The path is
+# that of the field of the TYPE. `x := int` is no case of it: an assignment takes no TYPE for an argument, which is E7
+TYPES = {
+    "refuse_type_as_actual": case("two\\go(int b)", refused_at("E15", 2, 0)),
+    "refuse_type_as_second_actual": case("two\\go(a int)", refused_at("E15", 2, 1)),
+    "refuse_type_as_initializer": case("int: z int", refused_at("E15", 0, 1)),
+    "refuse_type_as_cast_value": case("cast: (int) int", refused_at("E15", 0, 1)),
+    "refuse_type_as_length": case("length(int)", refused_at("E15", 0, 0)),
+    "refuse_type_as_return": case("return: int", refused_at("E15", 0, 0)),
+    "refuse_type_as_index": case("p[int]", refused_at("E15", 0, 0)),
+    "refuse_pointer_type_as_actual": case("two\\go(@char b)", refused_at("E15", 2, 0)),
+}
+CASES.update(TYPES)
+
+# a Structure of the program is a TYPE only where a TYPE is read (the head of a declaration, the first of a cast, the one of a sizeof); where
+# a value is, its name, and the @ before it, are a value of a TYPE not known, which no place refuses
+STRUCTURES = {
+    "structure_address_is_a_value_as_actual": case("two\\go(@Rec b)",
+        "list code\n  (\\ two<?> go:<int>)<int>\nlist frame go\n  @Rec<?> => s\n  b<int> => t\n"),
+}
+CASES.update(STRUCTURES)
+
+
+def main(argv: list[str]) -> None:
+    parts = []
+    for name, (text, expected) in CASES.items():
+        data = text.encode("utf-8")
+        tree = expected.encode("utf-8")
+        parts.append(f"== {name} {len(data)} {len(tree)}\n".encode("ascii") + data + tree)
+    pathlib.Path(argv[0]).write_bytes(b"".join(parts))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

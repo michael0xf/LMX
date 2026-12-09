@@ -1342,6 +1342,51 @@ probe:
     run:
         (int) * x
 refused E7 0 18 1
+== refuse_assign_a_type 621 18
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := int
+refused E7 0 18 1
 == path_step 620 24
 probe:
     int: a 1

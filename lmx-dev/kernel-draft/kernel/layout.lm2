@@ -734,12 +734,14 @@ layout:
         @size_t: path
         size_t: count
     # the Structures a call tree reaches, and, for the gate of Expression, how many actuals of the calls it grouped were matched with
-    # the inputs of what they call
+    # the inputs of what they call, how many nodes it made and how many of them are of a TYPE that is known
     BindingWork:
         @@: items
         size_t: count
         size_t: room
         size_t: matched
+        size_t: nodes
+        size_t: known
     # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
     # its results, and the log of the lists it opened and of the fields of each, which Expression groups
     BindingWalk:
@@ -789,17 +791,22 @@ layout:
         int: push_yields
         int: push_member
     # a sign of the language: its word, the templates it declares (Operand shapes), its priority where it takes two arguments or one
-    # before it, whether it binds to the right, and the priority an argument of its prefix form must have at least
+    # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
+    # as (Expression kinds)
     ExpressionSign:
         @lmx: name
         int: shapes
         int: priority
         int: rightward
         int: threshold
+        int: kind
     # a node of the tree of an expression: the slot of the field it comes from, how it is formed (Expression forms), the nodes it holds
     # as numbers (1 and up, 0 for none; the argument of a prefix or of a suffix is left, the condition of a conditional is left, its
     # first branch right and its second branch second), the slot of the depth modifier it takes, and the number, plus one, of the list
-    # of Binding that the field of the node opened (the actuals of a call, the body of a square), 0 where it opened none
+    # of Binding that the field of the node opened (the actuals of a call, the body of a square), 0 where it opened none; then what the
+    # typing gives it: the TYPE its value has as P1 describes it (type, 0 where it is none or not known), the Structure of the program
+    # or the record of a layout it is a value of, or a pointer to with levels of pointers over it, where no description of P1 holds it
+    # (owner), what the node is (Expression sorts: a value, or a TYPE written as an operand), and whether it was typed
     ExpressionNode:
         @@: slot
         int: form
@@ -808,6 +815,11 @@ layout:
         size_t: second
         @@: depth
         size_t: opens
+        @lmx: type
+        @lmx: owner
+        size_t: levels
+        int: sort
+        int: done
     # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions;
     # a question mark waits open for its colon, which no operation reduces, and holds the number of the operands that stood before it
     ExpressionStep:

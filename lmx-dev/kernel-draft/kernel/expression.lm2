@@ -26,6 +26,26 @@ Expression:
         int: separator 7
         int: head 8
     ---
+    # what a sign types as: an arithmetic operation takes the usual arithmetic conversions, a bitwise one too, a shift the promotion of its
+    # left side, a comparison or a logical one is an int, an assignment is what its left side is, the step of a path selects a member, and
+    # the sign @ takes an address
+    kinds:
+        int: arithmetic 1
+        int: bitwise 2
+        int: shift 3
+        int: comparison 4
+        int: logical 5
+        int: assignment 6
+        int: step 7
+        int: address 8
+        int: increment 9
+        int: other 10
+    ---
+    # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
+    sorts:
+        int: value 1
+        int: type 2
+    ---
     binding_to_ref_walk:
         @BindingWalk: binding
         return: @ExpressionWalk
@@ -56,40 +76,42 @@ Expression:
                 return: 0
             int: refused 0
             # the assignments and the alias, which bind to the right below all the rest
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\shapes\bilateral 10 1 0)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk ":= .: += -= *= /= %= <<= >>= &= |= ^= **= ::" Operand\shapes\bilateral 10 1 0 Expression\kinds\assignment)
             # the conditional binds to the right above the assignments, and its colon is a sign that takes no argument of its own
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "?" Operand\shapes\bilateral 15 1 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk ":" 0 15 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "||" Operand\shapes\bilateral 20 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "&&" Operand\shapes\bilateral 30 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "|" Operand\shapes\bilateral 40 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "^" Operand\shapes\bilateral 50 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "&" Operand\shapes\bilateral 60 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "= !=" Operand\shapes\bilateral 70 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "< <= > >=" Operand\shapes\bilateral 80 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "<< >>" Operand\shapes\bilateral 90 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "->" Operand\shapes\bilateral 100 0 0)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "?" Operand\shapes\bilateral 15 1 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk ":" 0 15 0 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "||" Operand\shapes\bilateral 20 0 0 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "&&" Operand\shapes\bilateral 30 0 0 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "|" Operand\shapes\bilateral 40 0 0 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "^" Operand\shapes\bilateral 50 0 0 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "&" Operand\shapes\bilateral 60 0 0 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "= !=" Operand\shapes\bilateral 70 0 0 Expression\kinds\comparison)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "< <= > >=" Operand\shapes\bilateral 80 0 0 Expression\kinds\comparison)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "<< >>" Operand\shapes\bilateral 90 0 0 Expression\kinds\shift)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "->" Operand\shapes\bilateral 100 0 0 Expression\kinds\other)
             # plus and minus take two arguments or one after them, whose argument holds what binds as tight as unary minus does
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "+ -" Operand\shapes\bilateral | Operand\shapes\prefix 100 0 130)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "* / %" Operand\shapes\bilateral 110 0 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "**" Operand\shapes\bilateral 131 1 0)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "~" Operand\shapes\prefix 0 0 130)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "! @" Operand\shapes\prefix 0 0 140)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "+ -" Operand\shapes\bilateral | Operand\shapes\prefix 100 0 130 Expression\kinds\arithmetic)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "* / %" Operand\shapes\bilateral 110 0 0 Expression\kinds\arithmetic)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "**" Operand\shapes\bilateral 131 1 0 Expression\kinds\other)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "~" Operand\shapes\prefix 0 0 130 Expression\kinds\bitwise)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "!" Operand\shapes\prefix 0 0 140 Expression\kinds\logical)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "@" Operand\shapes\prefix 0 0 140 Expression\kinds\address)
             # the step of a path, and the dereference of what follows it, bind as the suffixes do, and tighter than every prefix
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "\\" Operand\shapes\bilateral | Operand\shapes\prefix 150 0 140)
-            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_to_int\rows(walk "++ --" Operand\shapes\prefix | Operand\shapes\suffix 150 0 140)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "\\" Operand\shapes\bilateral | Operand\shapes\prefix 150 0 140 Expression\kinds\step)
+            refused := refused + Expression\walk_text_shapes_priority_rightward_threshold_kind_to_int\rows(walk "++ --" Operand\shapes\prefix | Operand\shapes\suffix 150 0 140 Expression\kinds\increment)
             if: refused != 0
                 Expression\walk_to_int\release(walk)
                 return: 0
             return: walk
     ---
-    walk_text_shapes_priority_rightward_threshold_to_int:
+    walk_text_shapes_priority_rightward_threshold_kind_to_int:
         @ExpressionWalk: walk
         @char: text
         int: shapes
         int: priority
         int: rightward
         int: threshold
+        int: kind
         return: int
         # the rows of the table of signs for the words of text, separated by one space, each with the templates, the priority, the
         # direction and the threshold given: 0, or 1 where memory is short
@@ -109,6 +131,7 @@ Expression:
                 row\priority := priority
                 row\rightward := rightward
                 row\threshold := threshold
+                row\kind := kind
                 walk\sign_count := walk\sign_count + 1U
                 at := end
                 if: text[at] = ' '
@@ -264,6 +287,12 @@ Expression:
             made\opens := opens
             if: opens != 0U
                 walk\lists[opens - 1U]\owner := walk\node_count
+            # what the node is as an argument: a TYPE written as an operand, or a value; the typing refines it
+            int: class walk\fields[walk\here]\class
+            if: class = Operand\class\type
+                made\sort := Expression\sorts\type
+            if: class = Operand\class\value
+                made\sort := Expression\sorts\value
             return: walk\node_count
     ---
     walk_slot_form_strength_to_int:
@@ -443,7 +472,10 @@ Expression:
                 if: required != 0
                     return: required
                 i := i + 1U
-            return: 0
+            # and the TYPE of every node, once the tree is final, where a TYPE stands for a value (E15)
+            if: Typing\walk_to_int\assign(walk) < 0
+                return: -1
+            return: Typing\walk_to_int\values(walk)
     ---
     walk_index_to_int:
         @ExpressionWalk: walk
@@ -798,6 +830,18 @@ Expression:
     walk_to_size_t:
         @ExpressionWalk: walk
         return: size_t
+        # how many nodes the grouping made, and how many of them are of a TYPE that is known: a description of P1, or a Structure of the
+        # program
+        nodes:
+            return: walk\node_count
+        known:
+            size_t: count 0U
+            size_t: at 0U
+            while: at < walk\node_count
+                if: walk\nodes[at]\type != 0 || walk\nodes[at]\owner != 0
+                    count := count + 1U
+                at := at + 1U
+            return: count
         # how many actuals of the calls grouped fill an input of what they call
         matched:
             size_t: count 0U
@@ -868,6 +912,9 @@ Expression:
             if: k < row\count
                 return: 2
             return: 1
+        # what a typed node is: a value (Expression sorts), a TYPE written as an operand, or 0 where nothing is known of it
+        sort:
+            return: walk\nodes[number - 1U]\sort
         # the priority of the operation of a node: that of a bilateral or a suffix one, the threshold of the argument of a prefix one; 0
         # for an operand
         priority:
@@ -903,6 +950,9 @@ Expression:
         # the second arm of a conditional
         second:
             return: walk\nodes[number - 1U]\second
+        # how many levels of pointers there are over the Structure that a node is of
+        levels:
+            return: walk\nodes[number - 1U]\levels
         # the list that the field of a node opened, as its number in the table of lists of Binding plus one: the actuals of a call, the
         # body of a square, the fields of a group; 0 where it opened none
         opened:
@@ -958,6 +1008,18 @@ Expression:
                     break
                 at := inside
             return: at
+    ---
+    walk_node_to_lmx:
+        @ExpressionWalk: walk
+        size_t: number
+        return: @lmx
+        # the TYPE of the value of a node as P1 describes it, 0 where it is none, or not known, or where a Structure of the program holds it
+        type:
+            return: walk\nodes[number - 1U]\type
+        # the Structure of the program, or the record of a layout, that the value of a node is, or points to, with the levels of pointers
+        # (Expression\walk_node_to_size_t\levels) over it; 0 where it is none
+        owner:
+            return: walk\nodes[number - 1U]\owner
     ---
     walk_node_to_ref:
         @ExpressionWalk: walk

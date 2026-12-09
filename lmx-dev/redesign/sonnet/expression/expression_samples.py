@@ -120,6 +120,8 @@ CASES = {
     "refuse_star_star": case("a * * b", refused("E7", 1)),
     "refuse_dangling": case("a +", refused("E7", 1)),
     "refuse_type_product": case("(int) * x", refused("E7", 1)),
+    # an assignment takes no TYPE for its right argument: the template is none, which is E7, as for the product above, and no case of E15
+    "refuse_assign_a_type": case("x := int", refused("E7", 1)),
     # the step of a path joins two values, and the dereference stands where no value is before it
     "path_step": case("inner\\m", "list code\n  (\\ inner m)\n"),
     "path_chain_sum": case("x := inner\\m + inner\\n", "list code\n  (:= x (+ (\\ inner m) (\\ inner n)))\n"),

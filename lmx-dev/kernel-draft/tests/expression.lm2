@@ -31,7 +31,7 @@ ExpressionCheck:
             size_t: next space + 1U
             size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
             size_t: expected_bytes BindingCheck\reference_cursor\number(reference @next)
-            if: ExpressionCheck\source_count_expected_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes) = 0
+            if: ExpressionCheck\source_count_expected_bytes_typed\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, 0) = 0
                 reference[space] := 0
                 Platform\text\line("failed case:")
                 Platform\text\line(reference + at + 3U)
@@ -47,11 +47,12 @@ ExpressionCheck:
         Platform\text\line("kernel expression: PASS")
         return: 0
     ---
-    source_count_expected_bytes:
+    source_count_expected_bytes_typed:
         @char: source
         size_t: count
         @char: expected
         size_t: bytes
+        int: typed
         return: int
         matches:
             @KernelArena: arena Arena\chunk_size\create(4096U)
@@ -83,7 +84,7 @@ ExpressionCheck:
                             if: grouping != 0
                                 outcome := Expression\walk_refusal_to_int\group(grouping refusal)
                                 if: outcome = 0
-                                    used := ExpressionCheck\arena_grouping_written\lists(arena grouping written)
+                                    used := ExpressionCheck\arena_grouping_written_typed\lists(arena grouping written typed)
                                 Expression\walk_to_int\release(grouping)
                         if: outcome != 0
                             BindingCheck\arena_group_refusal\locate(arena document\root refusal)
@@ -103,10 +104,11 @@ ExpressionCheck:
             Arena\arena\release(arena)
             return: same
     ---
-    arena_grouping_written:
+    arena_grouping_written_typed:
         @KernelArena: arena
         @ExpressionWalk: grouping
         @char: written
+        int: typed
         return: size_t
         # the text of the lists the walk of Binding read in the CODE of the method: the line of each, then a line for each of its
         # expressions
@@ -125,7 +127,7 @@ ExpressionCheck:
                         written[used] := ' '
                         written[used + 1U] := ' '
                         size_t: root Expression\walk_index_number_to_size_t\root(grouping index number)
-                        used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping root written used + 2U)
+                        used := ExpressionCheck\arena_grouping_root_written_used_typed\tree(arena grouping root written used + 2U typed)
                         if: owner != 0U
                             used := ExpressionCheck\arena_grouping_owner_written_used\actual(arena grouping owner number written used)
                         written[used] := '\n'
@@ -156,7 +158,7 @@ ExpressionCheck:
             size_t: value Expression\walk_owner_at_to_size_t\actual(grouping owner at)
             if: value != Expression\walk_index_number_to_size_t\root(grouping Expression\walk_node_to_size_t\opened(grouping owner) - 1U at)
                 used := ExpressionCheck\written_used_text\add(written used " value ")
-                used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping value written used)
+                used := ExpressionCheck\arena_grouping_root_written_used_typed\tree(arena grouping value written used 0)
             return: used
     ---
     arena_grouping_square_written_used:
@@ -180,7 +182,7 @@ ExpressionCheck:
                     written[used] := '-'
                     used := used + 1U
                 else:
-                    used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping taken written used)
+                    used := ExpressionCheck\arena_grouping_root_written_used_typed\tree(arena grouping taken written used 0)
                 at := at + 1U
             written[used] := '\n'
             return: used + 1U
@@ -228,15 +230,17 @@ ExpressionCheck:
             Memory\destination_source_count\copy(written + used text size)
             return: used + size
     ---
-    arena_grouping_root_written_used:
+    arena_grouping_root_written_used_typed:
         @KernelArena: arena
         @ExpressionWalk: grouping
         size_t: root
         @char: written
         size_t: used
+        int: typed
         return: size_t
         # the text of the tree of an expression, from its root, read with a stack of what is left to write: a node, or a byte that
-        # follows what is on the stack above it (a byte is written as a number past a million)
+        # follows what is on the stack above it (a byte is written as a number past a million, and the TYPE of a node, where typed,
+        # as a number past two million that holds it)
         tree:
             size_t: room 12U * grouping\node_count + 32U
             @size_t: stack (cast: (@size_t) Memory\count_size\allocate(room sizeof(size_t)))
@@ -247,6 +251,9 @@ ExpressionCheck:
             while: top != 0U
                 top := top - 1U
                 size_t: item stack[top]
+                if: item >= 2097152U
+                    used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item - 2097152U written used)
+                    continue
                 if: item >= 1048576U
                     written[used] := (cast: (char) (item - 1048576U))
                     used := used + 1U
@@ -257,6 +264,8 @@ ExpressionCheck:
                     used := ExpressionCheck\arena_slot_written_used\operand(arena slot written used)
                     if: Expression\walk_node_to_ref\depth(grouping item) != 0
                         used := ExpressionCheck\written_used_text\add(written used " depth")
+                    if: typed != 0
+                        used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item written used)
                     continue
                 # the colon that separates the parts of a slice stands as a root of its own
                 if: form = Expression\forms\separator
@@ -266,6 +275,8 @@ ExpressionCheck:
                 # the head of a Frame that starts a slice is its word
                 if: form = Expression\forms\head
                     used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena slot))
+                    if: typed != 0
+                        used := ExpressionCheck\arena_grouping_item_written_used\typed(arena grouping item written used)
                     continue
                 @lmx: sign Names\arena_slot\lookup(arena slot)
                 written[used] := '('
@@ -292,6 +303,9 @@ ExpressionCheck:
                     written[used] := ']'
                     used := used + 1U
                 # what follows, in the order it is written, pushed backwards: a space, the arguments, the depth modifier, the bracket
+                if: typed != 0
+                    stack[top] := 2097152U + item
+                    top := top + 1U
                 stack[top] := 1048576U + (cast: (size_t) ')')
                 top := top + 1U
                 if: Expression\walk_node_to_ref\depth(grouping item) != 0
@@ -316,6 +330,88 @@ ExpressionCheck:
                 stack[top] := 1048576U + (cast: (size_t) ' ')
                 top := top + 1U
             Memory\address\free(stack)
+            return: used
+    ---
+    arena_grouping_item_written_used:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        size_t: item
+        @char: written
+        size_t: used
+        return: size_t
+        # the TYPE of a node, after its text: between < and >, TYPE and a space first where the node is a TYPE written as an operand; the
+        # TYPE as a head writes it, or the Structure of the program that the node is a value of, @ for each pointer over it; ? where
+        # nothing is known of it
+        typed:
+            written[used] := '<'
+            used := used + 1U
+            if: Expression\walk_node_to_int\sort(grouping item) = Expression\sorts\type
+                used := ExpressionCheck\written_used_text\add(written used "TYPE ")
+            @lmx: type Expression\walk_node_to_lmx\type(grouping item)
+            @lmx: owner Expression\walk_node_to_lmx\owner(grouping item)
+            if: type != 0
+                used := ExpressionCheck\arena_type_written_used\spelled(arena type written used)
+            if: type = 0 && owner != 0
+                size_t: levels Expression\walk_node_to_size_t\levels(grouping item)
+                while: levels != 0U
+                    written[used] := '@'
+                    used := used + 1U
+                    levels := levels - 1U
+                @lmx: above owner\parent
+                size_t: at Binding\arena_list_child_to_size_t\position(arena above owner)
+                if: at < length(above)
+                    used := BindingCheck\written_at_lmx\copy(written used Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at))
+            if: type = 0 && owner = 0
+                written[used] := '?'
+                used := used + 1U
+            written[used] := '>'
+            return: used + 1U
+    ---
+    arena_type_written_used:
+        @KernelArena: arena
+        @lmx: type
+        @char: written
+        size_t: used
+        return: size_t
+        # a TYPE as a head writes it: a @ for each pointer, a [n] for each axis of an Array, then the name of the system TYPE; a bare
+        # pointer is @ alone, and a TYPE with no name is ?
+        spelled:
+            @lmx: current type
+            while: current != 0
+                @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
+                if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                    written[used] := '@'
+                    used := used + 1U
+                    current := (cast: (@lmx) \fields\target)
+                    continue
+                if: fields\family = Types\arena_to_ref_lmx\characters(arena)
+                    @lmx: shape (cast: (@lmx) \fields\axes)
+                    @@: axes (cast: (@@) shape\storage)
+                    size_t: i 0U
+                    while: i < length(shape)
+                        written[used] := '['
+                        used := used + 1U
+                        if: Records\value\type_of((cast: (@byte) axes[i])) = Types\arena_to_ref_lmx\size(arena)
+                            size_t: extent \(cast: (@size_t) axes[i])
+                            size_t: digits 1U
+                            size_t: scale 1U
+                            while: extent / scale >= 10U
+                                scale := scale * 10U
+                                digits := digits + 1U
+                            while: scale != 0U
+                                written[used] := (cast: (char) ('0' + (cast: (int) (extent / scale % 10U))))
+                                used := used + 1U
+                                scale := scale / 10U
+                        written[used] := ']'
+                        used := used + 1U
+                        i := i + 1U
+                    current := (cast: (@lmx) \fields\target)
+                    continue
+                @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena current)
+                if: spelled = 0
+                    written[used] := '?'
+                    return: used + 1U
+                return: BindingCheck\written_at_lmx\copy(written used spelled)
             return: used
     ---
     arena_slot_written_used:

@@ -484,8 +484,8 @@ ParserRandomCheck:
         ---
         blocktext:
             run:
-                # 1.4.3: two pure lines of N '=' enclose the raw lines; the fences are not in the value, nor the line end before
-                # the closing fence; the value is the lines joined by LF; a line of M > N signs loses one sign in the value
+                # 1.4.3: two pure lines of N '=' enclose the raw lines; the fences are not in the value, but the LF that ends the
+                # last line before the closing fence is (raw_block_content): every line of the value ends with LF; a line of M > N signs loses one
                 size_t: fence_marks 3U + pick\value(3U)
                 size_t: at 0U
                 while: at < fence_marks
@@ -521,8 +521,7 @@ ParserRandomCheck:
                             canon\add(code, text + at_c, text_used - at_c)
                             k := k + 1U
                     text_str\add("\n")
-                    if: line + 1U < lines
-                        dump_str\add("\\n")
+                    dump_str\add("\\n")
                     line := line + 1U
                 at := 0U
                 while: at < fence_marks

@@ -68,4 +68,8 @@ DraftAcceptance:
             return: L1EmitHeaderCheck\run()
         if: Memory\left_right\compare(selected "l1_receivers") = 0
             return: L1ReceiversCheck\run()
+        if: Memory\left_right\compare(selected "l1_emit_fn") = 0
+            return: L1EmitFnCheck\run()
+        if: Memory\left_right\compare(selected "l1_platform") = 0
+            return: L1PlatformCheck\run()
         return: 251

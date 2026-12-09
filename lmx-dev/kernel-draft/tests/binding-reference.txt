@@ -241,7 +241,7 @@ member run: -> structure 0 2
 declaration @int: -> variable local 0 2 0
 name @x -> variable input 0 0
 name p -> variable local 0 2 0
-== labels 141 222 0
+== labels 141 242 0
 probe:
     int: p 1
     int: q 2
@@ -256,7 +256,7 @@ declaration int: p 1 -> variable input 0 0
 declaration int: q 2 -> variable input 0 1
 member f: -> structure 0 2
 member run: -> structure 0 4
-call f: -> method 0 2
+call f: -> method 0 2 formals p q returns
 name p -> variable input 0 0
 name q -> variable input 0 1
 == door_type 194 180 0
@@ -276,7 +276,7 @@ name sys -> system
 name c.timespec -> type 0 0
 name spec -> variable local 1 1 0
 name tv_sec -> variable field 0 0 1
-== label 105 150 0
+== label 105 168 0
 probe:
     int: p 1
     f:
@@ -288,7 +288,7 @@ probe:
 declaration int: p 1 -> variable input 0 0
 member f: -> structure 0 1
 member run: -> structure 0 3
-call f: -> method 0 1
+call f: -> method 0 1 formals p returns
 name p -> variable input 0 0
 == path_structure 84 119 0
 probe:
@@ -415,7 +415,7 @@ member s: -> structure 0 0
 member run: -> structure 0 2
 name s -> structure 0 0
 name f -> structure 0 0 1
-== path_occurrence_call 126 107 0
+== path_occurrence_call 126 115 0
 probe:
     s:
         f:
@@ -428,7 +428,7 @@ probe:
 member s: -> structure 0 0
 member run: -> structure 0 2
 name s -> structure 0 0
-call [0]f: -> method 0 0 0
+call [0]f: -> method 0 0 0 formals
 == path_occurrence_missing 97 19 0
 probe:
     s:
@@ -495,7 +495,7 @@ name sys -> system
 name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
-== call_head 100 100 0
+== call_head 100 132 0
 probe:
     f:
         int: x
@@ -506,9 +506,9 @@ probe:
         f: 2
 member f: -> structure 0 0
 member run: -> structure 0 2
-call f: -> method 0 0
-call f: -> method 0 0
-== call_path 125 228 0
+call f: -> method 0 0 formals returns
+call f: -> method 0 0 formals returns
+== call_path 125 244 0
 probe:
     g:
         h:
@@ -522,10 +522,10 @@ member g: -> structure 0 0
 member run: -> structure 0 2
 declaration int: x 0 -> variable local 0 2 0
 name g -> structure 0 0
-call h: -> method 0 0 0
+call h: -> method 0 0 0 formals
 name x -> variable local 0 2 0
 name g -> structure 0 0
-call h: -> method 0 0 0
+call h: -> method 0 0 0 formals
 == call_pointer 63 107 0
 probe:
     @lmx: link
@@ -716,7 +716,7 @@ probe:
                 int: z 1
             default
 refused B8 0 1 0 1
-win== os_member 214 115 3
+win== os_member 214 123 3
 probe:
     plat:
         os:
@@ -732,7 +732,7 @@ probe:
 member plat: -> structure 0 0
 member run: -> structure 0 2
 name plat -> structure 0 0
-call ms: -> method 0 0 0 0 0
+call ms: -> method 0 0 0 0 0 formals
 win== os_member_missing 214 17 5
 probe:
     plat:
@@ -747,7 +747,109 @@ probe:
     run:
         plat\ms()
 refused B2 0 2 2
-linux== outside_declared 73 111 0
+linux== formals_group 152 134 0
+probe:
+    adder:
+        int: a
+        @lmx: b
+        return: int
+        add:
+            return: a
+    return: int
+    run:
+        adder\add(1 2)
+member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 3 formals a b returns
+== formals_modifier 137 126 0
+probe:
+    adder:
+        const: int: a 1
+        int: b
+        add:
+            return: a
+    return: int
+    run:
+        adder\add()
+member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 2 formals a b
+== formals_win 194 124 3
+probe:
+    adder:
+        os:
+            win:
+                int: w
+            default:
+                int: d
+        add:
+            return: 0
+    return: int
+    run:
+        adder\add()
+member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 1 formals w
+win== formals_default 194 124 5
+probe:
+    adder:
+        os:
+            win:
+                int: w
+            default:
+                int: d
+        add:
+            return: 0
+    return: int
+    run:
+        adder\add()
+member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 1 formals d
+linux== signature_forms 209 235 0
+probe:
+    Sum :: @SumData
+    Sig :: (int: a; int: b; return: int)
+    Fun :: int -> (int int)
+    Pair :: (int int)
+    SumData:
+        int: a
+        return: int
+    return: int
+    run:
+        return: 0
+alias (Sum :: @SumData) -> type 0 0
+alias (Sig :: (int(a) int(b) return(int))) -> type 0 1
+alias (Fun :: int -> (int int)) -> type 0 2
+alias (Pair :: (int int)) -> type 0 3
+member SumData: -> structure 0 4
+member run: -> structure 0 6
+== signature_value 63 17 0
+probe:
+    Sum :: 5
+    return: int
+    run:
+        return: 0
+refused B7 0 0 2
+== signature_call 65 17 0
+probe:
+    Sum :: f()
+    return: int
+    run:
+        return: 0
+refused B7 0 0 2
+== signature_operation 71 17 0
+probe:
+    Sum :: int + int
+    return: int
+    run:
+        return: 0
+refused B7 0 0 3
+== outside_declared 73 111 0
 probe:
     return: int
     run:

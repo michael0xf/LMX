@@ -67,6 +67,27 @@ Binding:
                 return: "field"
             return: "local"
     ---
+    arena_roots_target_to_ref_walk:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: target
+        return: @BindingWalk
+        # the context of the readings of binding, which the walk of a method and the queries (formals, formal, result) read the graph
+        # in: the arena, the roots of the modules, the target and the word layout. 0 where memory is short; it is freed with
+        # Memory\address\free
+        make:
+            @BindingWalk: walk (cast: (@BindingWalk) Memory\count_size\allocate(1U sizeof(BindingWalk)))
+            if: walk = 0
+                return: 0
+            walk\arena := arena
+            walk\roots := roots
+            walk\target := target
+            walk\layout := Names\arena_bytes_count\intern(arena "layout" 6U)
+            if: walk\layout = 0
+                Memory\address\free(walk)
+                return: 0
+            return: walk
+    ---
     arena_roots_target_group_code_markup_refusal:
         @KernelArena: arena
         @lmx: roots
@@ -79,22 +100,18 @@ Binding:
         # binds the markup of a method, whose DATA is group and whose CODE is code, among the modules whose roots are the fields
         # of roots: 0 where every word is bound, 1 where one is refused, which refusal names, -1 where memory is short
         bind:
-            @BindingWalk: walk (cast: (@BindingWalk) Memory\count_size\allocate(1U sizeof(BindingWalk)))
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots target)
             if: walk = 0
                 return: -1
-            walk\arena := arena
-            walk\roots := roots
-            walk\target := target
             walk\group := group
             walk\code := code
             walk\refusal := refusal
-            walk\layout := Names\arena_bytes_count\intern(arena "layout" 6U)
             walk\room := 16U
             walk\frames := (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
             walk\capacity := 16U
             walk\levels := (cast: (@BindingLevel) Memory\count_size\allocate(walk\capacity sizeof(BindingLevel)))
             int: outcome -1
-            if: walk\layout != 0 && walk\frames != 0 && walk\levels != 0
+            if: walk\frames != 0 && walk\levels != 0
                 @@: parts (cast: (@@) markup\storage)
                 outcome := Binding\walk_part_owner_coded\visit(walk (cast: (@lmx) parts[Grammar\header\parts]) group 0)
                 if: outcome = 0
@@ -229,6 +246,8 @@ Binding:
                 return: Binding\walk_part_container_to_int\branch(walk part container)
             if: Printer\arena_name_word\equals(arena role "declaration") != 0
                 return: Binding\walk_part_container_to_int\declaration(walk part container)
+            if: Printer\arena_name_word\equals(arena role "alias") != 0 && Binding\walk_part_container_to_int\signature(walk part container) != 0
+                return: 1
             int: declared Binding\arena_role_to_int\declared(arena role)
             if: declared != 0
                 @@: slots (cast: (@@) part\storage)
@@ -300,6 +319,33 @@ Binding:
             if: Binding\walk_receiver_to_ref\chosen(walk (cast: (@lmx) \opened)) = mine
                 return: 0
             return: 2
+        # the right side of a named signature, Name :: description, is one description of DATA: the address of a template
+        # Structure, a group of declarations or of TYPEs, or TYPEs joined by ->; a value, a call or an operation of values is
+        # refused (B7), 1 with the refusal made, 0 otherwise. The words of a description are not looked up: whether a template may
+        # be a field of the level that comes later, as the draft writes them, is the rule of forward visibility
+        signature:
+            @KernelArena: arena walk\arena
+            @@: slots (cast: (@@) part\storage)
+            @@: first (cast: (@@) \(cast: (@@) slots[0]))
+            # the line is a Structure of its own, its fields the name, ::, and the description
+            if: Printer\arena_place\field(arena first) != Printer\field\group
+                return: 0
+            @lmx: line (cast: (@lmx) \first)
+            @@: fields (cast: (@@) line\storage)
+            size_t: past Grammar\arena_list_from_past_to_size_t\stop(arena line 0U length(line))
+            size_t: i Grammar\arena_list_from_past_to_size_t\start(arena line 0U length(line)) + 2U
+            while: i < past
+                @@: side fields + i
+                int: kind Printer\arena_place\field(arena side)
+                int: value (cast: (int) (kind = Printer\field\literal || kind = Printer\field\record || kind = Printer\field\frame))
+                if: kind = Printer\field\atom && Printer\arena_place\operator(arena side) != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena side) "->") = 0
+                    value := 1
+                if: value != 0
+                    walk\refusal\rule := "B7"
+                    walk\refusal\slot := side
+                    return: 1
+                i := i + 1U
+            return: 0
         # a declaration, on the field its node stands on; a modifier outside the first build is refused where it is written
         declaration:
             @KernelArena: arena walk\arena
@@ -310,6 +356,77 @@ Binding:
                 walk\refusal\slot := first
                 return: 1
             return: Binding\walk_part_container_first_to_int\declare(walk part container first)
+    ---
+    walk_part_to_lmx:
+        @BindingWalk: walk
+        @lmx: part
+        return: @lmx
+        # the DATA of what the head that is the node part is bound to: the Structure above the Structure it is called as, a method,
+        # or the one above the receiver where that Structure is a branch of an os receiver; 0 where it is bound to none
+        data:
+            @KernelArena: arena walk\arena
+            if: Binding\arena_part_to_int\kind(arena part) != Binding\denotes\method
+                return: 0
+            @@: target Binding\arena_part_to_ref_ref\target(arena part)
+            if: target = 0
+                return: 0
+            @lmx: callee (cast: (@lmx) \target)
+            @lmx: data callee\parent
+            # a branch of an os receiver stands in the place of the receiver: its DATA is that of the level the receiver stands in
+            while: data != 0 && data\parent != 0 && data\parent\parent != 0
+                @lmx: receiver data\parent
+                @lmx: level receiver\parent
+                size_t: at Binding\arena_list_child_to_size_t\position(arena level receiver)
+                if: at >= length(level) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) level\storage) + at) "os") = 0
+                    break
+                data := level
+            return: data
+    ---
+    walk_part_size_t_to_ref:
+        @BindingWalk: walk
+        @lmx: part
+        size_t: index
+        return: @@
+        # the slot of the declaration of the input at index of the call whose head is the node part: the variables of the DATA of
+        # what it is bound to, in the order of their declaration; 0 where there is none
+        formal:
+            @lmx: data Binding\walk_part_to_lmx\data(walk part)
+            if: data = 0
+                return: 0
+            if: Binding\walk_level_word_occurrence\count(walk data 0 index) = (cast: (size_t) -1)
+                return: 0
+            return: walk\slot
+    ---
+    walk_part_to_ref:
+        @BindingWalk: walk
+        @lmx: part
+        return: @@
+        # the slot of the field return of the DATA of what the head is bound to, or of the branch of an os receiver of it that the
+        # target takes: the result a call gives; 0 where there is none
+        result:
+            @KernelArena: arena walk\arena
+            @lmx: data Binding\walk_part_to_lmx\data(walk part)
+            if: data = 0
+                return: 0
+            @@: slots (cast: (@@) data\storage)
+            size_t: i 0U
+            while: i < length(data)
+                if: Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    @lmx: head Names\arena_slot\lookup(arena slots + i)
+                    if: Printer\arena_name_word\equals(arena head "return") != 0
+                        return: slots + i
+                    if: Printer\arena_name_word\equals(arena head "os") != 0
+                        @@: taken Binding\walk_receiver_to_ref\chosen(walk (cast: (@lmx) slots[i]))
+                        if: taken != 0
+                            @lmx: branch (cast: (@lmx) \taken)
+                            @@: inside (cast: (@@) branch\storage)
+                            size_t: j 0U
+                            while: j < length(branch)
+                                if: Printer\arena_place\field(arena inside + j) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena inside + j) "return") != 0
+                                    return: inside + j
+                                j := j + 1U
+                i := i + 1U
+            return: 0
     ---
     walk_receiver_to_ref:
         @BindingWalk: walk
@@ -619,6 +736,17 @@ Binding:
             if: word = 0 || Names\arena_slot_record\bind(arena @held[Grammar\header\result] word) != 0
                 return: 0
             return: 1
+        # how many inputs the call takes whose head is the node part: the variables the DATA of what it is bound to declares, those
+        # under its modifiers and under the branch its os receivers take among them; -1 where it is bound to no method (a
+        # variable, a door, a form of the language)
+        formals:
+            @lmx: data Binding\walk_part_to_lmx\data(walk part)
+            if: data = 0
+                return: -1
+            size_t: total Binding\walk_level_word_occurrence\count(walk data 0 (cast: (size_t) -1))
+            if: total = (cast: (size_t) -1)
+                return: -1
+            return: (cast: (int) total)
         # a step of a path: the word at part selects a member of what the step before it denotes, and is bound to it. 0 where it
         # is bound, or where neither the language nor the TYPE of the step before tells what it selects from (a head that is not
         # a word, a door, a TYPE written as a path), 1 where it is refused (B2, B3, B5), -1 where memory is short
@@ -962,8 +1090,9 @@ Binding:
         @lmx: word
         size_t: occurrence
         return: size_t
-        # how many fields of level declare word, those under its modifiers among them; walk\slot is the slot of the one at
-        # occurrence, 0 where there is none; the largest size_t where memory is short. A Frame after a \ is a step of a path
+        # how many fields of level declare word, those under its modifiers among them, or, where word is 0, how many variables it
+        # declares; walk\slot is the slot of the one at occurrence, 0 where there is none; the largest size_t where memory is
+        # short. A Frame after a \ is a step of a path
         count:
             @KernelArena: arena walk\arena
             size_t: room 8U
@@ -1021,7 +1150,11 @@ Binding:
                     pushed\parent := inside
                     pushed\next := 0U
                     continue
-                if: declares != 0 && Binding\walk_place_to_lmx\declared(walk slots + index) = word
+                # the fields named word, of any kind; where no word is given, the variables, in order
+                int: hit (cast: (int) (word = 0 && declares = 1))
+                if: word != 0 && declares != 0 && Binding\walk_place_to_lmx\declared(walk slots + index) = word
+                    hit := 1
+                if: hit != 0
                     if: total = occurrence
                         walk\slot := slots + index
                     total := total + 1U

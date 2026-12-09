@@ -286,7 +286,7 @@ name p -> variable local 0 2 0
 declaration int: q 2 -> variable input 0 1
 member f: -> structure 0 2
 member run: -> structure 0 4
-call f: -> method 0 2
+call f: -> method 0 2 formals p q returns
 name p -> variable input 0 0
 name q -> variable input 0 1
 """),
@@ -320,7 +320,7 @@ name tv_sec -> variable field 0 0 1
 """, """declaration int: p 1 -> variable input 0 0
 member f: -> structure 0 1
 member run: -> structure 0 3
-call f: -> method 0 1
+call f: -> method 0 1 formals p returns
 name p -> variable input 0 0
 """),
     # a step of a path is no reference: it names a member of what the step before it denotes
@@ -466,7 +466,7 @@ name f -> structure 0 0 1
 """, """member s: -> structure 0 0
 member run: -> structure 0 2
 name s -> structure 0 0
-call [0]f: -> method 0 0 0
+call [0]f: -> method 0 0 0 formals
 """),
     # an occurrence beyond the ones there are names no member, B2
     "path_occurrence_missing": ("""probe:
@@ -548,8 +548,8 @@ name v -> variable input 0 1
         f: 2
 """, """member f: -> structure 0 0
 member run: -> structure 0 2
-call f: -> method 0 0
-call f: -> method 0 0
+call f: -> method 0 0 formals returns
+call f: -> method 0 0 formals returns
 """),
     # by a path, whose steps are members of the Structures before them, the last one being the target
     "call_path": ("""probe:
@@ -565,10 +565,10 @@ call f: -> method 0 0
 member run: -> structure 0 2
 declaration int: x 0 -> variable local 0 2 0
 name g -> structure 0 0
-call h: -> method 0 0 0
+call h: -> method 0 0 0 formals
 name x -> variable local 0 2 0
 name g -> structure 0 0
-call h: -> method 0 0 0
+call h: -> method 0 0 0 formals
 """),
     # a pointer to a Structure is called as what it points to, and so is a pointer to nothing
     "call_pointer": ("""probe:
@@ -777,7 +777,7 @@ name z -> variable local 0 1 0 0 0
 """, """member plat: -> structure 0 0
 member run: -> structure 0 2
 name plat -> structure 0 0
-call ms: -> method 0 0 0 0 0
+call ms: -> method 0 0 0 0 0 formals
 """, "win"),
     "os_member_missing": ("""probe:
     plat:
@@ -792,6 +792,109 @@ call ms: -> method 0 0 0 0 0
     run:
         plat\\ms()
 """, "refused B2 0 2 2\n", "linux"),
+    # a call takes the variables of the DATA of what it calls, in order, those under a modifier and those under the branch of an os
+    # receiver that the target takes among them; and gives a result where the DATA has a return
+    "formals_group": ("""probe:
+    adder:
+        int: a
+        @lmx: b
+        return: int
+        add:
+            return: a
+    return: int
+    run:
+        adder\\add(1 2)
+""", """member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 3 formals a b returns
+"""),
+    "formals_modifier": ("""probe:
+    adder:
+        const: int: a 1
+        int: b
+        add:
+            return: a
+    return: int
+    run:
+        adder\\add()
+""", """member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 2 formals a b
+"""),
+    "formals_win": ("""probe:
+    adder:
+        os:
+            win:
+                int: w
+            default:
+                int: d
+        add:
+            return: 0
+    return: int
+    run:
+        adder\\add()
+""", """member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 1 formals w
+""", "win"),
+    "formals_default": ("""probe:
+    adder:
+        os:
+            win:
+                int: w
+            default:
+                int: d
+        add:
+            return: 0
+    return: int
+    run:
+        adder\\add()
+""", """member adder: -> structure 0 0
+member run: -> structure 0 2
+name adder -> structure 0 0
+call add: -> method 0 0 1 formals d
+""", "linux"),
+    # the right side of a named signature is one description of DATA: the address of a template, a group, or TYPEs joined by ->;
+    # a value, a call and an operation of values are not, B7
+    "signature_forms": ("""probe:
+    Sum :: @SumData
+    Sig :: (int: a; int: b; return: int)
+    Fun :: int -> (int int)
+    Pair :: (int int)
+    SumData:
+        int: a
+        return: int
+    return: int
+    run:
+        return: 0
+""", """alias (Sum :: @SumData) -> type 0 0
+alias (Sig :: (int(a) int(b) return(int))) -> type 0 1
+alias (Fun :: int -> (int int)) -> type 0 2
+alias (Pair :: (int int)) -> type 0 3
+member SumData: -> structure 0 4
+member run: -> structure 0 6
+"""),
+    "signature_value": ("""probe:
+    Sum :: 5
+    return: int
+    run:
+        return: 0
+""", "refused B7 0 0 2\n"),
+    "signature_call": ("""probe:
+    Sum :: f()
+    return: int
+    run:
+        return: 0
+""", "refused B7 0 0 2\n"),
+    "signature_operation": ("""probe:
+    Sum :: int + int
+    return: int
+    run:
+        return: 0
+""", "refused B7 0 0 3\n"),
     "outside_declared": ("""probe:
     return: int
     run:

@@ -685,7 +685,7 @@ print: 1+2*3
 
 The body retains five fields: `1`, `+`, `2`, `*`, `3`. The exact identifier `` `1+2*3` `` is retained whole as one name. Likewise, `+` and exact `` `+` `` are different tokens: the enclosing backticks belong to the name.
 
-Composite symbols `:=`, `.:`, `**`, `::`, `->` and compound assignments are read whole. `==` is not among them: the parser reads it as two `=` atoms, so `a == b` is `a`, `=`, `=`, `b`. The translator refuses it, because LMX has no operation `==`: equality is `=`. For example, `::` does not split into two colons opening nested bodies. The exception for two slice separators belongs specifically to the [square index context](#array-slices).
+Composite symbols `:=`, `.:`, `**`, `::`, `->` and compound assignments are read whole. `==` is not among them: the parser reads it as two `=` atoms, so `a == b` is `a`, `=`, `=`, `b`. The translator refuses it, because LMX has no operation `==`: equality is `=`. For example, `::` does not split into two colons opening nested bodies. Inside a square the parser reads it whole as well; the reading of the square, at compile time, counts it as two slice separators ([5.7](#array-slices)).
 
 Prefix and suffix positions are also retained in the source form: `++counter`, `counter++`, `--counter`, `counter--`. Exact `` `++counter` `` remains one atom. When a group precedes or follows a symbol, its boundary is retained: `(a b c) op (d e f)` contains two groups around `op`.
 

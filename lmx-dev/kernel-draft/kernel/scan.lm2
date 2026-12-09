@@ -774,8 +774,13 @@ Scan:
                     return: Scan\answer\done
                 ---
             return: Scan\answer\done
-        # one decision at scan_index; none to go on
+        # one decision at scan_index; none to go on. The byte 0 belongs to raw text and comments alone
+        # (html/LMX_grammar.en.md, "1.2 Names")
         step:
+            if: text[layout\scan_index] = 0 && layout\token != Scan\token\multiline_quote && layout\token != Scan\token\comment && layout\token != Scan\token\fence
+                layout\refusal := 30
+                layout\token_start := layout\scan_index
+                return: Scan\answer\refused
             if: layout\token = Scan\token\quoted
                 return: in_quoted()
             if: layout\token = Scan\token\multiline_quote
@@ -815,7 +820,8 @@ Scan:
             if: width > 0U
                 layout\scan_index := i + 1U + width
             else:
-                if: i + 1U < byte_count
+                # the backslash takes no byte 0, which the next step refuses
+                if: i + 1U < byte_count && text[i + 1U] != 0
                     layout\scan_index := i + 2U
                 else:
                     layout\scan_index := i + 1U
@@ -1215,8 +1221,6 @@ Scan:
                     if: Text\value\is_line_break(text[i]) != 0
                         return: Scan\document_slice_index_code_message_to_int\refused(document, slice, i, 19, "unescaped newline in string literal")
                     ---
-                if: quote = '`' && text[i] = 0
-                    return: Scan\document_slice_index_code_message_to_int\refused(document, slice, i, 30, "NUL byte in exact quoted identifier")
                 if: quote = '`' && text[i] = '`' && i + 1U < end_index && text[i + 1U] = '`'
                     i := i + 2U
                     continue

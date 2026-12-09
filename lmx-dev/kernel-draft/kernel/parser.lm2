@@ -961,7 +961,10 @@ Parser:
             size_t: line 0U
             size_t: column 0U
             Parser\text_byte_count_index_base_line_base_column_out_line_out_column\position_in_slice(document\source, document\source_length, layout\token_start, 1U, 1U, @line, @column)
-            Parser\document_code_line_column_message\set_diagnostic(document, layout\refusal, line, column, "raw quote fence length exceeds 80 characters")
+            @char: message "raw quote fence length exceeds 80 characters"
+            if: layout\refusal = 30
+                message := "NUL byte outside raw text and comments"
+            Parser\document_code_line_column_message\set_diagnostic(document, layout\refusal, line, column, message)
             return: Parser\step\stopped
         # the block of a *** or === fence line: a comment of the root level, or a string at the deepest level
         fence_finish:

@@ -7,7 +7,8 @@ tree of the source, its `##` tails dropped and a block text atom written as the 
 `REFUSED code line:column message`. Where the former P0 differs from the grammar (a dedent through several levels,
 end/return/until as trailers) the tree is written here from the grammar (GRAMMAR). It drops comments, so the trees that
 show them are written from the rule of PORT (COMMENTS). OUT_FILE is tests/parser-stream-reference.txt: for each case a
-line `== name source-bytes tree-bytes comments`, the source (\ written \\ and CR written \r) and the expected text.
+line `== name source-bytes tree-bytes comments`, the source (\ written \\, CR written \r and the byte 0 written \0) and
+the expected text.
 parser-stream-long.txt beside it is a file longer than one part of parse_file.
 """
 import pathlib
@@ -146,6 +147,12 @@ GRAMMAR = {
                    'structure fields=3\n  frame head="g" body=structure fields=2\n    atom "-"\n    atom "x"\n'
                    '  frame head="f" body=structure fields=4\n    atom "a"\n    atom "+"\n    atom "-"\n'
                    '    atom "b"\n  MIX structure fields=3\n    atom "c"\n    atom "-"\n    atom "d"\n'),
+    # the byte 0 belongs to raw text and comments alone (grammar 1.2)
+    "refused_zero_word": ("a\0b\n", "REFUSED 30 1:2 NUL byte outside raw text and comments\n"),
+    "refused_zero_exact": ("x `a\0b`\n", "REFUSED 30 1:5 NUL byte outside raw text and comments\n"),
+    "refused_zero_string": ('x "a\0b"\n', "REFUSED 30 1:5 NUL byte outside raw text and comments\n"),
+    "zero_raw": ('"""a\0b"""\n===\nc\0\n===\nd # \0\n***\n\0\n***\n',
+                 'structure fields=3\n  atom ""a\\0b""\n  atom ""c\\0""\n  atom "d"\n'),
     # end, return and until are ordinary fields where they are written
     "end_words": ("f:\n    x\nend: f\nreturn: 0\nuntil: y\n",
                   'structure fields=4\n  frame head="f" body=structure fields=1\n    atom "x"\n'
@@ -366,8 +373,9 @@ def former(tool: pathlib.Path, source: pathlib.Path) -> str:
 
 
 def case(name: str, source: str, expected: str, comments: int) -> bytes:
-    # a source's \ and CR are written \\ and \r: git keeps the file's line ends as LF
-    data = source.encode("utf-8").replace(b"\\", b"\\\\").replace(b"\r", b"\\r")
+    # a source's \, CR and byte 0 are written \\, \r and \0: git keeps the file's line ends as LF, and a tracked text
+    # file holds no byte 0
+    data = source.encode("utf-8").replace(b"\\", b"\\\\").replace(b"\r", b"\\r").replace(b"\0", b"\\0")
     tree = expected.encode("utf-8")
     return f"== {name} {len(data)} {len(tree)} {comments}\n".encode("ascii") + data + tree
 

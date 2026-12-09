@@ -1036,7 +1036,16 @@ ParserRandomCheck:
                     kind := 16U
                 # 1.2 and 1.3: a sign is an atom of its own (the parser knows no unary operators); it may be glued to the field
                 # before it and to the field after it
-                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && pick\value(14U) = 0U
+                # 2.3: a sign is a comma segment of its own only in a list that holds a comma: a body with commas gets the comma on both
+                # sides of the sign (the separator and after_group below), so that body needs another field; family 6 writes skipped positions
+                size_t: sign_ok 0U
+                if: st_nocomma[top] = 1U
+                    sign_ok := 1U
+                if: st_nocomma[top] = 0U && current_family != 6U && st_first[top] = 1U
+                    sign_ok := 1U
+                if: st_nocomma[top] = 0U && current_family != 6U && st_left[top] >= 2U
+                    sign_ok := 1U
+                if: kind = 0U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && sign_next = 0U && sign_ok = 1U && pick\value(14U) = 0U
                     kind := 17U
                 if: sign_next = 1U && st_mode[top] = 0U && path_left = 0U && path_forced = 0U && kind != 17U
                     kind := 0U
@@ -1158,6 +1167,16 @@ ParserRandomCheck:
                         text_str\add("\t")
                 if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 1U
                     space_sep\run()
+                # 2.3: the sign of a body with commas is a comma segment of its own: the comma before it is written here
+                if: kind = 17U && st_nocomma[top] = 0U && st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U
+                    size_t: sign_comma pick\value(3U)
+                    if: sign_comma = 0U
+                        text_str\add(",")
+                    if: sign_comma = 1U
+                        text_str\add(", ")
+                    if: sign_comma = 2U
+                        text_str\add(" , ")
+                    glued := 1U
                 if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U && path_forced = 0U && st_nocomma[top] = 0U
                     separator\run()
                 popped := 0U
@@ -1206,6 +1225,7 @@ ParserRandomCheck:
                         dump_str\add("atom \"")
                         dump_slice\add(sign_at, text_used - sign_at)
                         dump_str\add("\"\n")
+                        after_group := 1U
                         return
                     dump_indent\add(depth)
                     dump_str\add("atom \"")

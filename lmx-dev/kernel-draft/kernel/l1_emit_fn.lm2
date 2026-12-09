@@ -24,6 +24,8 @@ L1EmitFn:
     @char: function_path 0
     int: function_exported 0
     @lmx: unit_body 0
+    # 1 makes unit_text print the prototype of each CODE method of unit_body (its static part, section 7p) instead of its function
+    int: prototypes 0
     return: @char
     # the texts of the rules a refusal names
     rule:
@@ -33,6 +35,9 @@ L1EmitFn:
         ---
         unit_group:
             return: "a unit holds a group with no name, or a group whose value is no Structure"
+        ---
+        unit_member:
+            return: "a member of a unit group has no name (a unit group holds declarations and CODE methods, each named)"
         ---
         memory:
             return: "out of memory for a function text"
@@ -277,6 +282,39 @@ L1EmitFn:
                 Memory\address\free(body)
             return: out
     ---
+    # the prototype of one CODE method, as a new text (section 7p): static unless exported, then the signature of the method under
+    # name and a semicolon; the text is 0 when the signature is refused
+    prototype_of:
+        @KernelArena: arena
+        @lmx: data
+        @lmx: name
+        int: exported
+        return: @char
+        text:
+            @char: signature L1EmitDecl\signature_text(arena := arena, body := data, signature_name := name, refused_rule := refused_rule, refused_node := refused_node)
+            if: signature = 0
+                return: 0
+            size_t: prefix 0U
+            if: exported = 0
+                prefix := 7U
+            size_t: signature_size Memory\text\measure(signature)
+            size_t: total prefix + signature_size + 2U
+            @char: proto (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+            if: proto = 0
+                Memory\address\free(signature)
+                return: 0
+            size_t: at 0U
+            if: prefix != 0U
+                Memory\destination_source_count\copy(proto "static " prefix)
+                at := prefix
+            Memory\destination_source_count\copy(proto + at signature signature_size)
+            at := at + signature_size
+            Memory\destination_source_count\copy(proto + at ";\n" 2U)
+            proto[total] := 0
+            Memory\address\free(signature)
+            return: proto
+        ---
+    ---
     # the C name of function_path, as a new text (section 7n)
     c_name_of:
         return: c_name\text(function_path Memory\text\measure(function_path))
@@ -323,6 +361,11 @@ L1EmitFn:
             size_t: m L1Graph\first_active\index(arena group_value 0U)
             while: m < members
                 @@: method_cell L1Graph\slot_at\address(group_value m)
+                # a text value is a Structure of one unnamed member, so a member with no name is refused here, not skipped
+                if: L1Graph\cell_name\lookup(arena method_cell) = 0
+                    refusal\refuse(rule\unit_member(), group_name)
+                    unit_begin()
+                    return: 0
                 if: L1EmitDecl\code_child\check(arena method_cell) != 0
                     @lmx: method_name L1Graph\cell_name\lookup(arena method_cell)
                     @lmx: method_code \method_cell
@@ -365,7 +408,11 @@ L1EmitFn:
                     @char: held_out_again out
                     size_t: held_used_again used
                     size_t: held_room_again room
-                    @char: piece method_text\text(arena := arena, data := group_value, code := method_code, name := text_name, exported := exported_item)
+                    @char: piece 0
+                    if: prototypes != 0
+                        piece := prototype_of\text(arena := arena, data := group_value, name := text_name, exported := exported_item)
+                    else:
+                        piece := method_text\text(arena := arena, data := group_value, code := method_code, name := text_name, exported := exported_item)
                     out := held_out_again
                     used := held_used_again
                     room := held_room_again

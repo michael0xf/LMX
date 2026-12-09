@@ -1,0 +1,58 @@
+# The unit of phase P2 (stage 3, P2-C-BODIES section 7p): the C text of one translator invocation, which emits one .c (L1_spec 17).
+# Its parts come in this order: the declarations (L1EmitHeader with guard 0: the preamble, the #include lines, the aliases, the
+# struct and enum declarations, and the prototype: groups); the prototypes of its CODE methods (L1EmitFn unit_text with
+# prototypes 1: one line each, static unless exported, so that every method is declared before its use, as -Wall needs for
+# implicit declarations); a blank line; and the functions in order (L1EmitFn unit_text). The caller gives two roots of one
+# translation: declarations holds the declaration items only, and methods holds the groups of CODE methods only. A refused
+# part makes the whole unit 0; its rule and the graph name of the node it refuses are written into the caller's records.
+L1Unit:
+    @KernelArena: arena
+    @lmx: declarations
+    @lmx: methods
+    @char: source
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    return: @char
+    # the text of the unit, or 0 when a part is refused (the refusal is in the caller's records)
+    write:
+        @char: head L1EmitHeader\write(arena := arena, unit := declarations, source := source, guard := 0, refused_rule := refused_rule, refused_node := refused_node)
+        if: head = 0
+            return: 0
+        @char: statics L1EmitFn\unit_text(arena := arena, unit_body := methods, prototypes := 1, refused_rule := refused_rule, refused_node := refused_node)
+        if: statics = 0
+            Memory\address\free(head)
+            return: 0
+        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, refused_rule := refused_rule, refused_node := refused_node)
+        if: functions = 0
+            Memory\address\free(head)
+            Memory\address\free(statics)
+            return: 0
+        @char: unit_out join\text(head := head statics := statics functions := functions)
+        Memory\address\free(head)
+        Memory\address\free(statics)
+        Memory\address\free(functions)
+        return: unit_out
+    ---
+    # the three texts in one new text: the head, the statics, a blank line, and the functions (0 when the memory is out)
+    join:
+        @char: head
+        @char: statics
+        @char: functions
+        return: @char
+        text:
+            size_t: head_size Memory\text\measure(head)
+            size_t: statics_size Memory\text\measure(statics)
+            size_t: functions_size Memory\text\measure(functions)
+            size_t: total head_size + statics_size + 1U + functions_size
+            @char: joined (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+            if: joined = 0
+                return: 0
+            Memory\destination_source_count\copy(joined head head_size)
+            Memory\destination_source_count\copy(joined + head_size statics statics_size)
+            joined[head_size + statics_size] := 10
+            Memory\destination_source_count\copy(joined + head_size + statics_size + 1U functions functions_size)
+            joined[total] := 0
+            return: joined
+        ---
+    ---
+---

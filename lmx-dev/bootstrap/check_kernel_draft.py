@@ -78,6 +78,7 @@ CASES = {
     "l1_receivers": "L1ReceiversCheck\\run",
     "l1_emit_fn": "L1EmitFnCheck\\run",
     "l1_platform": "L1PlatformCheck\\run",
+    "l1_unit": "L1UnitCheck\\run",
 }
 
 # Exit status a case must end with, by the target OS; a case not listed ends normally with 0.  abort() is SIGABRT on

@@ -72,4 +72,6 @@ DraftAcceptance:
             return: L1EmitFnCheck\run()
         if: Memory\left_right\compare(selected "l1_platform") = 0
             return: L1PlatformCheck\run()
+        if: Memory\left_right\compare(selected "l1_unit") = 0
+            return: L1UnitCheck\run()
         return: 251

@@ -1,0 +1,400 @@
+{
+  "format": "lmx-review-evidence-1",
+  "basis": {
+    "base": "0f2fb14f71a7ef37329576fc54d3b8dcf0451657",
+    "previous_audit_base": "8b6c65e0bbb3a5fe2e1fe05728a4f0b374ef1cbd",
+    "branch": "main",
+    "pull_command": "git pull --ff-only --no-stat origin main",
+    "pull_result": "Already up to date.",
+    "scope": "Repeat code/design audit; deliver review patch, no production implementation fixes",
+    "author_clarification": "independent immutable сборщик мусора обходит стороной; дескрипторы типов не удаляются и адреса не перемещаются"
+  },
+  "method_boundaries": {
+    "native_parser": "Existing ParserStreamCheck as dumper. Empty expected output deliberately produces exit 7; no full suite.",
+    "one_past": "Diagnostic comparison: exit 0 confirms the reported refusals after positive interior-pointer controls. Not normative acceptance.",
+    "bootstrap": "Analysis, flow validation and C generation in memory, no execution of generated C.",
+    "static_only": [
+      "A1",
+      "A2",
+      "A6",
+      "A7"
+    ],
+    "design_only": [
+      "D1"
+    ]
+  },
+  "service": {
+    "transport": "astra-mcp-stdlib",
+    "stale": false,
+    "sourceChecks": {
+      "name": "python-bootstrap",
+      "automaticRoots": [
+        "src/",
+        "lmx-dev/"
+      ],
+      "producer": "lmx-dev/bootstrap/bootstrap.py",
+      "configured": true,
+      "legacyPermitRequired": false,
+      "executesProgram": false,
+      "phases": {
+        "syntax": "Python bootstrap syntax",
+        "static": "Python bootstrap validation (C lowering in memory)",
+        "translate": "Python bootstrap C translation"
+      },
+      "coverage": "The temporary bootstrap subset, not the complete language or a kernel self-build.",
+      "lock": "build2/lmx_dev/machine.lock.d",
+      "pipelineBusy": false
+    },
+    "legacyCompilerWindow": "closed"
+  },
+  "rule_verification": [
+    {
+      "rule": "kernel.redesign",
+      "source": {
+        "file": "docs/spec/CORE.md",
+        "anchor": "kernel-from-scratch",
+        "lineStart": 32,
+        "lineEnd": 49
+      },
+      "sectionHash": "63c0aebbeb1a5ca2315a8edda90042f7845709210158065acc7280ddef46ca63",
+      "text_matches_file": true
+    },
+    {
+      "rule": "kernel.value_record",
+      "source": {
+        "file": "docs/spec/kernel-implementation.en.md",
+        "anchor": "value-record",
+        "lineStart": 152,
+        "lineEnd": 242
+      },
+      "sectionHash": "5725e27db7037f6c763cecddddd3329b85e2802465362853a6904660be53140b",
+      "text_matches_file": true
+    },
+    {
+      "rule": "docs/spec/L2_spec_en.md#arena",
+      "source": {
+        "file": "docs/spec/L2_spec_en.md",
+        "anchor": "arena",
+        "lineStart": 383,
+        "lineEnd": 397
+      },
+      "sectionHash": "1b4736a1be42b49816c73bdc271f2b31148f7ecacb9a987385b7af4020dafc74",
+      "text_matches_file": true
+    },
+    {
+      "rule": "expression.notation",
+      "source": {
+        "file": "docs/spec/LMX_grammar.en.md",
+        "anchor": "expression-notation",
+        "lineStart": 940,
+        "lineEnd": 944
+      },
+      "sectionHash": "8c0528be6ecf073adb54c3f68e63ba2c2f78a74a37c81850ce7d3833cce33b79",
+      "text_matches_file": true
+    }
+  ],
+  "translation": {
+    "parser": {
+      "result": "passed",
+      "execution": "completed",
+      "stale": false,
+      "entry": "ParserStreamCheck\\run",
+      "durationSeconds": 23.255,
+      "receipt": "build2/lmx_dev/runs/20261209-045824-cd0df18974b6/receipt.json",
+      "artifactFiles": [
+        "build2/lmx_dev/runs/20261209-045824-cd0df18974b6/output.c",
+        "build2/lmx_dev/runs/20261209-045824-cd0df18974b6/closure.json"
+      ],
+      "bootstrapProducerSha256": "7a011c10578328e5bbeea2bd4fded892f2904c10825c5cfe3010dfe96f334a4d"
+    },
+    "one_past": {
+      "result": "passed",
+      "execution": "completed",
+      "stale": false,
+      "entry": "OnePastProbe\\run",
+      "durationSeconds": 11.921,
+      "receipt": "build2/lmx_dev/runs/20261209-050517-4ab7ed9c2d62/receipt.json",
+      "artifactFiles": [
+        "build2/lmx_dev/runs/20261209-050517-4ab7ed9c2d62/output.c",
+        "build2/lmx_dev/runs/20261209-050517-4ab7ed9c2d62/closure.json"
+      ],
+      "bootstrapProducerSha256": "7a011c10578328e5bbeea2bd4fded892f2904c10825c5cfe3010dfe96f334a4d"
+    }
+  },
+  "native_parser": {
+    "base": "0f2fb14f71a7ef37329576fc54d3b8dcf0451657",
+    "service_receipt": "build2/lmx_dev/runs/20261209-045824-cd0df18974b6/receipt.json",
+    "C_sha256": "8cff9433df0e444a95cf893505adecd0c703018fbf0b1a75495210f45c4ede69",
+    "executable_sha256": "81b71148b6848fcda1c69dd09d918ba41529ddce1594bb8f5079ac76cabb2660",
+    "compile": {
+      "command": [
+        "gcc",
+        "-std=c99",
+        "-O0",
+        "-Werror=implicit-function-declaration",
+        "-pthread",
+        "/workspace/scratch/c1993b4bc38f/LMX/build2/lmx_dev/runs/20261209-045824-cd0df18974b6/output.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/c1993b4bc38f/re-audit-20261209/native-parser/parser_stream"
+      ],
+      "exit_code": 0,
+      "seconds": 4.556
+    },
+    "method": "Existing ParserStreamCheck used as a graph dumper with empty expected bytes; diagnostic exit 7 is deliberate, not a full-suite result.",
+    "cases": [
+      {
+        "case": "control",
+        "source": "x: 0.5\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"0.5\"\n\nfailed case:\ncontrol\n",
+        "stderr": ""
+      },
+      {
+        "case": "inline_dot",
+        "source": "x: .5\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"0.5\"\n\nfailed case:\ninline_dot\n",
+        "stderr": ""
+      },
+      {
+        "case": "after_other",
+        "source": "x: 1 .2\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"1\"\n    atom \"0.2\"\n\nfailed case:\nafter_other\n",
+        "stderr": ""
+      },
+      {
+        "case": "bare_line",
+        "source": ".5\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  structure fields=1\n    atom \"5\"\n\nfailed case:\nbare_line\n",
+        "stderr": ""
+      },
+      {
+        "case": "indented_line",
+        "source": "A:\n    .5\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"A\" body=structure fields=2\n    atom \".\"\n    atom \"5\"\n\nfailed case:\nindented_line\n",
+        "stderr": ""
+      },
+      {
+        "case": "dotted_level",
+        "source": "A:\n..5\n",
+        "exit_code": 7,
+        "stdout": "REFUSED 13 2:3 source level increase must be one step\n\nfailed case:\ndotted_level\n",
+        "stderr": ""
+      },
+      {
+        "case": "golden_dot_numbers",
+        "source": "c:\n    .5 .5\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"c\" body=structure fields=3\n    atom \".\"\n    atom \"5\"\n    atom \"0.5\"\n\nfailed case:\ngolden_dot_numbers\n",
+        "stderr": ""
+      },
+      {
+        "case": "lmx_equal",
+        "source": "x: 1 = 1\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"1\"\n    atom \"=\"\n    atom \"1\"\n\nfailed case:\nlmx_equal\n",
+        "stderr": ""
+      },
+      {
+        "case": "c_equal",
+        "source": "x: 1 == 1\n",
+        "exit_code": 7,
+        "stdout": "REFUSED 6 1:6 unexpected character in field list\n\nfailed case:\nc_equal\n",
+        "stderr": ""
+      },
+      {
+        "case": "dot_modifier",
+        "source": "x: 1.(2)+3\n",
+        "exit_code": 7,
+        "stdout": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"1\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"3\"\n\nfailed case:\ndot_modifier\n",
+        "stderr": ""
+      }
+    ]
+  },
+  "bootstrap": {
+    "base": "0f2fb14f71a7ef37329576fc54d3b8dcf0451657",
+    "scope": "analyse, flow validation, C generation; generated C not executed",
+    "cases": [
+      {
+        "group": "parent",
+        "case": "zero",
+        "argument": "0",
+        "source": "probe:\n    return: int\n    run:\n        []int: a [1 2]\n        int: z 0\n        sys\\changeParent(a 0)\n        return: 0\n",
+        "result": "accepted",
+        "generated_C_bytes": 44329,
+        "generated_C_sha256": "ca7db0a7a690bae9d2f27f768bb27d5876199e3e66b67d1993a7d48fc02d5890"
+      },
+      {
+        "group": "parent",
+        "case": "zero_hex",
+        "argument": "0x0",
+        "source": "probe:\n    return: int\n    run:\n        []int: a [1 2]\n        int: z 0\n        sys\\changeParent(a 0x0)\n        return: 0\n",
+        "result": "refused",
+        "exception": "BootstrapError",
+        "message": "zero_hex.lm2:6:28: the new parent is a Structure reference or 0"
+      },
+      {
+        "group": "parent",
+        "case": "zero_unsigned",
+        "argument": "0U",
+        "source": "probe:\n    return: int\n    run:\n        []int: a [1 2]\n        int: z 0\n        sys\\changeParent(a 0U)\n        return: 0\n",
+        "result": "refused",
+        "exception": "BootstrapError",
+        "message": "zero_unsigned.lm2:6:28: the new parent is a Structure reference or 0"
+      },
+      {
+        "group": "parent",
+        "case": "zero_expression",
+        "argument": "(1 - 1)",
+        "source": "probe:\n    return: int\n    run:\n        []int: a [1 2]\n        int: z 0\n        sys\\changeParent(a (1 - 1))\n        return: 0\n",
+        "result": "refused",
+        "exception": "BootstrapError",
+        "message": "zero_expression.lm2:6:28: the new parent is a Structure reference or 0"
+      },
+      {
+        "group": "parent",
+        "case": "zero_local",
+        "argument": "z",
+        "source": "probe:\n    return: int\n    run:\n        []int: a [1 2]\n        int: z 0\n        sys\\changeParent(a z)\n        return: 0\n",
+        "result": "refused",
+        "exception": "BootstrapError",
+        "message": "zero_local.lm2:6:28: the new parent is a Structure reference or 0"
+      },
+      {
+        "group": "equality",
+        "case": "lmx_equal",
+        "argument": "=",
+        "source": "probe:\n    return: int\n    run:\n        return: 1 = 1\n",
+        "result": "accepted",
+        "generated_C_bytes": 43445,
+        "generated_C_sha256": "e54d8eb4c0a27909f9736f0e349e3e89e9f751b4ff7838d9e43ce08effc68de2"
+      },
+      {
+        "group": "equality",
+        "case": "c_equal",
+        "argument": "==",
+        "source": "probe:\n    return: int\n    run:\n        return: 1 == 1\n",
+        "result": "refused",
+        "exception": "BootstrapError",
+        "message": "c_equal.lm2:4:19: `==` is not an LMX operation; equality is `=`"
+      }
+    ]
+  },
+  "one_past": {
+    "base": "0f2fb14f71a7ef37329576fc54d3b8dcf0451657",
+    "entry": "OnePastProbe\\run",
+    "source": "lmx-dev/review/2026-12-09-recheck/one_past_probe.lm2",
+    "service_receipt": "build2/lmx_dev/runs/20261209-050517-4ab7ed9c2d62/receipt.json",
+    "C_sha256": "f9f8295a1dd656e5faa991597cf1f2578dcb193540c9d71ba6323c582571c98a",
+    "compile": {
+      "command": [
+        "gcc",
+        "-std=c99",
+        "-O0",
+        "-Werror=implicit-function-declaration",
+        "-pthread",
+        "/workspace/scratch/c1993b4bc38f/LMX/build2/lmx_dev/runs/20261209-050517-4ab7ed9c2d62/output.c",
+        "-lm",
+        "-o",
+        "/workspace/scratch/c1993b4bc38f/re-audit-20261209/one_past_probe"
+      ],
+      "exit_code": 0,
+      "seconds": 2.232
+    },
+    "run": {
+      "exit_code": 0,
+      "stdout": "one-past probe: interior retention and copy accepted\none-past probe: owner found, retention and copy refused\n",
+      "stderr": ""
+    },
+    "binary_sha256": "6eb70df4207ad333d59963bf5f61d76026e4f147a78aa65fd33920a28daa0ebb",
+    "probe_sha256": "2e3808b571c155ab26973d3f75d5a1db1c46a29dbfa1117c5d4f58130187a365"
+  },
+  "documentation_validation": {
+    "result": "rejected",
+    "execution": "completed",
+    "stale": false,
+    "report": "build2/lmx_dev/docs-checks/20261209-051502-8d240f3b5266/report.json",
+    "files": [
+      "lmx-dev/review/09-Dec-2026-Astra-kernel-draft.md",
+      "lmx-dev/review/README.md"
+    ],
+    "checks": [
+      {
+        "name": "check_docs",
+        "status": "fail",
+        "exitCode": 1,
+        "firstLines": [
+          "Traceback (most recent call last):",
+          "AssertionError: Broken link in README.ru.md: projects/README.md"
+        ],
+        "failureLocation": {
+          "file": "tools/check_docs.py",
+          "line": 38
+        }
+      },
+      {
+        "name": "build_semantics",
+        "status": "pass",
+        "exitCode": 0,
+        "firstLines": [
+          "Verified 38 paired semantic chapters, 14 satisfies cases and both verbatim source snapshots."
+        ],
+        "failureLocation": null
+      },
+      {
+        "name": "verify_documentation",
+        "status": "pass",
+        "exitCode": 0,
+        "firstLines": [
+          "{\"status\": \"PASS\", \"checks\": {\"json_files\": 355, \"historical_or_inventory_reference_records\": 13, \"md_files\": 656, \"lmx_listings\": 2685, \"lm3_files\": 520, \"lmx_files\": 135, \"foreign_sources_compared\": 0, \"foreign_sources_reviewed_changes\": 0}, \"error_count\": 0}"
+        ],
+        "failureLocation": null
+      },
+      {
+        "name": "render-semantics",
+        "status": "pass",
+        "exitCode": 0,
+        "firstLines": [],
+        "failureLocation": null
+      },
+      {
+        "name": "render-grammar",
+        "status": "pass",
+        "exitCode": 0,
+        "firstLines": [],
+        "failureLocation": null
+      },
+      {
+        "name": "manifest",
+        "status": "pass",
+        "entries": 2323,
+        "staleEntries": 0
+      },
+      {
+        "name": "catalogue",
+        "status": "pass",
+        "rules": 0,
+        "failedRules": 0
+      },
+      {
+        "name": "bytes",
+        "status": "pass",
+        "files": 2,
+        "findings": 0
+      }
+    ],
+    "scope_note": "Global check_docs stopped at README.ru.md -> projects/README.md: target exists in the pinned Git tree but is outside this sparse checkout. This is not a repository finding. No full documentation-gate pass is claimed.",
+    "local_review_checks": {
+      "pinned_source_links": 47,
+      "source_files_and_line_bounds_valid": true,
+      "local_evidence_links_valid": true,
+      "json_valid": true,
+      "utf8_lf_files": 5,
+      "control_bytes_absent": true
+    }
+  }
+}

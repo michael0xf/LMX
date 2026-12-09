@@ -564,4 +564,35 @@ L1EmitExpr:
             return: 0
         return: out
     ---
+    # the actuals of a call written in brackets, (a, b): the children of body are written the way a call writes them, a comma
+    # between two actuals; 0 when a form is refused or the memory is out
+    actuals_text:
+        if: body = 0
+            refusal\refuse(rule\empty(), 0)
+            return: 0
+        if: begin() = 0
+            return: 0
+        count := 0U
+        capacity := 0U
+        jobs := 0
+        last_kind := 1
+        deref_state := 0
+        sys_name := 0
+        failed := 0
+        word\add("(")
+        if: push\body(3 body 0) = 0
+            run()
+        if: jobs != 0
+            Memory\address\free(jobs)
+        jobs := 0
+        count := 0U
+        capacity := 0U
+        take := 0U
+        from := 0U
+        if: failed != 0
+            Memory\address\free(out)
+            out := 0
+            return: 0
+        return: out
+    ---
 ---

@@ -607,6 +607,13 @@ layout:
         size_t: operands
         size_t: ops
         int: deref_wait
+    # a name given to a method of a unit by the function emission (L1EmitFn, section 7n): the C name and the path it was given
+    # for, both as bytes with their sizes; a name is kept until the unit ends
+    L1FnName:
+        @char: name
+        size_t: name_size
+        @char: path
+        size_t: path_size
     # a frame of the statement printer (L1EmitStmt): a body open in the walk, its list, the next index of it, its count of
     # cells, and whether its end writes a closing brace (the body of a block does, the root list does not)
     L1StmtFrame:

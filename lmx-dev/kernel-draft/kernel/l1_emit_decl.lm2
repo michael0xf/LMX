@@ -13,6 +13,8 @@
 L1EmitDecl:
     @KernelArena: arena
     @lmx: body
+    # the name of the method signature_text spells; its DATA is body (named actuals of the caller, as for block_text)
+    @lmx: signature_name 0
     @char: out 0
     size_t: used 0U
     size_t: room 0U
@@ -131,18 +133,6 @@ L1EmitDecl:
             if: size != 0U
                 Memory\destination_source_count\copy(out + used text size)
             used := used + size
-            out[used] := 0
-            return: 0
-    ---
-    # one character at the end of the buffer
-    char_put:
-        char: value
-        return: int
-        add:
-            if: grow\ensure(1U) != 0
-                return: 1
-            out[used] := value
-            used := used + 1U
             out[used] := 0
             return: 0
     ---
@@ -306,15 +296,15 @@ L1EmitDecl:
             if: protected_target != 0 || (fixed != 0 && steps = 0U)
                 if: text_put\add("const ") != 0
                     return: refusal\refuse(0, owner\of(arena current name))
-            if: word\write(arena base base_size) != 0 || char_put\add(' ') != 0
+            if: word\write(arena base base_size) != 0 || text_put\add(" ") != 0
                 return: refusal\refuse(0, owner\of(arena current name))
             size_t: k 0U
             while: k < steps
-                if: char_put\add('*') != 0
+                if: text_put\add("*") != 0
                     return: refusal\refuse(0, owner\of(arena current name))
                 k := k + 1U
             if: steps > 0U
-                if: char_put\add(' ') != 0 || (fixed != 0 && text_put\add("const ") != 0)
+                if: text_put\add(" ") != 0 || (fixed != 0 && text_put\add("const ") != 0)
                     return: refusal\refuse(0, owner\of(arena current name))
             if: ident_put\write(printed printed_size) != 0
                 return: refusal\refuse(0, owner\of(arena current name))
@@ -368,7 +358,7 @@ L1EmitDecl:
         write:
             if: name = 0
                 return: refusal\refuse(rule\name(), 0)
-            if: text_put\add("typedef struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || char_put\add(' ') != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+            if: text_put\add("typedef struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
                 return: refusal\refuse(0, name)
             if: text_put\add(";\n") != 0
                 return: refusal\refuse(0, name)
@@ -411,10 +401,10 @@ L1EmitDecl:
                 return: refusal\refuse(0, name)
             size_t: k 0U
             while: k < depth
-                if: char_put\add('*') != 0
+                if: text_put\add("*") != 0
                     return: refusal\refuse(0, name)
                 k := k + 1U
-            if: depth > 0U && char_put\add(' ') != 0
+            if: depth > 0U && text_put\add(" ") != 0
                 return: refusal\refuse(0, name)
             if: text_put\add(" (*") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(")(") != 0
                 return: refusal\refuse(0, name)
@@ -447,26 +437,34 @@ L1EmitDecl:
                 @lmx: token L1State\types\word\of(arena part)
                 if: token = 0
                     return: refusal\refuse(rule\alias(), alias)
-                if: char_put\add(' ') != 0 || word\write(arena (cast: (@char) token\storage) length(token)) != 0
+                if: text_put\add(" ") != 0 || word\write(arena (cast: (@char) token\storage) length(token)) != 0
                     return: refusal\refuse(0, alias)
                 at := at + 1U
                 part := L1Headers\cells\nth(arena value at)
-            if: char_put\add(' ') != 0 || ident_put\write((cast: (@char) alias\storage) length(alias)) != 0
+            if: text_put\add(" ") != 0 || ident_put\write((cast: (@char) alias\storage) length(alias)) != 0
                 return: refusal\refuse(0, alias)
             if: text_put\add(";\n") != 0
                 return: refusal\refuse(0, alias)
             return: 0
+    ---
+    # the digits of a number as one text: a decimal digit is one byte of it, and the hexadecimal letters follow the decimal ones
+    digit_table:
+        return: @char
+        text:
+            return: "0123456789abcdef"
+        ---
     ---
     # a non-negative number in decimal at the end of the buffer, from its highest place down
     decimal_put:
         ulonglong: value
         return: int
         write:
+            @char: digits digit_table\text()
             ulonglong: scale 1ULL
             while: value / scale >= 10ULL
                 scale := scale * 10ULL
             while: scale != 0ULL
-                if: char_put\add((cast: (char) (48ULL + (value / scale) % 10ULL))) != 0
+                if: bytes\add(digits + (cast: (size_t) ((value / scale) % 10ULL)) 1U) != 0
                     return: 1
                 scale := scale / 10ULL
             return: 0
@@ -546,6 +544,86 @@ L1EmitDecl:
             if: text_put\add(";\n\n") != 0
                 return: refusal\refuse(0, name)
             return: 0
+    ---
+    # a cell of DATA that is a CODE method of its parent (L1_spec section 11): a Structure named by no TYPE (neither a system TYPE
+    # nor a pointer written with @) and not a modifier wrapper (const:, immutable:); such a cell is the body of its own method,
+    # not a parameter
+    code_child:
+        @KernelArena: arena
+        @@: cell
+        return: int
+        check:
+            @lmx: value \cell
+            if: cell = 0 || value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            if: modifier\kind(arena cell) != 0
+                return: 0
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0 || length(name) = 0U
+                return: 0
+            if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            if: (cast: (int) ((cast: (@byte) name\storage)[0])) = 64
+                return: 0
+            @char: spelled L1Text\ctype\of((cast: (@char) name\storage) length(name))
+            if: spelled != 0
+                return: 0
+            return: 1
+    ---
+    # the C signature of a CODE method (L1_spec section 11): its result, its name and its parameters. DATA is the Structure of
+    # the parent: its return: declaration is the result (void without it), and every other declaration of DATA is a parameter,
+    # in order (void when there are none). The fields of the method itself are its body and are not written here
+    signature:
+        @KernelArena: arena
+        @lmx: data
+        @lmx: name
+        return: int
+        write:
+            if: name = 0 || data = 0 || Records\value\type_of((cast: (@byte) data)) != Types\arena_to_ref_lmx\structure(arena)
+                return: refusal\refuse(rule\prototype(), name)
+            size_t: total L1Graph\slots\count(data)
+            @@: ret_cell 0
+            size_t: i L1Graph\first_active\index(arena data 0U)
+            while: i < total
+                @@: field L1Graph\slot_at\address(data i)
+                if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena field) "return") != 0
+                    ret_cell := field
+                i := L1Graph\first_active\index(arena data i + 1U)
+            if: ret_cell = 0 && (text_put\add("void ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0)
+                return: refusal\refuse(0, name)
+            if: ret_cell != 0
+                @lmx: ret_value \ret_cell
+                if: ret_value = 0 || Records\value\type_of((cast: (@byte) ret_value)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: refusal\refuse(rule\prototype(), name)
+                size_t: first L1Graph\first_active\index(arena ret_value 0U)
+                if: first >= L1Graph\slots\count(ret_value)
+                    return: refusal\refuse(rule\prototype(), name)
+                if: declaration\write(arena L1Graph\slot_at\address(ret_value first) name) != 0
+                    return: 1
+            if: text_put\add("(") != 0
+                return: refusal\refuse(0, name)
+            size_t: written 0U
+            i := L1Graph\first_active\index(arena data 0U)
+            while: i < total
+                @@: param L1Graph\slot_at\address(data i)
+                if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena param) "return") = 0 && code_child\check(arena param) = 0
+                    if: written > 0U && text_put\add(", ") != 0
+                        return: refusal\refuse(0, name)
+                    if: declaration\write(arena param) != 0
+                        return: 1
+                    written += 1U
+                i := L1Graph\first_active\index(arena data i + 1U)
+            if: written = 0U && text_put\add("void") != 0
+                return: refusal\refuse(0, name)
+            if: text_put\add(")") != 0
+                return: refusal\refuse(0, name)
+            return: 0
+    ---
+    # the signature of a CODE method as text, without its body and without its semicolon
+    signature_text:
+        if: begin() = 0 || signature\write(arena body signature_name) != 0
+            return: 0
+        return: out
     ---
     # one prototype line: the return type (void when there is no return: declaration), the name of the function, and its
     # parameters in order, void when there are none. The return: declaration is the result; every other declaration of the

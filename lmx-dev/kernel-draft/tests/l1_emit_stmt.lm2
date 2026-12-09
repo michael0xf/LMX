@@ -107,9 +107,15 @@ L1EmitStmtCheck:
             # the header and the flat body of a while block (buildCore.lm1.c:387-388)
             if: written\expect("while: length > 0U\n    length := length - 1U\n" "    while (length > 0U) {\n    length = length - 1U;\n    }\n") != 0
                 return: 20
-            # refusals: a composite head of a call (the parser keeps no body for it), and a block without its vertical body
-            if: refused\expect("items[index]: 0\n" L1EmitStmt\rule\composite_head()) != 0
+            # a square glued after a word is the head of a call: its parts are written, then its actuals (records 819 and 820)
+            if: written\expect("items[index]: 0\n" "    items[index](0);\n") != 0
                 return: 21
+            if: written\expect("stack\\items[i]: x\n" "    stack->items[i](x);\n") != 0
+                return: 45
+            # the occurrence form [N]f is a composite head whose first part is a free square: it is refused by its rule
+            if: refused\expect("[2]f: 0\n" L1EmitStmt\rule\composite_head()) != 0
+                return: 46
+            # refusals: a block without its vertical body
             if: refused\expect("if: a\n" L1EmitStmt\rule\block_form()) != 0
                 return: 22
             # a nested block: the closing brace of the inner body is written before the statement that follows it in the outer

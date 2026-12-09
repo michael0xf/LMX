@@ -1,0 +1,80 @@
+# The child carrier of the draft: a child arena takes the conversion table of its canonical arena, so the answers for the same
+# spelled pairs are the same on every canonical arena (case 2 turned around); a child on the parent's canonical arena gives the
+# parent's answers (case 1); the Post of a child is its own (case 3). Each failing check returns its own code.
+ChildCheck:
+    return: int
+    run:
+        @KernelArena: parent Message\chunk_size\open(4096U)
+        if: parent = 0
+            return: 1
+        if: ChildCheck\answers\check(parent parent) != 1
+            return: 2
+        @KernelArena: same_child Message\canonical_chunk_size\open(parent 4096U)
+        if: same_child = 0
+            return: 3
+        if: ChildCheck\answers\check(same_child parent) != 1
+            return: 4
+        # case 3: a child Thread created from the parent has its own Post; an item accepted into its inbox does not reach the parent
+        # threads live in arenas opened from a canonical arena, as the ownership check does; the canonical arena itself holds none
+        @KernelArena: thread_arena Message\canonical_chunk_size\open(parent 8192U)
+        if: thread_arena = 0
+            return: 16
+        @lmx: parent_graph Graph\arena_parent_count\create(thread_arena 0 0U)
+        @lmx: child_graph Graph\arena_parent_count\create(parent 0 0U)
+        if: parent_graph = 0 || child_graph = 0
+            return: 5
+        @lmx: parent_thread Thread\arena_graph_limit\create(thread_arena parent_graph 10000U)
+        if: parent_thread = 0
+            return: 6
+        @lmx: child_thread Child\source_arena_child_arena_graph_eternal_roots_limit\create(parent same_child child_graph 0 10000U)
+        if: child_thread = 0
+            return: 7
+        # the inbox takes messages only: the target is the message of a donor arena, a fresh arena of the parent's canonical that
+        # has no owner yet (the canonical arena already has one from its opening)
+        @KernelArena: donor Message\canonical_chunk_size\open(parent 8192U)
+        if: donor = 0
+            return: 17
+        @lmx: message_graph Graph\arena_parent_count\create(donor 0 0U)
+        if: message_graph = 0
+            return: 8
+        @lmx: target Message\arena_graph\plain(donor message_graph)
+        if: target = 0
+            return: 8
+        if: ThreadMail\arena_item_target_donor_queue\accept(same_child child_thread target donor Post\lane\inbox) != Post\status\ok
+            return: 9
+        if: ThreadMail\item_queue_to_size_t\count(child_thread Post\lane\inbox) != 1U
+            return: 10
+        if: ThreadMail\item_queue_to_size_t\count(parent_thread Post\lane\inbox) != 0U
+            return: 11
+        # case 2 turned around: a child on another canonical arena, whose table is its own, gives the same answers
+        @KernelArena: other Message\chunk_size\open(4096U)
+        if: other = 0
+            return: 12
+        if: ChildCheck\answers\check(other other) != 1
+            return: 13
+        @KernelArena: other_child Message\canonical_chunk_size\open(other 4096U)
+        if: other_child = 0
+            return: 14
+        if: ChildCheck\answers\check(other_child other) != 1
+            return: 15
+        return: 0
+    answers:
+        @KernelArena: arena
+        @KernelArena: canonical
+        return: int
+        check:
+            # the TYPEs are the records of the canonical arena; the table answers in the arena. The pairs are those of ConversionCheck:
+            # int to long has a row that does not forbid it; void to int has a row that forbids it.
+            @lmx: int_type Types\arena_spelled_description\get(canonical "int")
+            @lmx: long_type Types\arena_spelled_description\get(canonical "long")
+            @lmx: void_type Types\arena_spelled_description\get(canonical "void")
+            if: int_type = 0 || long_type = 0 || void_type = 0
+                return: 0
+            # the arena finds the same int record by its bytes, which compares the names of the canonical namespace
+            if: Types\arena_bytes_description\get(arena "int" 3U) != int_type
+                return: 0
+            if: ConversionTable\admits\allowed(arena int_type long_type) != 1
+                return: 0
+            if: ConversionTable\admits\allowed(arena void_type int_type) != 0
+                return: 0
+            return: 1

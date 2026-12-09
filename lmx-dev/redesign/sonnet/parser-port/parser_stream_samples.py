@@ -97,12 +97,17 @@ GRAMMAR = {
                      'structure fields=3\n  atom "x"\n  structure fields=2\n    atom "y"\n    structure fields=1\n'
                      '      atom "c"\n  frame head="a" body=structure fields=2\n    atom "d"\n    structure fields=1\n'
                      '      atom "e"\n'),
-    # a point and digits are a number mid-line, and a dot that begins its line is an atom (grammar 1.3, 2.4)
+    # a point directly before a digit starts a number wherever it stands, at the start of a line too (grammar 1.3, 2.4)
     "dot_numbers": ("x .5 .5e3\n(b, .713e12) f(.5,-.5)\nc:\n    .5 .5\n",
                     'structure fields=6\n  atom "x"\n  atom "0.5"\n  atom "5e+02"\n  structure fields=2\n'
                     '    atom "b"\n    atom "7.13e+11"\n  frame head="f" body=structure fields=2\n    atom "0.5"\n'
-                    '    structure fields=2\n      atom "-"\n      atom "0.5"\n  frame head="c" body=structure fields=3\n'
-                    '    atom "."\n    atom "5"\n    atom "0.5"\n'),
+                    '    structure fields=2\n      atom "-"\n      atom "0.5"\n  frame head="c" body=structure fields=2\n'
+                    '    atom "0.5"\n    atom "0.5"\n'),
+    # the dots that set a level stop before a number: .5 is 0.5 at level 0, ..5 is .5 at level 1, and 5 at level 1 is . 5
+    "dot_levels": ("a:\n.5\nb:\n..5\nc:\n. 5\n",
+                   'structure fields=4\n  frame head="a" body=structure fields=0\n  atom "0.5"\n'
+                   '  frame head="b" body=structure fields=1\n    atom "0.5"\n'
+                   '  frame head="c" body=structure fields=1\n    atom "5"\n'),
     # a dot inside a word is a byte of it, a doubled one too (grammar 7.3)
     "dot_words": ("[TK..e, []] a..(2) b.. c\n",
                   'structure fields=5\n  Square structure fields=2\n    atom "TK..e"\n    Square structure fields=0\n'
@@ -165,8 +170,8 @@ GRAMMAR = {
                   '  frame head="end" body=structure fields=1\n    atom "f"\n'
                   '  frame head="return" body=structure fields=1\n    atom "0"\n'
                   '  frame head="until" body=structure fields=1\n    atom "y"\n'),
-    # == is no operator, so no token (grammar 3.2), where the former P0 splits it into two atoms
-    "double_equals": ("== x\n", "REFUSED 6 1:1 unexpected character in field list\n"),
+    # == is no composite sign, so it reads as two = atoms (grammar 3.2); the translator refuses it, not the parser
+    "double_equals": ("== x\n", 'structure fields=3\n  atom "="\n  atom "="\n  atom "x"\n'),
     # a bracket group of several lines is read as a document of its own (grammar 2.5)
     "group_lines": ("D: (\n    a\n    b\n        c\n    d\n)\n",
                     'structure fields=1\n  frame head="D" body=structure fields=1\n    structure fields=4\n'

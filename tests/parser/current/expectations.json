@@ -5497,5 +5497,63 @@
     "authority": "Signs (grammar 10 and the scanner's sign pieces): a sign is its own atom, -- is one token, and a leading sign is an operator atom. Derived from the grammar; Sonnet's set run is the check. Source: a--b.",
     "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"--\"\n  atom \"b\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (sixth growth: the rules of the day)"
+  },
+  {
+    "path": "tests/parser/current/dot_five_line_start.lmx",
+    "exit": 0,
+    "authority": "A dot directly before a digit starts a number at the start of a line too (grammar 1.3 and 2.4; the author, 9 Dec: «\".5\" это 0.5»). The empty Frame x, then the number at level 0. Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=0\n  atom \"0.5\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)",
+    "catalogue": "NS-46"
+  },
+  {
+    "path": "tests/parser/current/dot_five_level_one.lmx",
+    "exit": 0,
+    "authority": "The leading dots stop before a dot that starts a number (grammar 2.4): the first dot is level 1, .5 is the number. Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"0.5\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
+  },
+  {
+    "path": "tests/parser/current/dot_five_spaced_level.lmx",
+    "exit": 0,
+    "authority": "The number 5 at level 1 is written . 5 (grammar 2.4): a dot not before a digit is a level dot. Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"5\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)",
+    "catalogue": "NS-46"
+  },
+  {
+    "path": "tests/parser/current/dot_five_after_indent.lmx",
+    "exit": 0,
+    "authority": "A dot directly before a digit starts a number after indentation too (grammar 1.3 and 2.4). Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"0.5\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
+  },
+  {
+    "path": "tests/parser/current/dot_five_mid_line.lmx",
+    "exit": 0,
+    "authority": "A point and digits are a number mid-line (grammar 1.3). Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"0.5\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
+  },
+  {
+    "path": "tests/parser/current/dot_five_exponent.lmx",
+    "exit": 0,
+    "authority": "The number .5e3 at the start of a line (grammar 1.3 and 2.4); its value is 500, written as the graph dump writes it. Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=2\n  frame head=\"x\" body=structure fields=0\n  atom \"5e+02\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
+  },
+  {
+    "path": "tests/parser/current/double_equals_spaced.lmx",
+    "exit": 0,
+    "authority": "== is no composite sign (grammar 3.2): the parser reads two = atoms and the translator refuses them (the author, 9 Dec: «\"==\" транслятор должен отвергать»). Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"=\"\n    atom \"=\"\n    atom \"b\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
+  },
+  {
+    "path": "tests/parser/current/double_equals_glued.lmx",
+    "exit": 0,
+    "authority": "The glued form reads as the spaced one: a word, two = atoms, a word (grammar 3.2). Derived by hand from the rule, not run (9 Dec).",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=4\n    atom \"a\"\n    atom \"=\"\n    atom \"=\"\n    atom \"b\"\n",
+    "history": "added by Sonnet, 9 Dec, with the author's rule on .5 and == (Opus, 1fab000bc)"
   }
 ]

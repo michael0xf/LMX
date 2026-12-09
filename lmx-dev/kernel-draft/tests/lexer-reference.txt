@@ -36,7 +36,7 @@ c80a6a1a 4a2ed2cf tests/parser/current/blank_06a_indent_after_blank_one_level.lm
 d600e45a 89dbe455 tests/parser/current/blank_06e_indent_after_blank_three_levels.lmx
 582ea25c dbe1b7de tests/parser/current/blank_06f_same_text_at_start_three_levels.lmx
 33026c08 adc4c3ae tests/parser/current/blank_07_comment_line_is_not_blank.lmx
-a1e589fd 5acb8574 tests/parser/current/blank_08a_blank_inside_block_text.lmx
+a1e589fd 9dd8a618 tests/parser/current/blank_08a_blank_inside_block_text.lmx
 86728411 6b7f9503 tests/parser/current/blank_08b_blank_inside_raw_comment.lmx
 b20c4851 640ee48d tests/parser/current/blank_09a_blank_with_open_paren_refused.lmx
 a5b29d92 3df1388d tests/parser/current/blank_09b_blank_with_open_bracket_refused.lmx
@@ -222,6 +222,12 @@ e58302a2 a1a8d7e9 tests/parser/current/disabled_lost_brace.lmx
 7c52a79e d80da339 tests/parser/current/disabled_lost_paren.lmx
 51703408 a552ed4f tests/parser/current/disabled_lost_paren_in_bracket_form.lmx
 6df41924 534eb0e8 tests/parser/current/disabled_mark_comment.lmx
+147bcc10 71abe54f tests/parser/current/dot_five_after_indent.lmx
+70b28020 d43d78e2 tests/parser/current/dot_five_exponent.lmx
+5b9848ac 69775d8b tests/parser/current/dot_five_level_one.lmx
+ce4068a0 4f454af7 tests/parser/current/dot_five_line_start.lmx
+d41ba9e1 73976847 tests/parser/current/dot_five_mid_line.lmx
+09145602 b50a813a tests/parser/current/dot_five_spaced_level.lmx
 9f7b0828 f32fe713 tests/parser/current/double_colon_assign_kept.lmx
 31b8bdc1 79544d05 tests/parser/current/double_colon_compact.lmx
 15a19eff b66e7f43 tests/parser/current/double_colon_data.lmx
@@ -229,6 +235,8 @@ eb04a9b8 6a347644 tests/parser/current/double_colon_one_group.lmx
 5f105b0a 1ec658a1 tests/parser/current/double_colon_reference.lmx
 5caa96d7 edd56943 tests/parser/current/double_colon_three_refused.lmx
 81a9edf3 5217c99c tests/parser/current/double_colon_two_right.lmx
+49259ae6 f2e336da tests/parser/current/double_equals_glued.lmx
+fd845822 b2eef622 tests/parser/current/double_equals_spaced.lmx
 b6fdd487 5d37ba11 tests/parser/current/dynamic_binding/001_typed_own.lmx
 1a1a372c 945c9573 tests/parser/current/dynamic_binding/002_computed_formal.lmx
 7df20c2c 0e57dffa tests/parser/current/dynamic_binding/003_computed_local.lmx
@@ -372,7 +380,7 @@ e9109311 d423d3ba tests/parser/current/imported_revision_2026-12-01/src/02-lingv
 e1a949ab 930a5ad6 tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_mix_anchor.lmx
 f7144bf8 dbe4a87d tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_nested_call.lmx
 b215de35 7ccee525 tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_parens.lmx
-8630416f 8d73ba68 tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx
+8630416f a0222114 tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_fence.lmx
 a74e1e82 2d4b06ab tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_quoted.lmx
 c7f48c7d 79f9ee28 tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_triple_args.lmx
 bf2ec571 6e11e6cb tests/parser/current/imported_revision_2026-12-01/src/02-lingvamyxa__tests__l1__expr_str_triple_double.lmx
@@ -444,7 +452,7 @@ d7c561c2 3e17af05 tests/parser/current/parenthesis_fence_closes_block.lmx
 6428e368 7bb42ab1 tests/parser/current/parenthesis_fence_opens_structure.lmx
 cb65685a 17cc95f6 tests/parser/current/parenthesis_fence_trailing_text_refused.lmx
 16796b56 bfa1b85f tests/parser/current/parenthesis_until_closes_loop.lmx
-e2346cef 7fb249c7 tests/parser/current/parts_constructs.lmx
+e2346cef 09bce01f tests/parser/current/parts_constructs.lmx
 560761f9 ce8ff39b tests/parser/current/parts_crlf.lmx
 8a133947 3d819119 tests/parser/current/parts_disabled_long.lmx
 f2dd1c4f 2f93956f tests/parser/current/parts_dotted_prefix.lmx
@@ -484,9 +492,9 @@ ed6a59ec 3957687d tests/parser/current/primitive_head_bare_return_is_item.lmx
 60173918 f6598df3 tests/parser/current/quotes_81_single_refused.lmx
 20d7bcbe 44c4b367 tests/parser/current/quotes_adjacent_separate.lmx
 5c16e5de 9a8b7d89 tests/parser/current/quotes_backslash.lmx
-b66b3aaf dc1392d1 tests/parser/current/quotes_block_n3.lmx
-b3207fd6 c891fd6f tests/parser/current/quotes_block_n4.lmx
-6b0804ea d3178faf tests/parser/current/quotes_block_n80.lmx
+b66b3aaf 8b9d2a71 tests/parser/current/quotes_block_n3.lmx
+b3207fd6 2ec0f595 tests/parser/current/quotes_block_n4.lmx
+6b0804ea 54d33675 tests/parser/current/quotes_block_n80.lmx
 f466b48a 5f1ed8b5 tests/parser/current/quotes_dash_81_refused.lmx
 b6f79a69 8cd8f1a1 tests/parser/current/quotes_dash_lengths.lmx
 f04b04e9 73bd84bb tests/parser/current/quotes_field_and_nested.lmx
@@ -571,9 +579,9 @@ e3b9fa10 296325d0 tests/parser/current/spacing2_emptygroup_1.lmx
 a550a3ba 92cc7513 tests/parser/current/spacing2_emptygroup_2.lmx
 33c31788 07bf31a4 tests/parser/current/spacing2_emptygroup_3.lmx
 96f1c379 92cc7513 tests/parser/current/spacing2_emptygroup_4.lmx
-9ab737b0 f531e777 tests/parser/current/spacing2_fence_1.lmx
-19f7e25a 61d4905e tests/parser/current/spacing2_fence_2.lmx
-f1a5aee1 236dcae7 tests/parser/current/spacing2_fence_3.lmx
+9ab737b0 834ad167 tests/parser/current/spacing2_fence_1.lmx
+19f7e25a 801480be tests/parser/current/spacing2_fence_2.lmx
+f1a5aee1 9c763747 tests/parser/current/spacing2_fence_3.lmx
 ad14bba3 3fbe6cce tests/parser/current/spacing2_fieldcommas_1.lmx
 48083c57 15f2724e tests/parser/current/spacing2_fieldcommas_2.lmx
 eb0464ef 59fac4fe tests/parser/current/spacing2_fieldcommas_3.lmx
@@ -766,7 +774,7 @@ f18da04b a6ef2049 tests/parser/current/spacing_semicolon_2.lmx
 d8ac0231 44c4b367 tests/parser/current/spacing_string_2.lmx
 80473064 a7ee9137 tests/parser/current/standalone_fence.lmx
 f7d483d5 70e55531 tests/parser/current/string_mark_backslash_brace.lmx
-4d70940e eae2af3d tests/parser/current/string_mark_block.lmx
+4d70940e 7bd0473d tests/parser/current/string_mark_block.lmx
 9b46c05d c6b9af09 tests/parser/current/string_mark_c_prefix.lmx
 74fcb527 bcbfe28e tests/parser/current/string_mark_character_number.lmx
 054b66ee 07cbb9b1 tests/parser/current/string_mark_comment.lmx

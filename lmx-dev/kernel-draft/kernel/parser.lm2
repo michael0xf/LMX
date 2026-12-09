@@ -1312,8 +1312,6 @@ Parser:
                         return: Parser\step\stopped
                     ---
                 ---
-            # the first line of a bracket group begins at its bracket
-            stream\event_leads := (cast: (int) (tail = 0))
             return: content\item_line(p, text_end, level)
         # it adds no field
         blank:

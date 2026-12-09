@@ -527,7 +527,7 @@ GraphDump:
                     value_radix\digits((cast: (ulonglong) code) 16)
                     return
                 if: wide != 0 && code > 127
-                    [4]char: encoded
+                    [4]char: encoded      # fixed: one code point is at most 4 bytes of UTF-8
                     @char: first @encoded[0]
                     bytes_count\add(first, Literal\buffer_code\utf8(first, code))
                     return

@@ -552,7 +552,7 @@ structure fields=3
     atom "d"
     structure fields=1
       atom "e"
-== dot_numbers 46 305 0
+== dot_numbers 46 294 0
 x .5 .5e3
 (b, .713e12) f(.5,-.5)
 c:
@@ -569,10 +569,23 @@ structure fields=6
     structure fields=2
       atom "-"
       atom "0.5"
-  frame head="c" body=structure fields=3
-    atom "."
-    atom "5"
+  frame head="c" body=structure fields=2
     atom "0.5"
+    atom "0.5"
+== dot_levels 20 183 0
+a:
+.5
+b:
+..5
+c:
+. 5
+structure fields=4
+  frame head="a" body=structure fields=0
+  atom "0.5"
+  frame head="b" body=structure fields=1
+    atom "0.5"
+  frame head="c" body=structure fields=1
+    atom "5"
 == dot_words 25 184 0
 [TK..e, []] a..(2) b.. c
 structure fields=5
@@ -776,9 +789,12 @@ structure fields=4
     atom "0"
   frame head="until" body=structure fields=1
     atom "y"
-== double_equals 5 49 0
+== double_equals 5 52 0
 == x
-REFUSED 6 1:1 unexpected character in field list
+structure fields=3
+  atom "="
+  atom "="
+  atom "x"
 == group_lines 35 170 0
 D: (
     a

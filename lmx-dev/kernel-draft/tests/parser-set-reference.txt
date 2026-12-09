@@ -6631,3 +6631,42 @@ tests/parser/current/spacing5_sign_7.lmxstructure fields=3
   atom "a"
   atom "--"
   atom "b"
+== 801 44 73 0 0 0 0 0 46
+tests/parser/current/dot_five_line_start.lmxstructure fields=2
+  frame head="x" body=structure fields=0
+  atom "0.5"
+== 802 43 75 0 0 0 0 0 0
+tests/parser/current/dot_five_level_one.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "0.5"
+== 803 46 73 0 0 0 0 0 46
+tests/parser/current/dot_five_spaced_level.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "5"
+== 804 46 75 0 0 0 0 0 0
+tests/parser/current/dot_five_after_indent.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom "0.5"
+== 805 42 88 0 0 0 0 0 0
+tests/parser/current/dot_five_mid_line.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    atom "a"
+    atom "0.5"
+== 806 42 75 0 0 0 0 0 0
+tests/parser/current/dot_five_exponent.lmxstructure fields=2
+  frame head="x" body=structure fields=0
+  atom "5e+02"
+== 807 45 112 0 0 0 0 0 0
+tests/parser/current/double_equals_spaced.lmxstructure fields=1
+  frame head="x" body=structure fields=4
+    atom "a"
+    atom "="
+    atom "="
+    atom "b"
+== 808 44 112 0 0 0 0 0 0
+tests/parser/current/double_equals_glued.lmxstructure fields=1
+  frame head="x" body=structure fields=4
+    atom "a"
+    atom "="
+    atom "="
+    atom "b"

@@ -6,7 +6,7 @@ GRAPH_TRANS_C is the C of a former stage built from the frozen p0_text.lm2 and p
 build2/opus-lw/stage-win-s5-19/opus-win-s5-19-graph02/graph_trans.c. The 24 functions are cut out of it, compiled with
 gcc (on PATH) beside a driver and asked about every file of tests/parser/current. A line of OUTPUT is the FNV-1a of the
 file's bytes, the FNV-1a of the answers (in the order of tests/lexer.lm2) and the file's path from the repository.
-The driver is C because the answers must come from the former C itself. The changes from it: == is no token; the
+The driver is C because the answers must come from the former C itself. The changes from it: == is two = atoms, a piece of one byte; the
 former identifier classes answer by the word rule of the data grammar (a word is every byte outside its own); the compact
 piece reads a word with the dots inside it, doubled ones too; a number is a C preprocessing number; and the door atoms
 of c. and py. are not asked (the parser knows none).
@@ -34,9 +34,9 @@ static void fold(size_t answer) {
     hash = (hash ^ (unsigned)answer) * 16777619u;
 }
 
-/* the one change of the port: == is no operator, so no token starts there */
-static size_t refused(const char *t, size_t stop, size_t i, size_t answer) {
-    return i + 1 < stop && t[i] == '=' && t[i + 1] == '=' ? i : answer;
+/* the one change of the port: == is no composite sign, so the piece at its first = is that = alone */
+static size_t split(const char *t, size_t stop, size_t i, size_t answer) {
+    return i + 1 < stop && t[i] == '=' && t[i + 1] == '=' ? i + 1 : answer;
 }
 
 /* the words of the port: a dot stays in a word unless (, : or a sign other than a dot follows it; and no door atom is
@@ -74,7 +74,7 @@ static size_t compact(const char *t, size_t stop, size_t i) {
     }
     if (pp_number(t, stop, i, &end))
         return end;
-    return refused(t, stop, i, lm_p0_scan_compact_atom_piece(t, stop, i));
+    return split(t, stop, i, lm_p0_scan_compact_atom_piece(t, stop, i));
 }
 
 static void answers(const char *t, size_t i, size_t stop) {
@@ -89,7 +89,7 @@ static void answers(const char *t, size_t i, size_t stop) {
     number = pp_number(t, stop, i, &number_end);
     fold((size_t)number);
     fold(number_end);
-    fold(refused(t, stop, i, lm_p0_scan_registry_compact_atom_piece(t, stop, i)));
+    fold(split(t, stop, i, lm_p0_scan_registry_compact_atom_piece(t, stop, i)));
     fold(compact(t, stop, i));
 }
 

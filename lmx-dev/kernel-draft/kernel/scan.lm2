@@ -21,7 +21,7 @@ Scan:
         size_t: start
         return: size_t
         # one operator or punctuation sign: := :: .: ** -> and the compound assignments are read whole (html/LMX_grammar.en.md#operators, "3.2 Operator tokens");
-        # == is no operator, so it is no token
+        # == is no composite sign, so it reads as two = atoms, which the translator refuses
         scan_registry_compact_atom_piece:
             if: start >= end_index
                 return: start
@@ -29,8 +29,6 @@ Scan:
                 return: start + 1U
             char: first text[start]
             char: second text[start + 1U]
-            if: first = '=' && second = '='
-                return: start
             if: first = second && signs_sign\among("<>*" first) && start + 2U < end_index && text[start + 2U] = '='
                 return: start + 3U
             # the signs of two bytes: a sign before =, a doubled sign, -> and []
@@ -295,11 +293,12 @@ Scan:
         return: int
         starts_c_prefixed_quote:
             return: start + 1U < end_index && text[start] = 'L' && (text[start + 1U] = '\'' || text[start + 1U] = '"')
-        # a dot of the leading zone is a level, except the immediate .( of a depth operation
+        # a dot of the leading zone is a level, except the immediate .( of a depth operation and a dot before a digit, which
+        # starts a number (html/LMX_grammar.en.md, "2.4"): ..5 is the number .5 at level 1
         level_dot_at:
             if: start >= end_index || text[start] != '.'
                 return: 0
-            return: start + 1U >= end_index || text[start + 1U] != '('
+            return: start + 1U >= end_index || (text[start + 1U] != '(' && Text\value\is_decimal_digit(text[start + 1U]) = 0)
         line_rest_is_horizontal_space:
             size_t: i start
             while: i < end_index
@@ -663,7 +662,8 @@ Scan:
                 if: here != '.'
                     layout\prefix_stage := 0
                     return: Scan\answer\done
-                if: layout\prefix_offset + 1U < byte_count && text[layout\prefix_offset + 1U] = '('
+                # the zone stops before .( and before a dot that starts a number
+                if: layout\prefix_offset + 1U < byte_count && (text[layout\prefix_offset + 1U] = '(' || Text\value\is_decimal_digit(text[layout\prefix_offset + 1U]) != 0)
                     layout\prefix_stage := 0
                     return: Scan\answer\done
                 if: layout\prefix_offset + 1U >= byte_count && incomplete != 0
@@ -1360,10 +1360,6 @@ Scan:
             \out_end := start
             if: start < end_index && text[start] = '`'
                 return: Scan\document_slice_end_cursor_to_int\quoted(document slice end_index out_end)
-            # a dot beginning its line is an atom of its own though a digit follows it, mid-line .5 is a number
-            if: start = 0U && slice\leads != 0 && end_index > 1U && text[0] = '.' && Text\value\is_decimal_digit(text[1]) != 0
-                \out_end := 1U
-                return: 1
             \out_end := Scan\text_end_index_start_to_size_t\scan_compact_atom_piece(text end_index start)
             return: 1
     ---

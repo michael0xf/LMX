@@ -592,6 +592,29 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 - Meaning: **data grammar**.
 - Status: **today's parse kept until the author's review.**
 
+### NS-46 — `.5` at the start of a line against `. 5`
+
+- A: `x:` then the line `.5` (the dot glued to the digit)
+  ```
+  structure fields=2
+    frame head="x" body=structure fields=0
+    atom "0.5"
+  ```
+  Tree A: derived; the number 0.5 at level 0, after the empty Frame (record `dot_five_line_start`).
+- B: `x:` then the line `. 5` (a space after the dot)
+  ```
+  structure fields=1
+    frame head="x" body=structure fields=1
+      atom "5"
+  ```
+  Tree B: derived; the dot is a level dot and `5` is a number at level 1 (record `dot_five_spaced_level`). The same level
+  with the number .5 is written `..5` (record `dot_five_level_one`).
+- Rule: html/LMX_grammar.en.md#numbers, "1.3 Numbers" (the ordinary decimals `1.5`, `.5` and `1.`) and
+  html/LMX_grammar.en.md#levels, "2.4 One tree, two vertical notations": a dot directly before a digit starts a number
+  wherever it stands, and the leading zone of dots stops before it, as it stops before `.(`.
+- Meaning: **data grammar** (the dot is a level or a number) and **language** (number spelling).
+- Status: **decided (the author, 9 Dec: «".5" это 0.5», «".5" это для парсера потому что число»).**
+
 ## What the check holds
 
 `parser_set_samples.py` writes no reference and fails while records of the set that differ only in spaces read

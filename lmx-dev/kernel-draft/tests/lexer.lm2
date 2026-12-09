@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The lexer on cases of the grammar, then against the former P0 scanners (p0_text and p0_scan frozen at 493f3d277).
 # lexer-reference.txt names each of the author's parser files with a hash of its bytes and a hash of every former answer
 # about it: at each position, in slices of 0 to 3 bytes and to the end of the file. The changes from the former answers:
-# == is no token; a word is every byte outside the grammar's own, with a dot inside it, so the former identifier classes
+# == is two = atoms; a word is every byte outside the grammar's own, with a dot inside it, so the former identifier classes
 # answer by that rule; a number is a C preprocessing number; and the former door atoms of c. and py. are not asked.
 # lmx-dev/redesign/sonnet/parser-port/lexer_reference.py writes the file.
 LexerCheck:
@@ -17,14 +17,14 @@ LexerCheck:
         # a number is a C preprocessing number, one that names no number too: 0x, 08 and 1e are one piece
         if: text_stop\piece("0x " 2U) = 0 || text_stop\piece("1e " 2U) = 0 || text_stop\piece("7.(2)" 1U) = 0 || text_stop\piece("-5" 1U) = 0 || text_stop\piece("08 " 2U) = 0 || text_stop\piece("1e+x " 4U) = 0 || text_stop\piece("1.+2" 2U) = 0
             return: 3
-        # signs (grammar 3.2): the composite ones are read whole; == is not one of them
+        # signs (grammar 3.2): the composite ones are read whole; == is not one of them, it is two = atoms
         if: text_stop\piece(":=1" 2U) = 0 || text_stop\piece("::(" 2U) = 0 || text_stop\piece("->x" 2U) = 0 || text_stop\piece("**=x" 3U) = 0
             return: 4
         if: text_stop\piece("<<=1" 3U) = 0 || text_stop\piece(">>=1" 3U) = 0 || text_stop\piece("[]x" 2U) = 0 || text_stop\piece("!=1" 2U) = 0
             return: 5
         if: text_stop\piece(".:x" 2U) = 0 || text_stop\piece(".::" 1U) = 0 || text_stop\piece(".:=" 1U) = 0 || text_stop\piece("@@@p" 4U) = 0
             return: 6
-        if: text_stop\piece("==1" 0U) = 0 || text_stop\piece("=== " 0U) = 0 || text_stop\piece("=1" 1U) = 0 || text_stop\piece("=" 1U) = 0
+        if: text_stop\piece("==1" 1U) = 0 || text_stop\piece("=== " 1U) = 0 || text_stop\piece("=1" 1U) = 0 || text_stop\piece("=" 1U) = 0
             return: 7
         # quoted characters (grammar 1.4): one byte where a quote does not close on its line
         if: text_stop\piece("'a' " 3U) = 0 || text_stop\piece("'\\''" 4U) = 0 || text_stop\piece("L\"ab\" " 5U) = 0

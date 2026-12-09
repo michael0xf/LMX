@@ -524,7 +524,6 @@ layout:
         @@: queue
         @@: visited
         @@: chunks
-        @@: types
         @size_t: cursor
         @size_t: budget
     RunningWorkFields:

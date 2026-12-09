@@ -146,8 +146,15 @@ MemoryCheck:
             @KernelArena: scratch Message\canonical_chunk_size\open(canonical 1024U)
             if: scratch = 0 || Message\arena_graph\plain(scratch scratch\root) = 0 || Retention\scratch_owner_branch\collect(scratch arena graph) = 0
                 return: 102
-            # the pointers alone hold the Array: its header, whose chunk nothing else keeps, and its characters
-            if: Collection\arena_thread\collect(arena 0) != 0
+            # the pointers alone hold the Array: its header, whose chunk nothing else keeps, and its characters. The collection reads
+            # the TYPE of a record where the record's own word holds it, an address that is never freed or moved, and asks no
+            # registry of TYPEs: the head of the canonical list is gone while it runs
+            @KernelRootFields: canonical_roots (cast: (@KernelRootFields) canonical\root\storage)
+            @: listed \canonical_roots\type_rows
+            \canonical_roots\type_rows := 0
+            int: collected Collection\arena_thread\collect(arena 0)
+            \canonical_roots\type_rows := listed
+            if: collected != 0
                 return: 103
             bytes := (cast: (@byte) characters)
             @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\held(arena bytes)

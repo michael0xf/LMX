@@ -99,6 +99,17 @@ PrinterCheck:
                 if: PrinterCheck\arena_slot\holds_structure(arena @row_places[row]) != (cast: (int) (row >= 5U))
                     return: 29
                 row := row + 1U
+            # a group is an Array's initializer as [...] is: the first three are records, the last two trees (a ready
+            # Array in a group is no stream, and its rows differ in length)
+            @lmx: grouped sys\fromLmx(PrinterCheck\arena_text\made(arena "[]int: j (1 2)\n[][]int: k ((1 2) (3 -4))\n[]int: l (5)\n[]char: m (\"ab\")\n[][2]int: n ((1 2) (3))\n"))
+            if: grouped = 0 || length(grouped) != 5U
+                return: 32
+            row_places := (cast: (@@) grouped\storage)
+            row := 0U
+            while: row < length(grouped)
+                if: PrinterCheck\arena_slot\holds_structure(arena @row_places[row]) != (cast: (int) (row >= 3U))
+                    return: 33
+                row := row + 1U
             return: from_lmx_resolves_no_name()
         # no name is resolved: heads and words that nothing declares build their Structures as written, and so do the same
         # lines after declarations of those words

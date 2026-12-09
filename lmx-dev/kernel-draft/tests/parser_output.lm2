@@ -213,9 +213,8 @@ ParserOutputCheck:
             # an extent that is no integer literal, an element no Array holds, a string of another length or element
             []@char: extents ["< [ n ] int >{ k }" "< [ - 1 ] int >{ k }" "< [ 2.0 ] int >{ k }" "< [ ] void >{ z }"]
             []@char: strings ["< [ 3 ] char >{ t \"ab\" }" "< [ ] int >{ a \"ab\" }" "< [ ] char >{ s 'a' }"]
-            # elements that are no admitted literals, too few or many, a group as the whole value, rows among elements and
-            # rows against an extent
-            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] int >{ a ( 1 2 ) }" "< [ ] @ int >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
+            # elements that are no admitted literals, too few or many, rows among elements and rows against an extent
+            []@char: squares ["< [ ] int >{ a [ 1 b ] }" "< [ ] int >{ a [ 1 - ] }" "< [ ] uchar >{ a [ 300 ] }" "< [ 3 ] int >{ a [ 1 2 ] }" "< [ ] @ int >{ s [ \"a\" ] }" "int{ a [ 1 ] }" "< [ 2 ] [ 3 ] int >{ m [ [ 1 2 ] [ 3 4 ] [ 5 6 ] ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] 3 4 ] }" "< [ 2 ] [ 2 ] int >{ m [ [ 1 2 ] [ 3 ] ] }"]
             if: listed\trees(expressions) = 0 || listed\trees(shapes) = 0 || listed\trees(values) = 0 || listed\trees(extents) = 0 || listed\trees(strings) = 0 || listed\trees(addresses) = 0 || listed\trees(squares) = 0
                 return: 51
             # a Frame after a \ ends a path and declares nothing
@@ -234,6 +233,9 @@ ParserOutputCheck:
             []int: rows [1, -2, 3, 4]
             if: values_text\are("< [ ] int >{ a [ [ 1 - 2 ] [ 3 4 ] ] }", rows, 4U) = 0 || values_text\are("< [ ] [ ] int >{ m [ [ 1 - 2 ] [ 3 4 ] ] }", rows, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m [ ( 1 - 2 ) ( 3 4 ) ] }", rows, 4U) = 0 || values_text\are("< [ ] int >{ d [ [ [ [ [ [ [ [ [ [ 1 - 2 ] ] ] ] ] ] ] ] ] 3 4 ] }", rows, 4U) = 0
                 return: 64
+            # a group is an Array's initializer as [...] is
+            if: values_text\are("< [ ] int >{ a ( 1 - 2 3 4 ) }", rows, 4U) = 0 || values_text\are("< [ 2 ] [ 2 ] int >{ m ( ( 1 - 2 ) ( 3 4 ) ) }", rows, 4U) = 0
+                return: 69
             # an all-zero or empty value is a record as the Array without a value is
             []int: zeros [0, 0]
             if: values_text\are("< [ 2 ] int >{ a [ 0 0 ] }", zeros, 2U) = 0 || array_text\is("< [ ] int >{ a [ ] }" 0U) = 0 || array_text\is("< [ ] char >{ s \"\" }" 0U) = 0 || array_text\is("< [ 2 ] char >{ z \"\\0\\0\" }" 2U) = 0

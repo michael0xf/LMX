@@ -257,8 +257,9 @@ Builder:
         @lmx: type
         @@lmx: out_name
         return: @byte
-        # The record of a declaration of type: one name, then nothing, one literal value or the [...] of an Array's
-        # elements, admitted by the translator's own functions (Admission); 0 keeps the tree
+        # The record of a declaration of type: one name, then nothing, one literal value or the elements of an Array, in
+        # [...] or in a group, which ARRAY_STORAGE 4.3 does not tell apart; admitted by the translator's own functions
+        # (Admission), 0 keeps the tree
         record:
             if: length(body) = 0U || length(body) > 3U
                 return: 0
@@ -271,8 +272,14 @@ Builder:
                 return: Admission\arena_type\uninitialized(arena type)
             size_t: written 1U
             @lmx: written_name Names\arena_slot\lookup(arena @slots[1])
-            if: length(body) = 2U && Admission\arena_value_name\square(arena, (cast: (@byte) slots[1]), written_name) != 0
-                return: Admission\arena_type_square\elements(arena, type, (cast: (@lmx) slots[1]))
+            if: length(body) = 2U
+                @KernelTypeFields: type_fields (cast: (@KernelTypeFields) type\storage)
+                int: listed Admission\arena_value_name\square(arena, (cast: (@byte) slots[1]), written_name)
+                if: listed = 0 && type_fields\family = Types\arena_to_ref_lmx\characters(arena) && written_name = 0
+                    listed := Records\value\type_of((cast: (@byte) slots[1])) = Types\arena_to_ref_lmx\structure(arena)
+                if: listed != 0
+                    return: Admission\arena_type_square\elements(arena, type, (cast: (@lmx) slots[1]))
+                ---
             int: negate 0
             if: length(body) = 3U
                 if: Admission\arena_value_name\minus(arena, (cast: (@byte) slots[1]), written_name) = 0

@@ -1808,8 +1808,9 @@ ParserRandomCheck:
                     size_t: whole13 pick\value(1000U)
                     text_num\add(whole13)
                     text_str\add(".")
-                    dump_num\add(whole13)
-                    dump_str\add(".")
+                    # 1.3 and graph_dump.lm2: a floating constant is printed as its %g form (floatprint, as the other floating forms):
+                    # 320. is 3.2e+02, and 5. stays 5.
+                    floatprint\add((cast: (ulonglong) whole13), 0L)
                     num_end := 1U
                 if: form = 9U
                     # an integer beyond ulonglong: twenty-one to twenty-four digits and no suffix, its spelling printed as written

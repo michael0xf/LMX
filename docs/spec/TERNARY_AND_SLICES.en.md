@@ -13,7 +13,7 @@ Obtain the condition exactly once under the same int truth contract as `if`: zer
 
 The result is the selected arm's whole ordinary value, preserving reference identity and lifetime. An Array is neither spread nor copied and does not become a truth mask. The receiving requirement admits the actual result normally; differing arm types do not silently become int or double.
 
-Precedence is below `||` and above `:=`, `.:` and `::`, with right association. `sys\priority("?:")` is ready on the same common scale; no second numerical scale is introduced. P0 preserves conditional separators and enclosing structural context. The common grouper and ordinary application preparation determine the final RAW arm boundaries, retaining LeftView, at most one left atom and value-demand dependencies. Simply cutting at every weaker operand is insufficient: the policy used for `1 + v := 2 + 3` still applies. The assignment example below explicitly bounds each arm; no unverified reading of its ungrouped shorthand is established. Assignment keeps its ordinary place contract without an exception for `:=`.
+Precedence is below `||` and above `:=`, `.:` and `::`, with right association. `sys\priority("?:")` is ready on the same common scale; no second numerical scale is introduced. P0 preserves conditional separators and enclosing structural context. The common grouper and ordinary application preparation determine the final RAW arm boundaries, retaining LeftView, at most one left atom and value-demand dependencies. The assignment example below explicitly bounds each arm; no unverified reading of its ungrouped shorthand is established. Assignment keeps its ordinary place contract without an exception for `:=`.
 
 ```lmx
 return: count > 0 ? total / count : 0

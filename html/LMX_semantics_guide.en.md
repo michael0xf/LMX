@@ -568,8 +568,6 @@ Assignment evaluates its entire right-hand side, performs the write and returns 
 
 | Expression | Effect on v | Value supplied to f |
 | --- | --- | --- |
-| `f(1 + v := 2 + 3)` | v becomes 5 | 6 |
-| `f(10 * v := 2 + 3)` | v becomes 5 | 50 |
 | `f(1 + (v := 2) + 3)` | v becomes 2 | 6 |
 | `f(1 + v := read_once() + 3)`, with read_once returning 4 | v becomes 7 | 8 |
 

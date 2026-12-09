@@ -1079,10 +1079,8 @@ expression analysis rather than passing a textual replacement of `:=` to a C com
 
 Required values are obtained on demand. A consumer may require the result of a lower-priority
 operation without changing that operation's grouping or truncating its RHS. In
-`f(10 * v := 2 + 3)`, with a distinct first formal x and another input place v, the linked
-assignment computes 5, writes the receiving call's v, and provides 5 to multiplication; f receives
-one positional actual 50. An old value of v does not replace the result of this particular
-assignment. In `f(1 + (v := 2) + 3)`, the explicit group instead writes v = 2 and supplies 6.
+`f(1 + (v := 2) + 3)`, with a distinct first formal x and another input place v, the explicit group
+writes v = 2 and supplies 6.
 A standalone `f(v := 2 + 3, 6)` contains two actuals; it may continue positionally only when v
 occupies that current first position. The embedded assignment itself never creates another actual.
 

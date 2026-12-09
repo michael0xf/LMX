@@ -581,8 +581,8 @@ When a consumer needs the result of an embedded assignment, the assignment
 executes with its full grouped RHS before the consumer without gaining a higher
 priority.
 
-`f(10 * v := 2 + 3)` therefore writes 5 to the receiving call's v and supplies one positional
-actual 50. `f(1 + (v := 2) + 3)` writes 2 and supplies one actual 6. A standalone named actual
+`f(1 + (v := 2) + 3)` therefore writes 2 to the receiving call's v and supplies one positional
+actual 6. A standalone named actual
 occupies its own position; an embedded assignment does not. Available destination/shape checks
 precede effects, and needed places exist when actual expressions access them. Effects occur once
 per operation occurrence in that dynamic evaluation; the result is retained for its consumer,

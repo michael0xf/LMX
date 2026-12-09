@@ -443,15 +443,9 @@ The selected operation's numeric contract determines negative or fractional powe
 
 An operation obtains the values its contract actually needs. A needed value can come from a lower-priority operation; this creates a dependency without changing that producer's priority or operand boundary.
 
-An assignment binds to the destination immediately to its left. In `1 + v := 2 + 3`, the assignment's RHS is 5; it stores 5 in v and supplies that retained result to the first addition, which yields 6. It is not assignment to `1 + v`.
-
 | Expression | Expression result | New v |
 | --- | ---: | ---: |
-| `1 + v := 2 + 3` | 6 | 5 |
-| `10 * v := 2 + 3` | 50 | 5 |
-| `1 + v := 2 * 3` | 7 | 6 |
 | `1 + (v := 2) + 3` | 6 | 2 |
-| `(1 + v := 2 + 2) * (v + 1)` | 25 | 4 |
 | `v := 2 - 3` | −1 | −1 |
 
 Each reached operation occurrence runs once during one dynamic evaluation. Its consumer receives the retained result, not a later reread of a place that may have changed. A new invocation, iteration, condition check or explicit `sys\eval` is a new evaluation. No evaluation cache is written into the source graph. Plain reads do not search for later assignments: `v := v + 1` reads the prior v on the right, and `10 * 2 + 3` remains 23.
@@ -462,7 +456,7 @@ Logical operations retain short-circuiting: an unneeded branch is not evaluated.
 
 A whole actual `v := expression` is named supply. An assignment nested inside another actual expression instead writes the receiving call's logical place v and contributes its value to that expression. It creates no additional actual and does not advance the positional counter.
 
-For f with first input x and another declared place v, `f(1 + v := 2 + 3)` supplies one positional actual, 6, and sets that call's v to 5. A caller's separate v is unchanged. `f(1 + (v := 2) + 3)` also supplies 6 but sets the receiving v to 2. The necessary receiving places exist before these expressions need them.
+For f with first input x and another declared place v, `f(1 + (v := 2) + 3)` supplies one positional actual, 6, and sets that call's v to 2. A caller's separate v is unchanged. The necessary receiving places exist before these expressions need them.
 
 A declaration executed inside an expression follows ordinary declaration and type-checking rules and yields its assigned value. A declaration **supplied as the actual form** is instead retained as DATA, as explained in [declaration arguments](#declaration-arguments). An ordinary `Producer()` actual remains a call.
 

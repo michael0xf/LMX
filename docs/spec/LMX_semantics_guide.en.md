@@ -1117,8 +1117,6 @@ LMX precedence is a superset of C precedence: every operation corresponding to a
 The existing asymmetric unary relationship is preserved. Depth and Array selection do not alter grouping: `.(depth)**` and `[**]` use the same power policy, whereas `**=` retains the low assignment priority. These are normative outcomes, not evidence of production support. Priority and value dependency are different questions: a method first obtains any needed result, even from an operation of lower priority, while that operation keeps its entire RHS.
 
 ~~~text
-f(1 + v := 2 + 3)       → v = 5; one argument 6
-f(10 * v := 2 + 3)      → v = 5; one argument 50
 f(1 + (v := 2) + 3)     → v = 2; one argument 6
 f(v := 2 + 3, 6)        → two arguments: named v = 5, then positional 6
 ~~~

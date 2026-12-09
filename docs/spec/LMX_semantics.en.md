@@ -919,7 +919,7 @@ LMX precedence is a superset of C precedence: every operation corresponding to a
 
 Power binds below call/index/field access and above multiplication, binds tighter than unary `+`, `-`, `~` on its left, and admits a unary operand on its right. Thus `-2 ** 2` is −4, `(-2) ** 2` is 4, `2 ** -2` groups as `2 ** (-2)`, and `2 ** 3 ** 2` is 512. Mixed forms give `2 * 3 ** 2` → `2 * (3 ** 2)` = 18 and `2 ** 3 * 4` → `(2 ** 3) * 4` = 32. Numerical admissibility remains the selected LMX numeric contract. `=` is comparison, corresponding to C `==`; `:=` is assignment. Commas and semicolons keep their structural roles. The conditional `a ? b : c` uses the [lazy RAW-branch contract](TERNARY_AND_SLICES.en.md#conditional); no C comma operator is introduced. The numeric result of `2 ** -2` and its admissible types are determined by the LMX numeric contract; the whole numeric semantics of Python is not carried over automatically. This asymmetric rule cannot be replaced by the single line «power is above all unary operations»; existing relations for other unary operations are retained. The existing type conversions and `sizeof` of the machine profile agree with the corresponding relations of the C grammar. Apart from the explicit power clarification, the table records relative order; the basis for the comparison with C is the expression grammar of ISO/IEC 9899:1999 with corrigenda (WG14 N1256) §§6.5.2–6.5.16, and for short-circuiting §§6.5.13–6.5.14.
 
-Before a method executes, the values it actually needs are obtained. A needed result can require executing another method of lower priority; the producer's own operands retain their written and priority-defined boundaries. This does not raise the producer's priority. An assignment head is tied to the place written immediately to its left: `1 + v := 2 + 3` must not be reparsed as assignment to `1 + v`. Here the first addition needs the result of that assignment; its RHS computes 5, the assignment writes `v = 5`, and the addition returns 6. The prior value of `v` does not replace the result of this occurrence. A mere coincidence of the name with a formal does not establish this binding. `1 + (v := 2 * 3)` gives the same result and the same effect as `1 + v := 2 * 3`; this is a coincidence of two concrete computations, and the form without parentheses gets no new anonymous container in P0. The precedence of C counterparts is retained, while values are demanded under the LMX contract without changing the basic structural grammar; the permissibility of additional LMX forms that C forbids does not by itself contradict the agreement of results on the common subset.
+Before a method executes, the values it actually needs are obtained. A needed result can require executing another method of lower priority; the producer's own operands retain their written and priority-defined boundaries. This does not raise the producer's priority.
 
 Each operation occurrence executes once in one dynamic evaluation. The consumer receives its retained result, not a later reread of a mutable place. A new invocation, iteration, condition check or explicit `sys\eval` starts a new evaluation. No result cache is installed in the source graph. Ordinary name reads do not search for future assignments: `v := v + 1` reads the old `v` on the right. Neighboring operations alone create no dependency; `10 * 2 + 3` is 23.
 
@@ -927,18 +927,14 @@ Demand preserves short-circuiting: neither `0 && (x := 1)` nor `1 || (x := 1)` w
 
 | Expression | Result | Written value of `v` |
 | --- | ---: | ---: |
-| `1 + v := 2 + 3` | 6 | 5 |
-| `10 * v := 2 + 3` | 50 | 5 |
-| `1 + v := 2 * 3` | 7 | 6 |
 | `1 + (v := 2) + 3` | 6 | 2 |
-| `(1 + v := 2 + 2) * (v + 1)` | 25 | 4 |
 | `v := 2 - 3` | −1 | −1 |
 
 #### Assignment inside an actual expression
 
 A standalone argument-position `v := expression` is a named actual. An assignment embedded inside an actual expression instead writes the corresponding place in the receiving call's namespace and contributes its value to the enclosing expression; it creates no additional actual and does not move the positional counter. “The callee's DATA” here identifies the call's declared logical places, not physical mutation of its source DATA graph.
 
-For `f` with first formal `x` and another declared place `v`, `f(1 + v := 2 + 3)` supplies exactly one positional actual, 6, and writes 5 to that call's `v`. `f(1 + (v := 2) + 3)` also supplies 6 but writes 2. The caller's separate same-named `v` is unchanged. In contrast, `f(v := 2 + 3, 6)` contains two actuals and is allowed only if the normal named/positional ordering fits; when `v` is first, naming it at that position leaves the positional counter active. Required receiving places exist when an actual expression addresses them.
+For `f` with first formal `x` and another declared place `v`, `f(1 + (v := 2) + 3)` supplies exactly one positional actual, 6, and writes 2 to that call's `v`. The caller's separate same-named `v` is unchanged. In contrast, `f(v := 2 + 3, 6)` contains two actuals and is allowed only if the normal named/positional ordering fits; when `v` is first, naming it at that position leaves the positional counter active. Required receiving places exist when an actual expression addresses them.
 
 A declaration *executed inside an expression* retains ordinary declaration/admission and scope rules; its value is the value assigned. A place-declaration method *supplied as an actual form* is instead preserved as DATA under [declaration arguments](#declaration-arguments): transmission alone never evaluates its initializer. These are different consuming positions, not separate parsers. An ordinary `Producer()` actual remains a call.
 

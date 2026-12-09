@@ -695,5 +695,7 @@ layout:
         @@: slot
         @@: opener
         @lmx: placed
+        @lmx: owner
+        int: guarded
 end: layout
 sys\c\layout:

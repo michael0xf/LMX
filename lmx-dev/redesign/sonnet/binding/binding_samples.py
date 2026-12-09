@@ -297,6 +297,7 @@ name spec -> variable local 1 1 0
 name sys -> system
 name c.timespec -> type 0 0
 name spec -> variable local 1 1 0
+name tv_sec -> variable field 0 0 1
 """),
     # the label of an actual and a step of a path are no references
     "label": ("""probe:
@@ -308,14 +309,219 @@ name spec -> variable local 1 1 0
 member run: -> structure 0 2
 name p -> variable input 0 0
 """),
-    "step": ("""probe:
+    # a step of a path is no reference: it names a member of what the step before it denotes
+    "path_structure": ("""probe:
+    inner:
+        int: a 1
+    return: int
+    run:
+        return: inner\\a
+""", """member inner: -> structure 0 0
+member run: -> structure 0 2
+name inner -> structure 0 0
+name a -> variable field 0 0 0
+"""),
+    # a variable whose TYPE is a record of the layout, or a pointer to one, selects from the record
+    "path_record": ("""layout:
+    Rec:
+        int: left
+        int: right
+probe:
+    @Rec: p
+    return: int
+    run:
+        return: p\\right
+""", """declaration @Rec: -> variable input 1 0
+member run: -> structure 1 2
+name p -> variable input 1 0
+name right -> variable field 0 0 1
+"""),
+    # each step is bound to the member of the owner the step before it gives
+    "path_chain": ("""layout:
+    Inner:
+        int: n
+    Outer:
+        @Inner: inner
+probe:
+    @Outer: o
+    return: int
+    run:
+        return: o\\inner\\n
+""", """declaration @Outer: -> variable input 1 0
+member run: -> structure 1 2
+name o -> variable input 1 0
+name inner -> variable field 0 1 0
+name n -> variable field 0 0 0
+"""),
+    # lmx is a system TYPE and a record of the layout: a variable of it selects from the record
+    "path_system": ("""layout:
+    lmx:
+        @lmx: parent
+        size_t: length
+probe:
+    @lmx: child
+    return: int
+    run:
+        return: child\\parent\\length
+""", """declaration @lmx: child -> variable input 1 0
+member run: -> structure 1 2
+name child -> variable input 1 0
+name parent -> variable field 0 0 0
+name length -> variable field 0 0 1
+"""),
+    # an owner that has no such member, B2
+    "path_missing": ("""layout:
+    Rec:
+        int: left
+probe:
+    @Rec: p
+    return: int
+    run:
+        return: p\\middle
+""", "refused B2 1 2 0 2\n"),
+    # the same through a variable of a system TYPE
+    "path_missing_system": ("""layout:
+    lmx:
+        size_t: length
+probe:
+    @lmx: child
+    return: int
+    run:
+        return: child\\x
+""", "refused B2 1 2 0 2\n"),
+    # a step through a scalar is neither a step through a Structure nor through a pointer to one, B3
+    "path_scalar": ("""probe:
     int: d 1
     return: int
     run:
         return: d\\anything
-""", """declaration int: d 1 -> variable input 0 0
+""", "refused B3 0 2 0 2\n"),
+    # also where the declaration has no value
+    "path_scalar_absent": ("""probe:
+    ulong: limit
+    return: int
+    run:
+        return: limit\\x
+""", "refused B3 0 2 0 2\n"),
+    # a pointer deeper than one level needs an explicit \\ for each extra level, B3
+    "path_deep": ("""layout:
+    Rec:
+        int: left
+probe:
+    @@Rec: pp
+    return: int
+    run:
+        return: pp\\left
+""", "refused B3 1 2 0 2\n"),
+    # several Structures of one name need the occurrence, B5
+    "path_ambiguous": ("""probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\\f
+""", "refused B5 0 2 0 2\n"),
+    # and the occurrence selects one, counting from zero
+    "path_occurrence": ("""probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\\[1]f
+""", """member s: -> structure 0 0
 member run: -> structure 0 2
-name d -> variable input 0 0
+name s -> structure 0 0
+name f -> structure 0 0 1
+"""),
+    # a call written with an occurrence has a head of two parts, and the occurrence is the same
+    "path_occurrence_call": ("""probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        s\\[0]f()
+""", """member s: -> structure 0 0
+member run: -> structure 0 2
+name s -> structure 0 0
+call [0]f: -> structure 0 0 0
+"""),
+    # an occurrence beyond the ones there are names no member, B2
+    "path_occurrence_missing": ("""probe:
+    s:
+        f:
+            return: int
+    return: int
+    run:
+        return: s\\[3]f
+""", "refused B2 0 2 0 2\n"),
+    # a member written with the name of a keyword is a member
+    "path_keyword": ("""probe:
+    inner:
+        end:
+            return: int
+    return: int
+    run:
+        return: inner\\end
+""", """member inner: -> structure 0 0
+member run: -> structure 0 2
+name inner -> structure 0 0
+end -> structure 0 0 0
+"""),
+    # a step glued to a square names a member, and what is taken of it is for the operator that reads the square
+    "path_index": ("""layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: int
+    run:
+        return: pages\\keys[0]
+""", """declaration @Pages: -> variable input 1 0
+member run: -> structure 1 2
+name pages -> variable input 1 0
+"""),
+    "path_index_missing": ("""layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: int
+    run:
+        return: pages\\nokeys[0]
+""", "refused B2 1 2 0 2\n"),
+    # what the language, the platform or an expression tells is not checked: sys is a root of the language, an os receiver holds
+    # the members of the platforms it names, and what stands after a call or a group is a value
+    "path_unchecked": ("""probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                ms:
+                    return: int
+    int: v 1
+    return: int
+    run:
+        sys\\anything(v)
+        plat\\ms()
+        return: (v)\\anything
+""", """member plat: -> structure 0 0
+declaration int: v 1 -> variable input 0 1
+member run: -> structure 0 3
+name sys -> system
+name v -> variable input 0 1
+name plat -> structure 0 0
+name v -> variable input 0 1
 """),
 }
 

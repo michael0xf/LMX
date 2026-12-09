@@ -250,7 +250,7 @@ declaration int: q 2 -> variable input 0 1
 member run: -> structure 0 3
 name p -> variable input 0 0
 name q -> variable input 0 1
-== door_type 194 144
+== door_type 194 180
 layout:
     timespec:
         foreign: "<time.h>"
@@ -266,6 +266,7 @@ name spec -> variable local 1 1 0
 name sys -> system
 name c.timespec -> type 0 0
 name spec -> variable local 1 1 0
+name tv_sec -> variable field 0 0 1
 == label 63 101
 probe:
     int: p 1
@@ -275,12 +276,208 @@ probe:
 declaration int: p 1 -> variable input 0 0
 member run: -> structure 0 2
 name p -> variable input 0 0
-== step 72 101
+== path_structure 84 119
+probe:
+    inner:
+        int: a 1
+    return: int
+    run:
+        return: inner\a
+member inner: -> structure 0 0
+member run: -> structure 0 2
+name inner -> structure 0 0
+name a -> variable field 0 0 0
+== path_record 122 133
+layout:
+    Rec:
+        int: left
+        int: right
+probe:
+    @Rec: p
+    return: int
+    run:
+        return: p\right
+declaration @Rec: -> variable input 1 0
+member run: -> structure 1 2
+name p -> variable input 1 0
+name right -> variable field 0 0 1
+== path_chain 139 166
+layout:
+    Inner:
+        int: n
+    Outer:
+        @Inner: inner
+probe:
+    @Outer: o
+    return: int
+    run:
+        return: o\inner\n
+declaration @Outer: -> variable input 1 0
+member run: -> structure 1 2
+name o -> variable input 1 0
+name inner -> variable field 0 1 0
+name n -> variable field 0 0 0
+== path_system 145 180
+layout:
+    lmx:
+        @lmx: parent
+        size_t: length
+probe:
+    @lmx: child
+    return: int
+    run:
+        return: child\parent\length
+declaration @lmx: child -> variable input 1 0
+member run: -> structure 1 2
+name child -> variable input 1 0
+name parent -> variable field 0 0 0
+name length -> variable field 0 0 1
+== path_missing 104 19
+layout:
+    Rec:
+        int: left
+probe:
+    @Rec: p
+    return: int
+    run:
+        return: p\middle
+refused B2 1 2 0 2
+== path_missing_system 112 19
+layout:
+    lmx:
+        size_t: length
+probe:
+    @lmx: child
+    return: int
+    run:
+        return: child\x
+refused B2 1 2 0 2
+== path_scalar 72 19
 probe:
     int: d 1
     return: int
     run:
         return: d\anything
-declaration int: d 1 -> variable input 0 0
+refused B3 0 2 0 2
+== path_scalar_absent 73 19
+probe:
+    ulong: limit
+    return: int
+    run:
+        return: limit\x
+refused B3 0 2 0 2
+== path_deep 105 19
+layout:
+    Rec:
+        int: left
+probe:
+    @@Rec: pp
+    return: int
+    run:
+        return: pp\left
+refused B3 1 2 0 2
+== path_ambiguous 129 19
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\f
+refused B5 0 2 0 2
+== path_occurrence 132 106
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[1]f
+member s: -> structure 0 0
 member run: -> structure 0 2
-name d -> variable input 0 0
+name s -> structure 0 0
+name f -> structure 0 0 1
+== path_occurrence_call 126 110
+probe:
+    s:
+        f:
+            return: int
+        f:
+            return: int
+    return: int
+    run:
+        s\[0]f()
+member s: -> structure 0 0
+member run: -> structure 0 2
+name s -> structure 0 0
+call [0]f: -> structure 0 0 0
+== path_occurrence_missing 97 19
+probe:
+    s:
+        f:
+            return: int
+    return: int
+    run:
+        return: s\[3]f
+refused B2 0 2 0 2
+== path_keyword 106 111
+probe:
+    inner:
+        end:
+            return: int
+    return: int
+    run:
+        return: inner\end
+member inner: -> structure 0 0
+member run: -> structure 0 2
+name inner -> structure 0 0
+end -> structure 0 0 0
+== path_index 124 104
+layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: int
+    run:
+        return: pages\keys[0]
+declaration @Pages: -> variable input 1 0
+member run: -> structure 1 2
+name pages -> variable input 1 0
+== path_index_missing 126 19
+layout:
+    Pages:
+        @uintptr_t: keys
+probe:
+    @Pages: pages
+    return: int
+    run:
+        return: pages\nokeys[0]
+refused B2 1 2 0 2
+== path_unchecked 280 206
+probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                ms:
+                    return: int
+    int: v 1
+    return: int
+    run:
+        sys\anything(v)
+        plat\ms()
+        return: (v)\anything
+member plat: -> structure 0 0
+declaration int: v 1 -> variable input 0 1
+member run: -> structure 0 3
+name sys -> system
+name v -> variable input 0 1
+name plat -> structure 0 0
+name v -> variable input 0 1

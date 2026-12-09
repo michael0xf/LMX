@@ -262,7 +262,7 @@ To begin the text with quotes of the same kind, choose a different delimiter; ot
 
 Source: §3.4.4.3.
 
-A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters, where 3 ≤ N ≤ 80. Both fences start at column zero; only spaces or tabs may follow the characters. The fence lines are excluded from the value:
+A larger raw passage is enclosed by two pure lines containing the same number N of `=` characters, where 3 ≤ N ≤ 80. Both fences start at column zero; only spaces or tabs may follow the characters. The fence lines are excluded from the value, and so is the line break before the closing fence: it ends the last line of the text.
 
 ```lmx
 ===
@@ -270,6 +270,8 @@ line one
 line two
 ===
 ```
+
+The value is `line one`, a line break and `line two`. A value that ends with a line break is written with an empty line before the closing fence; fences on adjacent lines give an empty value.
 
 The text may contain any characters, including the character with code 0. A word of M delimiter characters, where M > N, loses one character, leaving M − 1. For example, with N = 3:
 
@@ -1440,7 +1442,8 @@ The graph retains every written group. Empty `f()`, `f:` and vertical forms have
                         ::= exactly N "=" characters at column 0
 
     raw_block_content(C, N)
-                        ::= ? all characters before the matching closing fence;
+                        ::= ? all characters before the matching closing fence,
+                            except the line break that ends the line before it;
                             the closing fence itself is excluded ?
 
     // The closing fence is a pure column-zero line of exactly N characters C,

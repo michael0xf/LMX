@@ -507,13 +507,6 @@ a(b)
 structure fields=1
   frame head="a" body=structure fields=1
     atom "b"
-== stars 7 53 0
-a
-** x
-structure fields=3
-  atom "a"
-  atom "**"
-  atom "x"
 == dedent_many 37 176 0
 a:
     b:
@@ -619,6 +612,110 @@ structure fields=3
         atom "2"
       atom "+"
       atom "c"
+== line_signs 64 348 0
+values:
+    1
+    -2
+    3
+code:
+    x := 1
+    \\radix := base
+structure fields=2
+  frame head="values" body=structure fields=3
+    atom "1"
+    structure fields=2
+      atom "-"
+      atom "2"
+    atom "3"
+  frame head="code" body=structure fields=2
+    structure fields=3
+      atom "x"
+      atom ":="
+      atom "1"
+    structure fields=4
+      atom "\"
+      atom "radix"
+      atom ":="
+      atom "base"
+== stars 7 78 0
+a
+** x
+structure fields=2
+  atom "a"
+  structure fields=2
+    atom "**"
+    atom "x"
+== line_deeper 22 192 0
+x := a +
+    b
+y := 2
+structure fields=2
+  structure fields=5
+    atom "x"
+    atom ":="
+    atom "a"
+    atom "+"
+    structure fields=1
+      atom "b"
+  structure fields=3
+    atom "y"
+    atom ":="
+    atom "2"
+== line_commas 29 205 0
+h:
+    1, -2
+    -3, 4
+    5
+structure fields=1
+  frame head="h" body=structure fields=5
+    atom "1"
+    structure fields=2
+      atom "-"
+      atom "2"
+    structure fields=2
+      atom "-"
+      atom "3"
+    atom "4"
+    atom "5"
+== line_segments 33 306 0
+g:
+    a := 1; b := 2
+    c := 3
+structure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=3
+      atom "a"
+      atom ":="
+      atom "1"
+    structure fields=2
+      structure fields=3
+        atom "b"
+        atom ":="
+        atom "2"
+      structure fields=3
+        atom "c"
+        atom ":="
+        atom "3"
+== line_alone 32 243 0
+g:
+    - x
+f(a +
+    -b)
+{c
+-d}
+structure fields=3
+  frame head="g" body=structure fields=2
+    atom "-"
+    atom "x"
+  frame head="f" body=structure fields=4
+    atom "a"
+    atom "+"
+    atom "-"
+    atom "b"
+  MIX structure fields=3
+    atom "c"
+    atom "-"
+    atom "d"
 == end_words 35 246 0
 f:
     x
@@ -1163,6 +1260,19 @@ structure fields=3
     atom "1"
   comment " off"
   atom "y"
+== comment_lines 15 118 1
+a
+# c
+-b # d
+e
+structure fields=5
+  atom "a"
+  comment " c"
+  structure fields=2
+    atom "-"
+    atom "b"
+  comment " d"
+  atom "e"
 == comment_mix 18 164 1
 x: {a # in
     b}

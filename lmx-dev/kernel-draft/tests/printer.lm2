@@ -121,7 +121,7 @@ PrinterCheck:
             if: alone = 0 || length(alone) != 1U || after = 0 || length(after) != 5U
                 return: 23
             @char: one GraphDump\arena_structure\print(arena alone)
-            if: one = 0 || Memory\left_right\compare(one "structure fields=1\n  frame head=\"Holder\" body=structure fields=7\n    frame head=\"Model\" body=structure fields=1\n      atom \"x\"\n    atom \"y\"\n    atom \":=\"\n    atom \"z\"\n    atom \"+\"\n    frame head=\"w\" body=structure fields=1\n      atom \"v\"\n    frame head=\"@Missing\" body=structure fields=1\n      atom \"p\"\n") != 0
+            if: one = 0 || Memory\left_right\compare(one "structure fields=1\n  frame head=\"Holder\" body=structure fields=3\n    frame head=\"Model\" body=structure fields=1\n      atom \"x\"\n    structure fields=5\n      atom \"y\"\n      atom \":=\"\n      atom \"z\"\n      atom \"+\"\n      frame head=\"w\" body=structure fields=1\n        atom \"v\"\n    frame head=\"@Missing\" body=structure fields=1\n      atom \"p\"\n") != 0
                 return: 24
             @char: other GraphDump\arena_structure\print(arena, (cast: (@lmx) (cast: (@@) after\storage)[4]))
             @char: held GraphDump\arena_structure\print(arena, (cast: (@lmx) (cast: (@@) alone\storage)[0]))

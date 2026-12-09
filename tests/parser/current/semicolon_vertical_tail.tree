@@ -27,11 +27,12 @@ structure fields=6 ##
         atom "a" ##
         atom "b" ##
         atom "c" ## [SEP]
-      structure fields=7 ## [SEMICOLON]
-        atom "q" ##
-        atom "w" ##
-        atom "e" ##
-        atom "\" ##
+      structure fields=4 ## [SEMICOLON]
+        structure fields=4 ##
+          atom "q" ##
+          atom "w" ##
+          atom "e" ##
+          atom "\" ##
         atom "D" ##
         atom "E" ##
         atom "f" ## [SEP]

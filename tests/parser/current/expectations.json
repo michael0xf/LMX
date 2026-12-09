@@ -192,14 +192,14 @@
   {
     "path": "tests/parser/current/headless_codex_fenced.lmx",
     "exit": 0,
-    "authority": "FABLE-OPUS-DISCARD-20260924-147 (CODEX-FABLE-HEADLESS-DOC-20260923-01; author, LMX_blog/2026-09-23.md): the same Structure written as a fenced vertical block: the same tree.",
-    "stdout_exact": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=6\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    atom \"2\"\n    atom \"*\"\n    atom \"2\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n"
+    "authority": "FABLE-OPUS-DISCARD-20260924-147 (CODEX-FABLE-HEADLESS-DOC-20260923-01; author, LMX_blog/2026-09-23.md): the same Structure written as a fenced vertical block: the same tree. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"f\"\n    atom \"0\"\n  structure fields=4\n    frame head=\"f\" body=structure fields=1\n      atom \"1\"\n    frame head=\"f\" body=structure fields=1\n      atom \"2\"\n    structure fields=3\n      atom \"2\"\n      atom \"*\"\n      atom \"2\"\n    atom \"f\"\n  frame head=\"return\" body=structure fields=1\n    atom \"f\"\n"
   },
   {
     "path": "tests/parser/current/headless_forms.lmx",
     "exit": 0,
-    "authority": "FABLE-OPUS-DISCARD-20260924-147 (CODEX-FABLE-HEADLESS-DOC-20260923-01; author, LMX_blog/2026-09-23.md): bare 2, 2 + 2 (three atoms), bare f, (f), (2 + 2), empty (): one tree per form.",
-    "stdout_exact": "structure fields=9\n  atom \"2\"\n  atom \"2\"\n  atom \"+\"\n  atom \"2\"\n  atom \"f\"\n  structure fields=1\n    atom \"f\"\n  structure fields=3\n    atom \"2\"\n    atom \"+\"\n    atom \"2\"\n  structure fields=0\n  frame head=\"return\" body=structure fields=1\n    atom \"0\"\n"
+    "authority": "FABLE-OPUS-DISCARD-20260924-147 (CODEX-FABLE-HEADLESS-DOC-20260923-01; author, LMX_blog/2026-09-23.md): bare 2, 2 + 2 (three atoms), bare f, (f), (2 + 2), empty (): one tree per form. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=7\n  atom \"2\"\n  structure fields=3\n    atom \"2\"\n    atom \"+\"\n    atom \"2\"\n  atom \"f\"\n  structure fields=1\n    atom \"f\"\n  structure fields=3\n    atom \"2\"\n    atom \"+\"\n    atom \"2\"\n  structure fields=0\n  frame head=\"return\" body=structure fields=1\n    atom \"0\"\n"
   },
   {
     "path": "tests/parser/current/headless_forms_vertical.lmx",
@@ -825,7 +825,7 @@
   },
   {
     "path": "tests/parser/current/blank_01_factory.lmx",
-    "authority": "Opus, 8 December: an attached path is one field with a composite name, and the comparison dump prints it as its former flat atoms (design/stage-2-parser/PORT.md line 202; lmx-dev/redesign/sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). So the path before `:=` in `node\\payload := 10` is the three atoms `node`, `\\`, `payload`, as record 295 writes its attached paths. The former tree with an empty Frame `node\\payload` is in history. The call heads `product\\read`, `create\\small` and `create\\large` are not changed here; that is open with the lead. Path streams (6.1, a75de42f3; Sonnet's set run): product\\read() and create\\small()/create\\large() are atoms with a compact Frame read/small/large (Haiku, 8 Dec).",
+    "authority": "Opus, 8 December: an attached path is one field with a composite name, and the comparison dump prints it as its former flat atoms (design/stage-2-parser/PORT.md line 202; lmx-dev/redesign/sonnet/parser-port/STEP2-PLAN.md section 5, line 78: «составное имя поля — в прежние плоские атомы»). So the path before `:=` in `node\\payload := 10` is the three atoms `node`, `\\`, `payload`, as record 295 writes its attached paths. The former tree with an empty Frame `node\\payload` is in history. The call heads `product\\read`, `create\\small` and `create\\large` are not changed here; that is open with the lead. Path streams (6.1, a75de42f3; Sonnet's set run): product\\read() and create\\small()/create\\large() are atoms with a compact Frame read/small/large (Haiku, 8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "exit": 0,
     "stdout_file": "tests/parser/current/blank_01_factory.tree",
     "history": "former: Before the 8 December decision on composite names (flat atoms): exit 0, the former tree with an empty Frame for the path before :=:\nstructure fields=3\n  frame head=\"Product\" body=structure fields=4\n    frame head=\"int\" body=structure fields=1\n      atom \"payload\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"read\" body=structure fields=1\n      frame head=\"return\" body=structure fields=1\n        atom \"payload\"\n    frame head=\"create\" body=structure fields=3\n      frame head=\"return\" body=structure fields=1\n        atom \"Product\"\n      frame head=\"small\" body=structure fields=4\n        frame head=\"node\\payload\" body=structure fields=0\n        atom \":=\"\n        atom \"10\"\n        frame head=\"return\" body=structure fields=1\n          structure fields=1\n            frame head=\"copy\" body=structure fields=1\n              atom \"Product\"\n      frame head=\"large\" body=structure fields=4\n        frame head=\"node\\payload\" body=structure fields=0\n        atom \":=\"\n        atom \"20\"\n        frame head=\"return\" body=structure fields=1\n          structure fields=1\n            frame head=\"copy\" body=structure fields=1\n              atom \"Product\"\n  frame head=\"add1\" body=structure fields=3\n    frame head=\"@\" body=structure fields=2\n      atom \"product\"\n      atom \"Product\"\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"execute\" body=structure fields=1\n      frame head=\"return\" body=structure fields=3\n        frame head=\"product\\read\" body=structure fields=0\n        atom \"+\"\n        atom \"1\"\n  frame head=\"Demo\" body=structure fields=2\n    frame head=\"return\" body=structure fields=1\n      atom \"int\"\n    frame head=\"run\" body=structure fields=4\n      frame head=\"import\" body=structure fields=2\n        atom \"Product\"\n        atom \"add1\"\n      frame head=\"int\" body=structure fields=2\n        atom \"first\"\n        frame head=\"execute\" body=structure fields=1\n          frame head=\"create\\small\" body=structure fields=0\n      frame head=\"int\" body=structure fields=2\n        atom \"second\"\n        frame head=\"execute\" body=structure fields=1\n          frame head=\"create\\large\" body=structure fields=0\n      frame head=\"return\" body=structure fields=3\n        atom \"first\"\n        atom \"+\"\n        atom \"second\"\nAuthority before: TZ 2026-11-20 blank line closes the whole block (section 6: three root declarations) H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"node\\payload\" body=structure fields=1 (twice, with the 10 and 20 as body) for the name (the historical output of this record).; path streams (Haiku, 8 Dec)"
@@ -1045,8 +1045,8 @@
   {
     "path": "tests/parser/current/double_colon_assign_kept.lmx",
     "exit": 0,
-    "authority": "Ledger R143, the book #prepared-operands: `::` is one atom token of an expression, never a Frame; `Name :: A B` has two right occurrences, `Name :: (A B)` one unnamed Structure (the count of fields). H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" with no mark for the name (the historical output of this record).",
-    "stdout_exact": "structure fields=6\n  atom \"Name\"\n  atom \"::\"\n  atom \"A\"\n  atom \"a\"\n  atom \":=\"\n  atom \"5\"\n"
+    "authority": "Ledger R143, the book #prepared-operands: `::` is one atom token of an expression, never a Frame; `Name :: A B` has two right occurrences, `Name :: (A B)` one unnamed Structure (the count of fields). H27 (lead, 7 Dec): the tree is the one §2.3 gives (line 351) with §6.2 (lines 960-968): the name before := is one item and := is one operator token, so the three fields replace the former tree. Known divergence of the former P0 (second check): it printed frame head=\"a\" with no mark for the name (the historical output of this record). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=2\n  structure fields=3\n    atom \"Name\"\n    atom \"::\"\n    atom \"A\"\n  structure fields=3\n    atom \"a\"\n    atom \":=\"\n    atom \"5\"\n"
   },
   {
     "path": "tests/parser/current/value_return_second_is_item.lmx",
@@ -1167,15 +1167,15 @@
   {
     "path": "tests/parser/current/path_head_value_return_is_item.lmx",
     "exit": 0,
-    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
-    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=4\n    atom \"cycles\"\n    atom \"\\\"\n    frame head=\"iterate\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"step\"\n        atom \"2U\"\n    frame head=\"return\" body=structure fields=1\n      atom \"total\"\n",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=2\n    structure fields=3\n      atom \"cycles\"\n      atom \"\\\"\n      frame head=\"iterate\" body=structure fields=1\n        frame head=\"size_t\" body=structure fields=2\n          atom \"step\"\n          atom \"2U\"\n    frame head=\"return\" body=structure fields=1\n      atom \"total\"\n",
     "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/path_head_bare_return_is_item.lmx",
     "exit": 0,
-    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
-    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=4\n    atom \"cycles\"\n    atom \"\\\"\n    frame head=\"iterate\" body=structure fields=1\n      frame head=\"size_t\" body=structure fields=2\n        atom \"step\"\n        atom \"2U\"\n    atom \"return\"\n",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"demo\" body=structure fields=2\n    structure fields=3\n      atom \"cycles\"\n      atom \"\\\"\n      frame head=\"iterate\" body=structure fields=1\n        frame head=\"size_t\" body=structure fields=2\n          atom \"step\"\n          atom \"2U\"\n    atom \"return\"\n",
     "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
@@ -1220,15 +1220,15 @@
   {
     "path": "tests/parser/current/iterate_inline_value_return_is_item.lmx",
     "exit": 0,
-    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
-    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=5\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      atom \"cycles\"\n      atom \"\\\"\n      frame head=\"iterate\" body=structure fields=2\n        frame head=\"int\" body=structure fields=4\n          atom \"item\"\n          atom \"numbers\"\n          atom \"\\\"\n          frame head=\"next\" body=structure fields=0\n        structure fields=1\n          frame head=\"size_t\" body=structure fields=2\n            atom \"step\"\n            atom \"2U\"\n      frame head=\"return\" body=structure fields=1\n        atom \"total\"\n",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=3\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      structure fields=3\n        atom \"cycles\"\n        atom \"\\\"\n        frame head=\"iterate\" body=structure fields=2\n          frame head=\"int\" body=structure fields=4\n            atom \"item\"\n            atom \"numbers\"\n            atom \"\\\"\n            frame head=\"next\" body=structure fields=0\n          structure fields=1\n            frame head=\"size_t\" body=structure fields=2\n              atom \"step\"\n              atom \"2U\"\n      frame head=\"return\" body=structure fields=1\n        atom \"total\"\n",
     "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
     "path": "tests/parser/current/iterate_inline_bare_return_is_item.lmx",
     "exit": 0,
-    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
-    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=5\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      atom \"cycles\"\n      atom \"\\\"\n      frame head=\"iterate\" body=structure fields=2\n        frame head=\"int\" body=structure fields=4\n          atom \"item\"\n          atom \"numbers\"\n          atom \"\\\"\n          frame head=\"next\" body=structure fields=0\n        structure fields=1\n          frame head=\"size_t\" body=structure fields=2\n            atom \"step\"\n            atom \"2U\"\n      atom \"return\"\n",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"numbers\" body=structure fields=1\n    frame head=\"demo\" body=structure fields=3\n      frame head=\"size_t\" body=structure fields=2\n        atom \"total\"\n        atom \"0U\"\n      structure fields=3\n        atom \"cycles\"\n        atom \"\\\"\n        frame head=\"iterate\" body=structure fields=2\n          frame head=\"int\" body=structure fields=4\n            atom \"item\"\n            atom \"numbers\"\n            atom \"\\\"\n            frame head=\"next\" body=structure fields=0\n          structure fields=1\n            frame head=\"size_t\" body=structure fields=2\n              atom \"step\"\n              atom \"2U\"\n      atom \"return\"\n",
     "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
@@ -1684,18 +1684,18 @@
   },
   {
     "path": "tests/parser/current/operand_depth_one_tokens.lmx",
-    "authority": "v3 29.8.1: assignment has its written .: atom, and comparison shares the depth modifier and numeric boundary",
+    "authority": "v3 29.8.1: assignment has its written .: atom, and comparison shares the depth modifier and numeric boundary Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=15 ##\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \".:\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \"b\" ##\n    atom \"c\" ##\n  atom \".:\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  atom \"a\" ##\n  atom \".:\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=2 ##\n    atom \"a\" ##\n    atom \"b\" ##\n  atom \".:\" ##\n  structure fields=2 ##\n    atom \"b\" ##\n    atom \"a\" ##\n  atom \"2.\" ##\n  atom \"=\" ##\n  atom \"3\" ##\n"
+    "stdout_exact": "structure fields=5 ##\n  structure fields=3 ##\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \"b\" ##\n      atom \"c\" ##\n    atom \".:\" ##\n    frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=3 ##\n    structure fields=3 ##\n      atom \"a\" ##\n      atom \"b\" ##\n      atom \"c\" ##\n    atom \".:\" ##\n    frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=3 ##\n    atom \"a\" ##\n    atom \".:\" ##\n    frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  structure fields=3 ##\n    structure fields=2 ##\n      atom \"a\" ##\n      atom \"b\" ##\n    atom \".:\" ##\n    structure fields=2 ##\n      atom \"b\" ##\n      atom \"a\" ##\n  structure fields=3 ##\n    atom \"2.\" ##\n    atom \"=\" ##\n    atom \"3\" ##\n"
   },
   {
-    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "exit": 0,
     "flags": true,
     "history": "former: Before Opus's decision on line 6 (8 December): exit 0, flags true, the former tree of all nine lines:\nstructure fields=25 ##\n  atom \"a\" ##\n  atom \"`.operator`\" ##\n  atom \"b\" ##\n  atom \"a\" ##\n  atom \"+\" ##\n  frame head=\"c.field\" body=structure fields=1 ## {COMPACT}\n    atom \"b\" ##\n  frame head=\"@(N)c.FILE\" body=structure fields=1 ## {COLON INLINE}\n    atom \"p\" ##\n  atom \"1\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"3\" ##\n  atom \"1\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"2\" ##\n  atom \"3\" ##\n  atom \"a\" ##\n  frame head=\":=\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"0\" ##\n  frame head=\"f\" body=structure fields=0 ## {COMPACT}\n  atom \"a\" ##\n  frame head=\"Lib\\op\" body=structure fields=1 ## {INLINE DEPTH}\n    frame head=\"probe\" body=structure fields=4 ## {COMPACT}\n      atom \"j\" ##\n      atom \"[\" ##\n      atom \"0\" ##\n      atom \"]\" ##\n  atom \"b\" ##\n  frame head=\"+\" body=structure fields=1 ## {INLINE DEPTH}\n    atom \"3\" ##\n  atom \"2\" ##\nAuthority before: v3 29.8.1: common operation designators, ordinary number boundaries and one parsed E per explicit depth | former: exit 1, diagnostic 6@6:7 (a refusal of the colon after the depth modifier; superseded by R1 and R5, 8 Dec); square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word[",
     "path": "tests/parser/current/operand_depth_designators.lmx",
-    "stdout_exact": "structure fields=34\n  atom \"a\"\n  atom \"`.operator`\"\n  atom \"b\"\n  atom \"a\"\n  atom \"+\"\n  frame head=\"c.field\" body=structure fields=1\n    atom \"b\"\n  frame head=\"@(N)c.FILE\" body=structure fields=1\n    atom \"p\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    atom \"0\"\n  atom \":\"\n  frame head=\"f\" body=structure fields=0\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    frame head=\"probe\" body=structure fields=1\n      frame head=\"j[\" body=structure fields=1\n        atom \"0\"\n  atom \"Lib\"\n  atom \"\\\"\n  atom \"op\"\n  atom \"b\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n"
+    "stdout_exact": "structure fields=10\n  atom \"a\"\n  atom \"`.operator`\"\n  atom \"b\"\n  structure fields=3\n    atom \"a\"\n    atom \"+\"\n    frame head=\"c.field\" body=structure fields=1\n      atom \"b\"\n  frame head=\"@(N)c.FILE\" body=structure fields=1\n    atom \"p\"\n  structure fields=7\n    atom \"1\"\n    frame head=\".\" body=structure fields=1\n      atom \"3\"\n    atom \"+\"\n    atom \"2\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"3\"\n  structure fields=7\n    atom \"1\"\n    frame head=\".\" body=structure fields=1\n      atom \"3\"\n    atom \"+\"\n    atom \"2\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"3\"\n  structure fields=4\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      atom \"0\"\n    atom \":\"\n    frame head=\"f\" body=structure fields=0\n  structure fields=6\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      frame head=\"probe\" body=structure fields=1\n        frame head=\"j[\" body=structure fields=1\n          atom \"0\"\n    atom \"Lib\"\n    atom \"\\\"\n    atom \"op\"\n    atom \"b\"\n  structure fields=3\n    frame head=\".\" body=structure fields=1\n      atom \"3\"\n    atom \"+\"\n    atom \"2\"\n"
   },
   {
     "path": "tests/parser/current/operand_depth_missing_designator.lmx",
@@ -1899,10 +1899,10 @@
   },
   {
     "path": "tests/parser/current/prefix_type_and_index_roles.lmx",
-    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees.",
+    "authority": "Path rule (6.1, a75de42f3; Sonnet's set run, 8 Dec): a path is a stream of atoms; the last step before a colon or a bracket heads the Frame. Derived by hand, not run; the set run agrees. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "exit": 0,
     "flags": true,
-    "stdout_exact": "structure fields=7\n  frame head=\"[5]T\" body=structure fields=1\n    atom \"items\"\n  frame head=\"r\" body=structure fields=1\n    frame head=\"T[\" body=structure fields=1\n      atom \"5\"\n  frame head=\"r\" body=structure fields=4\n    atom \"S\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"5\"\n    atom \"name\"\n  frame head=\"T[5]\" body=structure fields=1\n    atom \"args\"\n  frame head=\"T[\" body=structure fields=1\n    atom \"5\"\n  atom \":=\"\n  atom \"value\"\n",
+    "stdout_exact": "structure fields=5\n  frame head=\"[5]T\" body=structure fields=1\n    atom \"items\"\n  frame head=\"r\" body=structure fields=1\n    frame head=\"T[\" body=structure fields=1\n      atom \"5\"\n  frame head=\"r\" body=structure fields=4\n    atom \"S\"\n    atom \"\\\"\n    Square structure fields=1\n      atom \"5\"\n    atom \"name\"\n  frame head=\"T[5]\" body=structure fields=1\n    atom \"args\"\n  structure fields=3\n    frame head=\"T[\" body=structure fields=1\n      atom \"5\"\n    atom \":=\"\n    atom \"value\"\n",
     "history": "path as a stream of atoms, the last step heads the Frame (Haiku, 8 Dec, after Sonnet's set run)"
   },
   {
@@ -1938,7 +1938,7 @@
     "path": "tests/parser/current/semicolon_vertical_tail.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Common P0: semicolon completes a segment of an indented body across nonblank lines; physical blank lines close to the root",
+    "authority": "Common P0: semicolon completes a segment of an indented body across nonblank lines; physical blank lines close to the root Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/semicolon_vertical_tail.tree"
   },
   {
@@ -2377,8 +2377,8 @@
   {
     "path": "tests/parser/current/depth_short_after_indent_refused.lmx",
     "exit": 0,
-    "authority": "Leading dot rule (grammar 14, NS-15; Opus 8 Dec): a dot that starts a token is the ordinary atom '.', and the name after it is its own atom. Derived by hand, not run.",
-    "stdout_exact": "structure fields=1\n  frame head=\"y\" body=structure fields=3\n    atom \"a\"\n    atom \".\"\n    atom \"b\"\n",
+    "authority": "Leading dot rule (grammar 14, NS-15; Opus 8 Dec): a dot that starts a token is the ordinary atom '.', and the name after it is its own atom. Derived by hand, not run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"y\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \".\"\n      atom \"b\"\n",
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
@@ -2511,7 +2511,7 @@
     "path": "tests/parser/current/depth_kept_dot_layout_after_indent.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input",
+    "authority": "Depth removal (coder, 2026-11-28; DESIGN-DEPTH-1 section 3): the form is outside the refused family (a dot glued into a token, the explicit modifier `.(expression)op`, the token `.:` , an atom dot, a protected text) and keeps the tree of the accepted P0 before the slice (coder-g1c01), reviewed against the input Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/depth_kept_dot_layout_after_indent.tree"
   },
   {
@@ -2541,7 +2541,7 @@
     "path": "tests/parser/current/depth_kept_explicit_multiline_group.lmx",
     "flags": true,
     "exit": 0,
-    "authority": "DERIVED by hand, not run. The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51), attached to nothing. The square is a standalone field inside the group (a line break separates j from [0]), so it prints as a Square structure, not as an attached index.",
+    "authority": "DERIVED by hand, not run. The explicit .(E) modifier is a Frame headed by the dot whose body is E (grammar 5.6, html/LMX_grammar.en.md:904; LMX_blog/2026-12-08-depth-modifier-named-argument.md:50-51), attached to nothing. The square is a standalone field inside the group (a line break separates j from [0]), so it prints as a Square structure, not as an attached index. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/depth_kept_explicit_multiline_group.tree",
     "history": "former: the depth modifier was a Frame headed by plus (before the .(E) decision of 8 Dec)"
   },
@@ -2837,7 +2837,7 @@
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
+    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/parts_constructs.parts-lines.out",
     "history": "8 Dec, Opus's correction: the earlier sibling reading (the block at column 0 taken as the level of doc) was wrong. Block-text fences always start at column 0 (grammar 1.4.3). Former tree: the block was the body of doc (fields=1), root fields=9. Restored: doc has fields=1, root fields=9, the MIX marks stay at the root."
   },
@@ -2845,7 +2845,7 @@
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "bytes",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
+    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/parts_constructs.parts-bytes.out",
     "history": "8 Dec, Opus's correction: the earlier sibling reading (the block at column 0 taken as the level of doc) was wrong. Block-text fences always start at column 0 (grammar 1.4.3). Former tree: the block was the body of doc (fields=1), root fields=9. Restored: doc has fields=1, root fields=9, the MIX marks stay at the root."
   },
@@ -2853,7 +2853,7 @@
     "path": "tests/parser/current/parts_constructs.lmx",
     "parts": "offsets:1,27,28,54,75,76,103,143,158,195,206",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept.",
+    "authority": "DERIVED by hand, not run (8 Dec). The percent item is the atom % with its Frame (commit 2c3a040b9; the remainder sign only; LMX_blog/2026-12-08-percent-disables-structure.md:25-26). The child line % y: 1 is a Structure field of the body of x, as records 445 and 446 print it. R3: marks inside the block and inside a string keep their tree at the atom (html/LMX_grammar.en.md:592-596 and :602; records 116 and 106). R4: end is an ordinary node at its written level (AGENTS.md). Block-text fences always start at column 0 (grammar 1.4.3), so the column says nothing about the level: the === block after doc: is doc's body, the value of the open item (Opus, 8 Dec). doc has fields=1 and the root has 9 fields. Newlines inside the block atom are LF, the source bytes; tree lines are CRLF; the stored PARTS line is kept. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/parts_constructs.parts-offsets.out",
     "history": "8 Dec, Opus's correction: the earlier sibling reading (the block at column 0 taken as the level of doc) was wrong. Block-text fences always start at column 0 (grammar 1.4.3). Former tree: the block was the body of doc (fields=1), root fields=9. Restored: doc has fields=1, root fields=9, the MIX marks stay at the root."
   },
@@ -2918,7 +2918,7 @@
     "path": "tests/parser/current/parts_disabled_long.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run.",
+    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/parts_disabled_long.parts-lines.out",
     "history": "former: the disabled block printed as one node by the old printer (before 8 Dec)"
   },
@@ -2983,16 +2983,16 @@
     "path": "tests/parser/current/parts_unterminated_disabled.lmx",
     "parts": "each:bytes",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run.",
-    "stdout_exact": "structure fields=3\r\n  frame head=\"a\" body=structure fields=1\r\n    atom \"1\"\r\n  atom \"%\"\r\n  frame head=\"x\" body=structure fields=2\r\n    frame head=\"f\" body=structure fields=2\r\n      atom \"a\"\r\n      Square structure fields=1\r\n        atom \"b\"\r\n    structure fields=2\r\n      atom \"%\"\r\n      frame head=\"y\" body=structure fields=1\r\n        atom \"1\"\r\nPARTS parts 60 need-more 30 readings 30 equal 30 moves 60\n",
+    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=2\r\n  frame head=\"a\" body=structure fields=1\r\n    atom \"1\"\r\n  structure fields=2\n    atom \"%\"\r\n    frame head=\"x\" body=structure fields=2\r\n      frame head=\"f\" body=structure fields=2\r\n        atom \"a\"\r\n        Square structure fields=1\r\n          atom \"b\"\r\n      structure fields=2\r\n        atom \"%\"\r\n        frame head=\"y\" body=structure fields=1\r\n          atom \"1\"\r\nPARTS parts 60 need-more 30 readings 30 equal 30 moves 60\n",
     "history": "former: diagnostic 22@2:3 (the old percent disabling, withdrawn 8 Dec)"
   },
   {
     "path": "tests/parser/current/parts_unterminated_disabled.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run.",
-    "stdout_exact": "structure fields=3\r\n  frame head=\"a\" body=structure fields=1\r\n    atom \"1\"\r\n  atom \"%\"\r\n  frame head=\"x\" body=structure fields=2\r\n    frame head=\"f\" body=structure fields=2\r\n      atom \"a\"\r\n      Square structure fields=1\r\n        atom \"b\"\r\n    structure fields=2\r\n      atom \"%\"\r\n      frame head=\"y\" body=structure fields=1\r\n        atom \"1\"\r\nPARTS parts 3 need-more 3 readings 1 equal 1 moves 3\n",
+    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=2\r\n  frame head=\"a\" body=structure fields=1\r\n    atom \"1\"\r\n  structure fields=2\n    atom \"%\"\r\n    frame head=\"x\" body=structure fields=2\r\n      frame head=\"f\" body=structure fields=2\r\n        atom \"a\"\r\n        Square structure fields=1\r\n          atom \"b\"\r\n      structure fields=2\r\n        atom \"%\"\r\n        frame head=\"y\" body=structure fields=1\r\n          atom \"1\"\r\nPARTS parts 3 need-more 3 readings 1 equal 1 moves 3\n",
     "history": "former: diagnostic 22@2:3 (the old percent disabling, withdrawn 8 Dec)"
   },
   {
@@ -3013,7 +3013,7 @@
     "path": "tests/parser/current/parts_disabled_long.lmx",
     "parts": "chunk",
     "exit": 0,
-    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run.",
+    "authority": "DERIVED by hand, not run (Opus, 8 Dec). % is the atom; it is not a disabling sign any more. The line % y: 1 is an ordinary line deeper than the line of x, so it is one Structure field of the body of x, as any two-field child line is (grammar 2.5, html/LMX_grammar.en.md). The PARTS line is the stored one: its counts do not depend on the tree and are checked by the set run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "stdout_file": "tests/parser/current/parts_disabled_long.parts-chunk.out",
     "history": "former: the disabled block printed as one node by the old printer (before 8 Dec)"
   },
@@ -3085,15 +3085,15 @@
   {
     "path": "tests/parser/current/foreign_empty_head_c.lmx",
     "exit": 0,
-    "authority": "Door rule (Opus, 8 Dec): a bare door c. or py. is one word; the refusal of the dot and of the door belongs to compilation. Derived by hand, not run.",
-    "stdout_exact": "structure fields=5\n  atom \"c\"\n  atom \".:\"\n  atom \"x\"\n  atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"2\"\n",
+    "authority": "Door rule (Opus, 8 Dec): a bare door c. or py. is one word; the refusal of the dot and of the door belongs to compilation. Derived by hand, not run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=2\n  structure fields=4\n    atom \"c\"\n    atom \".:\"\n    atom \"x\"\n    atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"2\"\n",
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
     "path": "tests/parser/current/foreign_empty_head_py.lmx",
     "exit": 0,
-    "authority": "Door rule (Opus, 8 Dec): a bare door c. or py. is one word; the refusal of the dot and of the door belongs to compilation. Derived by hand, not run.",
-    "stdout_exact": "structure fields=5\n  atom \"py\"\n  atom \".:\"\n  atom \"x\"\n  atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"2\"\n",
+    "authority": "Door rule (Opus, 8 Dec): a bare door c. or py. is one word; the refusal of the dot and of the door belongs to compilation. Derived by hand, not run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=2\n  structure fields=4\n    atom \"py\"\n    atom \".:\"\n    atom \"x\"\n    atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"2\"\n",
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
@@ -3217,8 +3217,8 @@
     "path": "tests/parser/current/foreign_empty_head_py.lmx",
     "parts": "lines",
     "exit": 0,
-    "authority": "Parts record (Opus, 8 Dec): the tree of the input, then the PARTS line as it stands (it counts how the input was fed). Derived by hand, not run.",
-    "stdout_exact": "structure fields=5\n  atom \"py\"\n  atom \".:\"\n  atom \"x\"\n  atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"2\"\nPARTS parts 2 need-more 0 readings 1 equal 1 moves 2\n",
+    "authority": "Parts record (Opus, 8 Dec): the tree of the input, then the PARTS line as it stands (it counts how the input was fed). Derived by hand, not run. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=2\n  structure fields=4\n    atom \"py\"\n    atom \".:\"\n    atom \"x\"\n    atom \"1\"\n  frame head=\"z\" body=structure fields=1\n    atom \"2\"\nPARTS parts 2 need-more 0 readings 1 equal 1 moves 2\n",
     "history": "refusal moved to compile semantics, Opus 8 Dec"
   },
   {
@@ -3796,9 +3796,9 @@
   {
     "path": "tests/parser/current/operand_depth_designators_without_line6.lmx",
     "exit": 0,
-    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check.",
+    "authority": "Square rule (Opus, 7220d6611): a square glued after a word gives the Structure word[ with the square's contents as its body. Derived by hand, not run; Sonnet's set run is the check. Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
     "flags": true,
-    "stdout_exact": "structure fields=30\n  atom \"a\"\n  atom \"`.operator`\"\n  atom \"b\"\n  atom \"a\"\n  atom \"+\"\n  frame head=\"c.field\" body=structure fields=1\n    atom \"b\"\n  frame head=\"@(N)c.FILE\" body=structure fields=1\n    atom \"p\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"1\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n  frame head=\".\" body=structure fields=1\n    atom \"2\"\n  atom \"+\"\n  atom \"3\"\n  atom \"a\"\n  frame head=\".\" body=structure fields=1\n    frame head=\"probe\" body=structure fields=1\n      frame head=\"j[\" body=structure fields=1\n        atom \"0\"\n  atom \"Lib\"\n  atom \"\\\"\n  atom \"op\"\n  atom \"b\"\n  frame head=\".\" body=structure fields=1\n    atom \"3\"\n  atom \"+\"\n  atom \"2\"\n",
+    "stdout_exact": "structure fields=9\n  atom \"a\"\n  atom \"`.operator`\"\n  atom \"b\"\n  structure fields=3\n    atom \"a\"\n    atom \"+\"\n    frame head=\"c.field\" body=structure fields=1\n      atom \"b\"\n  frame head=\"@(N)c.FILE\" body=structure fields=1\n    atom \"p\"\n  structure fields=7\n    atom \"1\"\n    frame head=\".\" body=structure fields=1\n      atom \"3\"\n    atom \"+\"\n    atom \"2\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"3\"\n  structure fields=7\n    atom \"1\"\n    frame head=\".\" body=structure fields=1\n      atom \"3\"\n    atom \"+\"\n    atom \"2\"\n    frame head=\".\" body=structure fields=1\n      atom \"2\"\n    atom \"+\"\n    atom \"3\"\n  structure fields=6\n    atom \"a\"\n    frame head=\".\" body=structure fields=1\n      frame head=\"probe\" body=structure fields=1\n        frame head=\"j[\" body=structure fields=1\n          atom \"0\"\n    atom \"Lib\"\n    atom \"\\\"\n    atom \"op\"\n    atom \"b\"\n  structure fields=3\n    frame head=\".\" body=structure fields=1\n      atom \"3\"\n    atom \"+\"\n    atom \"2\"\n",
     "history": "square rule of 7220d6611 (Haiku, 8 Dec): the glued square is the head word["
   },
   {
@@ -5093,50 +5093,50 @@
   {
     "path": "tests/parser/current/spacing3_signend_1.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"+\"\n    atom \"b\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {
     "path": "tests/parser/current/spacing3_signend_2.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"+\"\n    atom \"b\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {
     "path": "tests/parser/current/spacing3_signend_3.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"+\"\n    atom \"b\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {
     "path": "tests/parser/current/spacing3_signend_4.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=3\n    atom \"a\"\n    atom \"+\"\n    atom \"b\"\n",
+    "authority": "grammar 10 and 15: a physical newline at the same level begins a new field, and P0 does not join lines; the trailing + is an atom of its own line. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"+\"\n    atom \"b\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {
     "path": "tests/parser/current/spacing3_signalone_1.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"+\"\n",
+    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    structure fields=1\n      atom \"+\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {
     "path": "tests/parser/current/spacing3_signalone_2.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"+\"\n",
+    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    structure fields=1\n      atom \"+\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {
     "path": "tests/parser/current/spacing3_signalone_3.lmx",
     "exit": 0,
-    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec).",
-    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    atom \"+\"\n",
+    "authority": "grammar 10 and 15: a line holding only + is one field of the vertical body. Derived by hand, not run (8 Dec). Line rule (grammar 2.3, 9 Dec): a line of a vertical body that holds a sign at its own level is a Structure.",
+    "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"a\"\n    structure fields=1\n      atom \"+\"\n",
     "history": "added by Haiku, 8 Dec, spacing families (third growth: separators, dots, line signs; trees derived by hand, not run)"
   },
   {

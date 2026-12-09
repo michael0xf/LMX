@@ -354,6 +354,8 @@ Parser:
                 made\fields := 0
                 made\count := 0U
                 made\capacity := 0U
+                made\line_from := 0U
+                made\lines := 0U
             return: made
     ---
     document_body_value_name:
@@ -440,8 +442,9 @@ Parser:
         @P0Document: document
         @P0Body: body
         return: @lmx
-        # the Structure of a body as it ends, the segments of its ; grouped
+        # the Structure of a body as it ends, its segments and lines grouped
         close:
+            Fields\body\line(body)
             @P0Body: grouped Fields\document_body_to_ref_P0Body\segmented(document body)
             if: grouped = 0
                 return: 0
@@ -1749,6 +1752,10 @@ Parser:
             Parser\document_count\drop_comments(document limit)
             if: Parser\document_level_to_int\truncate_deeper(document level) != 0
                 return: 1
+            # the lines of a bracket group and of a Mix are its fields, of every other body they are lines
+            if: stream\form = Parser\form\source || level != 0U
+                Fields\body\line(body)
+            ---
             if: kind = Parser\event\block_string
                 if: Parser\document_body_text_count\word(document body text count) != 0
                     return: 1

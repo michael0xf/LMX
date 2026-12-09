@@ -49,7 +49,11 @@ Printer:
             state\digits := (cast: (@char) Memory\count_size\allocate(96U 1U))
             @lmx: made 0
             if: state\digits != 0
-                Printer\state_kind_list_column_flags\push(state Printer\job\lines structure 0U 0)
+                # a list with a sign at its own level is one line: on lines of their own its parts would be grouped (2.3)
+                int: written Printer\job\lines
+                if: Printer\arena_list_to_int\signed(arena structure) != 0
+                    written := Printer\job\inline
+                Printer\state_kind_list_column_flags\push(state written structure 0U 0)
                 Printer\state\run(state)
                 if: state\failed = 0
                     made := (cast: (@lmx) Literal\arena_bytes_count\text(arena state\out state\used))
@@ -201,11 +205,7 @@ Printer:
             if: kind = Printer\field\string_mark
                 return
             size_t: before Printer\arena_list_at\previous(arena list at)
-            int: glued 0
-            if: before != at && state\closed = 0 && kind != Printer\field\comment
-                glued := kind = Printer\field\mark || kind = Printer\field\disabled_mark || Printer\arena_place\operator(arena slots + at) != 0 || Printer\arena_place\operator(arena slots + before) != 0
-            ---
-            if: glued != 0
+            if: before != at && state\closed = 0 && (kind = Printer\field\mark || kind = Printer\field\disabled_mark)
                 Printer\state\space(state)
             else:
                 Printer\state_column\newline(state column)
@@ -217,22 +217,24 @@ Printer:
             if: kind = Printer\field\comment
                 state\closed := 1
             ---
-        # a Frame or a record: a short form where its line ends with it, else a call
+        # a Frame or a record: a short form where its line ends with it, else a call. A body with a sign and a comment before
+        # its end is a call too: in a group the line after the comment adds no level and no line of its own.
         ending:
             @KernelArena: arena state\arena
             @@: slots (cast: (@@) list\storage)
             size_t: next Printer\arena_list_at\following(arena list at)
             int: mark 0
-            int: glued 0
             if: next < length(list)
                 int: after Printer\arena_place\field(arena slots + next)
                 mark := after = Printer\field\mark || after = Printer\field\disabled_mark
-                glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
             ---
-            if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
+            int: kind Printer\arena_place\field(arena slots + at)
+            int: grouped mark
+            if: kind = Printer\field\frame && Printer\arena_list_to_int\parted(arena (cast: (@lmx) slots[at])) != 0
+                grouped := 1
+            if: grouped != 0 && Printer\arena_place\callable(arena slots + at) != 0
                 Printer\state_list_at_column_flags\field(state list at column 0)
                 return
-            int: kind Printer\arena_place\field(arena slots + at)
             if: kind = Printer\field\record
                 Printer\state_place_colon\record(state slots + at 1)
                 # a mark takes the ; that closes the short form, so that it stays out of it
@@ -242,7 +244,7 @@ Printer:
                     state\closed := 1
                 return
             @lmx: body (cast: (@lmx) slots[at])
-            int: block Printer\arena_list_to_int\complex(arena body) != 0 && Printer\arena_list_to_int\skipping(arena body) = 0
+            int: block Printer\arena_list_to_int\complex(arena body) != 0 && Printer\arena_list_to_int\skipping(arena body) = 0 && Printer\arena_list_to_int\signed(arena body) = 0
             if: mark != 0
                 Printer\state_text\push(state ";")
             else:
@@ -1054,6 +1056,22 @@ Printer:
             size_t: i 0U
             while: i < length(list)
                 if: Printer\arena_place\field(arena slots + i) = Printer\field\skip
+                    return: 1
+                i := i + 1U
+            return: 0
+        # whether a list with a sign holds a comment before its end
+        parted:
+            @@: slots (cast: (@@) list\storage)
+            size_t: i 0U
+            while: i + 1U < length(list) && Printer\arena_place\field(arena slots + i) != Printer\field\comment
+                i := i + 1U
+            return: i + 1U < length(list) && signed() != 0
+        # a sign at the list's own level
+        signed:
+            @@: slots (cast: (@@) list\storage)
+            size_t: i 0U
+            while: i < length(list)
+                if: Printer\arena_place\operator(arena slots + i) != 0
                     return: 1
                 i := i + 1U
             return: 0

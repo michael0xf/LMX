@@ -1,5 +1,6 @@
 structure fields=1 ##
-  frame head="y" body=structure fields=3 ## {COLON}
+  frame head="y" body=structure fields=2 ## {COLON}
     atom "a" ##
-    atom "." ##
-    atom "b" ##
+    structure fields=2 ##
+      atom "." ##
+      atom "b" ##

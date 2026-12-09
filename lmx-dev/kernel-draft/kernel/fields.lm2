@@ -36,6 +36,19 @@ Fields:
         int: blank 32
         # a comment, a Mix mark or a block disabled by #, which no reading of the fields counts
         int: inactive 64
+        # the first field of a line of a vertical body
+        int: line 128
+    body:
+        @P0Body: body
+        # In a vertical body a line break separates as a comma does (html/LMX_grammar.en.md#separators, "2.3 Fields,
+        # segments and missing positions"): where a line starts or the body ends, the line before it is marked on its
+        # first field, and the lines are grouped as the body closes. The deeper lines of a line are in it.
+        line:
+            if: body\count > body\line_from
+                @P0Field: first body\fields + body\line_from
+                first\flags := first\flags | Fields\flag\line
+                body\lines := body\lines + 1U
+            body\line_from := body\count
     document_body_level_text_count_line_column_to_int:
         @P0Document: document
         @P0Body: body
@@ -299,48 +312,9 @@ Fields:
             context\expect_field := empties
             context\part_start := context\body\count
             return: 0
-        # the part since the last separator, where it holds a sign, as if written in parentheses; the comments
-        # and marks before its first field and after its last stay outside it
+        # the part since the last separator, grouped where it holds a sign
         comma_part:
-            @P0Body: body context\body
-            size_t: from context\part_start
-            size_t: past body\count
-            while: from < past && (body\fields[from]\flags & Fields\flag\inactive) != 0
-                from := from + 1U
-            while: past > from && (body\fields[past - 1U]\flags & Fields\flag\inactive) != 0
-                past := past - 1U
-            size_t: i from
-            while: i < past && Fields\document_field_to_int\sign(document, body\fields + i) = 0
-                i := i + 1U
-            if: i >= past
-                return: 0
-            @P0Body: group Parser\document_to_ref_P0Body\body(document)
-            @P0Body: after Parser\document_to_ref_P0Body\body(document)
-            if: group = 0 || after = 0
-                return: Parser\document_to_int\out_of_memory(document)
-            i := from
-            while: i < past
-                if: Fields\document_body_field_to_int\copied(document, group, body\fields + i) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                i := i + 1U
-            while: i < body\count
-                if: Fields\document_body_field_to_int\copied(document, after, body\fields + i) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                i := i + 1U
-            @P0Field: end group\fields + (group\count - 1U)
-            int: bounds end\flags & (Fields\flag\separated | Fields\flag\semicolon | Fields\flag\closed)
-            body\count := from
-            @lmx: made Parser\document_body_to_ref_lmx\close(document group)
-            if: made = 0 || Parser\document_body_value_name\field(document, body, (cast: (@byte) made), 0) != 0
-                return: Parser\document_to_int\out_of_memory(document)
-            @P0Field: whole body\fields + (body\count - 1U)
-            whole\flags := bounds
-            i := 0U
-            while: i < after\count
-                if: Fields\document_body_field_to_int\copied(document, body, after\fields + i) != 0
-                    return: Parser\document_to_int\out_of_memory(document)
-                i := i + 1U
-            return: 0
+            return: Fields\document_body_from_to_int\part(document context\body context\part_start)
         # a comment runs to the end of its line
         comment:
             @P0Stream: stream document\stream
@@ -1043,17 +1017,17 @@ Fields:
         @P0Document: document
         @P0Body: body
         return: @P0Body
-        # The body with the segments a ; parts grouped as Structures (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"); a blank line bounds the segments. The
-        # body itself where no ; parts any two of its fields.
+        # The body with the segments a ; parts, and the signed lines of several, grouped as Structures
+        # (html/LMX_grammar.en.md#separators, "2.3 Fields, segments and missing positions"); a blank line bounds the
+        # segments. The body itself where no ; parts any two of its fields and it holds no two lines.
         segmented:
             int: parted 0
             size_t: i 0U
             while: i < body\count
-                @P0Field: field body\fields + i
-                if: (field\flags & Fields\flag\separated) != 0 && (field\flags & Fields\flag\semicolon) != 0 && Fields\field_to_int\standalone(field) = 0
+                if: Fields\field_to_int\parting(body\fields + i) != 0
                     parted := 1
                 i := i + 1U
-            if: parted = 0
+            if: parted = 0 && body\lines < 2U
                 return: body
             @P0Body: made Parser\document_to_ref_P0Body\body(document)
             if: made = 0
@@ -1070,6 +1044,53 @@ Fields:
                     return: 0
                 first := stop
             return: made
+    ---
+    document_body_from_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: from
+        return: int
+        # the fields of body from there, where they hold a sign, as if written in parentheses; the comments and marks
+        # before the first and after the last stay outside it
+        part:
+            size_t: first from
+            size_t: past body\count
+            while: first < past && (body\fields[first]\flags & Fields\flag\inactive) != 0
+                first := first + 1U
+            while: past > first && (body\fields[past - 1U]\flags & Fields\flag\inactive) != 0
+                past := past - 1U
+            size_t: i first
+            while: i < past && Fields\document_field_to_int\sign(document, body\fields + i) = 0
+                i := i + 1U
+            if: i >= past
+                return: 0
+            @P0Body: group Parser\document_to_ref_P0Body\body(document)
+            @P0Body: after Parser\document_to_ref_P0Body\body(document)
+            if: group = 0 || after = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            i := first
+            while: i < past
+                if: Fields\document_body_field_to_int\copied(document, group, body\fields + i) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            while: i < body\count
+                if: Fields\document_body_field_to_int\copied(document, after, body\fields + i) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            @P0Field: end group\fields + (group\count - 1U)
+            int: bounds end\flags & (Fields\flag\separated | Fields\flag\semicolon | Fields\flag\closed)
+            body\count := first
+            @lmx: made Parser\document_body_to_ref_lmx\made(document group)
+            if: made = 0 || Parser\document_body_value_name\field(document, body, (cast: (@byte) made), 0) != 0
+                return: Parser\document_to_int\out_of_memory(document)
+            @P0Field: whole body\fields + (body\count - 1U)
+            whole\flags := bounds
+            i := 0U
+            while: i < after\count
+                if: Fields\document_body_field_to_int\copied(document, body, after\fields + i) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                i := i + 1U
+            return: 0
     ---
     document_field_to_int:
         @P0Document: document
@@ -1115,6 +1136,9 @@ Fields:
         # a skipped position and a Frame its own ; closed stand as they are
         standalone:
             return: (field\flags & Fields\flag\skipped) != 0 || (field\flags & Fields\flag\closed) != 0
+        # a ; that parts segments
+        parting:
+            return: (field\flags & Fields\flag\separated) != 0 && (field\flags & Fields\flag\semicolon) != 0 && standalone() = 0
     ---
     document_body_field_to_int:
         @P0Document: document
@@ -1128,6 +1152,30 @@ Fields:
             made\flags := field\flags
             return: 0
     ---
+    document_body_from_stop_made_to_int:
+        @P0Document: document
+        @P0Body: body
+        size_t: from
+        size_t: stop
+        @P0Body: made
+        return: int
+        # the fields [from, stop) into made, a Structure of each line that holds a sign; a skipped position and a Frame
+        # its own ; closed stand alone
+        lined:
+            size_t: i from
+            while: i < stop
+                size_t: start made\count
+                while: i < stop
+                    if: Fields\document_body_field_to_int\copied(document, made, body\fields + i) != 0
+                        return: 1
+                    i := i + 1U
+                    if: i < stop && (Fields\field_to_int\standalone(body\fields + (i - 1U)) != 0 || Fields\field_to_int\standalone(body\fields + i) != 0 || (body\fields[i]\flags & Fields\flag\line) != 0)
+                        break
+                    ---
+                if: Fields\document_body_from_to_int\part(document made start) != 0
+                    return: 1
+            return: 0
+    ---
     document_body_first_stop_made_to_int:
         @P0Document: document
         @P0Body: body
@@ -1135,16 +1183,18 @@ Fields:
         size_t: stop
         @P0Body: made
         return: int
-        # the fields [first, stop) into made, each segment between its ; a Structure; a comment, mark or #-disabled block before
-        # the first field of a segment or after its last stays outside it
+        # the fields [first, stop) into made: each segment between its ; a Structure, whose own lines, where it holds
+        # several, are grouped within it; where no ; parts them, the lines of a body of several. A comment, mark or
+        # #-disabled block before the first field of a segment or after its last stays outside it
         grouped:
             int: parted 0
             size_t: i first
             while: i < stop
-                @P0Field: field body\fields + i
-                if: (field\flags & Fields\flag\separated) != 0 && (field\flags & Fields\flag\semicolon) != 0 && Fields\field_to_int\standalone(field) = 0
+                if: Fields\field_to_int\parting(body\fields + i) != 0
                     parted := 1
                 i := i + 1U
+            if: parted = 0 && body\lines >= 2U
+                return: Fields\document_body_from_stop_made_to_int\lined(document body first stop made)
             i := first
             while: i < stop
                 @P0Field: field body\fields + i
@@ -1161,11 +1211,23 @@ Fields:
                 @P0Body: segment Parser\document_to_ref_P0Body\body(document)
                 if: segment = 0
                     return: 1
-                size_t: k i
+                int: broken 0
+                size_t: k i + 1U
                 while: k <= last
-                    if: Fields\document_body_field_to_int\copied(document, segment, body\fields + k) != 0
-                        return: 1
+                    if: (body\fields[k]\flags & Fields\flag\line) != 0
+                        broken := 1
                     k := k + 1U
+                if: broken != 0
+                    if: Fields\document_body_from_stop_made_to_int\lined(document, body, i, last + 1U, segment) != 0
+                        return: 1
+                    ---
+                else:
+                    k := i
+                    while: k <= last
+                        if: Fields\document_body_field_to_int\copied(document, segment, body\fields + k) != 0
+                            return: 1
+                        k := k + 1U
+                    ---
                 @P0Field: closing segment\fields + (segment\count - 1U)
                 int: boundary closing\flags & Fields\flag\semicolon
                 closing\flags := closing\flags - boundary

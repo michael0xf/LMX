@@ -1444,7 +1444,8 @@ ParserRandomCheck:
             run:
                 # 1.4.1: the graph keeps the value, and the dump prints it in the printer's form (graph_dump.lm2 quoted and
                 # string_count_element); the source keeps the escapes; a wide string takes an L (literal.lm2, a wchar_t element)
-                # and its characters are printable ASCII or escapes below 128, which the printer writes as they are
+                # and its characters are printable ASCII, escapes below 128, or code points up to 0xFFFF without surrogates (one
+                # wchar_t each, decoded from the source: the printer writes each as the UTF-8 of its code point)
                 if: wide != 0U
                     text_str\add("L")
                 text_str\add("\"")
@@ -1462,6 +1463,10 @@ ParserRandomCheck:
                     if: escape != 0U
                         if: wide != 0U
                             code := 32U + pick\value(95U)
+                            if: pick\value(2U) = 0U
+                                code := codepoint\draw(0U, 1U)
+                                while: code > 65535U || (code >= 55296U && code <= 57343U)
+                                    code := codepoint\draw(0U, 1U)
                         if: wide = 0U
                             code := codepoint\draw(0U, 1U)
                         size_t: at_r text_used
@@ -1490,9 +1495,9 @@ ParserRandomCheck:
             run:
                 # 1.4.1: an octal escape takes at most three digits (values 0 to 127); a hexadecimal escape takes the hexadecimal digits
                 # that follow, so a plain z follows it; a universal name takes four digits after \u and eight after \U; the simple
-                # escapes are those of C; a wide string takes the forms with values below 128
+                # escapes are those of C; a wide string takes every form but the eight-digit one, whose value is above 0xFFFF
                 size_t: form pick\value(5U)
-                if: wide != 0U && form >= 2U
+                if: wide != 0U && form = 3U
                     form := 0U
                 if: form = 0U
                     size_t: o1 pick\value(2U)

@@ -19,4 +19,4 @@ kernel-implementation и инструкции по коду. Ветку `c.sizeo
 
 Автор о правиле «An assignment binds to the destination immediately to its left» (дословно): «я такого правила не вводил. Почеу только для ":=" ??????? Удаляй эот бред»
 
-Присваивание группируется по приоритетам и своему шаблону left/right, как любая операция. Убрано: семантика 6.1.2 и 6.1.3 (html и источник), справочники, EXPRESSION_ALGORITHM, EXPRESSION_GROUPING; записка P4 — у Sonnet; проверочные случаи `docs/spec/validation/expression_grouping_cases_20261124.json` и их проверяющий инструмент — у Haiku.
+Убрано: семантика 6.1.2 и 6.1.3 (html и источник), справочники, EXPRESSION_ALGORITHM, EXPRESSION_GROUPING; записка P4 — у Sonnet; проверочные случаи `docs/spec/validation/expression_grouping_cases_20261124.json` и их проверяющий инструмент — у Haiku.

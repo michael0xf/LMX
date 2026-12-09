@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 237, partial 37, not covered 5, not a parser rule 9.
+Totals over 288 rule rows: covered 237, partial 38, not covered 4, not a parser rule 9.
 
 ## 1. Structures and elementary values
 
@@ -266,7 +266,7 @@ Totals over 288 rule rows: covered 237, partial 37, not covered 5, not a parser 
 | 2.8.1.9 | 2.8.1 | Example: {color: red}    item: value, a leading mark. | 9 | 9 (template 3, variant 4: leading mark) | covered |
 | 2.8.1.10 | 2.8.1 | Inline and trailing marks belong to the current field sequence. | 9 | 9 (template 3, variants 1-3: inline and trailing marks) | covered |
 | 2.8.1.11 | 2.8.1 | A leading mark is placed before the ordinary item at that item's level. | 9 | 9 (template 3, variant 4: leading mark before the item) | covered |
-| 2.8.1.12 | 2.8.1 | In relaxed notation the prefix width may occupy part of the indentation; in dotted notation the dots determine the level. | 9 | - | not covered (relaxed prefix width and dotted levels: not yet written) |
+| 2.8.1.12 | 2.8.1 | In relaxed notation the prefix width may occupy part of the indentation; in dotted notation the dots determine the level. | 9 | 9 (template 3, variant 4: the leading mark's width is part of the item's column) | partial (relaxed notation covered; the dotted notation, where the dots set the level, is not generated) |
 | 2.8.1.13 | 2.8.1 | Marks on separate, unindented lines belong to the next ordinary item. | 9 | 9 (template 3, variant 5: standalone mark line before the item) | covered |
 | 2.8.1.14 | 2.8.1 | If a blank line or the document end comes first, they remain in the current block. | 9 | 9 (template 3, variant 6: the document end) | partial (the document end is covered; a blank line before the mark is not generated) |
 | 2.8.1.15 | 2.8.1 | Indented standalone Mix lines follow the ordinary levels. | 9 | 9 (template 3, variant 7: indented standalone line) | covered |

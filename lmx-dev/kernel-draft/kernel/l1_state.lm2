@@ -218,41 +218,41 @@ L1State:
                 return: name
         ---
     ---
-    # The methods of a unit, by path. A method is a named Structure that holds CODE (an item that is not a declaration, a
-    # result or a member); its DATA is the fields of its parent, and its arity is the number of the parent's declarations,
-    # the roles G marks in the markup of the pair. A group holds no CODE and is walked for its members. The list of the
-    # methods is cell 5 of the job: nodes of three cells (path, arity, next); a path is interned.
+    # The methods of a unit, by path. The registry points to the target, the Structure that a path names, and holds no copies
+    # of its facts: the formals of a target are the fields of its parent, read by the query of the binding when needed (P3,
+    # Binding\arena_target\formals). The list of the methods is cell 5 of the job: nodes of three cells (path, target, next);
+    # a path is interned, so equal paths are the same record.
     methods:
         find:
             @KernelArena: arena
             @lmx: state
             @char: path
             size_t: count
-            return: int
+            return: @lmx
             get:
                 @lmx: name Names\arena_bytes_count\intern(arena path count)
                 if: name = 0 || state = 0
-                    return: -1
+                    return: 0
                 @@: heads (cast: (@@) state\storage)
                 @lmx: item (cast: (@lmx) heads[5])
                 while: item != 0
                     @@: cells (cast: (@@) item\storage)
                     if: (cast: (@lmx) cells[0]) = name
-                        return: (cast: (int) (cast: (size_t) cells[1]))
+                        return: (cast: (@lmx) cells[1])
                     item := (cast: (@lmx) cells[2])
-                return: -1
+                return: 0
         ---
         add:
             @KernelArena: arena
             @lmx: state
             @char: path
             size_t: count
-            size_t: arity
+            @lmx: target
             return: int
             run:
-                if: state = 0
+                if: state = 0 || target = 0
                     return: 2
-                if: L1State\methods\find\get(arena state path count) >= 0
+                if: L1State\methods\find\get(arena state path count) != 0
                     return: 1
                 @lmx: name Names\arena_bytes_count\intern(arena path count)
                 @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena arena\root 3U)
@@ -261,78 +261,10 @@ L1State:
                 @@: heads (cast: (@@) state\storage)
                 @@: cells (cast: (@@) item\storage)
                 cells[0] := (cast: (@) name)
-                cells[1] := (cast: (@) arity)
+                cells[1] := (cast: (@) target)
                 cells[2] := heads[5]
                 heads[5] := (cast: (@) item)
                 return: 0
-        ---
-        # the name of a method under its group: the prefix, a backslash, the name of the method; the prefix is 0 at the top
-        join:
-            @KernelArena: arena
-            @lmx: prefix
-            @lmx: head
-            return: @lmx
-            run:
-                if: head = 0
-                    return: 0
-                size_t: prefix_count 0U
-                size_t: gap 0U
-                if: prefix != 0
-                    prefix_count := length(prefix)
-                    gap := 1U
-                size_t: total prefix_count + gap + length(head)
-                @char: buffer (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
-                if: buffer = 0
-                    return: 0
-                if: prefix != 0
-                    Memory\destination_source_count\copy(buffer (cast: (@char) prefix\storage) prefix_count)
-                    buffer[prefix_count] := '\\'
-                Memory\destination_source_count\copy(buffer + prefix_count + gap (cast: (@char) head\storage) length(head))
-                buffer[total] := 0
-                @lmx: name Names\arena_bytes_count\intern(arena buffer total)
-                Memory\address\free(buffer)
-                return: name
-        ---
-        # the declarations of a part of the markup: its items with the role declaration (G's roles of the DATA of a method)
-        declared:
-            @KernelArena: arena
-            @lmx: part
-            return: size_t
-            run:
-                if: part = 0
-                    return: 0
-                size_t: count 0U
-                size_t: at Grammar\header\parts
-                size_t: total length(part)
-                while: at < total
-                    @@: place (cast: (@@) part\storage) + at
-                    at := at + 1U
-                    @lmx: role Names\arena_slot\lookup(arena place)
-                    if: role != 0 && (cast: (@lmx) \place) != 0 && Printer\arena_name_word\equals(arena role "declaration") != 0
-                        count := count + 1U
-                return: count
-        ---
-        # the items of CODE of a part of the markup: those that are neither a declaration, a result nor a member
-        coded:
-            @KernelArena: arena
-            @lmx: part
-            return: size_t
-            run:
-                if: part = 0
-                    return: 0
-                size_t: count 0U
-                size_t: at Grammar\header\parts
-                size_t: total length(part)
-                while: at < total
-                    @@: place (cast: (@@) part\storage) + at
-                    at := at + 1U
-                    if: (cast: (@lmx) \place) = 0
-                        continue
-                    @lmx: role Names\arena_slot\lookup(arena place)
-                    if: role != 0 && (Printer\arena_name_word\equals(arena role "declaration") != 0 || Printer\arena_name_word\equals(arena role "result") != 0 || Printer\arena_name_word\equals(arena role "member") != 0)
-                        continue
-                    count := count + 1U
-                return: count
         ---
         # the named Structure of a Structure with the name of text: a segment of a path, from the root through the groups
         child:
@@ -359,10 +291,8 @@ L1State:
                         return: value
                 return: 0
         ---
-        # the arity of a method by its path: the Structure is found by its segments from the root; its parent gives the DATA,
-        # which are the parent's declarations in order (not its nested Structures, and not its result return:); the method is
-        # registered with that arity. The closure of the calls in its CODE is P3a, not this. Returns 0 on success, 1 where the
-        # path names no Structure, 2 where the grammar refuses the pair or memory is short, 3 where the path is registered.
+        # a method by its path: the Structure that the path names from the root through its groups is the target of the path.
+        # Returns 0 on success, 1 where the path names no Structure, 2 where memory is short, 3 where the path is registered.
         register:
             @KernelArena: arena
             @lmx: state
@@ -373,7 +303,6 @@ L1State:
             run:
                 if: state = 0 || root = 0 || path = 0 || count = 0U
                     return: 1
-                @lmx: parent root
                 @lmx: current root
                 size_t: at 0U
                 while: at < count
@@ -383,26 +312,18 @@ L1State:
                     size_t: width at - start
                     if: width = 0U
                         return: 1
-                    parent := current
                     current := L1State\methods\child\get(arena current path + start width)
                     if: current = 0
                         return: 1
                     if: at < count
                         at := at + 1U
-                @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
-                if: refusal = 0
+                if: L1State\methods\find\get(arena state path count) != 0
+                    return: 3
+                int: added L1State\methods\add\run(arena state path count current)
+                if: added = 2
                     return: 2
-                @lmx: markup Grammar\arena_data_code_refusal\markup(arena parent current refusal)
-                Memory\address\free(refusal)
-                if: markup = 0
-                    return: 2
-                @@: slots (cast: (@@) markup\storage)
-                size_t: arity L1State\methods\declared\run(arena (cast: (@lmx) slots[3]))
-                int: added L1State\methods\add\run(arena state path count arity)
                 if: added = 1
                     return: 3
-                if: added != 0
-                    return: 2
                 return: 0
         ---
     ---

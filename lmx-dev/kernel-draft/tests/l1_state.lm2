@@ -198,33 +198,6 @@ L1StateCheck:
             @char: cyc_message L1Headers\cycles\diagnose\run(arena cyc_state cyc_unit)
             if: cyc_message = 0 || Memory\text\measure(cyc_message) != 64U || Memory\left_right_count\compare(cyc_message, "by-value cycle between struct A and struct B; make one a pointer", 64U) != 0
                 return: 152
-            # the methods by path: a path is found with its arity, a second registration of it is refused by the number 1;
-            # the markup of a method gives its arity (the declarations of its parent) and the CODE it holds
-            @lmx: methods_state L1State\job\create(arena)
-            if: methods_state = 0 || L1State\methods\add\run(arena methods_state "P" 1U 2U) != 0
-                return: 160
-            if: L1State\methods\find\get(arena methods_state "P" 1U) != 2 || L1State\methods\find\get(arena methods_state "Q" 1U) != -1
-                return: 161
-            if: L1State\methods\add\run(arena methods_state "P" 1U 3U) != 1
-                return: 162
-            @lmx: methods_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1T:\n    @char: bytes\n    size_t: count\n    equals:\n        @char: word\n        return: int\n        text:\n            size_t: n 0\n            return: count = n\n"))
-            if: methods_unit = 0
-                return: 163
-            @@: methods_l1t L1Graph\slot_at\address(methods_unit 0U)
-            @lmx: methods_l1t_body \methods_l1t
-            @@: methods_equals L1Graph\slot_at\address(methods_l1t_body 2U)
-            @lmx: methods_equals_body \methods_equals
-            @@: methods_text L1Graph\slot_at\address(methods_equals_body 2U)
-            @lmx: methods_text_body \methods_text
-            @GrammarRefusal: methods_refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
-            @lmx: methods_markup Grammar\arena_data_code_refusal\markup(arena methods_equals_body methods_text_body methods_refusal)
-            if: methods_markup = 0
-                return: 164
-            @@: methods_slots (cast: (@@) methods_markup\storage)
-            if: L1State\methods\declared\run(arena (cast: (@lmx) methods_slots[3])) != 1U
-                return: 165
-            if: L1State\methods\coded\run(arena (cast: (@lmx) methods_slots[4])) = 0U
-                return: 166
             # the system names are read to their count: the spelling of count bytes names a TYPE, not the bytes past it
             if: L1State\types\system\name(arena "intx" 3U) != 1 || L1State\types\system\name(arena "int" 2U) != 0
                 return: 170
@@ -234,18 +207,34 @@ L1StateCheck:
                 return: 180
             if: L1Headers\check\item(arena state L1Headers\cells\nth(arena forms_unit 0U)) != 0 || L1Headers\check\item(arena state L1Headers\cells\nth(arena forms_unit 1U)) != 0
                 return: 181
-            # a method by its path: the Structure the path names is registered with the declarations of its parent as its arity
+            # the methods by path: the registry points to the target, the Structure that the path names, and holds no copies
+            # of its facts; a path is found with its target, a second registration of it is refused by the number 1
+            @lmx: methods_state L1State\job\create(arena)
+            @lmx: methods_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1T:\n    @char: bytes\n    size_t: count\n    equals:\n        @char: word\n        return: int\n        text:\n            size_t: n 0\n            return: count = n\n"))
+            if: methods_state = 0 || methods_unit = 0
+                return: 160
+            @@: methods_l1t L1Graph\slot_at\address(methods_unit 0U)
+            @lmx: methods_l1t_body \methods_l1t
+            @@: methods_equals L1Graph\slot_at\address(methods_l1t_body 2U)
+            @lmx: methods_equals_body \methods_equals
+            @@: methods_text L1Graph\slot_at\address(methods_equals_body 2U)
+            @lmx: methods_text_body \methods_text
+            if: L1State\methods\add\run(arena methods_state "P" 1U methods_text_body) != 0
+                return: 161
+            if: L1State\methods\find\get(arena methods_state "P" 1U) != methods_text_body || L1State\methods\find\get(arena methods_state "Q" 1U) != 0
+                return: 162
+            if: L1State\methods\add\run(arena methods_state "P" 1U methods_text_body) != 1
+                return: 164
+            # a method by its path: the Structure that the path names from the root is the target of the path, and a path is
+            # registered once; a path that names no Structure is refused by the number 1
             @lmx: register_state L1State\job\create(arena)
-            @lmx: register_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "L1T:\n    @char: bytes\n    size_t: count\n    equals:\n        @char: word\n        return: int\n        text:\n            size_t: n 0\n            return: count = n\n"))
-            if: register_state = 0 || register_unit = 0
+            if: register_state = 0 || L1State\methods\register\run(arena register_state methods_unit "L1T\\equals\\text" 15U) != 0
                 return: 190
-            if: L1State\methods\register\run(arena register_state register_unit "L1T\\equals\\text" 15U) != 0
+            if: L1State\methods\find\get(arena register_state "L1T\\equals\\text" 15U) != methods_text_body
                 return: 191
-            if: L1State\methods\find\get(arena register_state "L1T\\equals\\text" 15U) != 1
+            if: L1State\methods\register\run(arena register_state methods_unit "L1T\\equals\\text" 15U) != 3
                 return: 192
-            if: L1State\methods\register\run(arena register_state register_unit "L1T\\equals\\text" 15U) != 3
+            if: L1State\methods\register\run(arena register_state methods_unit "L1T\\nope" 7U) != 1
                 return: 193
-            if: L1State\methods\register\run(arena register_state register_unit "L1T\\nope" 7U) != 1
-                return: 194
             return: 0
     ---

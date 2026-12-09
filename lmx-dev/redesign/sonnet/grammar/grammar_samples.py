@@ -451,6 +451,66 @@ code
         name p
         name q
 """),
+    # a depth modifier has the occurrences of its expression as parts, and attaches to nothing: what follows it is for P4
+    "depths": (r"""probe:
+    return: int
+    run:
+        c := a .(d + 1)+ b
+        c := a .(2)[*] b
+        c := 1 + .(2) myFunc(a b)
+        c := f(a .(1) + b)
+        c := .((a)) + b
+""", r"""data
+  result return: int
+  member run:
+code
+  expression
+    name c
+    operator :=
+    name a
+    depth
+      name d
+      operator +
+      literal 1
+    operator +
+    name b
+  expression
+    name c
+    operator :=
+    name a
+    depth
+      literal 2
+    square []
+      operator *
+    name b
+  expression
+    name c
+    operator :=
+    literal 1
+    operator +
+    depth
+      literal 2
+    call myFunc:
+      name a
+      name b
+  expression
+    name c
+    operator :=
+    call f:
+      name a
+      depth
+        literal 1
+      operator +
+      name b
+  expression
+    name c
+    operator :=
+    depth
+      group
+        name a
+    operator +
+    name b
+"""),
     # actuals are the occurrences of the body of a call, adjacent values are not joined, a group holds its own
     "actuals": (r"""probe:
     return: int

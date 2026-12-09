@@ -372,13 +372,13 @@ Grammar:
                     k := k + 1U
                 return
             part()
-        # a group or a square has the occurrences of its body as parts, any other field is a leaf
+        # a group, a square or a depth modifier has the occurrences of its body as parts, any other field is a leaf
         part:
             @KernelArena: arena walk\arena
             @@: place (cast: (@@) list\storage) + index
             int: kind Printer\arena_place\field(arena place)
             @char: role Grammar\arena_list_at_past_to_char\role(arena list index index + 1U)
-            if: kind = Printer\field\group || kind = Printer\field\square
+            if: kind = Printer\field\group || kind = Printer\field\square || kind = Printer\field\depth
                 @lmx: body (cast: (@lmx) \place)
                 Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
                 return

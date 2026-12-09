@@ -1,0 +1,315 @@
+r"""The expected results of tests/binding.lm2 (stage 3, phase P3): the words of a method bound to what they denote.
+
+usage: python -I -B binding_samples.py OUT_FILE
+
+A case is a source whose group `probe` has the method `run`; Grammar reads it, Binding binds it, the module of the source being
+the only one. The expectation is a line for each node that has a result, in the order of the graph: its role, its text, and
+`-> kind place path`, the place only for a variable, the path the numbers of the fields from the root of the source to the slot
+the word denotes (a one-line body stays flat; a multi-line body holds a field for each line without a sign at its own level);
+or the line of a refusal, `refused RULE path`. The expectations are written by hand from the rules of
+design/stage-3-translator/P3-BINDING.md, never taken from a run. OUT_FILE is tests/binding-reference.txt: for each case a line
+`== name source-bytes expected-bytes`, then the source and the expectation.
+"""
+import pathlib
+import sys
+
+CASES = {
+    # a word of the DATA of the method is a variable that is an input; run is a member Structure
+    "input": ("""probe:
+    int: x 1
+    return: int
+    run:
+        return: x
+""", """declaration int: x 1 -> variable input 0 0
+member run: -> structure 0 2
+name x -> variable input 0 0
+"""),
+    # a local declared before is a variable of the CODE
+    "local": ("""probe:
+    return: int
+    run:
+        int: y 2
+        return: y
+""", """member run: -> structure 0 1
+declaration int: y 2 -> variable local 0 1 0
+name y -> variable local 0 1 0
+"""),
+    # a local is not seen before its declaration, B1
+    "before_declaration": ("""probe:
+    return: int
+    run:
+        return: y
+        int: y 2
+""", "refused B1 0 1 0 0\n"),
+    # the DATA of the method is complete before its CODE, whatever follows the method
+    "data_after_method": ("""probe:
+    return: int
+    run:
+        return: later
+    int: later 5
+""", """member run: -> structure 0 1
+declaration int: later 5 -> variable input 0 2
+name later -> variable input 0 2
+"""),
+    # an initializer in DATA sees the earlier declarations only, B1
+    "data_forward": ("""probe:
+    int: a b + 1
+    int: b 2
+    return: int
+    run:
+        return: a
+""", "refused B1 0 0 1\n"),
+    # and sees the earlier ones
+    "data_backward": ("""probe:
+    int: a 1
+    int: b a + 1
+    return: int
+    run:
+        return: b
+""", """declaration int: a 1 -> variable input 0 0
+declaration int: -> variable input 0 1
+name a -> variable input 0 0
+member run: -> structure 0 3
+name b -> variable input 0 1
+"""),
+    # a local of the CODE hides an input of the same name
+    "shadow": ("""probe:
+    int: x 1
+    return: int
+    run:
+        int: x 2
+        return: x
+""", """declaration int: x 1 -> variable input 0 0
+member run: -> structure 0 2
+declaration int: x 2 -> variable local 0 2 0
+name x -> variable local 0 2 0
+"""),
+    # two declarations of one variable at one level, B4
+    "duplicate": ("""probe:
+    return: int
+    run:
+        int: x 1
+        int: x 2
+        return: x
+""", "refused B4 0 1 1\n"),
+    # a Structure of the module, before and after the one that uses it
+    "module_before": ("""Other:
+    int: k 1
+probe:
+    return: int
+    run:
+        return: Other
+""", """member run: -> structure 1 1
+name Other -> structure 0
+"""),
+    "module_after": ("""probe:
+    return: int
+    run:
+        return: Later
+Later:
+    int: k 1
+""", """member run: -> structure 0 1
+name Later -> structure 1
+"""),
+    # a system TYPE, a door, a word that is seen nowhere
+    "type_word": ("""probe:
+    return: int
+    run:
+        return: sizeof(int)
+""", """member run: -> structure 0 1
+name int -> type
+"""),
+    "door_word": ("""probe:
+    return: int
+    run:
+        int: r 0
+        r := c.errno
+""", """member run: -> structure 0 1
+declaration int: r 0 -> variable local 0 1 0
+name r -> variable local 0 1 0
+name c.errno -> door
+"""),
+    "unknown": ("""probe:
+    return: int
+    run:
+        return: nothere
+""", "refused B1 0 1 0 0\n"),
+    # a record of the layout of the module is a TYPE
+    "layout_type": ("""layout:
+    Rec:
+        int: a
+probe:
+    return: int
+    run:
+        return: sizeof(Rec)
+""", """member run: -> structure 1 1
+name Rec -> type 0 0
+"""),
+    # a declaration under a modifier is seen from the level of the modifier
+    "modifier": ("""probe:
+    const: int: limit 10
+    return: int
+    run:
+        return: limit
+""", """declaration int: limit 10 -> variable input 0 0 0
+member run: -> structure 0 2
+name limit -> variable input 0 0 0
+"""),
+    # a variable declared twice in the DATA of a method, B4
+    "duplicate_data": ("""probe:
+    int: x 1
+    int: x 2
+    return: int
+    run:
+        return: x
+""", "refused B4 0 1\n"),
+    # a local of a block is not seen after the block, and is seen in the blocks inside it
+    "block_scope": ("""probe:
+    return: int
+    run:
+        if: 1
+            int: z 1
+        return: z
+""", "refused B1 0 1 1 0\n"),
+    "block_outer": ("""probe:
+    return: int
+    run:
+        int: z 1
+        if: 1
+            return: z
+""", """member run: -> structure 0 1
+declaration int: z 1 -> variable local 0 1 0
+name z -> variable local 0 1 0
+"""),
+    # a local declared after a block is not seen in the block, and a block is a level of its own: it may declare the name again
+    # (a block is the second field of its keyword's Frame, the first being its condition)
+    "later_outer": ("""probe:
+    return: int
+    run:
+        if: 1
+            return: z
+        int: z 1
+""", "refused B1 0 1 0 1 0 0\n"),
+    "shadow_block": ("""probe:
+    return: int
+    run:
+        int: x 1
+        if: 1
+            int: x 2
+            return: x
+""", """member run: -> structure 0 1
+declaration int: x 1 -> variable local 0 1 0
+declaration int: x 2 -> variable local 0 1 1 1 0
+name x -> variable local 0 1 1 1 0
+"""),
+    # a modifier in CODE declares as it does in DATA
+    "modifier_local": ("""probe:
+    return: int
+    run:
+        const: int: y 3
+        return: y
+""", """member run: -> structure 0 1
+declaration int: y 3 -> variable local 0 1 0 0
+name y -> variable local 0 1 0 0
+"""),
+    # a TYPE alias is a TYPE of its Structure
+    "alias": ("""probe:
+    Pair :: (int int)
+    return: int
+    run:
+        return: sizeof(Pair)
+""", """alias (Pair :: (int int)) -> type 0 0
+member run: -> structure 0 2
+name Pair -> type 0 0
+"""),
+    # a variable of a Structure above the method, and one of the root of the module
+    "group_variable": ("""Outer:
+    int: shared 1
+    probe:
+        return: int
+        run:
+            return: shared
+""", """member run: -> structure 0 1 1
+name shared -> variable group 0 0
+"""),
+    "module_variable": ("""int: g 7
+probe:
+    return: int
+    run:
+        return: g
+""", """member run: -> structure 1 1
+name g -> variable module 0
+"""),
+    # a line that writes a TYPE as a path under a pointer series declares the name its last Frame opens with
+    "type_path": ("""probe:
+    int: x 1
+    @Calls\\Host: entry
+    return: int
+    run:
+        @Calls\\Body: action @x
+        return: entry
+""", """declaration int: x 1 -> variable input 0 0
+declaration -> variable input 0 1
+member run: -> structure 0 3
+declaration -> variable local 0 3 0
+name @x -> variable input 0 0
+name entry -> variable input 0 1
+"""),
+    # a pointer series is no part of the word it goes on with
+    "pointer_word": ("""probe:
+    int: x 1
+    return: int
+    run:
+        @int: p @x
+        return: p
+""", """declaration int: x 1 -> variable input 0 0
+member run: -> structure 0 2
+declaration @int: -> variable local 0 2 0
+name @x -> variable input 0 0
+name p -> variable local 0 2 0
+"""),
+    # a comma ends an expression and is kept nowhere, so the labels of several actuals stand in groups of their own
+    "labels": ("""probe:
+    int: p 1
+    int: q 2
+    return: int
+    run:
+        f(a := p, b := q)
+""", """declaration int: p 1 -> variable input 0 0
+declaration int: q 2 -> variable input 0 1
+member run: -> structure 0 3
+name p -> variable input 0 0
+name q -> variable input 0 1
+"""),
+    # the label of an actual and a step of a path are no references
+    "label": ("""probe:
+    int: p 1
+    return: int
+    run:
+        f(a := p)
+""", """declaration int: p 1 -> variable input 0 0
+member run: -> structure 0 2
+name p -> variable input 0 0
+"""),
+    "step": ("""probe:
+    int: d 1
+    return: int
+    run:
+        return: d\\anything
+""", """declaration int: d 1 -> variable input 0 0
+member run: -> structure 0 2
+name d -> variable input 0 0
+"""),
+}
+
+
+def main(argv: list[str]) -> None:
+    parts = []
+    for name, (source, expected) in CASES.items():
+        data, text = source.encode("utf-8"), expected.encode("utf-8")
+        parts.append(f"== {name} {len(data)} {len(text)}\n".encode("ascii") + data + text)
+    pathlib.Path(argv[0]).write_bytes(b"".join(parts))
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

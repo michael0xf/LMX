@@ -54,6 +54,7 @@ CASES = {
     "parser_random": "ParserRandomCheck\\run",
     "grammar": "GrammarCheck\\run",
     "grammar_draft": "GrammarDraftCheck\\run",
+    "binding": "BindingCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",

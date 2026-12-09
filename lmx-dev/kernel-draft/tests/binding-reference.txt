@@ -1,0 +1,270 @@
+== input 63 101
+probe:
+    int: x 1
+    return: int
+    run:
+        return: x
+declaration int: x 1 -> variable input 0 0
+member run: -> structure 0 2
+name x -> variable input 0 0
+== local 67 105
+probe:
+    return: int
+    run:
+        int: y 2
+        return: y
+member run: -> structure 0 1
+declaration int: y 2 -> variable local 0 1 0
+name y -> variable local 0 1 0
+== before_declaration 67 19
+probe:
+    return: int
+    run:
+        return: y
+        int: y 2
+refused B1 0 1 0 0
+== data_after_method 71 109
+probe:
+    return: int
+    run:
+        return: later
+    int: later 5
+member run: -> structure 0 1
+declaration int: later 5 -> variable input 0 2
+name later -> variable input 0 2
+== data_forward 80 17
+probe:
+    int: a b + 1
+    int: b 2
+    return: int
+    run:
+        return: a
+refused B1 0 0 1
+== data_backward 80 169
+probe:
+    int: a 1
+    int: b a + 1
+    return: int
+    run:
+        return: b
+declaration int: a 1 -> variable input 0 0
+declaration int: -> variable input 0 1
+name a -> variable input 0 0
+member run: -> structure 0 3
+name b -> variable input 0 1
+== shadow 80 148
+probe:
+    int: x 1
+    return: int
+    run:
+        int: x 2
+        return: x
+declaration int: x 1 -> variable input 0 0
+member run: -> structure 0 2
+declaration int: x 2 -> variable local 0 2 0
+name x -> variable local 0 2 0
+== duplicate 84 17
+probe:
+    return: int
+    run:
+        int: x 1
+        int: x 2
+        return: x
+refused B4 0 1 1
+== module_before 74 55
+Other:
+    int: k 1
+probe:
+    return: int
+    run:
+        return: Other
+member run: -> structure 1 1
+name Other -> structure 0
+== module_after 74 55
+probe:
+    return: int
+    run:
+        return: Later
+Later:
+    int: k 1
+member run: -> structure 0 1
+name Later -> structure 1
+== type_word 60 46
+probe:
+    return: int
+    run:
+        return: sizeof(int)
+member run: -> structure 0 1
+name int -> type
+== door_word 70 126
+probe:
+    return: int
+    run:
+        int: r 0
+        r := c.errno
+member run: -> structure 0 1
+declaration int: r 0 -> variable local 0 1 0
+name r -> variable local 0 1 0
+name c.errno -> door
+== unknown 56 19
+probe:
+    return: int
+    run:
+        return: nothere
+refused B1 0 1 0 0
+== layout_type 92 50
+layout:
+    Rec:
+        int: a
+probe:
+    return: int
+    run:
+        return: sizeof(Rec)
+member run: -> structure 1 1
+name Rec -> type 0 0
+== modifier 79 114
+probe:
+    const: int: limit 10
+    return: int
+    run:
+        return: limit
+declaration int: limit 10 -> variable input 0 0 0
+member run: -> structure 0 2
+name limit -> variable input 0 0 0
+== duplicate_data 76 15
+probe:
+    int: x 1
+    int: x 2
+    return: int
+    run:
+        return: x
+refused B4 0 1
+== block_scope 85 19
+probe:
+    return: int
+    run:
+        if: 1
+            int: z 1
+        return: z
+refused B1 0 1 1 0
+== block_outer 85 105
+probe:
+    return: int
+    run:
+        int: z 1
+        if: 1
+            return: z
+member run: -> structure 0 1
+declaration int: z 1 -> variable local 0 1 0
+name z -> variable local 0 1 0
+== later_outer 85 23
+probe:
+    return: int
+    run:
+        if: 1
+            return: z
+        int: z 1
+refused B1 0 1 0 1 0 0
+== shadow_block 106 158
+probe:
+    return: int
+    run:
+        int: x 1
+        if: 1
+            int: x 2
+            return: x
+member run: -> structure 0 1
+declaration int: x 1 -> variable local 0 1 0
+declaration int: x 2 -> variable local 0 1 1 1 0
+name x -> variable local 0 1 1 1 0
+== modifier_local 74 109
+probe:
+    return: int
+    run:
+        const: int: y 3
+        return: y
+member run: -> structure 0 1
+declaration int: y 3 -> variable local 0 1 0 0
+name y -> variable local 0 1 0 0
+== alias 83 89
+probe:
+    Pair :: (int int)
+    return: int
+    run:
+        return: sizeof(Pair)
+alias (Pair :: (int int)) -> type 0 0
+member run: -> structure 0 2
+name Pair -> type 0 0
+== group_variable 96 65
+Outer:
+    int: shared 1
+    probe:
+        return: int
+        run:
+            return: shared
+member run: -> structure 0 1 1
+name shared -> variable group 0 0
+== module_variable 59 57
+int: g 7
+probe:
+    return: int
+    run:
+        return: g
+member run: -> structure 1 1
+name g -> variable module 0
+== type_path 121 205
+probe:
+    int: x 1
+    @Calls\Host: entry
+    return: int
+    run:
+        @Calls\Body: action @x
+        return: entry
+declaration int: x 1 -> variable input 0 0
+declaration -> variable input 0 1
+member run: -> structure 0 3
+declaration -> variable local 0 3 0
+name @x -> variable input 0 0
+name entry -> variable input 0 1
+== pointer_word 82 175
+probe:
+    int: x 1
+    return: int
+    run:
+        @int: p @x
+        return: p
+declaration int: x 1 -> variable input 0 0
+member run: -> structure 0 2
+declaration @int: -> variable local 0 2 0
+name @x -> variable input 0 0
+name p -> variable local 0 2 0
+== labels 84 173
+probe:
+    int: p 1
+    int: q 2
+    return: int
+    run:
+        f(a := p, b := q)
+declaration int: p 1 -> variable input 0 0
+declaration int: q 2 -> variable input 0 1
+member run: -> structure 0 3
+name p -> variable input 0 0
+name q -> variable input 0 1
+== label 63 101
+probe:
+    int: p 1
+    return: int
+    run:
+        f(a := p)
+declaration int: p 1 -> variable input 0 0
+member run: -> structure 0 2
+name p -> variable input 0 0
+== step 72 101
+probe:
+    int: d 1
+    return: int
+    run:
+        return: d\anything
+declaration int: d 1 -> variable input 0 0
+member run: -> structure 0 2
+name d -> variable input 0 0

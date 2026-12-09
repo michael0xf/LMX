@@ -1,3 +1,59 @@
+== type_named 221 174
+probe:
+    ulong:
+        return: ulong
+        now:
+            return: 1
+    size_t:
+        size_t: zero 0U
+        return: size_t
+        half:
+            return: zero
+    int: plain x + 1
+    run:
+        return: 0
+data
+  member ulong:
+  member size_t:
+  declaration int:
+    declared plain
+    value
+      name x
+      operator +
+      literal 1
+  member run:
+code
+  return
+    literal 0
+== type_path 189 335
+probe:
+    @Calls\Host: entry
+    @Manager\Pair: add @RunningManager\item_schedule\add
+    return: int
+    run:
+        @Calls\Body: action @arena_lexical_result\run
+        return: action
+data
+  declaration
+    declared entry
+  declaration
+    declared add
+    value
+      path
+        name @RunningManager
+        name item_schedule
+        name add
+  result return: int
+  member run:
+code
+  declaration
+    declared action
+    value
+      path
+        name @arena_lexical_result
+        name run
+  return
+    name action
 == declarations 202 389
 probe:
     int: x

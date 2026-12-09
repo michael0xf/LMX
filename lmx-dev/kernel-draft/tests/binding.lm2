@@ -1,0 +1,221 @@
+include: "<stddef.h>"
+
+# The binding of words (design/stage-3-translator/P3-BINDING.md): each case of binding-reference.txt
+# (lmx-dev/redesign/sonnet/binding/binding_samples.py) is a source whose group probe has its method run read by Grammar and
+# bound by Binding, the module of the source being the only one. The expected text is a line for each node that has a result,
+# in the order of the graph: its role, its text, and `-> kind place path`, the path being the numbers of the fields from the
+# root of the source to the slot the word denotes; or the line of a refusal, as in the case grammar.
+BindingCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/binding-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t: at 0U
+        size_t: found 0U
+        size_t: failed 0U
+        while: at < count
+            # == name source-bytes expected-bytes
+            size_t: space at + 3U
+            while: reference[space] != ' '
+                space := space + 1U
+            size_t: next space + 1U
+            size_t: source_bytes GrammarCheck\reference_cursor\number(reference @next)
+            size_t: expected_bytes GrammarCheck\reference_cursor\number(reference @next)
+            if: BindingCheck\source_count_expected_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes) = 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                failed := failed + 1U
+            at := next + source_bytes + expected_bytes
+            found := found + 1U
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 3
+        if: found < 8U
+            return: 4
+        Platform\text\line("kernel binding: PASS")
+        return: 0
+    ---
+    source_count_expected_bytes:
+        @char: source
+        size_t: count
+        @char: expected
+        size_t: bytes
+        return: int
+        matches:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 0
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: same 0
+            @char: written (cast: (@char) Memory\count_size\allocate(65536U 1U))
+            @GrammarRefusal: refusal (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+            if: written != 0 && refusal != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                # the group probe is the one whose method run is read, with the group as its DATA
+                @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
+                @lmx: code 0
+                @lmx: markup 0
+                if: group != 0
+                    code := GrammarCheck\arena_group\method(arena group)
+                if: code != 0
+                    markup := Grammar\arena_data_code_refusal\markup(arena group code refusal)
+                @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+                if: markup != 0 && roots != 0
+                    @@: held (cast: (@@) roots\storage)
+                    held[0] := (cast: (@) document\root)
+                    size_t: used 0U
+                    int: outcome Binding\arena_roots_group_code_markup_refusal\bind(arena roots group code markup refusal)
+                    if: outcome = 0
+                        used := BindingCheck\arena_root_markup_written\bound(arena document\root markup written)
+                    else:
+                        Grammar\arena_group_refusal\locate(arena document\root refusal)
+                        used := GrammarCheck\refusal_written\line(refusal written)
+                    same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
+                    if: same = 0
+                        Platform\text\line(written)
+                    ---
+                ---
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            Memory\address\free(written)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: same
+    ---
+    arena_root_to_lmx:
+        @KernelArena: arena
+        @lmx: root
+        return: @lmx
+        # the group probe of a source: a field of its root, or of a Structure of it
+        probe:
+            @lmx: name Names\arena_bytes_count\intern(arena "probe" 5U)
+            @@: found Names\arena_structure_name_index\field(arena root name 0U)
+            if: found != 0
+                return: (cast: (@lmx) \found)
+            @@: slots (cast: (@@) root\storage)
+            size_t: i 0U
+            while: i < length(root)
+                if: Records\value\type_of((cast: (@byte) slots[i])) = Types\arena_to_ref_lmx\structure(arena)
+                    found := Names\arena_structure_name_index\field(arena (cast: (@lmx) slots[i]) name 0U)
+                    if: found != 0
+                        return: (cast: (@lmx) \found)
+                i := i + 1U
+            return: 0
+    ---
+    arena_root_markup_written:
+        @KernelArena: arena
+        @lmx: root
+        @lmx: markup
+        @char: written
+        return: size_t
+        # a line for each node of the markup that has a result, depth first in the order of the graph
+        bound:
+            @@lmx: nodes (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
+            @size_t: next (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
+            @GrammarRefusal: scratch (cast: (@GrammarRefusal) Memory\count_size\allocate(1U sizeof(GrammarRefusal)))
+            if: nodes = 0 || next = 0 || scratch = 0
+                return: 0U
+            size_t: used 0U
+            size_t: depth 0U
+            nodes[0] := markup
+            while: 1
+                @lmx: entry nodes[depth]
+                if: next[depth] + Grammar\header\parts >= length(entry)
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                @@: slot (cast: (@@) entry\storage) + (next[depth] + Grammar\header\parts)
+                next[depth] := next[depth] + 1U
+                @lmx: part (cast: (@lmx) \slot)
+                if: Grammar\arena_entry_to_lmx\result(arena part) != 0
+                    used := GrammarCheck\arena_written_used_depth_role_entry\line(arena, written, used, 0U, Names\arena_slot\lookup(arena slot), part)
+                    used := BindingCheck\arena_root_part_written_at_scratch\suffix(arena root part written used - 1U scratch)
+                    written[used] := '\n'
+                    used := used + 1U
+                if: length(part) > Grammar\header\parts && depth + 1U < 64U
+                    depth := depth + 1U
+                    nodes[depth] := part
+                    next[depth] := 0U
+                ---
+            written[used] := 0
+            Memory\address\free(nodes)
+            Memory\address\free(next)
+            Memory\address\free(scratch\path)
+            Memory\address\free(scratch)
+            return: used
+    ---
+    arena_root_part_written_at_scratch:
+        @KernelArena: arena
+        @lmx: root
+        @lmx: part
+        @char: written
+        size_t: at
+        @GrammarRefusal: scratch
+        return: size_t
+        # the end of a line of a node that has a result: ` -> kind place path`, the place only for a variable
+        suffix:
+            size_t: made at
+            @@: cells (cast: (@@) part\storage)
+            @lmx: result Grammar\arena_entry_to_lmx\result(arena part)
+            @@: held (cast: (@@) result\storage)
+            @char: arrow " -> "
+            Memory\destination_source_count\copy(written + made arrow Memory\text\measure(arrow))
+            made := made + Memory\text\measure(arrow)
+            made := BindingCheck\written_at_lmx\copy(written made Names\arena_slot\lookup(arena cells + Grammar\header\result))
+            if: length(result) = 2U
+                written[made] := ' '
+                made := made + 1U
+                made := BindingCheck\written_at_lmx\copy(written made Names\arena_slot\lookup(arena held + 1U))
+            @@: target (cast: (@@) \(cast: (@@) held[0]))
+            Memory\address\free(scratch\path)
+            scratch\path := 0
+            scratch\count := 0U
+            if: target != 0
+                scratch\slot := target
+                Grammar\arena_group_refusal\locate(arena root scratch)
+            size_t: i 0U
+            while: i < scratch\count
+                written[made] := ' '
+                made := made + 1U
+                made := BindingCheck\written_at_value\number(written made scratch\path[i])
+                i := i + 1U
+            return: made
+    ---
+    written_at_lmx:
+        @char: written
+        size_t: at
+        @lmx: name
+        return: size_t
+        # the bytes of a name after at
+        copy:
+            Memory\destination_source_count\copy(written + at name\storage length(name))
+            return: at + length(name)
+    ---
+    written_at_value:
+        @char: written
+        size_t: at
+        size_t: value
+        return: size_t
+        # the decimal digits of a number after at
+        number:
+            size_t: digits 1U
+            size_t: scale value
+            while: scale >= 10U
+                scale := scale / 10U
+                digits := digits + 1U
+            size_t: place at + digits
+            while: place > at
+                place := place - 1U
+                written[place] := (cast: (char) ('0' + (cast: (int) (value % 10U))))
+                value := value / 10U
+            return: at + digits

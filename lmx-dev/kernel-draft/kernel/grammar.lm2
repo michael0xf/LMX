@@ -11,7 +11,7 @@ include: "<stddef.h>"
 # resolves no name and executes nothing; the walk keeps its own stack.
 Grammar:
     # the slots of a node of the markup before its parts: the first slot of the item it stands on, the number of its
-    # slots, and the result a later stage leaves at it (0 until one does)
+    # slots, and the result a later stage leaves at it (the absent record, as in any new field, until one does)
     header:
         size_t: first 0U
         size_t: count 1U
@@ -189,6 +189,9 @@ Grammar:
             # a line, a group or a body of one expression: an alias or a value in DATA, a call by path or an expression in
             # CODE
             fields:
+                if: Grammar\arena_list_from_past_to_int\typed(walk\arena body first stop) != 0
+                    typed()
+                    return
                 @char: chosen "expression"
                 if: data != 0
                     chosen := "value"
@@ -203,6 +206,10 @@ Grammar:
                     named\leaf(chosen)
                 else:
                     Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at chosen (cast: (@@) list\storage) + from past - from body first stop)
+            # a line that writes a TYPE as a path and declares a name: a declaration of the item, by the Frame that ends the line
+            typed:
+                @lmx: frame (cast: (@lmx) (cast: (@@) body\storage)[stop - 1U])
+                Grammar\walk_parent_at_place_count_body\declared(walk parent at (cast: (@@) list\storage) + from past - from frame)
     ---
     walk_parent_at_list_index_data:
         @GrammarWalk: walk
@@ -223,7 +230,7 @@ Grammar:
             if: Printer\arena_name_word\equals(arena head "os") != 0
                 platform()
                 return
-            if: Grammar\arena_name\declares(arena head) != 0
+            if: Grammar\arena_place\declaring(arena place) != 0
                 declaration()
                 return
             if: data != 0
@@ -247,20 +254,7 @@ Grammar:
                 if: held != 0 && items != 0U
                     Grammar\walk_list_from_past_into_kind\push(walk body 0U length(body) held data)
                 return
-            size_t: name Grammar\arena_list_from_past_to_size_t\start(arena body 0U length(body))
-            size_t: first Grammar\arena_list_from_past_to_size_t\start(arena body name + 1U length(body))
-            size_t: stop Grammar\arena_list_from_past_to_size_t\stop(arena body first length(body))
-            size_t: parts 0U
-            if: name < length(body)
-                parts := 1U
-            if: first < stop
-                parts := 2U
-            @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "declaration" place 1U parts)
-            if: made = 0 || parts = 0U
-                return
-            Grammar\walk_parent_at_role_first_count_parts\put(walk made 0U "declared" slots + name 1U 0U)
-            if: parts = 2U
-                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 1U "value" slots + first stop - first body first stop)
+            Grammar\walk_parent_at_place_count_body\declared(walk parent at place 1U body)
         # os: a branch for each target, its body in the place of the os Frame
         platform:
             @@: place (cast: (@@) list\storage) + index
@@ -287,6 +281,31 @@ Grammar:
                 @@: place (cast: (@@) list\storage) + index
                 @lmx: body (cast: (@lmx) \place)
                 Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
+    ---
+    walk_parent_at_place_count_body:
+        @GrammarWalk: walk
+        @lmx: parent
+        size_t: at
+        @@: place
+        size_t: count
+        @lmx: body
+        # a declaration on place: the node of the count fields it stands on, the name that opens body and the value after it
+        declared:
+            @@: slots (cast: (@@) body\storage)
+            size_t: name Grammar\arena_list_from_past_to_size_t\start(walk\arena body 0U length(body))
+            size_t: first Grammar\arena_list_from_past_to_size_t\start(walk\arena body name + 1U length(body))
+            size_t: stop Grammar\arena_list_from_past_to_size_t\stop(walk\arena body first length(body))
+            size_t: parts 0U
+            if: name < length(body)
+                parts := 1U
+            if: first < stop
+                parts := 2U
+            @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "declaration" place count parts)
+            if: made = 0 || parts = 0U
+                return
+            Grammar\walk_parent_at_role_first_count_parts\put(walk made 0U "declared" slots + name 1U 0U)
+            if: parts = 2U
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk made 1U "value" slots + first stop - first body first stop)
     ---
     walk_parent_at_role_list_from_past_data:
         @GrammarWalk: walk
@@ -614,6 +633,18 @@ Grammar:
                     return: 0
                 i := i + 2U
             return: 1
+        # a line that writes a TYPE as a path under a pointer series, @Name\Name: the Frame that ends it starts with the name it
+        # declares
+        typed:
+            if: Grammar\arena_list_from_past_to_int\path_call(arena list from past) = 0
+                return: 0
+            @@: slots (cast: (@@) list\storage)
+            @lmx: head Names\arena_slot\lookup(arena slots + from)
+            if: head = 0 || length(head) = 0U || \(cast: (@char) head\storage) != '@'
+                return: 0
+            @lmx: frame (cast: (@lmx) slots[past - 1U])
+            size_t: name Grammar\arena_list_from_past_to_size_t\start(arena frame 0U length(frame))
+            return: name < length(frame) && Printer\arena_place\field(arena (cast: (@@) frame\storage) + name) = Printer\field\atom
         # a name, :: and a TYPE
         alias:
             @@: slots (cast: (@@) list\storage)
@@ -634,6 +665,19 @@ Grammar:
                 return: 0
             @lmx: name Names\arena_slot\lookup(arena place)
             return: Printer\arena_name\composite(arena name) = 0 && length(name) != 0U && \(cast: (@char) name\storage) = '#'
+        # a Frame that declares: a modifier, which holds declarations, or a TYPE whose body starts with the name it declares; a
+        # Structure named by a TYPE word, as a group of that kind of values is, starts with a field
+        declaring:
+            if: Printer\arena_place\field(arena place) != Printer\field\frame
+                return: 0
+            @lmx: head Names\arena_slot\lookup(arena place)
+            if: Grammar\arena_name\declares(arena head) = 0
+                return: 0
+            if: Grammar\arena_name\modifier(arena head) != 0
+                return: 1
+            @lmx: body (cast: (@lmx) \place)
+            size_t: name Grammar\arena_list_from_past_to_size_t\start(arena body 0U length(body))
+            return: name < length(body) && Printer\arena_place\field(arena (cast: (@@) body\storage) + name) = Printer\field\atom
         # the sign \ alone, which joins the steps of a path
         backslash:
             return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0
@@ -644,6 +688,17 @@ Grammar:
         # a role whose body is read as a square's: a square, a word glued to one, or a Frame in one
         squared:
             return: Memory\left_right\compare(role "square") = 0 || Memory\left_right\compare(role "index") = 0 || Memory\left_right\compare(role "frame") = 0
+    ---
+    arena_entry_to_lmx:
+        @KernelArena: arena
+        @lmx: entry
+        return: @lmx
+        # the result a later stage left at a node of the markup: a Structure, 0 while the cell still holds the absent record
+        result:
+            @@: cells (cast: (@@) entry\storage)
+            if: Records\value\type_of((cast: (@byte) cells[Grammar\header\result])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            return: (cast: (@lmx) cells[Grammar\header\result])
     ---
     arena_markup_refusal:
         @KernelArena: arena

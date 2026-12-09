@@ -13,6 +13,64 @@ import pathlib
 import sys
 
 CASES = {
+    # a Structure named by a TYPE word starts with a field, a declaration with the name it declares
+    "type_named": (r"""probe:
+    ulong:
+        return: ulong
+        now:
+            return: 1
+    size_t:
+        size_t: zero 0U
+        return: size_t
+        half:
+            return: zero
+    int: plain x + 1
+    run:
+        return: 0
+""", r"""data
+  member ulong:
+  member size_t:
+  declaration int:
+    declared plain
+    value
+      name x
+      operator +
+      literal 1
+  member run:
+code
+  return
+    literal 0
+"""),
+    # a line that writes a TYPE as a path under a pointer series declares the name its last Frame opens with
+    "type_path": (r"""probe:
+    @Calls\Host: entry
+    @Manager\Pair: add @RunningManager\item_schedule\add
+    return: int
+    run:
+        @Calls\Body: action @arena_lexical_result\run
+        return: action
+""", r"""data
+  declaration
+    declared entry
+  declaration
+    declared add
+    value
+      path
+        name @RunningManager
+        name item_schedule
+        name add
+  result return: int
+  member run:
+code
+  declaration
+    declared action
+    value
+      path
+        name @arena_lexical_result
+        name run
+  return
+    name action
+"""),
     # declarations of DATA and of CODE: records, TYPE heads with a value and modifiers holding declarations; a result; a member
     "declarations": (r"""probe:
     int: x

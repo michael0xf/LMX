@@ -407,7 +407,7 @@ Inside parentheses, in square-bracket regions read by the common parser, and in 
 
 Repeated separators `a,,c`, `a;;c`, `a,;c`, `a;,c` denote a positional skip where the context admits empty positions; a leading separator may skip the first position. P0 preserves the skip without shifting the other arguments. A consumer admits it only for an argument with an allowed default, otherwise reporting an error. `()` is a present empty Structure, not a skip.
 
-A comma ends an expression: a comma segment that holds a sign at its own level becomes an anonymous Structure of its fields, so `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals. A Frame is one field whatever its head, and a sign inside it does not count. In a vertical body a line break separates as a comma does: a line that holds a sign at its own level becomes such a Structure, so that the sign cannot join the line before it, and a line without one stays as it is.
+A comma ends an expression: a comma segment that holds a sign at its own level becomes an anonymous Structure of its fields, so `f(a, -b)` holds `a` and a Structure with `-` and `b`, two actuals; a list without commas, such as `f(a + b)`, stays as its fields. A Frame is one field whatever its head, and a sign inside it does not count. In a vertical body of more than one line a line break separates as a comma does: a line that holds a sign at its own level becomes such a Structure, so that the sign cannot join the line before it, and a line without one stays as it is; a body of one line stays as its fields, like a list without commas.
 
 ```lmx
 values:

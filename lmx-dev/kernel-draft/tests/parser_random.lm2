@@ -297,7 +297,8 @@ ParserRandomCheck:
                     dump_str\add("atom \"z\"\n")
                     text_str\add("z\n")
                 # 2.6.4: a blank physical line, empty or of spaces and tabs, closes every block to the root; a later line with the
-                # old indentation is a root field
+                # old indentation is read relative to the new root: the blank line is a fence at level 0 (2.6.4), so an indented line
+                # after it opens an anonymous Structure at the root (2.6.1); the next line at column zero is a root field
                 if: which = 4U
                     size_t: variant pick\value(2U)
                     size_t: blank_kind pick\value(4U)
@@ -330,6 +331,8 @@ ParserRandomCheck:
                         text_str\add("    leaf2\n")
                     text_str\add("next\n")
                     dump_indent\add(1U)
+                    dump_str\add("structure fields=1\n")
+                    dump_indent\add(2U)
                     dump_str\add("atom \"leaf2\"\n")
                     dump_indent\add(1U)
                     dump_str\add("atom \"next\"\n")
@@ -404,7 +407,7 @@ ParserRandomCheck:
                     dump_str\add("atom \"\"a")
                     size_t: quote_k 0U
                     while: quote_k < 80U
-                        dump_str\add("\"")
+                        dump_str\add("\\\"")
                         quote_k := quote_k + 1U
                     dump_str\add("b\"\"\n")
         ---

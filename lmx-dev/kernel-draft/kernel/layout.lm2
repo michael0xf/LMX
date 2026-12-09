@@ -699,6 +699,7 @@ layout:
         int: guarded
         int: shape
         size_t: pointers
+        @lmx: target
     BindingWork:
         @@: items
         size_t: count

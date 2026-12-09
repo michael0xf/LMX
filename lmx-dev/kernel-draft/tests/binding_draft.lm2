@@ -51,25 +51,40 @@ BindingDraftCheck:
         work\count := 0U
         work\room := 0U
         size_t: at_module 0U
-        while: at_module < built
-            @@: fields (cast: (@@) roots\storage)
-            if: BindingDraftCheck\arena_root_work\entries(arena (cast: (@lmx) fields[at_module]) work) != 0
-                return: 2
-            at_module := at_module + 1U
         size_t: methods 0U
         size_t: refused 0U
         size_t: next 0U
-        while: next < work\count
-            @@: items work\items
-            @lmx: method (cast: (@lmx) items[next])
-            next := next + 1U
-            int: outcome BindingDraftCheck\arena_roots_method_modules_work_refusal\read(arena roots method modules work refusal)
-            if: outcome < 0
-                return: 2
-            if: outcome = 0
-                methods := methods + 1U
-            refused := refused + (cast: (size_t) outcome)
-        Platform\text_code\line("methods bound:" (cast: (int) methods))
+        @lmx: win Names\arena_bytes_count\intern(arena "win" 3U)
+        @lmx: linux Names\arena_bytes_count\intern(arena "linux" 5U)
+        if: win = 0 || linux = 0
+            return: 2
+        # the call tree of the draft is read for each target: the os receivers take their branches
+        size_t: round 0U
+        while: round < 2U
+            @lmx: target win
+            if: round = 1U
+                target := linux
+            size_t: before methods
+            next := 0U
+            work\count := 0U
+            at_module := 0U
+            while: at_module < built
+                @@: fields (cast: (@@) roots\storage)
+                if: BindingDraftCheck\arena_root_work\entries(arena (cast: (@lmx) fields[at_module]) work) != 0
+                    return: 2
+                at_module := at_module + 1U
+            while: next < work\count
+                @@: items work\items
+                @lmx: method (cast: (@lmx) items[next])
+                next := next + 1U
+                int: outcome BindingDraftCheck\arena_roots_target_method_modules_work_refusal\read(arena roots target method modules work refusal)
+                if: outcome < 0
+                    return: 2
+                if: outcome = 0
+                    methods := methods + 1U
+                refused := refused + (cast: (size_t) outcome)
+            Platform\text_code\line("methods bound:" (cast: (int) (methods - before)))
+            round := round + 1U
         Memory\address\free(work\items)
         Memory\address\free(work)
         Memory\address\free(refusal)
@@ -155,23 +170,24 @@ BindingDraftCheck:
                 i := i + 1U
             return: 0
     ---
-    arena_roots_method_modules_work_refusal:
+    arena_roots_target_method_modules_work_refusal:
         @KernelArena: arena
         @lmx: roots
+        @lmx: target
         @lmx: method
         @char: modules
         @BindingWork: work
         @GrammarRefusal: refusal
         return: int
-        # one method of the call tree read as CODE with the Structure it stands in as its DATA, and bound among the roots: 0 where it
-        # is bound, its callees added to work, 1 where it is refused, printed, -1 where memory is short
+        # one method of the call tree read as CODE with the Structure it stands in as its DATA, and bound among the roots, for the
+        # target: 0 where it is bound, its callees added to work, 1 where it is refused, printed, -1 where memory is short
         read:
             @lmx: data method\parent
             if: data = 0
                 return: 0
             refusal\rule := 0
             @lmx: markup Grammar\arena_data_code_refusal\markup(arena data method refusal)
-            if: markup != 0 && Binding\arena_roots_group_code_markup_refusal\bind(arena roots data method markup refusal) = 0
+            if: markup != 0 && Binding\arena_roots_target_group_code_markup_refusal\bind(arena roots target data method markup refusal) = 0
                 return: Binding\arena_markup_work\callees(arena markup work)
             # the module the method stands in is the root above it; its name is that of its field
             @lmx: top method

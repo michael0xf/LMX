@@ -20,6 +20,7 @@ Binding:
         int: system 4
         int: door 5
         int: method 6
+        int: branch 7
     ---
     stands:
         int: input 1
@@ -51,6 +52,8 @@ Binding:
                 return: "system"
             if: code = Binding\denotes\method
                 return: "method"
+            if: code = Binding\denotes\branch
+                return: "branch"
             return: "door"
         # the word of a place
         place:
@@ -64,9 +67,10 @@ Binding:
                 return: "field"
             return: "local"
     ---
-    arena_roots_group_code_markup_refusal:
+    arena_roots_target_group_code_markup_refusal:
         @KernelArena: arena
         @lmx: roots
+        @lmx: target
         @lmx: group
         @lmx: code
         @lmx: markup
@@ -80,6 +84,7 @@ Binding:
                 return: -1
             walk\arena := arena
             walk\roots := roots
+            walk\target := target
             walk\group := group
             walk\code := code
             walk\refusal := refusal
@@ -134,6 +139,9 @@ Binding:
                 walk\opener := top\slot
                 walk\placed := top\placed
                 int: outcome Binding\walk_role_part_container_how\step(walk role child top\owner how)
+                # a branch of an os receiver that the target does not take is read by nothing
+                if: outcome = 2
+                    continue
                 if: outcome != 0
                     return: outcome
                 if: length(child) > Grammar\header\parts
@@ -215,6 +223,10 @@ Binding:
                 if: how != 0
                     return: 0
                 return: Binding\walk_part_container_to_int\head(walk part container)
+            if: Printer\arena_name_word\equals(arena role "os") != 0
+                return: Binding\walk_part_container_to_int\platform(walk part container)
+            if: Printer\arena_name_word\equals(arena role "branch") != 0
+                return: Binding\walk_part_container_to_int\branch(walk part container)
             if: Printer\arena_name_word\equals(arena role "declaration") != 0
                 return: Binding\walk_part_container_to_int\declaration(walk part container)
             int: declared Binding\arena_role_to_int\declared(arena role)
@@ -244,6 +256,50 @@ Binding:
             if: word = 0 || Printer\arena_name\composite(arena word) != 0
                 return: 0
             return: Binding\walk_part_container_head_to_int\resolve(walk part container 1)
+        # an os receiver: refused (B8) where no target is given, where a branch is no Structure that a platform names or where one is
+        # repeated; else bound to the branch the target takes, which is the field named as the target, or default. Nothing is bound
+        # where none is taken
+        platform:
+            @KernelArena: arena walk\arena
+            @@: slots (cast: (@@) part\storage)
+            @@: first (cast: (@@) \(cast: (@@) slots[0]))
+            if: walk\target = 0
+                walk\refusal\rule := "B8"
+                walk\refusal\slot := first
+                return: 1
+            @lmx: body (cast: (@lmx) \first)
+            @@: fields (cast: (@@) body\storage)
+            size_t: i 0U
+            while: i < length(body)
+                if: Grammar\arena_place\skipped(arena fields + i) = 0
+                    @lmx: name Names\arena_slot\lookup(arena fields + i)
+                    size_t: before 0U
+                    while: before < i && (Grammar\arena_place\skipped(arena fields + before) != 0 || Names\arena_slot\lookup(arena fields + before) != name)
+                        before := before + 1U
+                    if: Printer\arena_place\field(arena fields + i) != Printer\field\frame || name = 0 || before < i
+                        walk\refusal\rule := "B8"
+                        walk\refusal\slot := fields + i
+                        return: 1
+                i := i + 1U
+            @@: taken Binding\walk_receiver_to_ref\chosen(walk body)
+            if: taken = 0
+                return: 0
+            walk\kind := Binding\denotes\branch
+            walk\place := 0
+            walk\slot := taken
+            if: Binding\walk_part_to_int\bound(walk part) = 0
+                return: -1
+            return: 0
+        # a branch of an os receiver: read where it is the one the target takes, else skipped (2)
+        branch:
+            @BindingFrame: top walk\frames + walk\depth
+            @lmx: entry top\parent
+            @@: held (cast: (@@) entry\storage)
+            @@: opened \(cast: (@@) held[0])
+            @@: mine \(cast: (@@) (cast: (@@) part\storage)[0])
+            if: Binding\walk_receiver_to_ref\chosen(walk (cast: (@lmx) \opened)) = mine
+                return: 0
+            return: 2
         # a declaration, on the field its node stands on; a modifier outside the first build is refused where it is written
         declaration:
             @KernelArena: arena walk\arena
@@ -254,6 +310,30 @@ Binding:
                 walk\refusal\slot := first
                 return: 1
             return: Binding\walk_part_container_first_to_int\declare(walk part container first)
+    ---
+    walk_receiver_to_ref:
+        @BindingWalk: walk
+        @lmx: receiver
+        return: @@
+        # the branch of an os receiver that the target takes: the field of os named as the target, else the one named default; 0
+        # where there is none, or no target is given
+        chosen:
+            if: walk\target = 0
+                return: 0
+            @KernelArena: arena walk\arena
+            @lmx: default Names\arena_bytes_count\intern(arena "default" 7U)
+            @@: slots (cast: (@@) receiver\storage)
+            @@: found 0
+            size_t: i 0U
+            while: i < length(receiver)
+                if: Grammar\arena_place\skipped(arena slots + i) = 0 && Printer\arena_place\field(arena slots + i) = Printer\field\frame
+                    @lmx: name Names\arena_slot\lookup(arena slots + i)
+                    if: name = walk\target
+                        return: slots + i
+                    if: name = default && found = 0
+                        found := slots + i
+                i := i + 1U
+            return: found
     ---
     walk_part_container_head_to_int:
         @BindingWalk: walk
@@ -399,7 +479,7 @@ Binding:
                 if: module != outer\structure
                     # the roots of the other modules hold Structures, found by their names
                     @@: slot Names\arena_structure_name_index\field(arena module tail 0U)
-                    if: slot != 0 && Binding\walk_place_coded_to_int\declares(walk slot 0) != 0
+                    if: slot != 0 && Binding\walk_place_coded_to_int\declares(walk slot 0) != 0 && Binding\walk_place_coded_to_int\declares(walk slot 0) != 5
                         Binding\walk_slot_level\found(walk slot outer)
                         if: walk\kind = Binding\denotes\variable
                             walk\place := Binding\stands\module
@@ -912,11 +992,21 @@ Binding:
                 int: declares Binding\walk_place_coded_to_int\declares(walk slots + index 0)
                 if: declares = 0 && Printer\arena_place\field(arena slots + index) = Printer\field\frame
                     @lmx: head Names\arena_slot\lookup(arena slots + index)
-                    if: Printer\arena_name_word\equals(arena head "os") != 0
-                        walk\guarded := 1
                     if: Grammar\arena_name_to_char\keyword(arena head) != 0
                         declares := 2
-                if: declares = 4
+                # an os receiver holds the members of the branch that the target takes; where no target is given it tells nothing
+                if: declares = 5 && walk\target = 0
+                    walk\guarded := 1
+                    continue
+                if: declares = 4 || declares = 5
+                    @lmx: inside (cast: (@lmx) slots[index])
+                    if: declares = 5
+                        @@: taken Binding\walk_receiver_to_ref\chosen(walk inside)
+                        inside := 0
+                        if: taken != 0
+                            inside := (cast: (@lmx) \taken)
+                    if: inside = 0
+                        continue
                     if: depth + 1U = room
                         room := 2U * room
                         @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
@@ -928,7 +1018,7 @@ Binding:
                         stack := grown
                     depth := depth + 1U
                     @GrammarFrame: pushed stack + depth
-                    pushed\parent := (cast: (@lmx) slots[index])
+                    pushed\parent := inside
                     pushed\next := 0U
                     continue
                 if: declares != 0 && Binding\walk_place_to_lmx\declared(walk slots + index) = word
@@ -973,7 +1063,15 @@ Binding:
                 if: index != 0U && Grammar\arena_place\backslash(arena slots + (index - 1U)) != 0
                     continue
                 int: declares Binding\walk_place_coded_to_int\declares(walk slots + index coded)
-                if: declares = 4
+                if: declares = 4 || declares = 5
+                    @lmx: inside (cast: (@lmx) slots[index])
+                    if: declares = 5
+                        @@: taken Binding\walk_receiver_to_ref\chosen(walk inside)
+                        inside := 0
+                        if: taken != 0
+                            inside := (cast: (@lmx) \taken)
+                    if: inside = 0
+                        continue
                     if: depth + 1U = room
                         room := 2U * room
                         @GrammarFrame: grown (cast: (@GrammarFrame) Memory\count_size\allocate(room sizeof(GrammarFrame)))
@@ -984,7 +1082,7 @@ Binding:
                         stack := grown
                     depth := depth + 1U
                     @GrammarFrame: pushed stack + depth
-                    pushed\parent := (cast: (@lmx) slots[index])
+                    pushed\parent := inside
                     pushed\next := 0U
                     continue
                 if: declares != 0 && Binding\walk_place_to_lmx\declared(walk slots + index) = word
@@ -999,7 +1097,7 @@ Binding:
         return: int
         # what the field at a slot declares: 1 a variable (a record, a Frame that starts with the name it declares, a line that
         # writes a TYPE as a path), 2 a Structure (in DATA only: a Frame in CODE is a call), 3 a TYPE alias, 4 a modifier, whose
-        # body declares, 0 nothing
+        # body declares, 5 an os receiver, whose branch that the target takes does, 0 nothing
         declares:
             @KernelArena: arena walk\arena
             int: kind Printer\arena_place\field(arena place)
@@ -1015,7 +1113,9 @@ Binding:
             if: kind != Printer\field\frame
                 return: 0
             @lmx: head Names\arena_slot\lookup(arena place)
-            if: Grammar\arena_name_to_char\keyword(arena head) != 0 || Printer\arena_name_word\equals(arena head "os") != 0
+            if: Printer\arena_name_word\equals(arena head "os") != 0
+                return: 5
+            if: Grammar\arena_name_to_char\keyword(arena head) != 0
                 return: 0
             if: Grammar\arena_name\modifier(arena head) != 0
                 return: 4

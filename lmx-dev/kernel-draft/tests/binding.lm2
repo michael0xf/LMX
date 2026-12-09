@@ -26,12 +26,13 @@ BindingCheck:
             size_t: next space + 1U
             size_t: source_bytes GrammarCheck\reference_cursor\number(reference @next)
             size_t: expected_bytes GrammarCheck\reference_cursor\number(reference @next)
-            if: BindingCheck\source_count_expected_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes) = 0
+            size_t: target_bytes GrammarCheck\reference_cursor\number(reference @next)
+            if: BindingCheck\source_count_expected_bytes_target_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, expected_bytes, reference + next + source_bytes + expected_bytes, target_bytes) = 0
                 reference[space] := 0
                 Platform\text\line("failed case:")
                 Platform\text\line(reference + at + 3U)
                 failed := failed + 1U
-            at := next + source_bytes + expected_bytes
+            at := next + source_bytes + expected_bytes + target_bytes
             found := found + 1U
         Memory\address\free(reference)
         if: failed != 0U
@@ -42,11 +43,13 @@ BindingCheck:
         Platform\text\line("kernel binding: PASS")
         return: 0
     ---
-    source_count_expected_bytes:
+    source_count_expected_bytes_target_bytes:
         @char: source
         size_t: count
         @char: expected
         size_t: bytes
+        @char: target
+        size_t: target_bytes
         return: int
         matches:
             @KernelArena: arena Arena\chunk_size\create(4096U)
@@ -72,7 +75,10 @@ BindingCheck:
                     @@: held (cast: (@@) roots\storage)
                     held[0] := (cast: (@) document\root)
                     size_t: used 0U
-                    int: outcome Binding\arena_roots_group_code_markup_refusal\bind(arena roots group code markup refusal)
+                    @lmx: platform 0
+                    if: target_bytes != 0U
+                        platform := Names\arena_bytes_count\intern(arena target target_bytes)
+                    int: outcome Binding\arena_roots_target_group_code_markup_refusal\bind(arena roots platform group code markup refusal)
                     if: outcome = 0
                         used := BindingCheck\arena_root_markup_written\bound(arena document\root markup written)
                     else:

@@ -682,6 +682,116 @@ name entries -> variable field 0 0 0
     run:
         return: node
 """, "refused B9 0 1 0 0\n"),
+    # an os receiver takes the branch named as the target, else default, and the branch stands in the place of the receiver: what it
+    # declares is seen after it. The branch the target does not take is read by nothing
+    "os_named": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default:
+                int: z 2
+        return: z
+""", """member run: -> structure 0 1
+os -> branch 0 1 0 0
+declaration int: z 1 -> variable local 0 1 0 0 0
+name z -> variable local 0 1 0 0 0
+""", "win"),
+    "os_default": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default:
+                int: z 2
+        return: z
+""", """member run: -> structure 0 1
+os -> branch 0 1 0 1
+declaration int: z 2 -> variable local 0 1 0 1 0
+name z -> variable local 0 1 0 1 0
+""", "linux"),
+    "os_unread": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default:
+                nothere(1)
+        return: z
+""", """member run: -> structure 0 1
+os -> branch 0 1 0 0
+declaration int: z 1 -> variable local 0 1 0 0 0
+name z -> variable local 0 1 0 0 0
+""", "win"),
+    # no branch for the target and no default: the receiver gives nothing, and nothing in it is read
+    "os_nothing": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                nothere(1)
+        return: 5
+""", """member run: -> structure 0 1
+""", "linux"),
+    # a receiver needs the target to be given, B8, and so does a branch that no Structure is, and a branch that is repeated
+    "os_no_target": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+""", "refused B8 0 1 0\n"),
+    "os_repeated": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            win:
+                int: z 2
+""", "refused B8 0 1 0 1\n", "win"),
+    "os_bare_branch": ("""probe:
+    return: int
+    run:
+        os:
+            win:
+                int: z 1
+            default
+""", "refused B8 0 1 0 1\n", "win"),
+    # the members under the branch the target takes are members of the Structure the receiver stands in
+    "os_member": ("""probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                us:
+                    return: int
+    return: int
+    run:
+        plat\\ms()
+""", """member plat: -> structure 0 0
+member run: -> structure 0 2
+name plat -> structure 0 0
+call ms: -> method 0 0 0 0 0
+""", "win"),
+    "os_member_missing": ("""probe:
+    plat:
+        os:
+            win:
+                ms:
+                    return: int
+            default:
+                us:
+                    return: int
+    return: int
+    run:
+        plat\\ms()
+""", "refused B2 0 2 2\n", "linux"),
     "outside_declared": ("""probe:
     return: int
     run:
@@ -696,9 +806,9 @@ name test -> variable local 0 1 0
 
 def main(argv: list[str]) -> None:
     parts = []
-    for name, (source, expected) in CASES.items():
-        data, text = source.encode("utf-8"), expected.encode("utf-8")
-        parts.append(f"== {name} {len(data)} {len(text)}\n".encode("ascii") + data + text)
+    for name, (source, expected, *target) in CASES.items():
+        data, text, platform = source.encode("utf-8"), expected.encode("utf-8"), (target[0] if target else "").encode("utf-8")
+        parts.append(f"== {name} {len(data)} {len(text)} {len(platform)}\n".encode("ascii") + data + text + platform)
     pathlib.Path(argv[0]).write_bytes(b"".join(parts))
 
 

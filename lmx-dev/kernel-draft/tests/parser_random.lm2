@@ -102,6 +102,10 @@ ParserRandomCheck:
         size_t: wrapped 0U
         size_t: block_body 0U
         size_t: block_body_at 0U
+        size_t: wrap_blocks 0U
+        size_t: wrap_fields 0U
+        size_t: wrap_body 0U
+        size_t: wrap_depth 0U
         size_t: dotted 0U
         @char: rec 0
         size_t: rec_used 0U
@@ -156,6 +160,7 @@ ParserRandomCheck:
             current_family := 1U + case_index % 6U
             wrapped := 0U
             block_body := 0U
+            wrap_blocks := 0U
             size_t: fam_clear 0U
             while: fam_clear < 8U
                 family_used[fam_clear] := 0U
@@ -215,7 +220,7 @@ ParserRandomCheck:
                     kind := 0U
                 # 1.4.3: a block text has no level of its own: it is read one level below the innermost open head. Where no head
                 # is open it is a root field; after a short frame of its body it is an anonymous Structure beside the frame's tail
-                # (st_short 2, set when the frame was written). Its fences start at column zero.
+                # (wrap_blocks, announced by the frame). Its fences start at column zero.
                 if: kind = 14U && current_family != 3U
                     kind := 0U
                 if: kind = 14U && st_short[top] = 1U
@@ -224,7 +229,11 @@ ParserRandomCheck:
                     kind := 0U
                 if: kind = 14U && st_short[top] = 0U && st_root[top] = 0U
                     kind := 0U
-                if: st_short[top] = 2U
+                # the innermost open head takes the blocks that follow it: a short frame directly in its planned tail is not one
+                if: kind = 10U && wrap_blocks > 0U && top = wrap_body
+                    kind := 0U
+                # once the tail of the planned head is closed, the next field of its mode-1 body is a block, as many as announced
+                if: wrap_blocks > 0U && st_top <= wrap_body && st_mode[top] = 1U
                     kind := 14U
                     wrapped := 1U
                 # 1.4.3: the first field of the body of a vertical head in family 3 is its block text
@@ -288,7 +297,7 @@ ParserRandomCheck:
                 st_left[top] := st_left[top] - 1U
                 after_block := 0U
                 field\run(kind, depth, top)
-                if: kind != 10U
+                if: kind != 10U && kind != 14U
                     st_short[top] := 0U
                 st_prev[top] := 0U
                 if: kind < 6U
@@ -321,11 +330,16 @@ ParserRandomCheck:
                     family_mark\add(3U)
                     size_t: atom_depth depth
                     if: wrapped = 1U
-                        # the frame counts this block, not its parent: the parent field the loop took for it is given back
+                        # the innermost open head counts this block, not the parent: the parent field the loop took for it is given back
                         st_left[top] := st_left[top] + 1U
-                        dump_indent\add(depth + 1U)
-                        dump_str\add("structure fields=1\n")
-                        atom_depth := depth + 2U
+                        st_short[top] := 1U
+                        atom_depth := wrap_depth + 1U
+                        if: wrap_blocks = wrap_fields
+                            dump_indent\add(wrap_depth)
+                            dump_str\add("structure fields=")
+                            dump_num\add(wrap_fields)
+                            dump_str\add("\n")
+                        wrap_blocks := wrap_blocks - 1U
                     wrapped := 0U
                     dump_indent\add(atom_depth)
                     dump_str\add("atom \"\"")
@@ -445,11 +459,22 @@ ParserRandomCheck:
                     size_t: tail 1U + pick\value(3U)
                     size_t: fields_here tail
                     st_short[top] := 1U
-                    # 1.4.3: a block text may follow this short frame in its body. It then stands beside the tail, as an
-                    # anonymous Structure that the frame counts (family 3; only where the body has a following field)
-                    if: current_family = 3U && st_mode[top] = 1U && st_left[top] > 0U && pick\value(3U) = 0U
+                    # 1.4.3: the innermost open head takes the blocks that follow it, here this frame. The blocks may follow when
+                    # every body from this frame up to the nearest vertical body is the tail of a short frame (closer 0, so no
+                    # parenthesized form closes the head first) and that vertical body has a field left; the frame counts the
+                    # anonymous Structure of the blocks (family 3)
+                    size_t: walk_at top
+                    size_t: walk_ok 1U
+                    while: st_mode[walk_at] = 0U
+                        if: st_closer[walk_at] != 0U
+                            walk_ok := 0U
+                        walk_at := walk_at - 1U
+                    if: current_family = 3U && wrap_blocks = 0U && walk_ok = 1U && st_left[walk_at] > 0U && pick\value(3U) = 0U
+                        wrap_blocks := 1U + pick\value(2U)
+                        wrap_fields := wrap_blocks
+                        wrap_body := st_top
+                        wrap_depth := depth + 1U
                         fields_here := tail + 1U
-                        st_short[top] := 2U
                     dump_indent\add(depth)
                     dump_str\add("frame head=\"")
                     dump_slice\add(start, width)

@@ -102,7 +102,8 @@ ParserRandomCheck:
         size_t: popped 0U
         size_t: current_family 0U
         size_t: expect_refused 0U
-        size_t: char_value 0U
+        size_t: escape_value 0U
+        size_t: char_at 0U
         size_t: after_group 0U
         size_t: wrapped 0U
         size_t: block_body 0U
@@ -795,20 +796,30 @@ ParserRandomCheck:
                         multiline\run()
                         dump_str\add("\"\"\n")
                         return
-                    # 1.4.1: a single-quoted character constant has a numeric value, so its dump is the number, not the spelling
+                    # 1.4.1: a single-quoted character constant is a character of TYPE character, which the printer writes as 'x'
+                    # (literal.lm2 character; graph_dump.lm2 literal), so the atom holds the quotes and the character
                     if: shape = 3U
                         char_constant\run()
                         dump_indent\add(depth)
-                        dump_str\add("atom \"")
-                        dump_num\add(char_value)
-                        dump_str\add("\"\n")
+                        dump_str\add("atom \"'")
+                        dump_slice\add(char_at, 1U)
+                        dump_str\add("'\"\n")
                         return
-                    quoted\run()
-                    width := text_used - start
+                    # 1.4.1: a string keeps its value, which the dump prints in the printer's form (graph_dump.lm2 quoted and
+                    # string_count_element): the atom's quotes and the string's quotes, and an L before a wide string (literal.lm2)
+                    size_t: wide 0U
+                    if: pick\value(6U) = 0U
+                        wide := 1U
+                    if: wide = 0U
+                        dump_indent\add(depth)
+                        dump_str\add("atom \"\"")
+                        quoted\run(0U)
+                        dump_str\add("\"\"\n")
+                        return
                     dump_indent\add(depth)
-                    dump_str\add("atom \"")
-                    dump_slice\add(start, width)
-                    dump_str\add("\"\n")
+                    dump_str\add("atom \"L\"")
+                    quoted\run(1U)
+                    dump_str\add("\"\"\n")
                     return
                 if: kind = 5U
                     dump_indent\add(depth)
@@ -1429,9 +1440,12 @@ ParserRandomCheck:
         # a string literal as written: quotes, scalar values, and the escapes \" \\ \t \n \r; a raw line ending is an error (1.4.1)
         ---
         quoted:
+            size_t: wide
             run:
-                # 1.4.1: a string keeps its spelling, so each escape is written as the spelling it takes; L before the quote is the wide form
-                if: pick\value(6U) = 0U
+                # 1.4.1: the graph keeps the value, and the dump prints it in the printer's form (graph_dump.lm2 quoted and
+                # string_count_element); the source keeps the escapes; a wide string takes an L (literal.lm2, a wchar_t element)
+                # and its characters are printable ASCII or escapes below 128, which the printer writes as they are
+                if: wide != 0U
                     text_str\add("L")
                 text_str\add("\"")
                 size_t: count pick\value(7U)
@@ -1440,30 +1454,46 @@ ParserRandomCheck:
                 while: index < count
                     size_t: escape pick\value(8U)
                     if: escape = 0U
-                        quoted_escape\run()
+                        quoted_escape\run(wide)
+                        size_t: at_e text_used
+                        utf8\put(escape_value)
+                        canon\add(escape_value, text + at_e, text_used - at_e)
+                        text_used := at_e
                     if: escape != 0U
-                        code := codepoint\draw(0U, 1U)
+                        if: wide != 0U
+                            code := 32U + pick\value(95U)
+                        if: wide = 0U
+                            code := codepoint\draw(0U, 1U)
+                        size_t: at_r text_used
+                        utf8\put(code)
+                        canon\add(code, text + at_r, text_used - at_r)
                         if: code = 34U
+                            text_used := at_r
                             text_str\add("\\\"")
                         if: code = 92U
+                            text_used := at_r
                             text_str\add("\\\\")
                         if: code = 9U
+                            text_used := at_r
                             text_str\add("\\t")
                         if: code = 10U
+                            text_used := at_r
                             text_str\add("\\n")
                         if: code = 13U
+                            text_used := at_r
                             text_str\add("\\r")
-                        if: code != 34U && code != 92U && code != 9U && code != 10U && code != 13U
-                            utf8\put(code)
                     index := index + 1U
                 text_str\add("\"")
         ---
         quoted_escape:
+            size_t: wide
             run:
-                # 1.4.1: an octal escape takes at most three digits, here a value of 0 to 127; a hexadecimal escape takes the
-                # hexadecimal digits that follow, so a plain z follows it here; a universal character name has four hexadecimal
-                # digits after \u and eight after \U; the simple escapes are those of C
+                # 1.4.1: an octal escape takes at most three digits (values 0 to 127); a hexadecimal escape takes the hexadecimal digits
+                # that follow, so a plain z follows it; a universal name takes four digits after \u and eight after \U; the simple
+                # escapes are those of C; a wide string takes the forms with values below 128
                 size_t: form pick\value(5U)
+                if: wide != 0U && form >= 2U
+                    form := 0U
                 if: form = 0U
                     size_t: o1 pick\value(2U)
                     size_t: o2 pick\value(8U)
@@ -1472,6 +1502,7 @@ ParserRandomCheck:
                     text_byte\add((cast: (char) (48U + o1)))
                     text_byte\add((cast: (char) (48U + o2)))
                     text_byte\add((cast: (char) (48U + o3)))
+                    escape_value := o1 * 64U + o2 * 8U + o3
                 if: form = 1U
                     size_t: x1 pick\value(8U)
                     size_t: x2 pick\value(16U)
@@ -1482,39 +1513,50 @@ ParserRandomCheck:
                     if: x2 >= 10U
                         text_byte\add((cast: (char) (87U + x2)))
                     text_str\add("z")
+                    escape_value := x1 * 16U + x2
                 if: form = 2U
                     size_t: which_u pick\value(3U)
                     if: which_u = 0U
                         text_str\add("\\u00E9")
+                        escape_value := 233U
                     if: which_u = 1U
                         text_str\add("\\u03bb")
+                        escape_value := 955U
                     if: which_u = 2U
                         text_str\add("\\u20AC")
+                        escape_value := 8364U
                 if: form = 3U
                     text_str\add("\\U0001F600")
+                    escape_value := 128512U
                 if: form = 4U
                     size_t: simple pick\value(6U)
                     if: simple = 0U
                         text_str\add("\\a")
+                        escape_value := 7U
                     if: simple = 1U
                         text_str\add("\\b")
+                        escape_value := 8U
                     if: simple = 2U
                         text_str\add("\\f")
+                        escape_value := 12U
                     if: simple = 3U
                         text_str\add("\\v")
+                        escape_value := 11U
                     if: simple = 4U
                         text_str\add("\\?")
+                        escape_value := 63U
                     if: simple = 5U
                         text_str\add("\\'")
+                        escape_value := 39U
         ---
         char_constant:
             run:
-                # 1.4.1: a single-quoted character constant has a numeric value; here one ASCII letter, whose code is the value
+                # 1.4.1: a single-quoted character constant is a character of TYPE character (literal.lm2 character); one ASCII letter here
                 size_t: letter 97U + pick\value(26U)
                 text_str\add("'")
+                char_at := text_used
                 text_byte\add((cast: (char) letter))
                 text_str\add("'")
-                char_value := letter
         ---
         canon:
             size_t: code

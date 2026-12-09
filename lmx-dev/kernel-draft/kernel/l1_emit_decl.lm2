@@ -1,10 +1,10 @@
 # The C declarations of a header unit for phase P2 of stage 3 (the former HDR-EMIT bodies and the declaration spelling they
 # call, L1_spec 17): a struct forward declaration, a type alias, a function-pointer typedef, a struct definition, the
-# declaration of a field or a parameter, and a parameter list. The buffer of the text is the DATA of this group, and a DATA
+# declaration of a field or a parameter, a parameter list and an enumeration. The buffer of the text is the DATA of this group, and a DATA
 # frame is kept only within one call tree: so every text is written by one job of this group (struct_def_text and the
 # others), whose parts are methods of this group, and nothing is written through the buffer of another group. A type word
 # is written as it is spelt; a pointer is its leading @ signs written as stars. A field's initializer is not written.
-# Enumerations and prototypes wait for the form of their items in the clean graph.
+# Prototypes wait for their form in the clean graph. An enumeration is written from its items (enum_def, below).
 L1EmitDecl:
     @KernelArena: arena
     @lmx: body
@@ -290,6 +290,92 @@ L1EmitDecl:
                 return: 1
             return: text_put\add(";\n")
     ---
+    # a non-negative number in decimal at the end of the buffer, from its highest place down
+    decimal_put:
+        ulonglong: value
+        return: int
+        write:
+            ulonglong: scale 1ULL
+            while: value / scale >= 10ULL
+                scale := scale * 10ULL
+            while: scale != 0ULL
+                if: char_put\add((cast: (char) (48ULL + (value / scale) % 10ULL))) != 0
+                    return: 1
+                scale := scale / 10ULL
+            return: 0
+    ---
+    # the value of an enumerator: a number literal (decimal, hex or octal) of an integer TYPE whose value is representable as
+    # int (C99 6.7.2.2), written in decimal; any other value is refused
+    enum_value:
+        @KernelArena: arena
+        @lmx: value
+        return: int
+        write:
+            if: value = 0
+                return: 1
+            @lmx: vtype Records\value\type_of((cast: (@byte) value))
+            if: vtype = 0
+                return: 1
+            @KernelTypeFields: literal (cast: (@KernelTypeFields) vtype\storage)
+            if: literal\family != Types\arena_to_ref_lmx\decimal(arena) && literal\family != Types\arena_to_ref_lmx\hex(arena) && literal\family != Types\arena_to_ref_lmx\octal(arena)
+                return: 1
+            # the target TYPE of a literal: the family TYPE holds a cell whose first word is the address of its TYPE (a family
+            # TYPE carries no numeric class of its own, so the target gives the class and the width)
+            @lmx: target_cell (cast: (@lmx) literal\target)
+            if: target_cell = 0
+                return: 1
+            @lmx: target (cast: (@lmx) (cast: (@@) target_cell)[0])
+            if: target = 0
+                return: 1
+            @lmx: numeric Types\item_to_ref_lmx\numeric(target)
+            if: numeric != Types\arena_to_ref_lmx\signed_class(arena) && numeric != Types\arena_to_ref_lmx\unsigned_class(arena)
+                return: 1
+            ulonglong: number Printer\source_width\read((cast: (@byte) value), Types\item\bytes(target))
+            if: number > 2147483647ULL
+                return: 1
+            return: decimal_put\write(number)
+    ---
+    # typedef enum NAME { NAME = VALUE, ... } NAME; with a blank line after it. The items are the active cells of the body in
+    # pairs: a name cell, then the unnamed cell of its value. An item without a value, a value without its name and an
+    # enumeration with no item are refused, as C refuses an empty enumeration
+    enum_def:
+        @KernelArena: arena
+        @lmx: value
+        return: int
+        write:
+            @lmx: name L1Headers\frame\name\of(arena value)
+            if: name = 0
+                return: 1
+            @lmx: items L1Headers\frame\fields\of(arena value)
+            if: items = 0
+                return: 1
+            size_t: total L1Graph\slots\count(items)
+            size_t: i L1Graph\first_active\index(arena items 0U)
+            size_t: written 0U
+            if: text_put\add("typedef enum ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" {\n") != 0
+                return: 1
+            while: i < total
+                @@: cell L1Graph\slot_at\address(items i)
+                @lmx: item L1Graph\cell_name\lookup(arena cell)
+                size_t: next L1Graph\first_active\index(arena items i + 1U)
+                if: item = 0 || next >= total
+                    return: 1
+                @@: value_cell L1Graph\slot_at\address(items next)
+                @lmx: literal \value_cell
+                if: literal = 0 || L1Graph\cell_name\lookup(arena value_cell) != 0
+                    return: 1
+                if: written > 0U && text_put\add(",\n") != 0
+                    return: 1
+                if: text_put\add("    ") != 0 || ident_put\write((cast: (@char) item\storage) length(item)) != 0 || text_put\add(" = ") != 0 || enum_value\write(arena literal) != 0
+                    return: 1
+                written += 1U
+                i := L1Graph\first_active\index(arena items next + 1U)
+            if: written = 0U
+                return: 1
+            if: text_put\add("\n} ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+                return: 1
+            return: text_put\add(";\n\n")
+    ---
     # the jobs: each starts the buffer, writes one text with its parts, and returns it (0 when a part is refused)
     struct_def_text:
         if: begin() = 0 || struct_def\write(arena body) != 0
@@ -308,6 +394,11 @@ L1EmitDecl:
     ---
     type_alias_text:
         if: begin() = 0 || type_alias\write(arena body) != 0
+            return: 0
+        return: out
+    ---
+    enum_def_text:
+        if: begin() = 0 || enum_def\write(arena body) != 0
             return: 0
         return: out
     ---

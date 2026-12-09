@@ -20,6 +20,8 @@ L1EmitDeclCheck:
             return: 5
         Thread\item\make_current(thread)
         int: result L1EmitDeclCheck\arena_root\checks(arena)
+        if: result = 0
+            result := L1EmitDeclCheck\arena_root\enums(arena)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 16
@@ -91,6 +93,76 @@ L1EmitDeclCheck:
             @char: empty_text L1EmitDecl\struct_def_text(arena := arena, body := empty_value)
             if: L1EmitDeclCheck\same\run(empty_text "struct E {\n};\n\n") != 0
                 return: 27
+            return: 0
+        # an enumeration: its items are name cells, each followed by the cell of its value; a comment is not an item
+        enums:
+            @lmx: color_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Color\n    red 0\n    green 1\n"))
+            if: color_unit = 0
+                return: 30
+            @@: color_cell L1Headers\cells\nth(arena color_unit 0U)
+            if: color_cell = 0
+                return: 31
+            @lmx: color_value \color_cell
+            @char: color_text L1EmitDecl\enum_def_text(arena := arena, body := color_value)
+            if: L1EmitDeclCheck\same\run(color_text "typedef enum Color {\n    red = 0,\n    green = 1\n} Color;\n\n") != 0
+                return: 32
+            @lmx: flags_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Flags\n    # first flag\n    A 0\n    B 0x10\n    C 2U\n"))
+            if: flags_unit = 0
+                return: 33
+            @@: flags_cell L1Headers\cells\nth(arena flags_unit 0U)
+            if: flags_cell = 0
+                return: 34
+            @lmx: flags_value \flags_cell
+            @char: flags_text L1EmitDecl\enum_def_text(arena := arena, body := flags_value)
+            if: L1EmitDeclCheck\same\run(flags_text "typedef enum Flags {\n    A = 0,\n    B = 16,\n    C = 2\n} Flags;\n\n") != 0
+                return: 35
+            # refusals: an item without a value, a value above int, a floating value and an enumeration with no item
+            @lmx: mode_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Mode\n    off\n    on 1\n"))
+            if: mode_unit = 0
+                return: 36
+            @@: mode_cell L1Headers\cells\nth(arena mode_unit 0U)
+            if: mode_cell = 0
+                return: 37
+            @lmx: mode_value \mode_cell
+            if: L1EmitDecl\enum_def_text(arena := arena, body := mode_value) != 0
+                return: 38
+            @lmx: big_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Big\n    A 4294967296\n"))
+            if: big_unit = 0
+                return: 39
+            @@: big_cell L1Headers\cells\nth(arena big_unit 0U)
+            if: big_cell = 0
+                return: 40
+            @lmx: big_value \big_cell
+            if: L1EmitDecl\enum_def_text(arena := arena, body := big_value) != 0
+                return: 41
+            @lmx: real_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Real\n    A 1.5\n"))
+            if: real_unit = 0
+                return: 42
+            @@: real_cell L1Headers\cells\nth(arena real_unit 0U)
+            if: real_cell = 0
+                return: 43
+            @lmx: real_value \real_cell
+            if: L1EmitDecl\enum_def_text(arena := arena, body := real_value) != 0
+                return: 44
+            # a floating zero has the bits of integer zero: only the numeric class of its TYPE refuses it
+            @lmx: zero_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Zero\n    A 0.0\n"))
+            if: zero_unit = 0
+                return: 48
+            @@: zero_cell L1Headers\cells\nth(arena zero_unit 0U)
+            if: zero_cell = 0
+                return: 49
+            @lmx: zero_value \zero_cell
+            if: L1EmitDecl\enum_def_text(arena := arena, body := zero_value) != 0
+                return: 50
+            @lmx: none_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "enum: Empty\n"))
+            if: none_unit = 0
+                return: 45
+            @@: none_cell L1Headers\cells\nth(arena none_unit 0U)
+            if: none_cell = 0
+                return: 46
+            @lmx: none_value \none_cell
+            if: L1EmitDecl\enum_def_text(arena := arena, body := none_value) != 0
+                return: 47
             return: 0
     ---
     # 0 when the text is the expected text, byte for byte (the C texts are NUL-terminated)

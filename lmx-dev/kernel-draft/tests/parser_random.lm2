@@ -598,7 +598,7 @@ ParserRandomCheck:
                     if: st_root[top] = 1U
                         text_str\add("\n")
                     if: current_family = 8U && st_root[top] = 1U
-                        family8_text\add(pick\value(10U))
+                        family8_text\add(pick\value(19U))
                     if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
                         # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
                         repeat_byte\run(81U, 45U)
@@ -2269,6 +2269,36 @@ ParserRandomCheck:
                     text_str\add("x: a {)} b")
                 if: which = 9U
                     text_str\add("{(}")
+                # 1.2, 1.4, 1.4.3, 2.5, 2.6.4, 2.7: each of these sources is refused; the rule is named at each error
+                # 1.2: the closing backtick is required
+                if: which = 10U
+                    text_str\add("`abc")
+                # 1.2: the character with code 0 is not allowed in a name
+                if: which = 11U
+                    text_str\add("a")
+                    text_byte\add((cast: (char) 0))
+                    text_str\add("b")
+                # 1.4.1: a closing ordinary quote must be followed by a field boundary
+                if: which = 12U
+                    text_str\add("\"a\"b")
+                # 1.4.3: a closing fence is required
+                if: which = 13U
+                    text_str\add("===\nabc")
+                # 2.7: a # followed by anything else than whitespace or the line end is an error
+                if: which = 14U
+                    text_str\add("#abc")
+                # 2.7: fences do not nest; a closing fence is required
+                if: which = 15U
+                    text_str\add("***\nabc")
+                # 2.6.4: an unmatched bracket pair at a block boundary is an error
+                if: which = 16U
+                    text_str\add("(a b\n\nz")
+                # 2.5: only a line beginning with the matching closer may return to the opener's level
+                if: which = 17U
+                    text_str\add("x: (a\nb)")
+                # 2.5 and 2.6.4: a blank line inside a bounded form reports a missing internal closer
+                if: which = 18U
+                    text_str\add("(a\n\nb)")
         ---
         # the grammar family (1 to 6) of a construct written into the current source, for the report of its mismatch
         family_mark:

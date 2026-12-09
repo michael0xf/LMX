@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser rule 8.
+Totals over 288 rule rows: covered 204, partial 34, not covered 42, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -31,8 +31,8 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 1.2.7 | 1.2 | Example: x, `x`, `x y` are three different Frame heads. | 4 | exact heads | covered |
 | 1.2.8 | 1.2 | Case, Unicode, spaces and line breaks remain as written. | base, 4 | words, exact content | partial (no line break inside an exact name) |
 | 1.2.9 | 1.2 | A backslash inside the name is an ordinary character. | 4 | content | covered |
-| 1.2.10 | 1.2 | The closing backtick is required. | 4 | - | not covered (no refusal of a missing closing backtick) |
-| 1.2.11 | 1.2 | The character with code 0 is not allowed in a name. | - | - | not covered (code 0 is never drawn; no refusal case) |
+| 1.2.10 | 1.2 | The closing backtick is required. | 8 | 8 (which 10: the closing backtick is missing) | covered (refusal) |
+| 1.2.11 | 1.2 | The character with code 0 is not allowed in a name. | 8 | 8 (which 11: code 0 inside a name) | covered (refusal) |
 | 1.2.12 | 1.2 | The structural grammar has no reserved names: node is parsed in the same way as field. | base | - | not covered (no reserved-looking names are generated on purpose) |
 | 1.2.13 | 1.2 | The parser takes as a bare name whatever the data grammar does not use for its own structure. | base | 0-3 | covered |
 | 1.2.14 | 1.2 | The forbidden set: space, tab, line breaks, , ; ( ) [ ] { } #, backtick, both quotes, and the signs = : . \ ? + - * / % ! < > \& \| ^ ~. | base | 0-3 (forbidden set) | covered (the dot is handled by 7.3) |
@@ -67,7 +67,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 1.4.1.6 | 1.4.1 | A character constant has a numeric value; multicharacter and wide constants follow the selected C profile. | 4 | kind 4: char_constant | partial (single ASCII letters only; multicharacter and wide constants are not generated) |
 | 1.4.1.7 | 1.4.1 | A backslash immediately followed by a physical line ending splices that ending out of the value. | 4 | - | not covered (the dump is line-based: a physical line break inside an atom needs a dump rule first) |
 | 1.4.1.8 | 1.4.1 | An unescaped physical newline before the closing quote is an error. | 8 | which 4 | covered (refusal) |
-| 1.4.1.9 | 1.4.1 | A closing ordinary quote must be followed by a field boundary. | 4 | - | partial (the refusal when a non-boundary follows is not generated) |
+| 1.4.1.9 | 1.4.1 | A closing ordinary quote must be followed by a field boundary. | 8 | 8 (which 12: a closing quote followed by a non-boundary) | covered (refusal) |
 | 1.4.1.10 | 1.4.1 | Adjacent ordinary string literals are separated by a space and remain distinct fields. | 4 | separators | covered |
 | 1.4.1.11 | 1.4.1 | Combining string values is an operation on already parsed data. | - | - | not a parser rule |
 | 1.4.1.12 | 1.4.1 | Example: str := "должен" "стоять" "пробел", with the operator :=. | 4 | - | not covered (the := operator) |
@@ -92,7 +92,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 1.4.3.6 | 1.4.3 | The text may contain any characters, including the character with code 0. | 14 | printable ASCII only | partial (no control characters, code 0 or non-ASCII) |
 | 1.4.3.7 | 1.4.3 | A word of M delimiter characters, where M > N, loses one character, leaving M - 1. | 14 | M = N+1, N+2 | covered |
 | 1.4.3.8 | 1.4.3 | Example with N = 3: lines ===, ====, =====, === give the value lines === and ====. | 14 | M = N+1, N+2 | covered |
-| 1.4.3.9 | 1.4.3 | A closing fence is required; fences do not nest. | 14 | - | not covered (no unclosed block text refusal) |
+| 1.4.3.9 | 1.4.3 | A closing fence is required; fences do not nest. | 8 | 8 (which 13: an unclosed block text) | covered (refusal) |
 | 1.4.3.10 | 1.4.3 | The fences stand at column zero and give a block text no level of its own: one level below the innermost open head, after a short Frame as an anonymous Structure, or a root field. | 14 | 10, 11, root (family 3) | covered |
 | 1.4.3.11 | 1.4.3 | Example: x: / === / text / === / y: text is the body of x, y is a root field. | 14 | block body of a head | covered |
 
@@ -156,7 +156,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 2.4.10 | 2.4 | Table: K to K+1 opens a Structure field under the current parent. | 1 | - | covered |
 | 2.4.11 | 2.4 | Table: K to K continues with a sibling. | 1 | - | covered |
 | 2.4.12 | 2.4 | Table: K to K-1 completes the current vertical Structure. | 1 | - | covered |
-| 2.4.13 | 2.4 | Table: an increase by more than one level is an invalid jump. | 8 | which 5 covers markers only | not covered (no indentation jump) |
+| 2.4.13 | 2.4 | Table: an increase by more than one level is an invalid jump. | 8 | 8 (which 5: a marker two levels below, the dotted jump) | covered (refusal) |
 | 2.4.14 | 2.4 | Table: a decrease through several levels completes the intervening blocks. | 1 | - | covered |
 | 2.4.15 | 2.4 | Table: a blank physical line completes all open forms to the root. | 9 | template 4 | covered |
 | 2.4.16 | 2.4 | A deeper line after a scalar opens an anonymous Structure field. | 1 | kind 13 | covered |
@@ -166,8 +166,8 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 2.4.20 | 2.4 | Examples: r: / . twice: / . . 3 / --- with the same ownership as r: twice: 3. | 1 | dotted markers | covered |
 | 2.4.21 | 2.4 | Example: r: twice: with a marker at level 1 completes the empty twice Frame. | 1 | fence inside a frame | covered |
 | 2.5.1 | 2.5 | Round, square and Mix regions use the same source-level rules. | 6, 8, 9 | round, square; Mix in template 3 | partial (Mix only in one template) |
-| 2.5.2 | 2.5 | Inside a bounded form, a continued physical line must be deeper than the line that opened it. | 6 | - | not covered |
-| 2.5.3 | 2.5 | Only a line beginning with the matching closer may return to the opener's level. | 6 | - | not covered |
+| 2.5.2 | 2.5 | Inside a bounded form, a continued physical line must be deeper than the line that opened it. | 8 | 8 (which 17: a continued line not deeper than its opener) | covered (refusal) |
+| 2.5.3 | 2.5 | Only a line beginning with the matching closer may return to the opener's level. | 8 | 8 (which 17: only the closer returns to the opener's level) | covered (refusal) |
 | 2.5.4 | 2.5 | A matching ) or ] closes its own region and any short forms open within it. | 6, 8, 10 | - | covered |
 | 2.5.5 | 2.5 | A different closing device cannot supply a missing bracket. | 8 | which 7 | covered (refusal) |
 | 2.5.6 | 2.5 | Example D: ( with vertical lines a, b, c nested, d and ) has four fields. | 6 | - | not covered (vertical lines inside parentheses) |
@@ -177,7 +177,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 2.5.10 | 2.5 | A closing bracket without an opener is an error. | 8 | which 6 | covered (refusal) |
 | 2.5.11 | 2.5 | A bracket inside Mix cannot close an outer pair: x: a {)} b is invalid. | 8 | 8 (which 8: a bracket inside Mix closes no outer pair) | covered |
 | 2.5.12 | 2.5 | Protected literal and raw-comment contents do not supply structural brackets. | 3, 4, 9 | quotes with brackets; template 2 | covered |
-| 2.5.13 | 2.5 | The blank-line rule applies inside a bounded form and reports a missing internal closer. | 9 | - | not covered |
+| 2.5.13 | 2.5 | The blank-line rule applies inside a bounded form and reports a missing internal closer. | 8 | 8 (which 18: a blank line inside a bounded form) | covered (refusal) |
 | 2.5.14 | 2.5 | A square region can stand alone, precede a head or follow another item. | 8, 9 | alone; after a word | partial (a square as a head before a colon is not generated) |
 | 2.5.15 | 2.5 | arr[index] is the Structure named arr[; a square glued to a word belongs to that word. | 9 | kind 9 | covered |
 | 2.5.16 | 2.5 | arr [index] is the atom arr followed by a free [ Structure. | 8 | kind 8 after a word | covered |
@@ -234,7 +234,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 2.6.4.10 | 2.6.4 | A line containing #, level dots or other text is not blank. | 2, 1 | comment-only lines, markers | partial (not tested as a dedicated case) |
 | 2.6.4.11 | 2.6.4 | Inside an exact identifier, raw text or a raw comment, blank lines remain contents. | 9, 14 | raw comment; block text with empty lines | partial (no blank line inside an exact identifier) |
 | 2.6.4.12 | 2.6.4 | The string literal "" is contents: one field with empty text. | 4 | count 0 | covered |
-| 2.6.4.13 | 2.6.4 | An unmatched bracket pair at a block boundary is an error. | 8 | end-of-input variant | partial (the blank-line variant is not generated) |
+| 2.6.4.13 | 2.6.4 | An unmatched bracket pair at a block boundary is an error. | 8 | 8 (which 16: an unmatched pair at a blank-line boundary) | covered (refusal) |
 | 2.6.4.14 | 2.6.4 | Inside Mix, a blank line closes blocks to the local Mix root; the outer wrapper still needs its }. | 9 | - | not covered |
 | 2.6.4.15 | 2.6.4 | Pending markup is attached to the current document before the reset. | 9 | - | not covered |
 | 2.7.1 | 2.7 | # followed by a space, a tab or the line end starts a comment through the physical line end. | 2 | # then space | partial (tab and line end after # are not generated) |
@@ -245,7 +245,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 2.7.6 | 2.7 | The # precedes a Frame head (#Draft:, #block: a b) or the opening bracket of an anonymous Structure (#(a b)). | 2 | 6 hashed, 7, 10, 11 | covered |
 | 2.7.7 | 2.7 | The # becomes part of the name: #Draft, or # for an anonymous structure. | 2 | dump head | covered |
 | 2.7.8 | 2.7 | A comment # is followed by whitespace or the line end, so # Draft: is a comment. | 2 | comment words only | partial (no colon inside a comment) |
-| 2.7.9 | 2.7 | A # followed by anything else, such as #abc or #), is an error. | 8 | - | not covered |
+| 2.7.9 | 2.7 | A # followed by anything else, such as #abc or #), is an error. | 8 | 8 (which 14: #abc) | covered (refusal) |
 | 2.7.10 | 2.7 | The disabled fragment must remain grammatically valid. | 2 | - | covered |
 | 2.7.11 | 2.7 | Example: #Draft: with its two nested lines, then Published at the same level. | 2 | - | covered |
 | 2.7.12 | 2.7 | A pure column-zero line of N asterisks, where 3 <= N <= 80, opens a raw file comment; an equally long pure line closes it. | 9 | template 2, N = 3..80 | covered |
@@ -253,7 +253,7 @@ Totals over 288 rule rows: covered 193, partial 36, not covered 51, not a parser
 | 2.7.14 | 2.7 | Inside, any characters are allowed, including the character with code 0; brackets and indentation remain text. | 9 | - | partial (code 0 is not drawn) |
 | 2.7.15 | 2.7 | A word of M asterisks, where M > N, loses one character; the word stays content. | 9 | N+1..N+3 | covered (structure only: the content is not in the dump) |
 | 2.7.16 | 2.7 | Shorter runs are kept in full. | 9 | N-1 line | covered (structure only) |
-| 2.7.17 | 2.7 | Fences do not nest; a closing fence is required. | 9 | - | not covered (no unclosed raw comment refusal) |
+| 2.7.17 | 2.7 | Fences do not nest; a closing fence is required. | 8 | 8 (which 15: an unclosed raw comment) | covered (refusal) |
 | 2.7.18 | 2.7 | Within a Mix document, the closing } ends a line comment: {# )} is valid. | 9 | template 3 | covered |
 | 2.8.1.1 | 2.8.1 | Mix adds marks alongside ordinary fields. | 9 | template 3 | covered |
 | 2.8.1.2 | 2.8.1 | Levels inside braces begin at zero regardless of the opening brace's position. | 9 | - | not covered |

@@ -90,7 +90,7 @@ return: 0
 | Ownership/retention | Общий physical map, циклы/sharing, preflight/reparent, explicit external preparation | Source qualifier, full merge/implements proof tables, by-value arrays и wire restoration. |
 | Collection | Typed worklists, strong roots/inbox snapshot, weak fixed point, stable chunk sweep; одна рабочая арена на арену, после первого хода без поисков и без выделений, кроме роста данных | Более точное отделение ключей в живом чанке и поддержка остальных interior/dense forms. |
 | Executor | R0 через ordinary child construction, host settings/exit письма и общий lifecycle; [цикл хоста](README.md#host-loop) `open`, `run` или `step`/`renew`, `close` | Полный source program consumer; finite exit admission не заменяет implements. |
-| Parser/binding/interpreter/translator | Временная Python-затравка переводит написанные формы | Перенести эти компоненты в само ядро, получить собственную генерацию и самосборку. |
+| Parser/binding/interpreter/translator | В ядре: парсер (перенос прежнего P0), построитель `sys\fromLmx` с типизацией литералов, строгий подпарсер G и первый шаг связывания P3a; временная Python-затравка переводит черновик | Перенести эти компоненты в само ядро, получить собственную генерацию и самосборку. |
 
 Граница владельца TYPE и имён открыта: её владелец — служебный L3 Thread переводчика или интерпретатора, ответ записан в
 [Б1](../../design/plan-first-item/CONTRACTS-B.md#b1-open). Новое описание другому Thread получает через Message; особых

@@ -80,8 +80,8 @@ Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; t
 | D3 atom word rule | done | `8df0bec94`: a word is a byte outside the forbidden set (the author, 8 Dec) |
 | E1 a number is never a head | kept | the author, 8 Dec (comment at scan.lm2:338; grammar 1.3, `#numbers`) |
 | E2 spelling: decimal, octal, hex, floating | kept | grammar 1.3 (`#numbers`): ANSI C and C99 spelling |
-| E3 C TYPE of a number by suffix and magnitude | open: decided, code pending | Opus, 8 Dec (group 4): the TYPE choice goes to the builder pass of sys\fromLmx; the parser needs no TYPE descriptor; Sonnet writes a design first |
-| E4 `wchar_t` units and surrogate pairs | open: decided, code pending | Opus, 8 Dec (group 4): the units go to the builder pass with E3; Sonnet's design first |
+| E3 C TYPE of a number by suffix and magnitude | done (Astra's re-audit, 9 Dec): the parser keeps the spelling (parser.lm2), the builder pass of sys\fromLmx asks `Literal\arena_literal\typed` (builder.lm2), which reads the suffix and the magnitude (literal.lm2) | Opus, 8 Dec (group 4): the TYPE choice goes to the builder pass of sys\fromLmx; the parser needs no TYPE descriptor; Sonnet writes a design first |
+| E4 `wchar_t` units and surrogate pairs | done (Astra's re-audit, 9 Dec): a wide string is the Array of its `wchar_t` units, made by the same builder pass (`Literal\text_count_units\wide`) | Opus, 8 Dec (group 4): the units go to the builder pass with E3; Sonnet's design first |
 | E5 quote marks and fences | kept | grammar 1.4 (`#c-strings`) |
 | E6 braces inside strings start marks | kept | grammar 2.8 (`#mix`) and 2.8.3 («Marks inside strings») |
 | E7 fault inside a string mark gives no tree and no diagnostic | kept | grammar 2.8.3, checked: «A malformed candidate inside a string is ignored as a mark without invalidating the string» |
@@ -97,7 +97,7 @@ Draft for Opus's review, revision 6, 8 Dec 2026. Basis: `main` at `77046fa0e`; t
 | F10 unmatched closing brackets and bounded forms | kept | grammar 2.5 (`#bounded`) |
 | F11 stream constants `step`, `phase`, `event`, `form` | kept | internal names of the stream, not source forms |
 | F12 compact pieces | kept | Opus, 8 Dec (group 1): the form (grammar 2.5) and the prefix shape |
-| G callers of Builder, Admission and Types for TYPE | done | `79c55da4b` and `ce68e6434`. The parser still calls `Types` for record kinds and `Literal` for literal records (kept as data); E3 and E4 are open |
+| G callers of Builder, Admission and Types for TYPE | done | `79c55da4b` and `ce68e6434`. The parser still calls `Types` for record kinds and `Literal` for literal records (kept as data); E3 and E4 are done in the builder pass |
 | H1 header says the meaning is read later | done | `16b4b60e0`: the header cites `#array-rank-and-values` and says the meaning is read at compilation or interpretation |
 | H2 `%` comments in fields.lm2 | done | `16b4b60e0`: no `%` comment is left |
 | H3 «grammar 5.6» in a comment | done | `16b4b60e0`: anchor `#operation-depth` |

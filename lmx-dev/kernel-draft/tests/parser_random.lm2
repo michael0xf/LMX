@@ -162,6 +162,15 @@ ParserRandomCheck:
                         prefix\add(top)
                         text_str\add("---")
                     if: st_first[top] = 1U || st_root[top] = 0U
+                        # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
+                        if: st_first[top] = 1U && pick\value(5U) = 0U
+                            text_str\add(" # ")
+                            word\run(0U)
+                        if: st_first[top] = 1U && dotted = 0U && pick\value(6U) = 0U
+                            text_str\add("\n")
+                            prefix\add(top)
+                            text_str\add("# ")
+                            word\run(0U)
                         if: pick\value(4U) = 0U
                             text_str\add("  ")
                         text_str\add("\n")
@@ -223,15 +232,25 @@ ParserRandomCheck:
                     dump_str\add("\"\n")
                     return
                 if: kind = 6U
+                    # 2.7: a # right before the opening bracket of an anonymous Structure disables it; it is named #
+                    size_t: hashed pick\value(5U)
+                    if: hashed = 0U
+                        text_str\add("#")
                     text_str\add("(")
                     fields := pick\value(4U)
                     dump_indent\add(depth)
-                    dump_str\add("structure fields=")
+                    if: hashed = 0U
+                        dump_str\add("frame head=\"#\" body=structure fields=")
+                    if: hashed != 0U
+                        dump_str\add("structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
                     push\add(1U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 7U
+                    # 2.7: a # right before the head of a Frame disables the Frame, its head is written #name
+                    if: pick\value(5U) = 0U
+                        text_str\add("#")
                     word\run(1U)
                     width := text_used - start
                     text_str\add("(")
@@ -267,6 +286,9 @@ ParserRandomCheck:
                     push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 10U
+                    # 2.7: a # right before the head of a Frame disables the Frame, its head is written #name
+                    if: pick\value(5U) = 0U
+                        text_str\add("#")
                     word\run(1U)
                     width := text_used - start
                     text_str\add(": ")
@@ -279,6 +301,9 @@ ParserRandomCheck:
                     dump_str\add("\n")
                     push\add(0U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
+                # 2.7: a # right before the head of a Frame disables the Frame, its head is written #name
+                if: pick\value(5U) = 0U
+                    text_str\add("#")
                 word\run(1U)
                 width := text_used - start
                 text_str\add(":")

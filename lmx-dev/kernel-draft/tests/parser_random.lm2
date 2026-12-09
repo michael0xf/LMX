@@ -31,10 +31,10 @@ ParserRandomCheck:
         while: zero_at < 8U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
-        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
         @size_t: code_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
         size_t: zero_hit 0U
-        while: zero_hit < 64U
+        while: zero_hit < 128U
             family_hits[zero_hit] := 0U
             zero_hit := zero_hit + 1U
         size_t: zero_code 0U
@@ -110,6 +110,11 @@ ParserRandomCheck:
         size_t: marker_first_at 0U
         size_t: anon_first 0U
         size_t: anon_first_at 0U
+        size_t: closed_by 0U
+        size_t: path_left 0U
+        size_t: path_at 0U
+        size_t: path_glue 0U
+        size_t: path_forced 0U
         size_t: dotted 0U
         @char: rec 0
         size_t: rec_used 0U
@@ -161,12 +166,15 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
-            current_family := 1U + case_index % 6U
+            current_family := 1U + case_index % 7U
             wrapped := 0U
             block_body := 0U
             wrap_blocks := 0U
             marker_first := 0U
             anon_first := 0U
+            path_left := 0U
+            path_forced := 0U
+            closed_by := 0U
             size_t: fam_clear 0U
             while: fam_clear < 8U
                 family_used[fam_clear] := 0U
@@ -198,6 +206,7 @@ ParserRandomCheck:
                         text_str\add("\n")
                     if: st_mode[top] = 1U
                         popped := 1U
+                    closed_by := st_closer[top]
                     st_top := top
                     continue
                 # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
@@ -253,6 +262,16 @@ ParserRandomCheck:
                 if: marker_first = 1U && top = marker_first_at
                     kind := 12U
                     marker_first := 0U
+                # 6.1: a path in an inline body: the backslash, a sign and an atom of its own, then the name after it
+                path_forced := 0U
+                if: path_left = 1U && top = path_at
+                    kind := 0U
+                    path_left := 0U
+                    path_forced := 1U
+                if: path_left = 2U && top = path_at
+                    kind := 15U
+                    path_left := 1U
+                    path_forced := 1U
                 # one family per source: a construct of family f is written only in a source of family f, else its base form
                 if: kind = 5U && current_family != 5U
                     kind := 0U
@@ -314,13 +333,20 @@ ParserRandomCheck:
                         text_str\add("\n")
                         if: kind != 14U
                             prefix\add(top)
-                if: st_mode[top] = 0U && st_first[top] = 1U
+                # 2.5: a square after a closing bracket is a free [ with or without a space; 6.1: a glued path has no separator
+                size_t: glued 0U
+                if: closed_by != 0U && kind = 8U && current_family = 7U
+                    glued := 1U
+                if: path_forced = 1U && path_glue = 0U
+                    glued := 1U
+                if: st_mode[top] = 0U && st_first[top] = 1U && glued = 0U
                     separator\run()
                 popped := 0U
                 st_first[top] := 1U
                 st_left[top] := st_left[top] - 1U
                 after_block := 0U
                 field\run(kind, depth, top)
+                closed_by := 0U
                 if: anon_first = 1U && top = anon_first_at
                     anon_first := 0U
                 if: kind != 10U && kind != 14U
@@ -335,6 +361,12 @@ ParserRandomCheck:
             size_t: depth
             size_t: top
             run:
+                # 6.1: a backslash is a sign, an atom of its own
+                if: kind = 15U
+                    text_str\add("\\")
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"\\\"\n")
+                    return
                 # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
                 if: kind = 12U
                     family_mark\add(1U)
@@ -377,11 +409,25 @@ ParserRandomCheck:
                     size_t: how_atom pick\value(4U)
                     if: how_atom = 0U && current_family != 4U
                         how_atom := 1U
+                    # 1.2: @ is an ordinary word character, so a run of @ before a word is part of the one word (family 7)
+                    if: how_atom != 0U && current_family = 7U && pick\value(3U) = 0U
+                        size_t: ats 1U + pick\value(3U)
+                        size_t: at_sign 0U
+                        while: at_sign < ats
+                            text_str\add("@")
+                            at_sign := at_sign + 1U
+                        family_mark\add(7U)
                     if: how_atom = 0U
                         exact\run()
                     if: how_atom != 0U
                         word\run(0U)
                     width := text_used - start
+                    # 6.1: the backslash and the name after this atom are the next two fields of an inline body, glued or spaced
+                    if: current_family = 7U && path_left = 0U && st_mode[top] = 0U && st_left[top] >= 2U && pick\value(3U) = 0U
+                        family_mark\add(7U)
+                        path_left := 2U
+                        path_at := top
+                        path_glue := pick\value(2U)
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
                     dump_slice\add(start, width)
@@ -422,9 +468,16 @@ ParserRandomCheck:
                     size_t: hashed pick\value(5U)
                     if: hashed = 0U && current_family != 2U
                         hashed := 1U
+                    size_t: depth_head 0U
+                    if: current_family = 7U && st_mode[top] = 0U && pick\value(3U) = 0U
+                        depth_head := 1U
+                        hashed := 1U
+                        family_mark\add(7U)
                     if: hashed = 0U
                         family_mark\add(2U)
                         text_str\add("#")
+                    if: depth_head = 1U
+                        text_str\add(".")
                     text_str\add("(")
                     fields := pick\value(4U)
                     size_t: skipped 0U
@@ -437,7 +490,9 @@ ParserRandomCheck:
                     dump_indent\add(depth)
                     if: hashed = 0U
                         dump_str\add("frame head=\"#\" body=structure fields=")
-                    if: hashed != 0U
+                    if: depth_head = 1U
+                        dump_str\add("frame head=\".\" body=structure fields=")
+                    if: hashed != 0U && depth_head = 0U
                         dump_str\add("structure fields=")
                     dump_num\add(fields)
                     dump_str\add("\n")
@@ -466,7 +521,14 @@ ParserRandomCheck:
                     push\add(2U, 0U, fields, depth + 1U, 0U, 0U, st_level[top])
                     return
                 if: kind = 9U
-                    word\run(1U)
+                    size_t: at_head 0U
+                    if: current_family = 7U && pick\value(2U) = 0U
+                        at_head := 1U
+                        family_mark\add(7U)
+                    if: at_head = 1U
+                        text_str\add("@")
+                    if: at_head = 0U
+                        word\run(1U)
                     width := text_used - start
                     text_str\add("[")
                     fields := pick\value(4U)
@@ -1212,7 +1274,7 @@ ParserRandomCheck:
             run:
                 # one family per source: a construct of another family in it is a generator fault
                 size_t: other 1U
-                while: other < 7U
+                while: other < 8U
                     if: other != current_family && family_used[other] != 0U
                         report\run(7U, "a construct of another family is in the source", "", 0)
                         return
@@ -1327,7 +1389,7 @@ ParserRandomCheck:
                 failures := failures + 1U
                 kinds[kind] := kinds[kind] + 1U
                 # one family per source: at most three examples for each kind and family
-                size_t: pair kind * 8U + current_family
+                size_t: pair kind * 16U + current_family
                 family_hits[pair] := family_hits[pair] + 1U
                 if: kind = 0U && refusal != 0
                     size_t: code_seen (cast: (size_t) refusal\code)
@@ -1395,8 +1457,8 @@ ParserRandomCheck:
                 size_t: kind 0U
                 while: kind < 8U
                     size_t: fam 1U
-                    while: fam < 7U
-                        size_t: count_hit family_hits[kind * 8U + fam]
+                    while: fam < 8U
+                        size_t: count_hit family_hits[kind * 16U + fam]
                         if: count_hit != 0U
                             @char: kind_text digits\make(kind)
                             @char: fam_text digits\make(fam)

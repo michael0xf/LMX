@@ -180,7 +180,8 @@ GrammarCheck:
                             Names\arena_slot_record\bind(arena @held[i] name)
                         i := i + 1U
                     text := Printer\arena_structure\text(arena item)
-                    if: Printer\arena_name_word\equals(arena role (cast: (@char) text\storage)) != 0
+                    # the text of an item is an Array of its length, with no NUL after it
+                    if: length(text) = length(role) && Memory\left_right_count\compare(text\storage role\storage length(role)) = 0
                         text := 0
                     ---
                 ---

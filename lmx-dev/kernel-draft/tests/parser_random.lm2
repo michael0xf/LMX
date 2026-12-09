@@ -820,6 +820,15 @@ ParserRandomCheck:
                     if: pos = 1U
                         text_str\add("int: value 5\nint: value other\n")
                         dump_str\add("structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"5\"\n  frame head=\"int\" body=structure fields=2\n    atom \"value\"\n    atom \"other\"\n")
+                # 2.8.1.2: levels inside braces begin at zero, so a is the Mix root's field whatever the brace's position (2.5: a deeper continued line)
+                # 2.6.4.14 and 2.8.1.18: a blank line inside Mix closes the blocks to the local Mix root and keeps the wrapper; the closer is still needed
+                if: which = 11U
+                    if: pos = 0U
+                        text_str\add("x:\n    y: {\n        a\n        b\n    }\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    frame head=\"y\" body=structure fields=1\n      MIX structure fields=2\n        atom \"a\"\n        atom \"b\"\n")
+                    if: pos = 1U
+                        text_str\add("x: {\na:\n    b\n\nc}\n")
+                        dump_str\add("structure fields=1\n  frame head=\"x\" body=structure fields=1\n    MIX structure fields=2\n      frame head=\"a\" body=structure fields=1\n        atom \"b\"\n      atom \"c\"\n")
         ---
         sign_atom:
             run:
@@ -891,7 +900,7 @@ ParserRandomCheck:
                 segment_forms\run(pick\value(14U))
                 return: text_used
             if: current_family = 13U
-                trailer_forms\run(pick\value(11U))
+                trailer_forms\run(pick\value(12U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))
@@ -919,7 +928,7 @@ ParserRandomCheck:
                     if: st_root[top] = 1U
                         text_str\add("\n")
                     if: current_family = 8U && st_root[top] = 1U
-                        family8_text\add(pick\value(20U))
+                        family8_text\add(pick\value(21U))
                     if: current_family = 10U && st_root[top] = 1U && pick\value(2U) = 0U
                         # 2.6.1: a run of 81 dashes is not a fence (3 to 80), so a source that ends with one is refused
                         repeat_byte\run(81U, 45U)
@@ -2645,6 +2654,9 @@ ParserRandomCheck:
                 if: which = 17U
                     text_str\add("x: (a\nb)")
                 # 2.5 and 2.6.4: a blank line inside a bounded form reports a missing internal closer
+                # 2.6.4.14: the outer wrapper of a Mix still needs its closing brace; at the end of input the unclosed Mix is not completed
+                if: which = 20U
+                    text_str\add("x: {\na:\n    b\n\nc\n")
                 # 2.4.19: extra colons do not allow a nesting level to be skipped: a dotted line two levels below a line with colons is an invalid jump
                 if: which = 19U
                     text_str\add("a: b: c\n.. d\n")

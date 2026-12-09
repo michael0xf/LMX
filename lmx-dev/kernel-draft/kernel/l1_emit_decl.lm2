@@ -1,24 +1,103 @@
 # The C declarations of a header unit for phase P2 of stage 3 (the former HDR-EMIT bodies and the declaration spelling they
 # call, L1_spec 17): a struct forward declaration, a type alias, a function-pointer typedef, a struct definition, the
-# declaration of a field or a parameter, a parameter list and an enumeration. The buffer of the text is the DATA of this group, and a DATA
-# frame is kept only within one call tree: so every text is written by one job of this group (struct_def_text and the
-# others), whose parts are methods of this group, and nothing is written through the buffer of another group. A type word
-# is written as it is spelt; a pointer is its leading @ signs written as stars. A field's initializer is not written.
-# An enumeration is written from its items (enum_def, below) and a prototype line by line (prototypes, below). A header
-# field that is a language Array is refused (L1_spec section 20).
+# declaration of a field or a parameter, a parameter list, an enumeration and a prototype line. The buffer of the text is the
+# DATA of this group, and a DATA frame is kept only within one call tree: so every text is written by one job of this group
+# (struct_def_text and the others), whose parts are methods of this group, and nothing is written through the buffer of
+# another group. A type word is written as it is spelt; a pointer is its leading @ signs written as stars. A field's
+# initializer is not written.
+# A part that cannot be written prints nothing. It records its refusal in the caller's records when the caller passes them
+# (refused_rule, the rule as a text; refused_node, the graph name of the node refused), and returns 1 up to its job, which
+# returns 0. The innermost part names the rule and the node; an outer part adds a node only while none is recorded. A language
+# Array has no C header form (L1_spec section 20).
 L1EmitDecl:
     @KernelArena: arena
     @lmx: body
     @char: out 0
     size_t: used 0U
     size_t: room 0U
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
     return: @char
+    # the texts of the rules a refusal names: a form that has no C header form, or a part that is missing
+    rule:
+        return: @char
+        array:
+            return: "a language Array ([]: or []T, [N]T) has no C header form (L1_spec section 20)"
+        ---
+        spelling:
+            return: "a type has no C header spelling"
+        ---
+        name:
+            return: "a declaration, struct, enumeration or function has no name"
+        ---
+        declaration:
+            return: "a declaration is neither a typed record nor a Structure of a type and a name"
+        ---
+        reserved:
+            return: "an identifier is a reserved word of C99"
+        ---
+        alias:
+            return: "a type alias has no name, or a part that is no type word"
+        ---
+        fnptr:
+            return: "a function pointer has no name, no parameter list or no return type"
+        ---
+        prototype:
+            return: "a prototype line has no name, no fields, or a return that is no declaration"
+        ---
+        items:
+            return: "an enumeration has no item, or an item has no value"
+        ---
+        enum_value:
+            return: "an enumerator value is not a decimal, hex or octal literal of an integer type within int (C99 6.7.2.2)"
+        ---
+        memory:
+            return: "out of memory for a header text"
+        ---
+    ---
+    # a refusal: the rule and the graph name of the node it refuses, written into the caller's records while they are empty,
+    # so the innermost part names them; the result is 1, the failure of the part
+    refusal:
+        @char: message
+        @lmx: named
+        return: int
+        refuse:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            return: 1
+    ---
+    # the name a refusal names for a cell: the name given, else the word of the cell when it is a word, else the name of the
+    # first child of its Structure (the head of a language Array is no word); 0 when there is none
+    owner:
+        @KernelArena: arena
+        @@: cell
+        @lmx: name
+        return: @lmx
+        of:
+            if: name != 0
+                return: name
+            if: cell = 0
+                return: 0
+            @lmx: head L1Graph\cell_name\lookup(arena cell)
+            if: head != 0 && Records\value\type_of((cast: (@byte) head)) = Types\arena_to_ref_lmx\characters(arena)
+                return: head
+            @lmx: value \cell
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 0
+            size_t: first L1Graph\first_active\index(arena value 0U)
+            if: first >= L1Graph\slots\count(value)
+                return: 0
+            return: L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
+    ---
     # the empty buffer of one job: 0 when it cannot be made
     begin:
         used := 0U
         room := 256U
         out := (cast: (@char) Memory\count_size\allocate(room 1U))
         if: out = 0
+            refusal\refuse(rule\memory(), 0)
             return: 0
         out[0] := 0
         return: out
@@ -33,7 +112,7 @@ L1EmitDecl:
             size_t: wider (used + extra + 1U) * 2U
             @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
             if: grown = 0
-                return: 1
+                return: refusal\refuse(rule\memory(), 0)
             Memory\destination_source_count\copy(grown out used)
             Memory\address\free(out)
             out := grown
@@ -80,7 +159,7 @@ L1EmitDecl:
         return: int
         write:
             if: L1Text\words\reserved\name(name size) != 0
-                return: 1
+                return: refusal\refuse(rule\reserved(), 0)
             size_t: start 0U
             size_t: n size
             if: n >= 2U && name[0] = '`' && name[n - 1U] = '`'
@@ -96,12 +175,12 @@ L1EmitDecl:
         return: int
         write:
             if: text = 0 || count = 0U
-                return: 1
+                return: refusal\refuse(rule\spelling(), 0)
             @lmx: system Types\arena_bytes_description\get(arena text count)
             if: system != 0
                 @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena system)
                 if: spelled = 0
-                    return: 1
+                    return: refusal\refuse(rule\spelling(), 0)
                 return: bytes\add((cast: (@char) spelled\storage) length(spelled))
             return: bytes\add(text count)
     ---
@@ -138,23 +217,15 @@ L1EmitDecl:
                 return: 2
             return: 0
     ---
-    # a language Array has no C header form (L1_spec section 20): its message is printed where it is refused
-    array_refusal:
-        return: int
-        print:
-            Platform\text\line("header: a language Array ([]: or []T) has no C header form (L1_spec section 20)")
-            return: 1
-    ---
     # one declaration of a Structure, a field, a parameter or a return type, spelt as its type word, the stars of its pointer
     # depth and its name. The wrappers are peeled first. immutable protects the target: const before the type word. const
     # protects the pointer cell: const after the stars, or before the type word when there are no stars. name is given for a
     # return type, which has no name of its own; otherwise a declaration of a system TYPE is named by its cell, and one of any
-    # other TYPE by the first child of its Structure. A head that begins with [ is a language Array (L1_spec section 20): refused.
+    # other TYPE by the first child of its Structure.
     declaration:
         @KernelArena: arena
         @@: cell
-        @char: name 0
-        size_t: name_size 0U
+        @lmx: name 0
         return: int
         write:
             int: fixed 0
@@ -169,15 +240,15 @@ L1EmitDecl:
                 @lmx: holder \current
                 size_t: at L1Graph\first_active\index(arena holder 0U)
                 if: at >= L1Graph\slots\count(holder)
-                    return: 1
+                    return: refusal\refuse(rule\declaration(), owner\of(arena current name))
                 current := L1Graph\slot_at\address(holder at)
                 wrapper := modifier\kind(arena current)
             @lmx: head L1Graph\cell_name\lookup(arena current)
             if: head = 0
-                return: 1
-            # a head that is no word is a language Array ([]: or []T, L1_spec section 20): a header has no form for it
+                return: refusal\refuse(rule\name(), owner\of(arena current name))
+            # a head that is no word is a language Array ([]: or []T, [N]T; L1_spec section 20): a header has no form for it
             if: Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\characters(arena)
-                return: array_refusal\print()
+                return: refusal\refuse(rule\array(), owner\of(arena current name))
             @char: base 0
             size_t: base_size 0U
             size_t: steps 0U
@@ -187,7 +258,7 @@ L1EmitDecl:
             # a field or a parameter is spelt by its record; a return type (name given) by the word it is written with, as its
             # record names no word of its own
             int: by_record 0
-            if: declared != 0 && name_size = 0U
+            if: declared != 0 && name = 0
                 by_record := 1
             if: by_record != 0
                 @lmx: written absence\strip(arena declared)
@@ -198,14 +269,13 @@ L1EmitDecl:
                     base := "void"
                     base_size := 4U
                 if: target_type != 0
-                    # a language Array is the characters family over its element TYPE with the axes of its extents (arena_element_axes):
-                    # it has no C header form (L1_spec section 20)
+                    # a language Array is the characters family over its element TYPE with the axes of its extents (arena_element_axes)
                     @KernelTypeFields: target_fields (cast: (@KernelTypeFields) target_type\storage)
                     if: target_fields\family = Types\arena_to_ref_lmx\characters(arena) && target_fields\target != 0
-                        return: array_refusal\print()
+                        return: refusal\refuse(rule\array(), owner\of(arena current name))
                     @lmx: spelled Types\arena_type_to_ref_lmx\system_name(arena target_type)
                     if: spelled = 0
-                        return: 1
+                        return: refusal\refuse(rule\spelling(), owner\of(arena current name))
                     base := (cast: (@char) spelled\storage)
                     base_size := length(spelled)
                 printed := (cast: (@char) head\storage)
@@ -214,37 +284,39 @@ L1EmitDecl:
                 steps := L1Graph\pointer_depth\leading(arena head)
                 base := (cast: (@char) head\storage) + steps
                 base_size := length(head) - steps
-                if: name_size = 0U
+                if: name = 0
                     @lmx: value \current
                     if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
-                        return: 1
+                        return: refusal\refuse(rule\declaration(), owner\of(arena current name))
                     size_t: first L1Graph\first_active\index(arena value 0U)
                     if: first >= L1Graph\slots\count(value)
-                        return: 1
+                        return: refusal\refuse(rule\declaration(), owner\of(arena current name))
                     @lmx: inner L1Graph\cell_name\lookup(arena L1Graph\slot_at\address(value first))
                     if: inner = 0
-                        return: 1
+                        return: refusal\refuse(rule\name(), owner\of(arena current name))
                     printed := (cast: (@char) inner\storage)
                     printed_size := length(inner)
-            if: name_size != 0U
-                printed := name
-                printed_size := name_size
+            if: name != 0
+                printed := (cast: (@char) name\storage)
+                printed_size := length(name)
             if: printed = 0 || base = 0
-                return: 1
+                return: refusal\refuse(rule\declaration(), owner\of(arena current name))
             if: protected_target != 0 || (fixed != 0 && steps = 0U)
                 if: text_put\add("const ") != 0
-                    return: 1
+                    return: refusal\refuse(0, owner\of(arena current name))
             if: word\write(arena base base_size) != 0 || char_put\add(' ') != 0
-                return: 1
+                return: refusal\refuse(0, owner\of(arena current name))
             size_t: k 0U
             while: k < steps
                 if: char_put\add('*') != 0
-                    return: 1
+                    return: refusal\refuse(0, owner\of(arena current name))
                 k := k + 1U
             if: steps > 0U
                 if: char_put\add(' ') != 0 || (fixed != 0 && text_put\add("const ") != 0)
-                    return: 1
-            return: ident_put\write(printed printed_size)
+                    return: refusal\refuse(0, owner\of(arena current name))
+            if: ident_put\write(printed printed_size) != 0
+                return: refusal\refuse(0, owner\of(arena current name))
+            return: 0
     ---
     # the declarations of a parameter list, comma separated; an empty list is written as void
     params:
@@ -293,12 +365,12 @@ L1EmitDecl:
         return: int
         write:
             if: name = 0
-                return: 1
-            if: text_put\add("typedef struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
-                return: 1
-            if: char_put\add(' ') != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
-                return: 1
-            return: text_put\add(";\n")
+                return: refusal\refuse(rule\name(), 0)
+            if: text_put\add("typedef struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || char_put\add(' ') != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+                return: refusal\refuse(0, name)
+            if: text_put\add(";\n") != 0
+                return: refusal\refuse(0, name)
+            return: 0
     ---
     # struct NAME { fields }; with a blank line after it
     struct_def:
@@ -308,12 +380,14 @@ L1EmitDecl:
         write:
             @lmx: name L1Headers\frame\name\of(arena value)
             if: name = 0
-                return: 1
+                return: refusal\refuse(rule\name(), 0)
             if: text_put\add("struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" {\n") != 0
-                return: 1
+                return: refusal\refuse(0, name)
             if: fields\write(arena L1Headers\frame\fields\of(arena value)) != 0
-                return: 1
-            return: text_put\add("};\n\n")
+                return: refusal\refuse(0, name)
+            if: text_put\add("};\n\n") != 0
+                return: refusal\refuse(0, name)
+            return: 0
     ---
     # typedef RET (*NAME)(PARAMS); with the parameters of the second part and the return type of the third
     fnptr_def:
@@ -325,27 +399,29 @@ L1EmitDecl:
             @@: params_cell L1Headers\cells\nth(arena value 1U)
             @@: ret_cell L1Headers\cells\nth(arena value 2U)
             if: name_cell = 0 || params_cell = 0 || ret_cell = 0
-                return: 1
+                return: refusal\refuse(rule\fnptr(), 0)
             @lmx: name L1State\types\word\of(arena name_cell)
             @lmx: ret L1State\types\word\of(arena ret_cell)
             if: name = 0 || ret = 0
-                return: 1
+                return: refusal\refuse(rule\fnptr(), 0)
             size_t: depth L1Graph\pointer_depth\leading(arena ret)
             if: text_put\add("typedef ") != 0 || word\write(arena (cast: (@char) ret\storage) + depth length(ret) - depth) != 0
-                return: 1
+                return: refusal\refuse(0, name)
             size_t: k 0U
             while: k < depth
                 if: char_put\add('*') != 0
-                    return: 1
+                    return: refusal\refuse(0, name)
                 k := k + 1U
             if: depth > 0U && char_put\add(' ') != 0
-                return: 1
+                return: refusal\refuse(0, name)
             if: text_put\add(" (*") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(")(") != 0
-                return: 1
+                return: refusal\refuse(0, name)
             @lmx: params_value \params_cell
             if: params\write(arena params_value) != 0
-                return: 1
-            return: text_put\add(");\n\n")
+                return: refusal\refuse(0, name)
+            if: text_put\add(");\n\n") != 0
+                return: refusal\refuse(0, name)
+            return: 0
     ---
     # typedef TYPE NAME; the type words of the alias spelt one after another, then its name (type: NAME TYPE...)
     type_alias:
@@ -355,23 +431,29 @@ L1EmitDecl:
         write:
             @@: first L1Headers\cells\nth(arena value 0U)
             if: first = 0
-                return: 1
+                return: refusal\refuse(rule\alias(), 0)
             @lmx: alias L1State\types\word\of(arena first)
-            if: alias = 0 || text_put\add("typedef") != 0
-                return: 1
+            if: alias = 0
+                return: refusal\refuse(rule\alias(), 0)
+            if: text_put\add("typedef") != 0
+                return: refusal\refuse(0, alias)
             size_t: at 1U
             @@: part L1Headers\cells\nth(arena value at)
             if: part = 0
-                return: 1
+                return: refusal\refuse(rule\alias(), alias)
             while: part != 0
                 @lmx: token L1State\types\word\of(arena part)
-                if: token = 0 || char_put\add(' ') != 0 || word\write(arena (cast: (@char) token\storage) length(token)) != 0
-                    return: 1
+                if: token = 0
+                    return: refusal\refuse(rule\alias(), alias)
+                if: char_put\add(' ') != 0 || word\write(arena (cast: (@char) token\storage) length(token)) != 0
+                    return: refusal\refuse(0, alias)
                 at := at + 1U
                 part := L1Headers\cells\nth(arena value at)
             if: char_put\add(' ') != 0 || ident_put\write((cast: (@char) alias\storage) length(alias)) != 0
-                return: 1
-            return: text_put\add(";\n")
+                return: refusal\refuse(0, alias)
+            if: text_put\add(";\n") != 0
+                return: refusal\refuse(0, alias)
+            return: 0
     ---
     # a non-negative number in decimal at the end of the buffer, from its highest place down
     decimal_put:
@@ -388,7 +470,7 @@ L1EmitDecl:
             return: 0
     ---
     # the value of an enumerator: a number literal (decimal, hex or octal) of an integer TYPE whose value is representable as
-    # int (C99 6.7.2.2), written in decimal; any other value is refused
+    # int (C99 6.7.2.2), written in decimal; any other value is refused by the enumeration that holds it
     enum_value:
         @KernelArena: arena
         @lmx: value
@@ -428,36 +510,40 @@ L1EmitDecl:
         write:
             @lmx: name L1Headers\frame\name\of(arena value)
             if: name = 0
-                return: 1
+                return: refusal\refuse(rule\name(), 0)
             @lmx: items L1Headers\frame\fields\of(arena value)
             if: items = 0
-                return: 1
+                return: refusal\refuse(rule\items(), name)
             size_t: total L1Graph\slots\count(items)
             size_t: i L1Graph\first_active\index(arena items 0U)
             size_t: written 0U
             if: text_put\add("typedef enum ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" {\n") != 0
-                return: 1
+                return: refusal\refuse(0, name)
             while: i < total
                 @@: cell L1Graph\slot_at\address(items i)
                 @lmx: item L1Graph\cell_name\lookup(arena cell)
                 size_t: next L1Graph\first_active\index(arena items i + 1U)
                 if: item = 0 || next >= total
-                    return: 1
+                    return: refusal\refuse(rule\items(), name)
                 @@: value_cell L1Graph\slot_at\address(items next)
                 @lmx: literal \value_cell
                 if: literal = 0 || L1Graph\cell_name\lookup(arena value_cell) != 0
-                    return: 1
+                    return: refusal\refuse(rule\items(), item)
                 if: written > 0U && text_put\add(",\n") != 0
-                    return: 1
-                if: text_put\add("    ") != 0 || ident_put\write((cast: (@char) item\storage) length(item)) != 0 || text_put\add(" = ") != 0 || enum_value\write(arena literal) != 0
-                    return: 1
+                    return: refusal\refuse(0, name)
+                if: text_put\add("    ") != 0 || ident_put\write((cast: (@char) item\storage) length(item)) != 0 || text_put\add(" = ") != 0
+                    return: refusal\refuse(0, item)
+                if: enum_value\write(arena literal) != 0
+                    return: refusal\refuse(rule\enum_value(), item)
                 written += 1U
                 i := L1Graph\first_active\index(arena items next + 1U)
             if: written = 0U
-                return: 1
+                return: refusal\refuse(rule\items(), name)
             if: text_put\add("\n} ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
-                return: 1
-            return: text_put\add(";\n\n")
+                return: refusal\refuse(0, name)
+            if: text_put\add(";\n\n") != 0
+                return: refusal\refuse(0, name)
+            return: 0
     ---
     # one prototype line: the return type (void when there is no return: declaration), the name of the function, and its
     # parameters in order, void when there are none. The return: declaration is the result; every other declaration of the
@@ -468,11 +554,11 @@ L1EmitDecl:
         return: int
         write:
             if: element = 0
-                return: 1
+                return: refusal\refuse(rule\prototype(), 0)
             @lmx: name L1Graph\cell_name\lookup(arena element)
             @lmx: fields \element
             if: name = 0 || fields = 0 || Records\value\type_of((cast: (@byte) fields)) != Types\arena_to_ref_lmx\structure(arena)
-                return: 1
+                return: refusal\refuse(rule\prototype(), name)
             size_t: total L1Graph\slots\count(fields)
             @@: ret_cell 0
             size_t: i L1Graph\first_active\index(arena fields 0U)
@@ -482,32 +568,34 @@ L1EmitDecl:
                     ret_cell := field
                 i := L1Graph\first_active\index(arena fields i + 1U)
             if: ret_cell = 0 && (text_put\add("void ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0)
-                return: 1
+                return: refusal\refuse(0, name)
             if: ret_cell != 0
                 @lmx: ret_value \ret_cell
                 if: ret_value = 0 || Records\value\type_of((cast: (@byte) ret_value)) != Types\arena_to_ref_lmx\structure(arena)
-                    return: 1
+                    return: refusal\refuse(rule\prototype(), name)
                 size_t: first L1Graph\first_active\index(arena ret_value 0U)
                 if: first >= L1Graph\slots\count(ret_value)
-                    return: 1
-                if: declaration\write(arena L1Graph\slot_at\address(ret_value first) (cast: (@char) name\storage) length(name)) != 0
+                    return: refusal\refuse(rule\prototype(), name)
+                if: declaration\write(arena L1Graph\slot_at\address(ret_value first) name) != 0
                     return: 1
             if: text_put\add("(") != 0
-                return: 1
+                return: refusal\refuse(0, name)
             size_t: written 0U
             i := L1Graph\first_active\index(arena fields 0U)
             while: i < total
                 @@: param L1Graph\slot_at\address(fields i)
                 if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena param) "return") = 0
                     if: written > 0U && text_put\add(", ") != 0
-                        return: 1
+                        return: refusal\refuse(0, name)
                     if: declaration\write(arena param) != 0
                         return: 1
                     written += 1U
                 i := L1Graph\first_active\index(arena fields i + 1U)
             if: written = 0U && text_put\add("void") != 0
-                return: 1
-            return: text_put\add(");\n")
+                return: refusal\refuse(0, name)
+            if: text_put\add(");\n") != 0
+                return: refusal\refuse(0, name)
+            return: 0
     ---
     # the prototype lines of a unit: one line for each element of its Structure, in order
     prototypes:
@@ -522,12 +610,15 @@ L1EmitDecl:
                 i := L1Graph\first_active\index(arena elements 0U)
             while: i < total
                 @@: element_cell L1Graph\slot_at\address(elements i)
-                if: element_cell = 0 || prototype_def\write(arena element_cell) != 0
+                if: element_cell = 0
+                    return: refusal\refuse(rule\prototype(), 0)
+                if: prototype_def\write(arena element_cell) != 0
                     return: 1
                 i := L1Graph\first_active\index(arena elements i + 1U)
             return: 0
     ---
-    # the jobs: each starts the buffer, writes one text with its parts, and returns it (0 when a part is refused)
+    # the jobs: each starts the buffer, writes one text with its parts, and returns it (0 when a part is refused). The
+    # refusal is written into refused_rule and refused_node when the caller passes them, and nothing otherwise
     struct_def_text:
         if: begin() = 0 || struct_def\write(arena body) != 0
             return: 0

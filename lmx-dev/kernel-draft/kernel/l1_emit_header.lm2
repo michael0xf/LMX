@@ -1,0 +1,365 @@
+# The text of a header unit for phase P2 of stage 3 (the former l1_emit_header_unit, in the order of the former writer): the
+# preamble and the guard of the unit, its includes, its type aliases, the forward declarations of its structs, its
+# enumerations, then its function-pointer typedefs and struct definitions in the order of their by-value dependencies (a
+# cycle is refused), its prototype lines, and the end of the guard. The items are checked first by L1Headers, which registers
+# their types. A foreign item is declared by an included header, so it writes nothing; a predef or an external item is not
+# written by this unit yet, so it is refused. A part that is refused stops the unit: its rule and the graph name of the node
+# it refuses are written into the caller's records (refused_rule and refused_node, as L1EmitDecl does), and the result is 0.
+# The unit prints nothing.
+L1EmitHeader:
+    @KernelArena: arena
+    @lmx: unit
+    @char: source
+    @@char: refused_rule 0
+    @@lmx: refused_node 0
+    @lmx: state
+    @char: out 0
+    size_t: used 0U
+    size_t: room 0U
+    return: @char
+    # the text of the unit, or 0 when a part is refused (the refusal is in the caller's records)
+    write:
+        if: begin() = 0
+            return: 0
+        state := L1State\job\create(arena)
+        if: state = 0
+            refuse\run("out of memory for a header unit", 0)
+            return: 0
+        if: parts\check() != 0 || parts\preamble() != 0 || parts\includes() != 0 || parts\aliases() != 0 || parts\forwards() != 0 || parts\enums() != 0 || parts\definitions() != 0 || parts\prototypes() != 0 || parts\ending() != 0
+            return: 0
+        return: out
+    ---
+    # the empty buffer of the unit: 0 when it cannot be made
+    begin:
+        used := 0U
+        room := 256U
+        out := (cast: (@char) Memory\count_size\allocate(room 1U))
+        if: out = 0
+            return: 0
+        out[0] := 0
+        return: out
+    ---
+    # a refusal: its rule and the graph name of the node it refuses, written into the caller's records while they are empty;
+    # the result is 1, the failure of the part
+    refuse:
+        @char: message
+        @lmx: named
+        return: int
+        run:
+            if: refused_rule != 0 && message != 0 && \refused_rule = 0
+                \refused_rule := message
+            if: refused_node != 0 && named != 0 && \refused_node = 0
+                \refused_node := named
+            return: 1
+    ---
+    # room for extra bytes and the closing zero, growing the buffer by doubling
+    grow:
+        size_t: extra
+        return: int
+        ensure:
+            if: used + extra + 1U <= room
+                return: 0
+            size_t: wider (used + extra + 1U) * 2U
+            @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+            if: grown = 0
+                return: refuse\run("out of memory for a header text", 0)
+            Memory\destination_source_count\copy(grown out used)
+            Memory\address\free(out)
+            out := grown
+            room := wider
+            return: 0
+    ---
+    # count bytes of text at the end of the buffer
+    add:
+        @char: text
+        size_t: size
+        return: int
+        run:
+            if: grow\ensure(size) != 0
+                return: 1
+            if: size != 0U
+                Memory\destination_source_count\copy(out + used text size)
+            used := used + size
+            out[used] := 0
+            return: 0
+    ---
+    # a C text, NUL-terminated, at the end of the buffer
+    say:
+        @char: text
+        return: int
+        run:
+            return: add\run(text Memory\text\measure(text))
+    ---
+    # one character at the end of the buffer
+    put:
+        char: value
+        return: int
+        run:
+            if: grow\ensure(1U) != 0
+                return: 1
+            out[used] := value
+            used := used + 1U
+            out[used] := 0
+            return: 0
+    ---
+    # one hexadecimal digit, in capitals, of a value from 0 to 15
+    hexdigit:
+        int: value
+        return: char
+        run:
+            if: value < 10
+                return: (cast: (char) (48 + value))
+            return: (cast: (char) (55 + value))
+    ---
+    # the unit id as a guard (L1 writer): a letter or a digit as it is, a _ as _5F, any other byte as _ and two hex digits
+    escaped:
+        return: int
+        run:
+            size_t: at 0U
+            while: source[at] != 0
+                int: value (cast: (int) source[at])
+                if: (value >= 'a' && value <= 'z') || (value >= 'A' && value <= 'Z') || (value >= '0' && value <= '9')
+                    if: put\run(source[at]) != 0
+                        return: 1
+                else:
+                    if: value = '_'
+                        if: say\run("_5F") != 0
+                            return: 1
+                    else:
+                        if: put\run('_') != 0 || put\run(hexdigit\run(value / 16)) != 0 || put\run(hexdigit\run(value % 16)) != 0
+                            return: 1
+                at := at + 1U
+            return: 0
+    ---
+    # the by-value dependency of a declaration that is not emitted yet, or 0 when there is none: the first unready field of a
+    # struct, or the first unready parameter or return type of a function pointer (as L1Headers decides readiness)
+    dependency:
+        @KernelArena: arena
+        @lmx: state
+        @lmx: value
+        return: @lmx
+        of_struct:
+            @lmx: fields L1Headers\frame\fields\of(arena value)
+            if: fields = 0
+                return: 0
+            size_t: at 0U
+            @@: item L1Headers\cells\nth(arena fields at)
+            while: item != 0
+                @lmx: dep L1Headers\deps\first_unready\of(arena state item)
+                if: dep != 0
+                    return: dep
+                at := at + 1U
+                item := L1Headers\cells\nth(arena fields at)
+            return: 0
+        of_fnptr:
+            @@: params_cell L1Headers\cells\nth(arena value 1U)
+            @lmx: params 0
+            if: params_cell != 0
+                params := \params_cell
+            if: params != 0 && Records\value\type_of((cast: (@byte) params)) = Types\arena_to_ref_lmx\structure(arena)
+                size_t: at 0U
+                @@: item L1Headers\cells\nth(arena params at)
+                while: item != 0
+                    @lmx: dep L1Headers\byval\field\name(arena state item)
+                    if: dep != 0 && L1Headers\emitted\has\test(arena state dep) = 0
+                        return: dep
+                    at := at + 1U
+                    item := L1Headers\cells\nth(arena params at)
+            @@: ret_cell L1Headers\cells\nth(arena value 2U)
+            if: ret_cell != 0
+                @lmx: ret_dep L1Headers\byval\atom\name(arena state ret_cell)
+                if: ret_dep != 0 && L1Headers\emitted\has\test(arena state ret_dep) = 0
+                    return: ret_dep
+            return: 0
+    ---
+    # a by-value cycle between two declarations: its text is written into a fresh buffer, and the buffer is the rule of the
+    # refusal (the caller reads it after the call); the node is the first declaration
+    cycle:
+        @lmx: first
+        @lmx: second
+        return: int
+        report:
+            if: begin() = 0
+                return: refuse\run("out of memory for a header text", 0)
+            if: say\run("by-value cycle through ") != 0 || add\run((cast: (@char) first\storage) length(first)) != 0 || say\run(" and ") != 0 || add\run((cast: (@char) second\storage) length(second)) != 0 || say\run("; make one of them a pointer") != 0
+                return: 1
+            return: refuse\run(out, first)
+    ---
+    # the name of an item for a refusal: the frame name of a Structure, else the word of its cell
+    named:
+        @KernelArena: arena
+        @@: cell
+        return: @lmx
+        of:
+            if: cell = 0
+                return: 0
+            @lmx: value \cell
+            if: value != 0 && Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena)
+                @lmx: frame L1Headers\frame\name\of(arena value)
+                if: frame != 0
+                    return: frame
+            return: L1Graph\cell_name\lookup(arena cell)
+    ---
+    # the parts of the unit, each written in its place; each returns 1 when a part is refused (the refusal is recorded)
+    parts:
+        return: int
+        # every item is checked by L1Headers, which registers its type; a predef or an external item is refused here
+        check:
+            size_t: i 0U
+            @@: item L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                @char: problem L1Headers\check\item(arena state item)
+                if: problem != 0
+                    return: refuse\run(problem, named\of(arena item))
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "predef" 6U) != 0 || L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "external" 8U) != 0
+                    return: refuse\run("a predef or external item is not written by the header unit yet", named\of(arena item))
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            return: 0
+        # the preamble and the guard of the unit
+        preamble:
+            if: say\run("/* generated by l1trans from ") != 0 || say\run(source) != 0 || say\run(" */\n#ifndef LM_H_") != 0 || escaped\run() != 0 || say\run("\n#define LM_H_") != 0 || escaped\run() != 0 || say\run("\n\n") != 0
+                return: 1
+            return: 0
+        # the includes of the unit, in their order
+        includes:
+            size_t: i 0U
+            @@: item L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "include" 7U) != 0
+                    @lmx: value \item
+                    if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
+                        return: refuse\run("an include is a frame holding its path", named\of(arena item))
+                    # the path is the first active cell of the frame: a string, as the text of the include
+                    size_t: at L1Graph\first_active\index(arena value 0U)
+                    if: at >= L1Graph\slots\count(value)
+                        return: refuse\run("an include is a frame holding its path", named\of(arena item))
+                    @@: path_cell L1Graph\slot_at\address(value at)
+                    @lmx: path \path_cell
+                    if: path = 0 || (Records\value\type_of((cast: (@byte) path)) != Types\arena_to_ref_lmx\characters(arena) && Records\value\type_of((cast: (@byte) path)) != Types\arena_to_ref_lmx\quoted(arena))
+                        return: refuse\run("an include path is a string", named\of(arena item))
+                    if: say\run("#include ") != 0 || add\run((cast: (@char) path\storage) length(path)) != 0 || say\run("\n") != 0
+                        return: 1
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            return: 0
+        # the type aliases of the unit, one line each
+        aliases:
+            size_t: i 0U
+            @@: item L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "type" 4U) != 0
+                    @lmx: value \item
+                    @char: text L1EmitDecl\type_alias_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                    if: text = 0 || say\run(text) != 0
+                        return: 1
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            return: 0
+        # the forward declarations of the structs, then a blank line
+        forwards:
+            size_t: i 0U
+            @@: item L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "struct" 6U) != 0
+                    @lmx: value \item
+                    @char: text L1EmitDecl\struct_forward_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                    if: text = 0 || say\run(text) != 0
+                        return: 1
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            return: say\run("\n")
+        # the enumerations, each with its blank line; an enumeration is emitted, so it is known to the names emitted
+        enums:
+            size_t: i 0U
+            @@: item L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "enum" 4U) != 0
+                    @lmx: value \item
+                    @char: text L1EmitDecl\enum_def_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                    if: text = 0 || say\run(text) != 0
+                        return: 1
+                    @lmx: name L1Headers\frame\name\of(arena value)
+                    if: name = 0 || L1Headers\emitted\add\run(arena state name) != 0
+                        return: refuse\run("an enumeration has no name", named\of(arena item))
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            return: 0
+        # the function-pointer typedefs and the struct definitions: each pass emits the ready ones in the order of the items, until
+        # a pass emits none; what is left then is a cycle of by-value dependencies, which is refused
+        definitions:
+            int: progress 1
+            int: remaining 0
+            while: progress != 0
+                progress := 0
+                remaining := 0
+                size_t: i 0U
+                @@: item L1Headers\cells\nth(arena unit 0U)
+                while: item != 0
+                    @lmx: value \item
+                    @lmx: head L1Graph\cell_name\lookup(arena item)
+                    int: is_struct 0
+                    int: is_fnptr 0
+                    if: head != 0 && value != 0 && L1Headers\heads\same(arena head "struct" 6U) != 0
+                        is_struct := 1
+                    if: head != 0 && value != 0 && L1Headers\heads\same(arena head "fnptr" 5U) != 0
+                        is_fnptr := 1
+                    if: is_struct != 0 || is_fnptr != 0
+                        @lmx: name L1Headers\frame\name\of(arena value)
+                        if: name = 0
+                            return: refuse\run("a struct or a function pointer has no name", named\of(arena item))
+                        if: L1Headers\emitted\has\test(arena state name) = 0
+                            remaining := remaining + 1
+                            if: is_struct != 0 && L1Headers\deps\struct_ready\of(arena state value) != 0
+                                @char: text L1EmitDecl\struct_def_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                                if: text = 0 || say\run(text) != 0
+                                    return: 1
+                                if: L1Headers\emitted\add\run(arena state name) != 0
+                                    return: refuse\run("too many names emitted", name)
+                                progress := 1
+                            if: is_fnptr != 0 && L1Headers\deps\fnptr_ready\of(arena state value) != 0
+                                @char: fn_text L1EmitDecl\fnptr_def_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                                if: fn_text = 0 || say\run(fn_text) != 0
+                                    return: 1
+                                if: L1Headers\emitted\add\run(arena state name) != 0
+                                    return: refuse\run("too many names emitted", name)
+                                progress := 1
+                    i := i + 1U
+                    item := L1Headers\cells\nth(arena unit i)
+            if: remaining = 0
+                return: 0
+            # a cycle: the first declaration not emitted, and the dependency it waits for
+            size_t: k 0U
+            @@: probe L1Headers\cells\nth(arena unit 0U)
+            while: probe != 0
+                @lmx: pvalue \probe
+                @lmx: phead L1Graph\cell_name\lookup(arena probe)
+                if: phead != 0 && pvalue != 0 && (L1Headers\heads\same(arena phead "struct" 6U) != 0 || L1Headers\heads\same(arena phead "fnptr" 5U) != 0)
+                    @lmx: pname L1Headers\frame\name\of(arena pvalue)
+                    if: pname != 0 && L1Headers\emitted\has\test(arena state pname) = 0
+                        @lmx: dep 0
+                        if: L1Headers\heads\same(arena phead "struct" 6U) != 0
+                            dep := dependency\of_struct(arena state pvalue)
+                        if: L1Headers\heads\same(arena phead "fnptr" 5U) != 0
+                            dep := dependency\of_fnptr(arena state pvalue)
+                        return: cycle\report(pname dep)
+                k := k + 1U
+                probe := L1Headers\cells\nth(arena unit k)
+            return: 0
+        # the prototype lines of the unit, from its prototype items in order
+        prototypes:
+            size_t: i 0U
+            @@: item L1Headers\cells\nth(arena unit 0U)
+            while: item != 0
+                if: L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena item) "prototype" 9U) != 0
+                    @lmx: value \item
+                    @char: text L1EmitDecl\prototype_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node)
+                    if: text = 0 || say\run(text) != 0
+                        return: 1
+                i := i + 1U
+                item := L1Headers\cells\nth(arena unit i)
+            return: 0
+        # the end of the guard
+        ending:
+            return: say\run("#endif\n")
+    ---

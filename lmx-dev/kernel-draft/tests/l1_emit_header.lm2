@@ -1,0 +1,143 @@
+include: "<stddef.h>"
+
+# Check of the phase P2 header unit writer (L1EmitHeader, kernel/l1_emit_header.lm2). The parser header p0 is written in the new
+# form (tests/header-p0-input.txt, as the unit l1src/p0.h.lm1) and compared byte for byte with tests/header-p0-expected.txt, which
+# is the reference lm1/build/l1src/p0.lm1.h without these lines (P2-C-BODIES 7j):
+#  - its 48 #define LM_ lines: a define is no form of L1_spec 17 or 21, and the form of a constant is not written yet;
+#  - the field LmP0Diagnostic.message, char message[256]: a language Array in a record is refused by L1_spec 20, and no
+#    c.array: form exists (no draft record needs a raw C array);
+#  - its 10 type alias lines (typedef unsigned char uchar; and the rest): the alias check takes uchar and uint as type words and
+#    refuses unsigned, which the fields take as written; the reference needs unsigned, so that rule is the lead's to decide.
+# The alias pass is checked on its own unit. Three units are refused, each with its rule and the name of the node it refuses,
+# written into the caller's records. Each failed check returns its own code.
+L1EmitHeaderCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 2
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 3
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 4
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 5
+        Thread\item\make_current(thread)
+        int: result L1EmitHeaderCheck\arena_root\parser_header(arena)
+        if: result = 0
+            result := L1EmitHeaderCheck\arena_root\alias_unit(arena)
+        if: result = 0
+            result := L1EmitHeaderCheck\arena_root\refusals(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 16
+        if: result = 0
+            Platform\text\line("kernel l1_emit_header: PASS")
+        return: result
+    # a file of the test data, read with a NUL after its text (the test root is LMX_KERNEL_TEST_ROOT); 0 when it cannot be read
+    file:
+        @KernelArena: arena
+        @char: path
+        return: @char
+        copy:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 0
+            size_t: count 0U
+            @char: raw TestFile\root_path_out_count\read(root path @count)
+            if: raw = 0
+                return: 0
+            @char: nul (cast: (@char) Memory\count_size\allocate(count + 1U, 1U))
+            if: nul = 0
+                return: 0
+            Memory\destination_source_count\copy(nul raw count)
+            nul[count] := 0
+            return: nul
+    ---
+    # 0 when the two texts are equal, byte for byte, and of the same length
+    same:
+        @char: text
+        @char: expected
+        return: int
+        run:
+            if: text = 0 || expected = 0
+                return: 1
+            size_t: count Memory\text\measure(expected)
+            if: Memory\text\measure(text) != count
+                return: 1
+            if: Memory\left_right_count\compare(text expected count) != 0
+                return: 1
+            return: 0
+    ---
+    arena_root:
+        @KernelArena: arena
+        return: int
+        # the parser header p0 in the new form, written as its unit, against the reference without its excluded lines
+        parser_header:
+            @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-draft/tests/header-p0-input.txt")))
+            if: unit = 0
+                return: 10
+            @char: rule 0
+            @lmx: named_node 0
+            @char: text L1EmitHeader\write(arena := arena, unit := unit, source := "l1src/p0.h.lm1", refused_rule := @rule, refused_node := @named_node)
+            if: text = 0
+                if: rule != 0
+                    Platform\text\line(rule)
+                return: 11
+            @char: expected L1EmitHeaderCheck\file\copy(arena := arena, path := "lmx-dev/kernel-draft/tests/header-p0-expected.txt")
+            if: expected = 0
+                return: 12
+            if: L1EmitHeaderCheck\same\run(text expected) != 0
+                Platform\text\line("the header of p0 differs from the reference:")
+                Platform\text\line(text)
+                return: 13
+            return: 0
+        # the alias pass of a unit: one type alias, written as typedef size_t Index; the other aliases of p0 are not decided yet
+        # (the word unsigned is no type word of the alias check, which takes uint; see P2-C-BODIES 7i)
+        alias_unit:
+            @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "type: Index size_t\n"))
+            if: unit = 0
+                return: 30
+            @char: rule 0
+            @lmx: named_node 0
+            @char: text L1EmitHeader\write(arena := arena, unit := unit, source := "l1src/alias.h.lm1", refused_rule := @rule, refused_node := @named_node)
+            if: text = 0
+                return: 31
+            if: L1EmitHeaderCheck\same\run(text "/* generated by l1trans from l1src/alias.h.lm1 */\n#ifndef LM_H_l1src_2Falias_2Eh_2Elm1\n#define LM_H_l1src_2Falias_2Eh_2Elm1\n\ntypedef size_t Index;\n\n#endif\n") != 0
+                return: 32
+            return: 0
+        # three units that are refused: each with its rule and the name of its node
+        refusals:
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    []: items 0\n", expect := "items") != 0
+                return: 20
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    [3]int: values 0\n", expect := "values") != 0
+                return: 21
+            if: L1EmitHeaderCheck\arena_root\refused\is(arena := arena, source := "struct: A\n    B: b 0\nstruct: B\n    A: a 0\n", expect := "A") != 0
+                return: 22
+            return: 0
+        # a unit that is refused: its text is 0, its rule is written, and its node is the name expected (when one is given)
+        refused:
+            @KernelArena: arena
+            @char: source
+            @char: expect
+            return: int
+            is:
+                @lmx: unit L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+                if: unit = 0
+                    return: 1
+                @char: rule 0
+                @lmx: named_node 0
+                @char: text L1EmitHeader\write(arena := arena, unit := unit, source := "l1src/refused.h.lm1", refused_rule := @rule, refused_node := @named_node)
+                if: text != 0
+                    return: 2
+                if: rule = 0
+                    return: 3
+                if: named_node = 0
+                    return: 4
+                if: expect != 0 && (Memory\text\measure(expect) != length(named_node) || Memory\left_right_count\compare((cast: (@char) named_node\storage) expect Memory\text\measure(expect)) != 0)
+                    return: 5
+                return: 0
+        ---
+    ---

@@ -749,8 +749,9 @@ Grammar:
         int: step
         return: @char
         # the rule a node of the markup breaks that needs no name resolved, 0 where it breaks none: a spelling is S3, a quoted
-        # head S1, a dot of its own or a word with a dot that is no door D049, a door without its tail D036. The steps of a
-        # path and the parts of a word written with a prefix take any name
+        # head S1, a dot of its own or a word with a dot that is no door D049, a door without its tail D036, a variable or a
+        # Structure declared with a name that is not of the portable form S9. The steps of a path and the parts of a word
+        # written with a prefix take any name, and so does a name that is only used
         rule:
             @@: slots (cast: (@@) part\storage)
             @@: first (cast: (@@) \(cast: (@@) slots[0]))
@@ -768,7 +769,15 @@ Grammar:
                     return: quoted
             if: step != 0 || (headed = 0 && Grammar\arena_role_to_int\named(arena role) = 0)
                 return: 0
-            return: Grammar\arena_name_to_char\dotted(arena name)
+            @char: dotted Grammar\arena_name_to_char\dotted(arena name)
+            if: dotted != 0
+                return: dotted
+            # a declared name: a variable, the record of one, or a Structure, but not a door, which no program declares; a
+            # declaration with parts has a TYPE for its head
+            if: Grammar\arena_role_to_int\declares(arena role) != 0 || (Printer\arena_name_word\equals(arena role "declaration") != 0 && length(part) = 2U)
+                if: Grammar\arena_name\portable(arena name) = 0 && Grammar\arena_name\door(arena name) = 0
+                    return: "S9"
+            return: 0
     ---
     arena_role_to_int:
         @KernelArena: arena
@@ -782,6 +791,9 @@ Grammar:
             if: Printer\arena_name_word\equals(arena role "composite") != 0
                 return: 2
             return: 0
+        # a node that declares the name of a variable or of a Structure
+        declares:
+            return: Printer\arena_name_word\equals(arena role "declared") != 0 || Printer\arena_name_word\equals(arena role "member") != 0
         # a word that is a variable or a declared name
         named:
             return: Printer\arena_name_word\equals(arena role "name") != 0 || Printer\arena_name_word\equals(arena role "declared") != 0
@@ -842,14 +854,10 @@ Grammar:
                 dot := dot + 1U
             if: dot = size || text[from] = '`'
                 return: 0
-            size_t: door 0U
-            if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
-                door := 2U
-            if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
-                door := 3U
+            size_t: door (cast: (size_t) Grammar\arena_name\door(arena name))
             if: door = 0U
                 return: "D049"
-            if: size - from = door
+            if: size = door
                 return: "D036"
             return: 0
     ---
@@ -864,6 +872,32 @@ Grammar:
             if: Printer\arena_name_word\equals(arena name "required") != 0 || Printer\arena_name_word\equals(arena name "immutable") != 0
                 return: 1
             return: Printer\arena_name_word\equals(arena name "independent") != 0 || Printer\arena_name_word\equals(arena name "uninit") != 0
+        # where the tail of a door word starts, 0 where the name is none: `c.` or `py.` after a pointer series @
+        door:
+            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            @char: text (cast: (@char) name\storage)
+            size_t: size length(name)
+            size_t: from 0U
+            while: from < size && text[from] = '@'
+                from := from + 1U
+            if: size - from >= 2U && text[from] = 'c' && text[from + 1U] = '.'
+                return: (cast: (int) (from + 2U))
+            if: size - from >= 3U && text[from] = 'p' && text[from + 1U] = 'y' && text[from + 2U] = '.'
+                return: (cast: (int) (from + 3U))
+            return: 0
+        # a name of the portable form: an ASCII letter or an underscore, then letters, digits and underscores
+        portable:
+            if: name = 0 || length(name) = 0U || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            @char: text (cast: (@char) name\storage)
+            size_t: i 0U
+            while: i < length(name)
+                char: letter text[i]
+                if: !((letter >= 'a' && letter <= 'z') || (letter >= 'A' && letter <= 'Z') || letter = '_' || (i != 0U && letter >= '0' && letter <= '9'))
+                    return: 0
+                i := i + 1U
+            return: 1
         # a head that declares: a modifier, a system TYPE, or a TYPE written as a prefix, @ or [...] before its base
         declares:
             if: Printer\arena_name\composite(arena name) != 0

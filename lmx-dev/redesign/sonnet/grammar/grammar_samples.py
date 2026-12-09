@@ -550,6 +550,30 @@ code
     operator .:
     name b
 """),
+    # what S9 leaves: a name that is only used, as a path step or a call, takes any name; a declared name of the portable form
+    "names": (r"""probe:
+    return: int
+    run:
+        x := data\всякаяХрень
+        y := всякаяХрень(1)
+        int: _a1 2
+""", r"""data
+  result return: int
+  member run:
+code
+  expression
+    name x
+    operator :=
+    path
+      name data
+      name всякаяХрень
+  expression
+    name y
+    operator :=
+    call всякаяХрень:
+      literal 1
+  declaration int: _a1 2
+"""),
     # actuals are the occurrences of the body of a call, adjacent values are not joined, a group holds its own
     "actuals": (r"""probe:
     return: int
@@ -611,6 +635,10 @@ REFUSALS = [
     ("refuse_spelling_octal", method("x: 08"), "S3", (1, 0, 0)),
     ("refuse_spelling_hex", method("x: 0x"), "S3", (1, 0, 0)),
     ("refuse_spelling_char", method("x: '\\x100'"), "S3", (1, 0, 0)),
+    ("refuse_name_record", method("int: имя 1"), "S9", (1, 0)),
+    ("refuse_name_declared", method("size_t: имя 1 + 2"), "S9", (1, 0, 0)),
+    ("refuse_name_exact", method("int: `a b` 1"), "S9", (1, 0)),
+    ("refuse_name_member", "probe:\n    return: int\n    имя: x\n    run:\n        return: 0\n", "S9", (1,)),
 ]
 for name, source, rule, path in REFUSALS:
     CASES[name] = (source, f"refused {rule} {' '.join(map(str, path))}\n")

@@ -523,6 +523,29 @@ code
     name a
     operator .:
     name b
+== names 131 258
+probe:
+    return: int
+    run:
+        x := data\всякаяХрень
+        y := всякаяХрень(1)
+        int: _a1 2
+data
+  result return: int
+  member run:
+code
+  expression
+    name x
+    operator :=
+    path
+      name data
+      name всякаяХрень
+  expression
+    name y
+    operator :=
+    call всякаяХрень:
+      literal 1
+  declaration int: _a1 2
 == actuals 77 195
 probe:
     return: int
@@ -702,3 +725,28 @@ probe:
     run:
         x: '\x100'
 refused S3 1 0 0
+== refuse_name_record 54 15
+probe:
+    return: int
+    run:
+        int: имя 1
+refused S9 1 0
+== refuse_name_declared 61 17
+probe:
+    return: int
+    run:
+        size_t: имя 1 + 2
+refused S9 1 0 0
+== refuse_name_exact 53 15
+probe:
+    return: int
+    run:
+        int: `a b` 1
+refused S9 1 0
+== refuse_name_member 64 13
+probe:
+    return: int
+    имя: x
+    run:
+        return: 0
+refused S9 1

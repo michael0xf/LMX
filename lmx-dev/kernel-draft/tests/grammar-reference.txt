@@ -1,0 +1,155 @@
+== declarations 202 286
+probe:
+    int: x
+    @char: name
+    [4]int: table
+    const: int: limit 10
+    return: int
+    run:
+        int: y 5
+        size_t: i y + 1
+        @Model: m
+        uninit: int: u
+        return: y
+data
+  declaration int: x
+  declaration @char: name
+  declaration [4]int: table
+  declaration const: int: limit 10
+  result return: int
+  member run
+code
+  declaration int: y 5
+  declaration size_t: i y + 1
+  declaration @Model: m
+  declaration uninit: int: u
+  return
+    expression y
+== control 232 307
+probe:
+    size_t: n
+    return: int
+    run:
+        size_t: i 0U
+        while: i < n
+            if: i = 3U
+                break
+            else:
+                i := i + 1U
+        until: i = n
+        return
+        end: run
+data
+  declaration size_t: n
+  result return: int
+  member run
+code
+  declaration size_t: i 0U
+  while
+    condition i < n
+    block
+      if
+        condition i = 3U
+        block
+          break
+      else
+        block
+          expression i := i + 1U
+  until
+    condition i = n
+  return
+  end end: run
+== calls 118 156
+probe:
+    return: int
+    run:
+        f(1)
+        a\b\c(x)
+        x := h()
+        (p\q)
+        return: f(x) + 1
+data
+  result return: int
+  member run
+code
+  call f: 1
+  call (a \ b \ c(x))
+  expression (x := h())
+  expression (p \ q)
+  return
+    expression f(x) + 1
+== data 218 234
+probe:
+    Pair :: (int int)
+    os:
+        win:
+            int: h 1
+        default:
+            int: h 2
+    inner:
+        return: int
+        get:
+            return: 1
+    return: int
+    run:
+        return: 0
+data
+  alias (Pair :: (int int))
+  os
+    branch win
+      block
+        declaration int: h 1
+    branch default
+      block
+        declaration int: h 2
+  member inner
+  result return: int
+  member run
+code
+  return
+    expression 0
+== one_line 97 64
+probe:
+    # DATA
+    return: int
+    run:
+        # CODE
+        #skip: 1
+        x := 1 {mark}
+data
+  result return: int
+  member run
+code
+  expression x := 1
+== conditions 203 310
+probe:
+    return: int
+    run:
+        if: ! flag && p\next != 0 f()
+        while: - x < 0
+            x := x + 1
+        if: a[i] ? 1 : 0
+            g()
+        if: (x) [0] = 1
+            return: 1
+data
+  result return: int
+  member run
+code
+  if
+    condition ! flag && p \ next != 0
+    block
+      call f:
+  while
+    condition - x < 0
+    block
+      expression x := x + 1
+  if
+    condition a[i] ? 1 : 0
+    block
+      call g:
+  if
+    condition (x) [0] = 1
+    block
+      return
+        expression 1

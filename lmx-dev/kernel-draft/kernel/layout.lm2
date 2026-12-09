@@ -622,5 +622,18 @@ layout:
     BuilderStep:
         @lmx: structure
         size_t: next
+    # the walk of Grammar: its arena and the bodies waiting for their roles
+    GrammarStep:
+        @lmx: list
+        size_t: from
+        size_t: past
+        @lmx: into
+        int: data
+    GrammarWalk:
+        @KernelArena: arena
+        @GrammarStep: steps
+        size_t: count
+        size_t: capacity
+        int: failed
 end: layout
 sys\c\layout:

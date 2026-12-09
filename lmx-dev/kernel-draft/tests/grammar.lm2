@@ -1,0 +1,196 @@
+include: "<stddef.h>"
+
+# The strict subparser of the graph (design/stage-3-translator/G-SUBPARSER.md): each case of grammar-reference.txt
+# (lmx-dev/redesign/sonnet/grammar/grammar_samples.py) is a group whose method run is read with the group as its DATA,
+# and the markup written as the case holds it: a line per node, its parts two spaces deeper, and after a leaf the text of
+# its item.
+GrammarCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        size_t: count 0U
+        @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/grammar-reference.txt" @count)
+        if: reference = 0
+            return: 2
+        size_t: at 0U
+        size_t: found 0U
+        size_t: failed 0U
+        while: at < count
+            # == name source-bytes markup-bytes
+            size_t: space at + 3U
+            while: reference[space] != ' '
+                space := space + 1U
+            size_t: next space + 1U
+            size_t: source_bytes GrammarCheck\reference_cursor\number(reference @next)
+            size_t: markup_bytes GrammarCheck\reference_cursor\number(reference @next)
+            if: GrammarCheck\source_count_expected_bytes\matches(reference + next, source_bytes, reference + next + source_bytes, markup_bytes) = 0
+                reference[space] := 0
+                Platform\text\line("failed case:")
+                Platform\text\line(reference + at + 3U)
+                failed := failed + 1U
+            at := next + source_bytes + markup_bytes
+            found := found + 1U
+        Memory\address\free(reference)
+        if: failed != 0U
+            Platform\text_code\line("failed cases:" (cast: (int) failed))
+            return: 3
+        if: found < 6U
+            return: 4
+        Platform\text\line("kernel grammar: PASS")
+        return: 0
+    ---
+    reference_cursor:
+        @char: reference
+        @size_t: cursor
+        return: size_t
+        # the digits at a cursor of the file, then the byte after them
+        number:
+            size_t: made 0U
+            while: reference[\cursor] >= '0' && reference[\cursor] <= '9'
+                made := made * 10U + (cast: (size_t) (reference[\cursor] - '0'))
+                \cursor := \cursor + 1U
+            \cursor := \cursor + 1U
+            return: made
+    ---
+    source_count_expected_bytes:
+        @char: source
+        size_t: count
+        @char: expected
+        size_t: bytes
+        return: int
+        matches:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 0
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: same 0
+            @char: written (cast: (@char) Memory\count_size\allocate(65536U 1U))
+            if: written != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                # the first field is the group, whose method run is read with it as DATA
+                @lmx: group (cast: (@lmx) (cast: (@@) document\root\storage)[0])
+                @lmx: code GrammarCheck\arena_group\method(arena group)
+                if: code != 0
+                    @lmx: markup Grammar\arena_data_code\markup(arena group code)
+                    if: markup != 0
+                        size_t: used GrammarCheck\arena_markup_written\render(arena markup written)
+                        same := used = bytes && Memory\left_right_count\compare(written expected bytes) = 0
+                        if: same = 0
+                            Platform\text\line(written)
+                        ---
+                    ---
+                ---
+            Memory\address\free(written)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: same
+    ---
+    arena_group:
+        @KernelArena: arena
+        @lmx: group
+        return: @lmx
+        method:
+            @@: slots (cast: (@@) group\storage)
+            size_t: i 0U
+            while: i < length(group)
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + i) "run") != 0
+                    return: (cast: (@lmx) slots[i])
+                i := i + 1U
+            return: 0
+    ---
+    arena_markup_written:
+        @KernelArena: arena
+        @lmx: markup
+        @char: written
+        return: size_t
+        # the parts of a node and theirs, depth first, on a stack
+        render:
+            @@lmx: nodes (cast: (@@lmx) Memory\count_size\allocate(64U sizeof(@)))
+            @size_t: next (cast: (@size_t) Memory\count_size\allocate(64U sizeof(size_t)))
+            if: nodes = 0 || next = 0
+                return: 0U
+            size_t: used 0U
+            size_t: depth 0U
+            nodes[0] := markup
+            while: 1
+                @lmx: entry nodes[depth]
+                if: next[depth] + 2U >= length(entry)
+                    if: depth = 0U
+                        break
+                    depth := depth - 1U
+                    continue
+                @@: slot (cast: (@@) entry\storage) + (next[depth] + 2U)
+                next[depth] := next[depth] + 1U
+                @lmx: part (cast: (@lmx) \slot)
+                used := GrammarCheck\arena_written_used_depth_role_entry\line(arena, written, used, depth, Names\arena_slot\lookup(arena slot), part)
+                if: length(part) > 2U && depth + 1U < 64U
+                    depth := depth + 1U
+                    nodes[depth] := part
+                    next[depth] := 0U
+                ---
+            written[used] := 0
+            Memory\address\free(nodes)
+            Memory\address\free(next)
+            return: used
+    ---
+    arena_written_used_depth_role_entry:
+        @KernelArena: arena
+        @char: written
+        size_t: used
+        size_t: depth
+        @lmx: role
+        @lmx: entry
+        return: size_t
+        # a node's line: its role, the name of a member or a branch, the text of a leaf's item
+        line:
+            size_t: made used
+            size_t: indent 2U * depth
+            while: indent != 0U
+                written[made] := ' '
+                made := made + 1U
+                indent := indent - 1U
+            Memory\destination_source_count\copy(written + made, role\storage, length(role))
+            made := made + length(role)
+            @@: slots (cast: (@@) entry\storage)
+            @@: first (cast: (@@) \(cast: (@@) slots[0]))
+            size_t: count \(cast: (@size_t) slots[1])
+            @lmx: text 0
+            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0
+                text := Names\arena_slot\lookup(arena first)
+            else:
+                if: length(entry) = 2U && count != 0U
+                    @lmx: item Graph\arena_parent_count\create(arena 0 count)
+                    @@: held (cast: (@@) item\storage)
+                    size_t: i 0U
+                    while: i < count
+                        held[i] := first[i]
+                        @lmx: name Names\arena_slot\lookup(arena first + i)
+                        if: name != 0
+                            Names\arena_slot_record\bind(arena @held[i] name)
+                        i := i + 1U
+                    text := Printer\arena_structure\text(arena item)
+                    if: Printer\arena_name_word\equals(arena role (cast: (@char) text\storage)) != 0
+                        text := 0
+                    ---
+                ---
+            if: text != 0
+                written[made] := ' '
+                made := made + 1U
+                size_t: k 0U
+                while: k < length(text)
+                    char: here \(cast: (@char) text\storage + k)
+                    k := k + 1U
+                    # the lines of a block join as one
+                    if: here = '\n'
+                        here := ' '
+                        while: k < length(text) && \(cast: (@char) text\storage + k) = ' '
+                            k := k + 1U
+                        ---
+                    written[made] := here
+                    made := made + 1U
+                ---
+            written[made] := '\n'
+            return: made + 1U

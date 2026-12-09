@@ -52,6 +52,7 @@ CASES = {
     "parser_service": "ParserServiceCheck\\run",
     "printer": "PrinterCheck\\run",
     "parser_random": "ParserRandomCheck\\run",
+    "grammar": "GrammarCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",
     "arrays": "ArrayCheck\\run",
     "places": "PlacesCheck\\run",

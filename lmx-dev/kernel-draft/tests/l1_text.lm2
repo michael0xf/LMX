@@ -1,8 +1,8 @@
 include: "<stddef.h>"
 
 # Check of the phase P2 writer (L1Text, kernel/l1_text.lm2) on exact expected texts: the words and the reserved names, the
-# identifier writer, the C99 string writer, the spelling of the TYPE of two declarations read by l1_graph, and the receiver
-# through include_job (sys\c\include until the new translator). Each failed check returns its own code.
+# identifier writer, the C99 string writer, the C spelling of system TYPEs (ctype), and the receiver through include_job
+# (sys\c\include until the new translator). Each failed check returns its own code.
 L1TextCheck:
     return: int
     run:
@@ -51,25 +51,6 @@ L1TextCheck:
             @char: included L1Text\sink\include_job(data := "stdio.h", count := 7U)
             if: included = 0 || Memory\left_right_count\compare(included "#include <stdio.h>\n" 19U) != 0 || Memory\text\measure(included) != 19U
                 return: 20
-            # the TYPE of two declarations read by l1_graph: int: x 5 and @int: p 0
-            @lmx: source PrinterCheck\arena_text\made(arena "int: x 5\n@int: p 0\n")
-            if: source = 0
-                return: 40
-            @lmx: root L1Graph\read\source(source)
-            if: root = 0 || L1Graph\slots\count(root) != 2U
-                return: 41
-            @@: first L1Graph\slot_at\address(root 0U)
-            @@: second L1Graph\slot_at\address(root 1U)
-            @lmx: first_type L1Graph\declaration_type\record(arena first)
-            @lmx: second_type L1Graph\declaration_type\record(arena second)
-            if: first_type = 0 || second_type = 0
-                return: 42
-            @char: int_text L1Text\sink\type_job(arena := arena, type := first_type)
-            if: int_text = 0 || Memory\left_right_count\compare(int_text "int" 3U) != 0 || Memory\text\measure(int_text) != 3U
-                return: 43
-            @char: pointer_text L1Text\sink\type_job(arena := arena, type := second_type)
-            if: pointer_text = 0 || Memory\left_right_count\compare(pointer_text "@int" 4U) != 0 || Memory\text\measure(pointer_text) != 4U
-                return: 44
             # the paths: a bare name, the extensions of a unit and of a header, the comparison of texts, the normalisation
             if: L1Text\paths\is_bare\test("abc.lm1" 7U) != 1 || L1Text\paths\is_bare\test("/abc" 4U) != 0 || L1Text\paths\is_bare\test("C:x" 3U) != 0 || L1Text\paths\is_bare\test("a/b" 3U) != 0
                 return: 50
@@ -92,5 +73,16 @@ L1TextCheck:
             if: reason = 0 || Memory\left_right_count\compare(reason "source outside the unit root" 28U) != 0
                 return: 57
             Memory\address\free(buffer)
+            # the C spelling of a system TYPE, the one spelling path: uint and byte by their C names, lmx by none
+            @char: uint_c L1Text\ctype\of("uint" 4U)
+            if: uint_c = 0 || Memory\text\measure(uint_c) != 12U || Memory\left_right_count\compare(uint_c "unsigned int" 12U) != 0
+                return: 60
+            @char: byte_c L1Text\ctype\of("byte" 4U)
+            if: byte_c = 0 || Memory\text\measure(byte_c) != 13U || Memory\left_right_count\compare(byte_c "unsigned char" 13U) != 0
+                return: 61
+            if: L1Text\ctype\of("lmx" 3U) != 0
+                return: 62
+            if: L1Text\ctype\of("abc" 3U) != 0
+                return: 63
             return: 0
     ---

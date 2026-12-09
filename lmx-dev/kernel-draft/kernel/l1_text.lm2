@@ -1,8 +1,8 @@
 # The writer of the L1 text for phase P2 of stage 3: the C reserved words a printed identifier avoids, a growing buffer of one job,
-# the identifier and the C99 string writers, the spelling of a declaration's TYPE, and the receiver sys\c\include (its
-# text). The former writer (l1_backend_text, groups TXT-TEST, TXT-WRITE, STR) kept its calls on P0 nodes; here a word is a
-# text with its count, a TYPE is the one l1_graph reads from a declaration, and a string is its value, written as a C99
-# string. A diagnostic is a path and a message; its line and column come from the bytes.
+# the identifier and the C99 string writers, the C spelling of a system TYPE (ctype, the one spelling path of the header), and
+# the receiver sys\c\include (its text). The former writer (l1_backend_text, groups TXT-TEST, TXT-WRITE, STR) kept its calls
+# on P0 nodes; here a word is a text with its count, and a string is its value, written as a C99 string. A diagnostic is a
+# path and a message; its line and column come from the bytes.
 L1Text:
     words:
         equals:
@@ -159,12 +159,9 @@ L1Text:
                 return: 0
         ---
     ---
-    # One job: the actuals of a job are named (data := ..., count := ..., type := ..., arena := ...) and fill this group's
-    # DATA, so the buffer out stays active for its writers. The buffer is begun empty by begin, grown by grow, and returned
-    # as out when the job ends.
+    # One job: the actuals of a job are named (data := ..., count := ...) and fill this group's DATA, so the buffer out stays
+    # active for its writers. The buffer is begun empty by begin, grown by grow, and returned as out when the job ends.
     sink:
-        @KernelArena: arena
-        @lmx: type
         @char: data
         size_t: count
         @char: out 0
@@ -280,27 +277,6 @@ L1Text:
                     i := i + 1U
                 return: 0
         ---
-        # the spelling of a TYPE of a declaration: each pointer step is an @, and the base is the system name of the type;
-        # the steps are walked in a loop, not by recursion. A TYPE of another family is refused (1) for now.
-        type_spelling:
-            return: int
-            write:
-                @lmx: current type
-                while: current != 0
-                    @KernelTypeFields: fields (cast: (@KernelTypeFields) current\storage)
-                    if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
-                        if: char_add\add('@') != 0
-                            return: 1
-                        current := (cast: (@lmx) \fields\target)
-                        continue
-                    if: fields\family = Types\arena_to_ref_lmx\characters(arena)
-                        return: 1
-                    @lmx: name Types\arena_type_to_ref_lmx\system_name(arena current)
-                    if: name = 0
-                        return: 1
-                    return: bytes\add((cast: (@char) name\storage) length(name))
-                return: 1
-        ---
         # the receiver sys\c\include: the line #include <name>, for FILE the header <stdio.h>
         include_line:
             @char: name
@@ -323,13 +299,6 @@ L1Text:
             if: begin() = 0
                 return: 0
             if: c99\write(data count) != 0
-                return: 0
-            return: out
-        # the whole text of one TYPE spelling job (0 when the type is not written yet)
-        type_job:
-            if: begin() = 0
-                return: 0
-            if: type_spelling\write() != 0
                 return: 0
             return: out
         # the whole text of one include line (the receiver sys\c\include)

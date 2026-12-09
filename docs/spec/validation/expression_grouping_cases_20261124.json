@@ -491,12 +491,14 @@
       "id": "E34",
       "language": "LMX",
       "code": "1 + v := 2 + 3",
-      "expected": "Refused before any store. := groups by its priorities and its template, so the source is (1 + v) := (2 + 3): its left argument is the whole group 1 + v, which is no place, not the adjacent place v. Only 1 + (v := 2) + 3 writes v (E34A).",
+      "expected": "Grouping passes := the whole left group 1 + v and the whole right group 2 + 3, and never refuses. The assignment contract refuses: 1 + v is a value expression with no PLACE occurrence (semantics 14.2). The right value is obtained first; the checks run before the first store, so nothing is written. Only 1 + (v := 2) + 3 writes v (E34A).",
       "status": "NORMATIVE_TARGET",
       "execution": "NOT_RUN",
       "preconditions": [
         "v is an available assignable int place"
       ],
+      "refusal_owner": "assignment",
+      "refusal_rule": "14.2 #group-assign",
       "writes_before_refusal": 0,
       "parser_role_branch": false
     },
@@ -504,12 +506,14 @@
       "id": "E35",
       "language": "LMX",
       "code": "10 * v := 2 + 3",
-      "expected": "Refused before any store. The source is (10 * v) := (2 + 3): the left argument 10 * v is no place, so := refuses it; the adjacent place v is not its destination.",
+      "expected": "Grouping passes := the whole left group 10 * v and the whole right group 2 + 3, and never refuses. The assignment contract refuses: 10 * v has no PLACE occurrence (semantics 14.2). Nothing is written before the refusal.",
       "status": "NORMATIVE_TARGET",
       "execution": "NOT_RUN",
       "preconditions": [
         "v is an available assignable int place"
       ],
+      "refusal_owner": "assignment",
+      "refusal_rule": "14.2 #group-assign",
       "writes_before_refusal": 0,
       "parser_role_branch": false
     },

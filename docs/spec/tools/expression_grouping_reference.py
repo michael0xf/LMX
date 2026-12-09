@@ -126,11 +126,11 @@ def prepared_value(item):
 
 
 def place_occurrence(plan):
-    """The single occurrence a PLACE consumer may take, or None.
+    """The PLACE occurrence that the selected left side offers, or None when it offers none.
 
-    An operator application is no place unless it is attached: a glued call or square is one occurrence.
-    The rule that := binds to the occurrence immediately to its left was removed (6bdbb034f, 9 December):
-    in 1 + v := 2 + 3 the left argument of := is the whole group 1 + v, which has no place.
+    An operator application offers none unless it is attached: a glued call or square is one occurrence. The grouper
+    never refuses and passes the whole left group on; the assignment contract refuses a None before its first store
+    (semantics 14.2 #group-assign). The adjacent occurrence is not a destination (6bdbb034f).
     """
     if isinstance(plan, (PreparedAtom, Unit)):
         return plan

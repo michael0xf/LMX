@@ -302,14 +302,29 @@ class Contracts(unittest.TestCase):
         self.assertEqual(result, 8)
         self.assertEqual(calls, ["depthCall"])
 
-    def test_assignment_left_argument_is_the_whole_group_and_has_no_place(self):
-        # The author's rule (6bdbb034f): := groups by its priorities and its template, like every operation. In
-        # 1 + v := 2 + 3 the left argument is the whole group 1 + v, which is no place: no occurrence is offered,
-        # so the source is refused before any store (E34). The adjacent v is not the destination.
+    def test_grouping_passes_the_whole_left_and_right_groups_to_assignment(self):
+        # 1 + v := 2 + 3 (E34): := groups by its priorities and its template (6bdbb034f). The grouper passes the whole
+        # left group 1 + v and the whole right group 2 + 3, and never refuses. The adjacent v is not the destination.
         app = self.plan(1, "+", "v", ":=", 2, "+", 3)[0]
         self.assertEqual(shape(app.left.region), ("+", 1, "v"))
         self.assertIsNone(app.left.occurrence)
         self.assertEqual(shape(app.right), ("+", 2, 3))
+
+    def test_assignment_refuses_a_left_group_without_a_place_before_any_store(self):
+        # 14.2 #group-assign: the assignment consumer resolves left PLACE occurrences and checks before the first store.
+        # The refusal belongs to the assignment contract, not to the grouping (the author's correction).
+        app = self.plan(1, "+", "v", ":=", 2, "+", 3)[0]
+        stores = []
+        class Assignment:
+            def invoke(method, left, depth, right, namespace, evaluate):
+                if left.occurrence is None:
+                    raise ValueError("assignment: the left group has no PLACE occurrence")
+                stores.append(left.occurrence)
+                return ref.MethodOutcome(5, left.region)
+        with self.assertRaisesRegex(ValueError, "no PLACE occurrence"):
+            ref.receive_application(app, Assignment(), {}, lambda _: self.fail("eager value"),
+                lambda expression, context: 2)
+        self.assertEqual(stores, [])
 
     def test_lone_place_is_the_assignment_occurrence(self):
         # 1 + (v := 2) + 3 (E34A): the assignment inside the group has the place v by itself as its left argument

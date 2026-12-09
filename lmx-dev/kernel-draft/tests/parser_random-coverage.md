@@ -8,7 +8,7 @@ Kinds (`field\run`): 0-3 words; 4 quoted strings (multiline in family 3); 5 numb
 
 Status: **covered**; **partial** (the missing part is named in the row); **not covered**; **not a parser rule** (a semantic or translator statement, outside the parser test).
 
-Totals over 288 rule rows: covered 204, partial 34, not covered 42, not a parser rule 8.
+Totals over 288 rule rows: covered 207, partial 37, not covered 36, not a parser rule 8.
 
 ## 1. Structures and elementary values
 
@@ -131,15 +131,15 @@ Totals over 288 rule rows: covered 204, partial 34, not covered 42, not a parser
 | 2.3.4 | 2.3 | Example: head: arg0, arg1 gives head two fields. | 10 | comma in a short form | covered |
 | 2.3.5 | 2.3 | Example: head: arg0; arg1 ends the short form before arg1. | 10 | 10 (head: arg0; arg1) | covered |
 | 2.3.6 | 2.3 | Example: (a bc d; efgh sdf; ddg g) has three anonymous child Structures. | 6 | segmented | covered |
-| 2.3.7 | 2.3 | A segment may span several nonblank lines at its level. | 6 | - | not covered |
+| 2.3.7 | 2.3 | A segment may span several nonblank lines at its level. | 12 | 12 (which 5: a segment spans its lines at its level) | covered |
 | 2.3.8 | 2.3 | Example: (1; 2) and f(1; 2): the region holds two anonymous Structures. | 6 | (1; 2) | partial (f(1; 2), with a Frame body, is not generated) |
-| 2.3.9 | 2.3 | The same rule applies in vertical bodies, square brackets, the document root and a local Mix document. | 6 | - | not covered |
+| 2.3.9 | 2.3 | The same rule applies in vertical bodies, square brackets, the document root and a local Mix document. | 12 | 12 (which 4: a semicolon in a vertical body) | partial (vertical bodies covered; square brackets, the root and a local Mix document are not generated) |
 | 2.3.10 | 2.3 | A sequence of fields can be written with spaces or commas: f(a b) and f(a, b). | base | separators | covered |
-| 2.3.11 | 2.3 | Ordinary actuals: subtract(right + 1, left) makes the boundary after a computed value clear. | - | - | not covered (no operator in actuals) |
-| 2.3.12 | 2.3 | The operator := does not open a short form: f(a := 1 b := 2) and f(a := 1, b := 2). | - | - | not covered |
-| 2.3.13 | 2.3 | A semicolon retains its structural role; it is not an ordinary actual separator. | 6 | - | not covered |
+| 2.3.11 | 2.3 | Ordinary actuals: subtract(right + 1, left) makes the boundary after a computed value clear. | 12 | 12 (which 0: a computed actual between commas) | covered |
+| 2.3.12 | 2.3 | The operator := does not open a short form: f(a := 1 b := 2) and f(a := 1, b := 2). | 12 | 12 (which 1: named actuals between commas) | partial (the comma form covered; the spaced form f(a := 1 b := 2) is open, not generated) |
+| 2.3.13 | 2.3 | A semicolon retains its structural role; it is not an ordinary actual separator. | 12 | 12 (which 2: a semicolon in a head body) | covered |
 | 2.3.14 | 2.3 | Separators inside a nested region belong to that region. | 6 | nested groups | covered |
-| 2.3.15 | 2.3 | One trailing separator is allowed, including at file root. | base | - | not covered |
+| 2.3.15 | 2.3 | One trailing separator is allowed, including at file root. | 12 | 12 (which 3: one trailing separator in bounded bodies) | partial (bounded bodies covered; the file root is open, not generated) |
 | 2.3.16 | 2.3 | Repeated separators a,,c and a;;c preserve a skipped position. | 6 | ,, (family 6); ;; (segmented) | covered |
 | 2.3.17 | 2.3 | Repeated separators a,;c and a;,c preserve a skipped position. | 6 | 6 (segmented: ;; , ;, ;) | covered |
 | 2.3.18 | 2.3 | A leading separator can skip the first position. | 6 | 6 (leading comma skips the first position) | covered |

@@ -7,7 +7,7 @@ include: "<stddef.h>"
 # Word bytes: the set written out in grammar 1.2; every other byte, including @, $, _ and non-ASCII, is a word byte.
 # The sign and structure lists are those of grammar 1.2 (commit 8b6c65e0b).
 # A dot inside a word is a byte of the word (7.3): inside, at the end and doubled; only a leading dot is the sign. Strings keep their spelling as written.
-# One family per source: source i has the family 1 + i mod 11 (the families numbered in the comments below) and the base
+# One family per source: source i has the family 1 + i mod 12 (the families numbered in the comments below) and the base
 # constructs, which every source may hold. A construct of another family in a source is a generator fault, counted as kind 7.
 ParserRandomCheck:
     return: int
@@ -148,8 +148,8 @@ ParserRandomCheck:
             st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_nocomma := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_short := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
-            # one slot for each family 0..11: the families are numbered 1..11 and the other-family gate reads every slot
-            family_used := (cast: (@size_t) Memory\count_size\allocate(12U, sizeof(size_t)))
+            # one slot for each family 0..12: the families are numbered 1..12 and the other-family gate reads every slot
+            family_used := (cast: (@size_t) Memory\count_size\allocate(13U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -604,6 +604,59 @@ ParserRandomCheck:
                     dump_str\add("atom \"3\"\n")
                     text_str\add("f: - 2\n+ 3\n")
         ---
+        segment_forms:
+            size_t: which
+            run:
+                family_mark\add(12U)
+                # 2.3.7: a segment may span several nonblank lines at its level and ends at a semicolon or at its body's end;
+                # 2.3.9: in a vertical body a semicolon divides the contents into segments, each an anonymous Structure;
+                # 2.3.11: a comma segment with a sign at its own level is an anonymous Structure, so the boundary after a computed value is clear;
+                # 2.3.12: := opens no short form, and each comma segment that holds := is a named actual; 2.3.13: a semicolon is not an actual separator;
+                # 2.3.15: one trailing separator is allowed and adds no field
+                size_t: pos pick\value(2U)
+                if: which = 0U
+                    if: pos = 0U
+                        text_str\add("subtract(right + 1, left)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    structure fields=3\n      atom \"right\"\n      atom \"+\"\n      atom \"1\"\n    atom \"left\"\n")
+                    if: pos = 1U
+                        text_str\add("subtract(left, right + 1)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"subtract\" body=structure fields=2\n    atom \"left\"\n    structure fields=3\n      atom \"right\"\n      atom \"+\"\n      atom \"1\"\n")
+                if: which = 1U
+                    if: pos = 0U
+                        text_str\add("f(a := 1, b := 2)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"1\"\n    structure fields=3\n      atom \"b\"\n      atom \":=\"\n      atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("f(a := 1, b)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=3\n      atom \"a\"\n      atom \":=\"\n      atom \"1\"\n    atom \"b\"\n")
+                if: which = 2U
+                    if: pos = 0U
+                        text_str\add("f(1; 2)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
+                    if: pos = 1U
+                        text_str\add("f(a, b; c)\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      atom \"c\"\n")
+                if: which = 3U
+                    if: pos = 0U
+                        text_str\add("(a, b,)\n")
+                        dump_str\add("structure fields=1\n  structure fields=2\n    atom \"a\"\n    atom \"b\"\n")
+                    if: pos = 1U
+                        text_str\add("(1; 2;)\n")
+                        dump_str\add("structure fields=1\n  structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
+                if: which = 4U
+                    if: pos = 0U
+                        text_str\add("f:\n    a b; c\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      atom \"c\"\n")
+                    if: pos = 1U
+                        text_str\add("f:\n    1; 2\n")
+                        dump_str\add("structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"1\"\n    structure fields=1\n      atom \"2\"\n")
+                if: which = 5U
+                    if: pos = 0U
+                        text_str\add("(a bc\nd; efgh sdf; ddg g)\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    structure fields=3\n      atom \"a\"\n      atom \"bc\"\n      atom \"d\"\n    structure fields=2\n      atom \"efgh\"\n      atom \"sdf\"\n    structure fields=2\n      atom \"ddg\"\n      atom \"g\"\n")
+                    if: pos = 1U
+                        text_str\add("(a b\nc)\n")
+                        dump_str\add("structure fields=1\n  structure fields=3\n    atom \"a\"\n    atom \"b\"\n    atom \"c\"\n")
+        ---
         sign_atom:
             run:
                 # 1.2: a sign is an atom of its own; the signs here are those of the grammar except : . \ , ; ( ) [ ] { } # and the quotes
@@ -641,7 +694,7 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
-            current_family := 1U + case_index % 11U
+            current_family := 1U + case_index % 12U
             expect_refused := 0U
             after_group := 0U
             wrapped := 0U
@@ -655,7 +708,7 @@ ParserRandomCheck:
             depth_next := 0U
             prev_word := 0U
             size_t: fam_clear 0U
-            while: fam_clear < 12U
+            while: fam_clear < 13U
                 family_used[fam_clear] := 0U
                 fam_clear := fam_clear + 1U
             popped := 0U
@@ -669,6 +722,9 @@ ParserRandomCheck:
             # families 9 and 10 are written from their rules as source forms and boundaries (chapters 1, 2 and 7)
             if: current_family = 11U
                 vertical_lines\run(pick\value(4U))
+                return: text_used
+            if: current_family = 12U
+                segment_forms\run(pick\value(6U))
                 return: text_used
             if: current_family = 9U
                 source_form\run(pick\value(5U))
@@ -2082,7 +2138,7 @@ ParserRandomCheck:
             run:
                 # one family per source: a construct of another family in it is a generator fault
                 size_t: other 1U
-                while: other < 12U
+                while: other < 13U
                     if: other != current_family && family_used[other] != 0U
                         report\run(7U, "a construct of another family is in the source", "", 0)
                         return
@@ -2279,7 +2335,7 @@ ParserRandomCheck:
                 size_t: kind 0U
                 while: kind < 10U
                     size_t: fam 1U
-                    while: fam < 12U
+                    while: fam < 13U
                         size_t: count_hit family_hits[kind * 16U + fam]
                         if: count_hit != 0U
                             @char: kind_text digits\make(kind)

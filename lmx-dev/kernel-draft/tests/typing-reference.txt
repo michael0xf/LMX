@@ -6890,3 +6890,699 @@ probe:
     run:
         ch := k
 refused E16 1 22 2
+== refuse_assign_to_an_operation 591 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        1 + 2 := 3
+refused E8 1 22 0
+== refuse_assign_to_a_literal 587 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        1 := a
+refused E8 1 22 0
+== refuse_assign_to_a_call 597 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        two\go(a b) := 1
+refused E8 1 22 0
+== refuse_assign_to_an_address 588 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        @a := p
+refused E8 1 22 0
+== refuse_assign_to_a_group_of_a_sum 593 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a + b) := 1
+refused E8 1 22 0
+== refuse_group_of_two_answered_by_three 597 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a b) := (1 2 3)
+refused E8 1 22 1
+== refuse_group_answered_by_a_number 591 18
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a b) := 1
+refused E8 1 22 1
+== refuse_group_member_that_is_no_place 595 20
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a 1) := (b a)
+refused E8 1 22 0 1
+== take_group_of_places 595 96
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a b) := (b a)
+list code
+  (:= (a b)<?> (b a)<?>)<?>
+list group
+  a<int>
+  b<int>
+list group
+  b<int>
+  a<int>
+== take_group_of_places_by_pairs 595 102
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a r) := (r a)
+list code
+  (:= (a r)<?> (r a)<?>)<?>
+list group
+  a<int>
+  r<double>
+list group
+  r<double>
+  a<int>
+== refuse_group_pair_admission 595 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        (a k) := (r p)
+refused E16 1 22 2 1
+== take_group_value_into_one_place 591 67
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        a := (1 2)
+list code
+  (:= a<int> (1 2)<?>)<int>
+list group
+  1<int>
+  2<int>
+== take_door_word_as_a_place 593 38
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        c.errno := 0
+list code
+  (:= c.errno<?> 0<int>)<?>
+== take_dereference_as_a_place 588 50
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        \p := 3
+list code
+  (:= (pre \ p<@int>)<int> 3<int>)<int>
+== take_member_as_a_place 589 53
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        q\m := 3
+list code
+  (:= (\ q<@Rec> m<int>)<int> 3<int>)<int>
+== take_element_as_a_place 592 61
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    return: int
+    run:
+        arr[1] := 3
+list code
+  (:= arr[]<int> 3<int>)<int>
+list square
+  1<int>

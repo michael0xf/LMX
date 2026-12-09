@@ -331,6 +331,32 @@ SAME = {
 }
 CASES.update(SAME)
 
+# the contract of an assignment := (E8; the book, 14.2): the left side is a place, or a group of places that a group of as many values
+# answers by position; the path is that of the start of the left side that is no place, or of the sign where the groups do not match. A group
+# value into one place is no E8: it is an lmx, and the TYPE of the place judges it
+ASSIGNMENT = {
+    "refuse_assign_to_an_operation": case("1 + 2 := 3", refused_at("E8", 0)),
+    "refuse_assign_to_a_literal": case("1 := a", refused_at("E8", 0)),
+    "refuse_assign_to_a_call": case("two\\go(a b) := 1", refused_at("E8", 0)),
+    "refuse_assign_to_an_address": case("@a := p", refused_at("E8", 0)),
+    "refuse_assign_to_a_group_of_a_sum": case("(a + b) := 1", refused_at("E8", 0)),
+    "refuse_group_of_two_answered_by_three": case("(a b) := (1 2 3)", refused_at("E8", 1)),
+    "refuse_group_answered_by_a_number": case("(a b) := 1", refused_at("E8", 1)),
+    "refuse_group_member_that_is_no_place": case("(a 1) := (b a)", refused_at("E8", 0, 1)),
+    "take_group_of_places": case("(a b) := (b a)",
+        "list code\n  (:= (a b)<?> (b a)<?>)<?>\nlist group\n  a<int>\n  b<int>\nlist group\n  b<int>\n  a<int>\n"),
+    "take_group_of_places_by_pairs": case("(a r) := (r a)",
+        "list code\n  (:= (a r)<?> (r a)<?>)<?>\nlist group\n  a<int>\n  r<double>\nlist group\n  r<double>\n  a<int>\n"),
+    "refuse_group_pair_admission": case("(a k) := (r p)", refused_at("E16", 2, 1)),
+    "take_group_value_into_one_place": case("a := (1 2)",
+        "list code\n  (:= a<int> (1 2)<?>)<int>\nlist group\n  1<int>\n  2<int>\n"),
+    "take_door_word_as_a_place": case("c.errno := 0", "list code\n  (:= c.errno<?> 0<int>)<?>\n"),
+    "take_dereference_as_a_place": case("\\p := 3", "list code\n  (:= (pre \\ p<@int>)<int> 3<int>)<int>\n"),
+    "take_member_as_a_place": case("q\\m := 3", "list code\n  (:= (\\ q<@Rec> m<int>)<int> 3<int>)<int>\n"),
+    "take_element_as_a_place": case("arr[1] := 3", "list code\n  (:= arr[]<int> 3<int>)<int>\nlist square\n  1<int>\n"),
+}
+CASES.update(ASSIGNMENT)
+
 
 def main(argv: list[str]) -> None:
     parts = []

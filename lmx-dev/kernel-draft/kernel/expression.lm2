@@ -472,12 +472,7 @@ Expression:
                 if: required != 0
                     return: required
                 i := i + 1U
-            # and the TYPE of every node, once the tree is final, where a TYPE stands for a value (E15)
-            if: Typing\walk_to_int\assign(walk) < 0
-                return: -1
-            if: Typing\walk_to_int\values(walk) != 0
-                return: 1
-            return: Typing\walk_to_int\admission(walk)
+            return: 0
     ---
     walk_index_to_int:
         @ExpressionWalk: walk

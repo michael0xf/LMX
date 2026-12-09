@@ -83,6 +83,9 @@ ExpressionCheck:
                             @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
                             if: grouping != 0
                                 outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                                # the analysis of the TYPEs is read only where the case asks for them
+                                if: outcome = 0 && typed != 0
+                                    outcome := Typing\walk_to_int\analyse(grouping)
                                 if: outcome = 0
                                     used := ExpressionCheck\arena_grouping_written_typed\lists(arena grouping written typed)
                                 Expression\walk_to_int\release(grouping)

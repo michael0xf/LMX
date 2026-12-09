@@ -32,6 +32,16 @@ Typing:
                 index := index + 1U
             Memory\address\free(stack)
             return: 0
+        # the analysis of what the grouping made, as a call of its own after Expression\walk_refusal_to_int\group: the TYPE of every node,
+        # then the refusals that need it, in the order of the rules: a TYPE for a value (E15), the contract of an assignment (E8), a place
+        # that does not take its value (E16). 0, 1 where one is refused (walk\refusal), -1 where memory is short
+        analyse:
+            int: outcome Typing\walk_to_int\assign(walk)
+            if: outcome != 0
+                return: outcome
+            if: Typing\walk_to_int\values(walk) != 0 || Typing\walk_to_int\places(walk) != 0
+                return: 1
+            return: Typing\walk_to_int\admission(walk)
         # where a value is required, an expression that is a TYPE is refused (E15): the actuals of a method, the initializer of a
         # declaration, the expression of a cast after its TYPE, of a length, of a return in the CODE of a method, of an index or of a slice;
         # the slot of the field of the expression is the refusal's. 0, or 1 where one is refused
@@ -46,6 +56,16 @@ Typing:
                         return: Expression\walk_rule_slot_to_int\refused(walk "E15" walk\nodes[root - 1U]\slot)
                     at := at + 1U
                 index := index + 1U
+            return: 0
+        # the contract of an assignment := (E8; the book, 14.2): its left side is a place, or a group of several expressions each of which
+        # is a place that a group of as many values answers, matched by position; a scalar that is surely no group of values is no answer
+        # to a group of places. 0, or 1 where one is refused
+        places:
+            size_t: number 1U
+            while: number <= walk\node_count
+                if: Typing\walk_size_t_to_int\contracted(walk number) != 0
+                    return: 1
+                number := number + 1U
             return: 0
         # where a place takes a value, the value must be one that the place takes (E16): the initializer of a declaration, the actuals of a
         # method, the expression of a return of the CODE and the right side of an assignment :=; where the TYPE of either is not known
@@ -404,6 +424,15 @@ Typing:
         @ExpressionWalk: walk
         size_t: number
         return: size_t
+        # how many expressions an expression is, with the groups that wrap one expression taken off it: those of a group of several or
+        # of none, one for anything else
+        members:
+            @KernelArena: arena walk\binding\arena
+            size_t: at Expression\walk_node_to_size_t\unwrapped(walk number)
+            @ExpressionNode: here walk\nodes + (at - 1U)
+            if: here\form != Expression\forms\operand || here\opens = 0U || Printer\arena_place\field(arena here\slot) != Printer\field\group
+                return: 1U
+            return: walk\lists[here\opens - 1U]\count
         # the @ that the first word of the path ending at a node starts with, which are pointers taken of the whole path (@x\y is the
         # address of x\y); 0 where the node is no path and starts with none
         leading:
@@ -698,14 +727,80 @@ Typing:
         @ExpressionWalk: walk
         size_t: number
         return: int
-        # an assignment :=, whose right side the TYPE of the left side takes: 0, or 1 where it does not (E16)
+        # an assignment :=, whose right side the TYPE of the left side takes: 0, or 1 where it does not (E16); the values of a group take
+        # the TYPEs of the places of a group of as many, one by one
         assigned:
             @KernelArena: arena walk\binding\arena
             @ExpressionNode: made walk\nodes + (number - 1U)
             if: made\form != Expression\forms\infix || Names\arena_slot\lookup(arena made\slot) != walk\assign
                 return: 0
+            size_t: count Typing\walk_size_t_to_size_t\members(walk made\left)
+            if: count != 1U && count = Typing\walk_size_t_to_size_t\members(walk made\right)
+                size_t: at 0U
+                while: at < count
+                    @ExpressionNode: into walk\nodes + (Expression\walk_node_to_size_t\unwrapped(walk Typing\walk_size_t_size_t_to_size_t\member(walk made\left at)) - 1U)
+                    if: Typing\walk_into_size_t_to_int\taken(walk into Typing\walk_size_t_size_t_to_size_t\member(walk made\right at)) != 0
+                        return: 1
+                    at := at + 1U
+                return: 0
+            if: count != 1U
+                return: 0
             @ExpressionNode: into walk\nodes + (made\left - 1U)
             return: Typing\walk_into_size_t_to_int\taken(walk into made\right)
+        # the contract of an assignment :=: 0, or 1 where it is refused (E8): a left side that is no place, at its start; a group of places
+        # that a group of as many values does not answer, a member that is no place at its start, the rest at the sign
+        contracted:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\infix || Names\arena_slot\lookup(arena made\slot) != walk\assign
+                return: 0
+            size_t: count Typing\walk_size_t_to_size_t\members(walk made\left)
+            if: count = 1U
+                if: Typing\walk_size_t_to_int\place(walk made\left) = 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E8" Expression\walk_node_to_ref\first(walk made\left))
+                return: 0
+            size_t: at 0U
+            while: at < count
+                size_t: member Typing\walk_size_t_size_t_to_size_t\member(walk made\left at)
+                if: Typing\walk_size_t_to_int\place(walk member) = 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E8" Expression\walk_node_to_ref\first(walk member))
+                at := at + 1U
+            if: Typing\walk_size_t_to_size_t\members(walk made\right) = count
+                return: 0
+            # a value that is no group answers a group of places only where it is not surely a scalar: an lmx is grouped by its own contract
+            if: Typing\walk_size_t_to_size_t\members(walk made\right) = 1U && Typing\arena_made_to_int\number(arena walk\nodes + (Expression\walk_node_to_size_t\unwrapped(walk made\right) - 1U)) = 0
+                return: 0
+            return: Expression\walk_rule_slot_to_int\refused(walk "E8" made\slot)
+        # whether an expression is a place, with the groups that wrap one expression taken off it: a variable, a member of a path, a
+        # dereference, an index; a door word is the name of what C holds, and a variable of C is one; what is none is a number, an
+        # operation, a call, a TYPE, the address of a word; what Binding bound to nothing, a label, is taken
+        place:
+            @KernelArena: arena walk\binding\arena
+            size_t: at Expression\walk_node_to_size_t\unwrapped(walk number)
+            @ExpressionNode: here walk\nodes + (at - 1U)
+            if: here\form = Expression\forms\subscript
+                return: 1
+            if: here\form = Expression\forms\prefix || here\form = Expression\forms\infix
+                @ExpressionSign: sign Expression\walk_slot_to_ref_sign\of(walk here\slot)
+                if: sign = 0 || sign\kind != Expression\kinds\step
+                    return: 0
+                if: here\form = Expression\forms\prefix
+                    return: 1
+                at := here\right
+                here := walk\nodes + (at - 1U)
+            if: here\form != Expression\forms\operand
+                return: 0
+            int: field Printer\arena_place\field(arena here\slot)
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(walk\binding here\slot)
+            if: field = Printer\field\square
+                return: (cast: (int) (result = 0 || result\kind = Binding\denotes\variable || result\kind = Binding\denotes\door))
+            if: field != Printer\field\atom
+                return: 0
+            if: result = 0
+                return: 1
+            if: Builder\word\ats(Names\arena_slot\lookup(arena here\slot)) != 0U
+                return: 0
+            return: (cast: (int) (result\kind = Binding\denotes\variable || result\kind = Binding\denotes\door))
         # whether an expression, with the groups that wrap one expression taken off it, is a minus before a literal
         negated:
             @KernelArena: arena walk\binding\arena
@@ -714,6 +809,17 @@ Typing:
             if: here\form != Expression\forms\prefix
                 return: 0
             return: (cast: (int) (Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena here\slot) "-") != 0))
+    ---
+    walk_size_t_size_t_to_size_t:
+        @ExpressionWalk: walk
+        size_t: number
+        size_t: at
+        return: size_t
+        # the expression at at among those of the group that an expression is, with the groups that wrap one expression taken off it
+        member:
+            size_t: gathered Expression\walk_node_to_size_t\unwrapped(walk number)
+            size_t: opens walk\nodes[gathered - 1U]\opens
+            return: walk\roots[walk\lists[opens - 1U]\first + at]
     ---
     walk_size_t_to_ref:
         @ExpressionWalk: walk

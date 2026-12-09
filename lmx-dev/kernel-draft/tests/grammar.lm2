@@ -3,7 +3,7 @@ include: "<stddef.h>"
 # The strict subparser of the graph (design/stage-3-translator/G-SUBPARSER.md): each case of grammar-reference.txt
 # (lmx-dev/redesign/sonnet/grammar/grammar_samples.py) is a group whose method run is read with the group as its DATA,
 # and the markup written as the case holds it: a line per node, its parts two spaces deeper, after a leaf the text of its
-# item, and after a call, a declaration, a member or a branch the head of its Frame.
+# item, and after a call, a declaration, a member, a branch, a frame, an index or a square the head of its Frame or square.
 GrammarCheck:
     return: int
     run:
@@ -159,7 +159,7 @@ GrammarCheck:
             size_t: count \(cast: (@size_t) slots[1])
             @lmx: text 0
             int: framed 0
-            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0 || Printer\arena_name_word\equals(arena role "call") != 0 || Printer\arena_name_word\equals(arena role "declaration") != 0
+            if: Printer\arena_name_word\equals(arena role "member") != 0 || Printer\arena_name_word\equals(arena role "branch") != 0 || Printer\arena_name_word\equals(arena role "call") != 0 || Printer\arena_name_word\equals(arena role "declaration") != 0 || Printer\arena_name_word\equals(arena role "frame") != 0 || Printer\arena_name_word\equals(arena role "index") != 0 || Printer\arena_name_word\equals(arena role "square") != 0
                 framed := count = 1U && Records\value\type_of((cast: (@byte) first[0])) = Types\arena_to_ref_lmx\structure(arena) && Names\arena_slot\lookup(arena first) != 0
             if: framed != 0
                 # the head of a Frame as toLmx writes it, its body left out

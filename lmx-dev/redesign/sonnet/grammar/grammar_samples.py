@@ -212,7 +212,8 @@ code
       operator +
       literal 1
   if
-    index a[i]
+    index a[]
+      name i
     operator ?
     literal 1
     operator :
@@ -222,7 +223,8 @@ code
   if
     group
       name x
-    square [0]
+    square []
+      literal 0
     operator =
     literal 1
     group
@@ -254,14 +256,16 @@ code
     path
       name p
       composite
-        square [1]
+        square []
+          literal 1
         name q
       name r
   expression
     path
       name p
       composite
-        square [1]
+        square []
+          literal 1
         name q
   expression
     path
@@ -270,7 +274,8 @@ code
       name t
   expression
     path
-      index v[i]
+      index v[]
+        name i
       name w
   expression
     operator \
@@ -284,6 +289,167 @@ code
       name t
     operator :=
     literal 5
+"""),
+    # a square has the occurrences of its body as parts, whatever it is: an index, a slice, an operation or an Array; a Frame
+    # in it is a frame, for what its head names decides, and a group ends the square's reading
+    "squares": (r"""probe:
+    return: int
+    run:
+        x := a[i]
+        x := a[lo():hi():step()]
+        x := a[lo:hi:step]
+        x := a[::2]
+        x := a[flag ? 1 : 2:6]
+        x := a[b[i]][j]
+        x := a[f: (g(1))]
+        x := a[length(b) - 1]
+        c := A [*] B
+        c := A [*: 1:0] B
+        c := A [*(1:0)] B
+        c := A [+: 1:0; reduce := min] B
+        c := [+: 1:] A
+        x := [1 2; 3 4]
+        x := a[(f(x))]
+        x := a[p\q]
+""", r"""data
+  result return: int
+  member run:
+code
+  expression
+    name x
+    operator :=
+    index a[]
+      name i
+  expression
+    name x
+    operator :=
+    index a[]
+      frame lo:
+      operator :
+      frame hi:
+      operator :
+      frame step:
+  expression
+    name x
+    operator :=
+    index a[]
+      frame lo:
+        frame hi:
+          name step
+  expression
+    name x
+    operator :=
+    index a[]
+      operator ::
+      literal 2
+  expression
+    name x
+    operator :=
+    index a[]
+      name flag
+      operator ?
+      literal 1
+      operator :
+      literal 2
+      operator :
+      literal 6
+  expression
+    name x
+    operator :=
+    index a[]
+      index b[]
+        name i
+    square []
+      name j
+  expression
+    name x
+    operator :=
+    index a[]
+      frame f:
+        group
+          call g:
+            literal 1
+  expression
+    name x
+    operator :=
+    index a[]
+      frame length:
+        name b
+      operator -
+      literal 1
+  expression
+    name c
+    operator :=
+    name A
+    square []
+      operator *
+    name B
+  expression
+    name c
+    operator :=
+    name A
+    square []
+      frame *:
+        literal 1
+        operator :
+        literal 0
+    name B
+  expression
+    name c
+    operator :=
+    name A
+    square []
+      operator *
+      group
+        literal 1
+        operator :
+        literal 0
+    name B
+  expression
+    name c
+    operator :=
+    name A
+    square []
+      frame +:
+        literal 1
+        operator :
+        literal 0
+      name reduce
+      operator :=
+      name min
+    name B
+  expression
+    name c
+    operator :=
+    square []
+      frame +:
+        literal 1
+        operator :
+    name A
+  expression
+    name x
+    operator :=
+    square []
+      group
+        literal 1
+        literal 2
+      group
+        literal 3
+        literal 4
+  expression
+    name x
+    operator :=
+    index a[]
+      group
+        call f:
+          name x
+  expression
+    name x
+    operator :=
+    index a[]
+      path
+        name p
+        name q
 """),
     # actuals are the occurrences of the body of a call, adjacent values are not joined, a group holds its own
     "actuals": (r"""probe:

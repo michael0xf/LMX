@@ -5,13 +5,16 @@ include: "<stddef.h>"
 # occurrence in its expressions, as a Structure of its arena named by the role word: [the address of the first slot of
 # the node, the count of its slots, the roles of its parts...]. The occurrences of an expression are left in a stream:
 # which of them an operator binds, and which a condition and a block are, is for the grouper, once the names are
-# resolved. A keyword has its role wherever it stands, with the stream of its body for parts. It resolves no name and
-# executes nothing; the walk keeps its own stack.
+# resolved. A keyword has its role wherever it stands, with the stream of its body for parts. A square has the stream of
+# its body for parts, and a Frame in it is a frame: an operation, a call or the start of a slice, by what its head names.
+# It resolves no name and executes nothing; the walk keeps its own stack.
 Grammar:
+    # the kind of a body: the items of CODE or of DATA, the occurrences of an expression, those of a square apart
     kind:
         int: code 0
         int: data 1
         int: occurrences 2
+        int: squared 3
     ---
     arena_data_code:
         @KernelArena: arena
@@ -44,7 +47,8 @@ Grammar:
             while: walk\count != 0U && walk\failed = 0
                 walk\count := walk\count - 1U
                 @GrammarStep: step walk\steps + walk\count
-                if: step\kind = Grammar\kind\occurrences
+                walk\kind := step\kind
+                if: step\kind = Grammar\kind\occurrences || step\kind = Grammar\kind\squared
                     Grammar\walk_list_from_past_into\fill(walk, step\list, step\from, step\past, step\into)
                 else:
                     Grammar\walk_list_from_past_into_data\fill(walk, step\list, step\from, step\past, step\into, step\kind)
@@ -211,6 +215,8 @@ Grammar:
             @char: word Grammar\arena_name_to_char\keyword(arena head)
             if: word = 0
                 word := "call"
+                if: walk\kind = Grammar\kind\squared
+                    word := "frame"
             named\stream(word)
         # a declaration Frame: a modifier holds declarations, a TYPE its declared name and the value written after it
         declaration:
@@ -298,7 +304,10 @@ Grammar:
             size_t: parts Grammar\arena_list_from_past_to_size_t\occurrences(walk\arena list from past)
             @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role place count parts)
             if: made != 0 && parts != 0U
-                Grammar\walk_list_from_past_into_kind\push(walk list from past made Grammar\kind\occurrences)
+                int: kind Grammar\kind\occurrences
+                if: Grammar\role_to_int\squared(role) != 0
+                    kind := Grammar\kind\squared
+                Grammar\walk_list_from_past_into_kind\push(walk list from past made kind)
             return: made
     ---
     walk_parent_at_list_from_past:
@@ -345,8 +354,8 @@ Grammar:
         size_t: at
         @lmx: list
         size_t: index
-        # the node of the field at index into part at of parent; a Frame is a keyword, a declaration or a call, a group has
-        # the occurrences of its fields as parts, a word written with a prefix the parts of its name
+        # the node of the field at index into part at of parent: a Frame is a keyword, a declaration or a call, a word written
+        # with a prefix has the parts of its name
         single:
             @KernelArena: arena walk\arena
             @@: place (cast: (@@) list\storage) + index
@@ -354,19 +363,24 @@ Grammar:
             if: kind = Printer\field\frame
                 Grammar\walk_parent_at_list_index_data\frame(walk parent at list index Grammar\kind\code)
                 return
-            @char: role Grammar\arena_list_at_past_to_char\role(arena list index index + 1U)
-            if: kind = Printer\field\group
-                @lmx: body (cast: (@lmx) \place)
-                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
-                return
             @lmx: name Names\arena_slot\lookup(arena place)
             if: kind = Printer\field\atom && Printer\arena_name\composite(arena name) != 0
                 @lmx: made Grammar\walk_parent_at_role_first_count_parts\put(walk parent at "composite" place 1U length(name))
-                @@: parts (cast: (@@) name\storage)
                 size_t: k 0U
                 while: made != 0 && k < length(name)
-                    Grammar\walk_parent_at_role_first_count_parts\put(walk made k Grammar\arena_list_at_past_to_char\role(arena name k k + 1U) parts + k 1U 0U)
+                    Grammar\walk_parent_at_list_index\part(walk made k name k)
                     k := k + 1U
+                return
+            part()
+        # a group or a square has the occurrences of its body as parts, any other field is a leaf
+        part:
+            @KernelArena: arena walk\arena
+            @@: place (cast: (@@) list\storage) + index
+            int: kind Printer\arena_place\field(arena place)
+            @char: role Grammar\arena_list_at_past_to_char\role(arena list index index + 1U)
+            if: kind = Printer\field\group || kind = Printer\field\square
+                @lmx: body (cast: (@lmx) \place)
+                Grammar\walk_parent_at_role_place_count_list_from_past\made(walk parent at role place 1U body 0U length(body))
                 return
             Grammar\walk_parent_at_role_first_count_parts\put(walk parent at role place 1U 0U)
     ---
@@ -606,6 +620,13 @@ Grammar:
         # the sign \ alone, which joins the steps of a path
         backslash:
             return: Printer\arena_place\field(arena place) = Printer\field\atom && Printer\arena_name_word\equals(arena, Names\arena_slot\lookup(arena place), "\\") != 0
+    ---
+    role_to_int:
+        @char: role
+        return: int
+        # a role whose body is read as a square's: a square, a word glued to one, or a Frame in one
+        squared:
+            return: Memory\left_right\compare(role "square") = 0 || Memory\left_right\compare(role "index") = 0 || Memory\left_right\compare(role "frame") = 0
     ---
     arena_name_to_char:
         @KernelArena: arena

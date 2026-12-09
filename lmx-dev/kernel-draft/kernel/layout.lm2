@@ -635,5 +635,6 @@ layout:
         size_t: count
         size_t: capacity
         int: failed
+        int: kind
 end: layout
 sys\c\layout:

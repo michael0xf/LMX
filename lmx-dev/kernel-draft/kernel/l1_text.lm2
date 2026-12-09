@@ -29,6 +29,15 @@ L1Text:
                 return: 0
         ---
     ---
+    # whether a door name, without its door c., is a C struct tag the platform gives (the documented facts of the bootstrap: c.timespec
+    # is struct timespec and c.dirent is struct dirent; bootstrap README, native TLS and platform TYPEs)
+    struct_tag:
+        @char: text
+        size_t: count
+        return: int
+        is:
+            return: L1Text\words\equals\text(text count "timespec") != 0 || L1Text\words\equals\text(text count "dirent") != 0
+    ---
     # The C spelling of a system TYPE by its name, the receiver of the C names: the C99 spellings of the former primitive table
     # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
     # are the spellings of their TYPEs. A name that C spells no type (lmx) and a text that is no system name give 0.

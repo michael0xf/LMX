@@ -246,6 +246,7 @@ L1EmitDecl:
             @char: base 0
             size_t: base_size 0U
             size_t: steps 0U
+            int: struct_base 0
             @char: printed 0
             size_t: printed_size 0U
             @lmx: declared L1Graph\declaration_type\record(arena current)
@@ -278,10 +279,17 @@ L1EmitDecl:
                 steps := L1Graph\pointer_depth\leading(arena head)
                 base := (cast: (@char) head\storage) + steps
                 base_size := length(head) - steps
+                # a bare @ is a pointer to void: it has no base name (section 19)
+                if: base_size = 0U
+                    base := "void"
+                    base_size := 4U
                 # a door name c.T is the foreign C type T, written without its door (L1_spec section 21)
                 if: base_size > 2U && base[0] = 'c' && base[1] = '.'
                     base := base + 2U
                     base_size := base_size - 2U
+                    # a struct tag the platform gives is written with its struct (section 7r)
+                    if: L1Text\struct_tag\is(base base_size) != 0
+                        struct_base := 1
                 if: name = 0
                     @lmx: value \current
                     if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena)
@@ -302,6 +310,8 @@ L1EmitDecl:
             if: protected_target != 0 || (fixed != 0 && steps = 0U)
                 if: text_put\add("const ") != 0
                     return: refusal\refuse(0, owner\of(arena current name))
+            if: struct_base != 0 && text_put\add("struct ") != 0
+                return: refusal\refuse(0, owner\of(arena current name))
             if: word\write(arena base base_size) != 0 || text_put\add(" ") != 0
                 return: refusal\refuse(0, owner\of(arena current name))
             size_t: k 0U

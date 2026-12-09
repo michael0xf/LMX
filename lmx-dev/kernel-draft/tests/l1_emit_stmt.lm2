@@ -118,6 +118,9 @@ L1EmitStmtCheck:
             # a type that is a door c.T is written as its C name (L1_spec section 21)
             if: written\expect("@c.FILE: f\n" "    FILE * f;\n") != 0
                 return: 50
+            # a struct tag of the platform is written with its struct (section 7r)
+            if: written\expect("@c.timespec: t\n" "    struct timespec * t;\n") != 0
+                return: 51
             # a square glued after a word is the head of a call: its parts are written, then its actuals (records 819 and 820)
             if: written\expect("items[index]: 0\n" "    items[index](0);\n") != 0
                 return: 21

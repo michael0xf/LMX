@@ -82,6 +82,15 @@ L1EmitExpr:
         memory:
             return: "out of memory for an expression text"
         ---
+        type_class:
+            return: "a TYPE argument of sizeof is read by binding: with no binding log its class is not known, so an @ argument is refused"
+        ---
+        native_callback:
+            return: "sys\\c\\callback needs the callback runtime of the bootstrap, which has no LMX description (section 7r)"
+        ---
+        zero_type:
+            return: "sys\\c\\zero takes one foreign object TYPE c.T (L2 section 21)"
+        ---
     ---
     # a refusal: the rule and the graph name of the node it refuses are written into the caller's records while they are
     # empty; the stream stops, and the result is 1
@@ -368,7 +377,12 @@ L1EmitExpr:
             # written with U, which a C99 decimal constant takes as the first unsigned type that fits it (section 7n)
             @lmx: target kind_type
             int: sized 0
-            if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+            size_t: radix 10U
+            if: fields\family = Types\arena_to_ref_lmx\hex(arena)
+                radix := 16U
+            if: fields\family = Types\arena_to_ref_lmx\octal(arena)
+                radix := 8U
+            if: fields\family = Types\arena_to_ref_lmx\decimal(arena) || fields\family = Types\arena_to_ref_lmx\hex(arena) || fields\family = Types\arena_to_ref_lmx\octal(arena)
                 target := (cast: (@lmx) \fields\target)
             else:
                 if: fields\family = Types\arena_to_ref_lmx\size(arena)
@@ -407,21 +421,38 @@ L1EmitExpr:
                 number := number + (cast: (ulonglong) data[at]) * place
                 place := place * 256ULL
                 at := at + 1U
+            # the digits in the radix of the literal, least significant first; a hexadecimal one has the prefix 0x, an octal one the
+            # prefix 0 unless its value is 0 (section 7r)
+            size_t: prefix 0U
+            if: radix = 16U
+                prefix := 2U
+            if: radix = 8U && number != 0ULL
+                prefix := 1U
+            ulonglong: base 10ULL
+            if: radix = 16U
+                base := 16ULL
+            if: radix = 8U
+                base := 8ULL
             size_t: digits_count 1U
-            ulonglong: rest number / 10ULL
+            ulonglong: rest number / base
             while: rest != 0ULL
                 digits_count := digits_count + 1U
-                rest := rest / 10ULL
-            if: grow\ensure(digits_count) != 0
+                rest := rest / base
+            if: grow\ensure(prefix + digits_count) != 0
                 return: 1
-            @char: digit_chars "0123456789"
+            if: prefix = 2U
+                out[used] := '0'
+                out[used + 1U] := 'x'
+            if: prefix = 1U
+                out[used] := '0'
+            @char: digit_chars "0123456789abcdef"
             ulonglong: left number
             at := 0U
             while: at < digits_count
-                out[used + digits_count - 1U - at] := digit_chars[(cast: (size_t) (left % 10ULL))]
-                left := left / 10ULL
+                out[used + prefix + digits_count - 1U - at] := digit_chars[(cast: (size_t) (left % base))]
+                left := left / base
                 at := at + 1U
-            used := used + digits_count
+            used := used + prefix + digits_count
             out[used] := 0
             if: sized != 0
                 word\add("U")
@@ -610,6 +641,13 @@ L1EmitExpr:
                         bytes\add(chars n - 1U)
                     word\add("[")
                     return: push\body(2 value 0)
+                # sizeof of a TYPE is written as its C spelling (section 7r); a value argument is written as any call
+                if: n = 6U && L1Text\words\equals\text(chars n "sizeof") != 0
+                    int: sized_class sizeof_form\class(value)
+                    if: sized_class = 2
+                        return: 1
+                    if: sized_class = 1
+                        return: sizeof_form\write(value was_deref)
                 if: n = 4U && chars[0] = 'c' && chars[1] = 'a' && chars[2] = 's' && chars[3] = 't'
                     if: was_deref != 0
                         return: refusal\refuse(rule\deref_step(), name)
@@ -674,6 +712,174 @@ L1EmitExpr:
                 return: atom\classify(name was_deref was_sys)
             return: refusal\refuse(rule\operator_missing(), name)
     ---
+    # the text of a TYPE as C spells it (section 7r; L1_spec section 19): each leading @ is a star, a bare @ is void, a system TYPE
+    # is its C spelling, a door c.T is its foreign name (struct for the tags the platform gives), and any other name is written as it is
+    type_text:
+        @lmx: name
+        return: int
+        write:
+            size_t: stars L1Graph\pointer_depth\leading(arena name)
+            @char: text 0
+            text := (cast: (@char) name\storage) + stars
+            size_t: count 0U
+            count := length(name) - stars
+            if: count = 0U
+                if: word\add("void") != 0
+                    return: 1
+            else:
+                if: count > 2U && text[0] = 'c' && text[1] = '.'
+                    text := text + 2U
+                    count := count - 2U
+                    if: L1Text\struct_tag\is(text count) != 0 && word\add("struct ") != 0
+                        return: 1
+                    if: bytes\add(text count) != 0
+                        return: 1
+                else:
+                    @char: spelled L1Text\ctype\of(text count)
+                    if: spelled != 0
+                        if: word\add(spelled) != 0
+                            return: 1
+                    else:
+                        if: bytes\add(text count) != 0
+                            return: 1
+            size_t: star 0U
+            if: stars > 0U && word\add(" ") != 0
+                return: 1
+            while: star < stars
+                if: word\add("*") != 0
+                    return: 1
+                star := star + 1U
+            return: 0
+    ---
+    # whether the cell at index of list is named expected, compared by length and bytes; 0 past the end and for a cell with no name
+    named_cell:
+        @lmx: list
+        size_t: index
+        @char: expected
+        return: int
+        is:
+            if: index >= L1Graph\slots\count(list)
+                return: 0
+            @@: cell L1Graph\slot_at\address(list index)
+            @lmx: name L1Graph\cell_name\lookup(arena cell)
+            if: name = 0
+                return: 0
+            return: L1Text\words\equals\text((cast: (@char) name\storage) length(name) expected) != 0
+    ---
+    # the index of a call that ends a path, a cell whose value is a Structure with at least one actual; 0 where it is none
+    sys_call:
+        @lmx: list
+        size_t: index
+        return: size_t
+        at:
+            if: index >= L1Graph\slots\count(list)
+                return: 0U
+            @@: cell L1Graph\slot_at\address(list index)
+            @lmx: value \cell
+            if: value = 0 || Records\value\type_of((cast: (@byte) value)) != Types\arena_to_ref_lmx\structure(arena) || L1Graph\slots\count(value) = 0U
+                return: 0U
+            return: index
+    ---
+    # the call of a sys form that starts at start in list (section 7r; L2 section 21): sys\alignof(T), sys\c\zero(c.T) and
+    # sys\c\callback(...), each one call that ends the path. 0 where the cells are no such form
+    sys_form:
+        @lmx: list
+        size_t: start
+        return: size_t
+        of:
+            size_t: second 0U
+            second := start + 1U
+            if: named_cell\is(list start "sys") = 0 || named_cell\is(list second "\\") = 0
+                return: 0U
+            size_t: third 0U
+            third := start + 2U
+            if: named_cell\is(list third "alignof") != 0
+                return: sys_call\at(list third)
+            if: named_cell\is(list third "c") = 0
+                return: 0U
+            size_t: fourth 0U
+            size_t: fifth 0U
+            fourth := start + 3U
+            fifth := start + 4U
+            if: named_cell\is(list fourth "\\") = 0
+                return: 0U
+            if: named_cell\is(list fifth "zero") != 0 || named_cell\is(list fifth "callback") != 0
+                return: sys_call\at(list fifth)
+            return: 0U
+    ---
+    # the text of a sys form whose call is at call (section 7r): sys\alignof(T) is offsetof(struct { char c; T v; }, v); sys\c\zero(c.T)
+    # is the C99 compound literal (T){0}; sys\c\callback needs the runtime of the bootstrap and is refused. 1 where refused
+    sys_write:
+        @lmx: list
+        size_t: start
+        size_t: call
+        return: int
+        write:
+            @@: call_cell L1Graph\slot_at\address(list call)
+            @lmx: call_value \call_cell
+            @@: child_slot L1Graph\slot_at\address(call_value 0U)
+            @lmx: child_name L1Graph\cell_name\lookup(arena child_slot)
+            if: child_name = 0
+                refusal\refuse(rule\operator_missing(), 0)
+                return: 1
+            size_t: third 0U
+            size_t: fifth 0U
+            third := start + 2U
+            fifth := start + 4U
+            if: named_cell\is(list third "alignof") != 0
+                if: operand_begin\check(0) != 0
+                    return: 1
+                if: word\add("offsetof(struct { char c; ") != 0 || type_text\write(child_name) != 0 || word\add(" v; }, v)") != 0
+                    return: 1
+                return: operand_done\mark(0)
+            if: named_cell\is(list fifth "callback") != 0
+                refusal\refuse(rule\native_callback(), 0)
+                return: 1
+            if: length(child_name) < 3U || (cast: (int) ((cast: (@byte) child_name\storage)[0])) != 99 || (cast: (int) ((cast: (@byte) child_name\storage)[1])) != 46
+                refusal\refuse(rule\zero_type(), child_name)
+                return: 1
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: word\add("(") != 0 || type_text\write(child_name) != 0 || word\add("){0}") != 0
+                return: 1
+            return: operand_done\mark(0)
+    ---
+    # the class of the first actual of sizeof (section 7r): 1 where binding reads it as a TYPE, 0 where it is a value, and 2 where it is an
+    # @ TYPE with no binding log to read its class (refused with its rule). The class comes from binding, not from the @ alone
+    sizeof_form:
+        @lmx: value
+        int: was_deref
+        return: int
+        class:
+            if: value = 0 || L1Graph\slots\count(value) != 1U
+                return: 0
+            @@: child_slot L1Graph\slot_at\address(value 0U)
+            @lmx: child_name L1Graph\cell_name\lookup(arena child_slot)
+            if: child_name = 0 || length(child_name) = 0U
+                return: 0
+            if: calls = 0
+                if: (cast: (int) ((cast: (@byte) child_name\storage)[0])) = 64
+                    refusal\refuse(rule\type_class(), child_name)
+                    return: 2
+                return: 0
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, child_slot)
+            if: bound != 0 && bound\kind = Binding\denotes\type
+                return: 1
+            return: 0
+        ---
+        write:
+            if: operand_begin\check(0) != 0
+                return: 1
+            if: word\add("sizeof(") != 0
+                return: 1
+            @@: child_slot L1Graph\slot_at\address(value 0U)
+            @lmx: child_name L1Graph\cell_name\lookup(arena child_slot)
+            if: type_text\write(child_name) != 0
+                return: 1
+            if: word\add(")") != 0
+                return: 1
+            return: operand_done\mark(was_deref)
+    ---
     # the walk: the job on top takes its next cell, until the stack is empty or a form is refused
     run:
         while: count != 0U && failed = 0
@@ -685,14 +891,22 @@ L1EmitExpr:
                 @@: cell L1Graph\slot_at\address(job\list job\at)
                 job\at := job\at + 1U
                 if: L1Graph\disabled\named(arena cell) = 0
-                    # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
-                    size_t: call_at path_call\of(list := job\list, start := job\at - 1U)
-                    if: call_at != 0U
-                        job\at := call_at + 1U
-                        @@: call_cell L1Graph\slot_at\address(job\list call_at)
-                        one\step(call_cell)
+                    size_t: start job\at - 1U
+                    # a sys form (section 7r) is written at its call, and the cells before the call are skipped
+                    size_t: form_at sys_form\of(job\list start)
+                    if: form_at != 0U
+                        job\at := form_at + 1U
+                        if: sys_write\write(job\list start form_at) != 0
+                            failed := 1
                     else:
-                        one\step(cell)
+                        # a path of the unit that ends in a call of a method is written at that call, its cells are skipped (section 7q)
+                        size_t: call_at path_call\of(list := job\list, start := start)
+                        if: call_at != 0U
+                            job\at := call_at + 1U
+                            @@: call_cell L1Graph\slot_at\address(job\list call_at)
+                            one\step(call_cell)
+                        else:
+                            one\step(cell)
         ---
         return: 0
     ---

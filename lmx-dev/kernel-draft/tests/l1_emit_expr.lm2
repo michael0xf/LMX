@@ -124,7 +124,8 @@ L1EmitExprCheck:
             # a text is a C literal of the same bytes; the apostrophe, the quote and the backslash are escaped
             if: written\expect("x: \"abc\"" "\"abc\"") != 0
                 return: 30
-            if: refused\expect("x: 0x1F" L1EmitExpr\rule\literal()) != 0
+            # a hexadecimal number is written in its radix, as the C99 numeric model takes it (section 7r)
+            if: written\expect("x: 0x1F" "0x1f") != 0
                 return: 31
             if: refused\expect("x: \\p\\f" L1EmitExpr\rule\deref_step()) != 0
                 return: 32
@@ -136,7 +137,8 @@ L1EmitExprCheck:
                 return: 35
             if: refused\expect("x: a + t := b" L1EmitExpr\rule\assign()) != 0
                 return: 36
-            if: refused\expect("x: sys\\alignof(int)" L1EmitExpr\rule\sys_path()) != 0
+            # sys\alignof(T) is offsetof over a struct of a char and T (section 7r)
+            if: written\expect("x: sys\\alignof(int)" "offsetof(struct { char c; int v; }, v)") != 0
                 return: 37
             # a pointer type is its base type with a star (L1_spec sections 19 and 21)
             if: written\expect("x: cast: (@byte) a" "((unsigned char *)a)") != 0
@@ -165,6 +167,27 @@ L1EmitExprCheck:
             # a spelling that starts with a quote is a literal that no TYPE holds: compilation refuses it
             if: refused\expect("x: '\\\\0'" L1EmitExpr\rule\literal()) != 0
                 return: 52
+            # a TYPE @T is a pointer to T and a bare @ is void *; the class of a TYPE comes from binding (section 7r)
+            if: written\expect("x: sys\\alignof(@byte)" "offsetof(struct { char c; unsigned char * v; }, v)") != 0
+                return: 53
+            if: written\expect("x: sys\\alignof(@)" "offsetof(struct { char c; void * v; }, v)") != 0
+                return: 54
+            # sys\c\zero(c.T) is the C99 compound literal of the foreign object TYPE, zero (section 7r)
+            if: written\expect("x: sys\\c\\zero(c.timespec)" "(struct timespec){0}") != 0
+                return: 55
+            # sys\c\callback needs the callback runtime, which has no LMX description: refused with its rule (section 7r)
+            if: refused\expect("x: sys\\c\\callback(m a)" L1EmitExpr\rule\native_callback()) != 0
+                return: 56
+            if: refused\expect("x: sys\\c\\zero(int)" L1EmitExpr\rule\zero_type()) != 0
+                return: 57
+            # the TYPE argument of sizeof has its class from binding: with no binding log an @ argument is refused
+            if: refused\expect("x: sizeof(@)" L1EmitExpr\rule\type_class()) != 0
+                return: 58
+            # an octal number keeps its radix, and an unsigned one its suffix
+            if: written\expect("x: 017" "017") != 0
+                return: 59
+            if: written\expect("x: 0xFFU" "0xffU") != 0
+                return: 60
             if: written\expect("x: cast: (int) (a + b)" "((int)(a + b))") != 0
                 return: 41
             # a step inside a call's actual is unspaced, as the former printer wrote it (l1trans.lm1.c:7379)

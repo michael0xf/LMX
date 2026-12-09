@@ -245,6 +245,39 @@ L1Receivers:
             cell := L1Headers\cells\nth(arena unit i)
         return: out
     ---
+    # the OS-thread-local places of a unit (section 7r; compiler.py 228-232): the definition of LMX_THREAD_LOCAL (__declspec for MSVC,
+    # __thread otherwise), then one static place per field of the registry tls, each explicitly zero. 0 where the unit has no tls
+    tls_unit_text:
+        if: begin() = 0
+            return: 0
+        size_t: i 0U
+        @lmx: registry 0
+        @@: top L1Headers\cells\nth(arena unit 0U)
+        while: top != 0
+            if: registry = 0 && L1Headers\heads\same(arena L1Graph\cell_name\lookup(arena top), "tls", 3U) != 0
+                registry := \top
+            i := i + 1U
+            top := L1Headers\cells\nth(arena unit i)
+        if: registry = 0
+            return: 0
+        if: say\run("#ifdef _MSC_VER\n#define LMX_THREAD_LOCAL __declspec(thread)\n#else\n#define LMX_THREAD_LOCAL __thread\n#endif\n") != 0
+            return: 0
+        size_t: k 0U
+        @@: entry L1Headers\cells\nth(arena registry 0U)
+        while: entry != 0
+            @char: field_rule 0
+            @lmx: field_node 0
+            @char: place L1EmitDecl\declaration_text(arena := arena, declared_cell := entry, refused_rule := @field_rule, refused_node := @field_node)
+            if: place = 0
+                return: 0
+            if: say\run("static LMX_THREAD_LOCAL ") != 0 || say\run(place) != 0 || say\run(" = 0;\n") != 0
+                Memory\address\free(place)
+                return: 0
+            Memory\address\free(place)
+            k := k + 1U
+            entry := L1Headers\cells\nth(arena registry k)
+        return: out
+    ---
     # the text of a C layout registry (the receiver sys\c\layout): the #include of each foreign header once, then a blank line
     # when there is one; then for each foreign scalar its assertions and a blank line; 0 when a part is refused
     layout_unit_text:

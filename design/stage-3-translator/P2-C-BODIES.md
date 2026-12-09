@@ -798,14 +798,8 @@ Gate P2 — каждая L1-форма, которую выдаёт P5, печа
   `(T *)(a)`: внешние скобки сохраняют порядок операций (`((T *)a)[i]`); решение ведущего — подтвердить или поправить.
 - **Двери `c.`** (решение C2). `c.name` печатается как `name` (L1_spec §21): в голове вызова (`labs(-7)`), в операторе (`labs(-7);`),
   в типе объявления (`FILE * f;`). Проверки выражений 51, операторов 49–50.
-- **`sizeof`** (решение C3). Закреплено: `sizeof(int)` и `sizeof(items[0])` (`tests/l1_emit_expr.lm2`, строка 100).
-  **Открыто:** `sizeof(@)` (201 использование в `kernel/`) печатается `sizeof(&)`, это недопустимый C; `sizeof(@byte)` печатается
-  `sizeof(&unsigned char)`, потому что префикс `@` понят как взятие адреса (L1_spec §19). Нужно правило ведущего для формы
-  «указатель в аргументе `sizeof`».
-- **Не покрыто решениями, поведение без изменений:** шестнадцатеричные и восьмеричные числа (`0x1F`) отвергаются (проверка 31).
-- **Открыто, не в P2:** A1 `sys\alignof` — нужна форма L1-узла, который выдаёт P5 (в L1_spec операции `offsetof` нет); A2 `length`
-  и C4 локальные массивы — лоуэринг P5; A5 квадратные головы сейчас читаются по форме имени (`[` в конце имени), после
-  появления узлов индекса от P4 чтение заменяется на узлы.
+- **`sizeof`** (решение C3) и числа: решения ведущего 9 декабря, раздел 7s.
+- **Открыто, не в P2:** A5 квадратные головы читаются по форме имени до появления узлов индекса от P4; B1–B3 ждут P4 (см. 7s).
 - **Стиль объявлений.** Печатник пишет `T * name`, тесты `L1EmitDeclCheck` закрепляют этот стиль (вывод прежней линии). L1_spec
   §19 даёт целевую запись `int *p`. Решение ведущего, какой стиль целевой; до него тесты не меняются.
 - **Двери `sys\c\…`** (D1). Формы `sys\c\zero`, `sys\c\callback`, `sys\c\tls` в L1_spec не описаны: упоминаются только в
@@ -815,6 +809,53 @@ Gate P2 — каждая L1-форма, которую выдаёт P5, печа
 Проверки на Windows (llp64/win, прямой прогон): `L1EmitStmtCheck`, `L1EmitExprCheck`, `L1EmitDeclCheck`, `L1EmitHeaderCheck`,
 `L1ReceiversCheck`, `L1EmitFnCheck`, `L1UnitCheck`, `L1CalleeCheck` — 0. Служба (`check_kernel_draft.py --case`, без санитайзеров):
 `l1_emit_stmt`, `l1_emit_expr`, `l1_emit_decl` — PASSED.
+
+## 7s. Решения ведущего 9 декабря (продолжение): `sys\alignof`, `sizeof`, приёмники `sys\c`, числа
+
+Печатники: `kernel/l1_emit_expr.lm2` (группы `type_text`, `sizeof_form`, `sys_form`, `sys_write`, `named_cell`, `sys_call`,
+разбор `digits` по основанию), `kernel/l1_receivers.lm2` (`tls_unit_text`), `kernel/l1_text.lm2` (`struct_tag`),
+`kernel/l1_emit_decl.lm2` (тег `struct`, `void` для голого `@`).
+
+- **A1, `sys\alignof(T)`** → `offsetof(struct { char c; T v; }, v)`, L2 §21 (проверки выражений 37, 53–54). Класс `T` — TYPE:
+  привязка её для `sys\alignof` не помечает (в P3 раздел 3.6 контракт есть у `cast` и `sizeof`), поэтому класс берётся из
+  контракта приёмника. **Запрос Соннету:** добавить `sys\alignof` и `sys\c\zero` в контракт первого места TYPE.
+- **C3, `sizeof`** — класс первого аргумента берётся из журнала привязки (`Binding\denotes\type`): `sizeof(@)` → `sizeof(void *)`,
+  `sizeof(@byte)` → `sizeof(unsigned char *)`, `sizeof(int)` → `sizeof(int)` (модульная проверка `L1UnitCheck`, случай 7). Без
+  журнала аргумент с `@` отвергается правилом `type_class` (проверка выражений 58); значение `@place` без журнала тоже
+  отвергается, без журнала класс неизвестен.
+- **Голый `@` в объявлении** — указатель на `void` (`@: x` → `void * x`).
+- **D1, `sys\c\zero(c.T)`** → `(struct timespec){0}` (проверка выражений 55): тег `struct` у `timespec` и `dirent` по документированным
+  фактам (`bootstrap README`, раздел платформенных TYPE), `c.DIR` — без тега. Тип `@c.timespec: t` → `struct timespec * t`
+  (проверка операторов 51).
+- **D1, `sys\c\tls:`** — блок `#ifdef _MSC_VER` / `__declspec(thread)` / `#else` / `__thread` / `#endif` и по одной строке
+  `static LMX_THREAD_LOCAL T name = 0;` на поле реестра `tls:` (`compiler.py` 228–232; проверка приёмника 49). Маркер
+  `sys\c\tls:` в исходнике потребляет драйвер, как маркер `sys\c\layout:`.
+- **D1, `sys\c\callback(reference argument)` — остановлено.** Печать требует рукописного рантайма без описания на LMX. Печатник
+  отвергает форму правилом `native_callback` (проверка выражений 56). Список для решения ведущего — ниже.
+- **Числа (решение b):** шестнадцатеричные и восьмеричные печатаются в своём основании (`0x`, ведущий `0`), цифры строчные, суффикс
+  по TYPE, как у десятичных (проверки 31, 59, 60). Запись литерала хранит значение и основание, но не написание, поэтому
+  `0x1F` печатается `0x1f`. Совпадение написания с исходником не гарантируется; черновик пишет строчные (`0xcbf29ce484222325`).
+- **Объявления (решение a):** `T * name` сохранён, тесты `L1EmitDeclCheck` не меняются.
+- **Найдено, решения нет:** `c.timespec: reading` читается в L1 как вызов `timespec(reading)`, а не как объявление. Распознавание
+  объявления (`L1Graph\declaration_type`) принимает системные TYPE и `@T`, но не дверь `c.T`. Черновик пишет так в
+  `kernel/platform.lm2` (строки 186 и 202). Нужно решение: является ли объявление локала типа двери формой L1.
+
+**Список для callback (рукописный рантайм без описания на LMX).** Пункт остановлен по указанию ведущего.
+- Из `lmx-dev/bootstrap/runtime.py` (PRELUDE, строки 8–768): `LM_THREAD_LOCAL`, `lm_allocation_count` (33), `lmx_allocations`,
+  `lmx_count_allocation` (37–38), `LmChunk` (50), `LmActivation` (58), `LmContext` (64), `lm_fail` (90), `LmEntry` (188),
+  `lm_context_fork` (541–563), блок `#ifdef LMX_CALLBACKS` (539–672): `LmxCallback`, `LmCallbackInvoke`, `LmxPosixCallback`,
+  `LmxWin32Callback` (WINAPI, `_WIN32`), `LmMark`, `lm_context_mark`, `lm_context_rewind`, `lm_callback_create`, `lm_callback_run`,
+  `lmx_callback_posix`, `lmx_callback_call`, `lmx_callback_win32`, `lmx_callback_status`, `lmx_callback_result`,
+  `lmx_callback_release`.
+- Из `lmx-dev/bootstrap/compiler.py`, генерируется на программу: тип `LmShape_N` (641–648), таблица входов `lm_entry_table` и
+  `lm_entry(...)` (133–135, 195), `invoke_callback_<имя>(LmxCallback *packet)` (651–670, тело вызывает вход через `LmShape_N`),
+  вызов `lm_callback_create(e, вход, (void *)(аргумент), invoke_callback_<имя>)` (1648–1659), макрос `LMX_CALLBACKS` (1020).
+- **Решение нужно:** (1) включать ли рантайм PRELUDE в вывод L1-печатника (тогда весь список, включая `LmContext`, который тянет
+  строки 33–190), или (2) отложить `sys\c\callback` до этапа, где рантайм описан на LMX.
+
+Проверки на Windows (llp64/win, прямой прогон): `L1EmitExprCheck`, `L1EmitStmtCheck`, `L1EmitDeclCheck`, `L1ReceiversCheck`,
+`L1UnitCheck`, `L1EmitHeaderCheck`, `L1EmitFnCheck`, `L1CalleeCheck` — 0. Служба (`check_kernel_draft.py --case`): `l1_emit_expr`,
+`l1_emit_stmt` — PASSED; `l1_emit_decl`, `l1_receivers`, `l1_unit` — конвейер занят чужим процессом, вердикта нет.
 
 ## 8. Таблица тел
 

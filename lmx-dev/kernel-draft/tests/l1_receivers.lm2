@@ -66,6 +66,13 @@ L1ReceiversCheck:
             @char: kinds_text L1Receivers\layout_unit_text(arena := arena, unit := kinds, refused_rule := @rule, refused_node := @named_node)
             if: kinds_text = 0 || L1ReceiversCheck\same\run(kinds_text "#include <x.h>\n\ntypedef char lm_check_word_t_size[(sizeof(word_t) == sizeof(unsigned int)) ? 1 : -1];\ntypedef char lm_check_word_t_sign[((word_t)-1 > (word_t)0) ? 1 : -1];\n\n") != 0
                 return: 31
+            # the thread-local places of a unit: the definition of LMX_THREAD_LOCAL, then one static place per field, explicitly zero
+            @lmx: tls_unit L1Graph\read\source(PrinterCheck\arena_text\made(arena "tls:\n    @: lmx_thread_current 0\n"))
+            if: tls_unit = 0
+                return: 48
+            @char: tls_text L1Receivers\tls_unit_text(arena := arena, unit := tls_unit, refused_rule := @rule, refused_node := @named_node)
+            if: tls_text = 0 || L1ReceiversCheck\same\run(tls_text "#ifdef _MSC_VER\n#define LMX_THREAD_LOCAL __declspec(thread)\n#else\n#define LMX_THREAD_LOCAL __thread\n#endif\nstatic LMX_THREAD_LOCAL void * lmx_thread_current = 0;\n") != 0
+                return: 49
             # three wrong registries: a path that is no header in angle brackets, a scalar that is no system TYPE, a kind with no check
             if: L1ReceiversCheck\arena_root\refused\is(arena := arena, source := "layout:\n    bad:\n        foreign: \"time.h\"\n        scalar: longlong\n", expect_rule := "an include or foreign path is a header name in angle brackets", expect_node := "bad") != 0
                 return: 40

@@ -29,8 +29,18 @@ ParserRandomCheck:
         while: zero_at < 7U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
+        @size_t: family_hits (cast: (@size_t) Memory\count_size\allocate(56U, sizeof(size_t)))
+        @size_t: code_hits (cast: (@size_t) Memory\count_size\allocate(128U, sizeof(size_t)))
+        size_t: zero_hit 0U
+        while: zero_hit < 56U
+            family_hits[zero_hit] := 0U
+            zero_hit := zero_hit + 1U
+        size_t: zero_code 0U
+        while: zero_code < 128U
+            code_hits[zero_code] := 0U
+            zero_code := zero_code + 1U
         while: seed_index < 16U
-            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds)
+            failures := failures + ParserRandomCheck\sequence\run(arena, 88172645463325252ULL + (cast: (ulonglong) seed_index) * 7919ULL, kinds, family_hits, code_hits)
             seed_index := seed_index + 1U
         ParserRandomCheck\sequence\summary\line(kinds, 0U, "refused")
         ParserRandomCheck\sequence\summary\line(kinds, 1U, "graph dump differs")
@@ -39,11 +49,14 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 4U, "printed text reads back differently")
         ParserRandomCheck\sequence\summary\line(kinds, 5U, "comment lost by the printer")
         ParserRandomCheck\sequence\summary\line(kinds, 6U, "a printed literal reads back with another TYPE")
+        ParserRandomCheck\sequence\hit_summary\lines(family_hits, code_hits)
         @char: total_text ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
         Platform\text\line(total_text)
         Memory\address\free(total_text)
         Memory\address\free(kinds)
+        Memory\address\free(family_hits)
+        Memory\address\free(code_hits)
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 6
@@ -55,6 +68,8 @@ ParserRandomCheck:
         @KernelArena: arena
         ulonglong: seed
         @size_t: kinds
+        @size_t: family_hits
+        @size_t: code_hits
         return: size_t
         ulonglong: state 0ULL
         @char: text 0
@@ -76,6 +91,7 @@ ParserRandomCheck:
         @size_t: st_level 0
         @size_t: st_prev 0
         @size_t: st_skip 0
+        @size_t: family_used 0
         size_t: pending_skip 0U
         size_t: popped 0U
         size_t: dotted 0U
@@ -95,6 +111,7 @@ ParserRandomCheck:
             st_level := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_prev := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
             st_skip := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
+            family_used := (cast: (@size_t) Memory\count_size\allocate(8U, sizeof(size_t)))
             pending_skip := 0U
             case_index := 0U
             failures := 0U
@@ -112,6 +129,7 @@ ParserRandomCheck:
             Memory\address\free(st_level)
             Memory\address\free(st_prev)
             Memory\address\free(st_skip)
+            Memory\address\free(family_used)
             if: rec != 0
                 Memory\address\free(rec)
             rec := 0
@@ -125,6 +143,11 @@ ParserRandomCheck:
             text_used := 0U
             dump_used := 0U
             st_top := 0U
+            size_t: fam_clear 0U
+            while: fam_clear < 8U
+                family_used[fam_clear] := 0U
+                fam_clear := fam_clear + 1U
+            popped := 0U
             # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
             # in indented notation each deeper indentation opens one level, whatever its width
             dotted := pick\value(2U)
@@ -139,6 +162,7 @@ ParserRandomCheck:
                 size_t: top st_top - 1U
                 if: st_left[top] = 0U
                     if: st_closer[top] != 0U && st_first[top] = 1U && pick\value(3U) = 0U
+                        family_mark\add(6U)
                         text_str\add(",")
                     if: st_closer[top] = 1U
                         text_str\add(")")
@@ -152,6 +176,7 @@ ParserRandomCheck:
                     continue
                 # 2.3: repeated commas keep a skipped position: the position is absent and is written PositionalSkip
                 if: st_skip[top] = 1U && st_first[top] = 1U && st_mode[top] = 0U
+                    family_mark\add(6U)
                     text_str\add(",,")
                     dump_indent\add(st_depth[top])
                     dump_str\add("PositionalSkip atom \"\"\n")
@@ -177,6 +202,7 @@ ParserRandomCheck:
                 if: kind = 14U && st_root[top] = 0U
                     kind := 0U
                 if: kind = 13U
+                    family_mark\add(1U)
                     st_left[top] := st_left[top] - 1U
                     st_first[top] := 1U
                     dump_indent\add(depth)
@@ -193,14 +219,17 @@ ParserRandomCheck:
                         text_str\add("\n")
                         prefix\add(top)
                         text_str\add("---")
+                        family_mark\add(1U)
                     if: st_first[top] = 1U || st_root[top] = 0U
                         # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
                         if: st_first[top] = 1U && after_block = 0U && pick\value(5U) = 0U
+                            family_mark\add(2U)
                             text_str\add(" # ")
                             size_t: body_at text_used
                             word\run(0U)
                             rec_put\add(text + body_at, text_used - body_at)
                         if: st_first[top] = 1U && dotted = 0U && pick\value(6U) = 0U
+                            family_mark\add(2U)
                             text_str\add("\n")
                             prefix\add(top)
                             text_str\add("# ")
@@ -230,6 +259,7 @@ ParserRandomCheck:
             run:
                 # 2.6.1: a marker or fence with children opens an anonymous Structure at its level; at level 0 only a fence
                 if: kind = 12U
+                    family_mark\add(1U)
                     if: dotted = 0U || st_level[top] = 0U
                         text_str\add("---")
                     if: dotted != 0U && st_level[top] != 0U && pick\value(2U) = 0U
@@ -245,10 +275,11 @@ ParserRandomCheck:
                 size_t: width 0U
                 size_t: fields 0U
                 if: kind = 14U
+                    family_mark\add(3U)
                     dump_indent\add(depth)
-                    dump_str\add("atom \"")
+                    dump_str\add("atom \"\"")
                     blocktext\run()
-                    dump_str\add("\"\n")
+                    dump_str\add("\"\"\n")
                     after_block := 1U
                     return
                 if: kind < 4U
@@ -266,10 +297,11 @@ ParserRandomCheck:
                 if: kind = 4U
                     size_t: shape pick\value(3U)
                     if: shape = 0U
+                        family_mark\add(3U)
                         dump_indent\add(depth)
-                        dump_str\add("atom \"")
+                        dump_str\add("atom \"\"")
                         multiline\run()
-                        dump_str\add("\"\n")
+                        dump_str\add("\"\"\n")
                         return
                     quoted\run()
                     width := text_used - start
@@ -292,6 +324,7 @@ ParserRandomCheck:
                     # 2.7: a # right before the opening bracket of an anonymous Structure disables it; it is named #
                     size_t: hashed pick\value(5U)
                     if: hashed = 0U
+                        family_mark\add(2U)
                         text_str\add("#")
                     text_str\add("(")
                     fields := pick\value(4U)
@@ -300,6 +333,8 @@ ParserRandomCheck:
                         fields := fields + 1U
                         skipped := 1U
                     pending_skip := skipped
+                    if: skipped != 0U
+                        family_mark\add(6U)
                     dump_indent\add(depth)
                     if: hashed = 0U
                         dump_str\add("frame head=\"#\" body=structure fields=")
@@ -367,6 +402,7 @@ ParserRandomCheck:
                 dump_str\add("\" body=structure fields=")
                 dump_num\add(fields)
                 dump_str\add("\n")
+                family_mark\add(1U)
                 push\add(0U, 1U, fields, depth + 1U, st_indent[top] + 1U + pick\value(4U), 0U, st_level[top] + 1U)
         # the separator of two fields in one inline body: spaces, a tab or a comma, with optional spaces around it
         ---
@@ -408,6 +444,7 @@ ParserRandomCheck:
             run:
                 # 1.2: an exact identifier is the whole token from its opening backtick to its closing one, backticks included;
                 # a doubled backtick inside keeps both characters; code 0 and line breaks are not written here
+                family_mark\add(4U)
                 size_t: empty pick\value(8U)
                 text_str\add("`")
                 if: empty = 0U
@@ -437,6 +474,7 @@ ParserRandomCheck:
             run:
                 # 2.7: a # right before the head of a Frame disables it, its head is written #name; 1.2: a head may be an exact name
                 if: how = 0U
+                    family_mark\add(2U)
                     text_str\add("#")
                 if: how = 1U
                     exact\run()
@@ -446,20 +484,21 @@ ParserRandomCheck:
         numspell:
             size_t: vertical
             run:
-                # 1.3 and graph_dump.lm2 (floating_width, the decimal group): a number is a typed record, and the dump prints
-                # its value in canonical form. Forms derived here, the type by the C rules (int below 65536 without a suffix;
-                # unsigned int for u, unsigned long for UL, long long for ll, unsigned long long for ULL; double without a
-                # suffix, float for f or F, long double for L or l):
-                #   decimal, octal and hexadecimal integers, with or without the suffixes u, UL, ll, ULL: the decimal digits of
-                #   their value, the suffix is not printed;
-                #   a decimal floating constant with a point, with an optional exponent and suffix: the %g form of its digits,
-                #   the fewest digits that read back, a point appended to a form without a point or an exponent;
-                #   a leading-dot constant .5, written only inside a line (never at the start of a body line): the same form;
-                #   a constant 12e3 without a point: the same form;
-                #   a hexadecimal floating constant 0x1.8p+2: its exact value in the same form.
+                # 1.3 and graph_dump.lm2: a number is a typed record, and the dump prints it in the printer's form (literal:
+                # the suffix of its TYPE, value_radix; floating_width). TYPE by the C99 model: an integer without a suffix is int
+                # when it fits; u is uint, UL ulong, ll longlong, ULL ulonglong; a floating constant is double without a suffix,
+                # float for f or F, long double for L or l. Forms derived here:
+                #   decimal integer: its decimal digits, then the suffix of its TYPE (U, UL, LL, ULL; none for int); a plain
+                #   decimal starts with a digit from 1, since a lone 0 is an octal constant of C99;
+                #   octal integer: 0 and the lowercase digits of its value without leading zeros (00 for zero), no suffix;
+                #   hexadecimal integer: 0x and the lowercase digits of its value without leading zeros (0x0 for zero), no suffix;
+                #   floating constant: the %g form of its value with the fewest digits that read back (the digits of the literal
+                #   without trailing zeros), a point appended to a form without a point or an exponent, no suffix;
+                #   a leading-dot constant .5 is written only inside a line, never at the start of a body line; 12e3 has no point.
+                family_mark\add(5U)
                 size_t: form pick\value(8U)
                 if: form = 0U
-                    size_t: plain pick\value(10000U)
+                    size_t: plain 1U + pick\value(9999U)
                     text_num\add(plain)
                     dump_num\add(plain)
                 if: form = 1U
@@ -472,7 +511,8 @@ ParserRandomCheck:
                         text_byte\add((cast: (char) (48U + digit_o)))
                         value_o := value_o * 8U + digit_o
                         at := at + 1U
-                    dump_num\add(value_o)
+                    dump_str\add("0")
+                    radix_text\add((cast: (ulonglong) value_o), 8ULL)
                 if: form = 2U
                     text_str\add("0x")
                     size_t: hexes 1U + pick\value(4U)
@@ -481,20 +521,25 @@ ParserRandomCheck:
                     while: at < hexes
                         value_h := value_h * 16U + hexdigit\add()
                         at := at + 1U
-                    dump_num\add(value_h)
+                    dump_str\add("0x")
+                    radix_text\add((cast: (ulonglong) value_h), 16ULL)
                 if: form = 3U
-                    size_t: plain_s pick\value(10000U)
+                    size_t: plain_s 1U + pick\value(9999U)
                     text_num\add(plain_s)
+                    dump_num\add(plain_s)
                     size_t: suffix pick\value(4U)
                     if: suffix = 0U
                         text_str\add("u")
+                        dump_str\add("U")
                     if: suffix = 1U
                         text_str\add("UL")
+                        dump_str\add("UL")
                     if: suffix = 2U
                         text_str\add("ll")
+                        dump_str\add("LL")
                     if: suffix = 3U
                         text_str\add("ULL")
-                    dump_num\add(plain_s)
+                        dump_str\add("ULL")
                 if: form = 4U
                     size_t: whole pick\value(1000U)
                     text_num\add(whole)
@@ -530,7 +575,7 @@ ParserRandomCheck:
                         fsuffix\add()
                     floatprint\add(mant5, expo5 - (cast: (long) f5))
                 if: form = 5U && vertical != 0U
-                    size_t: plain_v pick\value(10000U)
+                    size_t: plain_v 1U + pick\value(9999U)
                     text_num\add(plain_v)
                     dump_num\add(plain_v)
                 if: form = 6U
@@ -571,6 +616,22 @@ ParserRandomCheck:
                             m7 := m7 * 5ULL
                             t7b := t7b + 1U
                     floatprint\add(m7, e7)
+        ---
+        # the digits of a value in a radix, lowercase, without leading zeros (graph_dump.lm2, value_radix; zero is one digit)
+        radix_text:
+            ulonglong: value
+            ulonglong: radix
+            add:
+                ulonglong: scale 1ULL
+                while: value / scale >= radix
+                    scale := scale * radix
+                while: scale != 0ULL
+                    size_t: digit (cast: (size_t) (value / scale % radix))
+                    if: digit < 10U
+                        dump_byte\add((cast: (char) (48U + digit)))
+                    if: digit >= 10U
+                        dump_byte\add((cast: (char) (97U + digit - 10U)))
+                    scale := scale / radix
         ---
         hexdigit:
             return: size_t
@@ -717,6 +778,7 @@ ParserRandomCheck:
         segmented:
             size_t: depth
             run:
+                family_mark\add(6U)
                 # 2.3: in a bounded body with no open short form, a semicolon divides the contents into segments, each an
                 # anonymous Structure; repeated semicolons keep a skipped position, written PositionalSkip between the segments
                 size_t: real 2U + pick\value(2U)
@@ -806,7 +868,8 @@ ParserRandomCheck:
         multiline:
             run:
                 # 1.4.2: the value is the text between the opening and the closing run; an interior run of M > N marks
-                # loses one mark (M = N would close the text, it is not written); the dump prints the value in its string form
+                # loses one mark (M = N would close the text, it is not written); the dump prints the value in the printer's
+                # string form, which writes its own quotes inside the atom's (graph_dump.lm2, string_count_element)
                 size_t: which pick\value(2U)
                 size_t: marks 3U + pick\value(3U)
                 size_t: mark 34U
@@ -1036,6 +1099,20 @@ ParserRandomCheck:
             run:
                 failures := failures + 1U
                 kinds[kind] := kinds[kind] + 1U
+                # the families the source holds count under the kind of the mismatch; family 0 when it holds none of 1 to 6
+                size_t: any_family 0U
+                size_t: fam_count 1U
+                while: fam_count < 7U
+                    if: family_used[fam_count] != 0U
+                        any_family := 1U
+                        family_hits[kind * 8U + fam_count] := family_hits[kind * 8U + fam_count] + 1U
+                    fam_count := fam_count + 1U
+                if: any_family = 0U
+                    family_hits[kind * 8U] := family_hits[kind * 8U] + 1U
+                if: kind = 0U && refusal != 0
+                    size_t: code_seen (cast: (size_t) refusal\code)
+                    if: code_seen < 128U
+                        code_hits[code_seen] := code_hits[code_seen] + 1U
                 if: kinds[kind] > 3U
                     return
                 @char: seed_text digits\make((cast: (size_t) seed))
@@ -1048,6 +1125,18 @@ ParserRandomCheck:
                 Platform\text\line(index_text)
                 Platform\text\line("source")
                 Platform\text\line(text)
+                Platform\text\line("families of the source (none: no family 1 to 6)")
+                size_t: shown_family 0U
+                size_t: show_at 1U
+                while: show_at < 7U
+                    if: family_used[show_at] != 0U
+                        @char: family_text digits\make(show_at)
+                        Platform\text\line(family_text)
+                        Memory\address\free(family_text)
+                        shown_family := 1U
+                    show_at := show_at + 1U
+                if: shown_family = 0U
+                    Platform\text\line("none")
                 Platform\text\line("expected dump")
                 Platform\text\line(dump)
                 Platform\text\line("actual dump")
@@ -1081,6 +1170,45 @@ ParserRandomCheck:
                 Platform\text\line(label)
                 Platform\text\line(count_text)
                 Memory\address\free(count_text)
+        # the mismatches by kind and by the family of their source (0: none of families 1 to 6), and the refusal codes
+        hit_summary:
+            @size_t: family_hits
+            @size_t: code_hits
+            lines:
+                size_t: kind 0U
+                while: kind < 7U
+                    size_t: fam 0U
+                    while: fam < 8U
+                        size_t: count_hit family_hits[kind * 8U + fam]
+                        if: count_hit != 0U
+                            @char: kind_text digits\make(kind)
+                            @char: fam_text digits\make(fam)
+                            @char: count_text digits\make(count_hit)
+                            Platform\text\line("kind")
+                            Platform\text\line(kind_text)
+                            Platform\text\line("family (0: none of families 1 to 6)")
+                            Platform\text\line(fam_text)
+                            Platform\text\line("mismatches")
+                            Platform\text\line(count_text)
+                            Memory\address\free(kind_text)
+                            Memory\address\free(fam_text)
+                            Memory\address\free(count_text)
+                        fam := fam + 1U
+                    kind := kind + 1U
+                size_t: code 0U
+                while: code < 128U
+                    size_t: code_count code_hits[code]
+                    if: code_count != 0U
+                        @char: code_text digits\make(code)
+                        @char: code_n digits\make(code_count)
+                        Platform\text\line("refusal code")
+                        Platform\text\line(code_text)
+                        Platform\text\line("refusals with this code")
+                        Platform\text\line(code_n)
+                        Memory\address\free(code_text)
+                        Memory\address\free(code_n)
+                    code := code + 1U
+        ---
         # a body on the stack: its closer (0 none, 1 parenthesis, 2 square), its mode (1 vertical), the fields left,
         # the dump depth of its fields, the source indentation of its lines, and whether it is the root
         ---
@@ -1107,6 +1235,12 @@ ParserRandomCheck:
                 pending_skip := 0U
                 st_prev[st_top] := 0U
                 st_top := st_top + 1U
+        ---
+        # the grammar family (1 to 6) of a construct written into the current source, for the report of its mismatch
+        family_mark:
+            size_t: which
+            add:
+                family_used[which] := 1U
         ---
         pick:
             size_t: bound
@@ -1304,6 +1438,7 @@ ParserRandomCheck:
                 if: dotted = 0U
                     indent_text\add(st_indent[top])
                 if: dotted != 0U && st_level[top] != 0U
+                    family_mark\add(1U)
                     dots\add(st_level[top])
                     text_str\add(" ")
         ---

@@ -95,6 +95,8 @@ BindingDraftCheck:
                     Platform\text_code\line("methods bound:" (cast: (int) (methods - before)))
                 else:
                     Platform\text_code\line("methods grouped:" (cast: (int) (methods - before)))
+                    Platform\text_code\line("actuals matched with an input:" (cast: (int) work\matched))
+                    work\matched := 0U
                 round := round + 1U
             Memory\address\free(work\items)
             Memory\address\free(work)
@@ -213,6 +215,8 @@ BindingDraftCheck:
                     outcome := -1
                 else:
                     outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                    if: outcome = 0 && work != 0
+                        work\matched := work\matched + Expression\walk_to_size_t\matched(grouping)
                     Expression\walk_to_int\release(grouping)
             Binding\walk_to_int\release(context)
             if: outcome < 0

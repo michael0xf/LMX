@@ -683,6 +683,7 @@ layout:
         size_t: row
         int: member
         size_t: path_first
+        int: ended
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
     BindingResult:
@@ -700,11 +701,13 @@ layout:
     # it was read; each an Operand class, or Binding fields skipped, which no field of an expression is, or depth, the modifier of
     # the operation after it, or qualifier, a word or a step of a path that names an operation, which only qualifies the word that does.
     # The classes differ for the Frame that is called as a member of a path, which is the member the step selects and leaves nothing
-    # where it gives no value
+    # where it gives no value, and for the last word of a path that names a TYPE, which is a value to the step that selects it and
+    # leaves a TYPE; and the number, plus one, of the list in the table of lists that the field opened, 0 where it opened none
     BindingField:
         @@: slot
         int: class
         int: after
+        size_t: opens
     # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
     # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
     # was read in the CODE of the method, whether it was a square, whether the Frame that holds it gives a value, and the slot of the
@@ -727,11 +730,13 @@ layout:
         @@: slot
         @size_t: path
         size_t: count
-    # the Structures a call tree reaches
+    # the Structures a call tree reaches, and, for the gate of Expression, how many actuals of the calls it grouped were matched with
+    # the inputs of what they call
     BindingWork:
         @@: items
         size_t: count
         size_t: room
+        size_t: matched
     # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
     # its results, and the log of the lists it opened and of the fields of each, which Expression groups
     BindingWalk:
@@ -790,7 +795,8 @@ layout:
         int: threshold
     # a node of the tree of an expression: the slot of the field it comes from, how it is formed (Expression forms), the nodes it holds
     # as numbers (1 and up, 0 for none; the argument of a prefix or of a suffix is left, the condition of a conditional is left, its
-    # first branch right and its second branch second), and the slot of the depth modifier it takes
+    # first branch right and its second branch second), the slot of the depth modifier it takes, and the number, plus one, of the list
+    # of Binding that the field of the node opened (the actuals of a call, the body of a square), 0 where it opened none
     ExpressionNode:
         @@: slot
         int: form
@@ -798,6 +804,7 @@ layout:
         size_t: right
         size_t: second
         @@: depth
+        size_t: opens
     # what waits for its argument in the grouping of an expression: the number of the node it becomes, and its strength in the reductions;
     # a question mark waits open for its colon, which no operation reduces, and holds the number of the operands that stood before it
     ExpressionStep:
@@ -805,10 +812,21 @@ layout:
         int: strength
         int: open
         size_t: base
-    # the roots of the expressions of a list: where its numbers begin in the table of roots, and how many they are
+    # the roots of the expressions of a list: where its numbers begin in the table of roots, how many they are, and the node whose
+    # field opened the list, 0 for the CODE of a method or a group of a depth modifier
     ExpressionRoots:
         size_t: first
         size_t: count
+        size_t: owner
+    # what an actual of a call is, at the place of its root in the table of roots: the position of the formal it fills (1 and up in the
+    # order of their declaration, 0 where it fills none), and the slot of the label that names it, 0 where it is not written a := value
+    ExpressionActual:
+        size_t: place
+        @@: label
+    # an input of the call being matched: its name, and whether an actual filled it
+    ExpressionFormal:
+        @lmx: name
+        int: filled
     # the grouping of the lists that a walk of Binding read: the table of the signs, the row of the words that name an operation, the
     # nodes, the roots of each list, the stacks of one expression, and the list being grouped with its field, whether an operand
     # stands before the next field, its class, and the slot of the depth modifier that waits for its operation
@@ -821,6 +839,11 @@ layout:
         @lmx: question
         @lmx: colon
         @lmx: twice
+        @lmx: assign
+        @lmx: depth_word
+        @ExpressionActual: actuals
+        @ExpressionFormal: formals
+        size_t: formal_room
         @ExpressionNode: nodes
         size_t: node_count
         @size_t: roots

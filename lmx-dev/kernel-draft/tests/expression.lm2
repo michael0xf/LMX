@@ -7,7 +7,9 @@ include: "<stddef.h>"
 # expressions, indented by two spaces: an operand is its text, an operation is (sign left right), (pre sign argument) or (post sign
 # argument), a free square after a value is (index base), a conditional is (? condition first second), a colon that separates the parts
 # of a slice is `:` among the expressions of the list of the square, and a depth modifier the operation takes ends its node with
-# ` depth`; or the line of a refusal, `refused RULE path`, the path that of its slot.
+# ` depth`; the actuals of a call, once its inputs are known, end with ` => ` and the name of the input each fills, and with ` value `
+# and its value where that is not the expression written (a := value, or an expression a group wraps); or the line of a refusal,
+# `refused RULE path`, the path that of its slot.
 ExpressionCheck:
     return: int
     run:
@@ -118,14 +120,40 @@ ExpressionCheck:
                     used := ExpressionCheck\arena_row_written_used\header(arena row written used)
                     size_t: number 0U
                     size_t: roots Expression\walk_index_to_size_t\roots(grouping index)
+                    size_t: owner Expression\walk_index_to_size_t\owner(grouping index)
                     while: number < roots
                         written[used] := ' '
                         written[used + 1U] := ' '
-                        used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping Expression\walk_index_number_to_size_t\root(grouping index number) written used + 2U)
+                        size_t: root Expression\walk_index_number_to_size_t\root(grouping index number)
+                        used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping root written used + 2U)
+                        if: owner != 0U
+                            used := ExpressionCheck\arena_grouping_owner_written_used\actual(arena grouping owner number written used)
                         written[used] := '\n'
                         used := used + 1U
                         number := number + 1U
                 index := index + 1U
+            return: used
+    ---
+    arena_grouping_owner_written_used:
+        @KernelArena: arena
+        @ExpressionWalk: grouping
+        size_t: owner
+        size_t: at
+        @char: written
+        size_t: used
+        return: size_t
+        # what follows the text of the actual written at at in the call of owner, where the input it fills is known: ` => ` and the name
+        # of the input, and ` value ` and the text of its value where that is not the expression written
+        actual:
+            @lmx: input Expression\walk_owner_at_to_lmx\formal(grouping owner at)
+            if: input = 0
+                return: used
+            used := ExpressionCheck\written_used_text\add(written used " => ")
+            used := BindingCheck\written_at_lmx\copy(written used input)
+            size_t: value Expression\walk_owner_at_to_size_t\actual(grouping owner at)
+            if: value != Expression\walk_index_number_to_size_t\root(grouping Expression\walk_node_to_size_t\opened(grouping owner) - 1U at)
+                used := ExpressionCheck\written_used_text\add(written used " value ")
+                used := ExpressionCheck\arena_grouping_root_written_used\tree(arena grouping value written used)
             return: used
     ---
     arena_row_written_used:
@@ -194,6 +222,8 @@ ExpressionCheck:
                 @@: slot Expression\walk_node_to_ref\slot(grouping item)
                 if: form = Expression\forms\operand
                     used := ExpressionCheck\arena_slot_written_used\operand(arena slot written used)
+                    if: Expression\walk_node_to_ref\depth(grouping item) != 0
+                        used := ExpressionCheck\written_used_text\add(written used " depth")
                     continue
                 # the colon that separates the parts of a slice stands as a root of its own
                 if: form = Expression\forms\separator

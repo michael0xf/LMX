@@ -10,7 +10,10 @@ include: "<stddef.h>"
 # question mark that still waits for it in the same list; a colon that closes none separates the parts of a slice, in a square. Where a
 # sign has no template for the arguments it stands between, the grouping refuses (E7), where a question mark has no colon (E1), no
 # condition (E2), no first arm (E3) or no second arm (E4), or a colon no question mark (E5), where a slice has a third separator (E6),
-# and a depth modifier with no operation after it is refused (E9).
+# and a depth modifier with no operation after it is refused (E9). What the field that opened a list requires of it is checked once
+# the list is grouped: the actuals of a call are matched with the inputs of what it calls (E10 to E13), a cast takes two expressions,
+# a sizeof and a length one, a return one at most, a declaration its NAME and one initializer, and an index one or the parts of a
+# slice (E17).
 Expression:
     # how a node of the tree of an expression is formed
     forms:
@@ -45,7 +48,9 @@ Expression:
             walk\question := Names\arena_bytes_count\intern(arena "?" 1U)
             walk\colon := Names\arena_bytes_count\intern(arena ":" 1U)
             walk\twice := Names\arena_bytes_count\intern(arena "::" 2U)
-            if: walk\question = 0 || walk\colon = 0 || walk\twice = 0
+            walk\assign := Names\arena_bytes_count\intern(arena ":=" 2U)
+            walk\depth_word := Names\arena_bytes_count\intern(arena "depth" 5U)
+            if: walk\question = 0 || walk\colon = 0 || walk\twice = 0 || walk\assign = 0 || walk\depth_word = 0
                 Expression\walk_to_int\release(walk)
                 return: 0
             int: refused 0
@@ -214,7 +219,7 @@ Expression:
         @@: slot
         int: form
         return: size_t
-        # a node of the form for the field at slot, which takes the depth modifier that waits for an operation: its number
+        # a node of the form for the field being read, at slot, which takes the depth modifier that waits for an operation: its number
         made:
             @ExpressionNode: made walk\nodes + walk\node_count
             made\slot := slot
@@ -222,6 +227,11 @@ Expression:
             made\depth := walk\depth
             walk\depth := 0
             walk\node_count := walk\node_count + 1U
+            # the list that the field opened belongs to the node, and the node to the list
+            size_t: opens walk\fields[walk\here]\opens
+            made\opens := opens
+            if: opens != 0U
+                walk\lists[opens - 1U]\owner := walk\node_count
             return: walk\node_count
     ---
     walk_slot_form_strength_to_int:
@@ -319,11 +329,45 @@ Expression:
             Memory\address\free(walk\word)
             Memory\address\free(walk\nodes)
             Memory\address\free(walk\roots)
+            Memory\address\free(walk\actuals)
+            Memory\address\free(walk\formals)
             Memory\address\free(walk\lists)
             Memory\address\free(walk\operands)
             Memory\address\free(walk\steps)
             Memory\address\free(walk)
             return: 0
+    ---
+    walk_size_t_to_int:
+        @ExpressionWalk: walk
+        size_t: count
+        return: int
+        # room in the table of the inputs of the call being matched for count of them: 0, or 1 where memory is short
+        reserved:
+            if: count <= walk\formal_room
+                return: 0
+            size_t: room count + 8U
+            @ExpressionFormal: grown (cast: (@ExpressionFormal) Memory\count_size\allocate(room sizeof(ExpressionFormal)))
+            if: grown = 0
+                return: 1
+            Memory\address\free(walk\formals)
+            walk\formals := grown
+            walk\formal_room := room
+            return: 0
+    ---
+    walk_name_total_to_size_t:
+        @ExpressionWalk: walk
+        @lmx: name
+        size_t: total
+        return: size_t
+        # the position, 1 and up, of the first of the first total inputs of the call being matched that name is the name of; 0 where
+        # none is
+        input:
+            size_t: at 0U
+            while: at < total
+                if: walk\formals[at]\name = name
+                    return: at + 1U
+                at := at + 1U
+            return: 0U
     ---
     walk_refusal_to_int:
         @ExpressionWalk: walk
@@ -345,10 +389,11 @@ Expression:
                 i := i + 1U
             walk\nodes := (cast: (@ExpressionNode) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionNode)))
             walk\roots := (cast: (@size_t) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(size_t)))
+            walk\actuals := (cast: (@ExpressionActual) Memory\count_size\allocate(2U * binding\field_count + 1U sizeof(ExpressionActual)))
             walk\lists := (cast: (@ExpressionRoots) Memory\count_size\allocate(count + 1U sizeof(ExpressionRoots)))
             walk\operands := (cast: (@size_t) Memory\count_size\allocate(widest + 1U sizeof(size_t)))
             walk\steps := (cast: (@ExpressionStep) Memory\count_size\allocate(widest + 1U sizeof(ExpressionStep)))
-            if: walk\nodes = 0 || walk\roots = 0 || walk\lists = 0 || walk\operands = 0 || walk\steps = 0
+            if: walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0 || walk\lists = 0 || walk\operands = 0 || walk\steps = 0
                 return: -1
             walk\node_count := 0U
             walk\root_count := 0U
@@ -357,6 +402,14 @@ Expression:
                 int: outcome Expression\walk_index_to_int\list(walk i)
                 if: outcome != 0
                     return: outcome
+                i := i + 1U
+            # what the fields that opened the lists require of them, once all the lists are grouped: the first refused of the lists in the
+            # order they were opened
+            i := 0U
+            while: i < count
+                int: required Expression\walk_index_to_int\contract(walk i)
+                if: required != 0
+                    return: required
                 i := i + 1U
             return: 0
     ---
@@ -398,6 +451,138 @@ Expression:
             if: finish() != 0
                 return: 1
             roots\count := walk\root_count - roots\first
+            return: 0
+        # the list was opened by the field of a node, and the node requires something of what it holds, which is grouped by now, the
+        # groups that wrap one expression among it: a cast a TYPE and a value, a sizeof and a length one expression, a return one at
+        # most, a declaration its NAME and one initializer (E17), a call actuals that its inputs take (E10 to E13), a square the shape
+        # of an index, of a slice or of an Array literal. 0, or 1 where it is refused
+        contract:
+            size_t: number walk\lists[index]\owner
+            if: number = 0U
+                return: 0
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: owner walk\nodes + (number - 1U)
+            int: field Printer\arena_place\field(arena owner\slot)
+            if: field = Printer\field\square
+                return: squared()
+            if: field != Printer\field\frame
+                return: 0
+            @BindingList: row walk\binding\lists + index
+            @lmx: head Names\arena_slot\lookup(arena owner\slot)
+            if: head = 0
+                return: 0
+            size_t: count walk\lists[index]\count
+            if: row\class = Binding\classes\actuals
+                return: actuals()
+            if: row\class = Binding\classes\typed
+                size_t: wanted 1U
+                if: Printer\arena_name_word\equals(arena head "cast") != 0
+                    wanted := 2U
+                if: count != wanted
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            if: row\class = Binding\classes\declaring && count > 2U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            if: row\class = Binding\classes\plain
+                if: Printer\arena_name_word\equals(arena head "length") != 0 && count != 1U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+                if: Printer\arena_name_word\equals(arena head "return") != 0 && count > 1U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            return: 0
+        # the body of a square: an index of what stands before it, or of a word it is glued to, holds one expression, or the parts of a
+        # slice, one at most in each, with the colons between them; an Array literal holds elements and no colon (E17, E5)
+        squared:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: owner walk\nodes + (walk\lists[index]\owner - 1U)
+            @lmx: name Names\arena_slot\lookup(arena owner\slot)
+            int: indexed (cast: (int) ((name != 0 && length(name) > 1U) || owner\form = Expression\forms\subscript))
+            size_t: first walk\lists[index]\first
+            size_t: count walk\lists[index]\count
+            size_t: parts 1U
+            size_t: held 0U
+            size_t: at 0U
+            while: at < count
+                @ExpressionNode: item walk\nodes + (walk\roots[first + at] - 1U)
+                if: item\form = Expression\forms\separator
+                    if: indexed = 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E5" item\slot)
+                    parts := parts + 1U
+                    held := 0U
+                else:
+                    held := held + 1U
+                    if: held > 1U && indexed != 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+                at := at + 1U
+            if: indexed != 0 && parts = 1U && held = 0U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            return: 0
+        # the actuals of a call, matched with the inputs of what it calls by the counter of positions (semantics 7.6): an actual written
+        # a := value fills the input a, and any other fills the next position while no other position was named. The counter goes on
+        # where the position named is the next one, and is lost where it is another. A name that is no input is E10, an input filled
+        # twice E11, an actual beyond the inputs E12, and one that is not named after another position was is E13. A depth modifier of
+        # the call is the actual depth := value after them. What is called is known where the walk of Binding gave the head a result
+        # that has inputs; of any other call nothing is said
+        actuals:
+            @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            @ExpressionNode: owner walk\nodes + (walk\lists[index]\owner - 1U)
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding owner\slot)
+            if: result = 0 || result\noun != Binding\nouns\call
+                return: 0
+            int: known Binding\walk_result_to_int\formals(binding result)
+            if: known < 0
+                return: 0
+            size_t: total (cast: (size_t) known)
+            if: Expression\walk_size_t_to_int\reserved(walk total) != 0
+                return: 1
+            size_t: position 0U
+            while: position < total
+                @@: declared Binding\walk_result_size_t_to_ref\formal(binding result position)
+                @ExpressionFormal: row walk\formals + position
+                row\filled := 0
+                row\name := 0
+                if: declared != 0
+                    row\name := Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))
+                position := position + 1U
+            size_t: first walk\lists[index]\first
+            size_t: count walk\lists[index]\count
+            size_t: counter 0U
+            int: lost 0
+            size_t: at 0U
+            while: at < count
+                size_t: written walk\roots[first + at]
+                size_t: root Expression\walk_node_to_size_t\unwrapped(walk written)
+                @ExpressionActual: given walk\actuals + (first + at)
+                @@: label Expression\walk_node_to_ref\labelled(walk root)
+                if: label != 0
+                    size_t: place Expression\walk_name_total_to_size_t\input(walk Names\arena_slot\lookup(arena label) total)
+                    if: place = 0U
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E10" label)
+                    if: walk\formals[place - 1U]\filled != 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E11" label)
+                    walk\formals[place - 1U]\filled := 1
+                    if: lost = 0 && place - 1U = counter
+                        counter := counter + 1U
+                    else:
+                        lost := 1
+                    given\place := place
+                    given\label := label
+                else:
+                    @@: start Expression\walk_node_to_ref\first(walk written)
+                    if: lost != 0
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E13" start)
+                    if: counter >= total
+                        return: Expression\walk_rule_slot_to_int\refused(walk "E12" start)
+                    walk\formals[counter]\filled := 1
+                    given\place := counter + 1U
+                    counter := counter + 1U
+                at := at + 1U
+            if: owner\depth != 0
+                size_t: depth_place Expression\walk_name_total_to_size_t\input(walk walk\depth_word total)
+                if: depth_place = 0U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E10" owner\depth)
+                if: walk\formals[depth_place - 1U]\filled != 0
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E11" owner\depth)
+                walk\formals[depth_place - 1U]\filled := 1
             return: 0
         # an operation, the sign or the word at the field being read: the template it takes at the place it stands, by the classes of
         # what stands before it and what comes after it (Operand); a bilateral one reduces what binds tighter and waits for its right
@@ -531,6 +716,19 @@ Expression:
             walk\held := Operand\class\absent
             return: 0
     ---
+    walk_to_size_t:
+        @ExpressionWalk: walk
+        return: size_t
+        # how many actuals of the calls grouped fill an input of what they call
+        matched:
+            size_t: count 0U
+            size_t: at 0U
+            while: at < walk\root_count
+                if: walk\actuals[at]\place != 0U
+                    count := count + 1U
+                at := at + 1U
+            return: count
+    ---
     walk_index_to_size_t:
         @ExpressionWalk: walk
         size_t: index
@@ -538,6 +736,9 @@ Expression:
         # how many expressions the list at index in the table of lists of Binding holds
         roots:
             return: walk\lists[index]\count
+        # the node whose field opened the list at index, 0 for the CODE of a method and a depth modifier
+        owner:
+            return: walk\lists[index]\owner
     ---
     walk_index_number_to_size_t:
         @ExpressionWalk: walk
@@ -590,6 +791,37 @@ Expression:
         # the second arm of a conditional
         second:
             return: walk\nodes[number - 1U]\second
+        # the list that the field of a node opened, as its number in the table of lists of Binding plus one: the actuals of a call, the
+        # body of a square, the fields of a group; 0 where it opened none
+        opened:
+            return: walk\nodes[number - 1U]\opens
+        # how many actuals the call of a node has: the expressions of the list its field opened
+        actuals:
+            size_t: opens walk\nodes[number - 1U]\opens
+            if: opens = 0U
+                return: 0U
+            return: walk\lists[opens - 1U]\count
+        # the expression that a group wraps, the root of the list of a group that holds one expression, as a comma makes one of an
+        # expression of several fields; 0 for any other node, and for a group of none or of several
+        inner:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\operand || made\opens = 0U
+                return: 0U
+            if: Printer\arena_place\field(arena made\slot) != Printer\field\group
+                return: 0U
+            if: walk\lists[made\opens - 1U]\count != 1U
+                return: 0U
+            return: walk\roots[walk\lists[made\opens - 1U]\first]
+        # the node a node stands for once the groups that wrap one expression are taken off it, as many as there are
+        unwrapped:
+            size_t: at number
+            while: 1
+                size_t: inside Expression\walk_node_to_size_t\inner(walk at)
+                if: inside = 0U
+                    break
+                at := inside
+            return: at
     ---
     walk_node_to_ref:
         @ExpressionWalk: walk
@@ -601,3 +833,85 @@ Expression:
         # the slot of the depth modifier the operation of a node takes; 0 where it takes none
         depth:
             return: walk\nodes[number - 1U]\depth
+        # the slot of the word that labels an actual whose root is the node, which is written a := value with a word on the left of
+        # the :=; 0 for any other
+        labelled:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            if: made\form != Expression\forms\infix || made\left = 0U
+                return: 0
+            if: Names\arena_slot\lookup(arena made\slot) != walk\assign
+                return: 0
+            @ExpressionNode: word walk\nodes + (made\left - 1U)
+            if: word\form != Expression\forms\operand
+                return: 0
+            if: Printer\arena_place\field(arena word\slot) != Printer\field\atom || Printer\arena_place\operator(arena word\slot) != 0
+                return: 0
+            @lmx: name Names\arena_slot\lookup(arena word\slot)
+            if: name = 0 || Printer\arena_name\composite(arena name) != 0
+                return: 0
+            return: word\slot
+        # the slot of the field an expression starts at, the one the node at its root is written from: the field of its leftmost operand
+        first:
+            size_t: at number
+            while: 1
+                @ExpressionNode: here walk\nodes + (at - 1U)
+                if: here\left = 0U
+                    break
+                if: here\form != Expression\forms\infix && here\form != Expression\forms\suffix && here\form != Expression\forms\subscript && here\form != Expression\forms\conditional
+                    break
+                at := here\left
+            return: walk\nodes[at - 1U]\slot
+    ---
+    walk_owner_at_to_size_t:
+        @ExpressionWalk: walk
+        size_t: owner
+        size_t: at
+        return: size_t
+        # what the actual written at at (from 0) in the call of a node is, among the expressions of the list its field opened: its
+        # value, which is the root with the groups that wrap one expression taken off, or the right side of it where it is written
+        # a := value
+        actual:
+            size_t: slot walk\lists[walk\nodes[owner - 1U]\opens - 1U]\first + at
+            size_t: root Expression\walk_node_to_size_t\unwrapped(walk walk\roots[slot])
+            if: walk\actuals[slot]\label != 0
+                return: walk\nodes[root - 1U]\right
+            return: root
+        # the position, 1 and up in the order of their declaration, of the input that the actual written at at fills; 0 where it
+        # fills none, as where nothing is known of what is called
+        place:
+            return: walk\actuals[walk\lists[walk\nodes[owner - 1U]\opens - 1U]\first + at]\place
+    ---
+    walk_owner_at_to_ref:
+        @ExpressionWalk: walk
+        size_t: owner
+        size_t: at
+        return: @@
+        # the slot of the word that labels the actual written at at, 0 where it is not written a := value
+        label:
+            return: walk\actuals[walk\lists[walk\nodes[owner - 1U]\opens - 1U]\first + at]\label
+        # the slot of the declaration of the input that the actual written at at fills, in the DATA of what is called; 0 where it
+        # fills none
+        formal:
+            size_t: place Expression\walk_owner_at_to_size_t\place(walk owner at)
+            if: place = 0U
+                return: 0
+            @BindingWalk: binding walk\binding
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding walk\nodes[owner - 1U]\slot)
+            if: result = 0
+                return: 0
+            return: Binding\walk_result_size_t_to_ref\formal(binding result place - 1U)
+    ---
+    walk_owner_at_to_lmx:
+        @ExpressionWalk: walk
+        size_t: owner
+        size_t: at
+        return: @lmx
+        # the name of the input that the actual written at at fills; 0 where it fills none
+        formal:
+            @@: declared Expression\walk_owner_at_to_ref\formal(walk owner at)
+            if: declared = 0
+                return: 0
+            @BindingWalk: binding walk\binding
+            @KernelArena: arena binding\arena
+            return: Binding\walk_container_at_to_lmx\declared(binding binding\container Binding\arena_list_slot_to_size_t\index(arena binding\container declared))

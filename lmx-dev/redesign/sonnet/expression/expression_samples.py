@@ -27,6 +27,7 @@ DATA = """    int: a 1
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -42,6 +43,19 @@ DATA = """    int: a 1
         return: int
         h:
             return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
     return: int
 """
 # the number of the field of probe that is the method run: it follows the fields of its DATA, and the source has probe first
@@ -55,6 +69,10 @@ def source(code: str) -> str:
 
 def refused(rule: str, field: int) -> str:
     return f"refused {rule} 0 {RUN} {field}\n"
+
+
+def refused_at(rule: str, *fields: int) -> str:
+    return f"refused {rule} 0 {RUN} " + " ".join(str(f) for f in fields) + "\n"
 
 
 def case(code: str, expected: str):
@@ -107,8 +125,8 @@ CASES = {
     "path_chain_sum": case("x := inner\\m + inner\\n", "list code\n  (:= x (+ (\\ inner m) (\\ inner n)))\n"),
     "path_deref": case("x := \\p", "list code\n  (:= x (pre \\ p))\n"),
     # a Frame's fields are the arguments of its call, grouped as the lists of their own
-    "call_comma": case("f(a, -b)", "list code\n  f:\nlist frame f\n  a\n  (- b)\nlist group\n  (pre - b)\n"),
-    "call_one_sum": case("f(a -b)", "list code\n  f:\nlist frame f\n  (- a b)\n"),
+    "call_comma": case("f(a, -b)", "list code\n  f:\nlist frame f\n  a => a\n  (- b) => b value (pre - b)\nlist group\n  (pre - b)\n"),
+    "call_one_sum": case("f(a -b)", "list code\n  f:\nlist frame f\n  (- a b) => a\n"),
     # a free square after a value indexes it
     "free_square": case("x := (a) [1]", "list code\n  (:= x (index (a)))\nlist group\n  a\nlist square\n  1\n"),
     # a depth modifier is the field of the operation after it
@@ -124,14 +142,14 @@ CASES = {
     "line_start_comma": case("x := a,\n\\p := b", "list code\n  (x := a)\n  (\\ p := b)\nlist group\n  (:= x a)\nlist group\n  (:= (pre \\ p) b)\n"),
     # a member that is called as a member of a path, and gives no value, leaves nothing before the next field, so that a \ is the
     # dereference of what follows it; one that gives a value leaves a value
-    "member_call_no_value": case("util\\g(a)\n\\p := b", "list code\n  (\\ util g:)\n  (:= (pre \\ p) b)\nlist frame g\n  a\n"),
-    "member_call_value": case("pure\\h(a) + 1", "list code\n  (+ (\\ pure h:) 1)\nlist frame h\n  a\n"),
+    "member_call_no_value": case("util\\g(a)\n\\p := b", "list code\n  (\\ util g:)\n  (:= (pre \\ p) b)\nlist frame g\n  a => s\n"),
+    "member_call_value": case("pure\\h() + 1", "list code\n  (+ (\\ pure h:) 1)\nlist frame h\n"),
     # comments and positions that are no field of an expression are skipped
     "comment_skipped": case("a +\n# between\nb", "list code\n  (+ a b)\n"),
     # an empty group is one operand
     "empty_group": case("x := ()", "list code\n  (:= x ())\nlist group\n"),
     # an actual that is named is the assignment it looks like
-    "call_named": case("f(s := a + b)", "list code\n  f:\nlist frame f\n  (:= s (+ a b))\n"),
+    "call_named": case("f(a := a + b)", "list code\n  f:\nlist frame f\n  (:= a (+ a b)) => a value (+ a b)\n"),
     "free_square_word": case("v := a [1]", "list code\n  (:= v (index a))\nlist square\n  1\n"),
 }
 
@@ -208,6 +226,76 @@ SLICES = {
     "refuse_slice_double_colon": case("x := p[a ? 1 :: 2]", "refused E4 0 %d 2 1\n" % RUN),
 }
 CASES.update(SLICES)
+
+# the actuals of a call are matched with the inputs of what it calls, the variables of the DATA that holds the Structure it names, in the order
+# they are declared (semantics 7.6): an actual written a := value fills the input a, any other the next position while no other position
+# was named; the comma makes a group of an expression of several fields, which the actual is once the group is taken off it
+ACTUALS = {
+    "actuals_positional": case("two\\go(a b)", "list code\n  (\\ two go:)\nlist frame go\n  a => s\n  b => t\n"),
+    "actuals_fewer": case("two\\go(a)", "list code\n  (\\ two go:)\nlist frame go\n  a => s\n"),
+    "actuals_none": case("two\\go()", "list code\n  (\\ two go:)\nlist frame go\n"),
+    # with commas each expression of several fields is a group, the last one too; without them the fields stand as they are (grammar 2.3)
+    "actuals_named_out_of_order": case("two\\go(t := a, s := b)",
+        "list code\n  (\\ two go:)\nlist frame go\n  (t := a) => t value a\n  (s := b) => s value b\nlist group\n  (:= t a)\nlist group\n  (:= s b)\n"),
+    "actuals_named_without_commas": case("two\\go(t := a s := b)",
+        "list code\n  (\\ two go:)\nlist frame go\n  (:= t a) => t value a\n  (:= s b) => s value b\n"),
+    "actuals_named_current_position": case("three\\go(s := a, b, c)",
+        "list code\n  (\\ three go:)\nlist frame go\n  (s := a) => s value a\n  b => t\n  c => u\nlist group\n  (:= s a)\n"),
+    # an assignment that is not the whole actual is an expression of the call, which the next position takes
+    "actuals_assignment_inside": case("two\\go(a + (s := b))",
+        "list code\n  (\\ two go:)\nlist frame go\n  (+ a (s := b)) => s\nlist group\n  (:= s b)\n"),
+    "actuals_assignment_to_path": case("two\\go(\\p := a)", "list code\n  (\\ two go:)\nlist frame go\n  (:= (pre \\ p) a) => s\n"),
+    "actuals_call_in_call": case("two\\go(util\\g(a) b)",
+        "list code\n  (\\ two go:)\nlist frame go\n  (\\ util g:) => s\n  b => t\nlist frame g\n  a => s\n"),
+    "actuals_head_is_no_label": case("two\\go(f(a))", "list code\n  (\\ two go:)\nlist frame go\n  f: => s\nlist frame f\n  a => a\n"),
+    # a depth modifier of a call is the actual depth := value after those written, so that what is called must have the input depth
+    "actuals_depth": case(".(2) f(a)", "list code\n  f: depth\nlist depth\n  2\nlist frame f\n  a => a\n"),
+    "refuse_unnamed_after_named": case("two\\go(t := a, b)", refused_at("E13", 2, 1)),
+    "refuse_unknown_input": case("two\\go(c := a)", refused_at("E10", 2, 0)),
+    "refuse_input_twice_named": case("two\\go(s := a, s := b)", refused_at("E11", 2, 1, 0)),
+    "refuse_input_named_after_position": case("two\\go(a, s := b)", refused_at("E11", 2, 1, 0)),
+    "refuse_more_actuals_than_inputs": case("two\\go(a b c)", refused_at("E12", 2, 2)),
+    "refuse_actual_of_no_input": case("pure\\h(a)", refused_at("E12", 2, 0)),
+    "refuse_depth_of_no_input": ("Plain:\n    return: int\nprobe:\n    int: a 1\n    return: int\n    run:\n        .(2) Plain()\n", "refused E10 1 2 0\n"),
+}
+CASES.update(ACTUALS)
+
+# a declaration is its NAME and an initializer, which begins an expression of its own: what stands after the NAME is no operand of it
+DECLARATIONS = {
+    "declaration_prefix_initializer": case("int: z -a", "list code\n  int:\nlist frame int\n  z\n  (pre - a)\n"),
+    "declaration_deref_initializer": case("int: z \\p", "list code\n  int:\nlist frame int\n  z\n  (pre \\ p)\n"),
+    "declaration_sum_initializer": case("int: z a + b", "list code\n  int:\nlist frame int\n  z\n  (+ a b)\n"),
+    "refuse_declaration_two_initializers": case("int: z 1 2", refused_at("E17", 0)),
+}
+CASES.update(DECLARATIONS)
+
+# the forms with a contract take the number of expressions it says (E17), and the body of a square is an index, a slice or an Array literal
+CONTRACTS = {
+    # a Structure in the place of a TYPE is the TYPE (the first argument of cast is read as one), so that what follows it is an expression
+    # of its own, and a word spelled as a system TYPE is that TYPE even where a Structure of the program has its name
+    "cast_structure_type": case("cast: (@inner) \\p", "list code\n  cast:\nlist frame cast\n  (@inner)\n  (pre \\ p)\nlist group\n  @inner\n"),
+    "cast_system_type_not_hidden": ("ulong:\n    return: int\n    now:\n        return: 0\nprobe:\n    return: int\n    run:\n        cast: (ulong) -1\n",
+        "list code\n  cast:\nlist frame cast\n  (ulong)\n  (pre - 1)\nlist group\n  ulong\n"),
+    # a TYPE written as a path to the alias of one (Calls\\Body) is one expression of three fields, and a TYPE as a whole
+    "cast_type_alias_path": ("Calls:\n    Body :: @Calls\\body_data\n    body_data:\n        @int: result\n        return: int\nprobe:\n    @int: p\n    return: int\n    run:\n        cast: (@Calls\\Body) \\p\n",
+        "list code\n  cast:\nlist frame cast\n  (@Calls \\ Body)\n  (pre \\ p)\nlist group\n  (\\ @Calls Body)\n"),
+    "cast_two": case("cast: (int) a", "list code\n  cast:\nlist frame cast\n  (int)\n  a\nlist group\n  int\n"),
+    "sizeof_one": case("sizeof: int", "list code\n  sizeof:\nlist frame sizeof\n  int\n"),
+    "length_one": case("length(a)", "list code\n  length:\nlist frame length\n  a\n"),
+    "refuse_cast_three": case("cast: (int) a b", refused_at("E17", 0)),
+    "refuse_cast_one": case("cast: a", refused_at("E17", 0)),
+    "refuse_sizeof_two": case("sizeof: a b", refused_at("E17", 0)),
+    "refuse_sizeof_none": case("sizeof()", refused_at("E17", 0)),
+    "refuse_length_two": case("length(a b)", refused_at("E17", 0)),
+    "refuse_return_two": case("return: a b", refused_at("E17", 0)),
+    "refuse_index_empty": case("x := p[]", refused_at("E17", 2)),
+    "refuse_index_two": case("x := p[a b]", refused_at("E17", 2)),
+    "refuse_free_index_two": case("x := a [b c]", refused_at("E17", 3)),
+    "refuse_slice_part_two": case("x := p[a b : c]", refused_at("E17", 2)),
+    "slice_all_omitted": case("x := p[:]", "list code\n  (:= x p[])\nlist square\n  :\n"),
+    "refuse_literal_colon": case("x := [1 : 2]", refused_at("E5", 2, 1)),
+}
+CASES.update(CONTRACTS)
 
 def main(argv: list[str]) -> None:
     parts = []

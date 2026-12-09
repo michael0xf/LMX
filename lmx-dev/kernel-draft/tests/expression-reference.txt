@@ -1,4 +1,4 @@
-== priority_mul_add 407 33
+== priority_mul_add 627 33
 probe:
     int: a 1
     int: b 2
@@ -10,6 +10,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -24,13 +25,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := a + b * c
 list code
   (:= x (+ a (* b c)))
-== left_add 402 26
+== left_add 622 26
 probe:
     int: a 1
     int: b 2
@@ -42,6 +56,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -56,13 +71,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a + b + c
 list code
   (+ (+ a b) c)
-== left_sub 402 26
+== left_sub 622 26
 probe:
     int: a 1
     int: b 2
@@ -74,6 +102,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -88,13 +117,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a - b - c
 list code
   (- (- a b) c)
-== left_product 406 32
+== left_product 626 32
 probe:
     int: a 1
     int: b 2
@@ -106,6 +148,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -120,13 +163,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a * b / c % d
 list code
   (% (/ (* a b) c) d)
-== power_right 404 28
+== power_right 624 28
 probe:
     int: a 1
     int: b 2
@@ -138,6 +194,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -152,13 +209,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a ** b ** c
 list code
   (** a (** b c))
-== power_and_product 422 44
+== power_and_product 642 44
 probe:
     int: a 1
     int: b 2
@@ -170,6 +240,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -184,6 +255,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -192,7 +276,7 @@ probe:
 list code
   (* a (** b c))
   (* (** a b) c)
-== prefix_power 401 29
+== prefix_power 621 29
 probe:
     int: a 1
     int: b 2
@@ -204,6 +288,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -218,13 +303,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         - a ** b
 list code
   (pre - (** a b))
-== group_power 403 48
+== group_power 623 48
 probe:
     int: a 1
     int: b 2
@@ -236,6 +334,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -250,6 +349,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -258,7 +370,7 @@ list code
   (** (- a) b)
 list group
   (pre - a)
-== prefix_chain 398 30
+== prefix_chain 618 30
 probe:
     int: a 1
     int: b 2
@@ -270,6 +382,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -284,13 +397,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         - - a
 list code
   (pre - (pre - a))
-== prefix_not_bitnot 398 30
+== prefix_not_bitnot 618 30
 probe:
     int: a 1
     int: b 2
@@ -302,6 +428,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -316,13 +443,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         ! ~ a
 list code
   (pre ! (pre ~ a))
-== prefix_increment 397 23
+== prefix_increment 617 23
 probe:
     int: a 1
     int: b 2
@@ -334,6 +474,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -348,13 +489,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         ++ a
 list code
   (pre ++ a)
-== suffix_then_value 399 28
+== suffix_then_value 619 28
 probe:
     int: a 1
     int: b 2
@@ -366,6 +520,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -380,6 +535,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -387,7 +555,7 @@ probe:
 list code
   (post ++ a)
   b
-== suffix_end 397 24
+== suffix_end 617 24
 probe:
     int: a 1
     int: b 2
@@ -399,6 +567,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -413,13 +582,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a --
 list code
   (post -- a)
-== assign_priorities 407 33
+== assign_priorities 627 33
 probe:
     int: a 1
     int: b 2
@@ -431,6 +613,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -445,13 +628,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         1 + v := 2 + 3
 list code
   (:= (+ 1 v) (+ 2 3))
-== assign_bracketed 409 55
+== assign_bracketed 629 55
 probe:
     int: a 1
     int: b 2
@@ -463,6 +659,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -477,6 +674,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -485,7 +695,7 @@ list code
   (+ (+ 1 (v := 2)) 3)
 list group
   (:= v 2)
-== assign_right 404 28
+== assign_right 624 28
 probe:
     int: a 1
     int: b 2
@@ -497,6 +707,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -511,13 +722,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         v := w := a
 list code
   (:= v (:= w a))
-== assign_compound 403 27
+== assign_compound 623 27
 probe:
     int: a 1
     int: b 2
@@ -529,6 +753,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -543,13 +768,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         v += a * b
 list code
   (+= v (* a b))
-== logic 413 41
+== logic 633 41
 probe:
     int: a 1
     int: b 2
@@ -561,6 +799,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -575,13 +814,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a = b && c != d || e
 list code
   (|| (&& (= a b) (!= c d)) e)
-== bits 411 39
+== bits 631 39
 probe:
     int: a 1
     int: b 2
@@ -593,6 +845,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -607,13 +860,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a << b | c & d ^ e
 list code
   (| (<< a b) (^ (& c d) e))
-== adjacent 396 18
+== adjacent 616 18
 probe:
     int: a 1
     int: b 2
@@ -625,6 +891,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -639,6 +906,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -646,7 +926,7 @@ probe:
 list code
   a
   b
-== two_sums 404 30
+== two_sums 624 30
 probe:
     int: a 1
     int: b 2
@@ -658,6 +938,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -672,6 +953,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -679,7 +973,7 @@ probe:
 list code
   (+ 1 2)
   (+ 3 4)
-== minus_binary 397 20
+== minus_binary 617 20
 probe:
     int: a 1
     int: b 2
@@ -691,6 +985,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -705,13 +1000,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a -b
 list code
   (- a b)
-== minus_prefix_after_operation 399 28
+== minus_prefix_after_operation 619 28
 probe:
     int: a 1
     int: b 2
@@ -723,6 +1031,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -737,13 +1046,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a - -b
 list code
   (- a (pre - b))
-== product_prefix 399 28
+== product_prefix 619 28
 probe:
     int: a 1
     int: b 2
@@ -755,6 +1077,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -769,13 +1092,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a * -b
 list code
   (* a (pre - b))
-== not_after_value 397 26
+== not_after_value 617 26
 probe:
     int: a 1
     int: b 2
@@ -787,6 +1123,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -801,6 +1138,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -808,7 +1158,7 @@ probe:
 list code
   a
   (pre ! b)
-== type_then_prefix 401 47
+== type_then_prefix 621 47
 probe:
     int: a 1
     int: b 2
@@ -820,6 +1170,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -834,6 +1185,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -843,7 +1207,7 @@ list code
   (pre - x)
 list group
   int
-== refuse_star_star 400 18
+== refuse_star_star 620 18
 probe:
     int: a 1
     int: b 2
@@ -855,6 +1219,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -869,12 +1234,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a * * b
-refused E7 0 15 1
-== refuse_dangling 396 18
+refused E7 0 18 1
+== refuse_dangling 616 18
 probe:
     int: a 1
     int: b 2
@@ -886,6 +1264,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -900,12 +1279,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a +
-refused E7 0 15 1
-== refuse_type_product 402 18
+refused E7 0 18 1
+== refuse_type_product 622 18
 probe:
     int: a 1
     int: b 2
@@ -917,6 +1309,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -931,12 +1324,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         (int) * x
-refused E7 0 15 1
-== path_step 400 24
+refused E7 0 18 1
+== path_step 620 24
 probe:
     int: a 1
     int: b 2
@@ -948,6 +1354,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -962,13 +1369,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         inner\m
 list code
   (\ inner m)
-== path_chain_sum 415 47
+== path_chain_sum 635 47
 probe:
     int: a 1
     int: b 2
@@ -980,6 +1400,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -994,13 +1415,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := inner\m + inner\n
 list code
   (:= x (+ (\ inner m) (\ inner n)))
-== path_deref 400 29
+== path_deref 620 29
 probe:
     int: a 1
     int: b 2
@@ -1012,6 +1446,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1026,13 +1461,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := \p
 list code
   (:= x (pre \ p))
-== call_comma 401 63
+== call_comma 621 89
 probe:
     int: a 1
     int: b 2
@@ -1044,6 +1492,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1058,6 +1507,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1065,11 +1527,11 @@ probe:
 list code
   f:
 list frame f
-  a
-  (- b)
+  a => a
+  (- b) => b value (pre - b)
 list group
   (pre - b)
-== call_one_sum 400 38
+== call_one_sum 620 43
 probe:
     int: a 1
     int: b 2
@@ -1081,6 +1543,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1095,6 +1558,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1102,8 +1578,8 @@ probe:
 list code
   f:
 list frame f
-  (- a b)
-== free_square 405 62
+  (- a b) => a
+== free_square 625 62
 probe:
     int: a 1
     int: b 2
@@ -1115,6 +1591,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1129,6 +1606,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1139,7 +1629,7 @@ list group
   a
 list square
   1
-== depth_sum 406 47
+== depth_sum 626 47
 probe:
     int: a 1
     int: b 2
@@ -1151,6 +1641,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1165,6 +1656,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1173,7 +1677,7 @@ list code
   (+ a b depth)
 list depth
   (+ d 1)
-== refuse_depth_alone 399 18
+== refuse_depth_alone 619 18
 probe:
     int: a 1
     int: b 2
@@ -1185,6 +1689,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1199,12 +1704,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a .(2)
-refused E9 0 15 1
-== refuse_equal_equal 399 18
+refused E9 0 18 1
+== refuse_equal_equal 619 18
 probe:
     int: a 1
     int: b 2
@@ -1216,6 +1734,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1230,12 +1749,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a == b
-refused E7 0 15 1
-== cast_prefix 407 71
+refused E7 0 18 1
+== cast_prefix 627 71
 probe:
     int: a 1
     int: b 2
@@ -1247,6 +1779,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1261,6 +1794,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1272,7 +1818,7 @@ list frame cast
   (pre - x)
 list group
   int
-== cast_minus 406 52
+== cast_minus 626 52
 probe:
     int: a 1
     int: b 2
@@ -1284,6 +1830,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1298,6 +1845,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1307,7 +1867,7 @@ list code
 list frame cast
   int
   (pre - 1)
-== cast_deref 408 73
+== cast_deref 628 73
 probe:
     int: a 1
     int: b 2
@@ -1319,6 +1879,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1333,6 +1894,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1344,7 +1918,7 @@ list frame cast
   (pre \ p)
 list group
   @int
-== line_start_comma 416 86
+== line_start_comma 636 86
 probe:
     int: a 1
     int: b 2
@@ -1356,6 +1930,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1370,6 +1945,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1382,7 +1970,7 @@ list group
   (:= x a)
 list group
   (:= (pre \ p) b)
-== member_call_no_value 418 60
+== member_call_no_value 638 65
 probe:
     int: a 1
     int: b 2
@@ -1394,6 +1982,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1408,6 +1997,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1417,8 +2019,8 @@ list code
   (\ util g:)
   (:= (pre \ p) b)
 list frame g
-  a
-== member_call_value 406 47
+  a => s
+== member_call_value 625 43
 probe:
     int: a 1
     int: b 2
@@ -1430,6 +2032,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1444,15 +2047,27 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
-        pure\h(a) + 1
+        pure\h() + 1
 list code
   (+ (\ pure h:) 1)
 list frame h
-  a
-== comment_skipped 424 20
+== comment_skipped 644 20
 probe:
     int: a 1
     int: b 2
@@ -1464,6 +2079,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1478,6 +2094,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1486,7 +2115,7 @@ probe:
         b
 list code
   (+ a b)
-== empty_group 400 33
+== empty_group 620 33
 probe:
     int: a 1
     int: b 2
@@ -1498,6 +2127,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1512,6 +2142,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1519,7 +2162,7 @@ probe:
 list code
   (:= x ())
 list group
-== call_named 406 45
+== call_named 626 64
 probe:
     int: a 1
     int: b 2
@@ -1531,6 +2174,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1545,15 +2189,28 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
-        f(s := a + b)
+        f(a := a + b)
 list code
   f:
 list frame f
-  (:= s (+ a b))
-== free_square_word 403 45
+  (:= a (+ a b)) => a value (+ a b)
+== free_square_word 623 45
 probe:
     int: a 1
     int: b 2
@@ -1565,6 +2222,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1579,6 +2237,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1697,7 +2368,7 @@ probe:
         x Outer\Inner\plus 2 * 3
 list code
   (plus x (* 2 3))
-== cond_basic 407 29
+== cond_basic 627 29
 probe:
     int: a 1
     int: b 2
@@ -1709,6 +2380,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1723,13 +2395,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := a ? b : c
 list code
   (:= x (? a b c))
-== cond_else_chain 410 30
+== cond_else_chain 630 30
 probe:
     int: a 1
     int: b 2
@@ -1741,6 +2426,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1755,13 +2441,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a ? b : c ? d : e
 list code
   (? a b (? c d e))
-== cond_then_nested 410 30
+== cond_then_nested 630 30
 probe:
     int: a 1
     int: b 2
@@ -1773,6 +2472,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1787,13 +2487,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a ? b ? c : d : e
 list code
   (? a (? b c d) e)
-== cond_priorities 414 40
+== cond_priorities 634 40
 probe:
     int: a 1
     int: b 2
@@ -1805,6 +2518,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1819,13 +2533,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a + b ? c * d : e - f
 list code
   (? (+ a b) (* c d) (- e f))
-== cond_assign_first_arm 412 36
+== cond_assign_first_arm 632 36
 probe:
     int: a 1
     int: b 2
@@ -1837,6 +2564,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1851,13 +2579,26 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         a ? v := b : w := c
 list code
   (:= (? a (:= v b) w) c)
-== cond_two_expressions 420 34
+== cond_two_expressions 640 34
 probe:
     int: a 1
     int: b 2
@@ -1869,6 +2610,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1883,6 +2625,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1891,7 +2646,7 @@ probe:
 list code
   (? a b c)
   (? d e f)
-== cond_group 408 53
+== cond_group 628 53
 probe:
     int: a 1
     int: b 2
@@ -1903,6 +2658,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1917,6 +2673,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -1925,7 +2694,7 @@ list code
   (+ (a ? b : c) d)
 list group
   (? a b c)
-== refuse_cond_missing_colon 406 20
+== refuse_cond_missing_colon 626 20
 probe:
     int: a 1
     int: b 2
@@ -1937,6 +2706,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1951,12 +2721,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         return: a ? b
-refused E1 0 15 0 1
-== refuse_cond_missing_condition 408 20
+refused E1 0 18 0 1
+== refuse_cond_missing_condition 628 20
 probe:
     int: a 1
     int: b 2
@@ -1968,6 +2751,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -1982,12 +2766,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         return: ? b : c
-refused E2 0 15 0 0
-== refuse_cond_missing_first 408 20
+refused E2 0 18 0 0
+== refuse_cond_missing_first 628 20
 probe:
     int: a 1
     int: b 2
@@ -1999,6 +2796,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2013,12 +2811,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         return: a ? : b
-refused E3 0 15 0 1
-== refuse_cond_missing_else 408 20
+refused E3 0 18 0 1
+== refuse_cond_missing_else 628 20
 probe:
     int: a 1
     int: b 2
@@ -2030,6 +2841,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2044,12 +2856,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         return: a ? b :
-refused E4 0 15 0 1
-== refuse_colon_alone 403 18
+refused E4 0 18 0 1
+== refuse_colon_alone 623 18
 probe:
     int: a 1
     int: b 2
@@ -2061,6 +2886,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2075,12 +2901,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := a : b
-refused E5 0 15 3
-== slice_start_stop 406 47
+refused E5 0 18 3
+== slice_start_stop 626 47
 probe:
     int: a 1
     int: b 2
@@ -2092,6 +2931,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2106,6 +2946,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2116,7 +2969,7 @@ list square
   a
   :
   b
-== slice_open_ends 404 47
+== slice_open_ends 624 47
 probe:
     int: a 1
     int: b 2
@@ -2128,6 +2981,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2142,6 +2996,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2152,7 +3019,7 @@ list square
   :
   :
   2
-== slice_open_stop 403 43
+== slice_open_stop 623 43
 probe:
     int: a 1
     int: b 2
@@ -2164,6 +3031,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2178,6 +3046,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2187,7 +3068,7 @@ list code
 list square
   1
   :
-== slice_three_parts 406 55
+== slice_three_parts 626 55
 probe:
     int: a 1
     int: b 2
@@ -2199,6 +3080,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2213,6 +3095,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2225,7 +3120,7 @@ list square
   2
   :
   3
-== slice_expressions 412 59
+== slice_expressions 632 59
 probe:
     int: a 1
     int: b 2
@@ -2237,6 +3132,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2251,6 +3147,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2261,7 +3170,7 @@ list square
   (+ a 1)
   :
   (* b 2)
-== slice_conditional 412 55
+== slice_conditional 632 55
 probe:
     int: a 1
     int: b 2
@@ -2273,6 +3182,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2287,6 +3197,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2297,7 +3220,7 @@ list square
   (? a 1 2)
   :
   6
-== slice_conditional_group 416 80
+== slice_conditional_group 636 80
 probe:
     int: a 1
     int: b 2
@@ -2309,6 +3232,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2323,6 +3247,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2335,7 +3272,7 @@ list square
   6
 list group
   (? a 1 2)
-== index_one 402 39
+== index_one 622 39
 probe:
     int: a 1
     int: b 2
@@ -2347,6 +3284,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2361,6 +3299,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2369,7 +3320,7 @@ list code
   (:= x p[])
 list square
   a
-== array_literal 405 46
+== array_literal 625 46
 probe:
     int: a 1
     int: b 2
@@ -2381,6 +3332,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2395,6 +3347,19 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
@@ -2405,7 +3370,7 @@ list square
   1
   2
   3
-== refuse_slice_third_separator 408 20
+== refuse_slice_third_separator 628 20
 probe:
     int: a 1
     int: b 2
@@ -2417,6 +3382,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2431,12 +3397,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := p[1:2:3:4]
-refused E6 0 15 2 5
-== refuse_slice_outer_conditional 408 18
+refused E6 0 18 2 5
+== refuse_slice_outer_conditional 628 18
 probe:
     int: a 1
     int: b 2
@@ -2448,6 +3427,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2462,12 +3442,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := a ? p[2:6]
-refused E1 0 15 3
-== refuse_slice_inner_conditional 417 20
+refused E1 0 18 3
+== refuse_slice_inner_conditional 637 20
 probe:
     int: a 1
     int: b 2
@@ -2479,6 +3472,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2493,12 +3487,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := a ? p[b ? 1] : p[2]
-refused E1 0 15 4 1
-== refuse_slice_else_empty 412 20
+refused E1 0 18 4 1
+== refuse_slice_else_empty 632 20
 probe:
     int: a 1
     int: b 2
@@ -2510,6 +3517,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2524,12 +3532,25 @@ probe:
     pure:
         return: int
         h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
             return: 0
     return: int
     run:
         x := p[a ? 1 : : 6]
-refused E4 0 15 2 1
-== refuse_slice_double_colon 411 20
+refused E4 0 18 2 1
+== refuse_slice_double_colon 631 20
 probe:
     int: a 1
     int: b 2
@@ -2541,6 +3562,7 @@ probe:
     int: x 8
     int: y 9
     @int: p
+    int: depth 0
     inner:
         int: m 1
         int: n 2
@@ -2556,7 +3578,1813 @@ probe:
         return: int
         h:
             return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
     return: int
     run:
         x := p[a ? 1 :: 2]
-refused E4 0 15 2 1
+refused E4 0 18 2 1
+== actuals_positional 624 56
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(a b)
+list code
+  (\ two go:)
+list frame go
+  a => s
+  b => t
+== actuals_fewer 622 47
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(a)
+list code
+  (\ two go:)
+list frame go
+  a => s
+== actuals_none 621 38
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go()
+list code
+  (\ two go:)
+list frame go
+== actuals_named_out_of_order 635 130
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(t := a, s := b)
+list code
+  (\ two go:)
+list frame go
+  (t := a) => t value a
+  (s := b) => s value b
+list group
+  (:= t a)
+list group
+  (:= s b)
+== actuals_named_without_commas 634 86
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(t := a s := b)
+list code
+  (\ two go:)
+list frame go
+  (:= t a) => t value a
+  (:= s b) => s value b
+== actuals_named_current_position 635 104
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        three\go(s := a, b, c)
+list code
+  (\ three go:)
+list frame go
+  (s := a) => s value a
+  b => t
+  c => u
+list group
+  (:= s a)
+== actuals_assignment_inside 633 82
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(a + (s := b))
+list code
+  (\ two go:)
+list frame go
+  (+ a (s := b)) => s
+list group
+  (:= s b)
+== actuals_assignment_to_path 628 62
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(\p := a)
+list code
+  (\ two go:)
+list frame go
+  (:= (pre \ p) a) => s
+== actuals_call_in_call 632 88
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(util\g(a) b)
+list code
+  (\ two go:)
+list frame go
+  (\ util g:) => s
+  b => t
+list frame g
+  a => s
+== actuals_head_is_no_label 625 70
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(f(a))
+list code
+  (\ two go:)
+list frame go
+  f: => s
+list frame f
+  a => a
+== actuals_depth 622 58
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        .(2) f(a)
+list code
+  f: depth
+list depth
+  2
+list frame f
+  a => a
+== refuse_unnamed_after_named 630 21
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(t := a, b)
+refused E13 0 18 2 1
+== refuse_unknown_input 627 21
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(c := a)
+refused E10 0 18 2 0
+== refuse_input_twice_named 635 23
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(s := a, s := b)
+refused E11 0 18 2 1 0
+== refuse_input_named_after_position 630 23
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(a, s := b)
+refused E11 0 18 2 1 0
+== refuse_more_actuals_than_inputs 626 21
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        two\go(a b c)
+refused E12 0 18 2 2
+== refuse_actual_of_no_input 622 21
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        pure\h(a)
+refused E12 0 18 2 0
+== refuse_depth_of_no_input 89 18
+Plain:
+    return: int
+probe:
+    int: a 1
+    return: int
+    run:
+        .(2) Plain()
+refused E10 1 2 0
+== declaration_prefix_initializer 622 48
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        int: z -a
+list code
+  int:
+list frame int
+  z
+  (pre - a)
+== declaration_deref_initializer 622 48
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        int: z \p
+list code
+  int:
+list frame int
+  z
+  (pre \ p)
+== declaration_sum_initializer 625 46
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        int: z a + b
+list code
+  int:
+list frame int
+  z
+  (+ a b)
+== refuse_declaration_two_initializers 623 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        int: z 1 2
+refused E17 0 18 0
+== cast_structure_type 630 77
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        cast: (@inner) \p
+list code
+  cast:
+list frame cast
+  (@inner)
+  (pre \ p)
+list group
+  @inner
+== cast_system_type_not_hidden 107 75
+ulong:
+    return: int
+    now:
+        return: 0
+probe:
+    return: int
+    run:
+        cast: (ulong) -1
+list code
+  cast:
+list frame cast
+  (ulong)
+  (pre - 1)
+list group
+  ulong
+== cast_type_alias_path 167 93
+Calls:
+    Body :: @Calls\body_data
+    body_data:
+        @int: result
+        return: int
+probe:
+    @int: p
+    return: int
+    run:
+        cast: (@Calls\Body) \p
+list code
+  cast:
+list frame cast
+  (@Calls \ Body)
+  (pre \ p)
+list group
+  (\ @Calls Body)
+== cast_two 626 63
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        cast: (int) a
+list code
+  cast:
+list frame cast
+  (int)
+  a
+list group
+  int
+== sizeof_one 624 44
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        sizeof: int
+list code
+  sizeof:
+list frame sizeof
+  int
+== length_one 622 42
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        length(a)
+list code
+  length:
+list frame length
+  a
+== refuse_cast_three 628 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        cast: (int) a b
+refused E17 0 18 0
+== refuse_cast_one 620 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        cast: a
+refused E17 0 18 0
+== refuse_sizeof_two 624 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        sizeof: a b
+refused E17 0 18 0
+== refuse_sizeof_none 621 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        sizeof()
+refused E17 0 18 0
+== refuse_length_two 624 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        length(a b)
+refused E17 0 18 0
+== refuse_return_two 624 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        return: a b
+refused E17 0 18 0
+== refuse_index_empty 621 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[]
+refused E17 0 18 2
+== refuse_index_two 624 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a b]
+refused E17 0 18 2
+== refuse_free_index_two 625 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := a [b c]
+refused E17 0 18 3
+== refuse_slice_part_two 628 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[a b : c]
+refused E17 0 18 2
+== slice_all_omitted 622 39
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := p[:]
+list code
+  (:= x p[])
+list square
+  :
+== refuse_literal_colon 625 20
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        x := [1 : 2]
+refused E5 0 18 2 1

@@ -1027,6 +1027,19 @@ name n -> variable field 0 3 0
 declaration int: right -> variable input 0 1
 name plus -> structure 0 3
 """),
+    # a declaration leaves no value before its initializer: a \\ after the NAME is the dereference of what follows it, whose word is a
+    # reference as any, and not a step through the NAME
+    "declaration_initializer_deref": ("""probe:
+    int: q 5
+    return: int
+    run:
+        int: z \\q
+        return: z
+""", """declaration int: q 5 -> variable input 0 0
+declaration int: -> variable local 0 2 0
+name q -> variable input 0 0
+name z -> variable local 0 2 0
+"""),
     "outside_declared": ("""probe:
     return: int
     run:
@@ -1034,6 +1047,24 @@ name plus -> structure 0 3
         return: test
 """, """declaration int: test 1 -> variable local 0 1 0
 name test -> variable local 0 1 0
+"""),
+    # a Structure written as a path in the place of a TYPE is the TYPE as a whole, so that the \\ after it is the dereference of what follows,
+    # whose words are references (the author's rule for cast, 9 Dec: Structure there is a TYPE)
+    "cast_type_path_deref": ("""API:
+    int: a
+    Host:
+        int: b
+probe:
+    int: v 1
+    return: int
+    run:
+        int: z (cast: (@API\\Host) \\v)
+""", """declaration int: v 1 -> variable input 1 0
+declaration int: -> variable local 1 2 0
+call cast: -> system
+name @API -> type 0
+name Host -> type 0 1
+name v -> variable input 1 0
 """),
     # the receivers' contracts: a TYPE reads the NAME it declares as its first argument, and refuses a Frame with none (B6) or one whose
     # first argument is no word

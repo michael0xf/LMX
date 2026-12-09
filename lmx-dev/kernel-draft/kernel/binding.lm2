@@ -246,15 +246,13 @@ Binding:
         return: int
         # binds the DATA of a method, the fields of group, then its CODE, the fields of code: 0 where every word is bound, 1 where one
         # is refused, which refusal names, -1 where memory is short. The Structures the method calls, and those whose address it takes,
-        # are added to work where one is given
+        # are added to work where one is given. The results and the log of the lists stay from one call to the next: a unit that is
+        # bound from several entries is read from one walk, and what the entries bind is keyed by slots, which are not the same
         bind:
             walk\group := group
             walk\code := code
             walk\refusal := refusal
             walk\work := work
-            walk\result_count := 0U
-            walk\field_count := 0U
-            walk\list_count := 0U
             int: outcome Binding\walk_list_to_int\visit(walk group 0)
             if: outcome = 0
                 outcome := Binding\walk_list_to_int\visit(walk code 1)
@@ -346,6 +344,7 @@ Binding:
             frame\before_container := 0
             frame\pathats := 0
             frame\path_first := 0U
+            frame\ended := 0
             return: 0
     ---
     walk_row_to_int:
@@ -394,6 +393,7 @@ Binding:
                 field\slot := slots + i
                 field\class := Binding\fields\skipped
                 field\after := Binding\fields\skipped
+                field\opens := 0U
                 i := i + 1U
             frame\first := walk\field_count
             frame\row := walk\list_count
@@ -415,24 +415,29 @@ Binding:
                 return: 0
             field\class := frame\prev
             field\after := frame\prev
+            # the word that ends a path and names a TYPE is a value to the step that selects it, and leaves a TYPE
+            if: frame\ended != 0
+                field\class := Operand\class\value
+                frame\ended := 0
             return: 0
     ---
     walk_popped_to_int:
         @BindingWalk: walk
         @BindingFrame: popped
         return: int
-        # the list that was read ends, the list that holds the field it belongs to goes on: a group of one field is that field, any
-        # other list is a value; a depth modifier leaves what stood before it as it was. The field that opened the list takes its class
+        # the list that was read ends, the list that holds the field it belongs to goes on: a group that holds one expression is that
+        # expression, in class, any other list is a value; a depth modifier leaves what stood before it as it was. The field that opened the list takes its class
         # in the log
         closed:
             @BindingFrame: parent walk\frames + walk\depth
             @BindingField: logged walk\fields + (parent\first + (parent\next - 1U))
+            logged\opens := popped\row + 1U
             if: popped\opening = Binding\openings\depth
                 logged\class := Binding\fields\depth
                 logged\after := Binding\fields\depth
                 return: 0
             int: class Operand\class\value
-            if: popped\opening = Binding\openings\group && popped\count = 1U
+            if: popped\opening = Binding\openings\group && Binding\walk_popped_to_int\single(walk popped) != 0
                 class := popped\prev
             # a receiver that gives no value is nothing before the next field, so that a \ that starts a line is the dereference of
             # what follows it, as a sign is where it has no left argument
@@ -450,6 +455,14 @@ Binding:
             parent\before_container := 0
             parent\pathats := 0
             return: 0
+        # whether the list that was read holds one expression: a field, and no second expression begins in it (a TYPE written as a
+        # path, @Calls\Host, is one, of three fields)
+        single:
+            @KernelArena: arena walk\arena
+            size_t: start Binding\arena_list_at_to_size_t\after(arena popped\list 0U)
+            if: start >= length(popped\list)
+                return: 0
+            return: (cast: (int) (Binding\arena_list_at_to_size_t\expression(arena popped\list start) >= length(popped\list)))
     ---
     walk_top_list_to_int:
         @BindingWalk: walk
@@ -609,6 +622,9 @@ Binding:
             top\prev := Operand\class\value
             if: walk\kind = Binding\denotes\type
                 top\prev := Operand\class\type
+            # a Structure in the place of a TYPE is the TYPE, unless a path goes on from it
+            if: walk\typing != 0 && walk\kind = Binding\denotes\structure && steps = 0
+                top\prev := Operand\class\type
             if: walk\kind = Binding\denotes\operator
                 top\prev := Operand\class\operation
             top\step := 0
@@ -628,6 +644,10 @@ Binding:
                 return: outcome
             top\step := 0
             top\prev := Operand\class\value
+            # the member that ends a path is a TYPE where it is one (an alias of a TYPE, Calls\Host), or a Structure in the place of a TYPE
+            if: outcome = 0 && last() != 0 && (walk\kind = Binding\denotes\type || (walk\typing != 0 && walk\kind = Binding\denotes\structure))
+                top\prev := Operand\class\type
+                top\ended := 1
             # the word that ends a path and names an operation is that operation, which the words before it only qualify
             if: outcome = 0 && walk\kind = Binding\denotes\operator
                 top\prev := Operand\class\operation
@@ -719,12 +739,17 @@ Binding:
             if: Binding\walk_slot_int_to_int\bound(walk slot noun) = 0
                 return: -1
             return: 0
-        # whether the word being read ends its path, no \ following it, and names a Structure whose DATA declares the template of an
-        # operation; the steps before it only name where it is
-        ending:
+        # whether the word being read ends its path: no \ follows it
+        last:
             @KernelArena: arena walk\arena
             size_t: ahead Binding\arena_list_at_to_size_t\after(arena top\list top\next)
             if: ahead < length(top\list) && Binding\arena_place_to_int\backslash(arena (cast: (@@) top\list\storage) + ahead) != 0
+                return: 0
+            return: 1
+        # whether the word being read ends its path and names a Structure whose DATA declares the template of an operation; the steps
+        # before it only name where it is
+        ending:
+            if: last() = 0
                 return: 0
             return: Binding\walk_to_int\operator(walk)
         # the fields of the path before the word that names an operation qualify it: they are no operands of an expression, and the log
@@ -742,7 +767,8 @@ Binding:
             return: 0
         # the first field of the arguments of a TYPE: the NAME it declares, a word, bound as the declaration of the Frame it is the
         # first field of; where the first field is no word the receiver refuses it (B6), and so it does where the name is not of the
-        # portable form (S9)
+        # portable form (S9). A declaration leaves no value before the initializer that follows it: `int: x -1` and `int: p \q` begin
+        # an expression of their own after the NAME, which is a field of its own
         named:
             @KernelArena: arena walk\arena
             @lmx: name Names\arena_slot\lookup(arena slot)
@@ -754,7 +780,7 @@ Binding:
             int: outcome Binding\walk_container_at_to_int\declare(walk top\placed at)
             if: outcome != 0
                 return: outcome
-            return: value()
+            return: absent()
         # a name and :: and a description: the name is a TYPE alias, which is bound; the description is what the alias stands for, one
         # DATA (B7: a value, a call or an operation of values describes none), its words looked up as every word is, and is no part
         # of the fields the walk goes on with
@@ -1318,6 +1344,11 @@ Binding:
             walk\place := 0
             walk\slot := 0
             walk\container := 0
+            # in the place of a TYPE, the first argument of cast and sizeof, a word spelled as a system TYPE, a pointer series before it
+            # or not, is that TYPE, and no Structure of the program hides it, as none does at the head of a declaration (Binding\receivers)
+            if: walk\typing != 0 && Types\arena_spelling\system(arena tail) != 0
+                walk\kind := Binding\denotes\type
+                return: 1
             # sys is a root of the language that a program adds to (sys.lm2): the steps under it are not checked here
             if: Printer\arena_name_word\equals(arena tail "sys") != 0
                 walk\kind := Binding\denotes\system

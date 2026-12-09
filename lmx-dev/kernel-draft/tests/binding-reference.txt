@@ -970,6 +970,17 @@ probe:
 declaration int: left -> variable input 0 0
 declaration int: right -> variable input 0 1
 name plus -> structure 0 3
+== declaration_initializer_deref 81 144 0
+probe:
+    int: q 5
+    return: int
+    run:
+        int: z \q
+        return: z
+declaration int: q 5 -> variable input 0 0
+declaration int: -> variable local 0 2 0
+name q -> variable input 0 0
+name z -> variable local 0 2 0
 == outside_declared 73 82 0
 probe:
     return: int
@@ -978,6 +989,22 @@ probe:
         return: test
 declaration int: test 1 -> variable local 0 1 0
 name test -> variable local 0 1 0
+== cast_type_path_deref 124 176 0
+API:
+    int: a
+    Host:
+        int: b
+probe:
+    int: v 1
+    return: int
+    run:
+        int: z (cast: (@API\Host) \v)
+declaration int: v 1 -> variable input 1 0
+declaration int: -> variable local 1 2 0
+call cast: -> system
+name @API -> type 0
+name Host -> type 0 1
+name v -> variable input 1 0
 == type_no_name 46 17 0
 probe:
     return: int

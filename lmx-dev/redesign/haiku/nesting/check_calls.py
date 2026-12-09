@@ -25,7 +25,7 @@ NAME = re.compile(r"[A-Za-z_][A-Za-z0-9_.\\]*")
 def kind(path):
     if path.startswith(("c.", "py.")):
         return "door"
-    if path in ("sizeof", "c.sizeof"):
+    if path == "sizeof":
         return "sizeof"
     if path.startswith("sys" + chr(92)):
         return "sys"

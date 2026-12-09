@@ -100,7 +100,7 @@ class OneVerdict(unittest.TestCase):
                 self.assertIsNone(refusal(f"size_t: m sizeof({expression})"))
 
     def test_every_spelling_of_an_operator_emits_one_c_operator(self):
-        for written, same in (("sizeof: n", "sizeof(n)"), ("c.sizeof(n)", "sizeof(n)"), ("(sizeof)(n)", "sizeof(n)"),
+        for written, same in (("sizeof: n", "sizeof(n)"), ("(sizeof)(n)", "sizeof(n)"),
                               ('sizeof(("abc"))', 'sizeof("abc")'), ("sys\\alignof: @", "sys\\alignof(@)"),
                               ("(sys\\alignof)(int)", "sys\\alignof(int)")):
             with self.subTest(written):
@@ -109,7 +109,7 @@ class OneVerdict(unittest.TestCase):
     def test_an_operator_takes_its_operands_by_the_common_matching(self):
         for statement, message in (("size_t: m sizeof(n, n)", "too many actual arguments"),
                                    ("size_t: m sizeof(n n)", "too many actual arguments"),
-                                   ("size_t: m c.sizeof(int, n)", "too many actual arguments"),
+                                   ("size_t: m sizeof(int, n)", "too many actual arguments"),
                                    ("size_t: m sys\\alignof(int, int)", "too many actual arguments"),
                                    ("size_t: m sys\\offsetof(Rec n n)", "too many actual arguments"),
                                    ("size_t: m sys\\offsetof(type := Rec)", "unknown named argument 'type'"),

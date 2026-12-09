@@ -570,10 +570,10 @@ def c_member(program: Program, type_: Type, name: str, token: Token | None):
 
 
 def operator_callee(node: Expr) -> Callee | None:
-    """sizeof by its bare name, which no declaration may take, or behind the C door (literal c.sizeof has the role of a
-    C operator, L2 section on the C door), and the sys operators sys\\alignof and sys\\offsetof."""
+    """sizeof by its bare name, which no declaration may take, and the sys operators sys\\alignof and sys\\offsetof.
+    c.sizeof is no operator: it is an ordinary C door, as c.name is (the author, 9 December)."""
     path = written_path(node)
-    if node.kind == "name" and path in ("sizeof", "c.sizeof"):
+    if node.kind == "name" and path == "sizeof":
         return Callee("operator", name="sizeof")
     if path in ("sys\\alignof", "sys\\offsetof"):
         return Callee("operator", name=path[4:])

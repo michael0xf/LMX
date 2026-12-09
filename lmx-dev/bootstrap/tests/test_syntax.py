@@ -19,8 +19,8 @@ BootstrapError = syntax.BootstrapError
 
 class LexicalTests(unittest.TestCase):
     def test_foreign_doors_are_single_atoms(self):
-        tokens = lex('c.item->length c.item.length py.a.b c.sizeof(@)')
-        self.assertEqual([t.text for t in tokens[:4]], ['c.item->length', 'c.item.length', 'py.a.b', 'c.sizeof'])
+        tokens = lex('c.item->length c.item.length py.a.b sizeof(@)')
+        self.assertEqual([t.text for t in tokens[:4]], ['c.item->length', 'c.item.length', 'py.a.b', 'sizeof'])
         self.assertTrue(all(t.kind == 'name' for t in tokens[:4]))
 
     def test_native_fields_use_lmx_path(self):

@@ -19,6 +19,8 @@ L1GraphCheck:
             return: 5
         Thread\item\make_current(thread)
         int: result L1GraphCheck\arena_root\read(arena "int: x 5\n@int: p 0\nA\n")
+        if: result = 0
+            result := L1GraphCheck\disabled_root\active(arena "#skip:\n    int: z 1\nint: x 5\n")
         Thread\item\make_current(0)
         if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
             return: 16
@@ -62,5 +64,34 @@ L1GraphCheck:
                 return: 24
             if: L1Graph\last_active\plus_one(arena root) != 3U
                 return: 25
+            return: 0
+    ---
+    # a disabled Structure, written #skip: with a body (grammar 2.7): its cell is disabled and named #skip, the active
+    # fields are the one after it, and it is the first of two fields
+    disabled_root:
+        @KernelArena: arena
+        @char: source
+        return: int
+        active:
+            @lmx: text PrinterCheck\arena_text\made(arena source)
+            if: text = 0
+                return: 30
+            @lmx: root L1Graph\read\source(text)
+            if: root = 0
+                return: 31
+            if: L1Graph\slots\count(root) != 2U
+                return: 32
+            @@: skipped L1Graph\slot_at\address(root 0U)
+            @@: live L1Graph\slot_at\address(root 1U)
+            if: L1Graph\disabled\named(arena skipped) != 1
+                return: 33
+            if: L1Graph\head_equals\same(arena L1Graph\cell_name\lookup(arena skipped) "#skip") = 0
+                return: 34
+            if: L1Graph\disabled\named(arena live) != 0
+                return: 35
+            if: L1Graph\first_active\index(arena root 0U) != 1U
+                return: 36
+            if: L1Graph\last_active\plus_one(arena root) != 2U
+                return: 37
             return: 0
     ---

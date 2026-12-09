@@ -24,9 +24,9 @@ ParserRandomCheck:
         Thread\item\make_current(thread)
         size_t: failures 0U
         size_t: seed_index 0U
-        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(5U, sizeof(size_t)))
+        @size_t: kinds (cast: (@size_t) Memory\count_size\allocate(6U, sizeof(size_t)))
         size_t: zero_at 0U
-        while: zero_at < 5U
+        while: zero_at < 6U
             kinds[zero_at] := 0U
             zero_at := zero_at + 1U
         while: seed_index < 16U
@@ -37,6 +37,7 @@ ParserRandomCheck:
         ParserRandomCheck\sequence\summary\line(kinds, 2U, "printer gives no text")
         ParserRandomCheck\sequence\summary\line(kinds, 3U, "printed text refused")
         ParserRandomCheck\sequence\summary\line(kinds, 4U, "printed text reads back differently")
+        ParserRandomCheck\sequence\summary\line(kinds, 5U, "comment lost by the printer")
         @char: total_text ParserRandomCheck\sequence\digits\make(failures)
         Platform\text\line("parser random: 16 seeds of 64 sources, mismatches:")
         Platform\text\line(total_text)
@@ -75,6 +76,10 @@ ParserRandomCheck:
         @size_t: st_prev 0
         size_t: popped 0U
         size_t: dotted 0U
+        @char: rec 0
+        size_t: rec_used 0U
+        size_t: rec_room 0U
+        size_t: after_block 0U
         run:
             state := seed
             st_mode := (cast: (@size_t) Memory\count_size\allocate(64U, sizeof(size_t)))
@@ -101,6 +106,11 @@ ParserRandomCheck:
             Memory\address\free(st_root)
             Memory\address\free(st_level)
             Memory\address\free(st_prev)
+            if: rec != 0
+                Memory\address\free(rec)
+            rec := 0
+            rec_room := 0
+            rec_used := 0
             Memory\address\free(text)
             Memory\address\free(dump)
             return: failures
@@ -112,6 +122,8 @@ ParserRandomCheck:
             # 2.4: in dotted notation the leading dots give the level and the spaces between them do not;
             # in indented notation each deeper indentation opens one level, whatever its width
             dotted := pick\value(2U)
+            rec_used := 0U
+            after_block := 0U
             size_t: roots 1U + pick\value(6U)
             dump_str\add("structure fields=")
             dump_num\add(roots)
@@ -134,7 +146,7 @@ ParserRandomCheck:
                 size_t: last 0U
                 if: st_left[top] = 1U
                     last := 1U
-                size_t: kind pick\value(14U)
+                size_t: kind pick\value(15U)
                 if: depth >= 6U || st_top >= 60U
                     kind := pick\value(6U)
                 if: st_mode[top] = 0U && kind >= 11U
@@ -143,6 +155,9 @@ ParserRandomCheck:
                     kind := 0U
                 # 2.4: a deeper line after a scalar opens an anonymous Structure field; its lines follow, unmarked
                 if: kind = 13U && st_prev[top] = 0U
+                    kind := 0U
+                # 1.4.3: block text is a root field only, its fences start at column zero
+                if: kind = 14U && st_root[top] = 0U
                     kind := 0U
                 if: kind = 13U
                     st_left[top] := st_left[top] - 1U
@@ -163,14 +178,18 @@ ParserRandomCheck:
                         text_str\add("---")
                     if: st_first[top] = 1U || st_root[top] = 0U
                         # 2.7: a trailing comment ends the previous line of this body; a comment-only line is not blank
-                        if: st_first[top] = 1U && pick\value(5U) = 0U
+                        if: st_first[top] = 1U && after_block = 0U && pick\value(5U) = 0U
                             text_str\add(" # ")
+                            size_t: body_at text_used
                             word\run(0U)
+                            rec_put\add(text + body_at, text_used - body_at)
                         if: st_first[top] = 1U && dotted = 0U && pick\value(6U) = 0U
                             text_str\add("\n")
                             prefix\add(top)
                             text_str\add("# ")
+                            size_t: body_at text_used
                             word\run(0U)
+                            rec_put\add(text + body_at, text_used - body_at)
                         if: pick\value(4U) = 0U
                             text_str\add("  ")
                         text_str\add("\n")
@@ -180,6 +199,7 @@ ParserRandomCheck:
                 popped := 0U
                 st_first[top] := 1U
                 st_left[top] := st_left[top] - 1U
+                after_block := 0U
                 field\run(kind, depth, top)
                 st_prev[top] := 0U
                 if: kind < 6U
@@ -207,6 +227,15 @@ ParserRandomCheck:
                 size_t: start text_used
                 size_t: width 0U
                 size_t: fields 0U
+                if: kind = 14U
+                    blocktext\run()
+                    after_block := 1U
+                    width := text_used - start
+                    dump_indent\add(depth)
+                    dump_str\add("atom \"")
+                    dump_slice\add(start, width)
+                    dump_str\add("\"\n")
+                    return
                 if: kind < 4U
                     word\run(0U)
                     width := text_used - start
@@ -216,7 +245,11 @@ ParserRandomCheck:
                     dump_str\add("\"\n")
                     return
                 if: kind = 4U
-                    quoted\run()
+                    size_t: shape pick\value(3U)
+                    if: shape = 0U
+                        multiline\run()
+                    if: shape != 0U
+                        quoted\run()
                     width := text_used - start
                     dump_indent\add(depth)
                     dump_str\add("atom \"")
@@ -374,6 +407,80 @@ ParserRandomCheck:
                         utf8\put(code)
                     index := index + 1U
                 text_str\add("\"")
+        ---
+        multiline:
+            run:
+                # 1.4.2: a run of N quotes opens and closes the text; an interior run of M > N quotes loses one quote
+                # in the value, a run of N would close the text and is not written; the text starts and ends with other characters
+                size_t: which pick\value(2U)
+                size_t: marks 3U + pick\value(3U)
+                size_t: mark 34U
+                if: which = 1U
+                    mark := 39U
+                size_t: at 0U
+                while: at < marks
+                    utf8\put(mark)
+                    at := at + 1U
+                size_t: pieces 1U + pick\value(3U)
+                size_t: piece 0U
+                while: piece < pieces
+                    size_t: plain 1U + pick\value(3U)
+                    size_t: k 0U
+                    while: k < plain
+                        size_t: code codepoint\draw(0U, 1U)
+                        while: code = mark
+                            code := codepoint\draw(0U, 1U)
+                        utf8\put(code)
+                        k := k + 1U
+                    if: piece + 1U < pieces
+                        size_t: run_marks 0U
+                        size_t: choice pick\value(3U)
+                        if: choice = 0U
+                            run_marks := marks + 1U
+                        if: choice = 1U
+                            run_marks := marks + 2U
+                        if: choice > 1U
+                            run_marks := 1U + pick\value(marks - 1U)
+                        at := 0U
+                        while: at < run_marks
+                            utf8\put(mark)
+                            at := at + 1U
+                    piece := piece + 1U
+                at := 0U
+                while: at < marks
+                    utf8\put(mark)
+                    at := at + 1U
+        ---
+        blocktext:
+            run:
+                # 1.4.3: two pure lines of N '=' enclose the raw text; a line of M > N signs is content and loses one in the value
+                size_t: fence_marks 3U + pick\value(3U)
+                size_t: at 0U
+                while: at < fence_marks
+                    utf8\put(61U)
+                    at := at + 1U
+                text_str\add("\n")
+                size_t: lines pick\value(4U)
+                size_t: line 0U
+                while: line < lines
+                    size_t: shape pick\value(3U)
+                    if: shape = 0U
+                        size_t: signs fence_marks + 1U + pick\value(2U)
+                        at := 0U
+                        while: at < signs
+                            utf8\put(61U)
+                            at := at + 1U
+                    if: shape != 0U
+                        if: pick\value(2U) = 0U
+                            text_str\add("  ")
+                        word\run(0U)
+                    text_str\add("\n")
+                    line := line + 1U
+                at := 0U
+                while: at < fence_marks
+                    utf8\put(61U)
+                    at := at + 1U
+        ---
         # a scalar value: printable ASCII or a scalar above 127, never a surrogate; for a word (quoted = 0) also not a
         # forbidden byte, and for the first byte of a word not a digit and not a dot
         ---
@@ -463,6 +570,19 @@ ParserRandomCheck:
                 if: printed = 0
                     report\run(2U, "the printer gives no text", "", 0)
                     return
+                # 2.7: comments remain in the retained graph for source printing: each comment body is printed, in order
+                @char: printed_text (cast: (@char) printed\storage)
+                size_t: printed_count length(printed)
+                size_t: rec_at 0U
+                size_t: found_from 0U
+                while: rec_at < rec_used
+                    size_t: needle_count Memory\text\measure(rec + rec_at)
+                    size_t: where comment_find\find(printed_text, printed_count, found_from, rec + rec_at, needle_count)
+                    if: where >= printed_count
+                        report\run(5U, "a comment of the source is missing from the printed text", rec + rec_at, 0)
+                        return
+                    found_from := where + needle_count
+                    rec_at := rec_at + needle_count + 1U
                 @lmx: again sys\fromLmx((cast: (@lmx) Literal\arena_bytes_count\text(arena, (cast: (@char) printed\storage), length(printed))))
                 if: again = 0
                     @P0Document: printed_refusal Parser\arena_source_count\parse(arena, (cast: (@char) printed\storage), length(printed))
@@ -605,6 +725,41 @@ ParserRandomCheck:
                     Memory\destination_source_count\copy(text + text_used, bytes, count)
                 text_used := text_used + count
                 text[text_used] := 0
+        ---
+        rec_put:
+            @char: bytes
+            size_t: count
+            add:
+                if: rec_used + count + 1U > rec_room
+                    size_t: wider (rec_used + count + 1U) * 2U
+                    @char: grown (cast: (@char) Memory\count_size\allocate(wider, 1U))
+                    if: grown = 0
+                        return
+                    if: rec_used != 0U
+                        Memory\destination_source_count\copy(grown, rec, rec_used)
+                    if: rec != 0
+                        Memory\address\free(rec)
+                    rec := grown
+                    rec_room := wider
+                if: count != 0U
+                    Memory\destination_source_count\copy(rec + rec_used, bytes, count)
+                rec[rec_used + count] := 0
+                rec_used := rec_used + count + 1U
+        ---
+        comment_find:
+            @char: text_bytes
+            size_t: text_count
+            size_t: start_at
+            @char: needle
+            size_t: needle_count
+            return: size_t
+            find:
+                size_t: at start_at
+                while: at + needle_count <= text_count
+                    if: Memory\left_right_count\compare(text_bytes + at, needle, needle_count) = 0
+                        return: at
+                    at := at + 1U
+                return: text_count
         ---
         dump_str:
             @char: bytes

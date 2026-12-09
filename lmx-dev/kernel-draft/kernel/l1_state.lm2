@@ -134,3 +134,127 @@ L1State:
             return: found
         ---
     ---
+    # The state of one writer job is one record of the arena: its cells hold the heads of the two lists kept in the arena,
+    # the imports being read (cell 0, the active stack) and the imports read (cell 1, the done list). An item is a record
+    # of two cells: its name (cell 0, interned, so that equal paths are the same record) and the next item (cell 1).
+    imports:
+        job:
+            @KernelArena: arena
+            return: @lmx
+            create:
+                return: RuntimeRecords\arena_parent_count\create_shape(arena arena\root 2U)
+        ---
+        # push the path on the active stack (active != 0) or on the done list
+        push:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            int: active
+            return: int
+            entry:
+                if: state = 0 || path = 0 || count = 0U
+                    return: 1
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena arena\root 2U)
+                if: name = 0 || item = 0
+                    return: 1
+                @@: heads (cast: (@@) state\storage)
+                @@: cells (cast: (@@) item\storage)
+                size_t: list 1U
+                if: active != 0
+                    list := 0U
+                cells[0] := (cast: (@) name)
+                cells[1] := heads[list]
+                heads[list] := (cast: (@) item)
+                return: 0
+        ---
+        # the path is on the active stack (active != 0) or on the done list
+        found:
+            @KernelArena: arena
+            @lmx: state
+            @char: path
+            size_t: count
+            int: active
+            return: int
+            entry:
+                if: state = 0 || path = 0 || count = 0U
+                    return: 0
+                @lmx: name Names\arena_bytes_count\intern(arena path count)
+                @@: heads (cast: (@@) state\storage)
+                size_t: list 1U
+                if: active != 0
+                    list := 0U
+                @lmx: item (cast: (@lmx) heads[list])
+                while: item != 0
+                    @@: cells (cast: (@@) item\storage)
+                    if: (cast: (@lmx) cells[0]) = name
+                        return: 1
+                    item := (cast: (@lmx) cells[1])
+                return: 0
+        ---
+        # the last path pushed on the active stack leaves it
+        pop:
+            @lmx: state
+            return: int
+            entry:
+                if: state = 0
+                    return: 1
+                @@: heads (cast: (@@) state\storage)
+                @lmx: top (cast: (@lmx) heads[0])
+                if: top = 0
+                    return: 0
+                @@: cells (cast: (@@) top\storage)
+                heads[0] := cells[1]
+                return: 0
+        ---
+        # the imports of the job are forgotten (both lists); the interned names stay in the arena with its records
+        reset:
+            @lmx: state
+            return: int
+            entry:
+                if: state = 0
+                    return: 1
+                @@: heads (cast: (@@) state\storage)
+                heads[0] := 0
+                heads[1] := 0
+                return: 0
+        ---
+        # the path of a bare import: the directory of the source path with the file name, as the old writer built it;
+        # a source without a directory gives the file name, a source with a drive gives the drive with the file name.
+        # The result is the interned path, or 0 when a text is missing.
+        resolve:
+            @KernelArena: arena
+            @char: source
+            size_t: source_count
+            @char: file
+            size_t: file_count
+            return: @lmx
+            bare:
+                if: file = 0 || file_count = 0U
+                    return: 0
+                size_t: keep 0U
+                if: source != 0 && source_count != 0U
+                    size_t: slash 0U
+                    size_t: at 0U
+                    while: at < source_count
+                        if: source[at] = '/' || source[at] = '\\'
+                            slash := at + 1U
+                        at := at + 1U
+                    if: slash != 0U
+                        keep := slash
+                    if: slash = 0U && source_count > 1U && source[1] = ':'
+                        keep := 2U
+                size_t: total keep + file_count
+                @char: joined (cast: (@char) Memory\count_size\allocate(total + 1U 1U))
+                if: joined = 0
+                    return: 0
+                if: keep != 0U
+                    Memory\destination_source_count\copy(joined source keep)
+                Memory\destination_source_count\copy(joined + keep file file_count)
+                joined[total] := 0
+                @lmx: name Names\arena_bytes_count\intern(arena joined total)
+                Memory\address\free(joined)
+                return: name
+        ---
+    ---

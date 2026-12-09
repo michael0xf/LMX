@@ -62,5 +62,32 @@ L1StateCheck:
             @lmx: untyped_body \untyped_cell
             if: L1State\types\frame_is_type\test(arena typed_body) != 1 || L1State\types\frame_is_type\test(arena untyped_body) != 0
                 return: 24
+            # the imports: the active stack and the done list keep paths apart; pop leaves the last active path; reset
+            # forgets both lists
+            @lmx: job L1State\imports\job\create(arena)
+            if: job = 0 || L1State\imports\push\entry(arena job "a.lm1" 5U 1) != 0 || L1State\imports\found\entry(arena job "a.lm1" 5U 1) != 1
+                return: 60
+            if: L1State\imports\found\entry(arena job "b.lm1" 5U 1) != 0 || L1State\imports\push\entry(arena job "b.lm1" 5U 0) != 0
+                return: 61
+            if: L1State\imports\found\entry(arena job "b.lm1" 5U 0) != 1 || L1State\imports\found\entry(arena job "b.lm1" 5U 1) != 0
+                return: 62
+            if: L1State\imports\pop\entry(job) != 0 || L1State\imports\found\entry(arena job "a.lm1" 5U 1) != 0
+                return: 63
+            if: L1State\imports\reset\entry(job) != 0 || L1State\imports\found\entry(arena job "b.lm1" 5U 0) != 0
+                return: 64
+            # the bare import: the directory of the source with the file name; no directory gives the file name; a drive
+            # gives the drive with the file name; a backslash is kept as written
+            @lmx: joined L1State\imports\resolve\bare(arena "dir/own.lm1" 11U "x.h.lm1" 7U)
+            if: joined = 0 || length(joined) != 11U || Memory\left_right_count\compare((cast: (@char) joined\storage) "dir/x.h.lm1" 11U) != 0
+                return: 65
+            @lmx: alone L1State\imports\resolve\bare(arena "" 0U "a.lm1" 5U)
+            if: alone = 0 || length(alone) != 5U || Memory\left_right_count\compare((cast: (@char) alone\storage) "a.lm1" 5U) != 0
+                return: 66
+            @lmx: drive L1State\imports\resolve\bare(arena "C:x.lm1" 7U "a.lm1" 5U)
+            if: drive = 0 || length(drive) != 7U || Memory\left_right_count\compare((cast: (@char) drive\storage) "C:a.lm1" 7U) != 0
+                return: 67
+            @lmx: back L1State\imports\resolve\bare(arena "dir\\own.lm1" 11U "x.lm1" 5U)
+            if: back = 0 || length(back) != 9U || Memory\left_right_count\compare((cast: (@char) back\storage) "dir\\x.lm1" 9U) != 0
+                return: 68
             return: 0
     ---

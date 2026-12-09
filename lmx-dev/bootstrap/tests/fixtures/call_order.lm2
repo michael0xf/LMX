@@ -1,0 +1,49 @@
+# A call evaluates all its actuals before its places take them, though a later one reaches the same places: the same
+# method again, one that calls it, a typed reference, and an assignment inside an actual, which writes a place of the
+# call's own (semantics 6.1.3).
+probe:
+    pair:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: a + b
+    ---
+    doubled:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: probe\pair\sum(a, b) * 2
+    ---
+    Three:
+        int: x 0
+        int: b 0
+        int: a 0
+        return: int
+        run:
+            return: x * 10000 + b * 100 + a
+    Rows:
+        int: x 0
+        [2]int: row
+        return: int
+        run:
+            return: x * 100 + row[0] * 10 + row[1]
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Seen:
+        int: direct 0
+        int: indirect 0
+        int: reference 0
+        int: written 0
+        int: elements 0
+    run:
+        @S: chosen @probe\pair\sum
+        probe\Seen\direct := probe\pair\sum(1, probe\pair\sum(10, 20))
+        probe\Seen\indirect := probe\pair\sum(5, probe\doubled\sum(1, 2))
+        probe\Seen\reference := chosen(1, chosen(10, 20))
+        probe\Seen\written := probe\Three\run(1 + (a := 5), probe\Three\run(0, 0, 9))
+        probe\Seen\elements := probe\Rows\run(row[0] := 3, probe\Rows\run(row[0] := 9, 1) / 100, row[1] := 5)

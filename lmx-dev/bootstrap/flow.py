@@ -1184,6 +1184,7 @@ class _Analysis:
         try:
             places = {parameter.name: Place("data", parameter, state.active[parameter.scope])
                       for parameter in method_parameters(target)}
+            bound = []
             for index, (parameter, expression) in enumerate(mapping):
                 value = (supplied[index] if supplied is not None
                          else self.expression(expression, replace(caller, receivers=places), state))
@@ -1192,6 +1193,9 @@ class _Analysis:
                 message = pointer_depth_message(parameter.type, value.type)
                 if message:
                     raise BootstrapError(message, expression.token)
+                bound.append((parameter, value, expression))
+            # the places take their values only after every actual is evaluated
+            for parameter, value, expression in bound:
                 self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)

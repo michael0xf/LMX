@@ -1,12 +1,12 @@
 probe:
     group:
-        int: x
+        int: x 10
         int: y
         return: int
         f:
             return: y
         run:
-            return: f(x := 1, y := x + 1)
+            return: f(x := 1, y := x + 1)   # x is read before the call binds it
     ---
     Seen:
         int: value 0

@@ -229,7 +229,7 @@ closure. Переводы идут один за другим, никогда п
 | `conversions` / `ConversionCheck\run` | Таблица преобразований по адресам дескрипторов: identity, пара без строки с приёмником даёт отказ, неимпортированный конец не сохраняется, void без числового класса (0), класс opaque. |
 | `graph_tables` / `GraphTablesCheck\run` | Перекрывающиеся slots и внешние native associations. |
 | `arrays` / `ArrayCheck\run` | Оси TYPE, fixed/dynamic, zero extent, reserve/resize и assignment. |
-| `places` / `PlacesCheck\run` | Общий DATA, lexical uninit, повторный вход и CODE locals. |
+| `places` / `PlacesCheck\run` | Общий DATA, lexical uninit, повторный вход и CODE locals; все фактические вычисляются до связывания. |
 | `mail` / `MailCheck\run` | Сохранение donor/target при отказе, cursor, staged publication, stable service и промежуточный почтовый Thread. |
 | `memory` / `MemoryCheck\run` | Checkpoint, weak metadata, raw storage, retention, execution token и partial без sweep; страничный индекс арены. |
 | `ownership` / `OwnershipCheck\run` | Общий map, immutable sharing, reparent и явная внешняя подготовка. |

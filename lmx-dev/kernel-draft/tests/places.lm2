@@ -53,6 +53,25 @@ PlacesCheck:
             int: product kept(5)
             return: product * 10 + n
     ---
+    pair:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: a + b
+    ---
+    doubled:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: PlacesCheck\pair\sum(a, b) * 2
+    ---
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
     return: int
     run:
         if: a\fill() != 17
@@ -65,5 +84,10 @@ PlacesCheck:
             return: 13
         if: n\shared(5) != 1
             return: 14
+        # every actual is evaluated before any place takes it, though a later one reaches the same places: the same method
+        # again, one that calls it, and a typed reference
+        @S: chosen @PlacesCheck\pair\sum
+        if: pair\sum(1, pair\sum(10, 20)) != 31 || pair\sum(5, doubled\sum(1, 2)) != 11 || chosen(1, chosen(10, 20)) != 31
+            return: 15
         Platform\text\line("DATA places: PASS")
         return: 0

@@ -141,6 +141,16 @@ class OneVerdict(unittest.TestCase):
                     entry="probe\\run", target_os="linux")
         self.assertEqual(raised.exception.message, "a TYPE size needs an alignment that the data model ilp32 does not decide")
 
+    def test_a_later_actual_reads_a_place_before_the_call_binds_it(self):
+        # kernel-implementation.en.md#retained-data-frame: every actual is evaluated before any place takes its value
+        source = ("probe:\n    group:\n        int: x\n        int: y\n        return: int\n        f:\n"
+                  "            return: y\n        run:\n            return: f(x := 1, y := x + 1)\n    ---\n"
+                  "    run:\n        int: v probe\\group\\run()\n        return\n")
+        program = analyze([("t.lm2", source)], abi=ABI, entry="probe\\run", target_os="linux")
+        with self.assertRaises(BootstrapError) as raised:
+            validate_entry(program, resolve(program.roots[0], "probe\\run", program))
+        self.assertEqual(raised.exception.message, "read of uninitialized place 'x'")
+
     def test_a_destination_in_an_actual_is_a_place_of_the_receiving_call(self):
         for statement, name in (("c.puts(s := \"x\")", "s"), ("size_t: m length(n := 3)", "n"),
                                 ("c.printf(\"%d\", sizeof(n := 3))", "n"),

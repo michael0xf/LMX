@@ -78,13 +78,22 @@ CONST_FIELD_PATH = ("a const declaration is reached through its const record (D\
                     "which is outside the bootstrap subset")
 
 
-@dataclass(frozen=True)
+@dataclass
 class Receiver:
-    """A logical place of the receiving call: the method's own field, or a position in a referenced method's entry."""
+    """A logical place of the receiving call: the method's own field, or a position in a referenced method's entry.
+
+    The call binds its places only after every actual is evaluated. Until then a supplied value waits in a temporary,
+    and a place an assignment inside an actual writes (semantics 6.1.3) is held in variables of the call's own."""
     type: Type
     field: Field | None = None
     call: str | None = None   # the C variable of the entry; with no field and no entry nothing can receive
     position: int = 0
+    at: tuple[int, int] | None = None   # the line and indent where the call declares its variables
+    token: Token | None = None
+    supplied: str | None = None   # the temporary of an actual that supplies the place
+    pending: str | None = None    # the call's own variable of the place, once an assignment writes it
+    flag: str | None = None       # whether that variable holds the place's value
+    own: str | None = None        # for an Array, whether the variable holds a copy of the call's own
 
 
 @dataclass
@@ -1667,12 +1676,14 @@ class Body:
         fields = callee.places()
         result_type = callee.result()
 
-        # DATA places exist before actuals are demanded. Each obtained actual
-        # updates its place immediately, so a later actual sees that update.
+        # DATA places exist before actuals are demanded. Every actual is evaluated first, in written order, and only then
+        # do the places take them (kernel-implementation.en.md#retained-data-frame; the grouper evaluates the group of
+        # arguments before it hands it over): a later actual may call the same method, whose places are these.
         # The C argument list below contains no side effects and no second fill.
         result = None if result_type.kind == "void" else self.temp(result_type, f"({self.b.ctype(result_type)})0")
         self.line("{")
         self.indent += 1
+        at = (len(self.lines), self.indent)
         candidates = [method] if method is not None else [candidate for candidate in self.b.program.methods
             if candidate in self.b.program.formed
             and [field.type for field in method_parameters(candidate)] == [field.type for field in fields]
@@ -1680,7 +1691,7 @@ class Body:
         restore = None
         if method is not None:
             restore = self.b.acquire(self, method.parent)
-            receivers = {field.name: Receiver(field.type, field=field) for field in fields}
+            receivers = {field.name: Receiver(field.type, field=field, at=at) for field in fields}
         else:
             # one hash access finds the referenced method's entry, which opens its frame and receives into it
             shape = self.b.shapes.index((tuple(field.type for field in fields), result_type))
@@ -1694,7 +1705,7 @@ class Body:
                 self.line(f"LmActivation *saved = e->cells[{call}->cell];")
                 self.line(f"{call}->open(e, &storage_{self.b.sequence});")
                 restore = f"e->cells[{call}->cell] = saved;"
-            receivers = {field.name: Receiver(field.type, call=call if owners else None, position=position)
+            receivers = {field.name: Receiver(field.type, call=call if owners else None, position=position, at=at)
                          for position, field in enumerate(fields)}
         for index, value_expr, token in analysis.actuals:
             # an assignment inside the actual writes the receiving places
@@ -1707,8 +1718,9 @@ class Body:
             value = self.expression(value_expr, fields[index].type)
             code = self.b.convert(fields[index].type, value, token)
             self.receivers = outer
-            actual = Value(self.temp(fields[index].type, code), fields[index].type)
-            self.deliver(receivers[fields[index].name], actual, token)
+            self.supply(receivers[fields[index].name], self.temp(fields[index].type, code), token)
+        for field in fields:
+            self.bind(receivers[field.name])
         arguments = ["e"]
         for field in fields:
             arguments.extend(("0", f"({self.b.ctype(field.type)})0"))
@@ -1721,19 +1733,51 @@ class Body:
         return Value(result if result is not None else "((void)0)", result_type)
 
     def received(self, receiver: Receiver) -> Value:
-        """The receiving place as an lvalue, its initial value obtained first."""
-        field = receiver.field
-        if field is not None:
-            owner, name = self.b.name(field.scope), self.b.field_name(field)
-            frame = f"((Frame_{owner} *){self.b.cell(field.scope)})"
-            self.obtain(field, frame)
-            return Value(f"{frame}->{name}", field.type, f"&{frame}->{name}")
-        if receiver.call is None:
+        """The receiving place as an lvalue in the call's own variable, which first takes the value the place holds:
+        the actual that supplies it, else what it holds, its initial value obtained."""
+        if receiver.field is None and receiver.call is None:
             # no method can hold this reference, so nothing receives; the value is still computed
             return Value(self.temp(receiver.type, f"({self.b.ctype(receiver.type)})0"), receiver.type)
-        slot = self.temp(Type("pointer", "", receiver.type),
-                         f"{receiver.call}->place_{receiver.position}(e, {self.outer_frames()})")
-        return Value(f"*{slot}", receiver.type, slot)
+        self.hold(receiver)
+        self.line(f"if (!{receiver.flag}) {{")
+        self.indent += 1
+        if receiver.supplied is not None:
+            current = receiver.supplied
+        elif receiver.field is not None:
+            field = receiver.field
+            frame = f"((Frame_{self.b.name(field.scope)} *){self.b.cell(field.scope)})"
+            self.obtain(field, frame)
+            current = f"{frame}->{self.b.field_name(field)}"
+        else:
+            current = f"*{receiver.call}->place_{receiver.position}(e, {self.outer_frames()})"
+        self.line(f"{receiver.pending} = {current};")
+        self.line(f"{receiver.flag} = 1;")
+        self.indent -= 1
+        self.line("}")
+        if receiver.own is not None:
+            # a write into the elements goes into a copy of the call's own, never into another Array
+            self.line(f"if (!{receiver.own}) {{")
+            self.indent += 1
+            parent = self.b.scope_ref(receiver.field.scope) if receiver.field is not None else "NULL"
+            copy = self.array_from_value(receiver.type, Value(receiver.pending, receiver.type), parent, receiver.token)
+            self.line(f"{receiver.pending} = {copy.code};")
+            self.line(f"{receiver.own} = 1;")
+            self.indent -= 1
+            self.line("}")
+        return Value(receiver.pending, receiver.type, f"&{receiver.pending}")
+
+    def hold(self, receiver: Receiver):
+        """Declare, where the call opens its block, the variables that hold a place of the call until it binds."""
+        if receiver.pending is not None:
+            return
+        self.b.sequence += 1
+        receiver.pending, receiver.flag = f"place_{self.b.sequence}", f"placed_{self.b.sequence}"
+        declared = [f"{self.b.ctype(receiver.type)} {receiver.pending} = {{0}};", f"unsigned char {receiver.flag} = 0;"]
+        if receiver.type.kind == "array":
+            receiver.own = f"copied_{self.b.sequence}"
+            declared.append(f"unsigned char {receiver.own} = 0;")
+        line, indent = receiver.at
+        self.lines[line:line] = ["    " * indent + text for text in declared]
 
     def obtain(self, field: Field, frame: str):
         """A computed or constructed field obtains its initial value before it is read as a receiving place."""
@@ -1741,9 +1785,42 @@ class Body:
             self.line(f"if (!{frame}->ready_{self.b.field_name(field)}) (void){self.fill_call(field, frame)};")
 
     def deliver(self, receiver: Receiver, value: Value, token: Token):
+        """An assignment inside an actual writes the receiving place, which the call takes when it binds."""
+        if receiver.field is None and receiver.call is None:
+            return
+        self.hold(receiver)
+        receiver.token = token
+        self.line(f"{receiver.pending} = {value.code};")
+        self.line(f"{receiver.flag} = 1;")
+        if receiver.own is not None:
+            self.line(f"{receiver.own} = 0;")
+
+    def supply(self, receiver: Receiver, value: str, token: Token):
+        """The value of an actual that supplies a place: it waits until every actual is evaluated."""
+        if receiver.pending is not None:
+            self.deliver(receiver, Value(value, receiver.type), token)
+        receiver.supplied, receiver.token = value, token
+
+    def bind(self, receiver: Receiver):
+        """Every actual is evaluated: the place takes what the call gives it, if anything."""
+        if receiver.pending is not None:
+            self.line(f"if ({receiver.flag}) {{")
+            self.indent += 1
+            self.take(receiver, Value(receiver.pending, receiver.type))
+            self.indent -= 1
+            if receiver.supplied is not None:
+                self.line("} else {")
+                self.indent += 1
+                self.take(receiver, Value(receiver.supplied, receiver.type))
+                self.indent -= 1
+            self.line("}")
+        elif receiver.supplied is not None:
+            self.take(receiver, Value(receiver.supplied, receiver.type))
+
+    def take(self, receiver: Receiver, value: Value):
         """Write a value into a receiving place."""
         if receiver.field is not None:
-            self.receive(receiver.field, value, token)
+            self.receive(receiver.field, value, receiver.token)
         elif receiver.call is not None:
             self.line(f"{receiver.call}->receive_{receiver.position}(e, {value.code});")
 

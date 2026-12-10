@@ -94,6 +94,12 @@ PROBES = {
     "recursion_with_a_copy": (1201, COUNT + "probe:\n    return: int\n    run:\n        return: n\\check()\n"),
     # shared reads the place after the call, which has set it to 1 at the bottom: every level multiplies by 1
     "recursion_on_the_shared_place": (1, COUNT + "probe:\n    return: int\n    run:\n        return: n\\shared(5)\n"),
+    # the literals of a program are the C ones: the length of a string literal without its zero byte, the code of a character (an escape is the code it names), a hexadecimal
+    # and an octal number, a floating number cast to int cuts it: 5, 65 + 10, 31 + 8, the product 10.0 cast to int
+    "string_literal": (5, "include: \"<string.h>\"\nprobe:\n    return: int\n    run:\n        return: (cast: (int) c.strlen(\"hello\"))\n"),
+    "char_literals": (75, "probe:\n    return: int\n    run:\n        return: (cast: (int) 'A') + (cast: (int) '\\n')\n"),
+    "hex_and_octal": (39, "probe:\n    return: int\n    run:\n        return: 0x1F + 010\n"),
+    "float_literal": (10, "probe:\n    return: int\n    run:\n        return: (cast: (int) (2.5 * 4.0))\n"),
     # the right side of a || does not run where the left side is not 0: ask ran once, r is 1: 1 * 10 + 1
     "or_stops_at_a_true_left": (11, tick("ask(1) != 0 || ask(1) != 0")),
     # where the left side is 0 the right side runs: ask ran twice, r is 1: 1 * 10 + 2

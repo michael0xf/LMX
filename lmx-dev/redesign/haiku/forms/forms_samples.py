@@ -66,6 +66,34 @@ CASES = [
     ("else_declaration", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            int: y 2\n            x := y,\n        return: x\n",
      "int y = 2;"),
+    # H8: a decimal floating literal is a C floating constant: the digits that read the value back, written as they stand where the value has a point or an exponent
+    ("float_literal", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        return: (cast: (int) (2.5 * 4.0))\n",
+     "2.5 * 4.0"),
+    # H8: a double that is a whole number gets the point its digits lack, so that C does not make it an integer constant
+    ("float_literal_whole", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        double: z 0.0\n        return: 0\n",
+     "double z = 0.0;"),
+    # H8: a float has the suffix f, and 9 digits read it back
+    ("float_literal_single", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        float: s 0.0f\n        return: 0\n",
+     "float s = 0.0f;"),
+    # H8: 0.1 is the double nearest to it, and 17 digits write that double exactly
+    ("float_literal_digits", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        double: h 0.1\n        return: 0\n",
+     "double h = 0.10000000000000001;"),
+    # H8: 2 to the 64 is written with an exponent, the 17 digits of the double 18446744073709551616
+    ("float_literal_exponent", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        double: big 18446744073709551616.0\n        return: 0\n",
+     "double big = 1.8446744073709552e+19;"),
+    # H9: a cast to the bare @ is a pointer to void
+    ("cast_void_pointer", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: @\n    run:\n        return: cast: (@) e\\cells[3]\n",
+     "((void *)e -> cells[3])"),
+    # H9: a cast to @@ is a pointer to a pointer to void
+    ("cast_void_pointer_pointer", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: @@\n    run:\n        return: cast: (@@) e\\cells[3]\n",
+     "((void **)e -> cells[3])"),
 ]
 
 

@@ -370,6 +370,59 @@ L1EmitExpr:
                 return: 1
             return: operand_done\mark(was_deref)
     ---
+    # a number of a floating TYPE of the decimal family (2.5, 0.0f, 18446744073709551616.0), written at the end of the text: the digits that read the value back (17
+    # significant for a double, 9 for a float, 21 for a long double), the point the digits lack (an integer constant would divide as an integer), and the suffix of
+    # its C TYPE (f, none, L). 1 when the form is refused or the memory is out
+    floating_number:
+        @lmx: value
+        return: int
+        write:
+            @lmx: kind_type Records\value\type_of((cast: (@byte) value))
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) kind_type\storage)
+            # a decimal number has its target TYPE; a typed value of a floating TYPE is a number of its own TYPE
+            @lmx: target kind_type
+            if: fields\family = Types\arena_to_ref_lmx\decimal(arena)
+                target := (cast: (@lmx) \fields\target)
+            size_t: width Types\item\bytes(target)
+            ldouble: number (cast: (ldouble) 0)
+            int: precision 21
+            @char: suffix ""
+            if: width = sizeof(float)
+                @float: single (cast: (@float) value)
+                number := (cast: (ldouble) \single)
+                precision := 9
+                suffix := "f"
+            else:
+                if: width = sizeof(double)
+                    @double: twice (cast: (@double) value)
+                    number := (cast: (ldouble) \twice)
+                    precision := 17
+                else:
+                    @ldouble: longest (cast: (@ldouble) value)
+                    number := \longest
+                    suffix := "L"
+            @char: buffer (cast: (@char) Memory\count_size\allocate(64U 1U))
+            if: buffer = 0
+                return: refusal\refuse(rule\memory(), 0)
+            int: written Memory\buffer_count_precision_value\digits(buffer 63U precision number)
+            if: written < 0 || written >= 63
+                Memory\address\free(buffer)
+                return: refusal\refuse(rule\literal(), 0)
+            # a point or an exponent marks a floating constant; digits of an integer value get a point
+            int: marked 0
+            size_t: at 0U
+            while: buffer[at] != 0
+                if: buffer[at] = '.' || buffer[at] = 'e' || buffer[at] = 'E'
+                    marked := 1
+                at := at + 1U
+            if: word\add(buffer) != 0
+                Memory\address\free(buffer)
+                return: 1
+            Memory\address\free(buffer)
+            if: marked = 0 && word\add(".0") != 0
+                return: 1
+            return: word\add(suffix)
+    ---
     # the digits of a number of the decimal family and the suffix of its C TYPE, written at the end of the text (section 7n); a
     # typed local's literal is written so with no operand before it. 1 when the form is refused or the memory is out
     digits:
@@ -393,10 +446,17 @@ L1EmitExpr:
                 if: fields\family = Types\arena_to_ref_lmx\size(arena)
                     sized := 1
                 else:
+                    # a typed value of a floating TYPE is a number of its own TYPE, whatever the family its description has (double shares the root real; float and
+                    # long double are primary descriptions)
+                    if: Types\item_to_ref_lmx\numeric(kind_type) = Types\arena_to_ref_lmx\floating_class(arena)
+                        return: floating_number\write(value)
                     if: fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
                         return: refusal\refuse(rule\literal(), 0)
-            if: target = 0 || Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+            if: target = 0
                 return: refusal\refuse(rule\literal(), 0)
+            # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
+            if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
+                return: floating_number\write(value)
             []@char: c_names ["int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long"]
             []@char: suffixes ["" "U" "L" "UL" "LL" "ULL"]
             size_t: k 0U
@@ -675,6 +735,9 @@ L1EmitExpr:
                     size_t: base_size 0U
                     base_size := length(inner_name) - stars
                     @char: spelled L1Text\ctype\of(base_text base_size)
+                    # the bare @ is the pointer of no TYPE: (@) is void *, (@@) is void ** (L1_spec section 19), a base of no bytes after the stars (H9)
+                    if: spelled = 0 && base_size = 0U && stars > 0U
+                        spelled := "void"
                     # a pointer to a record the unit declares is spelled with the record's own name (its typedef in the header); it is
                     # written by its bytes, since the storage of a name has no terminator (H3)
                     int: declared_record 0

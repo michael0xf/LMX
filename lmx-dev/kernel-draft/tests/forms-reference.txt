@@ -156,4 +156,78 @@ probe:
             int: y 2
             x := y,
         return: x
-int y = 2;
+int y = 2;== float_literal 57 86 9
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: (cast: (int) (2.5 * 4.0))
+2.5 * 4.0== float_literal_whole 57 84 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: z 0.0
+        return: 0
+double z = 0.0;== float_literal_single 57 84 15
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        float: s 0.0f
+        return: 0
+float s = 0.0f;== float_literal_digits 57 84 31
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: h 0.1
+        return: 0
+double h = 0.10000000000000001;== float_literal_exponent 57 105 36
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        double: big 18446744073709551616.0
+        return: 0
+double big = 1.8446744073709552e+19;== cast_void_pointer 57 79 23
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: @
+    run:
+        return: cast: (@) e\cells[3]
+((void *)e -> cells[3])== cast_void_pointer_pointer 57 81 24
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: @@
+    run:
+        return: cast: (@@) e\cells[3]
+((void **)e -> cells[3])

@@ -96,6 +96,27 @@ probe:
     return: int
     run:
         return: n\shared(5)
+== string_literal 5 102
+include: "<string.h>"
+probe:
+    return: int
+    run:
+        return: (cast: (int) c.strlen("hello"))
+== char_literals 75 87
+probe:
+    return: int
+    run:
+        return: (cast: (int) 'A') + (cast: (int) '\n')
+== hex_and_octal 39 59
+probe:
+    return: int
+    run:
+        return: 0x1F + 010
+== float_literal 10 74
+probe:
+    return: int
+    run:
+        return: (cast: (int) (2.5 * 4.0))
 == or_stops_at_a_true_left 11 225
 tick:
     int: value

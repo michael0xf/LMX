@@ -42,6 +42,8 @@ Extent:
             result\negative := 0
             result\magnitude := 0ULL
             result\type := 0
+            result\rule := 0
+            result\slot := 0
             @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena 0 0)
             if: context = 0
                 return: result\state
@@ -50,7 +52,13 @@ Extent:
             if: refusal != 0 && Extent\walk_square_size_t_to_int\read(context square first) = 0
                 grouping := Expression\binding_to_ref_walk\make(context)
             if: grouping != 0
-                if: Expression\walk_refusal_to_int\group(grouping refusal) = 0 && grouping\lists[0]\count = 1U
+                # a name that sys\priority is asked for and that is no sign is B10, which the value carries as the refusal that made it undefined
+                int: asked Expression\walk_queries_to_int\queried(grouping refusal)
+                if: asked != 0
+                    result\state := Static\states\undefined
+                    result\rule := refusal\rule
+                    result\slot := refusal\slot
+                if: asked = 0 && Expression\walk_refusal_to_int\group(grouping refusal) = 0 && grouping\lists[0]\count = 1U
                     size_t: root grouping\roots[grouping\lists[0]\first]
                     if: Extent\walk_size_t_to_int\tree(grouping root) = 0
                         Memory\destination_source_count\copy(result grouping\values + (root - 1U) sizeof(StaticValue))

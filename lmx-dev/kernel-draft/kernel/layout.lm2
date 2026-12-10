@@ -805,6 +805,8 @@ layout:
         int: negative
         ulonglong: magnitude
         @lmx: type
+        @char: rule
+        @@: slot
     # a sign of the language: its word, the templates it declares (Operand shapes), its priority where it takes two arguments or one
     # before it, whether it binds to the right, the priority an argument of its prefix form must have at least, and the kind it types
     # as (Expression kinds)
@@ -870,7 +872,6 @@ layout:
         @BindingRefusal: refusal
         @ExpressionSign: signs
         size_t: sign_count
-        @ExpressionSign: word
         @ExpressionSign: words
         @@: word_keys
         size_t: word_count

@@ -47,14 +47,22 @@ Typing:
         # is no extent of a size_t, and nobody else reads the square; the slot of the refusal is the Frame's. 0, or 1 where one is refused
         extents:
             @KernelArena: arena walk\binding\arena
+            @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            if: found = 0
+                return: 0
             size_t: number 1U
             while: number <= walk\node_count
                 @ExpressionNode: made walk\nodes + (number - 1U)
                 if: made\form = Expression\forms\operand && Printer\arena_place\field(arena made\slot) = Printer\field\frame
                     @lmx: head Names\arena_slot\lookup(arena made\slot)
-                    if: head != 0 && Printer\arena_name\composite(arena head) != 0 && Typing\arena_lmx_to_int\undefined(arena head) != 0
-                        return: Expression\walk_rule_slot_to_int\refused(walk "E18" made\slot)
+                    if: head != 0 && Printer\arena_name\composite(arena head) != 0 && Typing\arena_lmx_value_to_int\refused(arena head found) != 0
+                        @char: rule "E18"
+                        if: found\rule != 0
+                            rule := found\rule
+                        Memory\address\free(found)
+                        return: Expression\walk_rule_slot_to_int\refused(walk rule made\slot)
                 number := number + 1U
+            Memory\address\free(found)
             return: 0
         # where a value is required, an expression that is a TYPE is refused (E15): the actuals of a method, the initializer of a
         # declaration, the expression of a cast after its TYPE, of a length, of a return in the CODE of a method, of an index or of a slice;
@@ -130,7 +138,8 @@ Typing:
                 return: none
             if: row\class = Binding\classes\actuals
                 @BindingResult: result Binding\walk_slot_to_ref_result\result(binding opener\slot)
-                if: result != 0 && result\kind = Binding\denotes\method && (result\noun = Binding\nouns\call || result\noun = Binding\nouns\sliced)
+                # a method, and a variable that points to a named signature whose inputs the walk of Binding knows, are called with values
+                if: result != 0 && (result\kind = Binding\denotes\method || (result\kind = Binding\denotes\variable && Binding\walk_result_to_int\formals(binding result) >= 0)) && (result\noun = Binding\nouns\call || result\noun = Binding\nouns\sliced)
                     return: 0U
                 return: none
             if: row\class = Binding\classes\typed && Printer\arena_name_word\equals(arena head "cast") != 0
@@ -255,7 +264,8 @@ Typing:
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding made\slot)
             if: result = 0
                 return: 0
-            if: result\kind = Binding\denotes\method
+            # a method gives what it describes after return, and so does a variable that points to a named signature, called through
+            if: result\kind = Binding\denotes\method || (result\kind = Binding\denotes\variable && result\noun = Binding\nouns\call)
                 return: Typing\walk_made_result_to_int\returned(walk made result)
             if: result\noun = Binding\nouns\declaration
                 made\sort := Expression\sorts\value
@@ -475,11 +485,10 @@ Typing:
                 @ExpressionNode: written walk\nodes + (first - 1U)
                 if: Printer\arena_place\field(arena written\slot) != Printer\field\literal
                     return: 0
-                @lmx: text (cast: (@lmx) \written\slot)
-                size_t: count length(text)
-                if: count != 0U && (cast: (@char) text\storage)[count - 1U] = 0
-                    count := count - 1U
-                int: found Expression\walk_name_to_int\priority(walk Names\arena_bytes_count\intern(arena (cast: (@char) text\storage) count))
+                @lmx: text Types\arena_record_to_ref_lmx\characters(arena (cast: (@byte) \written\slot))
+                if: text = 0
+                    return: 0
+                int: found Expression\walk_name_to_int\priority(walk Names\arena_bytes_count\intern(arena (cast: (@char) text\storage) length(text)))
                 if: found >= 0
                     here\negative := 0
                     here\magnitude := (cast: (ulonglong) found)
@@ -723,14 +732,15 @@ Typing:
         returned:
             Typing\walk_made_to_int\described(walk scratch)
             return: Typing\walk_into_size_t_to_int\taken(walk scratch walk\roots[walk\lists[index]\first])
-        # the actuals of a method, each taken by the TYPE of the input it fills
+        # the actuals of a method, each taken by the TYPE of the input it fills; of a variable that points to a named signature, the
+        # call must satisfy the signature, and an actual that its input does not take is B7, not E16 (the signature is the requirement)
         actuals:
             @KernelArena: arena walk\binding\arena
             @BindingWalk: binding walk\binding
             size_t: owner walk\lists[index]\owner
             @ExpressionNode: opener walk\nodes + (owner - 1U)
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding opener\slot)
-            if: result = 0 || result\kind != Binding\denotes\method || (result\noun != Binding\nouns\call && result\noun != Binding\nouns\sliced)
+            if: result = 0 || (result\kind != Binding\denotes\method && result\kind != Binding\denotes\variable) || (result\noun != Binding\nouns\call && result\noun != Binding\nouns\sliced)
                 return: 0
             size_t: at 0U
             while: at < walk\lists[index]\count
@@ -740,6 +750,8 @@ Typing:
                         if: Typing\walk_made_slot_container_to_int\declared(walk scratch declared binding\container) < 0
                             return: -1
                         if: Typing\walk_into_size_t_to_int\taken(walk scratch Expression\walk_owner_at_to_size_t\actual(walk owner at)) != 0
+                            if: result\kind = Binding\denotes\variable
+                                walk\refusal\rule := "B7"
                             return: 1
                 at := at + 1U
             return: 0
@@ -759,21 +771,23 @@ Typing:
             if: at >= length(above)
                 return: 0
             return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at) "const")
-        # whether a square of a head holds an expression of records alone whose evaluation is not defined: 1 where one does
-        undefined:
-            @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
-            if: found = 0
-                return: 0
+    ---
+    arena_lmx_value_to_int:
+        @KernelArena: arena
+        @lmx: head
+        @StaticValue: found
+        return: int
+        # whether a square of a head holds an expression of records alone whose evaluation is refused: 1 where one does, found being that
+        # value (its rule is none where the refusal is E18, the evaluation not being defined, and the rule it carries where it is another)
+        refused:
             @@: parts (cast: (@@) head\storage)
-            int: refused 0
             size_t: i 0U
-            while: i < length(head) && refused = 0
+            while: i < length(head)
                 if: Admission\arena_value_name\square(arena, (cast: (@byte) parts[i]), Names\arena_slot\lookup(arena parts + i)) != 0
                     if: Extent\arena_square_first_result_to_int\evaluate(arena (cast: (@lmx) parts[i]) 0U found) = Static\states\undefined
-                        refused := 1
+                        return: 1
                 i := i + 1U
-            Memory\address\free(found)
-            return: refused
+            return: 0
     ---
     walk_size_t_to_int:
         @ExpressionWalk: walk

@@ -379,6 +379,60 @@ ASSIGNMENT = {
 CASES.update(ASSIGNMENT)
 
 
+# a call through a variable that points to a named signature takes the inputs from the signature, as the call of a method does, and is of the TYPE
+# the signature describes after return; the call must satisfy the signature, and an actual that the input does not take is B7 (the table of
+# refusals gives the call through a signature that rule), not E16. A TYPE for a value is E15 here as anywhere, and the matching of the actuals with
+# the inputs (E10 to E13) is that of every call. The words are the Structure Adder, whose fields are the inputs a and b, the signatures Add (the
+# address of Adder) and Ptr (a group), and the Structure API that holds a pointer to each; the fields before the method run are those of the
+# Structure and a signature, 11 more than in the other cases (Add :: @probe\Adder is five fields: Add, ::, @probe, \, Adder; Ptr :: (...) is three)
+SIGNATURE_DATA = """    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+"""
+SIGNATURE_FIELDS = 1 + 5 + 3 + 1 + 1
+
+
+def signature_case(code: str, expected: str):
+    data = source("x")
+    marker = "    return: int\n    run:\n"
+    assert data.count(marker) == 1
+    text = data.replace(marker, SIGNATURE_DATA + marker)
+    first = text.index("    run:\n") + len("    run:\n")
+    lines = "".join("        " + line + "\n" for line in code.split("\n"))
+    return (text[:first] + lines, expected)
+
+
+def signature_refused_at(rule: str, *fields: int) -> str:
+    return f"refused {rule} 1 {RUN + SIGNATURE_FIELDS} " + " ".join(str(f) for f in fields) + "\n"
+
+
+SIGNATURES = {
+    "signature_call_returns_int": signature_case("api\\add(a b)",
+        "list code\n  (\\ api<@API> add:<int>)<int>\nlist frame add\n  a<int> => a\n  b<int> => b\n"),
+    "signature_call_of_a_group": signature_case("api\\ptr(p b)",
+        "list code\n  (\\ api<@API> ptr:<int>)<int>\nlist frame ptr\n  p<@int> => target\n  b<int> => amount\n"),
+    "signature_call_in_an_expression": signature_case("a := api\\add(a b) + 1",
+        "list code\n  (:= a<int> (+ (\\ api<@API> add:<int>)<int> 1<int>)<int>)<int>\nlist frame add\n  a<int> => a\n  b<int> => b\n"),
+    "signature_call_takes_a_number_by_the_table": signature_case("api\\add(r b)",
+        "list code\n  (\\ api<@API> add:<int>)<int>\nlist frame add\n  r<double> => a\n  b<int> => b\n"),
+    "refuse_signature_actual_pointer": signature_case("api\\add(p b)", signature_refused_at("B7", 2, 0)),
+    "refuse_signature_second_actual_inexact": signature_case("api\\add(a 5.5)", signature_refused_at("B7", 2, 1)),
+    "refuse_signature_actual_other_pointer": signature_case("api\\ptr(str b)", signature_refused_at("B7", 2, 0)),
+    "refuse_signature_string_into_number": signature_case('api\\add("abc" b)', signature_refused_at("B7", 2, 0)),
+    "refuse_signature_type_as_actual": signature_case("api\\add(int b)", signature_refused_at("E15", 2, 0)),
+    "refuse_signature_beyond_the_inputs": signature_case("api\\add(a b a)", signature_refused_at("E12", 2, 2)),
+    "refuse_method_actual_stays_e16": signature_case("two\\go(p b)", signature_refused_at("E16", 2, 0)),
+}
+CASES.update(SIGNATURES)
+
+
 def main(argv: list[str]) -> None:
     parts = []
     for name, (text, expected) in CASES.items():

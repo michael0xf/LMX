@@ -561,6 +561,15 @@ Types:
             if: Types\item_to_ref_lmx\numeric(source) = 0
                 return: 0
             return: source
+        # the characters of a string literal, a []char (a wide string is no such); 0 where the record is none
+        characters:
+            if: arena = 0 || record = 0
+                return: 0
+            @lmx: written Records\value\type_of(record)
+            @KernelTypeFields: written_fields (cast: (@KernelTypeFields) written\storage)
+            if: written_fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            return: (cast: (@lmx) record)
     ---
     # the bytes of a number record read at width bytes as an unsigned integer
     byte_size_t_to_ulonglong:

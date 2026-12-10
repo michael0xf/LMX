@@ -453,7 +453,12 @@ declared_all("word_that_is_no_constant_is_none", ["int: V 6"], "V", "list code\n
 raw("priority_of_a_sum", 'sys\\priority("+")', 'list code\n  (\\ sys<?> priority:<int 100>)<int 100>\nlist frame priority\n  "+"<[]char>\n')
 raw("priority_of_a_power", 'sys\\priority("**")', 'list code\n  (\\ sys<?> priority:<int 131>)<int 131>\nlist frame priority\n  "**"<[]char>\n')
 raw("priority_of_a_product", 'sys\\priority("*")', 'list code\n  (\\ sys<?> priority:<int 110>)<int 110>\nlist frame priority\n  "*"<[]char>\n')
-raw("priority_of_no_sign_is_none", 'sys\\priority("nosuch")', 'list code\n  (\\ sys<?> priority:<int>)<int>\nlist frame priority\n  "nosuch"<[]char>\n')
+raw("priority_of_minus_is_the_subtraction", 'sys\\priority("-")', 'list code\n  (\\ sys<?> priority:<int 100>)<int 100>\nlist frame priority\n  "-"<[]char>\n')
+raw("priority_of_a_shift", 'sys\\priority("<<")', 'list code\n  (\\ sys<?> priority:<int 90>)<int 90>\nlist frame priority\n  "<<"<[]char>\n')
+raw("priority_of_the_assignment", 'sys\\priority(":=")', 'list code\n  (\\ sys<?> priority:<int 10>)<int 10>\nlist frame priority\n  ":="<[]char>\n')
+raw("priority_of_a_suffix", 'sys\\priority("++")', 'list code\n  (\\ sys<?> priority:<int 150>)<int 150>\nlist frame priority\n  "++"<[]char>\n')
+raw("priority_of_a_prefix_only_sign_is_none", 'sys\\priority("!")', 'list code\n  (\\ sys<?> priority:<int>)<int>\nlist frame priority\n  "!"<[]char>\n')
+CASES["refuse_priority_of_no_sign"] = (source('sys\\priority("nosuch")'), base.refused_at("B10", 2, 0))
 
 
 def undefined(name, extra, word):
@@ -466,6 +471,9 @@ undefined("s8_shift_by_the_width_is_refused", "[1 << 40]int: sk4", "sk4")
 undefined("s8_overflow_is_refused", "[2147483647 + 1]int: sk8", "sk8")
 undefined("s8_second_axis_is_refused", "[2][5 % 0]int: sk9", "sk9")
 undefined("s8_group_of_an_undefined_is_refused", "[(1 / 0) + 1]int: sk10", "sk10")
+# a string that sys\\priority is asked for and that names no sign is a resolution error (B10), also in an extent: the slot is the declaration's, as E18's
+CASES["s8_priority_of_no_sign_is_refused"] = (source_with(['[sys\\priority("nosuch")]int: sk11'], "sk11"), f"refused B10 1 {base.RUN - 1}\n")
+CASES["s8_priority_of_a_sign_is_an_extent"] = (source_with(['[sys\\priority("*") / 10]int: sk12'], "sk12"), "list code\n  sk12<[11]int>\n")
 
 
 def main(argv):

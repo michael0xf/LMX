@@ -7974,3 +7974,591 @@ list code
   (:= arr[]<int> 3<int>)<int>
 list square
   1<int>
+== signature_call_returns_int 789 84
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add(a b)
+list code
+  (\ api<@API> add:<int>)<int>
+list frame add
+  a<int> => a
+  b<int> => b
+== signature_call_of_a_group 789 95
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\ptr(p b)
+list code
+  (\ api<@API> ptr:<int>)<int>
+list frame ptr
+  p<@int> => target
+  b<int> => amount
+== signature_call_in_an_expression 798 117
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        a := api\add(a b) + 1
+list code
+  (:= a<int> (+ (\ api<@API> add:<int>)<int> 1<int>)<int>)<int>
+list frame add
+  a<int> => a
+  b<int> => b
+== signature_call_takes_a_number_by_the_table 789 87
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add(r b)
+list code
+  (\ api<@API> add:<int>)<int>
+list frame add
+  r<double> => a
+  b<int> => b
+== refuse_signature_actual_pointer 789 20
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add(p b)
+refused B7 1 33 2 0
+== refuse_signature_second_actual_inexact 791 20
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add(a 5.5)
+refused B7 1 33 2 1
+== refuse_signature_actual_other_pointer 791 20
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\ptr(str b)
+refused B7 1 33 2 0
+== refuse_signature_string_into_number 793 20
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add("abc" b)
+refused B7 1 33 2 0
+== refuse_signature_type_as_actual 791 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add(int b)
+refused E15 1 33 2 0
+== refuse_signature_beyond_the_inputs 791 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        api\add(a b a)
+refused E12 1 33 2 2
+== refuse_method_actual_stays_e16 788 21
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    Ptr :: (@int: target; int: amount; return: int)
+    API:
+        @Add: add
+        @Ptr: ptr
+    @API: api
+    return: int
+    run:
+        two\go(p b)
+refused E16 1 33 2 0

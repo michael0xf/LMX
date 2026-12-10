@@ -155,16 +155,16 @@ CASES = {
     "free_square_word": case("v := a [1]", "list code\n  (:= v (index a))\nlist square\n  1\n"),
 }
 
-# the words that name an operation take the template their DATA declares, and the priority of a word is provisional until it is read
-# from its PRIORITY (P4e): that of the sum
+# the words that name an operation take the template their DATA declares and the priority of their PRIORITY, which they declare (P4e2: the
+# operation has an explicit ready constant PRIORITY; here that of the sum)
 WORDS = {
-    "word_bilateral": ("Wrap:\n    @int: left\n    int: depth\n    @int: right\n    int: a 1\n    int: b 2\n    int: c 3\n"
+    "word_bilateral": ("Wrap:\n    @int: left\n    int: depth\n    @int: right\n    const: int: PRIORITY sys\\priority(\"+\")\n    int: a 1\n    int: b 2\n    int: c 3\n"
                        "    plus:\n        return: 0\n    probe:\n        return: int\n        run:\n            a plus b * c\n            c * a plus b\n",
                        "list code\n  (plus a (* b c))\n  (plus (* c a) b)\n"),
-    "word_prefix": ("Wrap:\n    int: depth\n    @int: right\n    int: a 1\n    int: b 2\n"
+    "word_prefix": ("Wrap:\n    int: depth\n    @int: right\n    const: int: PRIORITY sys\\priority(\"+\")\n    int: a 1\n    int: b 2\n"
                     "    neg:\n        return: 0\n    probe:\n        return: int\n        run:\n            neg a\n            a neg b\n",
                     "list code\n  (pre neg a)\n  a\n  (pre neg b)\n"),
-    "word_suffix": ("Wrap:\n    @int: left\n    int: depth\n    int: a 1\n    int: b 2\n"
+    "word_suffix": ("Wrap:\n    @int: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"+\")\n    int: a 1\n    int: b 2\n"
                     "    inc:\n        return: 0\n    probe:\n        return: int\n        run:\n            a inc\n            a inc b\n",
                     "list code\n  (post inc a)\n  (post inc a)\n  b\n"),
 }
@@ -177,13 +177,13 @@ PATHS = {
                            "    return: int\n    addPercent:\n        return: \\left + \\left * \\right / 100\n"
                            "probe:\n    return: int\n    run:\n        return: 200 Percent\\addPercent 5 * 2\n",
                            "list code\n  return:\nlist frame return\n  (addPercent 200 (* 5 2))\n"),
-    "path_operation_prefix": ("Prefixed:\n    int: depth\n    @int: right\n    neg:\n        return: 0\n"
+    "path_operation_prefix": ("Prefixed:\n    int: depth\n    @int: right\n    const: int: PRIORITY sys\\priority(\"+\")\n    neg:\n        return: 0\n"
                               "probe:\n    int: x 1\n    return: int\n    run:\n        Prefixed\\neg x\n",
                               "list code\n  (pre neg x)\n"),
-    "path_operation_suffix": ("Suffixed:\n    @int: left\n    int: depth\n    inc:\n        return: 0\n"
+    "path_operation_suffix": ("Suffixed:\n    @int: left\n    int: depth\n    const: int: PRIORITY sys\\priority(\"+\")\n    inc:\n        return: 0\n"
                               "probe:\n    int: x 1\n    return: int\n    run:\n        x Suffixed\\inc\n",
                               "list code\n  (post inc x)\n"),
-    "path_operation_deep": ("Outer:\n    Inner:\n        @int: left\n        int: depth\n        @int: right\n        plus:\n            return: 0\n"
+    "path_operation_deep": ("Outer:\n    Inner:\n        @int: left\n        int: depth\n        @int: right\n        const: int: PRIORITY sys\\priority(\"+\")\n        plus:\n            return: 0\n"
                             "probe:\n    int: x 1\n    return: int\n    run:\n        x Outer\\Inner\\plus 2 * 3\n",
                             "list code\n  (plus x (* 2 3))\n"),
 }
@@ -198,8 +198,10 @@ def percent(priority, code):
 
 
 # the priority of a word that names an operation is the PRIORITY in the DATA of what it names (EXPRESSION_ALGORITHM, grammar 3.6): a number,
-# the priority of a sign that sys\priority gives, or an expression of those, all known before the program runs; where it is none of them the
-# word has the priority of a sum, the common row; where its evaluation is not defined (1 / 0) it is E18 at the declaration
+# the priority of a sign that sys\priority gives, or an expression of those, all known before the program runs. The operation has an explicit
+# ready constant PRIORITY (semantics 6.2) and no priority is made up (L2, the queries of priority): a word whose target has none, or none that is a
+# static integer from 0 to the largest int, is E19 at the word; one that is not defined (1 / 0) is E18 at the declaration; a string of
+# sys\priority that names no sign is B10 at the string. The path of E19 is the last word of the path that names the operation
 PRIORITIES = {
     "priority_of_a_sum": (percent('sys\\priority("+")', "200 Percent\\addPercent 5 * 2"), "list code\n  (addPercent 200 (* 5 2))\n"),
     "priority_literal_above_a_product": (percent("120", "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
@@ -209,13 +211,17 @@ PRIORITIES = {
     "priority_of_a_sum_and_more": (percent('sys\\priority("+") + 20', "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
     "priority_of_a_sum_less": (percent('sys\\priority("+") - 50', "1 * 200 Percent\\addPercent 5 + 2"), "list code\n  (addPercent (* 1 200) (+ 5 2))\n"),
     "priority_with_a_group": (percent("(100 + 20)", "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
-    "priority_of_a_name_is_the_common_one": (percent("x", "200 Percent\\addPercent 5 * 2"), "list code\n  (addPercent 200 (* 5 2))\n"),
-    "priority_of_an_unknown_sign_is_the_common_one": (percent('sys\\priority("nosuch")', "200 Percent\\addPercent 5 * 2"),
-                                                      "list code\n  (addPercent 200 (* 5 2))\n"),
+    "refuse_priority_of_a_name": (percent("x", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
+    "refuse_priority_of_a_prefix_only_sign": (percent('sys\\priority("!")', "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
+    "refuse_priority_floating": (percent("1.5", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
+    "refuse_priority_negative": (percent("-5", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
+    "refuse_priority_beyond_int": (percent("3000000000", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
+    "refuse_priority_of_an_unknown_name": (percent('sys\\priority("nosuch")', "200 Percent\\addPercent 5 * 2"), "refused B10 0 3 0 3 0\n"),
+    "refuse_priority_name_in_code": ("probe:\n    int: x 1\n    return: int\n    run:\n        x := sys\\priority(\"nosuch\")\n", "refused B10 0 2 4 0\n"),
     "priority_not_defined_is_refused": (percent("1 / 0", "200 Percent\\addPercent 5 * 2"), "refused E18 0 3 0\n"),
-    "priority_without_a_declaration_is_the_common_one": ("Percent:\n    @int: left\n    int: depth\n    @int: right\n    return: int\n"
-                                                         "    addPercent:\n        return: 0\nprobe:\n    return: int\n    run:\n"
-                                                         "        200 Percent\\addPercent 5 * 2\n", "list code\n  (addPercent 200 (* 5 2))\n"),
+    "refuse_no_priority": ("Percent:\n    @int: left\n    int: depth\n    @int: right\n    return: int\n"
+                           "    addPercent:\n        return: 0\nprobe:\n    return: int\n    run:\n"
+                           "        200 Percent\\addPercent 5 * 2\n", "refused E19 1 1 3\n"),
 }
 CASES.update(PRIORITIES)
 
@@ -357,7 +363,7 @@ MATRICES = {
     "matrix_group_arguments": case("x := a [*(1:0)] b", "list code\n  (:= x ([*()] a b))\nlist operation\nlist args\n"),
     "matrix_prefix": case("x := [+: 1:] b", "list code\n  (:= x (pre [+:] b))\nlist operation\nlist args\n"),
     "matrix_sign_then_part_is_an_index": case("x := a [-b]", "list code\n  (:= x (index a))\nlist square\n  (pre - b)\n"),
-    "matrix_word": ("Wrap:\n    @int: left\n    int: depth\n    @int: right\n    @int: args\n    int: a 1\n    int: b 2\n"
+    "matrix_word": ("Wrap:\n    @int: left\n    int: depth\n    @int: right\n    @int: args\n    const: int: PRIORITY sys\\priority(\"+\")\n    int: a 1\n    int: b 2\n"
                     "    max:\n        return: 0\n    probe:\n        return: int\n        run:\n            a [max] b\n            a [max: 1:0] b\n",
                     "list code\n  ([max] a b)\n  ([max:] a b)\nlist operation\nlist operation\nlist args\n"),
     "refuse_matrix_without_right": case("x := a [*]", refused_at("E7", 3)),

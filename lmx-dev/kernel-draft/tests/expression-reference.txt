@@ -2303,11 +2303,12 @@ list code
   (:= v (index a))
 list square
   1
-== word_bilateral 213 48
+== word_bilateral 256 48
 Wrap:
     @int: left
     int: depth
     @int: right
+    const: int: PRIORITY sys\priority("+")
     int: a 1
     int: b 2
     int: c 3
@@ -2321,10 +2322,11 @@ Wrap:
 list code
   (plus a (* b c))
   (plus (* c a) b)
-== word_prefix 172 42
+== word_prefix 215 42
 Wrap:
     int: depth
     @int: right
+    const: int: PRIORITY sys\priority("+")
     int: a 1
     int: b 2
     neg:
@@ -2338,10 +2340,11 @@ list code
   (pre neg a)
   a
   (pre neg b)
-== word_suffix 171 44
+== word_suffix 214 44
 Wrap:
     @int: left
     int: depth
+    const: int: PRIORITY sys\priority("+")
     int: a 1
     int: b 2
     inc:
@@ -2372,10 +2375,11 @@ list code
   return:
 list frame return
   (addPercent 200 (* 5 2))
-== path_operation_prefix 136 24
+== path_operation_prefix 179 24
 Prefixed:
     int: depth
     @int: right
+    const: int: PRIORITY sys\priority("+")
     neg:
         return: 0
 probe:
@@ -2385,10 +2389,11 @@ probe:
         Prefixed\neg x
 list code
   (pre neg x)
-== path_operation_suffix 135 25
+== path_operation_suffix 178 25
 Suffixed:
     @int: left
     int: depth
+    const: int: PRIORITY sys\priority("+")
     inc:
         return: 0
 probe:
@@ -2398,12 +2403,13 @@ probe:
         x Suffixed\inc
 list code
   (post inc x)
-== path_operation_deep 190 29
+== path_operation_deep 237 29
 Outer:
     Inner:
         @int: left
         int: depth
         @int: right
+        const: int: PRIORITY sys\priority("+")
         plus:
             return: 0
 probe:
@@ -2541,7 +2547,7 @@ probe:
         200 Percent\addPercent 5 * 2
 list code
   (* (addPercent 200 5) 2)
-== priority_of_a_name_is_the_common_one 241 37
+== refuse_priority_of_a_name 241 18
 Percent:
     @int: left
     int: depth
@@ -2555,9 +2561,68 @@ probe:
     return: int
     run:
         200 Percent\addPercent 5 * 2
-list code
-  (addPercent 200 (* 5 2))
-== priority_of_an_unknown_sign_is_the_common_one 262 37
+refused E19 1 2 3
+== refuse_priority_of_a_prefix_only_sign 257 18
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY sys\priority("!")
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        200 Percent\addPercent 5 * 2
+refused E19 1 2 3
+== refuse_priority_floating 243 18
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 1.5
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        200 Percent\addPercent 5 * 2
+refused E19 1 2 3
+== refuse_priority_negative 242 18
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY -5
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        200 Percent\addPercent 5 * 2
+refused E19 1 2 3
+== refuse_priority_beyond_int 250 18
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 3000000000
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        200 Percent\addPercent 5 * 2
+refused E19 1 2 3
+== refuse_priority_of_an_unknown_name 262 22
 Percent:
     @int: left
     int: depth
@@ -2571,8 +2636,14 @@ probe:
     return: int
     run:
         200 Percent\addPercent 5 * 2
-list code
-  (addPercent 200 (* 5 2))
+refused B10 0 3 0 3 0
+== refuse_priority_name_in_code 81 20
+probe:
+    int: x 1
+    return: int
+    run:
+        x := sys\priority("nosuch")
+refused B10 0 2 4 0
 == priority_not_defined_is_refused 245 18
 Percent:
     @int: left
@@ -2588,7 +2659,7 @@ probe:
     run:
         200 Percent\addPercent 5 * 2
 refused E18 0 3 0
-== priority_without_a_declaration_is_the_common_one 174 37
+== refuse_no_priority 174 18
 Percent:
     @int: left
     int: depth
@@ -2600,8 +2671,7 @@ probe:
     return: int
     run:
         200 Percent\addPercent 5 * 2
-list code
-  (addPercent 200 (* 5 2))
+refused E19 1 1 3
 == cond_basic 627 29
 probe:
     int: a 1
@@ -6460,12 +6530,13 @@ list code
   (:= x (index a))
 list square
   (pre - b)
-== matrix_word 213 79
+== matrix_word 256 79
 Wrap:
     @int: left
     int: depth
     @int: right
     @int: args
+    const: int: PRIORITY sys\priority("+")
     int: a 1
     int: b 2
     max:

@@ -204,6 +204,12 @@ def converted(old_text):
     return "\n".join(lines)
 
 
+def write_cut(workdir, name, cut):
+    path = pathlib.Path(workdir) / f"{name}.cut.lmx"
+    path.write_bytes(cut.encode("utf-8"))
+    return path
+
+
 def run(probe, workdir, corpus, verbose, limit, show, dump=(), tsv=None):
     sources = {}
     for name in corpus:
@@ -226,8 +232,12 @@ def run(probe, workdir, corpus, verbose, limit, show, dump=(), tsv=None):
             except (IndexError, AttributeError):
                 new = plain_new
         text = sources[name]
+        cut = corpora.cut_glued_marks(text)
         if old == new:
             kind = "SAME"
+        elif cut != text and converted(lc.old_tree(lc.OLD, write_cut(workdir, name, cut))) == new:
+            # the author, 10 December: a Mix mark inside a word is cut out of it; the former P0 reads the source without the mark as the new parser reads the source
+            kind = "documented: a Mix mark inside a word is cut out of it (the former tree of the source without the mark equals the new tree)"
         elif "{ASSIGN" in old_flags or re.search(r"\bASSIGN\b", old_flags):
             kind = "documented: := is an atom"
             try:

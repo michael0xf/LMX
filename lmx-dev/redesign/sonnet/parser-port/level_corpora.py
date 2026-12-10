@@ -457,3 +457,85 @@ def mix_indent():
     add("eats_top_level_then_less", "{m}  a:", "    b", "c")
     add("eats_tab", "root:", "{m}\\titem", "\\tother")
     return cases
+
+
+def draft():
+    """The draft's own modules, the real code the new parser reads every day."""
+    return files("C:/Nyasha_Planet/LMX_wt_sonnet_p7/lmx-dev/kernel-draft", ["kernel/*.lm2", "tests/*.lm2"], "C:/Nyasha_Planet/LMX_wt_sonnet_p7/lmx-dev/kernel-draft")
+
+
+WORD_BYTES_NOT = set(" \t\r\n,;()[]{}#`\"'") | set("=:.\\?+-*/%!<>&|^~")
+
+
+def is_word_byte(char):
+    return char not in WORD_BYTES_NOT and char != "\0"
+
+
+def mark_end(text, start):
+    """past the } of the mark whose { is at start, its strings, characters and comments passed whole; None where it never closes (a model of Scan\\mark_end
+    for the corpora, not a second grammar: the draft's own scanner is the one that counts)"""
+    depth, i = 0, start
+    while i < len(text):
+        char = text[i]
+        if char in "\"'" and not text.startswith(char * 3, i):
+            j = i + 1
+            while j < len(text) and text[j] != char and text[j] != "\n":
+                j += 2 if text[j] == "\\" else 1
+            i = j + 1 if j < len(text) and text[j] == char else i + 1
+            continue
+        if char == "#" and i + 1 < len(text) and (text[i + 1] in " \t\r\n}"):
+            while i < len(text) and text[i] not in "\n}":
+                i += 1
+            continue
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                return i + 1
+        i += 1
+    return None
+
+
+def cut_glued_marks(text):
+    """The source with the Mix marks that stand inside a word cut out: a byte of a word directly before the first { of marks that follow one another,
+    and one directly after the last } (the author, 10 December 2026: `fo{# c}r` is the one word `for`). Strings, characters, raw strings and
+    comments at the top level are passed whole, as their braces are no marks."""
+    out, i = [], 0
+    while i < len(text):
+        char = text[i]
+        if char in "\"'`":
+            run = 1
+            while i + run < len(text) and text[i + run] == char:
+                run += 1
+            if char != "`" and run >= 3:
+                close = text.find(char * run, i + run)
+                end = len(text) if close < 0 else close + run
+            else:
+                j = i + 1
+                while j < len(text) and text[j] != char and (char == "`" or text[j] != "\n"):
+                    j += 2 if (text[j] == "\\" and char == '"') else 1
+                end = min(j + 1, len(text))
+            out.append(text[i:end])
+            i = end
+            continue
+        if char == "#" and (i + 1 >= len(text) or text[i + 1] in " \t\r\n"):
+            end = text.find("\n", i)
+            end = len(text) if end < 0 else end
+            out.append(text[i:end])
+            i = end
+            continue
+        if char == "{" and i > 0 and is_word_byte(text[i - 1]):
+            j = i
+            while j < len(text) and text[j] == "{":
+                past = mark_end(text, j)
+                if past is None:
+                    j = -1
+                    break
+                j = past
+            if j > 0 and j < len(text) and is_word_byte(text[j]):
+                i = j
+                continue
+        out.append(char)
+        i += 1
+    return "".join(out)

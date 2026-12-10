@@ -421,7 +421,7 @@ Fields:
             # a piece that takes no byte would never end the reading: the scanner refuses none of the signs now, == among them
             if: stop <= i
                 return: fault\refused(i, 6, "unexpected character in field list")
-            if: span\atom(i stop) != 0
+            if: span\word(i stop) != 0
                 return: 1
             # @ alone is the prefix of a base glued to it, and the prefix chain of a head stays open over it
             size_t: ats i
@@ -531,6 +531,30 @@ Fields:
             # a word of a list as it is written
             atom:
                 if: Parser\document_body_text_count\word(document, context\body, context\slice\text + start, stop - start) != 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                return: 0
+            # a piece of a run: a name or a number has the Mix marks glued inside it cut out, which are no part of its spelling and
+            # stand nowhere in the graph (the author, 10 December: `fo{# c}r` is the word `for`); any other piece is read as it is
+            word:
+                @char: text context\slice\text
+                size_t: at start
+                while: at < stop && text[at] != '{'
+                    at := at + 1U
+                if: at >= stop || Scan\text_end_index_start_to_int\is_word_run(text, stop, start) = 0
+                    return: atom()
+                @char: cleaned (cast: (@char) Parser\document_bytes_alignment\zeroed(document, stop - start, 1U))
+                if: cleaned = 0
+                    return: Parser\document_to_int\out_of_memory(document)
+                size_t: kept 0U
+                at := start
+                while: at < stop
+                    if: text[at] = '{'
+                        at := Scan\text_end_index_start_to_size_t\mark_end(text, stop, at)
+                        continue
+                    cleaned[kept] := text[at]
+                    kept := kept + 1U
+                    at := at + 1U
+                if: Parser\document_body_text_count\word(document, context\body, cleaned, kept) != 0
                     return: Parser\document_to_int\out_of_memory(document)
                 return: 0
     ---

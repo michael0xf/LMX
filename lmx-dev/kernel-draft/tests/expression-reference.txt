@@ -926,6 +926,25 @@ probe:
 list code
   a
   b
+== author_stream 147 40
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: e 4
+    int: f 5
+    int: g 6
+    int: h 7
+    return: int
+    run:
+        a b c + e f g h
+list code
+  a
+  b
+  (+ c e)
+  f
+  g
+  h
 == two_sums 624 30
 probe:
     int: a 1

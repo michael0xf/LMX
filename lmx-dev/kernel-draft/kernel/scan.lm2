@@ -75,8 +75,15 @@ Scan:
                 return: scan_c_prefixed_quote_token()
             if: Scan\character\is_word_start_byte(text[start])
                 size_t: i start + 1U
-                while: i < end_index && (Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0)
-                    i := i + 1U
+                while: i < end_index
+                    if: Text\value\is_word_byte(text[i]) != 0 || Scan\text_end_index_start_to_int\inner_dot(text end_index i) != 0
+                        i := i + 1U
+                        continue
+                    # a Mix mark glued inside the word is cut out of it
+                    size_t: past Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
+                    if: past = 0U
+                        break
+                    i := past
                 return: i
             # a leading sign is an operator; only an exponent takes its own sign
             if: Scan\text_end_index_start_to_int\number_at(text end_index start) != 0
@@ -136,6 +143,21 @@ Scan:
                     ---
                 i := i + 1U
             return: 0U
+        # past the closed Mix marks that stand together at start inside a word: a byte of a word before the first and one after the
+        # last, no space between them (the author, 10 December: `fo{# c}r` is the one word `for`, the Mix cut out of it, in no
+        # field of the graph); start where the marks stand elsewhere or one never closes
+        glued_mark_end:
+            if: start = 0U || start >= end_index || text[start] != '{' || Text\value\is_word_byte(text[start - 1U]) = 0
+                return: 0U
+            size_t: i start
+            while: i < end_index && text[i] = '{'
+                size_t: past Scan\text_end_index_start_to_size_t\mark_end(text end_index i)
+                if: past = 0U
+                    return: 0U
+                i := past
+            if: i >= end_index || Text\value\is_word_byte(text[i]) = 0
+                return: 0U
+            return: i
         # past a token a mark passes whole: a *** or === block, a string, a character, an exact name, or a comment up to
         # its line break or the }; start where none begins there
         protected_end:
@@ -334,6 +356,11 @@ Scan:
         # a number is never a head (the author, 8 December)
         number_at:
             return: start < end_index && (Text\value\is_decimal_digit(text[start]) != 0 || (text[start] = '.' && start + 1U < end_index && Text\value\is_decimal_digit(text[start + 1U]) != 0))
+        # whether the compact piece at start is a name or a number, a run of bytes of a word, and no quoted token or sign
+        is_word_run:
+            if: start >= end_index || Scan\text_end_index_start_to_int\starts_c_prefixed_quote(text end_index start) != 0
+                return: 0
+            return: Scan\character\is_word_start_byte(text[start]) != 0 || Scan\text_end_index_start_to_int\number_at(text end_index start) != 0
         # a base or a further prefix follows a prefix square or a counted group
         base_follows:
             if: start >= end_index
@@ -387,6 +414,10 @@ Scan:
                 char: here text[i]
                 if: Text\value\is_word_byte(here) != 0 || (here = '.' && (i + 1U >= end_index || text[i + 1U] != '('))
                     i := i + 1U
+                    continue
+                size_t: glued Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
+                if: glued != 0U
+                    i := glued
                     continue
                 char: before text[i - 1U]
                 if: (here != '+' && here != '-') || (before != 'e' && before != 'E' && before != 'p' && before != 'P')
@@ -1452,6 +1483,11 @@ Scan:
             size_t: pointer_counted 0U
             int: label 0
             while: i < end_index
+                # a Mix mark glued inside a word is part of its span, the word it is cut out of
+                size_t: glued Scan\text_end_index_start_to_size_t\glued_mark_end(text end_index i)
+                if: glued != 0U
+                    i := glued
+                    continue
                 if: ends\head(start i) != 0
                     break
                 if: text[i] = '('

@@ -79,6 +79,15 @@ def case(code: str, expected: str):
     return (source(code), expected)
 
 
+# the words of the stream case of the author, a to h, each a value of its own
+STREAM_DATA = "".join(f"    int: {name} {number}\n" for number, name in enumerate("abcefgh", 1)) + "    return: int\n"
+
+
+def stream_case(code: str, expected: str):
+    lines = "".join("        " + line + "\n" for line in code.split("\n"))
+    return ("probe:\n" + STREAM_DATA + "    run:\n" + lines, expected)
+
+
 CASES = {
     # the priorities of C: the product binds tighter than the sum, which binds tighter than the assignment
     "priority_mul_add": case("x := a + b * c", "list code\n  (:= x (+ a (* b c)))\n"),
@@ -108,6 +117,8 @@ CASES = {
     "bits": case("a << b | c & d ^ e", "list code\n  (| (<< a b) (^ (& c d) e))\n"),
     # a value after a value begins the next expression
     "adjacent": case("a b", "list code\n  a\n  b\n"),
+    # the grouper splits a stream of atoms into expressions (the author, 10 December: «a b c + e f g h # тут "a b (c + e) f g h"»)
+    "author_stream": stream_case("a b c + e f g h", "list code\n  a\n  b\n  (+ c e)\n  f\n  g\n  h\n"),
     "two_sums": case("1 + 2 3 + 4", "list code\n  (+ 1 2)\n  (+ 3 4)\n"),
     # plus and minus are binary between values, and prefix where the left is no value
     "minus_binary": case("a -b", "list code\n  (- a b)\n"),

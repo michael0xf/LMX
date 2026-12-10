@@ -6699,25 +6699,25 @@
     "path": "tests/parser/current/levels_mix_word_mark_comment.lmx",
     "parts": "bytes",
     "exit": 0,
-    "stdout_exact": "structure fields=3\n  atom \"fo\"\n  MIX structure fields=0\n  atom \"r\"\n",
-    "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
-    "history": "added by Sonnet, 10 Dec 2026, from level_corpora.mix.word_mark_comment (PARSER-LEVELS.md, the tests section)"
+    "stdout_exact": "structure fields=1\n  atom \"for\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced"
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_plain.lmx",
     "parts": "bytes",
     "exit": 0,
-    "stdout_exact": "structure fields=3\n  atom \"fo\"\n  MIX structure fields=1\n    atom \"mark\"\n  atom \"r\"\n",
-    "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
-    "history": "added by Sonnet, 10 Dec 2026, from level_corpora.mix.word_mark_plain (PARSER-LEVELS.md, the tests section)"
+    "stdout_exact": "structure fields=1\n  atom \"for\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced"
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_two.lmx",
     "parts": "bytes",
     "exit": 0,
-    "stdout_exact": "structure fields=6\n  atom \"f\"\n  MIX structure fields=1\n    atom \"a\"\n  atom \"o\"\n  MIX structure fields=1\n    atom \"b\"\n  atom \"r\"\n  atom \"x\"\n",
-    "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
-    "history": "added by Sonnet, 10 Dec 2026, from level_corpora.mix.word_mark_two (PARSER-LEVELS.md, the tests section)"
+    "stdout_exact": "structure fields=2\n  atom \"for\"\n  atom \"x\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced"
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_start.lmx",
@@ -6739,25 +6739,25 @@
     "path": "tests/parser/current/levels_mix_word_mark_call.lmx",
     "parts": "bytes",
     "exit": 0,
-    "stdout_exact": "structure fields=3\n  atom \"f\"\n  MIX structure fields=1\n    atom \"m\"\n  frame head=\"oo\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
-    "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
-    "history": "added by Sonnet, 10 Dec 2026, from level_corpora.mix.word_mark_call (PARSER-LEVELS.md, the tests section)"
+    "stdout_exact": "structure fields=1\n  frame head=\"foo\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced"
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_head.lmx",
     "parts": "bytes",
     "exit": 0,
-    "stdout_exact": "structure fields=3\n  atom \"fo\"\n  MIX structure fields=1\n    atom \"m\"\n  frame head=\"o\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
-    "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
-    "history": "added by Sonnet, 10 Dec 2026, from level_corpora.mix.word_mark_head (PARSER-LEVELS.md, the tests section)"
+    "stdout_exact": "structure fields=1\n  frame head=\"foo\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced"
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_path.lmx",
     "parts": "bytes",
     "exit": 0,
-    "stdout_exact": "structure fields=5\n  atom \"a\"\n  atom \"\\\"\n  atom \"b\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"c\"\n",
-    "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
-    "history": "added by Sonnet, 10 Dec 2026, from level_corpora.mix.word_mark_path (PARSER-LEVELS.md, the tests section)"
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"\\\"\n  atom \"bc\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section); it held the reading of the former P0 (the word cut in pieces), which the author replaced"
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_comment.lmx",
@@ -7630,5 +7630,151 @@
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
     "history": "added by Sonnet, 10 Dec 2026, from level_corpora.semicolon_lines.semi_ebac517c (PARSER-LEVELS.md, the tests section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_number.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=3\n  atom \"x\"\n  atom \":=\"\n  atom \"12\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_nested_braces.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  atom \"for\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_two_marks_together.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  atom \"for\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
+    "catalogue": "NS-47"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_string_in_mark.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  atom \"for\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_path_two_marks.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=5\n  atom \"Platform\"\n  atom \"\\\"\n  atom \"name\"\n  atom \"\\\"\n  atom \"environment\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_in_call_actual.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"for\"\n    atom \"x\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_prefixed_head.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"@for\" body=structure fields=1\n    atom \"x\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_comment_head.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=1\n  frame head=\"for\" body=structure fields=1\n    atom \"x\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_marks_apart.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=4\n  atom \"fo\"\n  MIX structure fields=1\n    atom \"a\"\n  MIX structure fields=1\n    atom \"b\"\n  atom \"r\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)",
+    "catalogue": "NS-47"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_mark_before_paren.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=3\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  structure fields=1\n    atom \"b\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_mark_before_step.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=4\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"\\\"\n  atom \"b\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается из слова и в графе не стоит»; the lead's rule for it: cut only when a word byte stands directly before the first `{` and directly after the last `}`; the tree is written by hand from that rule, not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_mix_word_unclosed.lmx",
+    "parts": "bytes",
+    "exit": 1,
+    "diagnostic": "31@1:3",
+    "authority": "the grammar 2.8.1 (a Mix mark that never closes outside a string is an error of the source) and the author's rule for a mark inside a word; written by hand",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, the Mix section)"
+  },
+  {
+    "path": "tests/parser/current/levels_colon_author_pair.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=5\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)"
+  },
+  {
+    "path": "tests/parser/current/levels_colon_author_pair_semicolon.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  structure fields=4\n    atom \"\\\"\n    atom \"p\"\n    atom \":=\"\n    atom \"m\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)"
+  },
+  {
+    "path": "tests/parser/current/levels_colon_sign_line.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=5\n  atom \"x\"\n  atom \":=\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"-\"\n  atom \"y\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)"
+  },
+  {
+    "path": "tests/parser/current/levels_colon_sign_inline.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=5\n  atom \"x\"\n  atom \":=\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"-\"\n  atom \"y\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)"
+  },
+  {
+    "path": "tests/parser/current/levels_colon_sign_semicolon.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=4\n  atom \"x\"\n  atom \":=\"\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  structure fields=2\n    atom \"-\"\n    atom \"y\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)"
+  },
+  {
+    "path": "tests/parser/current/levels_colon_comma_decl_line.lmx",
+    "parts": "bytes",
+    "exit": 0,
+    "stdout_exact": "structure fields=3\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  structure fields=4\n    atom \"\\\"\n    atom \"p\"\n    atom \":=\"\n    atom \"m\"\n  structure fields=3\n    atom \"q\"\n    atom \":=\"\n    atom \"1\"\n",
+    "authority": "the author, 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «выражение на второй строке вижу. Первая строка не входит в это выражение. Уровень уменьшается от аргументов \"int\", выражение начинается только на второй строке -- решает правило уровней»; «а зачем группировщику знать форму записи если он знает дерево структур???? У нас группировщик не отличает \"скобки\" от \"блочной\" или \"короткой\"»; the tree is written by hand from the rules (a short form holds the rest of its item; `:=` is an atom; a `;` closes a short form and the fields after it that start no Frame are one Structure), not taken from a run",
+    "history": "written by Sonnet, 10 Dec 2026 (PARSER-LEVELS.md, section 8)"
   }
 ]

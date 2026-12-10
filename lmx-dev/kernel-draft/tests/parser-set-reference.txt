@@ -7843,26 +7843,15 @@ tests/parser/current/levels_hand_fence_between_block.lmxstructure fields=1
   frame head="f" body=structure fields=2
     atom "a"
     atom "b"
-== 966 53 67 1 0 0 0 0 0
-tests/parser/current/levels_mix_word_mark_comment.lmxstructure fields=3
-  atom "fo"
-  MIX structure fields=0
-  atom "r"
-== 967 51 83 1 0 0 0 0 0
-tests/parser/current/levels_mix_word_mark_plain.lmxstructure fields=3
-  atom "fo"
-  MIX structure fields=1
-    atom "mark"
-  atom "r"
-== 968 49 139 1 0 0 0 0 0
-tests/parser/current/levels_mix_word_mark_two.lmxstructure fields=6
-  atom "f"
-  MIX structure fields=1
-    atom "a"
-  atom "o"
-  MIX structure fields=1
-    atom "b"
-  atom "r"
+== 966 53 32 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_comment.lmxstructure fields=1
+  atom "for"
+== 967 51 32 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_plain.lmxstructure fields=1
+  atom "for"
+== 968 49 43 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_two.lmxstructure fields=2
+  atom "for"
   atom "x"
 == 969 51 100 1 0 0 0 0 0
 tests/parser/current/levels_mix_word_mark_start.lmxstructure fields=1
@@ -7875,30 +7864,21 @@ tests/parser/current/levels_mix_word_mark_end.lmxstructure fields=2
   atom "for"
   MIX structure fields=1
     atom "mark"
-== 971 50 136 1 0 0 0 0 0
-tests/parser/current/levels_mix_word_mark_call.lmxstructure fields=3
-  atom "f"
-  MIX structure fields=1
-    atom "m"
-  frame head="oo" body=structure fields=2
+== 971 50 88 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_call.lmxstructure fields=1
+  frame head="foo" body=structure fields=2
     atom "a"
     atom "b"
-== 972 50 136 1 0 0 0 0 0
-tests/parser/current/levels_mix_word_mark_head.lmxstructure fields=3
-  atom "fo"
-  MIX structure fields=1
-    atom "m"
-  frame head="o" body=structure fields=2
+== 972 50 88 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_head.lmxstructure fields=1
+  frame head="foo" body=structure fields=2
     atom "a"
     atom "b"
-== 973 50 101 1 0 0 0 0 0
-tests/parser/current/levels_mix_word_mark_path.lmxstructure fields=5
+== 973 50 53 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_path.lmxstructure fields=3
   atom "a"
   atom "\"
-  atom "b"
-  MIX structure fields=1
-    atom "m"
-  atom "c"
+  atom "bc"
 == 974 55 149 1 0 0 0 0 0
 tests/parser/current/levels_mix_string_mark_comment.lmxstructure fields=1
   frame head="x" body=structure fields=1
@@ -8726,3 +8706,119 @@ tests/parser/current/levels_semi_ebac517c.lmxstructure fields=1
       structure fields=1
         Square structure fields=1
           atom "i"
+== 1083 47 54 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_number.lmxstructure fields=3
+  atom "x"
+  atom ":="
+  atom "12"
+== 1084 54 32 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_nested_braces.lmxstructure fields=1
+  atom "for"
+== 1085 59 32 1 0 0 0 0 47
+tests/parser/current/levels_mix_word_two_marks_together.lmxstructure fields=1
+  atom "for"
+== 1086 55 32 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_string_in_mark.lmxstructure fields=1
+  atom "for"
+== 1087 55 94 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_path_two_marks.lmxstructure fields=5
+  atom "Platform"
+  atom "\"
+  atom "name"
+  atom "\"
+  atom "environment"
+== 1088 55 88 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_in_call_actual.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "for"
+    atom "x"
+== 1089 54 76 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_prefixed_head.lmxstructure fields=1
+  frame head="@for" body=structure fields=1
+    atom "x"
+== 1090 53 75 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_comment_head.lmxstructure fields=1
+  frame head="for" body=structure fields=1
+    atom "x"
+== 1091 52 118 1 0 0 0 0 47
+tests/parser/current/levels_mix_word_marks_apart.lmxstructure fields=4
+  atom "fo"
+  MIX structure fields=1
+    atom "a"
+  MIX structure fields=1
+    atom "b"
+  atom "r"
+== 1092 58 102 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_before_paren.lmxstructure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  structure fields=1
+    atom "b"
+== 1093 57 90 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_before_step.lmxstructure fields=4
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "\"
+  atom "b"
+== 1094 49 15 1 0 0 0 0 0
+tests/parser/current/levels_mix_word_unclosed.lmxREFUSED 31 1:3
+== 1095 49 133 1 0 0 0 0 0
+tests/parser/current/levels_colon_author_pair.lmxstructure fields=5
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  atom "\"
+  atom "p"
+  atom ":="
+  atom "m"
+== 1096 59 162 1 0 0 0 0 0
+tests/parser/current/levels_colon_author_pair_semicolon.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  structure fields=4
+    atom "\"
+    atom "p"
+    atom ":="
+    atom "m"
+== 1097 47 118 1 0 0 0 0 0
+tests/parser/current/levels_colon_sign_line.lmxstructure fields=5
+  atom "x"
+  atom ":="
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "-"
+  atom "y"
+== 1098 49 118 1 0 0 0 0 0
+tests/parser/current/levels_colon_sign_inline.lmxstructure fields=5
+  atom "x"
+  atom ":="
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "-"
+  atom "y"
+== 1099 52 143 1 0 0 0 0 0
+tests/parser/current/levels_colon_sign_semicolon.lmxstructure fields=4
+  atom "x"
+  atom ":="
+  frame head="f" body=structure fields=1
+    atom "a"
+  structure fields=2
+    atom "-"
+    atom "y"
+== 1100 53 223 1 0 0 0 0 0
+tests/parser/current/levels_colon_comma_decl_line.lmxstructure fields=3
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  structure fields=4
+    atom "\"
+    atom "p"
+    atom ":="
+    atom "m"
+  structure fields=3
+    atom "q"
+    atom ":="
+    atom "1"

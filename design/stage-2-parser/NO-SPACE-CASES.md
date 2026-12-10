@@ -615,6 +615,33 @@ spaced colon is an atom, and a colon directly after a name heads a Frame (html/L
 - Meaning: **data grammar** (the dot is a level or a number) and **language** (number spelling).
 - Status: **decided (the author, 9 Dec: «".5" это 0.5», «".5" это для парсера потому что число»).**
 
+### NS-47 — a Mix mark glued inside a word against marks between spaces
+
+- A: `fo{a}{b}r` — the marks stand directly after a byte of a word and directly before another one, so they are cut out of
+  the word: one atom `for`, no field for the marks (kept: `levels_mix_word_two_marks_together`; the same for one mark,
+  `fo{# c}r`, `levels_mix_word_mark_comment`).
+  ```
+  structure fields=1
+    atom "for"
+  ```
+- B: `fo{a} {b}r` — a space after the first mark: it stands among the fields after `fo`, and the second is a mark in front of
+  `r` (kept: `levels_mix_word_marks_apart`).
+  ```
+  structure fields=4
+    atom "fo"
+    MIX structure fields=1
+      atom "a"
+    MIX structure fields=1
+      atom "b"
+    atom "r"
+  ```
+- Rule: html/LMX_grammar.en.md#mix, "2.8.1 Local source and attachment" (marks belong to the current field sequence) with the author's
+  decision of 10 Dec 2026 (LMX_blog/2026-12-10-short-form-ends-at-its-level.md): «`fo{# комментарий}r` — одно слово `for`: Mix вырезается
+  из слова и в графе не стоит». The lead's rule for it: a mark is cut only when a byte of a word stands directly before the first `{` and
+  one directly after the last `}` of marks that follow one another with no space between.
+- Meaning: **data grammar** (Mix is part of any document).
+- Status: **decided (the author, 10 Dec).**
+
 ## What the check holds
 
 `parser_set_samples.py` writes no reference and fails while records of the set that differ only in spaces read

@@ -482,7 +482,8 @@ def main(argv=None) -> int:
                 started = time.monotonic()
                 try:
                     service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
-                                         cancel=cancel, closure=NAME, entry=entry, target=target)
+                                         cancel=cancel, closure=NAME, entry=entry, target=target,
+                                         catalogue=False)
                 finally:
                     peak = sampler.stop()
                 timings = service.get("timings")

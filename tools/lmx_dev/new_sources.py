@@ -123,7 +123,8 @@ def status(runner) -> dict:
     return answer
 
 
-def run(runner, operation: str, file: str, cancel, closure: str, entry: str, target: dict | None = None) -> dict:
+def run(runner, operation: str, file: str, cancel, closure: str, entry: str, target: dict | None = None,
+        catalogue: bool = True) -> dict:
     from .runner import Unavailable, machine_lock, sha, snapshot, write_json
     result = {"operation": operation, "execution": "unavailable", "result": "notRun",
               "achievedPhase": None, "stale": None, "executesProgram": False}
@@ -185,15 +186,18 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                            sourceHashes={Path(path).relative_to(runner.root).as_posix(): sha(Path(path))
                                          for path in request["sources"]},
                            producer=bootstrap_hash, producerHashes=bootstrap_hashes,
-                           catalogue_output=str(run_dir / "catalogue.json"),
                            timings_output=str(run_dir / "timings.json"))
+            if catalogue:
+                # The source graph export and its SQLite ingest serve development tools only; acceptance turns it off.
+                request["catalogue_output"] = str(run_dir / "catalogue.json")
             request.update(root=str(runner.root), phase=phase, output=str(run_dir / "output.c"),
                            output_manifest=str(run_dir / "closure.json"), report=str(run_dir / "validation.json"))
             request_path = run_dir / "request.json"
             write_json(request_path, request)
             argv = [sys.executable, "-B", str(Path(__file__).with_name("bootstrap_worker.py")), str(request_path)]
             env = dict(os.environ, PYTHONDONTWRITEBYTECODE="1")
-            result.update(argv=argv, cwd=str(runner.root), inputSnapshot=str(run_dir / "inputs-before.json"),
+            result.update(argv=argv, cwd=str(runner.root), catalogueExport=catalogue,
+                          inputSnapshot=str(run_dir / "inputs-before.json"),
                           inputCoverage="All listed source files, closure manifest, bootstrap and service Python modules; "
                                         "source membership and hashes are checked again after the run.")
             write_json(run_dir / "receipt.json", dict(result, execution="running", result="indeterminate"))
@@ -238,7 +242,7 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                 result["stale"] = True
             if result["stale"]:
                 result.update(result="indeterminate", message="Inputs changed during this run; not a verdict on the current tree.")
-            elif state == "completed" and result.get("result") in ("passed", "rejected"):
+            elif state == "completed" and result.get("result") in ("passed", "rejected") and catalogue:
                 export = Path(request["catalogue_output"])
                 if export.is_file():
                     from .graph_tools import GraphTools

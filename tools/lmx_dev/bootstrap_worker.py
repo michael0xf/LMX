@@ -33,7 +33,8 @@ def main() -> int:
                                        "--data-model", request["data_model"], "--target-os", request["target_os"],
                                        "-o", request["output"],
                                        "--manifest", request["output_manifest"],
-                                       "--catalogue-output", request["catalogue_output"],
+                                       *(["--catalogue-output", request["catalogue_output"]]
+                                         if request.get("catalogue_output") else []),
                                        *(["--timings", request["timings_output"]] if request.get("timings_output") else [])])
             if code:
                 message = errors.getvalue().strip()

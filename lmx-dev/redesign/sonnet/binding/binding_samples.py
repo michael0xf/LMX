@@ -605,11 +605,12 @@ probe:
     int: v 1
     return: int
     run:
-        sys\\anything(v)
+        sys\\changeParent(v v)
         plat\\ms()
         return: (v)\\anything
 """, """declaration int: v 1 -> variable input 0 1
 name sys -> system
+name v -> variable input 0 1
 name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
@@ -1491,6 +1492,46 @@ name Rec -> type 0
 name sys -> system
 name v -> variable input 0 0
 name v -> variable input 0 0
+"""),
+    # a word under sys that the language does not tell is no member of it, B2, where the program holds no module sys, where it holds one, and two steps down
+    "sys_unknown_step": ("""probe:
+    return: int
+    run:
+        sys\\typo(1)
+        return: 0
+""", "refused B2 0 1 2\n"),
+    "sys_unknown_member": ("""sys:
+    @lmx: operand
+    return: @lmx
+probe:
+    return: int
+    run:
+        sys\\typo(1)
+        return: 0
+""", "refused B2 1 1 2\n"),
+    "sys_unknown_second_step": ("""probe:
+    return: int
+    run:
+        sys\\c\\typo(1)
+        return: 0
+""", "refused B2 0 1 4\n"),
+    # a TYPE written as a path, @probe\\Add: add, names the alias the first words reach, and a call through the variable is bound with the DATA the alias describes
+    "signature_path_place": ("""probe:
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\\Adder
+    API:
+        @probe\\Add: add
+    @API: api
+    return: int
+    run:
+        api\\add(1 2)
+""", """alias Add -> type 0 1
+declaration @API: -> variable input 0 7
+name api -> variable input 0 7
+call add: -> variable field 0 6 2 formals a b returns
 """),
 }
 

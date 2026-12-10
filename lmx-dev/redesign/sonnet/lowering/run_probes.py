@@ -29,7 +29,17 @@ for block in out.split("=== run\n")[1:]:
         continue
     code = body.split("=== c\n", 1)[1].split("=== run")[0].split("=== end")[0]
     c_file = work / f"{name}.c"
-    c_file.write_text(code + "\n#include <stdio.h>\nint main(void) {\n    printf(\"%d\\n\", lmx_probe());\n    return 0;\n}\n", encoding="utf-8")
+    # the probes of the references call the table of rows the stubs of the library keep: two rows, and the record Lmx of the kernel, which a unit without the layout
+    # registry does not declare
+    prelude = ""
+    if name.startswith("ref_"):
+        prelude = (
+            "#include <stddef.h>\n#include <stdlib.h>\n"
+            "typedef struct Lmx Lmx;\nstruct Lmx { Lmx * parent; size_t length; void ** storage; };\n"
+            "static void * lm_stub_keys[8];\nstatic void * lm_stub_codes[8];\nstatic int lm_stub_count;\n"
+            "static void lm_stub_put(void * key, void * code) { lm_stub_keys[lm_stub_count] = key; lm_stub_codes[lm_stub_count] = code; lm_stub_count++; }\n"
+            "static void * lm_stub_get(void * key) { for (int i = 0; i < lm_stub_count; i++) { if (lm_stub_keys[i] == key) { return lm_stub_codes[i]; } } return 0; }\n")
+    c_file.write_text(prelude + code + "\n#include <stdio.h>\nint main(void) {\n    printf(\"%d\\n\", lmx_probe());\n    return 0;\n}\n", encoding="utf-8")
     exe = work / f"{name}.exe"
     compiled = subprocess.run([gcc_program, "-std=c99", "-Wall", "-Wextra", "-O0", str(c_file), "-o", str(exe)], capture_output=True, text=True)
     warnings = compiled.stderr.count("warning:")

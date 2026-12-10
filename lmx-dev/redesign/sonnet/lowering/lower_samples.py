@@ -467,6 +467,163 @@ CASES = {
         "        int: lm_r1 Take\\run(e, lm_f1)\n"
         + give_back(1, 1, 8)
         + "        return: lm_r1\n"),
+    # a place that holds a reference, a pointer to a named signature, is a pointer to the record Lmx in the frame, whatever method it points to (section 7.1): the TYPE of the
+    # place is written @Name, or as a path @probe\\Name
+    "ref_place_word": whole(
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n    @S: held\n    return: int\n    run:\n        return: 0\n",
+        "struct: Frame_1\n    @lmx: held 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n        return: 0\n"),
+    "ref_place_path": whole(
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n    @probe\\S: held\n    return: int\n    run:\n        return: 0\n",
+        "struct: Frame_1\n    @lmx: held 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n        return: 0\n"),
+    # the head of a local and the TYPE of a cast that name a signature are @lmx as well, a local written with a path for its TYPE too
+    "ref_cast": whole(
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n    @S: held\n    return: int\n    run:\n"
+        "        @lmx: raw (cast: (@lmx) held)\n        @S: back (cast: (@S) raw)\n        @probe\\S: other (cast: (@probe\\S) raw)\n        return: 0\n",
+        "struct: Frame_1\n    @lmx: held 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        @lmx: raw (cast((@lmx), f\\held))\n        @lmx: back (cast((@lmx), raw))\n        @lmx: other (cast((@lmx), raw))\n        return: 0\n"),
+    # a method called through a reference (section 7.1): @M is its record in the context, e\\methods[0]; the bridge LmBridge_0 reads the places of the frame of the method from the record
+    # it is given and calls it; the row function LmRow_0 makes the record once and puts the row {record -> bridge} into the table of the arena; the call through the variable fills the
+    # record of the frame of the description (no cell), asks the library for the bridge of the reference and calls it as the type Bridge_4; the installer calls the row
+    "ref_unit": whole(
+        "Lowered:\n    arena_to_ref_lmx:\n        @lmx: arena\n        return: @lmx\n        record:\n            return: 0\n"
+        "    arena_key_pointer_to_int:\n        @lmx: arena\n        @lmx: key\n        @: pointer\n        return: int\n        row:\n            return: 0\n"
+        "    reference_to_ref:\n        @: reference\n        return: @\n        bridge:\n            return: 0\n"
+        "probe:\n    Shape:\n        int: a\n        int: b\n        return: int\n    S :: @Shape\n"
+        "    Pair:\n        int: a\n        int: b\n        return: int\n        sum:\n            return: a + b\n"
+        "    return: int\n    run:\n        @S: chosen @probe\\Pair\\sum\n        int: r chosen(1 2)\n        return: r\n",
+        "    @@: methods 0\n"
+        "struct: Frame_1\n    int: a 0\n    int: b 0\n"
+        "struct: Frame_2\n    @: reference 0\n"
+        "struct: Frame_3\n    int: a 0\n    int: b 0\n"
+        "struct: Frame_4\n    @lmx: arena 0\n"
+        "struct: Frame_5\n    @lmx: arena 0\n    @lmx: key 0\n    @: pointer 0\n"
+        "fnptr: Bridge_1 (@Ctx: e; @: args) int\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "init_Frame_3:\n    @Frame_3: f\n    init:\n        c.memset(f 0 sizeof(Frame_3))\n"
+        "init_Frame_4:\n    @Frame_4: f\n    init:\n        c.memset(f 0 sizeof(Frame_4))\n"
+        "init_Frame_5:\n    @Frame_5: f\n    init:\n        c.memset(f 0 sizeof(Frame_5))\n"
+        "Lowered:\n"
+        "    arena_to_ref_lmx:\n        @Ctx: e\n        @Frame_4: f\n        return: @lmx\n        record:\n            return: 0\n"
+        "    arena_key_pointer_to_int:\n        @Ctx: e\n        @Frame_5: f\n        return: int\n        row:\n            return: 0\n"
+        "    reference_to_ref:\n        @Ctx: e\n        @Frame_2: f\n        return: @\n        bridge:\n            return: 0\n"
+        "probe:\n    @Ctx: e\n    return: int\n"
+        "    Pair:\n        @Ctx: e\n        @Frame_3: f\n        return: int\n        sum:\n            return: f\\a + f\\b\n"
+        "    run:\n"
+        "        Frame_1: lm_local_1\n        Frame_2: lm_local_2\n"
+        "        @lmx: chosen e\\methods[0]\n"
+        "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
+        "        @Frame_1: lm_f1 @lm_local_1\n        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        + frame_lines(2, 2, 8)
+        + "        @: lm_t2_0 chosen\n        lm_f2\\reference := lm_t2_0,\n"
+        "        @: lm_r2 Lowered\\reference_to_ref\\bridge(e, lm_f2)\n"
+        + give_back(2, 2, 8)
+        + "        Bridge_1: lm_c1 cast: (Bridge_1) lm_r2\n"
+        "        int: lm_r1 lm_c1(e, lm_f1)\n"
+        "        int: r lm_r1\n        return: r\n"
+        "LmBridge_0:\n    @Ctx: e\n    @: args\n    return: int\n    call:\n"
+        "        Frame_3: lm_local_3\n"
+        "        @Frame_3: lm_a cast: (@Frame_3) args\n"
+        + frame_lines(3, 1, 8)
+        + "        int: lm_t1_0 lm_a\\a\n        int: lm_t1_1 lm_a\\b\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 probe\\Pair\\sum(e, lm_f1)\n"
+        + give_back(3, 1, 8)
+        + "        return: lm_r1\n"
+        "LmRow_0:\n    @Ctx: e\n    @: arena\n    return: int\n    put:\n"
+        "        Frame_4: lm_local_4\n        Frame_5: lm_local_5\n"
+        "        if: e\\methods[0] = 0\n"
+        + frame_lines(4, 1, 12)
+        + "            @lmx: lm_t1_0 arena\n            lm_f1\\arena := lm_t1_0,\n"
+        "            @lmx: lm_r1 Lowered\\arena_to_ref_lmx\\record(e, lm_f1)\n"
+        + give_back(4, 1, 12)
+        + "            e\\methods[0] := lm_r1,\n"
+        + frame_lines(5, 2, 8)
+        + "        @lmx: lm_t2_0 arena\n        @lmx: lm_t2_1 e\\methods[0]\n        @: lm_t2_2 (cast: (@) @LmBridge_0\\call)\n"
+        "        lm_f2\\arena := lm_t2_0,\n        lm_f2\\key := lm_t2_1,\n        lm_f2\\pointer := lm_t2_2,\n"
+        "        int: lm_r2 Lowered\\arena_key_pointer_to_int\\row(e, lm_f2)\n"
+        + give_back(5, 2, 8)
+        + "        return: lm_r2\n"
+        "LmInstall:\n    @Ctx: e\n    @: arena\n    return: int\n    run:\n        LmRow_0\\put(e, arena)\n        return: 0\n"),
+    # a DATA place whose default is the address of a method (section 7.1, item 7): P3 names the method, the default is the record e\\methods[0], and the function that
+    # gives the frame its defaults takes the context for it (init_Frame_1 has @Ctx: e; the others have none); the call through the place reads it as f\\add; the groups of
+    # the reference are written at the end of the method, after the frames of the call (the numbers 4, 5, 6)
+    "ref_default": whole(
+        "Lowered:\n    arena_to_ref_lmx:\n        @lmx: arena\n        return: @lmx\n        record:\n            return: 0\n"
+        "    arena_key_pointer_to_int:\n        @lmx: arena\n        @lmx: key\n        @: pointer\n        return: int\n        row:\n            return: 0\n"
+        "    reference_to_ref:\n        @: reference\n        return: @\n        bridge:\n            return: 0\n"
+        "Shape:\n    int: a\n    int: b\n    return: int\n"
+        "S :: @Shape\n"
+        "Pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\n"
+        "Table:\n    @S: add @Pair\\sum\n    return: int\n    run:\n        return: add(1 2)\n",
+        "    @@: methods 0\n"
+        "struct: Frame_1\n    @lmx: add 0\n"
+        "struct: Frame_2\n    int: a 0\n    int: b 0\n"
+        "struct: Frame_3\n    @: reference 0\n"
+        "struct: Frame_4\n    int: a 0\n    int: b 0\n"
+        "struct: Frame_5\n    @lmx: arena 0\n"
+        "struct: Frame_6\n    @lmx: arena 0\n    @lmx: key 0\n    @: pointer 0\n"
+        "fnptr: Bridge_2 (@Ctx: e; @: args) int\n",
+        "init_Frame_1:\n    @Ctx: e\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\add := e\\methods[0],\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "init_Frame_3:\n    @Frame_3: f\n    init:\n        c.memset(f 0 sizeof(Frame_3))\n"
+        "init_Frame_4:\n    @Frame_4: f\n    init:\n        c.memset(f 0 sizeof(Frame_4))\n"
+        "init_Frame_5:\n    @Frame_5: f\n    init:\n        c.memset(f 0 sizeof(Frame_5))\n"
+        "init_Frame_6:\n    @Frame_6: f\n    init:\n        c.memset(f 0 sizeof(Frame_6))\n"
+        "Lowered:\n"
+        "    arena_to_ref_lmx:\n        @Ctx: e\n        @Frame_5: f\n        return: @lmx\n        record:\n            return: 0\n"
+        "    arena_key_pointer_to_int:\n        @Ctx: e\n        @Frame_6: f\n        return: int\n        row:\n            return: 0\n"
+        "    reference_to_ref:\n        @Ctx: e\n        @Frame_3: f\n        return: @\n        bridge:\n            return: 0\n"
+        "Pair:\n    @Ctx: e\n    @Frame_4: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "Table:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n"
+        "    run:\n"
+        "        Frame_2: lm_local_2\n        Frame_3: lm_local_3\n"
+        "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
+        "        @Frame_2: lm_f1 @lm_local_2\n        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        + frame_lines(3, 2, 8)
+        + "        @: lm_t2_0 f\\add\n        lm_f2\\reference := lm_t2_0,\n"
+        "        @: lm_r2 Lowered\\reference_to_ref\\bridge(e, lm_f2)\n"
+        + give_back(3, 2, 8)
+        + "        Bridge_2: lm_c1 cast: (Bridge_2) lm_r2\n"
+        "        int: lm_r1 lm_c1(e, lm_f1)\n"
+        "        return: lm_r1\n"
+        "LmBridge_0:\n    @Ctx: e\n    @: args\n    return: int\n    call:\n"
+        "        Frame_4: lm_local_4\n"
+        "        @Frame_4: lm_a cast: (@Frame_4) args\n"
+        + frame_lines(4, 1, 8)
+        + "        int: lm_t1_0 lm_a\\a\n        int: lm_t1_1 lm_a\\b\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 Pair\\sum(e, lm_f1)\n"
+        + give_back(4, 1, 8)
+        + "        return: lm_r1\n"
+        "LmRow_0:\n    @Ctx: e\n    @: arena\n    return: int\n    put:\n"
+        "        Frame_5: lm_local_5\n        Frame_6: lm_local_6\n"
+        "        if: e\\methods[0] = 0\n"
+        + frame_lines(5, 1, 12)
+        + "            @lmx: lm_t1_0 arena\n            lm_f1\\arena := lm_t1_0,\n"
+        "            @lmx: lm_r1 Lowered\\arena_to_ref_lmx\\record(e, lm_f1)\n"
+        + give_back(5, 1, 12)
+        + "            e\\methods[0] := lm_r1,\n"
+        + frame_lines(6, 2, 8)
+        + "        @lmx: lm_t2_0 arena\n        @lmx: lm_t2_1 e\\methods[0]\n        @: lm_t2_2 (cast: (@) @LmBridge_0\\call)\n"
+        "        lm_f2\\arena := lm_t2_0,\n        lm_f2\\key := lm_t2_1,\n        lm_f2\\pointer := lm_t2_2,\n"
+        "        int: lm_r2 Lowered\\arena_key_pointer_to_int\\row(e, lm_f2)\n"
+        + give_back(6, 2, 8)
+        + "        return: lm_r2\n"
+        "LmInstall:\n    @Ctx: e\n    @: arena\n    return: int\n    run:\n        LmRow_0\\put(e, arena)\n        return: 0\n"),
+    # sys\\bindNatives(arena) is the call of the installer the unit ends with, which calls the row of each reference
+    "ref_natives": whole(
+        "probe:\n    @lmx: arena\n    return: int\n    run:\n        sys\\bindNatives(arena)\n        return: 0\n",
+        "struct: Frame_1\n    @lmx: arena 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n        LmInstall\\run(e, f\\arena)\n        return: 0\n"
+        "LmInstall:\n    @Ctx: e\n    @: arena\n    return: int\n    run:\n        return: 0\n"),
 }
 
 

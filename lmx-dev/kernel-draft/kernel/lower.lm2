@@ -329,7 +329,7 @@ Lower:
                 @@: slot (cast: (@@) places[place])
                 if: LowerOut\text_word_to_int\add(out "    ") != 0
                     return: -1
-                int: spelled Lower\arena_slot_to_int\type_text(arena slot out)
+                int: spelled LowerRef\job_slot_to_int\spelled(job slot out)
                 if: spelled = 1
                     return: -1
                 if: spelled != 0
@@ -354,6 +354,15 @@ Lower:
                     return: -1
                 if: out\used = valued
                     out\used := before
+                    # a place whose default is the address of a method is its record in the context (section 7.1): the function of defaults takes the context for it
+                    @lmx: method_value LowerRef\job_slot_to_ref_lmx\referred(job given)
+                    if: method_value != 0
+                        int: reference_at LowerRef\job_lmx_to_int\index(job method_value)
+                        if: reference_at < 0
+                            return: -1
+                        if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena given)) != 0 || LowerOut\text_word_to_int\add(out " := e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) reference_at)) != 0 || LowerOut\text_word_to_int\add(out "],\n") != 0
+                            return: -1
+                        unit\owners[made_at]\context_init := 1
                 else:
                     if: LowerOut\text_word_to_int\add(out ",\n") != 0
                         return: -1
@@ -416,6 +425,10 @@ Lower:
                 up := up\parent
             if: levels > unit\depth
                 unit\depth := levels
+            # the references the method met: their bridges and rows are written now, with the walk of the method still at hand
+            int: grouped LowerRef\job_to_int_pending\written(job)
+            if: grouped != 0
+                return: grouped
             return: 0
         # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the frame
         # where the group has places, then the TYPE of the result written after return
@@ -555,6 +568,11 @@ Lower:
                 @@: slot Expression\walk_node_to_ref\slot(grouping item)
                 @lmx: sign Names\arena_slot\lookup(arena slot)
                 if: form = Expression\forms\infix && Printer\arena_name_word\equals(arena sign "\\") != 0
+                    # a TYPE written as a path, @probe\S, that names a signature is a pointer to the record Lmx
+                    if: LowerRef\job_node_to_int\reference_type(job item) != 0
+                        if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                            return: 2
+                        continue
                     # a path that names a constant of the program is the literal that constant was written with
                     @@: constant Lower\job_node_to_ref_constant\found(job item)
                     if: constant != 0
@@ -567,6 +585,13 @@ Lower:
                             return: Lower\job_slot_rule_to_int\refuse(job slot "constant_address")
                         if: Lower\arena_slot_to_int\value_text(arena constant out) != 0
                             return: 2
+                        continue
+                    # the address of a method, @Group\method, is its record in the context (section 7.1)
+                    @lmx: addressed LowerRef\job_size_t_to_ref_lmx\address(job item)
+                    if: addressed != 0
+                        int: referred LowerRef\job_size_t_lmx_to_int\write(job item addressed)
+                        if: referred != 0
+                            return: referred
                         continue
                     size_t: stepped Expression\walk_node_to_size_t\left(grouping item)
                     int: wrap_step Lower\job_number_to_int\strength(job stepped) < 150
@@ -777,6 +802,11 @@ Lower:
             if: field != Printer\field\atom
                 return: Lower\job_slot_rule_to_int\refuse(job slot "operand_form")
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
+            # the TYPE a cast names that is a pointer to a named signature is a pointer to the record Lmx
+            if: LowerRef\job_result_to_int\reference(job result Names\arena_slot\lookup(arena slot)) != 0
+                if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                    return: 2
+                return: 0
             # a word that Binding bound to no variable is the name of a TYPE, of a Structure or of a door, or the word after a step, which names
             # a field: it is written as it stands
             # a word the graph writes with an @ is the address of the path it starts: the @ stands before the frame of the place, @f\arena\first
@@ -880,11 +910,18 @@ Lower:
                 size_t: changed Expression\walk_node_to_size_t\right(grouping item)
                 if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "changeParent") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping Expression\walk_node_to_size_t\left(grouping item))) "sys") != 0
                     return: Lower\job_root_indent_to_int\parent(job item indent)
+                # sys\bindNatives(arena) is the call of the installer of the unit (section 7.1)
+                if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "bindNatives") != 0
+                    return: LowerRef\job_root_indent_to_int\natives(job item indent)
             if: form = Expression\forms\infix
                 size_t: compound Lower\arena_lmx_to_int\compound_priority(arena Names\arena_slot\lookup(arena slot))
                 if: compound != 0U
                     return: Lower\job_root_indent_to_int\compound(job item indent)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ":=") = 0
+                    # a local whose TYPE is written as a path, @Name\Name: x value, is declared by the Frame that ends the path
+                    size_t: declared LowerRef\job_node_to_size_t\declaration(job item)
+                    if: declared != 0U
+                        return: Lower\job_root_indent_to_int\declaration(job declared indent)
                     # the refusal stands at the first word of the statement, where the reader finds it
                     size_t: first item
                     while: Expression\walk_node_to_size_t\left(grouping first) != 0U
@@ -1173,7 +1210,16 @@ Lower:
                 int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 1U) indent 0)
                 if: prepared != 0
                     return: prepared
-            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                return: 2
+            # the head of the TYPE of a reference is @lmx, a pointer to the record Lmx, whatever the method it points to (section 7.1)
+            if: LowerRef\job_slot_to_ref_lmx\description(job slot) != 0
+                if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                    return: 2
+            else:
+                if: LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
+                    return: 2
+            if: LowerOut\text_word_to_int\add(out ": ") != 0
                 return: 2
             # the NAME is written as it stands: it is bound to no word
             @@: name_slot Expression\walk_node_to_ref\slot(grouping Expression\walk_index_number_to_size_t\root(grouping list 0U))

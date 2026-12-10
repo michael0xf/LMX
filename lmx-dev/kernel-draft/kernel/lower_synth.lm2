@@ -75,7 +75,7 @@ LowerSynth:
                     return: 2
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " = 0\n") != 0
                     return: 2
-                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(@lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(") != 0 || LowerRef\unit_number_text_word_to_int\context(unit number out "e") != 0 || LowerOut\text_word_to_int\add(out "@lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
                     return: 2
                 if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := @lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
                     return: 2
@@ -88,7 +88,7 @@ LowerSynth:
             while: which < count
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0
                     return: 2
-                int: spelled Lower\arena_slot_to_int\type_text(arena (cast: (@@) unit\owners[at]\places[which]) out)
+                int: spelled LowerRef\job_slot_to_int\spelled(job (cast: (@@) unit\owners[at]\places[which]) out)
                 if: spelled = 1
                     return: 2
                 if: spelled != 0

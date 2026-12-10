@@ -177,6 +177,14 @@ LowerRunCheck:
                     Platform\text\line("the lowered text is not bound:")
                     if: refusal\rule != 0
                         Platform\text\line(refusal\rule)
+                    @lmx: word Names\arena_slot\lookup(arena refusal\slot)
+                    if: refusal\slot != 0 && word != 0
+                        @char: spelled (cast: (@char) Memory\count_size\allocate(length(word) + 1U 1U))
+                        if: spelled != 0
+                            Memory\destination_source_count\copy(spelled word\storage length(word))
+                            Platform\text\line("at the word:")
+                            Platform\text\line(spelled)
+                            Memory\address\free(spelled)
                     return: 0
                 at := at + 1U
             @char: rule 0

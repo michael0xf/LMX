@@ -35,28 +35,17 @@ Lowered:
                 return: 0
             return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
         ---
-    # the stand-ins of the methods a program refers to by @M, until the graph of the program stands in the binary (P5-LOWERING section 7.1): count records, each a
-    # Structure of no fields, made once for the program in the canonical arena of arena, which outlives every arena that shares it, and the pointers to them
-    # in one array that the context holds as its methods. 0 where memory is short or the arena has no canonical one
-    arena_count_to_ref_ref:
+    # the stand-in of a method a program refers to by @M, until the graph of the program stands in the binary (P5-LOWERING section 7.1): a Structure of no fields, made in the
+    # canonical arena of arena, which every arena that shares it sees, which the collection never sweeps and which is released last; 0 where memory is short or the arena
+    # has no canonical one
+    arena_to_ref_lmx:
         @KernelArena: arena
-        size_t: count
-        return: @@
-        methods:
+        return: @lmx
+        record:
             @KernelArena: root Types\arena_to_ref_KernelArena\canonical(arena)
             if: root = 0
                 return: 0
-            @lmx: holder Graph\arena_parent_count\create(root 0 count)
-            if: holder = 0
-                return: 0
-            @@: cells (cast: (@@) holder\storage)
-            size_t: at 0U
-            while: at < count
-                cells[at] := (cast: (@) Graph\arena_parent_count\create(root 0 0U))
-                if: cells[at] = 0
-                    return: 0
-                at := at + 1U
-            return: cells
+            return: Graph\arena_parent_count\create(root 0 0U)
         ---
     # the native row of a method: the code that a reference to the method stands for (the address of its bridge) in the table of the arena, as the row of a graph
     # holds the body that runs it (Calls arena_graph_body install); 0 where the row is put

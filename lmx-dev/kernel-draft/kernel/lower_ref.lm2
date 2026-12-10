@@ -1,0 +1,544 @@
+include: "<stddef.h>"
+
+# The references of a program in the text a lowering writes (P5, design/stage-3-translator/P5-LOWERING.md section 7.1). A reference is a pointer to a named
+# signature, a TYPE written with @ before the name of a description, Name :: @Group\data: the place that holds it is a pointer to the record Lmx in the
+# lowered text, @lmx, whatever method it points to. Here: which places and TYPE words are references, the value @M of a method (the record the context holds for
+# it), and the groups the lowering writes at no node of the source for each method that @M names: its bridge, and the function that puts its row into the table
+# of an arena.
+LowerRef:
+    # the DATA group that the signature named by the TYPE of the variable declared at slot describes, where that TYPE is a pointer to a named signature (the
+    # variable holds a reference): the template its alias names; 0 where the TYPE is none such. What the TYPE is, a word of the Frame or a path of words before
+    # it, is told by Binding (shape), the one binding
+    job_slot_to_ref_lmx:
+        @LowerJob: job
+        @@: slot
+        return: @lmx
+        description:
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
+            if: Printer\arena_place\field(arena slot) != Printer\field\frame
+                return: 0
+            @lmx: frame (cast: (@lmx) \slot)
+            if: frame\parent = 0
+                return: 0
+            # the walk is left as it was found
+            @lmx: held_container binding\container
+            binding\container := frame\parent
+            @lmx: described 0
+            if: Binding\walk_slot_to_int\shape(binding slot) = 0 && binding\shape = Binding\shapes\signature && binding\pointers = 1U && binding\alias != 0
+                described := Binding\walk_slot_to_lmx\template(binding binding\alias)
+            binding\container := held_container
+            return: described
+        # the method that the default of the place at slot is the address of, as P3 tells it (a table of Manager, Post, Deliver or Thread holds such places); 0 where the
+        # place has none
+        referred:
+            return: Binding\walk_slot_to_lmx\referred(job\grouping\binding slot)
+    ---
+    # the context a function that gives a frame its defaults takes, where a place of the frame has the address of a method: `word, ` is written where the frame numbered
+    # number is such; 0 written (or nothing to write), 1 where memory is short
+    unit_number_text_word_to_int:
+        @LowerUnit: unit
+        size_t: number
+        @LowerText: out
+        @char: word
+        return: int
+        context:
+            size_t: at 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\number = number
+                    if: unit\owners[at]\context_init = 0
+                        return: 0
+                    if: LowerOut\text_word_to_int\add(out word) != 0 || LowerOut\text_word_to_int\add(out ", ") != 0
+                        return: 1
+                    return: 0
+                at := at + 1U
+            return: 0
+    ---
+    # the TYPE of a place as the lowered text writes it: a reference is a pointer to the record Lmx, @lmx; any other place has the TYPE its frame record writes. 0
+    # written, 1 where memory is short, 2 where the place has no spelling
+    job_slot_to_int:
+        @LowerJob: job
+        @@: slot
+        @LowerText: out
+        return: int
+        spelled:
+            if: LowerRef\job_slot_to_ref_lmx\description(job slot) != 0
+                if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                    return: 1
+                return: 0
+            return: Lower\arena_slot_to_int\type_text(job\grouping\binding\arena slot out)
+    ---
+    # whether the word at a node is a TYPE that names a signature, as the TYPE of a cast does (cast: (@Name) x): its result is a TYPE whose target is an alias
+    # of the program, a name before ::, with the one @ before it
+    job_result_to_int:
+        @LowerJob: job
+        @BindingResult: result
+        @lmx: word
+        return: int
+        reference:
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
+            if: result = 0 || result\kind != Binding\denotes\type || result\target = 0 || result\container = 0 || word = 0
+                return: 0
+            if: Builder\word\ats(word) != 1U
+                return: 0
+            return: (cast: (int) (Binding\walk_container_at_coded_to_int\declares(binding result\container Binding\arena_list_slot_to_size_t\index(arena result\container result\target) 0) = 3))
+    ---
+    # whether the node at item is a TYPE that names a signature, as a cast writes its TYPE: a word, or a path of words, whose first has the one @ and whose
+    # last is an alias of the program, a name before ::
+    job_node_to_int:
+        @LowerJob: job
+        size_t: item
+        return: int
+        reference_type:
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            size_t: last item
+            size_t: first item
+            if: Expression\walk_node_to_int\form(grouping item) = Expression\forms\infix
+                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping item)) "\\") = 0
+                    return: 0
+                last := Expression\walk_node_to_size_t\right(grouping item)
+                while: Expression\walk_node_to_int\form(grouping first) = Expression\forms\infix
+                    first := Expression\walk_node_to_size_t\left(grouping first)
+            if: Expression\walk_node_to_int\form(grouping last) != Expression\forms\operand || Expression\walk_node_to_int\form(grouping first) != Expression\forms\operand
+                return: 0
+            return: LowerRef\job_result_to_int\reference(job Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping last)) Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping first)))
+    ---
+    # the Frame that declares a local whose TYPE is written as a path, @Name\Name: x value: the node at item is the step, whose right side is the Frame of the
+    # declaration, a reference; 0 where the node is none such
+    job_node_to_size_t:
+        @LowerJob: job
+        size_t: item
+        return: size_t
+        declaration:
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            if: Expression\walk_node_to_int\form(grouping item) != Expression\forms\infix || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping item)) "\\") = 0
+                return: 0U
+            size_t: frame Expression\walk_node_to_size_t\right(grouping item)
+            if: Expression\walk_node_to_int\form(grouping frame) != Expression\forms\operand || Printer\arena_place\field(arena Expression\walk_node_to_ref\slot(grouping frame)) != Printer\field\frame
+                return: 0U
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping frame))
+            if: result = 0 || result\noun != Binding\nouns\declaration || LowerRef\job_slot_to_ref_lmx\description(job Expression\walk_node_to_ref\slot(grouping frame)) = 0
+                return: 0U
+            return: frame
+    ---
+    # the Structure that the path at item addresses, @Name\Name\method: the first word starts with the one @, and the last word is bound to a Structure of the program
+    # (the method); 0 where the node is no such path
+    job_size_t_to_ref_lmx:
+        @LowerJob: job
+        size_t: item
+        return: @lmx
+        address:
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            if: Expression\walk_node_to_int\form(grouping item) != Expression\forms\infix || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping item)) "\\") = 0
+                return: 0
+            size_t: first item
+            while: Expression\walk_node_to_int\form(grouping first) = Expression\forms\infix
+                first := Expression\walk_node_to_size_t\left(grouping first)
+            @lmx: first_word Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping first))
+            if: first_word = 0 || Builder\word\ats(first_word) != 1U
+                return: 0
+            size_t: last Expression\walk_node_to_size_t\right(grouping item)
+            if: Expression\walk_node_to_int\form(grouping last) != Expression\forms\operand
+                return: 0
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping last))
+            if: result = 0 || result\noun != Binding\nouns\name || result\kind != Binding\denotes\structure || result\target = 0
+                return: 0
+            return: (cast: (@lmx) \result\target)
+    ---
+    # the DATA that a call is bound to: of the method it calls, the group above the method, and of a variable that holds a reference, the DATA of the description
+    # the variable names; 0 where it is bound to none
+    job_result_to_ref_lmx:
+        @LowerJob: job
+        @BindingResult: result
+        return: @lmx
+        data:
+            if: result = 0
+                return: 0
+            if: result\kind = Binding\denotes\variable
+                return: Binding\walk_result_to_lmx\data(job\grouping\binding result)
+            return: result\container
+    ---
+    # the place of a method among the references of the unit, from 0; the method is added where it is new, and its group is made, the group of the bridge and that of
+    # the function that puts its row into a table; -1 where memory is short
+    job_lmx_to_int:
+        @LowerJob: job
+        @lmx: method
+        return: int
+        index:
+            @LowerUnit: unit job\unit
+            size_t: at 0U
+            while: at < unit\reference_count
+                if: (cast: (@lmx) unit\references[at]) = method
+                    return: (cast: (int) at)
+                at := at + 1U
+            if: unit\reference_count >= unit\reference_room
+                size_t: room 2U * unit\reference_room + 8U
+                @@: grown (cast: (@@) Memory\count_size\allocate(room sizeof(@)))
+                if: grown = 0
+                    return: -1
+                if: unit\reference_count != 0U
+                    Memory\destination_source_count\copy(grown unit\references unit\reference_count * sizeof(@))
+                Memory\address\free(unit\references)
+                unit\references := grown
+                unit\reference_room := room
+            unit\references[unit\reference_count] := (cast: (@) method)
+            unit\reference_count := unit\reference_count + 1U
+            return: (cast: (int) (unit\reference_count - 1U))
+    ---
+    # the value @M of a method: its record in the context, e\methods[k], k its place among the references of the unit; the method joins the work of the unit and, where
+    # it is new, so do the groups of its bridge and of its row. 0 written, 1 where it is refused, 2 where memory is short
+    job_size_t_lmx_to_int:
+        @LowerJob: job
+        size_t: item
+        @lmx: method
+        return: int
+        write:
+            @LowerText: out job\body
+            int: found LowerRef\job_lmx_to_int\index(job method)
+            if: found < 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "e\\methods[") != 0 || LowerOut\text_number_to_int\write(out (cast: (size_t) found)) != 0 || LowerOut\text_char_to_int\put(out ']') != 0
+                return: 2
+            return: 0
+    ---
+    # a job over the unit and the grouping of the job given, with texts of its own: what a form written at no node of the source writes its lines into
+    job_to_ref_job:
+        @LowerJob: job
+        return: @LowerJob
+        clone:
+            @LowerJob: made (cast: (@LowerJob) Memory\count_size\allocate(1U sizeof(LowerJob)))
+            if: made = 0
+                return: 0
+            made\unit := job\unit
+            made\grouping := job\grouping
+            made\body := LowerOut\to_ref_text\new()
+            made\prefix := LowerOut\to_ref_text\new()
+            if: made\body = 0 || made\prefix = 0
+                LowerRef\job_to_int\release(made)
+                return: 0
+            return: made
+    ---
+    job_to_int:
+        @LowerJob: job
+        return: int
+        release:
+            if: job = 0
+                return: 0
+            LowerOut\text_to_int\release(job\body)
+            LowerOut\text_to_int\release(job\prefix)
+            Memory\address\free(job\used)
+            Memory\address\free(job\lex)
+            Memory\address\free(job)
+            return: 0
+    ---
+    # the groups of the references met since the last call, written out of the lowering of the method that met them (the bridge and the row of each, and the work
+    # their calls bring): 0 written, 1 where it is refused, 2 where memory is short. A group of its own: the groups of the bootstrap keep one frame, and the method
+    # it calls releases a job of the group job_to_int, which would take the place of this one
+    job_to_int_pending:
+        @LowerJob: job
+        return: int
+        written:
+            @LowerUnit: unit job\unit
+            while: unit\reference_done < unit\reference_count
+                size_t: place unit\reference_done
+                unit\reference_done := place + 1U
+                int: made LowerRef\job_lmx_size_t_to_int\synthesize(job (cast: (@lmx) unit\references[place]) place)
+                if: made != 0
+                    return: made
+            return: 0
+    ---
+    # the groups of a method that @M names, written at the end of the text of the unit: the bridge, which a call through a reference calls with the context and the
+    # record of the places, reads the places from it as the frame of the group of the method has them and makes the call of section 3.2; and the function that makes
+    # the record of the method once and puts the row {record -> bridge} into the table of an arena. 0 written, 1 where it is refused, 2 where memory is short
+    job_lmx_size_t_to_int:
+        @LowerJob: job
+        @lmx: method
+        size_t: place
+        return: int
+        synthesize:
+            @LowerUnit: unit job\unit
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
+            @LowerText: synthetic unit\synthetic
+            # the method and the library that makes its record and its row are part of the work of the unit
+            if: Binding\work_method\add(binding\work method) < 0
+                return: 2
+            @lmx: record_callee LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\arena_to_ref_lmx\\record")
+            @lmx: row_callee LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\arena_key_pointer_to_int\\row")
+            if: record_callee = 0 || row_callee = 0
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "reference_library")
+            if: Binding\work_method\add(binding\work record_callee) < 0 || Binding\work_method\add(binding\work row_callee) < 0
+                return: 2
+            # the bridge
+            @LowerJob: made LowerRef\job_to_ref_job\clone(job)
+            if: made = 0
+                return: 2
+            int: found Lower\job_data_to_int\owner(made method\parent)
+            if: found < 0
+                LowerRef\job_to_int\release(made)
+                if: found = -1
+                    return: 2
+                return: 1
+            size_t: at (cast: (size_t) found)
+            size_t: number unit\owners[at]\number
+            size_t: count unit\owners[at]\count
+            @@char: actuals (cast: (@@char) Memory\count_size\allocate(count + 1U sizeof(@)))
+            @LowerText: scratch LowerOut\to_ref_text\new()
+            if: actuals = 0 || scratch = 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(actuals)
+                LowerOut\text_to_int\release(scratch)
+                return: 2
+            size_t: which 0U
+            while: which < count
+                size_t: start scratch\used
+                if: LowerOut\text_word_to_int\add(scratch "lm_a\\") != 0 || LowerOut\text_lmx_to_int\add(scratch Lower\arena_slot_to_lmx\place_name(arena (cast: (@@) unit\owners[at]\places[which]))) != 0 || LowerOut\text_char_to_int\put(scratch 0) != 0
+                    LowerRef\job_to_int\release(made)
+                    Memory\address\free(actuals)
+                    LowerOut\text_to_int\release(scratch)
+                    return: 2
+                actuals[which] := (cast: (@char) start)
+                which := which + 1U
+            # the pointers are taken once the buffer has stopped growing
+            which := 0U
+            size_t: offset 0U
+            while: which < count
+                @char: base scratch\bytes
+                offset := (cast: (size_t) actuals[which])
+                actuals[which] := base + offset
+                which := which + 1U
+            @LowerText: body made\body
+            if: number != 0U
+                if: LowerOut\text_word_to_int\add(body "        @Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body ": lm_a cast: (@Frame_") != 0 || LowerOut\text_number_to_int\write(body number) != 0 || LowerOut\text_word_to_int\add(body ") args\n") != 0
+                    LowerRef\job_to_int\release(made)
+                    Memory\address\free(actuals)
+                    LowerOut\text_to_int\release(scratch)
+                    return: 2
+            int: called LowerSynth\job_callee_site_indent_to_int\call(made method 1U 8U actuals count)
+            Memory\address\free(actuals)
+            LowerOut\text_to_int\release(scratch)
+            if: called != 0
+                LowerRef\job_to_int\release(made)
+                return: called
+            @lmx: result_type Lower\arena_data_to_lmx\returned(arena method\parent)
+            if: LowerOut\text_word_to_int\add(synthetic "LmBridge_") != 0 || LowerOut\text_number_to_int\write(synthetic place) != 0 || LowerOut\text_word_to_int\add(synthetic ":\n    @Ctx: e\n    @: args\n") != 0
+                LowerRef\job_to_int\release(made)
+                return: 2
+            if: result_type != 0
+                if: LowerOut\text_word_to_int\add(synthetic "    return: ") != 0 || LowerOut\text_lmx_to_int\add(synthetic result_type) != 0 || LowerOut\text_char_to_int\put(synthetic '\n') != 0
+                    LowerRef\job_to_int\release(made)
+                    return: 2
+            if: LowerOut\text_word_to_int\add(synthetic "    call:\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(synthetic made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(synthetic made\body\bytes made\body\used) != 0
+                LowerRef\job_to_int\release(made)
+                return: 2
+            if: result_type != 0
+                if: LowerOut\text_word_to_int\add(synthetic "        return: lm_r1\n") != 0
+                    LowerRef\job_to_int\release(made)
+                    return: 2
+            LowerRef\job_to_int\release(made)
+            # the function that puts its row: the record of the method once, then the row {record -> bridge} into the table of the arena it is given
+            made := LowerRef\job_to_ref_job\clone(job)
+            if: made = 0
+                return: 2
+            @@char: row_actuals (cast: (@@char) Memory\count_size\allocate(3U sizeof(@)))
+            @LowerText: key LowerOut\to_ref_text\new()
+            @LowerText: bridge LowerOut\to_ref_text\new()
+            if: row_actuals = 0 || key = 0 || bridge = 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(row_actuals)
+                LowerOut\text_to_int\release(key)
+                LowerOut\text_to_int\release(bridge)
+                return: 2
+            if: LowerOut\text_word_to_int\add(key "e\\methods[") != 0 || LowerOut\text_number_to_int\write(key place) != 0 || LowerOut\text_char_to_int\put(key ']') != 0 || LowerOut\text_word_to_int\add(bridge "(cast: (@) @LmBridge_") != 0 || LowerOut\text_number_to_int\write(bridge place) != 0 || LowerOut\text_word_to_int\add(bridge "\\call)") != 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(row_actuals)
+                LowerOut\text_to_int\release(key)
+                LowerOut\text_to_int\release(bridge)
+                return: 2
+            body := made\body
+            # the record is made where the context holds none
+            row_actuals[0] := "arena"
+            if: LowerOut\text_word_to_int\add(body "        if: ") != 0 || LowerOut\text_bytes_count_to_int\add(body key\bytes key\used) != 0 || LowerOut\text_word_to_int\add(body " = 0\n") != 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(row_actuals)
+                LowerOut\text_to_int\release(key)
+                LowerOut\text_to_int\release(bridge)
+                return: 2
+            called := LowerSynth\job_callee_site_indent_to_int\call(made record_callee 1U 12U row_actuals 1U)
+            if: called != 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(row_actuals)
+                LowerOut\text_to_int\release(key)
+                LowerOut\text_to_int\release(bridge)
+                return: called
+            if: LowerOut\text_word_to_int\add(body "            ") != 0 || LowerOut\text_bytes_count_to_int\add(body key\bytes key\used) != 0 || LowerOut\text_word_to_int\add(body " := lm_r1,\n") != 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(row_actuals)
+                LowerOut\text_to_int\release(key)
+                LowerOut\text_to_int\release(bridge)
+                return: 2
+            row_actuals[0] := "arena"
+            row_actuals[1] := key\bytes
+            row_actuals[2] := bridge\bytes
+            called := LowerSynth\job_callee_site_indent_to_int\call(made row_callee 2U 8U row_actuals 3U)
+            Memory\address\free(row_actuals)
+            LowerOut\text_to_int\release(key)
+            LowerOut\text_to_int\release(bridge)
+            if: called != 0
+                LowerRef\job_to_int\release(made)
+                return: called
+            if: LowerOut\text_word_to_int\add(synthetic "LmRow_") != 0 || LowerOut\text_number_to_int\write(synthetic place) != 0 || LowerOut\text_word_to_int\add(synthetic ":\n    @Ctx: e\n    @: arena\n    return: int\n    put:\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(synthetic made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(synthetic made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(synthetic "        return: lm_r2\n") != 0
+                LowerRef\job_to_int\release(made)
+                return: 2
+            LowerRef\job_to_int\release(made)
+            return: 0
+    ---
+    # the text of a variable that holds a reference, as the lowered text writes it where it is read: f\name for a place of the DATA, the frame of the group it stands in
+    # for a place of a group above the method, the name for a local; written into out. 0 written, 1 where it is refused, 2 where memory is short
+    job_slot_result_to_int:
+        @LowerJob: job
+        @@: slot
+        @BindingResult: result
+        @LowerText: out
+        return: int
+        head:
+            @LowerText: held job\body
+            @lmx: spelled Names\arena_slot\lookup(job\grouping\binding\arena slot)
+            int: failed 0
+            job\body := out
+            if: result\place = Binding\stands\input
+                if: LowerOut\text_word_to_int\add(out "f\\") != 0
+                    failed := 2
+            else:
+                if: result\place = Binding\stands\group || result\place = Binding\stands\module
+                    failed := Lower\job_to_int_lexical\word(job result\container slot)
+                else:
+                    if: result\place != Binding\stands\local && result\place != Binding\stands\field
+                        failed := Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+            if: failed = 0 && LowerOut\text_lmx_to_int\add(out spelled) != 0
+                failed := 2
+            job\body := held
+            return: failed
+    ---
+    # a call through a reference, after its actuals were written into the variables of their own (section 7.1): the places of the description take their values in
+    # the frame record the function declares for it, which no cell holds (a description has no state to share); the row of the reference in the table of the arena of
+    # the current Thread gives the bridge, Lowered\reference_to_ref\bridge; the bridge is called with the context and the record, and gives the result the description names.
+    # The lines are at indent; the call stands in its line as lm_r<k> unless the statement gives its result away. 0 written, 1 where it is refused, 2 where memory is short
+    job_call_owner_site_indent_discard_to_int:
+        @LowerJob: job
+        size_t: call
+        size_t: owner_at
+        size_t: k
+        size_t: indent
+        int: discard
+        return: int
+        reference_call:
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            @LowerText: out job\body
+            @LowerUnit: unit job\unit
+            size_t: held LowerCall\grouping_node_to_size_t\frame(grouping call)
+            @@: slot Expression\walk_node_to_ref\slot(grouping held)
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
+            @lmx: data LowerRef\job_result_to_ref_lmx\data(job result)
+            size_t: number unit\owners[owner_at]\number
+            size_t: actuals Expression\walk_node_to_size_t\actuals(grouping held)
+            # the record of the frame is a local of the function, and the places are given through a pointer to it, as through the frame of every call
+            if: number != 0U
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "@Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " @lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                    return: 2
+            # the places take their values in the order of their declaration
+            size_t: bound 0U
+            size_t: which 0U
+            while: bound < unit\owners[owner_at]\count
+                which := 0U
+                while: which < actuals
+                    if: LowerCall\job_node_which_to_int\place(job owner_at held which) = (cast: (int) bound)
+                        if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena (cast: (@@) unit\owners[owner_at]\places[bound]))) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                            return: 2
+                    which := which + 1U
+                bound := bound + 1U
+            # the bridge the table of the arena holds for the reference: a call of the library, its actual the variable that holds the reference
+            @lmx: lookup LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\reference_to_ref\\bridge")
+            if: lookup = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "reference_library")
+            if: Binding\work_method\add(binding\work lookup) < 0
+                return: 2
+            @LowerText: variable LowerOut\to_ref_text\new()
+            @@char: given (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
+            if: variable = 0 || given = 0
+                LowerOut\text_to_int\release(variable)
+                Memory\address\free(given)
+                return: 2
+            int: spelled LowerRef\job_slot_result_to_int\head(job slot result variable)
+            if: spelled != 0
+                LowerOut\text_to_int\release(variable)
+                Memory\address\free(given)
+                return: spelled
+            given[0] := variable\bytes
+            job\call_count := job\call_count + 1U
+            size_t: site job\call_count
+            int: looked LowerSynth\job_callee_site_indent_to_int\call(job lookup site indent given 1U)
+            LowerOut\text_to_int\release(variable)
+            Memory\address\free(given)
+            if: looked != 0
+                return: looked
+            # the bridge is called as the TYPE of a function that the unit declares for the description, with the context and the record of the frame
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "Bridge_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 'c' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " cast: (Bridge_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0 || LowerCall\lm_name_text_to_int\write(out 'r' site 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                return: 2
+            @lmx: result_type Lower\arena_data_to_lmx\returned(arena data)
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                return: 2
+            if: result_type != 0 && discard = 0
+                if: LowerOut\text_lmx_to_int\add(out result_type) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
+                    return: 2
+                job\subs[call] := 2U * k
+            if: LowerCall\lm_name_text_to_int\write(out 'c' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "(e, ") != 0
+                return: 2
+            if: number != 0U
+                if: LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0
+                    return: 2
+            else:
+                if: LowerOut\text_char_to_int\put(out '0') != 0
+                    return: 2
+            if: LowerOut\text_word_to_int\add(out ")\n") != 0
+                return: 2
+            return: 0
+    ---
+    # sys\bindNatives(arena), the loader of the references of the program (section 7.1), is the call of the group LmInstall that the unit ends with, with the context and the
+    # arena it is given; what the arena calls is written out first. 0 written, 1 where it is refused, 2 where memory is short
+    job_root_indent_to_int:
+        @LowerJob: job
+        size_t: root
+        size_t: indent
+        return: int
+        natives:
+            @ExpressionWalk: grouping job\grouping
+            @KernelArena: arena grouping\binding\arena
+            @LowerText: out job\body
+            @LowerUnit: unit job\unit
+            size_t: frame Expression\walk_node_to_size_t\right(grouping root)
+            size_t: opened Expression\walk_node_to_size_t\opened(grouping frame)
+            if: opened = 0U || Expression\walk_index_to_size_t\roots(grouping opened - 1U) != 1U
+                return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping frame) "bind_natives_form")
+            size_t: given Expression\walk_index_number_to_size_t\root(grouping opened - 1U 0U)
+            int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job root indent 0)
+            if: prepared != 0
+                return: prepared
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "LmInstall\\run(e, ") != 0
+                return: 2
+            int: written Lower\job_node_to_int\expression(job given)
+            if: written != 0
+                return: written
+            if: LowerOut\text_word_to_int\add(out ")\n") != 0
+                return: 2
+            unit\natives := 1
+            return: 0

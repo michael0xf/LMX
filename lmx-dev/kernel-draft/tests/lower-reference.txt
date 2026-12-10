@@ -1705,3 +1705,512 @@ probe:
         if: lm_m1 != 0
             e\cells[0] := 0,
         return: lm_r1
+== ref_place_word 140 83 156
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    @S: held
+    return: int
+    run:
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: held 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: 0
+== ref_place_path 146 83 156
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    @probe\S: held
+    return: int
+    run:
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: held 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: 0
+== ref_cast 259 83 276
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    @S: held
+    return: int
+    run:
+        @lmx: raw (cast: (@lmx) held)
+        @S: back (cast: (@S) raw)
+        @probe\S: other (cast: (@probe\S) raw)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: held 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        @lmx: raw (cast((@lmx), f\held))
+        @lmx: back (cast((@lmx), raw))
+        @lmx: other (cast((@lmx), raw))
+        return: 0
+== ref_unit 639 327 3496
+Lowered:
+    arena_to_ref_lmx:
+        @lmx: arena
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @lmx: arena
+        @lmx: key
+        @: pointer
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: 0
+probe:
+    Shape:
+        int: a
+        int: b
+        return: int
+    S :: @Shape
+    Pair:
+        int: a
+        int: b
+        return: int
+        sum:
+            return: a + b
+    return: int
+    run:
+        @S: chosen @probe\Pair\sum
+        int: r chosen(1 2)
+        return: r
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+    @@: methods 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+struct: Frame_2
+    @: reference 0
+struct: Frame_3
+    int: a 0
+    int: b 0
+struct: Frame_4
+    @lmx: arena 0
+struct: Frame_5
+    @lmx: arena 0
+    @lmx: key 0
+    @: pointer 0
+fnptr: Bridge_1 (@Ctx: e; @: args) int
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+init_Frame_3:
+    @Frame_3: f
+    init:
+        c.memset(f 0 sizeof(Frame_3))
+init_Frame_4:
+    @Frame_4: f
+    init:
+        c.memset(f 0 sizeof(Frame_4))
+init_Frame_5:
+    @Frame_5: f
+    init:
+        c.memset(f 0 sizeof(Frame_5))
+Lowered:
+    arena_to_ref_lmx:
+        @Ctx: e
+        @Frame_4: f
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @Ctx: e
+        @Frame_5: f
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @Ctx: e
+        @Frame_2: f
+        return: @
+        bridge:
+            return: 0
+probe:
+    @Ctx: e
+    return: int
+    Pair:
+        @Ctx: e
+        @Frame_3: f
+        return: int
+        sum:
+            return: f\a + f\b
+    run:
+        Frame_1: lm_local_1
+        Frame_2: lm_local_2
+        @lmx: chosen e\methods[0]
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        @Frame_1: lm_f1 @lm_local_1
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        @Frame_2: lm_f2 e\cells[1]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f2 := @lm_local_2,
+            e\cells[1] := lm_f2,
+            lm_m2 := 1,
+        @: lm_t2_0 chosen
+        lm_f2\reference := lm_t2_0,
+        @: lm_r2 Lowered\reference_to_ref\bridge(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[1] := 0,
+        Bridge_1: lm_c1 cast: (Bridge_1) lm_r2
+        int: lm_r1 lm_c1(e, lm_f1)
+        int: r lm_r1
+        return: r
+LmBridge_0:
+    @Ctx: e
+    @: args
+    return: int
+    call:
+        Frame_3: lm_local_3
+        @Frame_3: lm_a cast: (@Frame_3) args
+        @Frame_3: lm_f1 e\cells[2]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_3\init(@lm_local_3)
+            lm_f1 := @lm_local_3,
+            e\cells[2] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 lm_a\a
+        int: lm_t1_1 lm_a\b
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 probe\Pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[2] := 0,
+        return: lm_r1
+LmRow_0:
+    @Ctx: e
+    @: arena
+    return: int
+    put:
+        Frame_4: lm_local_4
+        Frame_5: lm_local_5
+        if: e\methods[0] = 0
+            @Frame_4: lm_f1 e\cells[3]
+            int: lm_m1 0
+            if: lm_f1 = 0
+                init_Frame_4\init(@lm_local_4)
+                lm_f1 := @lm_local_4,
+                e\cells[3] := lm_f1,
+                lm_m1 := 1,
+            @lmx: lm_t1_0 arena
+            lm_f1\arena := lm_t1_0,
+            @lmx: lm_r1 Lowered\arena_to_ref_lmx\record(e, lm_f1)
+            if: lm_m1 != 0
+                e\cells[3] := 0,
+            e\methods[0] := lm_r1,
+        @Frame_5: lm_f2 e\cells[4]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_5\init(@lm_local_5)
+            lm_f2 := @lm_local_5,
+            e\cells[4] := lm_f2,
+            lm_m2 := 1,
+        @lmx: lm_t2_0 arena
+        @lmx: lm_t2_1 e\methods[0]
+        @: lm_t2_2 (cast: (@) @LmBridge_0\call)
+        lm_f2\arena := lm_t2_0,
+        lm_f2\key := lm_t2_1,
+        lm_f2\pointer := lm_t2_2,
+        int: lm_r2 Lowered\arena_key_pointer_to_int\row(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[4] := 0,
+        return: lm_r2
+LmInstall:
+    @Ctx: e
+    @: arena
+    return: int
+    run:
+        LmRow_0\put(e, arena)
+        return: 0
+== ref_default 562 359 3551
+Lowered:
+    arena_to_ref_lmx:
+        @lmx: arena
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @lmx: arena
+        @lmx: key
+        @: pointer
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: 0
+Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+Table:
+    @S: add @Pair\sum
+    return: int
+    run:
+        return: add(1 2)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+    @@: methods 0
+struct: Frame_1
+    @lmx: add 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+struct: Frame_3
+    @: reference 0
+struct: Frame_4
+    int: a 0
+    int: b 0
+struct: Frame_5
+    @lmx: arena 0
+struct: Frame_6
+    @lmx: arena 0
+    @lmx: key 0
+    @: pointer 0
+fnptr: Bridge_2 (@Ctx: e; @: args) int
+init_Frame_1:
+    @Ctx: e
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\add := e\methods[0],
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+init_Frame_3:
+    @Frame_3: f
+    init:
+        c.memset(f 0 sizeof(Frame_3))
+init_Frame_4:
+    @Frame_4: f
+    init:
+        c.memset(f 0 sizeof(Frame_4))
+init_Frame_5:
+    @Frame_5: f
+    init:
+        c.memset(f 0 sizeof(Frame_5))
+init_Frame_6:
+    @Frame_6: f
+    init:
+        c.memset(f 0 sizeof(Frame_6))
+Lowered:
+    arena_to_ref_lmx:
+        @Ctx: e
+        @Frame_5: f
+        return: @lmx
+        record:
+            return: 0
+    arena_key_pointer_to_int:
+        @Ctx: e
+        @Frame_6: f
+        return: int
+        row:
+            return: 0
+    reference_to_ref:
+        @Ctx: e
+        @Frame_3: f
+        return: @
+        bridge:
+            return: 0
+Pair:
+    @Ctx: e
+    @Frame_4: f
+    return: int
+    sum:
+        return: f\a + f\b
+Table:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        Frame_3: lm_local_3
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        @Frame_2: lm_f1 @lm_local_2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        @Frame_3: lm_f2 e\cells[2]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_3\init(@lm_local_3)
+            lm_f2 := @lm_local_3,
+            e\cells[2] := lm_f2,
+            lm_m2 := 1,
+        @: lm_t2_0 f\add
+        lm_f2\reference := lm_t2_0,
+        @: lm_r2 Lowered\reference_to_ref\bridge(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[2] := 0,
+        Bridge_2: lm_c1 cast: (Bridge_2) lm_r2
+        int: lm_r1 lm_c1(e, lm_f1)
+        return: lm_r1
+LmBridge_0:
+    @Ctx: e
+    @: args
+    return: int
+    call:
+        Frame_4: lm_local_4
+        @Frame_4: lm_a cast: (@Frame_4) args
+        @Frame_4: lm_f1 e\cells[3]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_4\init(@lm_local_4)
+            lm_f1 := @lm_local_4,
+            e\cells[3] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 lm_a\a
+        int: lm_t1_1 lm_a\b
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 Pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[3] := 0,
+        return: lm_r1
+LmRow_0:
+    @Ctx: e
+    @: arena
+    return: int
+    put:
+        Frame_5: lm_local_5
+        Frame_6: lm_local_6
+        if: e\methods[0] = 0
+            @Frame_5: lm_f1 e\cells[4]
+            int: lm_m1 0
+            if: lm_f1 = 0
+                init_Frame_5\init(@lm_local_5)
+                lm_f1 := @lm_local_5,
+                e\cells[4] := lm_f1,
+                lm_m1 := 1,
+            @lmx: lm_t1_0 arena
+            lm_f1\arena := lm_t1_0,
+            @lmx: lm_r1 Lowered\arena_to_ref_lmx\record(e, lm_f1)
+            if: lm_m1 != 0
+                e\cells[4] := 0,
+            e\methods[0] := lm_r1,
+        @Frame_6: lm_f2 e\cells[5]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_6\init(@lm_local_6)
+            lm_f2 := @lm_local_6,
+            e\cells[5] := lm_f2,
+            lm_m2 := 1,
+        @lmx: lm_t2_0 arena
+        @lmx: lm_t2_1 e\methods[0]
+        @: lm_t2_2 (cast: (@) @LmBridge_0\call)
+        lm_f2\arena := lm_t2_0,
+        lm_f2\key := lm_t2_1,
+        lm_f2\pointer := lm_t2_2,
+        int: lm_r2 Lowered\arena_key_pointer_to_int\row(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[5] := 0,
+        return: lm_r2
+LmInstall:
+    @Ctx: e
+    @: arena
+    return: int
+    run:
+        LmRow_0\put(e, arena)
+        return: 0
+== ref_natives 97 84 269
+probe:
+    @lmx: arena
+    return: int
+    run:
+        sys\bindNatives(arena)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: arena 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        LmInstall\run(e, f\arena)
+        return: 0
+LmInstall:
+    @Ctx: e
+    @: arena
+    return: int
+    run:
+        return: 0

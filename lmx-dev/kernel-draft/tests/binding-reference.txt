@@ -550,7 +550,7 @@ probe:
     run:
         return: pages\nokeys[0]
 refused B2 1 2 0 2
-== path_unchecked 280 147 0
+== path_unchecked 286 176 0
 probe:
     plat:
         os:
@@ -563,11 +563,12 @@ probe:
     int: v 1
     return: int
     run:
-        sys\anything(v)
+        sys\changeParent(v v)
         plat\ms()
         return: (v)\anything
 declaration int: v 1 -> variable input 0 1
 name sys -> system
+name v -> variable input 0 1
 name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
@@ -1417,3 +1418,44 @@ declaration int: v 1 -> variable input 0 0
 name sys -> system
 name v -> variable input 0 0
 name v -> variable input 0 0
+== sys_unknown_step 70 17 0
+probe:
+    return: int
+    run:
+        sys\typo(1)
+        return: 0
+refused B2 0 1 2
+== sys_unknown_member 110 17 0
+sys:
+    @lmx: operand
+    return: @lmx
+probe:
+    return: int
+    run:
+        sys\typo(1)
+        return: 0
+refused B2 1 1 2
+== sys_unknown_second_step 72 17 0
+probe:
+    return: int
+    run:
+        sys\c\typo(1)
+        return: 0
+refused B2 0 1 4
+== signature_path_place 185 147 0
+probe:
+    Adder:
+        int: a
+        int: b
+        return: int
+    Add :: @probe\Adder
+    API:
+        @probe\Add: add
+    @API: api
+    return: int
+    run:
+        api\add(1 2)
+alias Add -> type 0 1
+declaration @API: -> variable input 0 7
+name api -> variable input 0 7
+call add: -> variable field 0 6 2 formals a b returns

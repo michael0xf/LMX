@@ -946,6 +946,8 @@ layout:
         size_t: fields_bytes
         size_t: init_start
         size_t: init_bytes
+        int: bridged
+        int: context_init
     # a method lowered into the unit: its Structure, and where its text (the line of its name, then its lines) stands in the bodies text
     LowerMethod:
         @lmx: code
@@ -967,6 +969,12 @@ layout:
         @LowerText: bodies
         @LowerText: declarations
         @LowerText: methods_text
+        @@: references
+        size_t: reference_count
+        size_t: reference_room
+        size_t: reference_done
+        @LowerText: synthetic
+        int: natives
     # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
     # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
     # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), the frames of

@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Steps P5a to P5c so far (54 cases, `kernel lower: PASS`; 16 end-to-end probes; census 1971 of 1991 methods; `base` lowered, printed, compiled and run: `kernel base: PASS`)
+## Steps P5a to P5c so far (60 cases, `kernel lower: PASS`; 18 end-to-end probes; census 1971 of 1991 methods; `base` lowered, printed, compiled and run: `kernel base: PASS`)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -58,10 +58,13 @@ Case `lower_run` (`tests/lower_run.lm2`, probes in `lower_run.py` -> `tests/lowe
 the entry the driver will write (an exported `lmx_probe` in L1: the cells of the context, the context, the frame of the group of the entry method, the call, the memory given
 back) and prints the unit as C after a `=== c` line. `run_probes.py LOWER_RUN_OUT WORKDIR` compiles each with gcc (`-std=c99 -Wall -Wextra`), runs it and compares what it
 returns with the value the norm gives (worked out by hand in `lower_run.py`). Run by hand: `bash $S/s9/affected_wt.sh OUT lower_run`, then `python run_probes.py OUT/lower_run.out WORK`.
-Result: 6/6 agree with the norm: `pair\sum(1 2)` = 3; `pair\sum(1 pair\sum(10 20))` = 31; `pair\sum(5 doubled\sum(1 2))` = 11; `a\fill()` = 17 (siblings share the frame, `read(7)` writes the
+Result (the first six of 18; the later ones are listed below): 6/6 agree with the norm: `pair\sum(1 2)` = 3; `pair\sum(1 pair\sum(10 20))` = 31; `pair\sum(5 doubled\sum(1 2))` = 11; `a\fill()` = 17 (siblings share the frame, `read(7)` writes the
 place); `n\check()` = 1201 (recursion with a copy; the place ends as 1); `n\shared(5)` = 1 (recursion on the shared place). The only gcc warning left is an unused
 parameter `e` of a method that calls nothing. Not yet probed (of places.lm2): `x\check()` = 399 (pointers to places, the path `PlacesCheck\x\x`, a group in a group that names a
-place of the group above), the typed reference `chosen`.
+place of the group above).
+The two probes of the references (`ref_` prefix: `run_probes.py` puts a table of two rows and the record Lmx before the unit, the stubs of the library `Lowered` are L2 in the probe):
+`ref_call_through_a_reference` = 82 (the loader `sys\bindNatives(arena)` puts the rows of two methods, a call through each reference finds the bridge of its method) and
+`ref_default_address` = 82 (a DATA place whose default is `@Pair\sum`: the function of defaults takes the context; the frame is made after the loader has run).
 
 ## Census (11 Dec 2026, `lower_draft`)
 
@@ -101,12 +104,22 @@ literals), H4b (`struct: lmx` must print as `Lmx`), H9 (a cast to the bare `@` o
 - Constants (section 4, a limitation of the stage until P6): a path to a place of a group whose fields are all records with values is the literal that place was written with; a write to it or its address are refused (`constant_written`,
   `constant_address`).
 - A text as the value of a local or of an actual is written `cast: (@char) "text"` (section 7.3, a known deviation from the author's ruling of 9 Dec).
-- The loader receiver `sys\bindNatives(arena)` is in the bootstrap as a no-op (two tests); the library `Lowered` has the methods for the records of the references, the rows of the arena table and the bridge lookup (written, not called yet).
+- The loader receiver `sys\bindNatives(arena)` is in the bootstrap as a no-op (two tests); the library `Lowered` has the methods for the records of the references (`arena_to_ref_lmx\record`), the rows of the arena table
+  (`arena_key_pointer_to_int\row`) and the bridge lookup (`reference_to_ref\bridge`), which the references below call.
+
+- References (section 7.1, items 1 to 9), 10 Dec: `@M` is `e\methods[k]` (`LowerRef\job_lmx_to_int\index`); the bridge `LmBridge_k`, the row function `LmRow_k` and the installer `LmInstall\run` are written at the end of the method
+  that met the reference (`LowerRef\job_to_int_pending\written`: a group of its own, because the groups of the bootstrap keep one frame and `synthesize` releases a job of `job_to_int`); a call through a reference fills the record of the
+  description's frame through a pointer, finds the bridge by `Lowered\reference_to_ref\bridge` and calls it as the type `Bridge_n`; `sys\bindNatives(arena)` is `LmInstall\run(e, arena)`; the place of a reference is spelled `@lmx`.
+- DATA defaults that are `@Group\method` (item 7): P3 names the method (`Binding\walk_slot_to_lmx\referred`), the default line is `f\x := e\methods[k],` and `init_Frame_n` of that owner takes `@Ctx: e` (the four places that call it pass `e`).
+- Binding: an unknown `sys\X` is refused B2 (`walk_list_slot_to_int\sys_step`: the words the language tells, at the first level and under `c`, `resize`, `reserve`); a TYPE written as a path is read by `shape`; the L1 text binder knows
+  `fnptr:` items as TYPE names and a variable of one can be called (case of `l1_unit`).
+- Cases: `lower` 60 (`ref_place_word`, `ref_place_path`, `ref_cast`, `ref_unit`, `ref_natives`, `ref_default`), `binding` (`sys_unknown_step`, `sys_unknown_member`, `sys_unknown_second_step`, `signature_path_place`), `l1_unit` (function pointer),
+  `lower_run` 18 probes.
 
 ## Next
 
-- Binding (decisions of Opus, 10 Dec): a `sys\X` that is neither a member of the module sys nor a word the language tells is refused B2; a TYPE written as a path (`@Calls\Host: x`) is resolved by `shape`, the one binding.
-- References (section 7.1) in order: the TYPE spelling of a reference place (`@lmx`), the cast to one, `@M` as `e\methods[k]` everywhere (the bridge is made from the frame of the method; `reference_signature` where a typed place receives it),
-  the groups `LmBridge_k`, `LmRow_k` and `LmInstall`, the call through a reference, `init_Frame_n(e, f)` for the owners whose defaults are `@M`; then an end-to-end probe with a stub library.
-- The manifest: the second step of a case in `check_kernel_draft.py` (`--lowered NAME`) is written and waits to be committed with `base` as its first case.
+- `reference_signature` (section 7.1, item 1): a place with a description that receives `@M` (a typed local, a default) is refused where the places and the result of M do not equal the description's; three by-hand cases.
+- The carrier (section 7.4): `lm_ctx_child`, `lm_ctx_reset`, `lm_ctx_free` and the trampolines `lm_callback_maker_make`, `lm_callback_packet_enter`, `lm_callback_packet_read` as `external:` groups, written when the lowering meets `sys\c\callback`;
+  the drivers add every member of the `external:` groups to the work. Until Haiku prints the carrier, `base` links only with a stub of `lmx_callback_release` in my scratch run.
+- The call of the loader at the end of both `start` methods of `Types` in the draft, then the 16 clean cases of the census, one at a time, through `lower_case` (`--lowered NAME` of `check_kernel_draft.py`, written, waits for the carrier).
 - Later, measured: the constant tables of the printers rebuilt at each call (the Arrays of `digits\write`), and the rows of the loader for each letter.

@@ -54,6 +54,44 @@ COUNT = """n:
         return: product * 10 + n
 """
 
+# the library of the references (Lowered), as stubs: the record of a method is a block of memory, the table of the arena is a table of rows in the C that run_probes.py
+# puts before the unit (lm_stub_put, lm_stub_get); what the lowering generates (the bridge of a method, the row functions, the loader, the call through a reference) is
+# the unit under test
+REF_STUBS = """Lowered:
+    arena_to_ref_lmx:
+        @: arena
+        return: @
+        record:
+            return: (cast: (@) c.calloc(1 8))
+    arena_key_pointer_to_int:
+        @: arena
+        @: key
+        @: pointer
+        return: int
+        row:
+            c.lm_stub_put(key pointer)
+            return: 0
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            return: (cast: (@) c.lm_stub_get(reference))
+"""
+REF_PAIR = """Shape:
+    int: a
+    int: b
+    return: int
+S :: @Shape
+Pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+    difference:
+        return: a - b
+"""
+
 LEX = """outer:
     int: x 5
     return: int
@@ -112,6 +150,17 @@ PROBES = {
     "lexical_place_without_a_frame": (5, LEX + "probe:\n    return: int\n    run:\n        return: outer\\inner\\get()\n"),
     # where the call of a method of the group made its frame, the method of the group below finds it: change sets x to 7, get gives 7
     "lexical_place_with_the_frame": (7, LEX + "probe:\n    return: int\n    run:\n        return: outer\\change()\n"),
+    # a method called through a reference (section 7.1): the loader puts the rows of the two methods whose address the program takes, the call through each reference
+    # finds the bridge of its method and calls it with the values of its places: sum(5 3) = 8, difference(5 3) = 2, 8 * 10 + 2
+    "ref_call_through_a_reference": (82, REF_STUBS + REF_PAIR + "probe:\n    return: int\n    run:\n        @lmx: arena 0\n        sys\\bindNatives(arena)\n"
+                                     "        @S: add @Pair\\sum\n        @S: take @Pair\\difference\n        int: x add(5 3)\n        int: y take(5 3)\n        return: x * 10 + y\n"),
+    # a DATA place whose default is the address of a method (the tables of Manager, Post, Deliver and Thread): the function that gives the frame its defaults takes the
+    # context and writes the record of the method; the frame of Table is made by the call after the loader has run
+    # the entry of the unit is a group whose frame has such a default: the entry function gives the context to the function of defaults (the loader has not run, so the
+    # place holds 0 and is not called)
+    "ref_default_in_the_entry": (7, REF_STUBS + REF_PAIR + "Table:\n    @: add @Pair\\sum\n    return: int\n    run:\n        return: 7\n"),
+    "ref_default_address": (82, REF_STUBS + "probe:\n    return: int\n    run:\n        @lmx: arena 0\n        sys\\bindNatives(arena)\n        return: Table\\run()\n" + REF_PAIR
+                            + "Table:\n    @S: add @Pair\\sum\n    @S: take @Pair\\difference\n    return: int\n    run:\n        int: x add(5 3)\n        int: y take(5 3)\n        return: x * 10 + y\n"),
 }
 
 

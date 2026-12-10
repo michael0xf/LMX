@@ -212,7 +212,10 @@ for label, root in (("bb/lmx", bitbucket), ("gitlab/lmx", gitlab), ("pages", pag
             if not path.is_file():
                 continue
             rel = path.relative_to(root)
-            if not (src_html / rel.relative_to("html")).is_file():
+            # Mirrors rebuild html/search-index after host localization; those
+            # content-addressed shards differ from LMX source by design.
+            if rel.parts[:2] != ("html", "search-index") and not (
+                    src_html / rel.relative_to("html")).is_file():
                 extras.append(rel.as_posix())
             if label == "pages":
                 continue
@@ -265,6 +268,9 @@ for repo in "$bitbucket" "$gitlab" "$public_repo"; do
         # Локализованные и перекрытые сайтом пути тоже входят в коммит.
         git add -u -- html index.html 404.html robots.txt LICENSE sitemap.xml _config.yml \
             tools/sync_lmx_mirrors.sh tools/build_site_index.py 2>/dev/null || true
+        # build_site_index regenerates content-addressed search shards; add -u
+        # alone drops renamed shards without picking up the new names.
+        git add -A -- html/search-index
     fi
     if git diff --cached --quiet -- "$scope"; then
         printf '%s: нет изменений для коммита.\n' "$repo"

@@ -1307,8 +1307,9 @@ def main():
             dest = target / name
             dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(ROOT / name, dest)
-        publish_implementation_files(target, implementation_sources, implementation_licenses)
-        published.update(implementation_sources | implementation_licenses)
+        # Bitbucket staged Pages is site-only (docs/ + html/ + reader modules).
+        # Native third_party bodies stay on the full GitHub/GitLab/bb project trees;
+        # sync verify rejects non-site top-level paths under public lmx/.
         # Match the staged Pages text surface only (docs/ + html/).
         # Project trees indexed for local search (seed/, src/, third_party/, …)
         # stay out of the public site; html/ is copied wholesale below.

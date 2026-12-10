@@ -66,6 +66,36 @@ LowerOut:
         add:
             return: LowerOut\text_bytes_count_to_int\add(text word Memory\text\measure(word))
     ---
+    text_word_bytes_count_to_int:
+        @LowerText: text
+        @char: prefix
+        @char: bytes
+        size_t: count
+        return: int
+        # the prefix and the count bytes as one line, unless the text holds that line already: 0 written or held, 1 where memory is short
+        once:
+            size_t: lead Memory\text\measure(prefix)
+            size_t: at 0U
+            while: at < text\used
+                size_t: end at
+                while: end < text\used && text\bytes[end] != '\n'
+                    end := end + 1U
+                if: end - at = lead + count && Memory\left_right_count\compare(text\bytes + at prefix lead) = 0 && Memory\left_right_count\compare(text\bytes + at + lead bytes count) = 0
+                    return: 0
+                at := end + 1U
+            if: LowerOut\text_word_to_int\add(text prefix) != 0 || LowerOut\text_bytes_count_to_int\add(text bytes count) != 0 || LowerOut\text_char_to_int\put(text '\n') != 0
+                return: 1
+            return: 0
+    ---
+    text_word_word_to_int:
+        @LowerText: text
+        @char: prefix
+        @char: word
+        return: int
+        # the prefix and a word that ends with a zero byte as one line, once: 0 written or held, 1 where memory is short
+        once:
+            return: LowerOut\text_word_bytes_count_to_int\once(text prefix word Memory\text\measure(word))
+    ---
     text_char_to_int:
         @LowerText: text
         char: value

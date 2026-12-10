@@ -59,6 +59,7 @@ CASES = {
     "lower": "LowerCheck\\run",
     "lower_draft": "LowerDraftCheck\\run",
     "lower_run": "LowerRunCheck\\run",
+    "lower_case": "LowerCaseCheck\\run",
     "typing": "TypingCheck\\run",
     "static": "StaticCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",

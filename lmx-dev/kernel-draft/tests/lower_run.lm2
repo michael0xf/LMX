@@ -77,7 +77,7 @@ LowerRunCheck:
             @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
             @LowerUnit: unit 0
             if: roots != 0
-                unit := LowerPlan\to_ref_unit\new(roots)
+                unit := LowerPlan\to_ref_unit\new(roots 0)
             if: refusal != 0 && work != 0 && unit != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
                 @@: held (cast: (@@) roots\storage)
                 held[0] := (cast: (@) document\root)
@@ -114,7 +114,7 @@ LowerRunCheck:
                 if: outcome = 0
                     outcome := LowerPlan\unit_arena_to_int\finish(unit arena)
                 if: outcome = 0
-                    outcome := LowerRunCheck\arena_unit_to_int\entered(arena unit entry)
+                    outcome := LowerPlan\unit_arena_lmx_char_to_int\entry(unit arena entry "lmx_probe")
                 if: outcome != 0
                     Platform\text\line("refused:")
                     if: refusal\rule != 0
@@ -131,33 +131,6 @@ LowerRunCheck:
             Arena\arena\release(arena)
             return: printed
     ---
-    # the entry of the unit in L1, as the driver will write it: an exported method that makes the context (its cells, one for each frame of the unit) and
-    # the frame of the group of the entry method, calls the method with them and gives the memory back; appended to the methods text
-    arena_unit_to_int:
-        @KernelArena: arena
-        @LowerUnit: unit
-        @lmx: entry
-        return: int
-        entered:
-            @LowerText: out unit\methods_text
-            int: found LowerPlan\unit_lmx_to_int\owner_at(unit entry\parent)
-            size_t: number 0U
-            if: found != 0
-                number := unit\owners[found - 1]\number
-            if: LowerOut\text_word_to_int\add(out "external:\n    return: int\n    lmx_probe:\n        @@: lm_cells c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\frame_count + 1U) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@))\n        @Ctx: lm_e c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n") != 0
-                return: 1
-            if: number != 0U
-                if: LowerOut\text_word_to_int\add(out "        Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": lm_local\n        @Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": lm_p @lm_local\n        init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(lm_p)\n        lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := lm_p,\n") != 0
-                    return: 1
-            if: LowerOut\text_word_to_int\add(out "        int: lm_r ") != 0 || LowerCall\arena_lmx_to_int\path(arena entry out) != 0 || LowerOut\text_word_to_int\add(out "(lm_e") != 0
-                return: 1
-            if: number != 0U
-                if: LowerOut\text_word_to_int\add(out ", lm_p") != 0
-                    return: 1
-            if: LowerOut\text_word_to_int\add(out ")\n        c.free(lm_e)\n        c.free(lm_cells)\n        return: lm_r\n") != 0
-                return: 1
-            return: 0
-    ---
     arena_texts_to_int:
         @KernelArena: arena
         @LowerText: declarations
@@ -165,9 +138,6 @@ LowerRunCheck:
         return: int
         # the unit as C: the methods run and lmx_probe are the entries; the C is written after a line of its own
         printed:
-            # the entry the driver writes calls the allocator of C
-            if: LowerOut\text_word_to_int\add(declarations "include: \"<stdlib.h>\"\n") != 0
-                return: 0
             @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
             @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
             if: declarations_graph = 0 || methods_graph = 0

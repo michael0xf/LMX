@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Steps P5a and P5b so far (34 cases, `kernel lower: PASS`; 12 end-to-end probes; census 1769 of 1972 methods)
+## Steps P5a to P5c so far (43 cases, `kernel lower: PASS`; 12 end-to-end probes; census 1970 of 1991 methods)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -20,8 +20,10 @@ The unit (11 Dec 2026, second increment): `LowerPlan\to_ref_unit\new(roots)` mak
 bound and Expression grouped and typed, `Lower\unit_grouping_to_int\method(unit grouping)` lowers it into the unit; `LowerPlan\unit_arena_to_int\finish(unit arena)`
 writes the two texts, `unit\declarations` and `unit\methods_text`. What the unit holds: the owners (a group whose methods were lowered: its DATA, the positions of
 its places, the number of its frame, the header of its group, the fields of its frame record, the lines of its defaults), the methods (the Structure and where
-its block stands in the bodies text) and the bodies text. The declarations text: `include: "<string.h>"` (for the memset of the init functions), `struct: Ctx`
-(`@@: cells 0`), and `struct: Frame_n` for each group with places, a field `T: name 0` for each place. The methods text: first `init_Frame_n` for each frame (zero
+its block stands in the bodies text) and the bodies text. The declarations text: the includes (`<string.h>` for the memset of the init functions, then those of the modules that hold a method of the
+unit: the `include:` items at the root of a module and those of the branch of its `os:` Structure that the target takes, each once), the registries the draft declares in its
+roots (the records of every `layout:` registry as `struct:` forms with their fields typed as the places of a method are, the foreign records left to their include; every `tls:` registry as it
+was written), `struct: Ctx` (`@@: cells 0`), and `struct: Frame_n` for each group with places, a field `T: name 0` for each place. The methods text: first `init_Frame_n` for each frame (zero
 bytes by `c.memset`, then the literal each place was written with), then the groups above the methods in the order of the program, each once: its name, its
 header (`@Ctx: e`, `@Frame_n: f` where it has places, `return: T`), the blocks of its methods and the groups below. Lines of a method: declarations, assignments `:=` (a
 comma at the end), `return`, `break`, `continue`, `if` and `while` with their blocks (a stack of open lists, no recursion). Expressions: operands (a place of the DATA
@@ -36,9 +38,13 @@ typed and lowered), compares both texts byte for byte, reads them with L1Graph, 
 L1Unit (calls := the walk, work := the list). A case named refuse_* expects the refusal and its rule.
 
 Calls (`kernel/lower_call.lm2`, module `LowerCall`): a statement that holds a call of a method is written as lines before its own line: the walk of the
-statement marks the nodes that hold a call (`flags`), collects the units of the evaluation in order (`units`: 4 * node + 0 a part with no call, + 1 the frame of
-a call, + 2 the rest of a call), keeps a value that reads memory before a later call begins (`lm_s<k>`), and writes the calls (`lm_f<k>`, `lm_m<k>`, `lm_t<k>_<i>`,
-`lm_r<k>`); the node stands in its line as the name (`subs`). The frames the function creates are declared at its top (`prefix`). `while` with a call in its
+statement marks the nodes that hold a call (`flags`), collects the units of the evaluation in order (`units`: 8 * node + 0 a part with no call, 1 the frame of
+a call, 2 the rest of a call, 3 the variable of a circuit, 4 its test, 5 its end), keeps a value that reads memory when a call begins before the value is consumed
+(`lm_s<k>`: each unit knows the scope it stands in, a call, the left side of a circuit or its right side, and the unit that closes it; a part is consumed where its scope
+closes, at the end of the statement where it stands in none), and writes the calls (`lm_f<k>`, `lm_m<k>`, `lm_t<k>_<i>`,
+`lm_r<k>`); the node stands in its line as the name (`subs`). A `&&` or `||` whose right side calls is written as a variable `lm_s<k>` and an `if`/`else` block, so that the right
+side runs only where the left lets it. A call in the head of an assignment is written out before the line, as the value's calls are; calls in both are refused
+(`call_in_head_and_value`). The frames the function creates are declared at its top (`prefix`). `while` with a call in its
 condition tests inside the loop (`while: 1`, `if: ! (cond)`, `break`). Frames that are no call of a method: `cast`, `sizeof`, doors, `length`, `parent`. Steps are
 written glued.
 
@@ -59,16 +65,25 @@ place of the group above), the typed reference `chosen`.
 
 ## Census (11 Dec 2026, `lower_draft`)
 
-`bash $S/s9/affected_wt.sh OUT lower_draft`: 1769 of 1972 methods lowered; refused: `deref_head` 168 (H5, Haiku), `statement` 12, `saved_type` 10 (the address of a method as a value: typed references, P5d),
-`frame_operand` 4 (a call through a variable: `chosen`, `callee`), `subscript_parts` 4 (a slice), `place_type` 3, `call_in_head` 1, `frame_head` 1. The refusals hide what stands behind them; the
-count of lowered methods is what to watch.
+`bash $S/s9/affected_wt.sh OUT lower_draft`: **1970 of 1991 methods lowered**; 21 refused: `statement_sign` 4 (declarations of a typed path `@Calls\Entry: …`), `frame_operand` 6, `saved_type` 1 and `frame_head`
+1 (a call through a variable or through `@method`: typed references and the descriptor, P6, Opus's decision 4), `subscript_parts` 5 and `place_type` 3 (language Arrays: decision Q6, `Types\start`
+by Haiku, the rest as library calls with an `arena` field of `Ctx`), `call_in_head_and_value` 0. The census compares rule names by length first: the first version read the bytes of a longer rule from a
+shorter literal, which AddressSanitizer found on WSL (a global-buffer-overflow in `Memory\compare`) and Windows does not show.
+
+## The case run (`lower_case`, 11 Dec 2026)
+
+`tests/lower_case.lm2` (`LowerCaseCheck`, registered as case `lower_case`) lowers one case: the modules of the draft are built (`LMX_KERNEL_TEST_ROOT`, `LMX_KERNEL_TEST_MODULES`), the entry named in
+`LMX_LOWER_ENTRY` (the path of the manifest, `DraftChecks\run`) and its call tree are bound, grouped, typed and lowered into one unit, the entry (`LowerPlan\unit_arena_lmx_char_to_int\entry`: an exported
+`main` that makes the context and the frame of the entry's group, calls the method, gives the memory back and returns what it returned) is added, the unit is printed as C and written to
+`LMX_LOWER_OUT` (its two L1 texts next to it as `.l1`). With no entry named it exits 0. Run by hand:
+`LMX_LOWER_ENTRY='DraftChecks\run' LMX_LOWER_OUT=$S/x/base.c bash $S/s9/affected_wt.sh OUT lower_case`.
+State: the call tree of `base` is 110 methods, all lowered (with the four language Arrays of `Types\start` unrolled in the scratch tree; they are Haiku's, Q6b); the L1 text of 400 KB is read and bound
+(75 s on Windows); the printers refuse it twice: the record `lmx` has no C spelling (H4) and the `tls:` registry is not printed by `L1Unit\write` (H7). Then the second step: gcc and the run of the C.
 
 ## Next
 
-- P5a: `init_Frame_k` (zero all places, then the literal defaults), the owner plan for several owners, `cast`, `sizeof`, the doors
-  (`length`, `parent`, `sys\changeParent`, `c.name`), the compound assignments, the subscript `a[i]`, `else` (after Haiku answers H1).
-- P5b: the call (design 3.2): frame cell, actuals into temporaries in the written order, binding in the order of the places, the call,
-  the cell given back; sibling calls with no actual; lexical owners. End-to-end probes L1 -> C -> gcc -> run (`pair\sum(1, pair\sum(10, 20))`
-  = 31 and the others of design 6).
-- Questions to Haiku (H1-H6 of the design, section 7) are asked; his answers decide `else`, a record local by value, the cast to a layout
-  record, `lmx` as a spelled TYPE, the brackets after cast and deref, the order of the structs.
+- Haiku: H4 (`lmx` as a TYPE), H7 (`tls:` in `L1Unit\write`), Q6b (the four Arrays of `Types\start`). Then retry base.
+- The manifest: the second step of a case in `check_kernel_draft.py` (translate the program `lower_case` with the bootstrap, run it with the entry of the case and the out file, compile the C with
+  `-std=c99 -Wall -Wextra`, run it with the expected exit of the case).
+- P5d: library calls for the language Arrays elsewhere (`arena` field of `Ctx`, set by the entry from the thread arena); typed references wait for P6.
+- The other cases one at a time, then the gate (every method of the draft lowers, prints and compiles).

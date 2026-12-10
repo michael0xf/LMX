@@ -180,6 +180,75 @@ CASES = {
         "        int: lm_r1 pair\\sum(e, lm_f1)\n"
         + give_back(2, 1, 8)
         + "        return: lm_r1 + f\\x\n"),
+    # a call in the head of an assignment is written out before the line, in the order left to right: the head names the place, the value is read after it
+    "call_in_head": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    @int: p\n    run:\n        p[pair\\sum(1 2)] := 5\n",
+        "struct: Frame_1\n    @int: p 0\nstruct: Frame_2\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "pair:\n    @Ctx: e\n    @Frame_2: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    run:\n"
+        "        Frame_2: lm_local_2\n"
+        + frame_lines(2, 1, 8)
+        + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 pair\\sum(e, lm_f1)\n"
+        + give_back(2, 1, 8)
+        + "        f\\p[lm_r1] := 5,\n"),
+    # a call in the head and a call in the value: the place is read after the calls of the value, which may change it; refused
+    "refuse_call_in_head_and_value": (
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    @int: p\n    run:\n        p[pair\\sum(1 2)] := pair\\sum(3 4)\n",
+        "call_in_head_and_value", ""),
+    # the address of a path that starts with a place of the frame: the graph writes the @ in the word, and it stands before the frame in the text; and the records of a
+    # layout registry at the root of the program are the struct forms of the declarations, in the order they were written, before the context
+    "address_of_path_and_layout": (
+        "layout:\n    Node:\n        @Node: next\n        int: count\nend: layout\nsys\\c\\layout:\nprobe:\n    @Node: n\n    return: @int\n    run:\n        return: @n\\count\n",
+        'include: "<string.h>"\nstruct: Node\n    @Node: next 0\n    int: count 0\nstruct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    @Node: n 0\n',
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: @int\n    run:\n        return: @f\\n\\count\n"),
+    # a place read as an actual is consumed where the call ends: a call that begins after that (the second call of the sum) cannot change what it read, so it is
+    # not kept
+    "call_actual_not_crossed": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    int: x 7\n    return: int\n    run:\n        return: pair\\sum(x 1) + pair\\sum(2 3)\n",
+        "struct: Frame_1\n    int: x 0\nstruct: Frame_2\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\x := 7,\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "pair:\n    @Ctx: e\n    @Frame_2: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        Frame_2: lm_local_2\n"
+        + frame_lines(2, 1, 8)
+        + "        int: lm_t1_0 f\\x\n        int: lm_t1_1 1\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 pair\\sum(e, lm_f1)\n"
+        + give_back(2, 1, 8)
+        + frame_lines(2, 2, 8)
+        + "        int: lm_t2_0 2\n        int: lm_t2_1 3\n"
+        "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
+        "        int: lm_r2 pair\\sum(e, lm_f2)\n"
+        + give_back(2, 2, 8)
+        + "        return: lm_r1 + lm_r2\n"),
+    # a place read as an actual before a call that is written in a later actual of the same call is kept: the call begins before the place is consumed at the end of
+    # the outer call, and may change it; the outer frame is fetched first (call 1), the value kept takes the next number (2), the inner call the one after (3)
+    "call_actual_crossed": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    int: x 7\n    return: int\n    run:\n        return: pair\\sum(x pair\\sum(1 2))\n",
+        "struct: Frame_1\n    int: x 0\nstruct: Frame_2\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\x := 7,\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "pair:\n    @Ctx: e\n    @Frame_2: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        Frame_2: lm_local_2\n"
+        + frame_lines(2, 1, 8)
+        + "        int: lm_s2 f\\x\n"
+        + frame_lines(2, 3, 8)
+        + "        int: lm_t3_0 1\n        int: lm_t3_1 2\n"
+        "        lm_f3\\a := lm_t3_0,\n        lm_f3\\b := lm_t3_1,\n"
+        "        int: lm_r3 pair\\sum(e, lm_f3)\n"
+        + give_back(2, 3, 8)
+        + "        int: lm_t1_0 lm_s2\n        int: lm_t1_1 lm_r3\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 pair\\sum(e, lm_f1)\n"
+        + give_back(2, 1, 8)
+        + "        return: lm_r1\n"),
     # a || whose right side calls: the right side is carried out only where the left side is 0; so it stands in the else of the test of the left side, and the value
     # of the || is a variable the block gives (1 where the left side is not 0, else the right side compared with 0)
     "circuit_or": whole(
@@ -276,7 +345,10 @@ CASES = {
         "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
         "        size_t: n (cast((size_t), f\\a))\n        size_t: m sizeof(int)\n        size_t: k c.strlen(f\\text)\n        return: 0\n"),
     # a place the printers do not write as the head of an assignment is refused by the rule that names it, and not written through a temporary
-    "refuse_deref_head": refusal([("@int", "p", "")], "int", ["\\p := 3", "return: \\p"], "deref_head"),
+    # an assignment through a dereferenced place: the head is written as it stands, \ (f\p) := 3, and the printers write it as an assignment head (the request H5)
+    "deref_head": case([("@int", "p", "")], "int", ["\\p := 3", "return: \\p"], ["\\ (f\\p) := 3,", "return: \\ (f\\p)"]),
+    # the same with an operation: the head is written twice
+    "deref_head_compound": case([("@int", "p", "")], "int", ["\\p += 2", "return: \\p"], ["\\ (f\\p) := \\ (f\\p) + 2,", "return: \\ (f\\p)"]),
     # the priorities are those of C, and the tree of Expression is written in its order with no bracket the priorities do not need
     "priorities": case([A, B, C], "int", ["return: a + b * c"], ["return: f\\a + f\\b * f\\c"]),
     # the brackets of the source stay

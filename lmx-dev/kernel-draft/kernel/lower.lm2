@@ -673,19 +673,35 @@ Lower:
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
             # a word that Binding bound to no variable is the name of a TYPE, of a Structure or of a door, or the word after a step, which names
             # a field: it is written as it stands
+            # a word the graph writes with an @ is the address of the path it starts: the @ stands before the frame of the place, @f\arena\first
+            @lmx: spelled Names\arena_slot\lookup(arena slot)
+            int: addressed 0
+            if: spelled != 0 && length(spelled) > 1U && (cast: (@char) spelled\storage)[0] = '@'
+                addressed := 1
+            int: prefixed 0
             if: result != 0 && result\kind = Binding\denotes\variable
                 if: result\place = Binding\stands\input
+                    if: addressed != 0 && LowerOut\text_char_to_int\put(out '@') != 0
+                        return: 2
                     if: LowerOut\text_word_to_int\add(out "f\\") != 0
                         return: 2
+                    prefixed := 1
                 else:
                     if: result\place = Binding\stands\group || result\place = Binding\stands\module
+                        if: addressed != 0 && LowerOut\text_char_to_int\put(out '@') != 0
+                            return: 2
                         int: above Lower\job_to_int_lexical\word(job result\container slot)
                         if: above != 0
                             return: above
+                        prefixed := 1
                     else:
                         if: result\place != Binding\stands\local && result\place != Binding\stands\field
                             return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
-            if: LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
+            if: prefixed != 0 && addressed != 0
+                if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) spelled\storage) + 1U length(spelled) - 1U) != 0
+                    return: 2
+                return: 0
+            if: LowerOut\text_lmx_to_int\add(out spelled) != 0
                 return: 2
             return: 0
         # a Frame that is no call of a method: the head and its list as the call form writes it, head(first, second), each part of the list as
@@ -768,15 +784,17 @@ Lower:
                     while: Expression\walk_node_to_size_t\left(grouping first) != 0U
                         first := Expression\walk_node_to_size_t\left(grouping first)
                     return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping first) "statement_sign")
-                # the head of an assignment is a place the printers write as an assignment head: a dereference of a place is not one yet
-                # (the request H5 to P2), so it is refused by its rule and not written through a temporary
+                # the head of an assignment is a place, a dereference of a place among them, written as it stands: \ (f\p) := 3,
                 size_t: head Expression\walk_node_to_size_t\left(grouping item)
-                if: Expression\walk_node_to_int\form(grouping head) = Expression\forms\prefix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping head)) "\\") != 0
-                    return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "deref_head")
-                # what the value calls is written out before the line; the head holds no call, which the place would be written twice for
+                # what the head calls is written out before the line, then what the value calls: the order is left to right. Where both call, the place the head names
+                # is read after the calls of the value, which may change it, so that is refused
+                int: prepared 0
                 if: LowerCall\job_root_indent_discard_to_int\calls(job head indent 0) != 0
-                    return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "call_in_head")
-                int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_node_to_size_t\right(grouping item) indent 0)
+                    if: LowerCall\job_root_indent_discard_to_int\calls(job Expression\walk_node_to_size_t\right(grouping item) indent 0) != 0
+                        return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "call_in_head_and_value")
+                    prepared := LowerCall\job_root_indent_discard_to_int\prelude(job head indent 0)
+                else:
+                    prepared := LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_node_to_size_t\right(grouping item) indent 0)
                 if: prepared != 0
                     return: prepared
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0
@@ -873,8 +891,6 @@ Lower:
             size_t: priority Lower\arena_lmx_to_int\compound_priority(arena sign)
             size_t: head Expression\walk_node_to_size_t\left(grouping root)
             size_t: value Expression\walk_node_to_size_t\right(grouping root)
-            if: Expression\walk_node_to_int\form(grouping head) = Expression\forms\prefix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping head)) "\\") != 0
-                return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "deref_head")
             if: LowerCall\job_root_indent_discard_to_int\calls(job head indent 0) != 0
                 return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "call_in_head")
             int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job value indent 0)
@@ -1068,9 +1084,11 @@ Lower:
             job\sites := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
             job\flags := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
             job\units := (cast: (@size_t) Memory\count_size\allocate(4U * (grouping\node_count + 2U) sizeof(size_t)))
+            job\scope_stride := 4U * (grouping\node_count + 2U)
+            job\scopes := (cast: (@size_t) Memory\count_size\allocate(3U * job\scope_stride sizeof(size_t)))
             job\path := (cast: (@size_t) Memory\count_size\allocate(8U * (grouping\node_count + 2U) sizeof(size_t)))
             int: outcome 2
-            if: job\body != 0 && job\prefix != 0 && job\stack != 0 && job\blocks != 0 && job\subs != 0 && job\sites != 0 && job\flags != 0 && job\units != 0 && job\path != 0
+            if: job\body != 0 && job\prefix != 0 && job\stack != 0 && job\blocks != 0 && job\subs != 0 && job\sites != 0 && job\flags != 0 && job\units != 0 && job\scopes != 0 && job\path != 0
                 outcome := Lower\job_to_int\method(job)
             LowerOut\text_to_int\release(job\body)
             LowerOut\text_to_int\release(job\prefix)
@@ -1082,6 +1100,7 @@ Lower:
             Memory\address\free(job\sites)
             Memory\address\free(job\flags)
             Memory\address\free(job\units)
+            Memory\address\free(job\scopes)
             Memory\address\free(job\path)
             Memory\address\free(job)
             return: outcome

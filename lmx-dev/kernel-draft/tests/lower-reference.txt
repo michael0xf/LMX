@@ -483,6 +483,241 @@ probe:
         if: lm_m1 != 0
             e\cells[1] := 0,
         return: lm_r1 + f\x
+== call_in_head 133 122 742
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    @int: p
+    run:
+        p[pair\sum(1 2)] := 5
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 1
+        int: lm_t1_1 2
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        f\p[lm_r1] := 5,
+== refuse_call_in_head_and_value 145 22 0
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    @int: p
+    run:
+        p[pair\sum(1 2)] := pair\sum(3 4)
+call_in_head_and_value== address_of_path_and_layout 154 129 166
+layout:
+    Node:
+        @Node: next
+        int: count
+end: layout
+sys\c\layout:
+probe:
+    @Node: n
+    return: @int
+    run:
+        return: @n\count
+include: "<string.h>"
+struct: Node
+    @Node: next 0
+    int: count 0
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @Node: n 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: @int
+    run:
+        return: @f\n\count
+== call_actual_not_crossed 166 121 1187
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    int: x 7
+    return: int
+    run:
+        return: pair\sum(x 1) + pair\sum(2 3)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 7,
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_t1_0 f\x
+        int: lm_t1_1 1
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        @Frame_2: lm_f2 e\cells[1]
+        int: lm_m2 0
+        if: lm_f2 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f2 := @lm_local_2,
+            e\cells[1] := lm_f2,
+            lm_m2 := 1,
+        int: lm_t2_0 2
+        int: lm_t2_1 3
+        lm_f2\a := lm_t2_0,
+        lm_f2\b := lm_t2_1,
+        int: lm_r2 pair\sum(e, lm_f2)
+        if: lm_m2 != 0
+            e\cells[1] := 0,
+        return: lm_r1 + lm_r2
+== call_actual_crossed 162 121 1208
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    int: x 7
+    return: int
+    run:
+        return: pair\sum(x pair\sum(1 2))
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+struct: Frame_2
+    int: a 0
+    int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 7,
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+pair:
+    @Ctx: e
+    @Frame_2: f
+    return: int
+    sum:
+        return: f\a + f\b
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        int: lm_s2 f\x
+        @Frame_2: lm_f3 e\cells[1]
+        int: lm_m3 0
+        if: lm_f3 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f3 := @lm_local_2,
+            e\cells[1] := lm_f3,
+            lm_m3 := 1,
+        int: lm_t3_0 1
+        int: lm_t3_1 2
+        lm_f3\a := lm_t3_0,
+        lm_f3\b := lm_t3_1,
+        int: lm_r3 pair\sum(e, lm_f3)
+        if: lm_m3 != 0
+            e\cells[1] := 0,
+        int: lm_t1_0 lm_s2
+        int: lm_t1_1 lm_r3
+        lm_f1\a := lm_t1_0,
+        lm_f1\b := lm_t1_1,
+        int: lm_r1 pair\sum(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        return: lm_r1
 == circuit_or 200 92 1272
 pair:
     int: a
@@ -914,14 +1149,53 @@ probe:
         size_t: m sizeof(int)
         size_t: k c.strlen(f\text)
         return: 0
-== refuse_deref_head 79 10 0
+== deref_head 79 80 184
 probe:
     @int: p
     return: int
     run:
         \p := 3
         return: \p
-deref_head== priorities 97 105 224
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \ (f\p) := 3,
+        return: \ (f\p)
+== deref_head_compound 79 80 194
+probe:
+    @int: p
+    return: int
+    run:
+        \p += 2
+        return: \p
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \ (f\p) := \ (f\p) + 2,
+        return: \ (f\p)
+== priorities 97 105 224
 probe:
     int: a 1
     int: b 2

@@ -82,8 +82,8 @@ LowerDraftCheck:
                     at := at + 1U
             @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
             @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
-            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots)
             @lmx: win Names\arena_bytes_count\intern(built_arena "win" 3U)
+            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots win)
             if: work = 0 || refusal = 0 || unit = 0 || win = 0
                 return: 2
             size_t: at_module 0U
@@ -173,8 +173,10 @@ LowerDraftCheck:
             @char: rule refusal\rule
             if: rule = 0
                 rule := "no rule"
+            # a rule is the one held when its length is the same and its bytes are: never more bytes of a shorter literal than it has
             size_t: row 0U
-            while: row < \rule_count && Memory\text\measure(rule) != 0U && Memory\left_right_count\compare((cast: (@char) rules[row]) rule Memory\text\measure(rule) + 1U) != 0
+            size_t: size Memory\text\measure(rule)
+            while: row < \rule_count && (Memory\text\measure((cast: (@char) rules[row])) != size || Memory\left_right_count\compare((cast: (@char) rules[row]) rule size) != 0)
                 row := row + 1U
             if: row >= \rule_count
                 if: \rule_count >= 255U

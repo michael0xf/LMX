@@ -454,6 +454,23 @@ LowerCall:
             job\subs[start] := 2U * job\sites[start] + 1U
             return: 0
     ---
+    # whether a call begins between the unit at a position and the unit that consumes it (where its scope closes, or the end of the statement where it stands in none)
+    job_size_t_to_int:
+        @LowerJob: job
+        size_t: position
+        return: int
+        crossed:
+            size_t: stride job\scope_stride
+            size_t: consumer job\unit_count
+            if: job\scopes[position] != 0U
+                consumer := job\scopes[stride + job\scopes[position] - 1U]
+            size_t: between position + 1U
+            while: between < consumer
+                if: job\units[between] % 8U = 1U
+                    return: 1
+                between := between + 1U
+            return: 0
+    ---
     # whether what a node holds may read memory, which a call can change: a word of a variable, a step, an index; a number, a sizeof and a
     # TYPE do not. 1, or 0
     job_node_to_int:
@@ -582,9 +599,15 @@ LowerCall:
             return: (cast: (int) job\flags[root])
         # the nodes to write out one by one, in the order of the evaluation: the calls, each after its actuals, and the parts that hold no
         # call between them
+        # Each unit also says what consumes it: a call (its actuals), the left side of a circuit (its test) and its right side (its end) are scopes, which open at a
+        # unit and close at another; the unit of a part holds the number of the unit that opened the scope it stands in, one more (0 where it stands in none), and
+        # the unit that opened a scope holds the number of the unit that closed it. A value that a part reads is consumed where its scope closes.
         units:
             @ExpressionWalk: grouping job\grouping
             @size_t: path job\path
+            @size_t: scopes job\scopes
+            size_t: stride job\scope_stride
+            size_t: depth 0U
             size_t: top 1U
             path[0] := root
             path[1] := 0U
@@ -600,15 +623,26 @@ LowerCall:
                         kind_again := 4U
                     if: again = 3U
                         kind_again := 5U
+                    # the scope that is open ends here; the test of a circuit opens the scope of its right side
+                    depth := depth - 1U
+                    scopes[stride + scopes[2U * stride + depth]] := job\unit_count
+                    if: again = 2U
+                        scopes[2U * stride + depth] := job\unit_count
+                        depth := depth + 1U
                     job\units[job\unit_count] := 8U * here + kind_again
                     job\unit_count := job\unit_count + 1U
                     continue
                 if: job\flags[here] = 0U
+                    scopes[job\unit_count] := 0U
+                    if: depth != 0U
+                        scopes[job\unit_count] := scopes[2U * stride + depth - 1U] + 1U
                     job\units[job\unit_count] := 8U * here
                     job\unit_count := job\unit_count + 1U
                     continue
                 # a && or || whose right side calls: its variable, its left side, its test, its right side, its end
                 if: LowerCall\job_node_to_int_short\circuit(job here) != 0
+                    scopes[2U * stride + depth] := job\unit_count
+                    depth := depth + 1U
                     job\units[job\unit_count] := 8U * here + 3U
                     job\unit_count := job\unit_count + 1U
                     path[2U * top] := here
@@ -625,6 +659,8 @@ LowerCall:
                     top := top + 1U
                     continue
                 if: LowerCall\grouping_node_to_size_t\frame(grouping here) != 0U
+                    scopes[2U * stride + depth] := job\unit_count
+                    depth := depth + 1U
                     job\units[job\unit_count] := 8U * here + 1U
                     job\unit_count := job\unit_count + 1U
                     path[2U * top + 1U] := 1U
@@ -646,14 +682,8 @@ LowerCall:
             int: collected LowerCall\job_root_indent_discard_to_int\units(job root indent discard)
             if: collected != 0
                 return: collected
-            # a value is kept before a later call begins only where it reads memory the call may change
-            size_t: last 0U
+            # a value is kept only where it reads memory a call may change before the value is consumed: a call begins between the part and the end of its scope
             size_t: at 0U
-            while: at < job\unit_count
-                if: job\units[at] % 8U = 1U
-                    last := at + 1U
-                at := at + 1U
-            at := 0U
             size_t: here_indent indent
             while: at < job\unit_count
                 size_t: unit job\units[at] / 8U
@@ -663,7 +693,7 @@ LowerCall:
                     done := LowerCall\job_node_indent_discard_to_int\begin(job unit here_indent 0)
                 if: kind = 2U
                     done := LowerCall\job_node_indent_discard_to_int\end(job unit here_indent (cast: (int) (unit = root && discard != 0)))
-                if: kind = 0U && at + 1U < last && LowerCall\job_node_to_int\reads(job unit) != 0
+                if: kind = 0U && LowerCall\job_size_t_to_int\crossed(job at) != 0 && LowerCall\job_node_to_int\reads(job unit) != 0
                     done := LowerCall\job_node_indent_to_int\keep(job unit here_indent)
                 # a && or || with a call on its right: its variable, then the test of its left side and the block of its right side, then the end of the block
                 if: kind = 3U

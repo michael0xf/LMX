@@ -43,6 +43,8 @@ DraftAcceptance:
             return: LowerDraftCheck\run()
         if: Memory\left_right\compare(selected "lower_run") = 0
             return: LowerRunCheck\run()
+        if: Memory\left_right\compare(selected "lower_case") = 0
+            return: LowerCaseCheck\run()
         if: Memory\left_right\compare(selected "typing") = 0
             return: TypingCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0

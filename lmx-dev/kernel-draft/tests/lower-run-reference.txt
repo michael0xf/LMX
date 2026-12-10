@@ -96,3 +96,85 @@ probe:
     return: int
     run:
         return: n\shared(5)
+== or_stops_at_a_true_left 11 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(1) != 0 || ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== or_goes_on_at_a_false_left 12 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(0) != 0 || ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== and_stops_at_a_false_left 1 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(0) != 0 && ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== and_goes_on_at_a_true_left 12 225
+tick:
+    int: value
+    int: calls
+    return: int
+    ask:
+        calls := calls + 1
+        return: value
+    run:
+        int: r 0
+        if: ask(1) != 0 && ask(1) != 0
+            r := 1
+        return: r * 10 + calls
+== lexical_place_without_a_frame 5 223
+outer:
+    int: x 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\get()
+probe:
+    return: int
+    run:
+        return: outer\inner\get()
+== lexical_place_with_the_frame 7 220
+outer:
+    int: x 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\get()
+probe:
+    return: int
+    run:
+        return: outer\change()

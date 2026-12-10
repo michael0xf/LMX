@@ -54,6 +54,26 @@ COUNT = """n:
         return: product * 10 + n
 """
 
+LEX = """outer:
+    int: x 5
+    return: int
+    inner:
+        return: int
+        get:
+            return: x
+    change:
+        x := 7
+        return: inner\\get()
+"""
+
+
+
+# a group whose method run asks its own method ask, which counts how many times it ran in a place of the group (the frame is the one of run, shared), and returns
+# what it was asked: the right side of a || or a && runs only where the left side lets it
+def tick(test):
+    return ("tick:\n    int: value\n    int: calls\n    return: int\n    ask:\n        calls := calls + 1\n        return: value\n    run:\n"
+            "        int: r 0\n        if: " + test + "\n            r := 1\n        return: r * 10 + calls\n")
+
 
 def probe(body, run_return="int"):
     return body + f"probe:\n    return: {run_return}\n    run:\n"
@@ -74,6 +94,18 @@ PROBES = {
     "recursion_with_a_copy": (1201, COUNT + "probe:\n    return: int\n    run:\n        return: n\\check()\n"),
     # shared reads the place after the call, which has set it to 1 at the bottom: every level multiplies by 1
     "recursion_on_the_shared_place": (1, COUNT + "probe:\n    return: int\n    run:\n        return: n\\shared(5)\n"),
+    # the right side of a || does not run where the left side is not 0: ask ran once, r is 1: 1 * 10 + 1
+    "or_stops_at_a_true_left": (11, tick("ask(1) != 0 || ask(1) != 0")),
+    # where the left side is 0 the right side runs: ask ran twice, r is 1: 1 * 10 + 2
+    "or_goes_on_at_a_false_left": (12, tick("ask(0) != 0 || ask(1) != 0")),
+    # the right side of a && does not run where the left side is 0: ask ran once, r stays 0: 0 * 10 + 1
+    "and_stops_at_a_false_left": (1, tick("ask(0) != 0 && ask(1) != 0")),
+    # where the left side is not 0 the right side runs: ask ran twice, r is 1: 1 * 10 + 2
+    "and_goes_on_at_a_true_left": (12, tick("ask(1) != 0 && ask(1) != 0")),
+    # a place of a group above the method: where the group has no frame in the context the method has one of its own, with the defaults: x is 5
+    "lexical_place_without_a_frame": (5, LEX + "probe:\n    return: int\n    run:\n        return: outer\\inner\\get()\n"),
+    # where the call of a method of the group made its frame, the method of the group below finds it: change sets x to 7, get gives 7
+    "lexical_place_with_the_frame": (7, LEX + "probe:\n    return: int\n    run:\n        return: outer\\change()\n"),
 }
 
 

@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Steps P5a and P5b so far (25 cases, `kernel lower: PASS`; 6 end-to-end probes)
+## Steps P5a and P5b so far (34 cases, `kernel lower: PASS`; 12 end-to-end probes; census 1769 of 1972 methods)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -56,6 +56,12 @@ Result: 6/6 agree with the norm: `pair\sum(1 2)` = 3; `pair\sum(1 pair\sum(10 20
 place); `n\check()` = 1201 (recursion with a copy; the place ends as 1); `n\shared(5)` = 1 (recursion on the shared place). The only gcc warning left is an unused
 parameter `e` of a method that calls nothing. Not yet probed (of places.lm2): `x\check()` = 399 (pointers to places, the path `PlacesCheck\x\x`, a group in a group that names a
 place of the group above), the typed reference `chosen`.
+
+## Census (11 Dec 2026, `lower_draft`)
+
+`bash $S/s9/affected_wt.sh OUT lower_draft`: 1769 of 1972 methods lowered; refused: `deref_head` 168 (H5, Haiku), `statement` 12, `saved_type` 10 (the address of a method as a value: typed references, P5d),
+`frame_operand` 4 (a call through a variable: `chosen`, `callee`), `subscript_parts` 4 (a slice), `place_type` 3, `call_in_head` 1, `frame_head` 1. The refusals hide what stands behind them; the
+count of lowered methods is what to watch.
 
 ## Next
 

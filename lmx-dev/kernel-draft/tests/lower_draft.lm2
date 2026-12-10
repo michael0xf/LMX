@@ -1,0 +1,207 @@
+include: "<stddef.h>"
+
+# The census of the lowering on the draft itself (P5, design/stage-3-translator/P5-LOWERING.md, step P5e): every module of the draft is built as a graph in one
+# arena, the methods are the call tree from the run of each module (as the gate of Binding reads it), and each method is bound, grouped, typed and lowered into one
+# unit. A method the lowering refuses is counted by its rule, and the first forty examples of each rule are written with the module, the group, the method and the word
+# the refusal stands at. The check is a census while refusals stand, and its exit is 0 with them counted: when none is left it is the gate of P5 and fails on one.
+LowerDraftCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 5
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 6
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 7
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 8
+        Thread\item\make_current(thread)
+        int: result LowerDraftCheck\arena_to_int\census(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        return: result
+    ---
+    # the text of a name written as a line, or - where there is none
+    arena_lmx_to_int:
+        @KernelArena: arena
+        @lmx: name
+        return: int
+        say:
+            if: name = 0
+                Platform\text\line("-")
+                return: 0
+            @char: spelled (cast: (@char) Memory\count_size\allocate(length(name) + 1U 1U))
+            if: spelled = 0
+                return: 1
+            Memory\destination_source_count\copy(spelled name\storage length(name))
+            Platform\text\line(spelled)
+            Memory\address\free(spelled)
+            return: 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        census:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            @char: modules Platform\name\environment("LMX_KERNEL_TEST_MODULES")
+            if: root = 0 || modules = 0
+                return: 1
+            size_t: files 1U
+            size_t: i 0U
+            while: modules[i] != 0
+                if: modules[i] = ';'
+                    files := files + 1U
+                i := i + 1U
+            @KernelArena: built_arena Arena\chunk_size\create(4096U)
+            if: built_arena = 0 || Types\arena_to_int\start(built_arena) != 0
+                return: 2
+            @lmx: roots Graph\arena_parent_count\create(built_arena 0 files)
+            @@: documents (cast: (@@) Memory\count_size\allocate(files sizeof(@)))
+            if: roots = 0 || documents = 0
+                return: 2
+            size_t: at 0U
+            size_t: built 0U
+            size_t: problems 0U
+            while: modules[at] != 0
+                size_t: end at
+                while: modules[end] != 0 && modules[end] != ';'
+                    end := end + 1U
+                @char: path (cast: (@char) Memory\count_size\allocate(end - at + 1U 1U))
+                if: path = 0
+                    return: 2
+                Memory\destination_source_count\copy(path modules + at end - at)
+                problems := problems + BindingDraftCheck\arena_root_path_roots_documents_number\module(built_arena root path roots documents built)
+                built := built + 1U
+                Memory\address\free(path)
+                at := end
+                if: modules[at] = ';'
+                    at := at + 1U
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots)
+            @lmx: win Names\arena_bytes_count\intern(built_arena "win" 3U)
+            if: work = 0 || refusal = 0 || unit = 0 || win = 0
+                return: 2
+            size_t: at_module 0U
+            while: at_module < built
+                @@: fields (cast: (@@) roots\storage)
+                if: BindingDraftCheck\arena_root_work\entries(built_arena (cast: (@lmx) fields[at_module]) work) != 0
+                    return: 2
+                at_module := at_module + 1U
+            # the rules that refused methods, each with how many, and the first examples
+            @@: rules (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
+            @size_t: counts (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
+            size_t: rule_count 0U
+            size_t: lowered 0U
+            size_t: refused 0U
+            size_t: next 0U
+            while: next < work\count
+                @lmx: method (cast: (@lmx) work\items[next])
+                next := next + 1U
+                @lmx: data method\parent
+                if: data = 0
+                    continue
+                refusal\rule := 0
+                refusal\slot := 0
+                @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(built_arena roots win)
+                if: context = 0
+                    return: 2
+                int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context data method refusal work)
+                if: outcome = 0
+                    @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
+                    if: grouping = 0
+                        return: 2
+                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                    if: outcome = 0
+                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                    if: outcome = 0
+                        outcome := Typing\walk_to_int\analyse(grouping)
+                    if: outcome = 0
+                        outcome := Lower\unit_grouping_to_int\method(unit grouping)
+                        if: outcome = 2
+                            return: 2
+                    if: outcome != 0
+                        LowerDraftCheck\census_row\count(built_arena rules counts @rule_count refusal context method data modules roots)
+                    Expression\walk_to_int\release(grouping)
+                else:
+                    Platform\text\line("not bound:")
+                    LowerDraftCheck\census_row\count(built_arena rules counts @rule_count refusal context method data modules roots)
+                Binding\walk_to_int\release(context)
+                if: outcome = 0
+                    lowered := lowered + 1U
+                else:
+                    refused := refused + 1U
+            Platform\text_code\line("methods lowered:" (cast: (int) lowered))
+            Platform\text_code\line("methods refused:" (cast: (int) refused))
+            size_t: row 0U
+            while: row < rule_count
+                Platform\text\line("rule:")
+                Platform\text\line((cast: (@char) rules[row]))
+                Platform\text_code\line("  methods" (cast: (int) counts[row]))
+                row := row + 1U
+            if: LowerPlan\unit_arena_to_int\finish(unit built_arena) = 0
+                Platform\text_code\line("declarations bytes:" (cast: (int) unit\declarations\used))
+                Platform\text_code\line("methods bytes:" (cast: (int) unit\methods_text\used))
+            Platform\text_code\line("owners:" (cast: (int) unit\owner_count))
+            Platform\text_code\line("frames:" (cast: (int) unit\frame_count))
+            if: problems != 0U
+                return: 3
+            if: refused != 0U
+                Platform\text\line("kernel lower_draft: census, refusals stand")
+                return: 0
+            Platform\text\line("kernel lower_draft: PASS")
+            return: 0
+    ---
+    census_row:
+        @KernelArena: arena
+        @@: rules
+        @size_t: counts
+        @size_t: rule_count
+        @BindingRefusal: refusal
+        @BindingWalk: context
+        @lmx: method
+        @lmx: data
+        @char: modules
+        @lmx: roots
+        return: int
+        # one refused method: its rule counted, and where it stands written for the first four of a rule
+        count:
+            @char: rule refusal\rule
+            if: rule = 0
+                rule := "no rule"
+            size_t: row 0U
+            while: row < \rule_count && Memory\text\measure(rule) != 0U && Memory\left_right_count\compare((cast: (@char) rules[row]) rule Memory\text\measure(rule) + 1U) != 0
+                row := row + 1U
+            if: row >= \rule_count
+                if: \rule_count >= 255U
+                    return: 1
+                rules[row] := (cast: (@) rule)
+                counts[row] := 0U,
+                \rule_count := \rule_count + 1U
+            counts[row] := counts[row] + 1U
+            if: counts[row] > 40U
+                return: 0
+            # the module the method stands in, the group, the method, the word
+            @lmx: top method
+            while: top\parent != 0
+                top := top\parent
+            @@: held (cast: (@@) roots\storage)
+            size_t: number 0U
+            while: number < length(roots) && (cast: (@lmx) held[number]) != top
+                number := number + 1U
+            Platform\text\line("  refused:")
+            @char: path BindingDraftCheck\modules_at\path(modules number)
+            if: path != 0
+                Platform\text\line(path)
+                Memory\address\free(path)
+            LowerDraftCheck\arena_lmx_to_int\say(arena Lower\arena_structure_to_lmx\named(arena data))
+            LowerDraftCheck\arena_lmx_to_int\say(arena Lower\arena_structure_to_lmx\named(arena method))
+            Platform\text\line(rule)
+            if: refusal\slot != 0
+                LowerDraftCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena refusal\slot))
+            return: 0
+    ---

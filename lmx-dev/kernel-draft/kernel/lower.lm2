@@ -96,6 +96,28 @@ Lower:
                 at := at + 1U
             return: 0
     ---
+    # the priority of the operation in an assignment that carries it, a += b, in the table of the signs of Expression: 0 where the sign is no such assignment
+    arena_lmx_to_int:
+        @KernelArena: arena
+        @lmx: sign
+        return: size_t
+        compound_priority:
+            if: sign = 0
+                return: 0U
+            if: Printer\arena_name_word\equals(arena sign "+=") != 0 || Printer\arena_name_word\equals(arena sign "-=") != 0
+                return: 100U
+            if: Printer\arena_name_word\equals(arena sign "*=") != 0 || Printer\arena_name_word\equals(arena sign "/=") != 0 || Printer\arena_name_word\equals(arena sign "%=") != 0
+                return: 110U
+            if: Printer\arena_name_word\equals(arena sign "<<=") != 0 || Printer\arena_name_word\equals(arena sign ">>=") != 0
+                return: 90U
+            if: Printer\arena_name_word\equals(arena sign "&=") != 0
+                return: 60U
+            if: Printer\arena_name_word\equals(arena sign "^=") != 0
+                return: 50U
+            if: Printer\arena_name_word\equals(arena sign "|=") != 0
+                return: 40U
+            return: 0U
+    ---
     # the text of an item of the graph as toLmx writes it: the item alone, with its name where it has one; 0 where memory is short
     arena_slot_to_lmx:
         @KernelArena: arena
@@ -120,6 +142,14 @@ Lower:
             if: fields\family = Types\arena_to_ref_lmx\absent_size(arena)
                 return: (cast: (@lmx) \fields\target)
             return: written
+        # the name of a place: of a record, the name of its cell; of a Frame, `@KernelArena: arena`, the first field of its body; 0 where it has none
+        place_name:
+            if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                @lmx: body (cast: (@lmx) \slot)
+                if: length(body) = 0U
+                    return: 0
+                return: Names\arena_slot\lookup(arena (cast: (@@) body\storage))
+            return: Names\arena_slot\lookup(arena slot)
     ---
     # the text of the value a record was written with, as toLmx writes the record `TYPE: name value`: what follows the name; nothing written
     # where the record has no value; 0 written, 1 where memory is short
@@ -128,7 +158,34 @@ Lower:
         @@: slot
         @LowerText: out
         return: int
+        # the TYPE of a place as its frame record writes it: of a record, the TYPE of its description; of a Frame the word of its head, as written; 0 written, 1
+        # where memory is short, 2 where it has no spelling
+        type_text:
+            if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                @lmx: head Names\arena_slot\lookup(arena slot)
+                if: head = 0 || Printer\arena_name\composite(arena head) != 0
+                    return: 2
+                if: LowerOut\text_lmx_to_int\add(out head) != 0
+                    return: 1
+                return: 0
+            if: Printer\arena_place\field(arena slot) != Printer\field\record
+                return: 2
+            return: Lower\arena_type_text_to_int\spelled(arena Lower\arena_slot_to_lmx\recorded(arena slot) out)
         value_text:
+            # a Frame place has its value as the second field of its body, a literal
+            if: Printer\arena_place\field(arena slot) = Printer\field\frame
+                @lmx: frame (cast: (@lmx) \slot)
+                if: length(frame) < 2U
+                    return: 0
+                @@: fields (cast: (@@) frame\storage)
+                if: Printer\arena_place\field(arena fields + 1U) != Printer\field\literal
+                    return: 0
+                @lmx: literal Lower\arena_slot_to_lmx\item(arena fields + 1U)
+                if: literal = 0
+                    return: 1
+                if: LowerOut\text_lmx_to_int\add(out literal) != 0
+                    return: 1
+                return: 0
             if: Printer\arena_value_to_int\written(arena (cast: (@byte) \slot)) = 0
                 return: 0
             @lmx: spelled Lower\arena_slot_to_lmx\item(arena slot)
@@ -175,24 +232,22 @@ Lower:
                 Memory\address\free(unit\owners)
                 unit\owners := grown
                 unit\owner_room := room
-            size_t: count 0U
-            size_t: i 0U
-            while: i < length(data)
-                if: Binding\walk_container_at_coded_to_int\declares(binding data i 0) = 1
-                    count := count + 1U
-                i := i + 1U
+            # the places are the variables the DATA declares, those under its modifiers (const:) among them, in the order of their declaration; each is
+            # kept as the number of its slot
+            size_t: count Binding\walk_level_word_occurrence\count(binding data 0 (cast: (size_t) -1))
+            if: count = (cast: (size_t) -1)
+                return: -1
             @size_t: places 0
             if: count != 0U
                 places := (cast: (@size_t) Memory\count_size\allocate(count sizeof(size_t)))
                 if: places = 0
                     return: -1
             size_t: filled 0U
-            i := 0U
-            while: i < length(data)
-                if: Binding\walk_container_at_coded_to_int\declares(binding data i 0) = 1
-                    places[filled] := i
-                    filled := filled + 1U
-                i := i + 1U
+            while: filled < count
+                if: Binding\walk_level_word_occurrence\count(binding data 0 filled) = (cast: (size_t) -1)
+                    return: -1
+                places[filled] := (cast: (size_t) binding\slot)
+                filled := filled + 1U
             size_t: made_at unit\owner_count
             unit\owners[made_at]\data := data
             unit\owners[made_at]\places := places
@@ -203,27 +258,22 @@ Lower:
             unit\frame_count := unit\frame_count + 1U
             unit\owners[made_at]\number := unit\frame_count
             @LowerText: out unit\bodies
-            @@: cells (cast: (@@) data\storage)
             # the fields of the frame record, `TYPE: name 0` each, as the header printer reads a field
             unit\owners[made_at]\fields_start := out\used
             size_t: place 0U
             while: place < count
-                @@: slot cells + places[place]
-                int: field Printer\arena_place\field(arena slot)
+                @@: slot (cast: (@@) places[place])
                 if: LowerOut\text_word_to_int\add(out "    ") != 0
                     return: -1
-                if: field = Printer\field\record
-                    @lmx: type Lower\arena_slot_to_lmx\recorded(arena slot)
-                    int: spelled Lower\arena_type_text_to_int\spelled(arena type out)
-                    if: spelled = 1
-                        return: -1
-                    if: spelled != 0
-                        return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_type") - 1
-                    if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
-                        return: -1
-                else:
+                int: spelled Lower\arena_slot_to_int\type_text(arena slot out)
+                if: spelled = 1
+                    return: -1
+                if: spelled != 0
+                    return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_type") - 1
+                @lmx: place_name Lower\arena_slot_to_lmx\place_name(arena slot)
+                if: place_name = 0
                     return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_form") - 1
-                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
+                if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out place_name) != 0 || LowerOut\text_word_to_int\add(out " 0\n") != 0
                     return: -1
                 place := place + 1U
             unit\owners[made_at]\fields_bytes := out\used - unit\owners[made_at]\fields_start
@@ -231,11 +281,17 @@ Lower:
             unit\owners[made_at]\init_start := out\used
             place := 0U
             while: place < count
-                @@: given cells + places[place]
-                if: Printer\arena_value_to_int\written(arena (cast: (@byte) \given)) != 0
-                    if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena given)) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
-                        return: -1
-                    if: Lower\arena_slot_to_int\value_text(arena given out) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                @@: given (cast: (@@) places[place])
+                size_t: before out\used
+                if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena given)) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                    return: -1
+                size_t: valued out\used
+                if: Lower\arena_slot_to_int\value_text(arena given out) != 0
+                    return: -1
+                if: out\used = valued
+                    out\used := before
+                else:
+                    if: LowerOut\text_word_to_int\add(out ",\n") != 0
                         return: -1
                 place := place + 1U
             unit\owners[made_at]\init_bytes := out\used - unit\owners[made_at]\init_start
@@ -381,6 +437,8 @@ Lower:
                 return: 1000
             int: form Expression\walk_node_to_int\form(grouping number)
             # the word of a place of the DATA of the method is written as a step of its frame
+            if: form = Expression\forms\operand && Printer\arena_place\field(grouping\binding\arena Expression\walk_node_to_ref\slot(grouping number)) = Printer\field\square
+                return: 150
             if: form = Expression\forms\operand
                 @BindingWalk: binding grouping\binding
                 @BindingResult: result Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping number))
@@ -484,6 +542,21 @@ Lower:
                     if: Lower\job_lmx_to_int\push(job sign) != 0
                         return: 2
                     continue
+                if: form = Expression\forms\subscript
+                    size_t: indexed_value Expression\walk_node_to_size_t\left(grouping item)
+                    size_t: index_node Expression\walk_owner_at_to_size_t\part(grouping item 0U)
+                    if: Expression\walk_node_to_size_t\parts(grouping item) != 1U || index_node = 0U
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "subscript_parts")
+                    int: wrap_index Lower\job_number_to_int\strength(job indexed_value) < 150
+                    if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ']')) != 0 || Lower\job_item_to_int\push(job index_node) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '[')) != 0
+                        return: 2
+                    if: wrap_index != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
+                        return: 2
+                    if: Lower\job_item_to_int\push(job indexed_value) != 0
+                        return: 2
+                    if: wrap_index != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '(')) != 0
+                        return: 2
+                    continue
                 if: form = Expression\forms\suffix
                     size_t: under Expression\walk_node_to_size_t\left(grouping item)
                     int: wrap_suffix Lower\job_number_to_int\strength(job under) < 150
@@ -497,6 +570,30 @@ Lower:
                         return: 2
                     continue
                 return: Lower\job_slot_rule_to_int\refuse(job slot "expression_form")
+            return: 0
+    ---
+    # the word of a variable that a group above the method holds: the frame of that group, taken from the context when the function starts (written at the
+    # top of the function once), then a step to the place; 0 written, 1 where it is refused, 2 where memory is short
+    job_to_int_lexical:
+        @LowerJob: job
+        @lmx: container
+        @@: slot
+        return: int
+        word:
+            @LowerUnit: unit job\unit
+            int: found Lower\job_data_to_int\owner(job container)
+            if: found = -1
+                return: 2
+            if: found < 0
+                return: 1
+            size_t: number unit\owners[found]\number
+            if: number = 0U
+                return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+            if: LowerCall\job_number_to_int_lexical\frame(job number) != 0
+                return: 2
+            @LowerText: out job\body
+            if: LowerOut\text_word_to_int\add(out "lm_x") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_char_to_int\put(out '\\') != 0
+                return: 2
             return: 0
     ---
     # a word onto the stack, backwards, so that it is written in its order: a C string
@@ -514,7 +611,7 @@ Lower:
     ---
     # an operand of an expression: a word of the DATA of the method, written as a step of the frame, a local, a literal, a group that
     # wraps one expression, which keeps its brackets, the name of a TYPE, a door or a word of a step, or a Frame that is no call of a
-    # method (a cast, a sizeof, a door of C, the length or the parent of a Structure); the word of a place of another owner is refused
+    # method (a cast, a sizeof, a door of C, the length or the parent of a Structure), its parts separated by commas; a place of another owner is refused
     job_item_to_int_to_int:
         @LowerJob: job
         size_t: item
@@ -542,6 +639,35 @@ Lower:
                 return: 0
             if: field = Printer\field\frame
                 return: Lower\job_item_to_int_to_int\frame(job item)
+            # a word with a square glued to it, slots[i]: the variable, then the index in the brackets (a slice is refused)
+            if: field = Printer\field\square
+                # the word before the square is a variable, or a member that a step selects, which Binding binds to nothing
+                @BindingResult: indexed Binding\walk_slot_to_ref_result\result(binding slot)
+                if: indexed != 0 && indexed\kind != Binding\denotes\variable
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
+                size_t: opened_square Expression\walk_node_to_size_t\opened(grouping item)
+                if: opened_square = 0U || Expression\walk_index_to_size_t\roots(grouping opened_square - 1U) != 1U || Expression\walk_node_to_size_t\parts(grouping item) != 1U
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "subscript_parts")
+                if: indexed != 0
+                    if: indexed\place = Binding\stands\input
+                        if: LowerOut\text_word_to_int\add(out "f\\") != 0
+                            return: 2
+                    else:
+                        if: indexed\place = Binding\stands\group || indexed\place = Binding\stands\module
+                            int: above_square Lower\job_to_int_lexical\word(job indexed\container slot)
+                            if: above_square != 0
+                                return: above_square
+                        else:
+                            if: indexed\place != Binding\stands\local && indexed\place != Binding\stands\field
+                                return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+                @lmx: glued Names\arena_slot\lookup(arena slot)
+                if: glued = 0 || length(glued) < 2U
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
+                if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0 || LowerOut\text_char_to_int\put(out '[') != 0
+                    return: 2
+                if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ']')) != 0 || Lower\job_item_to_int\push(job Expression\walk_index_number_to_size_t\root(grouping opened_square - 1U 0U)) != 0
+                    return: 2
+                return: 0
             if: field != Printer\field\atom
                 return: Lower\job_slot_rule_to_int\refuse(job slot "operand_form")
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
@@ -552,13 +678,18 @@ Lower:
                     if: LowerOut\text_word_to_int\add(out "f\\") != 0
                         return: 2
                 else:
-                    if: result\place != Binding\stands\local && result\place != Binding\stands\field
-                        return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+                    if: result\place = Binding\stands\group || result\place = Binding\stands\module
+                        int: above Lower\job_to_int_lexical\word(job result\container slot)
+                        if: above != 0
+                            return: above
+                    else:
+                        if: result\place != Binding\stands\local && result\place != Binding\stands\field
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
             if: LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
                 return: 2
             return: 0
-        # a Frame that is no call of a method: the head and its list as the call form writes it, head(first second), each part of the list as
-        # it stands; the length and the parent of a Structure are written as the steps of its record
+        # a Frame that is no call of a method: the head and its list as the call form writes it, head(first, second), each part of the list as
+        # it stands, separated by commas, which the printers need where a part starts with a sign; the length and the parent of a Structure are written as the steps of its record
         frame:
             @ExpressionWalk: grouping job\grouping
             @BindingWalk: binding grouping\binding
@@ -566,7 +697,8 @@ Lower:
             @LowerText: out job\body
             @@: slot Expression\walk_node_to_ref\slot(grouping item)
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
-            if: result = 0 || result\noun != Binding\nouns\call || (result\kind != Binding\denotes\door && result\kind != Binding\denotes\system)
+            # a Frame that Binding bound to nothing is the member of a path through sys, sys\alignof(T): written as it stands
+            if: result != 0 && (result\noun != Binding\nouns\call || (result\kind != Binding\denotes\door && result\kind != Binding\denotes\system))
                 return: Lower\job_slot_rule_to_int\refuse(job slot "frame_operand")
             size_t: opened Expression\walk_node_to_size_t\opened(grouping item)
             if: opened = 0U
@@ -575,7 +707,7 @@ Lower:
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
             @lmx: head Names\arena_slot\lookup(arena slot)
             # length(x) and parent(x) are the steps x\length and x\parent of the record of a Structure
-            if: result\kind = Binding\denotes\system && count = 1U && (Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "parent") != 0)
+            if: result != 0 && result\kind = Binding\denotes\system && count = 1U && (Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "parent") != 0)
                 size_t: under Expression\walk_index_number_to_size_t\root(grouping list 0U)
                 int: wrap Lower\job_number_to_int\strength(job under) < 150
                 @char: step "\\length"
@@ -599,7 +731,7 @@ Lower:
                 at := at - 1U
                 if: Lower\job_item_to_int\push(job Expression\walk_index_number_to_size_t\root(grouping list at)) != 0
                     return: 2
-                if: at != 0U && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ' ')) != 0
+                if: at != 0U && (Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ' ')) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ',')) != 0)
                     return: 2
             return: 0
     ---
@@ -621,9 +753,21 @@ Lower:
             # a call that is the statement is written out as it is, its result given away
             if: LowerCall\grouping_node_to_size_t\frame(grouping item) != 0U
                 return: LowerCall\job_root_indent_discard_to_int\prelude(job item indent 1)
+            # sys\changeParent(s p) is the assignment to the parent of s
+            if: form = Expression\forms\infix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") != 0
+                size_t: changed Expression\walk_node_to_size_t\right(grouping item)
+                if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "changeParent") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping Expression\walk_node_to_size_t\left(grouping item))) "sys") != 0
+                    return: Lower\job_root_indent_to_int\parent(job item indent)
             if: form = Expression\forms\infix
+                size_t: compound Lower\arena_lmx_to_int\compound_priority(arena Names\arena_slot\lookup(arena slot))
+                if: compound != 0U
+                    return: Lower\job_root_indent_to_int\compound(job item indent)
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ":=") = 0
-                    return: Lower\job_slot_rule_to_int\refuse(job slot "statement")
+                    # the refusal stands at the first word of the statement, where the reader finds it
+                    size_t: first item
+                    while: Expression\walk_node_to_size_t\left(grouping first) != 0U
+                        first := Expression\walk_node_to_size_t\left(grouping first)
+                    return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping first) "statement_sign")
                 # the head of an assignment is a place the printers write as an assignment head: a dereference of a place is not one yet
                 # (the request H5 to P2), so it is refused by its rule and not written through a temporary
                 size_t: head Expression\walk_node_to_size_t\left(grouping item)
@@ -651,7 +795,7 @@ Lower:
                     return: 2
                 return: 0
             if: form != Expression\forms\operand
-                return: Lower\job_slot_rule_to_int\refuse(job slot "statement")
+                return: Lower\job_slot_rule_to_int\refuse(job slot "statement_form")
             int: field Printer\arena_place\field(arena slot)
             # the lines of a block under the line of its head are an anonymous Structure that follows the condition: a group of several
             # statements, whose list is a block of the same indent
@@ -677,14 +821,88 @@ Lower:
                 return: 0
             if: field = Printer\field\atom
                 @lmx: word Names\arena_slot\lookup(arena slot)
-                if: Printer\arena_name_word\equals(arena word "break") = 0 && Printer\arena_name_word\equals(arena word "continue") = 0
-                    return: Lower\job_slot_rule_to_int\refuse(job slot "statement")
+                if: Printer\arena_name_word\equals(arena word "break") = 0 && Printer\arena_name_word\equals(arena word "continue") = 0 && Printer\arena_name_word\equals(arena word "return") = 0
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "statement_word")
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out word) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
                     return: 2
                 return: 0
             if: field != Printer\field\frame
-                return: Lower\job_slot_rule_to_int\refuse(job slot "statement")
+                return: Lower\job_slot_rule_to_int\refuse(job slot "statement_field")
             return: Lower\job_root_indent_to_int\frame(job item indent)
+        # sys\changeParent(s p): the parent of s is p, s\parent := cast((@lmx), p); what s and p call is written out first, and s is in brackets where it binds
+        # looser than a step
+        parent:
+            @ExpressionWalk: grouping job\grouping
+            @KernelArena: arena grouping\binding\arena
+            @LowerText: out job\body
+            size_t: frame Expression\walk_node_to_size_t\right(grouping root)
+            size_t: opened Expression\walk_node_to_size_t\opened(grouping frame)
+            if: opened = 0U || Expression\walk_index_to_size_t\roots(grouping opened - 1U) != 2U
+                return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping frame) "change_parent_form")
+            size_t: child Expression\walk_index_number_to_size_t\root(grouping opened - 1U 0U)
+            size_t: above Expression\walk_index_number_to_size_t\root(grouping opened - 1U 1U)
+            int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job root indent 0)
+            if: prepared != 0
+                return: prepared
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                return: 2
+            int: wrap Lower\job_number_to_int\strength(job child) < 150
+            if: wrap != 0 && LowerOut\text_char_to_int\put(out '(') != 0
+                return: 2
+            int: written Lower\job_node_to_int\expression(job child)
+            if: written != 0
+                return: written
+            if: wrap != 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out "\\parent := cast((@lmx), ") != 0
+                return: 2
+            written := Lower\job_node_to_int\expression(job above)
+            if: written != 0
+                return: written
+            if: LowerOut\text_word_to_int\add(out "),\n") != 0
+                return: 2
+            return: 0
+        # an assignment with an operation, a += b: the head is assigned the head with the operation and the value, a := a + b; the head is written twice, so
+        # that a call in it is refused, and the value is in brackets where it binds as loosely as the operation or looser
+        compound:
+            @ExpressionWalk: grouping job\grouping
+            @KernelArena: arena grouping\binding\arena
+            @LowerText: out job\body
+            @@: slot Expression\walk_node_to_ref\slot(grouping root)
+            @lmx: sign Names\arena_slot\lookup(arena slot)
+            size_t: priority Lower\arena_lmx_to_int\compound_priority(arena sign)
+            size_t: head Expression\walk_node_to_size_t\left(grouping root)
+            size_t: value Expression\walk_node_to_size_t\right(grouping root)
+            if: Expression\walk_node_to_int\form(grouping head) = Expression\forms\prefix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping head)) "\\") != 0
+                return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "deref_head")
+            if: LowerCall\job_root_indent_discard_to_int\calls(job head indent 0) != 0
+                return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "call_in_head")
+            int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job value indent 0)
+            if: prepared != 0
+                return: prepared
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                return: 2
+            int: written Lower\job_node_to_int\expression(job head)
+            if: written != 0
+                return: written
+            if: LowerOut\text_word_to_int\add(out " := ") != 0
+                return: 2
+            written := Lower\job_node_to_int\expression(job head)
+            if: written != 0
+                return: written
+            if: LowerOut\text_char_to_int\put(out ' ') != 0 || LowerOut\text_bytes_count_to_int\add(out (cast: (@char) sign\storage) length(sign) - 1U) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
+                return: 2
+            int: wrap Lower\job_number_to_int\strength(job value) <= (cast: (int) priority)
+            if: wrap != 0 && LowerOut\text_char_to_int\put(out '(') != 0
+                return: 2
+            written := Lower\job_node_to_int\expression(job value)
+            if: written != 0
+                return: written
+            if: wrap != 0 && LowerOut\text_char_to_int\put(out ')') != 0
+                return: 2
+            if: LowerOut\text_word_to_int\add(out ",\n") != 0
+                return: 2
+            return: 0
         # a Frame of the CODE by its head: return takes the first expression of its list, if and while the first for the condition and
         # the rest for their block, a declaration its NAME and its initializer
         frame:
@@ -717,6 +935,17 @@ Lower:
                 if: LowerOut\text_char_to_int\put(out '\n') != 0
                     return: 2
                 return: 0
+            # a declaration whose binding is fixed, const: and immutable: before it on its line
+            if: Printer\arena_name_word\equals(arena head "const") != 0 || Printer\arena_name_word\equals(arena head "immutable") != 0
+                if: count != 1U || Expression\walk_node_to_int\form(grouping Expression\walk_index_number_to_size_t\root(grouping list 0U)) != Expression\forms\operand
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "modifier_form")
+                size_t: wrapped Expression\walk_index_number_to_size_t\root(grouping list 0U)
+                @BindingResult: declared Binding\walk_slot_to_ref_result\result(binding Expression\walk_node_to_ref\slot(grouping wrapped))
+                if: declared = 0 || declared\noun != Binding\nouns\declaration
+                    return: Lower\job_slot_rule_to_int\refuse(job slot "modifier_form")
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out head) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0
+                    return: 2
+                return: Lower\job_root_indent_to_int\declaration(job wrapped 0U)
             # an else follows the if it belongs to: its line, and the lines of its list a step deeper
             if: Printer\arena_name_word\equals(arena head "else") != 0
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "else:\n") != 0
@@ -770,6 +999,19 @@ Lower:
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
             if: result != 0 && result\noun = Binding\nouns\declaration
                 return: Lower\job_root_indent_to_int\declaration(job root indent)
+            # a door of C, or a form of the language, called for what it does: its call form on a line of its own
+            if: result != 0 && result\noun = Binding\nouns\call && (result\kind = Binding\denotes\door || result\kind = Binding\denotes\system)
+                int: prepared_door LowerCall\job_root_indent_discard_to_int\prelude(job root indent 0)
+                if: prepared_door != 0
+                    return: prepared_door
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                    return: 2
+                int: door_text Lower\job_node_to_int\expression(job root)
+                if: door_text != 0
+                    return: door_text
+                if: LowerOut\text_char_to_int\put(out '\n') != 0
+                    return: 2
+                return: 0
             return: Lower\job_slot_rule_to_int\refuse(job slot "frame_head")
         # a local with an expression for its initializer: the head as written, the NAME, then the initializer lowered
         declaration:
@@ -825,8 +1067,8 @@ Lower:
             job\subs := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
             job\sites := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
             job\flags := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
-            job\units := (cast: (@size_t) Memory\count_size\allocate(2U * (grouping\node_count + 2U) sizeof(size_t)))
-            job\path := (cast: (@size_t) Memory\count_size\allocate(2U * (grouping\node_count + 2U) sizeof(size_t)))
+            job\units := (cast: (@size_t) Memory\count_size\allocate(4U * (grouping\node_count + 2U) sizeof(size_t)))
+            job\path := (cast: (@size_t) Memory\count_size\allocate(8U * (grouping\node_count + 2U) sizeof(size_t)))
             int: outcome 2
             if: job\body != 0 && job\prefix != 0 && job\stack != 0 && job\blocks != 0 && job\subs != 0 && job\sites != 0 && job\flags != 0 && job\units != 0 && job\path != 0
                 outcome := Lower\job_to_int\method(job)
@@ -835,6 +1077,7 @@ Lower:
             Memory\address\free(job\stack)
             Memory\address\free(job\blocks)
             Memory\address\free(job\used)
+            Memory\address\free(job\lex)
             Memory\address\free(job\subs)
             Memory\address\free(job\sites)
             Memory\address\free(job\flags)

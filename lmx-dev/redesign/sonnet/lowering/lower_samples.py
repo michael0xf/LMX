@@ -104,7 +104,7 @@ CASES = {
         + frame_lines(1, 1, 8)
         + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
         "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
-        "        int: lm_r1 pair\\sum(e lm_f1)\n"
+        "        int: lm_r1 pair\\sum(e, lm_f1)\n"
         + give_back(1, 1, 8)
         + "        return: lm_r1\n"),
     # the frame of the outer call is taken before its second actual, which is a call of the same group: it finds the cell held, binds its places in
@@ -120,11 +120,11 @@ CASES = {
         + frame_lines(1, 2, 8)
         + "        int: lm_t2_0 10\n        int: lm_t2_1 20\n"
         "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
-        "        int: lm_r2 pair\\sum(e lm_f2)\n"
+        "        int: lm_r2 pair\\sum(e, lm_f2)\n"
         + give_back(1, 2, 8)
         + "        int: lm_t1_0 1\n        int: lm_t1_1 lm_r2\n"
         "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
-        "        int: lm_r1 pair\\sum(e lm_f1)\n"
+        "        int: lm_r1 pair\\sum(e, lm_f1)\n"
         + give_back(1, 1, 8)
         + "        return: lm_r1\n"),
     # a place a call left in the frame is not given again: a call with no actual binds nothing, and a method with no place has no frame
@@ -146,7 +146,7 @@ CASES = {
         + frame_lines(1, 1, 8)
         + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
         "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
-        "        pair\\sum(e lm_f1)\n"
+        "        pair\\sum(e, lm_f1)\n"
         + give_back(1, 1, 8)
         + "        return: 0\n"),
     # a place a call reads, to the left of a later call, is kept first: the call may change it
@@ -162,7 +162,7 @@ CASES = {
         + frame_lines(2, 2, 8)
         + "        int: lm_t2_0 1\n        int: lm_t2_1 2\n"
         "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
-        "        int: lm_r2 pair\\sum(e lm_f2)\n"
+        "        int: lm_r2 pair\\sum(e, lm_f2)\n"
         + give_back(2, 2, 8)
         + "        return: lm_s1 + lm_r2\n"),
     # a place a call reads, to the right of the last call, needs no keeping
@@ -177,9 +177,82 @@ CASES = {
         + frame_lines(2, 1, 8)
         + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
         "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
-        "        int: lm_r1 pair\\sum(e lm_f1)\n"
+        "        int: lm_r1 pair\\sum(e, lm_f1)\n"
         + give_back(2, 1, 8)
         + "        return: lm_r1 + f\\x\n"),
+    # a || whose right side calls: the right side is carried out only where the left side is 0; so it stands in the else of the test of the left side, and the value
+    # of the || is a variable the block gives (1 where the left side is not 0, else the right side compared with 0)
+    "circuit_or": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    return: int\n    run:\n"
+        "        if: pair\\sum(1 2) != 0 || pair\\sum(3 4) != 0\n            return: 1\n        return: 0\n",
+        "struct: Frame_1\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "pair:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        Frame_1: lm_local_1\n"
+        "        int: lm_s1 0\n"
+        + frame_lines(1, 2, 8)
+        + "        int: lm_t2_0 1\n        int: lm_t2_1 2\n"
+        "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
+        "        int: lm_r2 pair\\sum(e, lm_f2)\n"
+        + give_back(1, 2, 8)
+        + "        if: lm_r2 != 0\n            lm_s1 := 1,\n        else:\n"
+        + frame_lines(1, 3, 12)
+        + "            int: lm_t3_0 3\n            int: lm_t3_1 4\n"
+        "            lm_f3\\a := lm_t3_0,\n            lm_f3\\b := lm_t3_1,\n"
+        "            int: lm_r3 pair\\sum(e, lm_f3)\n"
+        + give_back(1, 3, 12)
+        + "            lm_s1 := lm_r3 != 0,\n"
+        "        if: lm_s1\n            return: 1\n        return: 0\n"),
+    # a && whose right side calls: the right side stands in the block of the test of the left side, which is the whole of it
+    "circuit_and": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    return: int\n    run:\n"
+        "        if: pair\\sum(1 2) = 3 && pair\\sum(3 4) = 7\n            return: 1\n        return: 0\n",
+        "struct: Frame_1\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "pair:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        Frame_1: lm_local_1\n"
+        "        int: lm_s1 0\n"
+        + frame_lines(1, 2, 8)
+        + "        int: lm_t2_0 1\n        int: lm_t2_1 2\n"
+        "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
+        "        int: lm_r2 pair\\sum(e, lm_f2)\n"
+        + give_back(1, 2, 8)
+        + "        if: lm_r2 = 3\n"
+        + frame_lines(1, 3, 12)
+        + "            int: lm_t3_0 3\n            int: lm_t3_1 4\n"
+        "            lm_f3\\a := lm_t3_0,\n            lm_f3\\b := lm_t3_1,\n"
+        "            int: lm_r3 pair\\sum(e, lm_f3)\n"
+        + give_back(1, 3, 12)
+        + "            lm_s1 := lm_r3 = 7,\n"
+        "        if: lm_s1\n            return: 1\n        return: 0\n"),
+    # a place of a group above the method: the frame of that group is taken from the context when the function starts, and where the cell holds none the function has a
+    # frame of its own with the defaults, which is not put in the cell
+    "lexical_place_default": whole(
+        "outer:\n    int: x 5\n    inner:\n        return: int\n        get:\n            return: x\nprobe:\n    return: int\n    run:\n        return: outer\\inner\\get()\n",
+        "struct: Frame_1\n    int: x 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\x := 5,\n"
+        "outer:\n    inner:\n        @Ctx: e\n        return: int\n        get:\n"
+        "            @Frame_1: lm_x1 e\\cells[0]\n            Frame_1: lm_spare_1\n            if: lm_x1 = 0\n"
+        "                init_Frame_1\\init(@lm_spare_1)\n                lm_x1 := @lm_spare_1,\n"
+        "            return: lm_x1\\x\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: lm_r1 outer\\inner\\get(e)\n        return: lm_r1\n"),
+    # an operation in an assignment is the operation on the head: the head is written twice, and the value in brackets where it binds as loosely as the operation
+    "compound_assignment": case([A, B, C], "int", ["a += 2", "b *= a + c", "c -= b - 1", "return: a"],
+                                ["f\\a := f\\a + 2,", "f\\b := f\\b * (f\\a + f\\c),", "f\\c := f\\c - (f\\b - 1),", "return: f\\a"]),
+    # a word with a square glued to it is the variable and the index in brackets
+    "subscript_operand": case([A, ("@int", "p", "")], "int", ["p[a + 1] := 2", "return: p[1]"], ["f\\p[f\\a + 1] := 2,", "return: f\\p[1]"]),
+    # a door of C called for what it does is a line of its own, in the call form
+    "door_statement": case([("@char", "text", "")], "int", ["c.puts(text)", "return: 0"], ["c.puts(f\\text)", "return: 0"]),
+    # const: stands before the declaration it fixes, on its line
+    "const_declaration": case([("@char", "text", "")], "int", ["const: @char: s text", "return: 0"], ["const: @char: s f\\text", "return: 0"]),
+    # a return with no value is the word
+    "bare_return": case([A], None, ["if: a = 1", "    return", "a := 2"], ["if: f\\a = 1", "    return", "f\\a := 2,"]),
+    # sys\changeParent(s p) is the assignment of p to the parent of s: the design of the lowering (3.3) and the record lmx of the layout
+    "text_change_parent": case([("@lmx", "s", ""), ("@lmx", "p", "")], None, ["sys\\changeParent(s p)"], ["f\\s\\parent := cast((@lmx), f\\p),"]),
+    # a member of the path through sys is written as it stands
+    "sys_alignof": case([], "int", ["size_t: n sys\\alignof(int)", "return: 0"], ["size_t: n sys\\alignof(int)", "return: 0"]),
     # an else follows the if it belongs to, at its indent, and holds the lines of its block
     "else_after_if": whole(
         "probe:\n    int: a 1\n    return: int\n    run:\n        int: i 0\n        if: a = 1\n            i := 5\n        else:\n            i := 6\n        return: i\n",
@@ -201,7 +274,7 @@ CASES = {
         "struct: Frame_1\n    int: a 0\n    @char: text 0\n    size_t: count 0\n",
         "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\a := 1,\n"
         "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
-        "        size_t: n (cast((size_t) f\\a))\n        size_t: m sizeof(int)\n        size_t: k c.strlen(f\\text)\n        return: 0\n"),
+        "        size_t: n (cast((size_t), f\\a))\n        size_t: m sizeof(int)\n        size_t: k c.strlen(f\\text)\n        return: 0\n"),
     # a place the printers do not write as the head of an assignment is refused by the rule that names it, and not written through a temporary
     "refuse_deref_head": refusal([("@int", "p", "")], "int", ["\\p := 3", "return: \\p"], "deref_head"),
     # the priorities are those of C, and the tree of Expression is written in its order with no bracket the priorities do not need

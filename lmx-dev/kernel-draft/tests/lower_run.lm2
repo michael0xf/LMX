@@ -147,12 +147,12 @@ LowerRunCheck:
             if: LowerOut\text_word_to_int\add(out "external:\n    return: int\n    lmx_probe:\n        @@: lm_cells c.calloc(") != 0 || LowerOut\text_number_to_int\write(out unit\frame_count + 1U) != 0 || LowerOut\text_word_to_int\add(out " sizeof(@))\n        @Ctx: lm_e c.calloc(1 sizeof(Ctx))\n        lm_e\\cells := lm_cells,\n") != 0
                 return: 1
             if: number != 0U
-                if: LowerOut\text_word_to_int\add(out "        Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": lm_local\n        init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(@lm_local)\n        lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := @lm_local,\n") != 0
+                if: LowerOut\text_word_to_int\add(out "        Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": lm_local\n        @Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": lm_p @lm_local\n        init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(lm_p)\n        lm_e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := lm_p,\n") != 0
                     return: 1
             if: LowerOut\text_word_to_int\add(out "        int: lm_r ") != 0 || LowerCall\arena_lmx_to_int\path(arena entry out) != 0 || LowerOut\text_word_to_int\add(out "(lm_e") != 0
                 return: 1
             if: number != 0U
-                if: LowerOut\text_word_to_int\add(out " @lm_local") != 0
+                if: LowerOut\text_word_to_int\add(out ", lm_p") != 0
                     return: 1
             if: LowerOut\text_word_to_int\add(out ")\n        c.free(lm_e)\n        c.free(lm_cells)\n        return: lm_r\n") != 0
                 return: 1
@@ -216,6 +216,16 @@ LowerRunCheck:
                 Platform\text\line("L1Unit refused the lowered text:")
                 if: rule != 0
                     Platform\text\line(rule)
+                # the node the printers refused, where it is a Structure
+                if: culprit != 0 && Records\value\type_of((cast: (@byte) culprit)) = Types\arena_to_ref_lmx\structure(arena)
+                    @lmx: shown Printer\arena_structure\text(arena culprit)
+                    if: shown != 0
+                        @char: spelled (cast: (@char) Memory\count_size\allocate(length(shown) + 1U 1U))
+                        if: spelled != 0
+                            Memory\destination_source_count\copy(spelled shown\storage length(shown))
+                            Platform\text\line("at the node:")
+                            Platform\text\line(spelled)
+                            Memory\address\free(spelled)
                 Platform\text\line(methods\bytes)
                 return: 0
             Platform\text\line("=== c")

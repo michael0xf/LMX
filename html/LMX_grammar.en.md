@@ -454,6 +454,7 @@ A structural boundary determines where a body ends. A decrease to an established
 | Boundary | What it completes |
 |---|---|
 | `;` with an open short form | That short form at the current depth |
+| A new line at the short form's own level | That short form: it ends with the return to its level. A block form under it does not end it, because the level stays the same (the author, 10 Dec: «ДЕЙСТВУЕТ ПРАВИЛО "короткая форма заканчивается с возвратом на уровень короткой формы." ДАВНО ОТЛАЖЕННОЕ. Причём это правило универсально работает и для блочной формы -- она не заканчивает короткую форму именно из за того что уровень остаётся тем же (из-за отступа)»). So in `int: n 0` followed by `\p := m` at the same level, the second line begins a new item |
 | A matching `)` or `]` | Its bounded region and any short forms open within it |
 | A decrease to an established source level | The intervening vertical blocks; no closing word is awaited |
 | A level marker or `---` fence | The open tail down to the marker's level |

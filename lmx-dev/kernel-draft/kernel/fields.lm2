@@ -994,15 +994,20 @@ Fields:
         @P0Document: document
         @P0Body: body
         return: @P0Field
-        # the last active field, which a separator marks
+        # the last active field, which a separator marks: of the body, else of the body the later lines of a Frame with a tail
+        # on its line (a wrap) will fill, before the slot kept for it, where the former P0 wrote them in one list
         last_active:
+            @P0Body: from body
             size_t: i body\count
-            while: i != 0U
-                i := i - 1U
-                @P0Field: field body\fields + i
-                if: (field\flags & Fields\flag\inactive) = 0
-                    return: field
-                ---
+            while: from != 0
+                while: i != 0U
+                    i := i - 1U
+                    @P0Field: field from\fields + i
+                    if: (field\flags & Fields\flag\inactive) = 0
+                        return: field
+                    ---
+                i := from\outer_slot
+                from := from\outer
             return: 0
     ---
     document_body_to_ref_P0Body:

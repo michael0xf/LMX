@@ -130,6 +130,11 @@ layout:
         @P0Field: fields
         size_t: count
         size_t: capacity
+        # the wrap of a Frame that had a tail on its line (P0Level): the body that will hold its Structure and the slot of that
+        # body kept for it, so that a separator at the start of its first line marks the field before the slot, as in the one
+        # list the later lines are written in
+        @P0Body: outer
+        size_t: outer_slot
     # a piece of source a reader reads: its bytes, and the line and column of its first one
     P0Slice:
         @char: text

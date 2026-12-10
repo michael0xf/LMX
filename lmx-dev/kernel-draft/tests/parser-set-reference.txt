@@ -6610,3 +6610,3027 @@ tests/parser/current/square_head_path_colon_index.lmxstructure fields=3
   atom "\"
   frame head="items[i]" body=structure fields=1
     atom "x"
+== 821 49 88 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/arr.lmxstructure fields=1
+  frame head="arr" body=structure fields=2
+    atom "1"
+    atom "2"
+== 822 60 200 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/block_in_paren.lmxstructure fields=1
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "b"
+    frame head="ret" body=structure fields=1
+      atom "int"
+== 823 73 149 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_eq_fence.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    atom ""alpha\n    beta""
+  frame head="end" body=structure fields=1
+    atom "doc"
+== 824 71 166 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/block_string_equals_fence.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    atom ""alpha\n=== literal content\nbeta""
+  frame head="end" body=structure fields=1
+    atom "doc"
+== 825 77 230 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_block_string_payload.lmxstructure fields=2
+  frame head="root" body=structure fields=1
+    MIX structure fields=1
+      frame head="text" body=structure fields=1
+        atom ""} stays literal""
+  frame head="end" body=structure fields=1
+    atom "root"
+== 826 78 262 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_inline_multiline_tail.lmxstructure fields=1
+  frame head="print" body=structure fields=3
+    atom "hello"
+    MIX structure fields=2
+      frame head="color" body=structure fields=1
+        atom "red"
+      frame head="style" body=structure fields=1
+        atom "bold"
+    atom "world"
+== 827 75 286 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_margin_next_indent.lmxstructure fields=2
+  frame head="root" body=structure fields=1
+    frame head="child" body=structure fields=2
+      MIX structure fields=1
+        frame head="style" body=structure fields=1
+          atom "x"
+      atom "item"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 828 79 324 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_margin_run_next_indent.lmxstructure fields=2
+  frame head="root" body=structure fields=3
+    MIX structure fields=1
+      frame head="style" body=structure fields=1
+        atom "x"
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "y"
+    atom "item"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 829 63 299 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_nested.lmxstructure fields=2
+  frame head="root" body=structure fields=2
+    MIX structure fields=3
+      atom "outer"
+      MIX structure fields=1
+        atom "inner"
+      atom "more"
+    frame head="child" body=structure fields=1
+      atom "ok"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 830 77 231 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_prefix_dotted_indent.lmxstructure fields=2
+  frame head="root" body=structure fields=2
+    MIX structure fields=1
+      frame head="style" body=structure fields=1
+        atom "x"
+    atom "item"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 831 75 231 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_prefix_eats_indent.lmxstructure fields=2
+  frame head="root" body=structure fields=2
+    MIX structure fields=1
+      frame head="style" body=structure fields=1
+        atom "x"
+    atom "item"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 832 70 233 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_prefix_indent.lmxstructure fields=2
+  frame head="root" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "item"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 833 69 196 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_quoted_close.lmxstructure fields=1
+  frame head="print" body=structure fields=3
+    atom "hello"
+    MIX structure fields=1
+      frame head="text" body=structure fields=1
+        atom ""2 } 3""
+    atom "world"
+== 834 66 288 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/brace_mark_tail_line.lmxstructure fields=2
+  frame head="root" body=structure fields=1
+    frame head="item" body=structure fields=2
+      atom "value"
+      MIX structure fields=1
+        frame head="color" body=structure fields=1
+          atom "red"
+  frame head="end" body=structure fields=1
+    atom "root"
+== 835 72 390 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/comma_semicolon_short_form.lmxstructure fields=4
+  frame head="commaShort" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+  frame head="semicolonShort" body=structure fields=1
+    atom "a"
+  structure fields=1
+    atom "b"
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "b"
+    frame head="ret" body=structure fields=1
+      atom "int"
+== 836 63 539 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/dash_fence_length.lmxstructure fields=7
+  structure fields=1
+    atom "anonymous"
+  frame head="block" body=structure fields=1
+    atom "item"
+  frame head="after4" body=structure fields=1
+    atom "ok"
+  frame head="block80" body=structure fields=1
+    atom "item"
+  frame head="after80" body=structure fields=1
+    atom "ok"
+  frame head="outer" body=structure fields=2
+    frame head="inner" body=structure fields=1
+      atom "item"
+    frame head="after" body=structure fields=1
+      atom "ok"
+  frame head="end" body=structure fields=1
+    atom "outer"
+== 837 74 189 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/empty_bounded_structure_body.lmxstructure fields=2
+  frame head="container" body=structure fields=3
+    atom "alpha"
+    structure fields=0
+    atom "omega"
+  frame head="end" body=structure fields=1
+    atom "container"
+== 838 77 241 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/empty_bounded_structure_compact.lmxstructure fields=2
+  frame head="container" body=structure fields=1
+    frame head="call" body=structure fields=3
+      atom "alpha"
+      structure fields=0
+      atom "omega"
+  frame head="end" body=structure fields=1
+    atom "container"
+== 839 64 205 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/empty_colon_frames.lmxstructure fields=3
+  frame head="standalone" body=structure fields=0
+  frame head="next" body=structure fields=0
+  frame head="outer" body=structure fields=1
+    frame head="inner" body=structure fields=0
+== 840 72 92 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/exact_identifier_multiline.lmxstructure fields=1
+  frame head="`alpha
+    beta`" body=structure fields=1
+    atom "value"
+== 841 69 559 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/fixtures/predef_non_lm2.lmxstructure fields=2
+  frame head="table" body=structure fields=4
+    atom "source"
+    frame head="name" body=structure fields=1
+      atom "predefNonLm2Marker"
+    frame head="columns" body=structure fields=2
+      structure fields=1
+        frame head="class" body=structure fields=1
+          atom "class"
+      structure fields=1
+        frame head="int" body=structure fields=1
+          atom "value"
+    frame head="rows" body=structure fields=2
+      atom "marker"
+      atom "1"
+  frame head="end" body=structure fields=1
+    atom "predefNonLm2Marker"
+== 842 89 1045 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/fixtures/serializer_source_marker_roundtrip.lmxstructure fields=4
+  frame head="table" body=structure fields=4
+    atom "source"
+    frame head="name" body=structure fields=1
+      atom "marked"
+    frame head="columns" body=structure fields=2
+      structure fields=1
+        frame head="class" body=structure fields=1
+          atom "class"
+      structure fields=1
+        frame head="int" body=structure fields=1
+          atom "value"
+    frame head="rows" body=structure fields=2
+      atom "markedKey"
+      atom "1"
+  frame head="end" body=structure fields=1
+    atom "marked"
+  frame head="table" body=structure fields=3
+    frame head="name" body=structure fields=1
+      atom "unmarked"
+    frame head="columns" body=structure fields=2
+      structure fields=1
+        frame head="class" body=structure fields=1
+          atom "class"
+      structure fields=1
+        frame head="int" body=structure fields=1
+          atom "value"
+    frame head="rows" body=structure fields=2
+      atom "unmarkedKey"
+      atom "2"
+  frame head="end" body=structure fields=1
+    atom "unmarked"
+== 843 58 298 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/hash_comment.lmxstructure fields=4
+  frame head="print" body=structure fields=1
+    atom "a"
+  frame head="print" body=structure fields=2
+    atom ""# not comment""
+    atom "`# exact`"
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+  frame head="block" body=structure fields=1
+    atom "item"
+== 844 70 255 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/if_else_blank_line_probe.lmxstructure fields=2
+  frame head="if" body=structure fields=2
+    atom "condition"
+    structure fields=1
+      frame head="bodyCall" body=structure fields=0
+  frame head="else" body=structure fields=1
+    frame head="fallbackCall" body=structure fields=0
+== 845 67 255 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/if_else_compact_probe.lmxstructure fields=2
+  frame head="if" body=structure fields=2
+    atom "condition"
+    structure fields=1
+      frame head="bodyCall" body=structure fields=0
+  frame head="else" body=structure fields=1
+    frame head="fallbackCall" body=structure fields=0
+== 846 81 276 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/if_else_dotted_empty_body_gap_probe.lmxstructure fields=3
+  frame head="if" body=structure fields=2
+    atom "condition"
+    structure fields=1
+      frame head="bodyCall" body=structure fields=0
+  frame head="else" body=structure fields=0
+  structure fields=1
+    frame head="fallbackCall" body=structure fields=0
+== 847 88 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/if_else_dotted_nested_empty_body_gap_probe.lmxREFUSED 13 7:7
+== 848 74 276 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/if_else_empty_body_gap_probe.lmxstructure fields=3
+  frame head="if" body=structure fields=2
+    atom "condition"
+    structure fields=1
+      frame head="bodyCall" body=structure fields=0
+  frame head="else" body=structure fields=0
+  structure fields=1
+    frame head="fallbackCall" body=structure fields=0
+== 849 81 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_block_string_fence_too_long.lmxREFUSED 23 1:1
+== 850 71 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_block_string_hash.lmxREFUSED 29 1:1
+== 851 80 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_block_string_trailing_text.lmxREFUSED 29 1:1
+== 852 82 15 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_eq_unclosed.lmxREFUSED 20 2:1
+== 853 73 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_brace_mark_unclosed.lmxREFUSED 31 2:1
+== 854 73 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_dash_fence_too_long.lmxREFUSED 25 3:1
+== 855 77 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_dash_fence_trailer_word.lmxREFUSED 26 5:3
+== 856 78 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_dash_fence_trailing_text.lmxREFUSED 26 3:1
+== 857 90 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_fence_too_long.lmxREFUSED 23 2:1
+== 858 80 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_hash.lmxREFUSED 29 2:1
+== 859 82 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_dash_fence_too_long.lmxREFUSED 25 3:1
+== 860 89 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_fence_too_long.lmxREFUSED 23 2:1
+== 861 79 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_hash.lmxREFUSED 27 2:1
+== 862 77 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_paren.lmxREFUSED 5 1:9
+== 863 78 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_string.lmxREFUSED 19 1:15
+== 864 76 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_index_bracket_unclosed.lmxREFUSED 5 1:13
+== 865 77 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_missing_quote_separator.lmxREFUSED 18 1:14
+== 866 75 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_multilevel_plain_open.lmxREFUSED 13 2:5
+== 867 80 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_paren_bounded_level_return.lmxREFUSED 5 2:7
+== 868 85 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_python_string_missing_separator.lmxREFUSED 18 1:18
+== 869 83 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_double.lmxREFUSED 4 1:7
+== 870 83 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_single.lmxREFUSED 4 1:7
+== 871 80 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmxREFUSED 23 1:1
+== 872 70 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmxREFUSED 27 1:1
+== 873 79 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmxREFUSED 27 1:1
+== 874 74 15 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_raw_comment_unclosed.lmxREFUSED 24 1:1
+== 875 68 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_string_newline.lmxREFUSED 19 2:17
+== 876 92 14 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/invalid_tail_cutter_does_not_close_parenthesis.lmxREFUSED 5 1:2
+== 877 61 245 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/multiline_paren.lmxstructure fields=2
+  frame head="calc" body=structure fields=1
+    frame head="value" body=structure fields=1
+      structure fields=3
+        atom "1"
+        atom "+"
+        atom "2"
+  frame head="end" body=structure fields=1
+    atom "calc"
+== 878 61 191 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/multiline_quote.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    frame head="text" body=structure fields=1
+      atom ""alphabeta""
+  frame head="end" body=structure fields=1
+    atom "doc"
+== 879 61 299 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/named_end_frame.lmxstructure fields=2
+  frame head="record" body=structure fields=2
+    atom "sample"
+    structure fields=2
+      frame head="id" body=structure fields=1
+        atom "1"
+      frame head="name" body=structure fields=1
+        atom "smoke"
+  frame head="end" body=structure fields=1
+    atom "sample"
+== 880 60 326 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/operator_atoms.lmxstructure fields=3
+  frame head="print" body=structure fields=4
+    atom "a"
+    atom "+"
+    atom "b"
+    atom "c"
+  frame head="print" body=structure fields=4
+    atom "a"
+    atom "+"
+    atom "b"
+    atom "c"
+  frame head="print" body=structure fields=1
+    structure fields=3
+      atom "a"
+      atom "+"
+      atom "b"
+== 881 55 319 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_dotted.lmxstructure fields=1
+  frame head="label0" body=structure fields=4
+    structure fields=3
+      atom "1"
+      atom "+"
+      atom "2"
+    frame head="arg0" body=structure fields=2
+      atom "1"
+      atom "2"
+    atom "arg1"
+    structure fields=1
+      frame head="label1" body=structure fields=1
+        atom "value"
+== 882 72 99 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/A_compact_f_paren.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+== 883 81 324 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/A_header_then_body.lmxstructure fields=2
+  frame head="fn" body=structure fields=4
+    atom "test"
+    structure fields=1
+      frame head="int" body=structure fields=1
+        atom "arg"
+    structure fields=1
+      atom "int"
+    structure fields=2
+      atom "body"
+      atom "body"
+  frame head="end" body=structure fields=1
+    atom "test"
+== 884 69 99 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/A_inline_f_abc.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    atom "c"
+== 885 75 115 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/A_vertical_no_inline.lmxstructure fields=1
+  frame head="receiver" body=structure fields=3
+    atom "arg0"
+    atom "arg1"
+    atom "arg2"
+== 886 74 136 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/B_call_int_a_semi_b.lmxstructure fields=1
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=1
+      atom "a"
+    atom "b"
+== 887 72 200 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/B_call_int_ab_ret.lmxstructure fields=1
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "b"
+    frame head="ret" body=structure fields=1
+      atom "int"
+== 888 62 95 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/B_comma.lmxstructure fields=1
+  frame head="head" body=structure fields=2
+    atom "arg0"
+    atom "arg1"
+== 889 72 124 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/B_print_ab_semi_c.lmxstructure fields=2
+  frame head="print" body=structure fields=2
+    atom "a"
+    atom "b"
+  structure fields=1
+    atom "c"
+== 890 71 136 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/B_repeat_decl_p0.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "x"
+    atom "5"
+  structure fields=2
+    atom "y"
+    atom "10"
+== 891 66 116 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/B_semicolon.lmxstructure fields=2
+  frame head="head" body=structure fields=1
+    atom "arg0"
+  structure fields=1
+    atom "arg1"
+== 892 69 15 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/C_nested_short.lmxREFUSED 13 2:5
+== 893 68 131 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/D_utf8_inline.lmxstructure fields=1
+  frame head="L1" body=structure fields=1
+    frame head="utf8" body=structure fields=1
+      atom ""raw text""
+== 894 70 131 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/D_utf8_vertical.lmxstructure fields=1
+  frame head="L1" body=structure fields=1
+    frame head="utf8" body=structure fields=1
+      atom ""raw text""
+== 895 71 95 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/E_dash_anon_pair.lmxstructure fields=2
+  structure fields=1
+    atom "body1"
+  structure fields=1
+    atom "body2"
+== 896 73 95 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/E_dotted_anon_pair.lmxstructure fields=2
+  structure fields=1
+    atom "body1"
+  structure fields=1
+    atom "body2"
+== 897 69 184 0 0 0 0 0 0
+tests/parser/imported/03-l1/tests/p0_tree_contract/F_trailer_word.lmxstructure fields=2
+  structure fields=2
+    atom "block0"
+    atom "block0"
+  structure fields=2
+    atom "trailer_word"
+    structure fields=2
+      atom "block1"
+      atom "block1"
+== 898 78 711 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/G_fn_nested_cut.lmxstructure fields=2
+  frame head="fn" body=structure fields=4
+    atom "outer"
+    structure fields=0
+    structure fields=1
+      atom "int"
+    structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "inner"
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "a"
+        structure fields=1
+          atom "int"
+        structure fields=1
+          frame head="return" body=structure fields=3
+            atom "a"
+            atom "+"
+            atom "1"
+      frame head="int" body=structure fields=2
+        atom "a"
+        atom "1"
+  frame head="return" body=structure fields=1
+    frame head="inner" body=structure fields=1
+      atom "a"
+== 899 78 779 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/G_fn_nested_end.lmxstructure fields=2
+  frame head="fn" body=structure fields=4
+    atom "outer"
+    structure fields=0
+    structure fields=1
+      atom "int"
+    structure fields=3
+      frame head="fn" body=structure fields=4
+        atom "inner"
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "a"
+        structure fields=1
+          atom "int"
+        structure fields=1
+          frame head="return" body=structure fields=3
+            atom "a"
+            atom "+"
+            atom "1"
+      frame head="end" body=structure fields=1
+        atom "inner"
+      frame head="int" body=structure fields=2
+        atom "a"
+        atom "1"
+  frame head="return" body=structure fields=1
+    frame head="inner" body=structure fields=1
+      atom "a"
+== 900 90 185 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/printf_inline_then_vertical.lmxstructure fields=1
+  frame head="printf" body=structure fields=5
+    atom "a"
+    atom "b"
+    atom "c"
+    atom "d"
+    structure fields=3
+      atom "e"
+      atom "f"
+      atom "g"
+== 901 83 146 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/printf_vertical_only.lmxstructure fields=1
+  frame head="printf" body=structure fields=2
+    atom "a"
+    structure fields=3
+      atom "b"
+      atom "c"
+      atom "d"
+== 902 91 158 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/return_colon_comment_trailer.lmxstructure fields=2
+  frame head="fn" body=structure fields=2
+    atom "f"
+    structure fields=1
+      atom "x"
+  frame head="return" body=structure fields=0
+== 903 89 158 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/return_colon_empty_trailer.lmxstructure fields=2
+  frame head="fn" body=structure fields=2
+    atom "f"
+    structure fields=1
+      atom "x"
+  frame head="return" body=structure fields=0
+== 904 89 200 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/p0_tree_contract/return_colon_vertical_body.lmxstructure fields=2
+  frame head="fn" body=structure fields=3
+    atom "test"
+    structure fields=0
+    atom "int"
+  frame head="return" body=structure fields=3
+    atom "5"
+    atom "+"
+    atom "5"
+== 905 69 229 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/paren_bounded_multiline.lmxstructure fields=2
+  frame head="calc" body=structure fields=4
+    atom "v"
+    structure fields=3
+      atom "1"
+      atom "+"
+      atom "1"
+    atom "*"
+    atom "3"
+  frame head="end" body=structure fields=1
+    atom "calc"
+== 906 70 275 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/paren_closer_owner_level.lmxstructure fields=3
+  frame head="call" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "b"
+    frame head="ret" body=structure fields=1
+      atom "int"
+  atom "value"
+  structure fields=3
+    atom "1"
+    atom "+"
+    atom "1"
+== 907 65 280 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/paren_receiver_head.lmxstructure fields=3
+  frame head="()" body=structure fields=1
+    atom "variable"
+  frame head="container" body=structure fields=2
+    structure fields=0
+    frame head="()" body=structure fields=1
+      atom "inner"
+  frame head="end" body=structure fields=1
+    atom "container"
+== 908 71 347 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/positional_skip_separator.lmxstructure fields=3
+  frame head="call" body=structure fields=3
+    atom "a"
+    PositionalSkip atom ""
+    atom "c"
+  frame head="call" body=structure fields=3
+    structure fields=1
+      atom "a"
+    PositionalSkip atom ""
+    structure fields=1
+      atom "c"
+  frame head="call" body=structure fields=2
+    PositionalSkip atom ""
+    atom "a"
+== 909 68 179 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/python_string_in_paren.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom ""a\n) # not syntax\n\"\"\" stays data\nb""
+    atom ""c\n( # not syntax\n''' stays data\nd""
+    atom "tail"
+== 910 81 185 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/python_string_inline_multiline_tail.lmxstructure fields=2
+  frame head="print" body=structure fields=2
+    atom ""hello\n""
+    atom "world"
+  frame head="print" body=structure fields=2
+    atom ""hello\n""
+    atom "world"
+== 911 70 175 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/python_string_quote_runs.lmxstructure fields=1
+  frame head="quotes" body=structure fields=2
+    atom ""one \" two \"\" four \"\"\" five \"\"\"\" done""
+    atom ""one ' two '' four ''' five '''' done""
+== 912 66 254 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/python_string_single.lmxstructure fields=2
+  frame head="pythonstring" body=structure fields=1
+    atom ""single # not a comment\ncolon: stays data\nparen ( stays data\nbackslash is raw: \\' \\n\nsame quote run: '''\n""
+  frame head="next" body=structure fields=1
+    atom "ok"
+== 913 68 168 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/python_string_vertical.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    atom ""\ncolumn zero python-like string\n""
+  frame head="end" body=structure fields=1
+    atom "doc"
+== 914 57 142 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/raw_comment.lmxstructure fields=2
+  frame head="root" body=structure fields=1
+    atom "before"
+  frame head="root" body=structure fields=1
+    atom "after"
+== 915 67 808 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/raw_encoding_examples.lmxstructure fields=6
+  frame head="@" body=structure fields=2
+    atom "u32"
+    frame head="utf32" body=structure fields=1
+      atom ""text utf32""
+  frame head="@" body=structure fields=2
+    atom "u16"
+    frame head="utf16" body=structure fields=1
+      atom ""text utf16""
+  frame head="@" body=structure fields=2
+    atom "u32"
+    frame head="utf32" body=structure fields=1
+      atom ""text utf32""
+  frame head="String" body=structure fields=2
+    atom "u32"
+    frame head="utf32" body=structure fields=1
+      atom ""text utf32""
+  frame head="String" body=structure fields=2
+    atom "u16"
+    frame head="utf16" body=structure fields=1
+      atom ""text utf16""
+  frame head="String" body=structure fields=2
+    atom "u32"
+    frame head="utf32" body=structure fields=1
+      atom ""text utf32""
+== 916 64 2166 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/repeat_head_groups.lmxstructure fields=2
+  frame head="L2" body=structure fields=2
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=13
+          frame head="int" body=structure fields=2
+            atom "x"
+            atom "5"
+          structure fields=2
+            atom "y"
+            atom "10"
+          structure fields=2
+            atom "z"
+            atom "15"
+          frame head="int" body=structure fields=2
+            atom "a"
+            atom "1"
+          structure fields=2
+            atom "b"
+            atom "2"
+          structure fields=2
+            atom "c"
+            atom "3"
+          frame head="@" body=structure fields=3
+            atom "int"
+            atom "px"
+            atom "0"
+          structure fields=2
+            atom "py"
+            atom "0"
+          frame head="[]" body=structure fields=6
+            atom "int"
+            atom "arr"
+            atom "3"
+            atom "1"
+            atom "2"
+            atom "3"
+          structure fields=5
+            atom "other"
+            atom "3"
+            atom "4"
+            atom "5"
+            atom "6"
+          frame head="[2][2]" body=structure fields=1
+            structure fields=2
+              atom "int"
+              atom "grouped"
+          structure fields=1
+            atom "grouped2"
+          frame head="return" body=structure fields=23
+            atom "x"
+            atom "!="
+            atom "5"
+            atom "||"
+            atom "y"
+            atom "!="
+            atom "10"
+            atom "||"
+            atom "z"
+            atom "!="
+            atom "15"
+            atom "||"
+            atom "a"
+            atom "!="
+            atom "1"
+            atom "||"
+            atom "b"
+            atom "!="
+            atom "2"
+            atom "||"
+            atom "c"
+            atom "!="
+            atom "3"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 917 82 350 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/return_inside_block_body_not_trailer.lmxstructure fields=2
+  frame head="L2" body=structure fields=1
+    frame head="fn" body=structure fields=3
+      frame head="test" body=structure fields=0
+      structure fields=1
+        atom "u16"
+      structure fields=1
+        frame head="return" body=structure fields=1
+          atom "1"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 918 78 237 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/return_inside_parenthesized_form.lmxstructure fields=1
+  frame head="fn" body=structure fields=3
+    frame head="test" body=structure fields=0
+    structure fields=1
+      atom "u16"
+    structure fields=1
+      frame head="return" body=structure fields=1
+        atom "1"
+== 919 74 267 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/short_block_string_then_args.lmxstructure fields=2
+  frame head="short" body=structure fields=3
+    structure fields=1
+      atom ""test""
+    atom "arg2"
+    atom "arg3"
+  frame head="short_relaxed" body=structure fields=3
+    structure fields=1
+      atom ""test""
+    atom "arg2"
+    atom "arg3"
+== 920 60 328 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/short_in_paren.lmxstructure fields=2
+  frame head="f" body=structure fields=6
+    atom "a"
+    atom "b"
+    atom "c"
+    atom "d"
+    frame head="e" body=structure fields=2
+      atom "hello"
+      atom "world"
+    atom "f"
+  frame head="g" body=structure fields=1
+    frame head="e" body=structure fields=2
+      atom "hello"
+      atom "world"
+== 921 72 195 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/string_continuation_indent.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    frame head="text" body=structure fields=1
+      atom ""alpha    beta""
+  frame head="end" body=structure fields=1
+    atom "doc"
+== 922 48 16 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/t1.lmxREFUSED 17 82:9
+== 923 48 17 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/t2.lmxREFUSED 17 127:9
+== 924 58 1985 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/tail_cutters.lmxstructure fields=2
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=2
+      frame head="meta" body=structure fields=5
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        frame head="season" body=structure fields=1
+          atom "2026"
+        frame head="source" body=structure fields=2
+          frame head="organization" body=structure fields=1
+            atom "`Field Bureau`"
+          frame head="system" body=structure fields=1
+            atom "`manual survey`"
+        frame head="location" body=structure fields=2
+          frame head="country" body=structure fields=1
+            atom "Uruguay"
+          frame head="region" body=structure fields=1
+            atom "`north field group`"
+        frame head="note" body=structure fields=1
+          atom ""This part is XML-like tree data: nested named Structures.""
+      frame head="table" body=structure fields=2
+        frame head="columns" body=structure fields=5
+          frame head="int" body=structure fields=1
+            atom "id"
+          frame head="Text" body=structure fields=1
+            atom "region"
+          frame head="Text" body=structure fields=1
+            atom "crop"
+          frame head="real" body=structure fields=1
+            atom "tons"
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
+        frame head="rows" body=structure fields=20
+          atom "1"
+          atom "`north field`"
+          atom "wheat"
+          atom "12.5"
+          atom "0.14"
+          atom "2"
+          atom "`south field`"
+          atom "corn"
+          atom "8.75"
+          atom "0.19"
+          atom "3"
+          atom "`east ridge`"
+          atom "barley"
+          atom "1e+01"
+          atom "0.16"
+          atom "4"
+          atom "`river lowland`"
+          atom "rice"
+          atom "21.3"
+          atom "0.22"
+  frame head="end" body=structure fields=1
+    atom "harvest"
+== 925 69 448 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/tail_multilevel_cutters.lmxstructure fields=4
+  frame head="fn" body=structure fields=2
+    atom "square"
+    structure fields=1
+      frame head="body" body=structure fields=1
+        frame head="value" body=structure fields=1
+          atom "x"
+  frame head="return" body=structure fields=1
+    atom "x"
+  frame head="loop" body=structure fields=1
+    frame head="body" body=structure fields=1
+      atom "tick"
+  frame head="until" body=structure fields=1
+    atom "done"
+== 926 65 448 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/tail_receiver_words.lmxstructure fields=4
+  frame head="fn" body=structure fields=2
+    atom "square"
+    structure fields=1
+      frame head="body" body=structure fields=1
+        frame head="value" body=structure fields=1
+          atom "x"
+  frame head="return" body=structure fields=1
+    atom "x"
+  frame head="loop" body=structure fields=1
+    frame head="body" body=structure fields=1
+      atom "tick"
+  frame head="until" body=structure fields=1
+    atom "done"
+== 927 75 520 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/tail_words_in_short_and_paren.lmxstructure fields=2
+  frame head="box" body=structure fields=1
+    frame head="end" body=structure fields=2
+      atom "value"
+      frame head="return" body=structure fields=2
+        atom "item"
+        frame head="until" body=structure fields=1
+          atom "done"
+  frame head="line" body=structure fields=1
+    frame head="end" body=structure fields=2
+      atom "value"
+      frame head="return" body=structure fields=2
+        atom "item"
+        frame head="until" body=structure fields=1
+          atom "done"
+== 928 50 3216 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/test.lmxstructure fields=6
+  frame head="fn" body=structure fields=3
+    frame head="test" body=structure fields=1
+      frame head="int" body=structure fields=1
+        atom "a"
+    structure fields=1
+      atom "int"
+    frame head="return" body=structure fields=3
+      atom "a"
+      atom "+"
+      atom "1"
+  frame head="f" body=structure fields=9
+    atom "a"
+    atom "b"
+    atom "c"
+    atom "d"
+    frame head="e" body=structure fields=2
+      atom "hello"
+      atom "world"
+    frame head="print" body=structure fields=2
+      atom "test1"
+      atom "test2"
+    atom "print"
+    atom "prijt"
+    atom "f"
+  frame head="f" body=structure fields=9
+    atom "a"
+    atom "b"
+    atom "c"
+    atom "d"
+    frame head="e" body=structure fields=2
+      atom "hello"
+      atom "world"
+    atom "print"
+    atom "print"
+    atom "prijt"
+    frame head="fn" body=structure fields=3
+      frame head="test" body=structure fields=1
+        frame head="int" body=structure fields=1
+          atom "a"
+      structure fields=1
+        atom "int"
+      frame head="return" body=structure fields=3
+        atom "a"
+        atom "+"
+        atom "1"
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=1
+      frame head="meta" body=structure fields=5
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        frame head="season" body=structure fields=1
+          atom "2026"
+        frame head="source" body=structure fields=2
+          frame head="organization" body=structure fields=1
+            atom "`Field Bureau`"
+          frame head="system" body=structure fields=1
+            atom "`manual survey`"
+        frame head="location" body=structure fields=2
+          frame head="country" body=structure fields=1
+            atom "Uruguay"
+          frame head="region" body=structure fields=1
+            atom "`north field group`"
+        frame head="note" body=structure fields=1
+          atom ""This part is XML-like tree data: nested named Structures.""
+  structure fields=1
+    frame head="table" body=structure fields=2
+      frame head="columns" body=structure fields=5
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "id"
+        structure fields=1
+          frame head="Text" body=structure fields=1
+            atom "region"
+        structure fields=1
+          frame head="Text" body=structure fields=1
+            atom "crop"
+        structure fields=1
+          frame head="real" body=structure fields=1
+            atom "tons"
+        structure fields=1
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
+      frame head="rows" body=structure fields=20
+        atom "1"
+        atom "`north field`"
+        atom "wheat"
+        atom "12.5"
+        atom "0.14"
+        atom "2"
+        atom "`south field`"
+        atom "corn"
+        atom "8.75"
+        atom "0.19"
+        atom "3"
+        atom "`east ridge`"
+        atom "barley"
+        atom "1e+01"
+        atom "0.16"
+        atom "4"
+        atom "`river lowland`"
+        atom "rice"
+        atom "21.3"
+        atom "0.22"
+  frame head="end" body=structure fields=1
+    atom "harvest"
+== 929 51 1985 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/test2.lmxstructure fields=2
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=2
+      frame head="meta" body=structure fields=5
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        frame head="season" body=structure fields=1
+          atom "2026"
+        frame head="source" body=structure fields=2
+          frame head="organization" body=structure fields=1
+            atom "`Field Bureau`"
+          frame head="system" body=structure fields=1
+            atom "`manual survey`"
+        frame head="location" body=structure fields=2
+          frame head="country" body=structure fields=1
+            atom "Uruguay"
+          frame head="region" body=structure fields=1
+            atom "`north field group`"
+        frame head="note" body=structure fields=1
+          atom ""This part is XML-like tree data: nested named Structures.""
+      frame head="table" body=structure fields=2
+        frame head="columns" body=structure fields=5
+          frame head="int" body=structure fields=1
+            atom "id"
+          frame head="Text" body=structure fields=1
+            atom "region"
+          frame head="Text" body=structure fields=1
+            atom "crop"
+          frame head="real" body=structure fields=1
+            atom "tons"
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
+        frame head="rows" body=structure fields=20
+          atom "1"
+          atom "`north field`"
+          atom "wheat"
+          atom "12.5"
+          atom "0.14"
+          atom "2"
+          atom "`south field`"
+          atom "corn"
+          atom "8.75"
+          atom "0.19"
+          atom "3"
+          atom "`east ridge`"
+          atom "barley"
+          atom "1e+01"
+          atom "0.16"
+          atom "4"
+          atom "`river lowland`"
+          atom "rice"
+          atom "21.3"
+          atom "0.22"
+  frame head="end" body=structure fields=1
+    atom "harvest"
+== 930 58 1923 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/test2_strict.lmxstructure fields=1
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=2
+      frame head="meta" body=structure fields=5
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        frame head="season" body=structure fields=1
+          atom "2026"
+        frame head="source" body=structure fields=2
+          frame head="organization" body=structure fields=1
+            atom "`Field Bureau`"
+          frame head="system" body=structure fields=1
+            atom "`manual survey`"
+        frame head="location" body=structure fields=2
+          frame head="country" body=structure fields=1
+            atom "Uruguay"
+          frame head="region" body=structure fields=1
+            atom "`north field group`"
+        frame head="note" body=structure fields=1
+          atom ""This part is XML-like tree data: nested named Structures.""
+      frame head="table" body=structure fields=2
+        frame head="columns" body=structure fields=5
+          frame head="int" body=structure fields=1
+            atom "id"
+          frame head="Text" body=structure fields=1
+            atom "region"
+          frame head="Text" body=structure fields=1
+            atom "crop"
+          frame head="real" body=structure fields=1
+            atom "tons"
+          frame head="decimal" body=structure fields=1
+            atom "moisture"
+        frame head="rows" body=structure fields=20
+          atom "1"
+          atom "`north field`"
+          atom "wheat"
+          atom "12.5"
+          atom "0.14"
+          atom "2"
+          atom "`south field`"
+          atom "corn"
+          atom "8.75"
+          atom "0.19"
+          atom "3"
+          atom "`east ridge`"
+          atom "barley"
+          atom "1e+01"
+          atom "0.16"
+          atom "4"
+          atom "`river lowland`"
+          atom "rice"
+          atom "21.3"
+          atom "0.22"
+== 931 78 2361 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_contextual_literal_none_ok.lmxstructure fields=2
+  frame head="L2" body=structure fields=2
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=18
+          frame head="int" body=structure fields=1
+            atom "var"
+          frame head="None" body=structure fields=1
+            atom "var"
+          frame head="int" body=structure fields=2
+            atom "var2"
+            atom "OK"
+          frame head="int8" body=structure fields=2
+            atom "raw"
+            atom "false"
+          frame head="Boolean" body=structure fields=2
+            atom "state"
+            atom "None"
+          frame head="Boolean" body=structure fields=2
+            atom "no"
+            atom "false"
+          frame head="Boolean" body=structure fields=2
+            atom "yes"
+            atom "true"
+          frame head="Boolean" body=structure fields=2
+            atom "status"
+            atom "OK"
+          frame head="Boolean" body=structure fields=2
+            atom "legacy"
+            atom "None"
+          frame head="assert" body=structure fields=3
+            atom "var"
+            atom "="
+            atom "None"
+          frame head="assert" body=structure fields=3
+            atom "var2"
+            atom "="
+            atom "OK"
+          frame head="assert" body=structure fields=3
+            atom "raw"
+            atom "="
+            atom "false"
+          frame head="assert" body=structure fields=3
+            atom "state"
+            atom "="
+            atom "None"
+          frame head="assert" body=structure fields=3
+            atom "no"
+            atom "="
+            atom "false"
+          frame head="assert" body=structure fields=3
+            atom "yes"
+            atom "="
+            atom "true"
+          frame head="assert" body=structure fields=3
+            atom "status"
+            atom "="
+            atom "OK"
+          frame head="assert" body=structure fields=3
+            atom "legacy"
+            atom "="
+            atom "None"
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 932 72 1170 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_l4_generic_table_key.lmxstructure fields=3
+  frame head="L2" body=structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.generic-key.smoke`"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "key"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "value"
+      frame head="rows" body=structure fields=2
+        atom "sample"
+        atom "ok"
+    frame head="end" body=structure fields=1
+      atom "`registry.generic-key.smoke`"
+  structure fields=2
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 933 75 1859 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_registry_default_lookup.lmxstructure fields=3
+  frame head="L2" body=structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "namespace"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "`receiver.type`"
+      frame head="rows" body=structure fields=2
+        atom "default"
+        atom "`receiver.statement`"
+    frame head="end" body=structure fields=1
+      atom "namespace"
+  structure fields=4
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`receiver.statement`"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="binding" body=structure fields=1
+            atom "receiver"
+      frame head="rows" body=structure fields=2
+        atom "default"
+        atom "lm_trans_statement_emit_assert"
+    frame head="end" body=structure fields=1
+      atom "`receiver.statement`"
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=2
+          frame head="customAssert" body=structure fields=3
+            atom "1"
+            atom "="
+            atom "1"
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 934 71 1798 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_registry_empty_join.lmxstructure fields=3
+  frame head="L2" body=structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "int8"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="int8" body=structure fields=1
+            atom "`context literal`"
+      frame head="rows" body=structure fields=0
+    frame head="end" body=structure fields=1
+      atom "int8"
+  structure fields=4
+    frame head="join" body=structure fields=3
+      structure fields=1
+        atom "int8"
+      atom "Boolean"
+      structure fields=3
+        atom "source"
+        frame head="columns" body=structure fields=2
+          structure fields=1
+            frame head="class" body=structure fields=1
+              atom "class"
+          structure fields=1
+            frame head="int8" body=structure fields=1
+              atom "`context literal`"
+        frame head="rows" body=structure fields=9
+          atom "None"
+          atom "-"
+          atom "1"
+          atom "false"
+          atom "0"
+          atom "true"
+          atom "1"
+          atom "OK"
+          atom "1"
+    frame head="end" body=structure fields=1
+      atom "Boolean"
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 935 72 1297 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_registry_multicolumn.lmxstructure fields=3
+  frame head="L2" body=structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.multicolumn.smoke`"
+      frame head="columns" body=structure fields=3
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "left"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "right"
+      frame head="rows" body=structure fields=3
+        atom "sample"
+        atom "one"
+        atom "None"
+    frame head="end" body=structure fields=1
+      atom "`registry.multicolumn.smoke`"
+  structure fields=2
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 936 70 2536 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_registry_none_cell.lmxstructure fields=4
+  frame head="L2" body=structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "class"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "kind"
+      frame head="rows" body=structure fields=4
+        atom "optionalFlag"
+        atom "decimal"
+        atom "`None.cell`"
+        atom "relation"
+    frame head="end" body=structure fields=1
+      atom "class"
+  structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`None.cell`"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="int" body=structure fields=1
+            atom "value"
+      frame head="rows" body=structure fields=2
+        atom "optionalFlag"
+        atom "0"
+    frame head="end" body=structure fields=1
+      atom "`None.cell`"
+  structure fields=4
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.none-cell.smoke`"
+      frame head="columns" body=structure fields=3
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="optionalFlag" body=structure fields=1
+            atom "flag"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "payload"
+      frame head="rows" body=structure fields=6
+        atom "skipped"
+        atom "0"
+        atom "kept"
+        atom "present"
+        atom "7"
+        atom "kept"
+    frame head="end" body=structure fields=1
+      atom "`registry.none-cell.smoke`"
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 937 72 7777 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/trans_registry_view_parity.lmxstructure fields=11
+  frame head="L2" body=structure fields=1
+    frame head="predef" body=structure fields=1
+      atom ""fixtures/registry_view_parity_base.lm2""
+  structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.view.parity.lookup`"
+      frame head="columns" body=structure fields=2
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "value"
+      frame head="rows" body=structure fields=10
+        atom "default"
+        atom "localDefault"
+        atom "localExact"
+        atom "localExactValue"
+        atom "shadow"
+        atom "localShadowValue"
+        atom "duplicate"
+        atom "localDuplicateFirst"
+        atom "duplicate"
+        atom "localDuplicateLast"
+    frame head="end" body=structure fields=1
+      atom "`registry.view.parity.lookup`"
+  structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.view.parity.multi`"
+      frame head="columns" body=structure fields=3
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "left"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "right"
+      frame head="rows" body=structure fields=9
+        atom "localMulti"
+        atom "localLeft"
+        atom "localRight"
+        atom "sharedMulti"
+        atom "localSharedLeft"
+        atom "None"
+        atom "noneLeft"
+        atom "None"
+        atom "rightSurvives"
+    frame head="end" body=structure fields=1
+      atom "`registry.view.parity.multi`"
+  structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.view.parity.keyonly`"
+      frame head="columns" body=structure fields=1
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+      frame head="rows" body=structure fields=3
+        atom "localKeyOnly"
+        atom "duplicateKeyOnly"
+        atom "None"
+    frame head="end" body=structure fields=1
+      atom "`registry.view.parity.keyonly`"
+  structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.view.parity.allnone`"
+      frame head="columns" body=structure fields=4
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "left"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "middle"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "right"
+      frame head="rows" body=structure fields=12
+        atom "localAllNone"
+        atom "None"
+        atom "None"
+        atom "None"
+        atom "duplicateAllNone"
+        atom "None"
+        atom "None"
+        atom "None"
+        atom "duplicateAllNone"
+        atom "None"
+        atom "None"
+        atom "None"
+    frame head="end" body=structure fields=1
+      atom "`registry.view.parity.allnone`"
+  structure fields=2
+    frame head="table" body=structure fields=4
+      atom "source"
+      frame head="name" body=structure fields=1
+        atom "`registry.view.parity.duplicateColumns`"
+      frame head="columns" body=structure fields=3
+        structure fields=1
+          frame head="class" body=structure fields=1
+            atom "class"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "value"
+        structure fields=1
+          frame head="@" body=structure fields=2
+            atom "char"
+            atom "value"
+      frame head="rows" body=structure fields=6
+        atom "localDuplicateColumns"
+        atom "localFirst"
+        atom "localSecond"
+        atom "partialDuplicate"
+        atom "survives"
+        atom "None"
+    frame head="end" body=structure fields=1
+      atom "`registry.view.parity.duplicateColumns`"
+  structure fields=2
+    frame head="join" body=structure fields=3
+      structure fields=2
+        atom "registryViewParityWideA"
+        atom "registryViewParityWideB"
+      atom "registryViewParityWideJoined"
+      structure fields=3
+        atom "source"
+        frame head="columns" body=structure fields=4
+          structure fields=1
+            frame head="class" body=structure fields=1
+              atom "class"
+          structure fields=1
+            frame head="@" body=structure fields=2
+              atom "char"
+              atom "left"
+          structure fields=1
+            frame head="@" body=structure fields=2
+              atom "char"
+              atom "middle"
+          structure fields=1
+            frame head="@" body=structure fields=2
+              atom "char"
+              atom "right"
+        frame head="rows" body=structure fields=12
+          atom "localWide"
+          atom "localLeft"
+          atom "None"
+          atom "localRight"
+          atom "localWideNone"
+          atom "None"
+          atom "None"
+          atom "None"
+          atom "sharedWide"
+          atom "localLast"
+          atom "localMiddle"
+          atom "None"
+    frame head="end" body=structure fields=1
+      atom "registryViewParityWideJoined"
+  structure fields=2
+    frame head="join" body=structure fields=3
+      structure fields=1
+        atom "registryViewParityJoinBase"
+      atom "registryViewParityJoined"
+      structure fields=3
+        atom "source"
+        frame head="columns" body=structure fields=2
+          structure fields=1
+            frame head="class" body=structure fields=1
+              atom "class"
+          structure fields=1
+            frame head="@" body=structure fields=2
+              atom "char"
+              atom "value"
+        frame head="rows" body=structure fields=2
+          atom "localJoin"
+          atom "localJoinValue"
+    frame head="end" body=structure fields=1
+      atom "registryViewParityJoined"
+  structure fields=2
+    frame head="join" body=structure fields=3
+      structure fields=1
+        atom "registryViewParityNamespaceBase"
+      atom "namespace"
+      structure fields=3
+        atom "source"
+        frame head="columns" body=structure fields=2
+          structure fields=1
+            frame head="class" body=structure fields=1
+              atom "class"
+          structure fields=1
+            frame head="class" body=structure fields=1
+              atom "`receiver.type`"
+        frame head="rows" body=structure fields=0
+    frame head="end" body=structure fields=1
+      atom "namespace"
+  structure fields=2
+    frame head="external" body=structure fields=2
+      frame head="fn" body=structure fields=4
+        atom "main"
+        structure fields=0
+        atom "int"
+        structure fields=2
+          frame head="registryViewParityAssert" body=structure fields=3
+            atom "1"
+            atom "="
+            atom "1"
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="end" body=structure fields=1
+        atom "main"
+    frame head="end" body=structure fields=1
+      atom "external"
+  frame head="end" body=structure fields=1
+    atom "L2"
+== 938 61 812 0 0 0 0 0 0
+tests/parser/imported/01-old-worked/tests/whitespace_tabs.lmxstructure fields=2
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=1
+      frame head="meta" body=structure fields=3
+        frame head="title" body=structure fields=1
+          atom ""Regional harvest report""
+        frame head="columns" body=structure fields=3
+          structure fields=1
+            frame head="int" body=structure fields=1
+              atom "id"
+          structure fields=1
+            frame head="Text" body=structure fields=1
+              atom "region"
+          structure fields=1
+            frame head="real" body=structure fields=1
+              atom "tons"
+        frame head="row" body=structure fields=3
+          atom "1"
+          atom "`north field`"
+          atom "12.5"
+  frame head="end" body=structure fields=1
+    atom "harvest"
+== 939 72 111 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/invalid_empty_colon_nested.lmxstructure fields=1
+  frame head="outer" body=structure fields=1
+    frame head="inner" body=structure fields=0
+== 940 76 69 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/invalid_empty_colon_standalone.lmxstructure fields=1
+  frame head="standalone" body=structure fields=0
+== 941 68 86 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/ok_colon_vertical_body.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+== 942 80 265 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/C_nested_short_ok.lmxstructure fields=1
+  frame head="ShortForm1" body=structure fields=2
+    atom "1"
+    structure fields=2
+      frame head="ShortForm2" body=structure fields=2
+        atom "2"
+        structure fields=1
+          atom "ShortForm2_arg2"
+      atom "ShortForm1_arg3"
+== 943 80 151 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_eq_inner_longer.lmxstructure fields=2
+  frame head="doc" body=structure fields=1
+    atom ""alpha\n===\nstill""
+  frame head="end" body=structure fields=1
+    atom "doc"
+== 944 86 14 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_triple_unclosed.lmxREFUSED 4 1:4
+== 945 78 140 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/Q_triple_double.lmxstructure fields=2
+  frame head="x" body=structure fields=1
+    atom ""a\"\"\"b""
+  frame head="next" body=structure fields=1
+    atom "ok"
+== 946 78 137 0 0 0 0 0 0
+tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/Q_triple_single.lmxstructure fields=2
+  frame head="x" body=structure fields=1
+    atom ""a'''b""
+  frame head="next" body=structure fields=1
+    atom "ok"
+== 947 54 133 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_same_level.lmxstructure fields=5
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  atom "\"
+  atom "p"
+  atom ":="
+  atom "m"
+== 948 53 162 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_semicolon.lmxstructure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  structure fields=4
+    atom "\"
+    atom "p"
+    atom ":="
+    atom "m"
+== 949 50 172 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_deeper.lmxstructure fields=1
+  frame head="int" body=structure fields=3
+    atom "n"
+    atom "0"
+    structure fields=4
+      atom "\"
+      atom "p"
+      atom ":="
+      atom "m"
+== 950 54 172 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_two_deeper.lmxstructure fields=1
+  frame head="int" body=structure fields=3
+    atom "n"
+    atom "0"
+    structure fields=4
+      atom "\"
+      atom "p"
+      atom ":="
+      atom "m"
+== 951 57 188 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_in_block_same.lmxstructure fields=1
+  frame head="a" body=structure fields=5
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "0"
+    atom "\"
+    atom "p"
+    atom ":="
+    atom "m"
+== 952 59 229 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_in_block_deeper.lmxstructure fields=1
+  frame head="a" body=structure fields=1
+    frame head="int" body=structure fields=3
+      atom "n"
+      atom "0"
+      structure fields=4
+        atom "\"
+        atom "p"
+        atom ":="
+        atom "m"
+== 953 58 180 0 0 0 0 0 0
+tests/parser/current/levels_hand_author_in_block_outer.lmxstructure fields=5
+  frame head="a" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "n"
+      atom "0"
+  atom "\"
+  atom "p"
+  atom ":="
+  atom "m"
+== 954 46 108 0 0 0 0 0 0
+tests/parser/current/levels_hand_word_same.lmxstructure fields=3
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"
+  atom "d"
+== 955 48 139 0 0 0 0 0 0
+tests/parser/current/levels_hand_word_deeper.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    structure fields=2
+      atom "c"
+      atom "d"
+== 956 52 139 0 0 0 0 0 0
+tests/parser/current/levels_hand_word_two_deeper.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    structure fields=2
+      atom "c"
+      atom "d"
+== 957 58 161 0 0 0 0 0 0
+tests/parser/current/levels_hand_word_deeper_then_same.lmxstructure fields=3
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    structure fields=2
+      atom "c"
+      atom "d"
+  atom "e"
+  atom "f"
+== 958 54 191 0 0 0 0 0 0
+tests/parser/current/levels_hand_word_deeper_twice.lmxstructure fields=3
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    structure fields=4
+      atom "c"
+      atom "d"
+      atom "e"
+      atom "f"
+  atom "g"
+  atom "h"
+== 959 62 250 0 0 0 0 0 0
+tests/parser/current/levels_hand_word_deeper_then_back_one.lmxstructure fields=3
+  frame head="f" body=structure fields=3
+    atom "a"
+    atom "b"
+    structure fields=5
+      atom "c"
+      atom "d"
+      structure fields=2
+        atom "e"
+        atom "f"
+      atom "g"
+      atom "h"
+  atom "i"
+  atom "j"
+== 960 50 97 0 0 0 0 0 0
+tests/parser/current/levels_hand_vertical_same.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"
+== 961 62 137 0 0 0 0 0 0
+tests/parser/current/levels_hand_vertical_after_short_tail.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      atom "b"
+      atom "c"
+  atom "d"
+== 962 58 167 0 0 0 0 0 0
+tests/parser/current/levels_hand_short_in_short_deeper.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    frame head="g" body=structure fields=1
+      atom "a"
+    structure fields=1
+      atom "b"
+  atom "c"
+== 963 49 108 0 0 0 0 0 0
+tests/parser/current/levels_hand_compact_same.lmxstructure fields=3
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+  atom "c"
+  atom "d"
+== 964 51 133 0 0 0 0 0 0
+tests/parser/current/levels_hand_compact_deeper.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+  structure fields=2
+    atom "c"
+    atom "d"
+== 965 47 63 0 0 0 0 0 0
+tests/parser/current/levels_hand_atoms_same.lmxstructure fields=4
+  atom "a"
+  atom "b"
+  atom "c"
+  atom "d"
+== 966 49 88 0 0 0 0 0 0
+tests/parser/current/levels_hand_atoms_deeper.lmxstructure fields=3
+  atom "a"
+  atom "b"
+  structure fields=2
+    atom "c"
+    atom "d"
+== 967 52 74 0 0 0 0 0 0
+tests/parser/current/levels_hand_atoms_sign_same.lmxstructure fields=5
+  atom "1"
+  atom "+"
+  atom "2"
+  atom "+"
+  atom "3"
+== 968 54 99 0 0 0 0 0 0
+tests/parser/current/levels_hand_atoms_sign_deeper.lmxstructure fields=4
+  atom "1"
+  atom "+"
+  atom "2"
+  structure fields=2
+    atom "+"
+    atom "3"
+== 969 54 95 0 0 0 0 0 0
+tests/parser/current/levels_hand_compact_sign_same.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "+"
+  atom "3"
+== 970 56 120 0 0 0 0 0 0
+tests/parser/current/levels_hand_compact_sign_deeper.lmxstructure fields=2
+  frame head="f" body=structure fields=1
+    atom "a"
+  structure fields=2
+    atom "+"
+    atom "3"
+== 971 52 95 0 0 0 0 0 0
+tests/parser/current/levels_hand_short_sign_same.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "+"
+  atom "3"
+== 972 54 126 0 0 0 0 0 0
+tests/parser/current/levels_hand_short_sign_deeper.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      atom "+"
+      atom "3"
+== 973 57 120 0 0 0 0 0 0
+tests/parser/current/levels_hand_short_semicolon_sign.lmxstructure fields=2
+  frame head="f" body=structure fields=1
+    atom "a"
+  structure fields=2
+    atom "+"
+    atom "3"
+== 974 50 157 0 0 0 0 0 0
+tests/parser/current/levels_hand_nested_inline.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    frame head="g" body=structure fields=2
+      atom "b"
+      atom "c"
+  atom "d"
+== 975 57 195 0 0 0 0 0 0
+tests/parser/current/levels_hand_nested_inline_deeper.lmxstructure fields=2
+  frame head="f" body=structure fields=3
+    atom "a"
+    frame head="g" body=structure fields=2
+      atom "b"
+      atom "c"
+    structure fields=1
+      atom "d"
+  atom "e"
+== 976 51 181 0 0 0 0 0 0
+tests/parser/current/levels_hand_two_short_same.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  frame head="g" body=structure fields=1
+    atom "b"
+  frame head="h" body=structure fields=1
+    atom "c"
+== 977 60 274 0 0 0 0 0 0
+tests/parser/current/levels_hand_two_short_second_deeper.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      frame head="g" body=structure fields=1
+        atom "b"
+      frame head="h" body=structure fields=1
+        atom "c"
+  frame head="i" body=structure fields=1
+    atom "d"
+== 978 55 201 0 0 0 0 0 0
+tests/parser/current/levels_hand_short_block_inside.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      frame head="g" body=structure fields=2
+        atom "b"
+        atom "c"
+      atom "d"
+  atom "e"
+== 979 52 95 0 0 0 0 0 0
+tests/parser/current/levels_hand_comment_between.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "g"
+  atom "b"
+== 980 59 95 0 0 0 0 0 0
+tests/parser/current/levels_hand_comment_deeper_between.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "g"
+  atom "b"
+== 981 50 120 0 0 0 0 0 0
+tests/parser/current/levels_hand_blank_between.lmxstructure fields=2
+  frame head="f" body=structure fields=1
+    atom "a"
+  structure fields=2
+    atom "g"
+    atom "b"
+== 982 52 95 0 0 0 0 0 0
+tests/parser/current/levels_hand_blank_then_same.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "g"
+  atom "b"
+== 983 51 107 0 0 0 0 0 0
+tests/parser/current/levels_hand_blank_in_block.lmxstructure fields=2
+  frame head="f" body=structure fields=1
+    atom "a"
+  structure fields=1
+    atom "b"
+== 984 53 137 0 0 0 0 0 0
+tests/parser/current/levels_hand_dots_after_short.lmxstructure fields=2
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      atom "g"
+      atom "b"
+  atom "h"
+== 985 54 95 0 0 0 0 0 0
+tests/parser/current/levels_hand_fence_after_short.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  atom "g"
+  atom "b"
+== 986 56 86 0 0 0 0 0 0
+tests/parser/current/levels_hand_fence_between_block.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    atom "b"
+== 987 53 67 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_comment.lmxstructure fields=3
+  atom "fo"
+  MIX structure fields=0
+  atom "r"
+== 988 51 83 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_plain.lmxstructure fields=3
+  atom "fo"
+  MIX structure fields=1
+    atom "mark"
+  atom "r"
+== 989 49 139 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_two.lmxstructure fields=6
+  atom "f"
+  MIX structure fields=1
+    atom "a"
+  atom "o"
+  MIX structure fields=1
+    atom "b"
+  atom "r"
+  atom "x"
+== 990 51 100 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_start.lmxstructure fields=1
+  structure fields=2
+    MIX structure fields=1
+      atom "mark"
+    atom "for"
+== 991 49 73 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_end.lmxstructure fields=2
+  atom "for"
+  MIX structure fields=1
+    atom "mark"
+== 992 50 136 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_call.lmxstructure fields=3
+  atom "f"
+  MIX structure fields=1
+    atom "m"
+  frame head="oo" body=structure fields=2
+    atom "a"
+    atom "b"
+== 993 50 136 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_head.lmxstructure fields=3
+  atom "fo"
+  MIX structure fields=1
+    atom "m"
+  frame head="o" body=structure fields=2
+    atom "a"
+    atom "b"
+== 994 50 101 0 0 0 0 0 0
+tests/parser/current/levels_mix_word_mark_path.lmxstructure fields=5
+  atom "a"
+  atom "\"
+  atom "b"
+  MIX structure fields=1
+    atom "m"
+  atom "c"
+== 995 55 149 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_mark_comment.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""text {# a comment inside the string} more""
+      MIX at 6 structure fields=0
+== 996 53 153 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_mark_plain.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""keep {mark} inside string""
+      MIX at 6 structure fields=1
+        atom "mark"
+== 997 52 204 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_mark_head.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""keep {color: red} inside""
+      MIX at 6 structure fields=1
+        frame head="color" body=structure fields=1
+          atom "red"
+== 998 51 192 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_mark_end.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {end: red} b""
+      MIX at 3 structure fields=1
+        frame head="end" body=structure fields=1
+          atom "red"
+== 999 51 189 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_mark_two.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {m} b {n} c""
+      MIX at 3 structure fields=1
+        atom "m"
+      MIX at 9 structure fields=1
+        atom "n"
+== 1000 54 227 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_mark_nested.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {outer {inner} more} b""
+      MIX at 3 structure fields=3
+        atom "outer"
+        MIX structure fields=1
+          atom "inner"
+        atom "more"
+== 1001 55 166 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_broken_close.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {broken mix}} b""
+      MIX at 3 structure fields=2
+        atom "broken"
+        atom "mix"
+== 1002 54 89 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_broken_open.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a {broken mix b""
+== 1003 63 79 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_broken_brace_in_text.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""a } b""
+== 1004 49 230 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_author.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    atom ""это {# mix внутри строки } а тут {битый MIX который падает {)} до кавычки}} ""
+      MIX at 5 structure fields=0
+== 1005 65 93 0 0 0 0 0 0
+tests/parser/current/levels_mix_string_unclosed_mark_to_quote.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    atom ""a {b c""
+    atom "d"
+== 1006 52 15 0 0 0 0 0 0
+tests/parser/current/levels_mix_outside_unclosed.lmxREFUSED 31 1:6
+== 1007 45 200 0 0 0 0 0 0
+tests/parser/current/levels_mix_lead_mark.lmxstructure fields=1
+  structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    frame head="item" body=structure fields=1
+      atom "value"
+== 1008 52 15 0 0 0 0 0 0
+tests/parser/current/levels_mix_lead_mark_deeper.lmxREFUSED 17 3:5
+== 1009 52 189 0 0 0 0 0 0
+tests/parser/current/levels_mix_lead_mark_dotted.lmxstructure fields=1
+  frame head="root" body=structure fields=3
+    MIX structure fields=1
+      frame head="style" body=structure fields=1
+        atom "x"
+    atom "item"
+    atom "other"
+== 1010 49 15 0 0 0 0 0 0
+tests/parser/current/levels_mix_lead_mark_run.lmxREFUSED 17 3:5
+== 1011 55 189 0 0 0 0 0 0
+tests/parser/current/levels_mix_lead_mark_only_line.lmxstructure fields=1
+  frame head="root" body=structure fields=3
+    MIX structure fields=1
+      frame head="style" body=structure fields=1
+        atom "x"
+    atom "item"
+    atom "other"
+== 1012 53 336 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_only_between.lmxstructure fields=1
+  frame head="dataset" body=structure fields=2
+    atom "harvest"
+    structure fields=1
+      frame head="meta" body=structure fields=2
+        MIX structure fields=1
+          frame head="color" body=structure fields=1
+            atom "blue"
+        frame head="title" body=structure fields=1
+          atom ""R""
+== 1013 55 79 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_only_then_same.lmxstructure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "b"
+== 1014 49 68 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_only_end.lmxstructure fields=2
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+== 1015 51 79 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_only_blank.lmxstructure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "b"
+== 1016 54 128 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_only_indented.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    MIX structure fields=1
+      atom "m"
+    atom "b"
+== 1017 49 175 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_trailing.lmxstructure fields=1
+  frame head="item" body=structure fields=2
+    atom "value"
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+== 1018 47 175 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_inline.lmxstructure fields=1
+  frame head="item" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "value"
+== 1019 57 216 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_inline_tail_line.lmxstructure fields=1
+  frame head="item" body=structure fields=3
+    atom "value"
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    structure fields=1
+      atom "next"
+== 1020 50 175 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_multiline.lmxstructure fields=1
+  frame head="item" body=structure fields=2
+    MIX structure fields=1
+      frame head="color" body=structure fields=1
+        atom "red"
+    atom "value"
+== 1021 56 200 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_multiline_blank.lmxstructure fields=1
+  frame head="item" body=structure fields=2
+    MIX structure fields=2
+      frame head="color" body=structure fields=0
+      structure fields=1
+        atom "red"
+    atom "value"
+== 1022 52 165 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_after_short.lmxstructure fields=3
+  frame head="f" body=structure fields=1
+    atom "a"
+  MIX structure fields=1
+    atom "m"
+  frame head="g" body=structure fields=1
+    atom "b"
+== 1023 59 204 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_after_short_deeper.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    atom "a"
+    structure fields=2
+      MIX structure fields=1
+        atom "m"
+      frame head="g" body=structure fields=1
+        atom "b"
+== 1024 52 15 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_prefix_eats.lmxREFUSED 17 3:5
+== 1025 59 15 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_prefix_eats_second.lmxREFUSED 17 3:7
+== 1026 63 15 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_prefix_run_next_indent.lmxREFUSED 17 3:7
+== 1027 59 128 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_margin_next_indent.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    MIX structure fields=1
+      atom "m"
+    atom "a"
+    atom "b"
+== 1028 49 128 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_in_group.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    MIX structure fields=1
+      atom "m"
+    atom "b"
+== 1029 55 128 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_in_group_lines.lmxstructure fields=1
+  frame head="f" body=structure fields=3
+    atom "a"
+    MIX structure fields=1
+      atom "m"
+    atom "b"
+== 1030 50 166 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_in_square.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    Square structure fields=3
+      atom "a"
+      MIX structure fields=1
+        atom "m"
+      atom "b"
+== 1031 52 115 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_in_call_arg.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    MIX structure fields=1
+      atom "m"
+    atom "a"
+== 1032 54 55 0 0 0 0 0 0
+tests/parser/current/levels_mix_mark_comment_close.lmxstructure fields=2
+  MIX structure fields=0
+  atom "a"
+== 1033 60 41 0 0 0 0 0 0
+tests/parser/current/levels_mix_fence_fence_comment_mark.lmxstructure fields=2
+  atom "a"
+  atom "b"
+== 1034 51 131 0 0 0 0 0 0
+tests/parser/current/levels_mix_fence_dots_mark.lmxstructure fields=2
+  atom "a"
+  structure fields=2
+    MIX structure fields=1
+      atom "m"
+    structure fields=1
+      atom "b"
+== 1035 56 106 0 0 0 0 0 0
+tests/parser/current/levels_mix_fence_dots_mark_only.lmxstructure fields=2
+  atom "a"
+  structure fields=2
+    MIX structure fields=1
+      atom "m"
+    atom "b"
+== 1036 62 79 0 0 0 0 0 0
+tests/parser/current/levels_mix_fence_fence_then_mark_line.lmxstructure fields=3
+  atom "a"
+  MIX structure fields=1
+    atom "m"
+  atom "b"
+== 1037 69 144 0 0 0 0 0 0
+tests/parser/current/levels_mix_fence_fence_then_mark_line_deeper.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=2
+      MIX structure fields=1
+        atom "m"
+      atom "b"
+== 1038 55 133 0 0 0 0 0 0
+tests/parser/current/levels_colon_compact_then_sign.lmxstructure fields=5
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  atom "\"
+  atom "p"
+  atom ":="
+  atom "m"
+== 1039 56 144 0 0 0 0 0 0
+tests/parser/current/levels_colon_colon_comma_before.lmxstructure fields=6
+  atom "x"
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "0"
+  atom "\"
+  atom "p"
+  atom ":="
+  atom "m"
+== 1040 45 113 0 0 0 0 0 0
+tests/parser/current/levels_semi_db4d4936.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 1041 45 113 0 0 0 0 0 0
+tests/parser/current/levels_semi_cdf2dc00.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 1042 45 195 0 0 0 0 0 0
+tests/parser/current/levels_semi_6fdd95be.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1043 45 195 0 0 0 0 0 0
+tests/parser/current/levels_semi_b286375f.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1044 45 113 0 0 0 0 0 0
+tests/parser/current/levels_semi_175352c6.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 1045 45 113 0 0 0 0 0 0
+tests/parser/current/levels_semi_a1f966ed.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=2
+      atom "a"
+      atom "b"
+== 1046 45 178 0 0 0 0 0 0
+tests/parser/current/levels_semi_e5f6e731.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1047 45 178 0 0 0 0 0 0
+tests/parser/current/levels_semi_062920d1.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1048 45 246 0 0 0 0 0 0
+tests/parser/current/levels_semi_88b0c46e.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1049 45 246 0 0 0 0 0 0
+tests/parser/current/levels_semi_6560022f.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1050 45 208 0 0 0 0 0 0
+tests/parser/current/levels_semi_81402d74.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1051 45 208 0 0 0 0 0 0
+tests/parser/current/levels_semi_ae0b1aa0.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1052 45 226 0 0 0 0 0 0
+tests/parser/current/levels_semi_4b0c8e94.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1053 45 226 0 0 0 0 0 0
+tests/parser/current/levels_semi_b75b7733.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1054 45 214 0 0 0 0 0 0
+tests/parser/current/levels_semi_25ad96b9.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1055 45 214 0 0 0 0 0 0
+tests/parser/current/levels_semi_2f56579c.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=2
+      atom "a"
+      atom "b"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1056 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_1c273483.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=1
+      atom "a"
+== 1057 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_a594adaf.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=1
+      atom "a"
+== 1058 45 180 0 0 0 0 0 0
+tests/parser/current/levels_semi_ab46e64a.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1059 45 180 0 0 0 0 0 0
+tests/parser/current/levels_semi_129f8a91.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1060 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_e5c7b662.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=1
+      atom "a"
+== 1061 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_510b687e.lmxstructure fields=1
+  frame head="f" body=structure fields=1
+    structure fields=1
+      atom "a"
+== 1062 45 163 0 0 0 0 0 0
+tests/parser/current/levels_semi_94c09671.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1063 45 163 0 0 0 0 0 0
+tests/parser/current/levels_semi_d3169f04.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1064 45 231 0 0 0 0 0 0
+tests/parser/current/levels_semi_e2937e49.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1065 45 231 0 0 0 0 0 0
+tests/parser/current/levels_semi_7b2a23f7.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1066 45 193 0 0 0 0 0 0
+tests/parser/current/levels_semi_7ebffb05.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1067 45 193 0 0 0 0 0 0
+tests/parser/current/levels_semi_79ae2c49.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1068 45 211 0 0 0 0 0 0
+tests/parser/current/levels_semi_919febe6.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1069 45 211 0 0 0 0 0 0
+tests/parser/current/levels_semi_65d28343.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1070 45 199 0 0 0 0 0 0
+tests/parser/current/levels_semi_80d8bc78.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1071 45 199 0 0 0 0 0 0
+tests/parser/current/levels_semi_064ea1e7.lmxstructure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "a"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1072 45 145 0 0 0 0 0 0
+tests/parser/current/levels_semi_4a5a9d3e.lmxstructure fields=1
+  frame head="g" body=structure fields=1
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+== 1073 45 145 0 0 0 0 0 0
+tests/parser/current/levels_semi_e97202f9.lmxstructure fields=1
+  frame head="g" body=structure fields=1
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+== 1074 45 227 0 0 0 0 0 0
+tests/parser/current/levels_semi_4375f3e3.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1075 45 227 0 0 0 0 0 0
+tests/parser/current/levels_semi_2fde58f0.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1076 45 145 0 0 0 0 0 0
+tests/parser/current/levels_semi_79d20589.lmxstructure fields=1
+  frame head="g" body=structure fields=1
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+== 1077 45 145 0 0 0 0 0 0
+tests/parser/current/levels_semi_1266e939.lmxstructure fields=1
+  frame head="g" body=structure fields=1
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+== 1078 45 210 0 0 0 0 0 0
+tests/parser/current/levels_semi_a758b6b6.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1079 45 210 0 0 0 0 0 0
+tests/parser/current/levels_semi_0df493fc.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1080 45 278 0 0 0 0 0 0
+tests/parser/current/levels_semi_60842ad5.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1081 45 278 0 0 0 0 0 0
+tests/parser/current/levels_semi_f0e7685b.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1082 45 240 0 0 0 0 0 0
+tests/parser/current/levels_semi_6310795e.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1083 45 240 0 0 0 0 0 0
+tests/parser/current/levels_semi_5a1ddf16.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1084 45 258 0 0 0 0 0 0
+tests/parser/current/levels_semi_1c20f625.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1085 45 258 0 0 0 0 0 0
+tests/parser/current/levels_semi_d9d7ea3d.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1086 45 246 0 0 0 0 0 0
+tests/parser/current/levels_semi_b70e02ad.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1087 45 246 0 0 0 0 0 0
+tests/parser/current/levels_semi_4121fe3c.lmxstructure fields=1
+  frame head="g" body=structure fields=2
+    structure fields=1
+      frame head="f" body=structure fields=1
+        atom "a"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1088 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_ad6b718c.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    structure fields=1
+      atom "5"
+== 1089 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_7adcf5d5.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    structure fields=1
+      atom "5"
+== 1090 45 180 0 0 0 0 0 0
+tests/parser/current/levels_semi_ab1ce154.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1091 45 180 0 0 0 0 0 0
+tests/parser/current/levels_semi_71db877e.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=2
+        atom "c"
+        atom "d"
+== 1092 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_845919fb.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    structure fields=1
+      atom "5"
+== 1093 45 98 0 0 0 0 0 0
+tests/parser/current/levels_semi_a3119245.lmxstructure fields=1
+  frame head="x" body=structure fields=1
+    structure fields=1
+      atom "5"
+== 1094 45 163 0 0 0 0 0 0
+tests/parser/current/levels_semi_66f43934.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1095 45 163 0 0 0 0 0 0
+tests/parser/current/levels_semi_8b7a9958.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        atom "c"
+== 1096 45 231 0 0 0 0 0 0
+tests/parser/current/levels_semi_c81ffd28.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1097 45 231 0 0 0 0 0 0
+tests/parser/current/levels_semi_af41010d.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=2
+          atom "c"
+          atom "d"
+== 1098 45 193 0 0 0 0 0 0
+tests/parser/current/levels_semi_09bc5009.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1099 45 193 0 0 0 0 0 0
+tests/parser/current/levels_semi_4f87e560.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        frame head="f" body=structure fields=0
+== 1100 45 211 0 0 0 0 0 0
+tests/parser/current/levels_semi_7a28411a.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1101 45 211 0 0 0 0 0 0
+tests/parser/current/levels_semi_f437cb0b.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        structure fields=2
+          atom "c"
+          atom "d"
+== 1102 45 199 0 0 0 0 0 0
+tests/parser/current/levels_semi_92b52b64.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"
+== 1103 45 199 0 0 0 0 0 0
+tests/parser/current/levels_semi_ebac517c.lmxstructure fields=1
+  frame head="x" body=structure fields=2
+    structure fields=1
+      atom "5"
+    structure fields=1
+      structure fields=1
+        Square structure fields=1
+          atom "i"

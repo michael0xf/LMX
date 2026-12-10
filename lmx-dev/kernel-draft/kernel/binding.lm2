@@ -266,8 +266,8 @@ Binding:
                     return: row\evaluated
                 i := i + 1U
             return: 0
-        # a TYPE written by its spelling: a pointer series before a word, a prefix [...] before one, a base TYPE of the language, or
-        # a door word whose tail is a record of a layout
+        # a TYPE written by its spelling: a pointer series before a word, a prefix [...] before one, a base TYPE of the language, a
+        # door word whose tail is a record of a layout, or the word of a record that an L1 text declares
         spelled:
             @KernelArena: arena walk\arena
             if: Printer\arena_name\composite(arena name) != 0
@@ -283,7 +283,7 @@ Binding:
                 return: 1
             if: Builder\arena_word\base(arena name) != 0
                 return: 1
-            return: (cast: (int) (Binding\walk_name\door(walk name) != 0))
+            return: (cast: (int) (Binding\walk_name\door(walk name) != 0 || Binding\walk_name\declared(walk name) != 0))
     ---
     walk_group_code_refusal_work_to_int:
         @BindingWalk: walk
@@ -1624,6 +1624,28 @@ Binding:
                         walk\container := (cast: (@lmx) \registry)
                         return: slot
                 m := m + 1U
+            return: Binding\walk_name\declared(walk name)
+        # the record that an L1 text declares: its unit holds the records of its frames and its context as the items `struct: Name` of its
+        # declarations, the first word of an item names the record, and the lines under it are the group that follows the word, whose fields
+        # are those of the record; the slot of that group, 0 where no item is named so
+        declared:
+            # only the root the driver named holds the declarations of an L1 text: a program of L2 names none, and asks nothing of the roots
+            if: walk\declarations = 0
+                return: 0
+            @KernelArena: arena walk\arena
+            @lmx: item Names\arena_bytes_count\intern(arena "struct" 6U)
+            if: item = 0
+                return: 0
+            @lmx: root walk\declarations
+            @@: cells (cast: (@@) root\storage)
+            size_t: c 0U
+            while: c < length(root)
+                if: Names\arena_slot\lookup(arena cells + c) = item && Records\value\type_of((cast: (@byte) cells[c])) = Types\arena_to_ref_lmx\structure(arena)
+                    @lmx: declared (cast: (@lmx) cells[c])
+                    if: length(declared) >= 2U && Names\arena_slot\lookup(arena (cast: (@@) declared\storage)) = name && Records\value\type_of((cast: (@byte) (cast: (@@) declared\storage)[1])) = Types\arena_to_ref_lmx\structure(arena)
+                        walk\container := declared
+                        return: (cast: (@@) declared\storage) + 1U
+                c := c + 1U
             return: 0
         # the record of a layout that a door word names by its tail, `c.` or `py.` before it; 0 where it names none
         door:

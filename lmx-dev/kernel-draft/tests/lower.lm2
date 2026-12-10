@@ -56,7 +56,9 @@ LowerCheck:
                 @char: methods declarations + declarations_bytes
                 # a case whose name starts with refuse_ expects the refusal of the lowering: the rule is the text of the declarations
                 int: refusing (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "refuse_" 7U) = 0))
-                if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes, refusing) = 0
+                # a case named text_ is compared as text and not printed: the printers of P2 do not print the form yet (the request to Haiku)
+                int: printing (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "text_" 5U) != 0))
+                if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes, refusing, printing) = 0
                     reference[space] := 0
                     Platform\text\line("failed case:")
                     Platform\text\line(reference + at + 3U)
@@ -92,6 +94,7 @@ LowerCheck:
         @char: methods
         size_t: methods_bytes
         int: refusing
+        int: printing
         return: int
         # one case: the source is read, every method of the call tree from the entries is bound, grouped, typed and lowered into one unit,
         # and the two texts of the unit are those expected, or the lowering refuses by the rule expected
@@ -164,8 +167,8 @@ LowerCheck:
                             Platform\text\line(unit\declarations\bytes)
                             Platform\text\line("methods:")
                             Platform\text\line(unit\methods_text\bytes)
-                        # what was written is read back and printed as C by the printers of P2
-                        if: same != 0
+                        # what was written is read back and printed as C by the printers of P2, unless the case waits for a form they do not print
+                        if: same != 0 && printing != 0
                             same := LowerCheck\arena_texts_to_int\printed(thread_arena unit\declarations unit\methods_text)
             if: refusal != 0
                 Memory\address\free(refusal\path)
@@ -201,6 +204,8 @@ LowerCheck:
             @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
             if: walk = 0
                 return: 0
+            # the records of the frames and of the context are the `struct:` items of the declarations: the walk is told which root holds them
+            walk\declarations := declarations_graph
             L1EmitFn\unit_begin()
             if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0
                 return: 0
@@ -214,6 +219,14 @@ LowerCheck:
                     Platform\text\line("the lowered text is not bound:")
                     if: refusal\rule != 0
                         Platform\text\line(refusal\rule)
+                    @lmx: word Names\arena_slot\lookup(arena refusal\slot)
+                    if: refusal\slot != 0 && word != 0
+                        @char: spelled (cast: (@char) Memory\count_size\allocate(length(word) + 1U 1U))
+                        if: spelled != 0
+                            Memory\destination_source_count\copy(spelled word\storage length(word))
+                            Platform\text\line("at the word:")
+                            Platform\text\line(spelled)
+                            Memory\address\free(spelled)
                     return: 0
                 at := at + 1U
             @char: rule 0

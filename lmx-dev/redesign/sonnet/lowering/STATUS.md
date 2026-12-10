@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Step P5a (first slice and the unit: 16 cases, `kernel lower: PASS`)
+## Steps P5a and P5b so far (25 cases, `kernel lower: PASS`)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -34,6 +34,17 @@ place: P2 does not print it yet, H5; it is refused and not written through a tem
 Check: `tests/lower.lm2` drives a whole unit (the entries are the methods run of the root groups; each method of the work list is bound by its own walk, grouped,
 typed and lowered), compares both texts byte for byte, reads them with L1Graph, binds them among the roots (methods and declarations) and prints the unit with
 L1Unit (calls := the walk, work := the list). A case named refuse_* expects the refusal and its rule.
+
+Calls (`kernel/lower_call.lm2`, module `LowerCall`): a statement that holds a call of a method is written as lines before its own line: the walk of the
+statement marks the nodes that hold a call (`flags`), collects the units of the evaluation in order (`units`: 4 * node + 0 a part with no call, + 1 the frame of
+a call, + 2 the rest of a call), keeps a value that reads memory before a later call begins (`lm_s<k>`), and writes the calls (`lm_f<k>`, `lm_m<k>`, `lm_t<k>_<i>`,
+`lm_r<k>`); the node stands in its line as the name (`subs`). The frames the function creates are declared at its top (`prefix`). `while` with a call in its
+condition tests inside the loop (`while: 1`, `if: ! (cond)`, `break`). Frames that are no call of a method: `cast`, `sizeof`, doors, `length`, `parent`. Steps are
+written glued.
+
+Cases named `text_*` compare text only: they wait for the printers (now only `text_length_step`: H4, the record `lmx`). The driver names the declarations root to
+the walk that binds the L1 text (`walk\declarations := declarations`), so that a `struct: Frame_n` item names a record TYPE there (P3-BINDING 11). To read what the grouping
+of a form is: `tests/lower_dump.lm2` with `lower_dump.py` (a probe, never committed, registered locally by `scratchpad/dump_registration.py on`).
 
 ## Next
 

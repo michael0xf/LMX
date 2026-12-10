@@ -5,7 +5,8 @@ usage: python -I -B lower_samples.py OUT_FILE
 A case is a source whose group `probe` holds the DATA places and the method `run`; Binding binds it, Expression groups and types it, and
 Lower writes the unit: the declarations text (the include of the frames, the context record and the frame record of the owner of the DATA, a
 field for each place) and the methods text (the function that gives the frame its defaults, then the group of the method: the parameters e
-and f for its DATA, the result, and the method with the lines of its CODE). A case whose name starts with refuse_ expects the refusal of the lowering: the rule is the text where the declarations
+and f for its DATA, the result, and the method with the lines of its CODE). A case whose name starts with text_ has its texts compared and is not printed: a form the printers of P2 do not print yet (the request to Haiku named in the case).
+A case whose name starts with refuse_ expects the refusal of the lowering: the rule is the text where the declarations
 are, and the methods text is empty. The expectations are written by hand from the rules of design/stage-3-translator/P5-LOWERING.md and the
 printers of P2 (P2-C-BODIES 7l, 7m, 7n), never taken from a run. OUT_FILE is tests/lower-reference.txt: for each case a line
 `== name source-bytes declarations-bytes methods-bytes`, then the source, the declarations and the methods.
@@ -41,6 +42,29 @@ def case(places, result, code, body, name=None):
     return (source, declarations, methods)
 
 
+def whole(source, declarations, methods):
+    """a case written out in full: the source of the groups, and the two texts of the unit expected"""
+    return (source, 'include: "<string.h>"\nstruct: Ctx\n    @@: cells 0\n' + declarations, methods)
+
+
+# the lines that take the frame of the group number n (from 1) for call number k: the cell of the context, or a new frame with its defaults
+def frame_lines(n, k, indent):
+    pad = " " * indent
+    deeper = " " * (indent + 4)
+    return (f"{pad}@Frame_{n}: lm_f{k} e\\cells[{n - 1}]\n"
+            f"{pad}int: lm_m{k} 0\n"
+            f"{pad}if: lm_f{k} = 0\n"
+            f"{deeper}init_Frame_{n}\\init(@lm_local_{n})\n"
+            f"{deeper}lm_f{k} := @lm_local_{n},\n"
+            f"{deeper}e\\cells[{n - 1}] := lm_f{k},\n"
+            f"{deeper}lm_m{k} := 1,\n")
+
+
+# the lines that give the cell back where call number k made the frame
+def give_back(n, k, indent):
+    return " " * indent + f"if: lm_m{k} != 0\n" + " " * (indent + 4) + f"e\\cells[{n - 1}] := 0,\n"
+
+
 def refusal(places, result, code, rule):
     """a case whose method the lowering refuses: the first block after the source is the name of the rule, the second is empty; the name of the
     case starts with refuse_, which the check reads"""
@@ -68,6 +92,116 @@ CASES = {
     "assign_after_literal_decl": case([], "int", ["int: x 5", "x := 2", "return: x"], ["int: x 5", "x := 2,", "return: x"]),
     "assign_after_expression_decl": case([A], "int", ["int: x a + 1", "x := 2", "return: x"], ["int: x f\\a + 1", "x := 2,", "return: x"]),
     "assign_then_return": case([A], "int", ["a := 1", "return: a"], ["f\\a := 1,", "return: f\\a"]),
+    # a call whose actuals are literals: the frame is taken before the actuals, each actual is a variable, the places are bound in the order of their
+    # declaration, the method is called with the context and the frame, and the cell is given back where the call made the frame
+    "call_pair": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: pair\\sum(1 2)\n",
+        "struct: Frame_1\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "pair:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        Frame_1: lm_local_1\n"
+        + frame_lines(1, 1, 8)
+        + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 pair\\sum(e lm_f1)\n"
+        + give_back(1, 1, 8)
+        + "        return: lm_r1\n"),
+    # the frame of the outer call is taken before its second actual, which is a call of the same group: it finds the cell held, binds its places in
+    # the frame of the outer call and gives nothing back; the outer call binds its places after both actuals were evaluated
+    "call_in_actual": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    return: int\n    run:\n        return: pair\\sum(1 pair\\sum(10 20))\n",
+        "struct: Frame_1\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "pair:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        Frame_1: lm_local_1\n"
+        + frame_lines(1, 1, 8)
+        + frame_lines(1, 2, 8)
+        + "        int: lm_t2_0 10\n        int: lm_t2_1 20\n"
+        "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
+        "        int: lm_r2 pair\\sum(e lm_f2)\n"
+        + give_back(1, 2, 8)
+        + "        int: lm_t1_0 1\n        int: lm_t1_1 lm_r2\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 pair\\sum(e lm_f1)\n"
+        + give_back(1, 1, 8)
+        + "        return: lm_r1\n"),
+    # a place a call left in the frame is not given again: a call with no actual binds nothing, and a method with no place has no frame
+    "call_no_actual": whole(
+        "pure:\n    return: int\n    five:\n        return: 5\nprobe:\n    return: int\n    run:\n        return: pure\\five()\n",
+        "",
+        "pure:\n    @Ctx: e\n    return: int\n    five:\n        return: 5\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        int: lm_r1 pure\\five(e)\n"
+        "        return: lm_r1\n"),
+    # a statement that is a call gives its result away
+    "call_statement": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    return: int\n    run:\n        pair\\sum(1 2)\n        return: 0\n",
+        "struct: Frame_1\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "pair:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        Frame_1: lm_local_1\n"
+        + frame_lines(1, 1, 8)
+        + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        pair\\sum(e lm_f1)\n"
+        + give_back(1, 1, 8)
+        + "        return: 0\n"),
+    # a place a call reads, to the left of a later call, is kept first: the call may change it
+    "call_after_read": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    int: x 7\n    return: int\n    run:\n        return: x + pair\\sum(1 2)\n",
+        "struct: Frame_1\n    int: x 0\nstruct: Frame_2\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\x := 7,\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "pair:\n    @Ctx: e\n    @Frame_2: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        Frame_2: lm_local_2\n"
+        "        int: lm_s1 f\\x\n"
+        + frame_lines(2, 2, 8)
+        + "        int: lm_t2_0 1\n        int: lm_t2_1 2\n"
+        "        lm_f2\\a := lm_t2_0,\n        lm_f2\\b := lm_t2_1,\n"
+        "        int: lm_r2 pair\\sum(e lm_f2)\n"
+        + give_back(2, 2, 8)
+        + "        return: lm_s1 + lm_r2\n"),
+    # a place a call reads, to the right of the last call, needs no keeping
+    "call_before_read": whole(
+        "pair:\n    int: a\n    int: b\n    return: int\n    sum:\n        return: a + b\nprobe:\n    int: x 7\n    return: int\n    run:\n        return: pair\\sum(1 2) + x\n",
+        "struct: Frame_1\n    int: x 0\nstruct: Frame_2\n    int: a 0\n    int: b 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\x := 7,\n"
+        "init_Frame_2:\n    @Frame_2: f\n    init:\n        c.memset(f 0 sizeof(Frame_2))\n"
+        "pair:\n    @Ctx: e\n    @Frame_2: f\n    return: int\n    sum:\n        return: f\\a + f\\b\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        Frame_2: lm_local_2\n"
+        + frame_lines(2, 1, 8)
+        + "        int: lm_t1_0 1\n        int: lm_t1_1 2\n"
+        "        lm_f1\\a := lm_t1_0,\n        lm_f1\\b := lm_t1_1,\n"
+        "        int: lm_r1 pair\\sum(e lm_f1)\n"
+        + give_back(2, 1, 8)
+        + "        return: lm_r1 + f\\x\n"),
+    # an else follows the if it belongs to, at its indent, and holds the lines of its block
+    "else_after_if": whole(
+        "probe:\n    int: a 1\n    return: int\n    run:\n        int: i 0\n        if: a = 1\n            i := 5\n        else:\n            i := 6\n        return: i\n",
+        "struct: Frame_1\n    int: a 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\a := 1,\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        int: i 0\n        if: f\\a = 1\n            i := 5,\n        else:\n            i := 6,\n        return: i\n"),
+    # the length of a Structure is the step of its record (the request H4 to the printers: the record lmx)
+    "text_length_step": whole(
+        "probe:\n    @lmx: item\n    size_t: count\n    return: size_t\n    run:\n        count := length(item)\n        return: item\\length\n",
+        "struct: Frame_1\n    @lmx: item 0\n    size_t: count 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: size_t\n    run:\n"
+        "        f\\count := f\\item\\length,\n        return: f\\item\\length\n"),
+    # the Frames that are no call of a method: a cast, a sizeof and a door of C are written in the call form with their lists as they stand
+    "cast_sizeof_door": whole(
+        "probe:\n    int: a 1\n    @char: text\n    size_t: count\n    return: int\n    run:\n        size_t: n (cast: (size_t) a)\n        size_t: m sizeof(int)\n"
+        "        size_t: k c.strlen(text)\n        return: 0\n",
+        "struct: Frame_1\n    int: a 0\n    @char: text 0\n    size_t: count 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n        f\\a := 1,\n"
+        "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n"
+        "        size_t: n (cast((size_t) f\\a))\n        size_t: m sizeof(int)\n        size_t: k c.strlen(f\\text)\n        return: 0\n"),
     # a place the printers do not write as the head of an assignment is refused by the rule that names it, and not written through a temporary
     "refuse_deref_head": refusal([("@int", "p", "")], "int", ["\\p := 3", "return: \\p"], "deref_head"),
     # the priorities are those of C, and the tree of Expression is written in its order with no bracket the priorities do not need

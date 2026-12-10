@@ -284,7 +284,7 @@ Lower:
             size_t: at unit\method_count
             unit\methods[at]\code := binding\code
             unit\methods[at]\start := out\used
-            if: LowerOut\text_lmx_to_int\add(out method_name) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0 || LowerOut\text_bytes_count_to_int\add(out job\body\bytes job\body\used) != 0
+            if: LowerOut\text_lmx_to_int\add(out method_name) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0 || LowerOut\text_bytes_count_to_int\add(out job\prefix\bytes job\prefix\used) != 0 || LowerOut\text_bytes_count_to_int\add(out job\body\bytes job\body\used) != 0
                 return: 2
             unit\methods[at]\bytes := out\used - unit\methods[at]\start
             unit\method_count := unit\method_count + 1U
@@ -370,11 +370,15 @@ Lower:
     ---
     # how tight a node binds, which says where the text of an expression needs a bracket: an operand never does, a prefix operation binds
     # as the unary operations of C, a suffix and a step as the suffixes, an infix one by the priority of its sign
-    grouping_node_to_int:
-        @ExpressionWalk: grouping
+    job_number_to_int:
+        @LowerJob: job
         size_t: number
         return: int
         strength:
+            @ExpressionWalk: grouping job\grouping
+            # what stands for a node once it was written out is a name, an operand
+            if: job\subs[number] != 0U
+                return: 1000
             int: form Expression\walk_node_to_int\form(grouping number)
             # the word of a place of the DATA of the method is written as a step of its frame
             if: form = Expression\forms\operand
@@ -412,6 +416,14 @@ Lower:
                     if: LowerOut\text_char_to_int\put(out (cast: (char) (item - Lower\stacked\byte))) != 0
                         return: 2
                     continue
+                # a call or a value written out before the line stands in the line as the variable it was given
+                if: job\subs[item] != 0U
+                    char: letter 'r'
+                    if: (job\subs[item] & 1U) != 0U
+                        letter := 's'
+                    if: LowerCall\lm_name_text_to_int\write(out letter job\subs[item] / 2U 0U 0) != 0
+                        return: 2
+                    continue
                 int: form Expression\walk_node_to_int\form(grouping item)
                 if: form = Expression\forms\operand
                     int: done Lower\job_item_to_int_to_int\operand(job item)
@@ -420,13 +432,25 @@ Lower:
                     continue
                 @@: slot Expression\walk_node_to_ref\slot(grouping item)
                 @lmx: sign Names\arena_slot\lookup(arena slot)
+                if: form = Expression\forms\infix && Printer\arena_name_word\equals(arena sign "\\") != 0
+                    size_t: stepped Expression\walk_node_to_size_t\left(grouping item)
+                    int: wrap_step Lower\job_number_to_int\strength(job stepped) < 150
+                    if: Lower\job_item_to_int\push(job Expression\walk_node_to_size_t\right(grouping item)) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '\\')) != 0
+                        return: 2
+                    if: wrap_step != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
+                        return: 2
+                    if: Lower\job_item_to_int\push(job stepped) != 0
+                        return: 2
+                    if: wrap_step != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '(')) != 0
+                        return: 2
+                    continue
                 if: form = Expression\forms\infix
                     size_t: left Expression\walk_node_to_size_t\left(grouping item)
                     size_t: right Expression\walk_node_to_size_t\right(grouping item)
-                    int: own Lower\grouping_node_to_int\strength(grouping item)
+                    int: own Lower\job_number_to_int\strength(job item)
                     int: rightward Expression\walk_node_to_int\rightward(grouping item)
-                    int: left_wrap Lower\grouping_node_to_int\strength(grouping left) < own || (Lower\grouping_node_to_int\strength(grouping left) = own && rightward != 0)
-                    int: right_wrap Lower\grouping_node_to_int\strength(grouping right) < own || (Lower\grouping_node_to_int\strength(grouping right) = own && rightward = 0)
+                    int: left_wrap Lower\job_number_to_int\strength(job left) < own || (Lower\job_number_to_int\strength(job left) = own && rightward != 0)
+                    int: right_wrap Lower\job_number_to_int\strength(job right) < own || (Lower\job_number_to_int\strength(job right) = own && rightward = 0)
                     # the pushes are made backwards: the right side, the sign between two spaces, the left side
                     if: right_wrap != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
                         return: 2
@@ -445,7 +469,7 @@ Lower:
                     continue
                 if: form = Expression\forms\prefix
                     size_t: inside Expression\walk_node_to_size_t\left(grouping item)
-                    int: tight Lower\grouping_node_to_int\strength(grouping inside)
+                    int: tight Lower\job_number_to_int\strength(job inside)
                     # the dereference of a step is written with its brackets: the printer takes \p\f for the step of what \p reads
                     int: wrap tight < 140 || (tight < 1000 && Printer\arena_name_word\equals(arena sign "\\") != 0)
                     if: wrap != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
@@ -462,7 +486,7 @@ Lower:
                     continue
                 if: form = Expression\forms\suffix
                     size_t: under Expression\walk_node_to_size_t\left(grouping item)
-                    int: wrap_suffix Lower\grouping_node_to_int\strength(grouping under) < 150
+                    int: wrap_suffix Lower\job_number_to_int\strength(job under) < 150
                     if: Lower\job_lmx_to_int\push(job sign) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ' ')) != 0
                         return: 2
                     if: wrap_suffix != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
@@ -475,8 +499,22 @@ Lower:
                 return: Lower\job_slot_rule_to_int\refuse(job slot "expression_form")
             return: 0
     ---
-    # an operand of an expression: a word of the DATA of the method, written as a step of the frame, a local, a literal, or a group that
-    # wraps one expression, which keeps its brackets; the word of a place of another owner and every Frame are refused (a call is P5b)
+    # a word onto the stack, backwards, so that it is written in its order: a C string
+    job_word_to_int:
+        @LowerJob: job
+        @char: word
+        return: int
+        push:
+            size_t: k Memory\text\measure(word)
+            while: k != 0U
+                k := k - 1U
+                if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) word[k])) != 0
+                    return: 1
+            return: 0
+    ---
+    # an operand of an expression: a word of the DATA of the method, written as a step of the frame, a local, a literal, a group that
+    # wraps one expression, which keeps its brackets, the name of a TYPE, a door or a word of a step, or a Frame that is no call of a
+    # method (a cast, a sizeof, a door of C, the length or the parent of a Structure); the word of a place of another owner is refused
     job_item_to_int_to_int:
         @LowerJob: job
         size_t: item
@@ -502,19 +540,67 @@ Lower:
                 if: LowerOut\text_lmx_to_int\add(out spelled) != 0
                     return: 2
                 return: 0
+            if: field = Printer\field\frame
+                return: Lower\job_item_to_int_to_int\frame(job item)
             if: field != Printer\field\atom
                 return: Lower\job_slot_rule_to_int\refuse(job slot "operand_form")
             @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
-            if: result = 0 || result\kind != Binding\denotes\variable
-                return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
-            if: result\place = Binding\stands\input
-                if: LowerOut\text_word_to_int\add(out "f\\") != 0
-                    return: 2
-            else:
-                if: result\place != Binding\stands\local
-                    return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
+            # a word that Binding bound to no variable is the name of a TYPE, of a Structure or of a door, or the word after a step, which names
+            # a field: it is written as it stands
+            if: result != 0 && result\kind = Binding\denotes\variable
+                if: result\place = Binding\stands\input
+                    if: LowerOut\text_word_to_int\add(out "f\\") != 0
+                        return: 2
+                else:
+                    if: result\place != Binding\stands\local && result\place != Binding\stands\field
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "lexical_place")
             if: LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
                 return: 2
+            return: 0
+        # a Frame that is no call of a method: the head and its list as the call form writes it, head(first second), each part of the list as
+        # it stands; the length and the parent of a Structure are written as the steps of its record
+        frame:
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            @LowerText: out job\body
+            @@: slot Expression\walk_node_to_ref\slot(grouping item)
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
+            if: result = 0 || result\noun != Binding\nouns\call || (result\kind != Binding\denotes\door && result\kind != Binding\denotes\system)
+                return: Lower\job_slot_rule_to_int\refuse(job slot "frame_operand")
+            size_t: opened Expression\walk_node_to_size_t\opened(grouping item)
+            if: opened = 0U
+                return: Lower\job_slot_rule_to_int\refuse(job slot "frame_list")
+            size_t: list opened - 1U
+            size_t: count Expression\walk_index_to_size_t\roots(grouping list)
+            @lmx: head Names\arena_slot\lookup(arena slot)
+            # length(x) and parent(x) are the steps x\length and x\parent of the record of a Structure
+            if: result\kind = Binding\denotes\system && count = 1U && (Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "parent") != 0)
+                size_t: under Expression\walk_index_number_to_size_t\root(grouping list 0U)
+                int: wrap Lower\job_number_to_int\strength(job under) < 150
+                @char: step "\\length"
+                if: Printer\arena_name_word\equals(arena head "parent") != 0
+                    step := "\\parent"
+                if: Lower\job_word_to_int\push(job step) != 0
+                    return: 2
+                if: wrap != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
+                    return: 2
+                if: Lower\job_item_to_int\push(job under) != 0
+                    return: 2
+                if: wrap != 0 && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) '(')) != 0
+                    return: 2
+                return: 0
+            if: LowerOut\text_lmx_to_int\add(out head) != 0 || LowerOut\text_char_to_int\put(out '(') != 0
+                return: 2
+            if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0
+                return: 2
+            size_t: at count
+            while: at != 0U
+                at := at - 1U
+                if: Lower\job_item_to_int\push(job Expression\walk_index_number_to_size_t\root(grouping list at)) != 0
+                    return: 2
+                if: at != 0U && Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ' ')) != 0
+                    return: 2
             return: 0
     ---
     # a line of the CODE: an assignment, a declaration, return, break and continue, and the blocks if and while, which open their lists
@@ -532,6 +618,9 @@ Lower:
             size_t: item Expression\walk_node_to_size_t\unwrapped(grouping root)
             int: form Expression\walk_node_to_int\form(grouping item)
             @@: slot Expression\walk_node_to_ref\slot(grouping item)
+            # a call that is the statement is written out as it is, its result given away
+            if: LowerCall\grouping_node_to_size_t\frame(grouping item) != 0U
+                return: LowerCall\job_root_indent_discard_to_int\prelude(job item indent 1)
             if: form = Expression\forms\infix
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ":=") = 0
                     return: Lower\job_slot_rule_to_int\refuse(job slot "statement")
@@ -540,6 +629,12 @@ Lower:
                 size_t: head Expression\walk_node_to_size_t\left(grouping item)
                 if: Expression\walk_node_to_int\form(grouping head) = Expression\forms\prefix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping head)) "\\") != 0
                     return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "deref_head")
+                # what the value calls is written out before the line; the head holds no call, which the place would be written twice for
+                if: LowerCall\job_root_indent_discard_to_int\calls(job head indent 0) != 0
+                    return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "call_in_head")
+                int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_node_to_size_t\right(grouping item) indent 0)
+                if: prepared != 0
+                    return: prepared
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0
                     return: 2
                 int: written Lower\job_node_to_int\expression(job head)
@@ -605,10 +700,14 @@ Lower:
             size_t: list opened - 1U
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
             if: Printer\arena_name_word\equals(arena head "return") != 0
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "return") != 0
-                    return: 2
                 if: count > 1U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "return_values")
+                if: count = 1U
+                    int: returned LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 0U) indent 0)
+                    if: returned != 0
+                        return: returned
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "return") != 0
+                    return: 2
                 if: count = 1U
                     if: LowerOut\text_word_to_int\add(out ": ") != 0
                         return: 2
@@ -618,16 +717,47 @@ Lower:
                 if: LowerOut\text_char_to_int\put(out '\n') != 0
                     return: 2
                 return: 0
+            # an else follows the if it belongs to: its line, and the lines of its list a step deeper
+            if: Printer\arena_name_word\equals(arena head "else") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "else:\n") != 0
+                    return: 2
+                if: job\block_top >= job\block_room
+                    return: 2
+                @size_t: held_else job\blocks + job\block_top * 3U
+                held_else[0] := list
+                held_else[1] := 0U
+                held_else[2] := indent + Lower\margin\step
+                job\block_top := job\block_top + 1U
+                return: 0
             if: Printer\arena_name_word\equals(arena head "if") != 0 || Printer\arena_name_word\equals(arena head "while") != 0
                 if: count = 0U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "condition")
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out head) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0
-                    return: 2
-                int: condition Lower\job_node_to_int\expression(job Expression\walk_index_number_to_size_t\root(grouping list 0U))
-                if: condition != 0
-                    return: condition
-                if: LowerOut\text_char_to_int\put(out '\n') != 0
-                    return: 2
+                size_t: tested Expression\walk_index_number_to_size_t\root(grouping list 0U)
+                # a while that calls in its condition tests it inside the loop, where what it calls is written out each time round
+                if: Printer\arena_name_word\equals(arena head "while") != 0 && LowerCall\job_root_indent_discard_to_int\calls(job tested indent 0) != 0
+                    if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "while: 1\n") != 0
+                        return: 2
+                    int: looped LowerCall\job_root_indent_discard_to_int\prelude(job tested indent + Lower\margin\step 0)
+                    if: looped != 0
+                        return: looped
+                    if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "if: ! (") != 0
+                        return: 2
+                    int: negated Lower\job_node_to_int\expression(job tested)
+                    if: negated != 0
+                        return: negated
+                    if: LowerOut\text_word_to_int\add(out ")\n") != 0 || LowerOut\text_count_to_int\spaces(out indent + 2U * Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "break\n") != 0
+                        return: 2
+                else:
+                    int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job tested indent 0)
+                    if: prepared != 0
+                        return: prepared
+                    if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out head) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0
+                        return: 2
+                    int: condition Lower\job_node_to_int\expression(job tested)
+                    if: condition != 0
+                        return: condition
+                    if: LowerOut\text_char_to_int\put(out '\n') != 0
+                        return: 2
                 # the rest of the list is the block: its roots from the second, at an indent a step deeper
                 if: job\block_top >= job\block_room
                     return: 2
@@ -651,6 +781,10 @@ Lower:
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
             if: count < 1U || count > 2U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "declaration_form")
+            if: count = 2U
+                int: prepared LowerCall\job_root_indent_discard_to_int\prelude(job Expression\walk_index_number_to_size_t\root(grouping list 1U) indent 0)
+                if: prepared != 0
+                    return: prepared
             if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0
                 return: 2
             # the NAME is written as it stands: it is bound to no word
@@ -682,16 +816,30 @@ Lower:
             job\unit := unit
             job\grouping := grouping
             job\body := LowerOut\to_ref_text\new()
+            job\prefix := LowerOut\to_ref_text\new()
             job\room := 12U * grouping\node_count + 64U
             job\stack := (cast: (@size_t) Memory\count_size\allocate(job\room sizeof(size_t)))
             job\block_room := grouping\binding\list_count + 2U
             job\blocks := (cast: (@size_t) Memory\count_size\allocate(job\block_room * 3U sizeof(size_t)))
+            # what the calls of the method need, a place for each node (they count from 1) and the stack of the walk over a statement
+            job\subs := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
+            job\sites := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
+            job\flags := (cast: (@size_t) Memory\count_size\allocate(grouping\node_count + 2U sizeof(size_t)))
+            job\units := (cast: (@size_t) Memory\count_size\allocate(2U * (grouping\node_count + 2U) sizeof(size_t)))
+            job\path := (cast: (@size_t) Memory\count_size\allocate(2U * (grouping\node_count + 2U) sizeof(size_t)))
             int: outcome 2
-            if: job\body != 0 && job\stack != 0 && job\blocks != 0
+            if: job\body != 0 && job\prefix != 0 && job\stack != 0 && job\blocks != 0 && job\subs != 0 && job\sites != 0 && job\flags != 0 && job\units != 0 && job\path != 0
                 outcome := Lower\job_to_int\method(job)
             LowerOut\text_to_int\release(job\body)
+            LowerOut\text_to_int\release(job\prefix)
             Memory\address\free(job\stack)
             Memory\address\free(job\blocks)
+            Memory\address\free(job\used)
+            Memory\address\free(job\subs)
+            Memory\address\free(job\sites)
+            Memory\address\free(job\flags)
+            Memory\address\free(job\units)
+            Memory\address\free(job\path)
             Memory\address\free(job)
             return: outcome
     ---

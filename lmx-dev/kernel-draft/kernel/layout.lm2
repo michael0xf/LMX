@@ -764,13 +764,15 @@ layout:
         size_t: nodes
         size_t: known
     # the walk of Binding over the graph of a method: what it reads, the open lists, the levels of the word it looks up, what it found,
-    # its results, and the log of the lists it opened and of the fields of each, which Expression groups
+    # its results, and the log of the lists it opened and of the fields of each, which Expression groups; the root of the declarations
+    # of an L1 text, whose `struct:` items name records (0 for a program of L2), which the driver that binds an L1 text names
     BindingWalk:
         @KernelArena: arena
         @lmx: roots
         @lmx: group
         @lmx: code
         @lmx: layout
+        @lmx: declarations
         @BindingRefusal: refusal
         @BindingWork: work
         @BindingFrame: frames
@@ -958,17 +960,32 @@ layout:
         @LowerText: bodies
         @LowerText: declarations
         @LowerText: methods_text
-    # one lowering of a method (P5, kernel/lower.lm2): the unit it is part of, the grouping it reads, the text of its lines, the stack
-    # of what is left to write of the expression being written, and the stack of the blocks of statements that are open
+    # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
+    # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
+    # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), for each node
+    # what stands for it in the text once it was written out (twice the number of the call, or twice that and one for a value kept), for
+    # each node what is known of it, the nodes of the statement in the order they are written out (and how many), the stack of the walk
+    # over a statement (a node and a phase), and how many calls and kept values the function has written out
     LowerJob:
         @LowerUnit: unit
         @ExpressionWalk: grouping
         @LowerText: body
+        @LowerText: prefix
         @size_t: stack
         size_t: top
         size_t: room
         @size_t: blocks
         size_t: block_top
         size_t: block_room
+        @size_t: used
+        size_t: used_count
+        size_t: used_room
+        @size_t: subs
+        @size_t: sites
+        @size_t: flags
+        @size_t: units
+        size_t: unit_count
+        @size_t: path
+        size_t: call_count
 end: layout
 sys\c\layout:

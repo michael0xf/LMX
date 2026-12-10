@@ -1,0 +1,9 @@
+include: "<stddef.h>"
+
+# The dump of the groupings of the draft's methods, for the comparison with the expression parser of the seed (lmx-dev/redesign/sonnet/
+# expression/compare/compare_seed.py): the gate of Expression (tests/expression_draft.lm2) in its mode 2, which writes the lists, their fields
+# and the trees of their expressions as lines for the first target. A development check, run by its name and outside the acceptance.
+ExpressionDumpCheck:
+    return: int
+    run:
+        return: BindingDraftCheck\grouped_to_int\check(2)

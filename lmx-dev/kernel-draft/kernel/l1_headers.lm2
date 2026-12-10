@@ -84,6 +84,33 @@ L1Headers:
                 return: 0
         ---
     ---
+    # whether the unit declares a Structure named by the first bytes of text: its declaration is a struct item (the head struct), and its
+    # name is the type word of the first cell of its value, read as frame's name reads it. A name the unit declares is a TYPE: a local of
+    # it is a declaration (H2), and a cast to a pointer to it names the record (H3). 0 with no declarations
+    declared:
+        @KernelArena: arena
+        @lmx: declarations
+        @char: text
+        size_t: bytes
+        return: int
+        named:
+            if: declarations = 0 || text = 0 || bytes = 0U
+                return: 0
+            size_t: count L1Graph\slots\count(declarations)
+            size_t: k 0U
+            while: k < count
+                @@: item L1Graph\slot_at\address(declarations k)
+                @lmx: head L1Graph\cell_name\lookup(arena item)
+                @lmx: value \item
+                if: head != 0 && value != 0 && L1Headers\heads\same(arena head "struct" 6U) != 0
+                    @@: first L1Headers\cells\nth(arena value 0U)
+                    if: first != 0
+                        @lmx: word_name L1State\types\word\of(arena first)
+                        if: word_name != 0 && length(word_name) = bytes && Memory\left_right_count\compare((cast: (@char) word_name\storage) text bytes) = 0
+                            return: 1
+                k := k + 1U
+            return: 0
+    ---
     # the kinds of the header types are the words of their forms, as interned names
     kinds:
         @KernelArena: arena

@@ -28,3 +28,76 @@ probe:
         Frame_1: local
         return: 1
 Frame_1 local;
+== cast_record_pointer 57 109 26
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: @Frame_1
+    run:
+        return: cast: (@Frame_1) e\cells[7]
+((Frame_1 *)e -> cells[7])== deref_target 58 100 14
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        \ (f\p) := 3,
+        return: 1
+*(f -> p) = 3;== else_statements 57 175 6
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 0
+        if: x = 0
+            x := 1,
+        else:
+            x := 5,
+            x := x + 1,
+        return: x
+x = 5;== else_three_statements 57 199 6
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 0
+        if: x = 0
+            x := 1,
+        else:
+            x := 5,
+            x := x + 1,
+            x := x * 2,
+        return: x
+x = 5;== else_declaration 57 172 10
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 0
+        if: x = 0
+            x := 1,
+        else:
+            int: y 2
+            x := y,
+        return: x
+int y = 2;

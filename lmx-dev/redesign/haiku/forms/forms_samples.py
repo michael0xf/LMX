@@ -13,6 +13,8 @@ ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "lmx-dev/kernel-draft/tests/forms-reference.txt"
 
 DECLARATIONS = "struct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    int: a 0\n"
+# a Frame with a pointer field, for a place written through a dereference
+DECLARATIONS_POINTER = "struct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    @int: p 0\n"
 
 CASES = [
     # H1: an else after an if is the else branch of that if, not a call
@@ -24,6 +26,26 @@ CASES = [
     ("record_local", DECLARATIONS,
      "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n        Frame_1: local\n        return: 1\n",
      "Frame_1 local;\n"),
+    # H3: a cast to a pointer to a record the unit declares is ((T *)operand), written with the record's C name
+    ("cast_record_pointer", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: @Frame_1\n    run:\n        return: cast: (@Frame_1) e\\cells[7]\n",
+     "((Frame_1 *)e -> cells[7])"),
+    # H5: a dereferenced place is an assignment target, written as the place and then the value
+    ("deref_target", DECLARATIONS_POINTER,
+     "probe:\n    @Ctx: e\n    @Frame_1: f\n    return: int\n    run:\n        \\ (f\\p) := 3,\n        return: 1\n",
+     "*(f -> p) = 3;"),
+    # H1 (repair): an else block with several statements prints all of them; the first one is the one a last-cell reading lost
+    ("else_statements", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            x := 5,\n            x := x + 1,\n        return: x\n",
+     "x = 5;"),
+    # H1 (repair): an else block with three statements prints the first of them, which a last-cell reading lost
+    ("else_three_statements", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            x := 5,\n            x := x + 1,\n            x := x * 2,\n        return: x\n",
+     "x = 5;"),
+    # H1 (repair): an else block that starts with a declaration prints the declaration with its initializer
+    ("else_declaration", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            int: y 2\n            x := y,\n        return: x\n",
+     "int y = 2;"),
 ]
 
 

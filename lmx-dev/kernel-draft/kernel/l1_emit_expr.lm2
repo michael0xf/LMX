@@ -41,6 +41,8 @@ L1EmitExpr:
     # the finished walk of the binding of the unit, and the root of the unit: a call bound to a method of the unit is written
     # by the C name of its full path (section 7q); 0 where no binding is given, and then every call is written as before
     @BindingWalk: calls 0
+    # the declarations of the unit, given by the statement printer: a pointer to a record they declare is spelled with its name (H3)
+    @lmx: unit_declarations 0
     @lmx: callee_root 0
     return: @char
     # the rules of the refusals: each form that is not written here names the rule that refuses it (section 7l)
@@ -672,13 +674,21 @@ L1EmitExpr:
                     size_t: base_size 0U
                     base_size := length(inner_name) - stars
                     @char: spelled L1Text\ctype\of(base_text base_size)
-                    if: spelled = 0
+                    # a pointer to a record the unit declares is spelled with the record's own name (its typedef in the header); it is
+                    # written by its bytes, since the storage of a name has no terminator (H3)
+                    int: declared_record 0
+                    if: spelled = 0 && stars > 0U && L1Headers\declared\named(arena unit_declarations base_text base_size) != 0
+                        declared_record := 1
+                    if: spelled = 0 && declared_record = 0
                         return: refusal\refuse(rule\cast_type(), name)
                     if: operand_begin\check(name) != 0
                         return: 1
                     job\operands := job\operands + 1U
                     word\add("((")
-                    word\add(spelled)
+                    if: declared_record != 0
+                        bytes\add(base_text base_size)
+                    else:
+                        word\add(spelled)
                     if: stars > 0U
                         word\add(" ")
                         size_t: star 0U

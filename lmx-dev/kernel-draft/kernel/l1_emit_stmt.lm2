@@ -232,7 +232,13 @@ L1EmitStmt:
                 @@: cell L1Graph\slot_at\address(source k)
                 @lmx: name L1Graph\cell_name\lookup(arena cell)
                 @lmx: value \cell
-                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && square\check(name) = 0
+                # a nameless group after a step is the operand of a dereference (\ (f\p)), not actuals; a named cell with a group is the
+                # call of its name, also after a step (pair\sum(e f), H5)
+                @lmx: before 0
+                if: k > at
+                    @@: previous L1Graph\slot_at\address(source k - 1U)
+                    before := L1Graph\cell_name\lookup(arena previous)
+                if: Records\value\type_of((cast: (@byte) value)) = Types\arena_to_ref_lmx\structure(arena) && square\check(name) = 0 && (name != 0 || step\check(before) = 0)
                     return: k
                 k := k + 1U
             return: end + 1U
@@ -278,7 +284,7 @@ L1EmitStmt:
                                     if: previous = 3
                                         refusal\refuse(rule\deref_step(), part_name)
                                     else:
-                                        @char: index_text L1EmitExpr\expr_text(arena := arena, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                                        @char: index_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := source, from := k, take := k + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                                         if: index_text = 0
                                             failed := 1
                                         else:
@@ -311,22 +317,32 @@ L1EmitStmt:
             if: op >= end
                 refusal\refuse(rule\no_value(), 0)
                 return: end + 1U
-            @@: opening L1Graph\slot_at\address(source at)
-            @lmx: opening_name L1Graph\cell_name\lookup(arena opening)
-            int: deref_head 0
-            if: step\check(opening_name) != 0
-                deref_head := 1
-            if: deref_head != 0
-                word\add("(")
-            if: prefix\write(source := source, from := at, to := op) != 0
-                return: end + 1U
-            if: head_state != 1
-                refusal\refuse(rule\head_shape(), 0)
-                return: end + 1U
-            if: deref_head != 0
-                word\add(")")
+            # a target with a nameless part (a dereferenced group) is a place of the expression printer (H5); the other targets are
+            # written by the prefix writer, as before
+            if: nameless_target\check(source := source, from := at, to := op) != 0
+                @char: place_text L1EmitExpr\expr_text(arena := arena, body := source, from := at, take := op, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root, unit_declarations := unit_declarations)
+                if: place_text = 0
+                    failed := 1
+                    return: end + 1U
+                word\add(place_text)
+                Memory\address\free(place_text)
+            else:
+                @@: opening L1Graph\slot_at\address(source at)
+                @lmx: opening_name L1Graph\cell_name\lookup(arena opening)
+                int: deref_head 0
+                if: step\check(opening_name) != 0
+                    deref_head := 1
+                if: deref_head != 0
+                    word\add("(")
+                if: prefix\write(source := source, from := at, to := op) != 0
+                    return: end + 1U
+                if: head_state != 1
+                    refusal\refuse(rule\head_shape(), 0)
+                    return: end + 1U
+                if: deref_head != 0
+                    word\add(")")
             word\add(" = ")
-            @char: value_text L1EmitExpr\expr_text(arena := arena, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            @char: value_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := source, from := op + 1U, take := end + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: end + 1U
@@ -356,18 +372,20 @@ L1EmitStmt:
         is:
             if: unit_declarations = 0 || name = 0
                 return: 0
-            size_t: count L1Graph\slots\count(unit_declarations)
-            size_t: k 0U
-            while: k < count
-                # a declared Structure is a struct item: its head is the word struct, and its name is the type word of the
-                # first cell of its value (the same reading as the header's frame name)
-                @@: declared_cell L1Graph\slot_at\address(unit_declarations k)
-                @lmx: declared_head L1Graph\cell_name\lookup(arena declared_cell)
-                @lmx: declared_value \declared_cell
-                if: declared_head != 0 && declared_value != 0 && L1Headers\heads\same(arena declared_head "struct" 6U) != 0
-                    @@: first L1Headers\cells\nth(arena declared_value 0U)
-                    if: first != 0 && L1State\types\word\of(arena first) = name
-                        return: 1
+            return: L1Headers\declared\named(arena unit_declarations (cast: (@char) name\storage) length(name))
+    ---
+    # a target with a part that has no name, such as the dereferenced group of \ (f\p), is a place written by the expression printer (H5)
+    nameless_target:
+        @lmx: source
+        size_t: from
+        size_t: to
+        return: int
+        check:
+            size_t: k from
+            while: k < to
+                @@: part L1Graph\slot_at\address(source k)
+                if: L1Graph\cell_name\lookup(arena part) = 0
+                    return: 1
                 k := k + 1U
             return: 0
     ---
@@ -432,7 +450,7 @@ L1EmitStmt:
             if: typed != 0
                 value_text := L1EmitExpr\literal_text(arena := arena, literal_value := value, refused_rule := refused_rule, refused_node := refused_node)
             else:
-                value_text := L1EmitExpr\expr_text(arena := arena, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                value_text := L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := value, from := 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: value_text = 0
                 failed := 1
                 return: 1
@@ -485,7 +503,7 @@ L1EmitStmt:
                 if: prefix\write(source := name, from := 0U, to := L1Graph\slots\count(name)) != 0
                     return: invoked + 1U
                 @lmx: value \cell
-                @char: actuals L1EmitExpr\actuals_text(arena := arena, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                @char: actuals L1EmitExpr\actuals_text(arena := arena, unit_declarations := unit_declarations, body := value, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                 if: actuals = 0
                     failed := 1
                     return: invoked + 1U
@@ -496,7 +514,7 @@ L1EmitStmt:
             size_t: from_at invoked
             if: method_call != 0
                 from_at := at
-            @char: call_text L1EmitExpr\expr_text(arena := arena, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            @char: call_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := source, from := from_at, take := invoked + 1U, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: call_text = 0
                 failed := 1
                 return: invoked + 1U
@@ -527,6 +545,11 @@ L1EmitStmt:
             @@: cell L1Graph\slot_at\address(source at)
             @lmx: name L1Graph\cell_name\lookup(arena cell)
             if: name = 0
+                # a statement whose first cell has no name is an assignment when := follows: its target is a place (H5)
+                size_t: nameless_op assign_at\find(source := source, at := at, end := end)
+                if: nameless_op <= end
+                    spaces\add()
+                    return: assign_statement\run(source := source, at := at, op := nameless_op, end := end)
                 refusal\refuse(rule\no_name(), 0)
                 return: end + 1U
             spaces\add()
@@ -534,7 +557,7 @@ L1EmitStmt:
                 @lmx: returned \cell
                 if: Records\value\type_of((cast: (@byte) returned)) = Types\arena_to_ref_lmx\structure(arena) && L1Graph\slots\count(returned) != 0U
                     word\add("return ")
-                    @char: value_text L1EmitExpr\expr_text(arena := arena, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+                    @char: value_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := returned, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
                     if: value_text = 0
                         failed := 1
                         return: end + 1U
@@ -624,7 +647,7 @@ L1EmitStmt:
                 word\add("if (")
             else:
                 word\add("while (")
-            @char: condition_text L1EmitExpr\expr_text(arena := arena, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
+            @char: condition_text L1EmitExpr\expr_text(arena := arena, unit_declarations := unit_declarations, body := frame, take := condition_cells, refused_rule := refused_rule, refused_node := refused_node, calls := calls, callee_root := callee_root)
             if: condition_text = 0
                 return: 1
             word\add(condition_text)
@@ -652,8 +675,9 @@ L1EmitStmt:
             @lmx: next_name L1Graph\cell_name\lookup(arena next_cell)
             return: (cast: (int) (next_name != 0 && name_is\check(next_name "else") != 0))
     ---
-    # the else after the if of frame top: its block is its own last cell (an else has no condition), written as the else
-    # of the if, which the walk then goes on in; a block that is no structure is refused (1)
+    # the else after the if of frame top: the statements of its block are the cells of its value (an else has no condition, so
+    # it has no body cell as an if has), written as the else of the if, which the walk then goes on in; a block that is no
+    # structure is refused (1)
     else_open:
         size_t: top
         return: int
@@ -670,17 +694,12 @@ L1EmitStmt:
             if: count = 0U
                 refusal\refuse(rule\block_form(), else_name)
                 return: 1
-            @@: body_cell L1Graph\slot_at\address(else_struct count - 1U)
-            @lmx: body \body_cell
-            if: Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
-                refusal\refuse(rule\block_form(), else_name)
-                return: 1
             above\at := above\at + 1U
             spaces\add()
             word\add("} else {\n")
-            frame\list := body
+            frame\list := else_struct
             frame\at := 0U
-            frame\count := L1Graph\slots\count(body)
+            frame\count := count
             frame\closes := 1
             return: 0
     ---

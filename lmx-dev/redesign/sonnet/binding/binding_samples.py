@@ -614,6 +614,34 @@ name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
 """),
+    # a program that holds the module sys (sys.lm2) has that Structure: its method is called as the method of any Structure is, and what the module does not hold is a
+    # receiver as before (the TYPE argument of sys\alignof is a TYPE)
+    "sys_module_method": ("""sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    @lmx: text
+    return: @lmx
+    run:
+        return: sys\\fromLmx(text)
+""", """declaration @lmx: text -> variable input 1 0
+name sys -> structure 0
+call fromLmx: -> method 0 2 formals operand returns
+name text -> variable input 1 0
+"""),
+    "sys_receiver_with_module": ("""sys:
+    @lmx: operand
+    return: @lmx
+probe:
+    return: int
+    run:
+        sys\\alignof(int)
+        return: 0
+""", """name sys -> structure 0
+name int -> type
+"""),
     # the head of a call is a word of its own: the Structure it names is the target, and the call is bound to it, as a method
     "call_head": ("""probe:
     f:

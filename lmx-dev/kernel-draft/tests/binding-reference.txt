@@ -571,6 +571,32 @@ name sys -> system
 name v -> variable input 0 1
 name plat -> structure 0 0
 name v -> variable input 0 1
+== sys_module_method 159 153 0
+sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    @lmx: text
+    return: @lmx
+    run:
+        return: sys\fromLmx(text)
+declaration @lmx: text -> variable input 1 0
+name sys -> structure 0
+call fromLmx: -> method 0 2 formals operand returns
+name text -> variable input 1 0
+== sys_receiver_with_module 115 41 0
+sys:
+    @lmx: operand
+    return: @lmx
+probe:
+    return: int
+    run:
+        sys\alignof(int)
+        return: 0
+name sys -> structure 0
+name int -> type
 == call_head 100 76 0
 probe:
     f:

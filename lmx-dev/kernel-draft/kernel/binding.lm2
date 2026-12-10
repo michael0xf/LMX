@@ -829,6 +829,10 @@ Binding:
                 # an os receiver holds the members of the platforms it names: what it does not tell is not refused
                 if: walk\guarded != 0
                     return: 2
+                # the module sys holds the methods a program adds to the language; what it does not hold is a receiver, sys\alignof(T), sys\c\zero(T),
+                # which the table of the receivers tells (a step that no declaration of the program tells)
+                if: found = 0U && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena top\before_slot) "sys") != 0
+                    return: 2
                 walk\refusal\rule := "B2"
                 walk\refusal\slot := slot
                 return: 1
@@ -1527,14 +1531,16 @@ Binding:
             if: walk\typing != 0 && Types\arena_spelling\system(arena tail) != 0
                 walk\kind := Binding\denotes\type
                 return: 1
-            # sys is a root of the language that a program adds to (sys.lm2): the steps under it are not checked here
-            if: Printer\arena_name_word\equals(arena tail "sys") != 0
-                walk\kind := Binding\denotes\system
-                return: 1
+            # a program that holds a module named sys (sys.lm2) has that Structure: its members are bound as the members of any Structure, a method such as
+            # sys\fromLmx is called as any is, and only what it does not hold is a receiver (member)
             if: ats = 0U || ats < length(word)
                 int: found Binding\walk_tail_container_first\named(walk tail container first)
                 if: found != 0
                     return: found
+            # sys is a root of the language that a program adds to: where the program holds no module of that name the steps under it are not checked here
+            if: Printer\arena_name_word\equals(arena tail "sys") != 0
+                walk\kind := Binding\denotes\system
+                return: 1
             if: Builder\arena_word\base(arena word) != 0
                 walk\kind := Binding\denotes\type
                 return: 1

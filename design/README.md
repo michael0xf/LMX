@@ -34,6 +34,8 @@ executors (code copies, controls, counters, inventories, OUTCOMES) stay under `d
 | Stage 0 of the new plan: the freeze commit, the module ledger with destinations, the form gate in L2, the check sources and the first-build closure inventory | [stage-0](stage-0/) | Opus: [the plan](stage-0/PLAN.md) (7 Dec; starts after the first item is accepted) |
 | Matrix operators: cards for the choice of new names; the eight bracket operations of TENSOR 7.6, `[max: 1:] M`, a note on `[>: ()]` (Opus's order of 8 Dec) | [matrix-operators](matrix-operators/) | Haiku: [the cards](matrix-operators/TEMPLATES.md) (8 Dec, draft; the norms are unchanged; the author chooses the names) |
 
+| The speed of the full acceptance of the kernel draft: where the two hours go, and the project to bring it under 15 minutes with the same checks (the author's order of 10 Dec) | [acceptance-speed](acceptance-speed/) | Opus: [the stages](acceptance-speed/STAGES.md), [the project](acceptance-speed/PROJECT.md) |
+
 New designs go into the folder of their step; a new step gets a new folder and a row here.
 
 ## Current author clarification: 2 December 2026

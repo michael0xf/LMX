@@ -8,8 +8,10 @@ gcc (on PATH) beside a driver and asked about every file of tests/parser/current
 file's bytes, the FNV-1a of the answers (in the order of tests/lexer.lm2) and the file's path from the repository.
 The driver is C because the answers must come from the former C itself. The changes from it: == is two = atoms, a piece of one byte; the
 former identifier classes answer by the word rule of the data grammar (a word is every byte outside its own); the compact
-piece reads a word with the dots inside it, doubled ones too; a number is a C preprocessing number; and the door atoms
-of c. and py. are not asked (the parser knows none).
+piece reads a word with the dots inside it, doubled ones too; a number is a C preprocessing number; the door atoms
+of c. and py. are not asked (the parser knows none); and a Mix mark glued inside a word or a number is cut out of it: a byte of
+a word directly before the first { of the marks that follow one another, one directly after the last } (the author, 10 December
+2026, grammar 19: `fo{# c}r` is the one word `for`), so the piece goes on across the marks.
 """
 import pathlib
 import re
@@ -50,16 +52,74 @@ static int inner_dot(const char *t, size_t stop, size_t i) {
         || strchr("=:\\?+-*/%!<>&|^~", t[i + 1]) == 0)));
 }
 
-/* a number of the port: from a digit, or a dot and a digit, through word bytes, a dot that ( does not follow and a
-   sign right after e, E, p or P */
+/* the Mix cut (the author, 10 December): past the } of the mark whose { stands at i, its strings, characters and comments passed
+   whole; 0 where it never closes inside stop */
+static size_t mark_close(const char *t, size_t stop, size_t i) {
+    size_t depth = 0;
+    while (i < stop) {
+        char c = t[i];
+        if ((c == '"' || c == '\'') && !(i + 2 < stop && t[i + 1] == c && t[i + 2] == c)) {
+            size_t j = i + 1;
+            while (j < stop && t[j] != c && t[j] != '\n')
+                j += t[j] == '\\' ? 2 : 1;
+            i = j < stop && t[j] == c ? j + 1 : i + 1;
+            continue;
+        }
+        if (c == '#' && i + 1 < stop && strchr(" \t\r\n}", t[i + 1]) != 0) {
+            while (i < stop && t[i] != '\n' && t[i] != '}')
+                i++;
+            continue;
+        }
+        if (c == '{')
+            depth++;
+        else if (c == '}' && depth != 0 && --depth == 0)
+            return i + 1;
+        i++;
+    }
+    return 0;
+}
+
+/* where the marks glued inside a word end, from the { at i: a byte of a word stands before the first and one after the last, the
+   marks follow one another with no space; 0 where they stand elsewhere or one never closes */
+static size_t glued(const char *t, size_t stop, size_t i) {
+    size_t k = i;
+    if (i == 0 || i >= stop || t[i] != '{' || !word_byte(t[i - 1]))
+        return 0;
+    while (k < stop && t[k] == '{') {
+        size_t past = mark_close(t, stop, k);
+        if (past == 0)
+            return 0;
+        k = past;
+    }
+    if (k >= stop || !word_byte(t[k]))
+        return 0;
+    return k;
+}
+
+/* a number of the port: from a digit, or a dot and a digit, through word bytes, a dot that ( does not follow, the marks glued
+   inside it and a sign right after e, E, p or P */
 static int pp_number(const char *t, size_t stop, size_t i, size_t *end) {
     size_t j = i + 1;
     *end = i;
     if (!(i < stop && ((t[i] >= '0' && t[i] <= '9') || (t[i] == '.' && i + 1 < stop && t[i + 1] >= '0' && t[i + 1] <= '9'))))
         return 0;
-    while (j < stop && (word_byte(t[j]) || (t[j] == '.' && (j + 1 >= stop || t[j + 1] != '('))
-                        || ((t[j] == '+' || t[j] == '-') && strchr("eEpP", t[j - 1]) != 0)))
-        j++;
+    while (j < stop) {
+        size_t past;
+        if (word_byte(t[j]) || (t[j] == '.' && (j + 1 >= stop || t[j + 1] != '('))) {
+            j++;
+            continue;
+        }
+        past = glued(t, stop, j);
+        if (past != 0) {
+            j = past;
+            continue;
+        }
+        if ((t[j] == '+' || t[j] == '-') && strchr("eEpP", t[j - 1]) != 0) {
+            j++;
+            continue;
+        }
+        break;
+    }
     *end = j;
     return 1;
 }
@@ -68,8 +128,17 @@ static size_t compact(const char *t, size_t stop, size_t i) {
     size_t end;
     if (i < stop && !lm_p0_starts_c_prefixed_quote(t, stop, i) && word_byte(t[i]) && !(t[i] >= '0' && t[i] <= '9')) {
         size_t j = i + 1;
-        while (j < stop && (word_byte(t[j]) || inner_dot(t, stop, j)))
-            j++;
+        while (j < stop) {
+            size_t past;
+            if (word_byte(t[j]) || inner_dot(t, stop, j)) {
+                j++;
+                continue;
+            }
+            past = glued(t, stop, j);
+            if (past == 0)
+                break;
+            j = past;
+        }
         return j;
     }
     if (pp_number(t, stop, i, &end))

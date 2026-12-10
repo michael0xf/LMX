@@ -228,19 +228,22 @@ class Runner:
                 "closures": listing(config, permit), "sourceChecks": bootstrap_status(self)}
 
     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
-            entry: str = "", target: dict | None = None, catalogue: bool = True) -> dict:
+            entry: str = "", target: dict | None = None, catalogue: bool = True,
+            keep_runs: int | None = None) -> dict:
         cancel = cancel or Event()
+        if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
+            raise ValueError("keep_runs must be a positive integer, or None for unlimited")
         from .new_sources import run as bootstrap_run, selected as bootstrap_selected
         if operation.startswith("check:") and bootstrap_selected(self.root, file, closure):
-            return bootstrap_run(self, operation, file or "", cancel, closure, entry, target, catalogue)
+            return bootstrap_run(self, operation, file or "", cancel, closure, entry, target, catalogue, keep_runs)
         result = {"operation": operation, "execution": "unavailable", "result": "notRun",
                   "achievedPhase": None, "stale": None}
         run_dir = None
         try:
             if entry or target is not None:
                 raise ValueError("entry and target apply only to the Python bootstrap source-check route")
-            if not catalogue:
-                raise ValueError("catalogue=False applies only to the Python bootstrap source-check route")
+            if not catalogue or keep_runs is not None:
+                raise ValueError("catalogue and keep_runs apply only to the Python bootstrap source-check route")
             config = self.load()
             op = config.get("operations", {}).get(operation)
             if op is None or op.get("unavailable"):

@@ -9,11 +9,16 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
+import shutil
 import sys
 import time
 import uuid
 
 from .process import available_memory_mb, execute
+
+# The folder name written by run(): UTC second, then twelve hex digits. Lexical order is chronological.
+RUN_FOLDER = re.compile(r"^\d{8}-\d{6}-[0-9a-f]{12}$")
 
 
 NAME = "python-bootstrap"
@@ -102,10 +107,41 @@ def settings(runner) -> dict:
         if options.get("enabled", True) is not True:
             from .runner import Unavailable
             raise Unavailable("Python bootstrap source checks are disabled in the service configuration")
-        return dict(config, _bootstrap_timeout=options.get("timeout", 300))
+        keep = options.get("keepRuns")
+        if keep is not None and (type(keep) is not int or keep < 1):
+            raise ValueError("bootstrapSourceChecks.keepRuns must be a positive integer or absent (unlimited)")
+        return dict(config, _bootstrap_timeout=options.get("timeout", 300), _keep_runs=keep)
     return {"lock": str(runner.root / "build2/lmx_dev/machine.lock.d"),
             "runs": str(runner.root / "build2/lmx_dev/runs"), "busy_markers": [],
-            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300}
+            "memory_start_mb": 0, "memory_floor_mb": 0, "_bootstrap_timeout": 300, "_keep_runs": None}
+
+
+def prune_runs(runs: Path, keep: int, current: str) -> list[str]:
+    """Delete run folders older than the newest `keep`. Called only after a run has written its receipt.
+
+    A folder is kept when its receipt is missing, unreadable or still says running: another run may be using it.
+    The current run is never deleted.
+    """
+    folders = sorted((path for path in runs.iterdir()
+                      if RUN_FOLDER.match(path.name) and path.is_dir() and not path.is_symlink()),
+                     key=lambda path: path.name)
+    removed = []
+    for folder in folders[:max(0, len(folders) - keep)]:
+        if folder.name == current:
+            continue
+        try:
+            state = json.loads((folder / "receipt.json").read_bytes()).get("execution")
+        except (OSError, ValueError, AttributeError):
+            continue
+        if state in (None, "running"):
+            continue
+        try:
+            shutil.rmtree(folder)
+        except OSError as error:
+            print(f"runs: could not delete {folder.name}: {error}", file=sys.stderr)
+            continue
+        removed.append(folder.name)
+    return removed
 
 
 def status(runner) -> dict:
@@ -124,11 +160,12 @@ def status(runner) -> dict:
 
 
 def run(runner, operation: str, file: str, cancel, closure: str, entry: str, target: dict | None = None,
-        catalogue: bool = True) -> dict:
+        catalogue: bool = True, keep_runs: int | None = None) -> dict:
     from .runner import Unavailable, machine_lock, sha, snapshot, write_json
     result = {"operation": operation, "execution": "unavailable", "result": "notRun",
               "achievedPhase": None, "stale": None, "executesProgram": False}
     run_dir = None
+    config = None
     try:
         phase = operation.removeprefix("check:")
         if phase not in PHASES:
@@ -256,4 +293,8 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
     finally:
         if run_dir:
             write_json(run_dir / "receipt.json", result)
+            # Only after this run's receipt is final: older folders go, never a folder of a run in progress.
+            keep = keep_runs if keep_runs is not None else config["_keep_runs"]
+            if keep is not None:
+                prune_runs(Path(config["runs"]), keep, run_dir.name)
     return result

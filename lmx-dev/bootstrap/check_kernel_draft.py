@@ -116,6 +116,8 @@ REFUSED_ALLOCATION = ("ownership",)
 # dispatcher DraftAcceptance\run that reached all cases at once is not translated any more.
 ACCEPTANCE_SOURCE = "lmx-dev/kernel-draft/tests/acceptance.lm2"
 ACCEPTANCE_ENTRY = "DraftAcceptance\\run"
+# The service keeps only this many newest run folders while acceptance runs (folders older than that are deleted).
+SERVICE_RUNS_KEPT = 60
 DEADLINE_DIAGNOSTIC = "the overall close deadline expired with the close still running"
 
 
@@ -483,7 +485,7 @@ def main(argv=None) -> int:
                 try:
                     service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
                                          cancel=cancel, closure=NAME, entry=entry, target=target,
-                                         catalogue=False)
+                                         catalogue=False, keep_runs=SERVICE_RUNS_KEPT)
                 finally:
                     peak = sampler.stop()
                 timings = service.get("timings")

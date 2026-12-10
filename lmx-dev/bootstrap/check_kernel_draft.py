@@ -66,6 +66,7 @@ CASES = {
     "ownership": "OwnershipCheck\\run",
     "child": "ChildCheck\\run",
     "callback": "CallbackCheck\\check\\run",
+    "running_message": "RunningMessageCheck\\run",
     "thread": "ThreadCheck\\run",
     "running": "RunningCheck\\run",
     "executor": "ExecutorCheck\\R0",

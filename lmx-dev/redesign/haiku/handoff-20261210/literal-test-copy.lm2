@@ -1,0 +1,63 @@
+# A check of the floating literals of a declaration through the kernel's own parser and builder (kernel/builder.lm2 record and
+# kernel/literal.lm2 arena_declared\record): the written initializer of a declared floating TYPE is read at that TYPE's precision
+# from its spelling (semantics 2.5), so `ldouble: x 0.1` equals `ldouble: y 0.1L`; a float place reads its decimal once, and the
+# double nearest lies on the float midpoint, so it equals the `f` spelling; a literal inside an expression stays a tree, not a record.
+
+LiteralCheck:
+    check:
+        return: int
+        run:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 1
+            @char: source (cast: (@char) "Lit:\n    ldouble: x 0.1\n    ldouble: y 0.1L\n    float: f 1.00000017881393432617187499999999999\n    float: g 1.00000017881393432617187499999999999f\n    ldouble: w 0.1 + 0.2\n")
+            size_t: count 0U
+            while: source[count] != 0
+                count := count + 1U
+            if: source[4] != 10
+                return: 70
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 2
+            if: document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                return: 3
+            @lmx: root document\root
+            @lmx: name_lit Names\arena_bytes_count\intern(arena "Lit" 3U)
+            @@: lit_slot Names\arena_structure_name_index\field(arena root name_lit 0U)
+            if: lit_slot = 0
+                if: document\incomplete != 0
+                    return: 60
+                return: 40 + (cast: (int) length(root))
+            @lmx: lit (cast: (@lmx) \lit_slot)
+            @lmx: name_x Names\arena_bytes_count\intern(arena "x" 1U)
+            @lmx: name_y Names\arena_bytes_count\intern(arena "y" 1U)
+            @lmx: name_f Names\arena_bytes_count\intern(arena "f" 1U)
+            @lmx: name_g Names\arena_bytes_count\intern(arena "g" 1U)
+            @lmx: name_w Names\arena_bytes_count\intern(arena "w" 1U)
+            @@: x_slot Names\arena_structure_name_index\field(arena lit name_x 0U)
+            @@: y_slot Names\arena_structure_name_index\field(arena lit name_y 0U)
+            @@: f_slot Names\arena_structure_name_index\field(arena lit name_f 0U)
+            @@: g_slot Names\arena_structure_name_index\field(arena lit name_g 0U)
+            @@: w_slot Names\arena_structure_name_index\field(arena lit name_w 0U)
+            if: x_slot = 0 || y_slot = 0 || f_slot = 0 || g_slot = 0 || w_slot = 0
+                return: 8
+            @lmx: ldouble_type Literal\arena_spelled\system(arena "ldouble")
+            @lmx: float_type Literal\arena_spelled\system(arena "float")
+            if: Records\value\type_of((cast: (@byte) \x_slot)) != ldouble_type || Records\value\type_of((cast: (@byte) \y_slot)) != ldouble_type
+                return: 5
+            if: Records\value\type_of((cast: (@byte) \f_slot)) != float_type || Records\value\type_of((cast: (@byte) \g_slot)) != float_type
+                return: 6
+            if: Records\value\type_of((cast: (@byte) \w_slot)) = ldouble_type
+                return: 7
+            @ldouble: wide (cast: (@ldouble) \x_slot)
+            @ldouble: spelled (cast: (@ldouble) \y_slot)
+            if: \wide != \spelled
+                return: 1
+            @float: narrow (cast: (@float) \f_slot)
+            @float: narrow_spelled (cast: (@float) \g_slot)
+            if: \narrow != \narrow_spelled
+                return: 2
+            Parser\document\close(document)
+            return: 0
+        ---
+    ---

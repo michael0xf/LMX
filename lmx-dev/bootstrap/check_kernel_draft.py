@@ -246,6 +246,16 @@ def c_composition(path: Path) -> dict:
                 kinds["functions"] += 1
                 index = end + 1
                 continue
+        if text.startswith('__asm__(".section .rodata'):
+            # a numeric table of graph.py, written as .long data in an __asm__ block: counted as numeric too
+            end = index + 1
+            while end < len(lines) and not lines[end].startswith(b'    ".text\\n");'):
+                end += 1
+            if end < len(lines):
+                kinds["numericArrayBytes"] += sum(len(line) for line in lines[index:end + 1])
+                kinds["numericArrays"] += 1
+                index = end + 1
+                continue
         if ARRAY_START.match(text):
             end = index + 1
             while end < len(lines) and not lines[end].startswith(b"};"):

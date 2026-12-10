@@ -281,11 +281,29 @@ def _rows(declaration: str, rows: list[str], empty: str) -> str:
     return f'{declaration} = {{\n' + ''.join(f'    {row},\n' for row in rows or [empty]) + '};'
 
 
+_WORDS_PER_LINE = 24
+
+
+def _encoded(operations: list[tuple]) -> list[int]:
+    """The operations as the table's words: each operation's code, then its operands."""
+    return [number for operation in operations for number in (_OPERATIONS.index(operation[0]), *operation[1:])]
+
+
 def _words(name: str, operations: list[tuple]) -> str:
-    words = [str(number) for operation in operations
-             for number in (_OPERATIONS.index(operation[0]), *operation[1:])]
-    lines = [', '.join(words[start:start + 24]) for start in range(0, len(words), 24)]
-    return (f'static const uint32_t {name}[] = {{\n' + ''.join(f'    {line},\n' for line in lines or ['0']) + '};\n'
+    """The table as assembler data: `.long` values in one __asm__ block of the same C file.
+
+    C initializers of this size cost much of the compile time of a case (base: 4.5 MB of numbers; 24.8 s to 20.1 s
+    of ASan compile with this form). The C file stays standalone. __asm__ is a GNU extension; the bootstrap compiles with GCC
+    only, on MinGW and Linux alike. check_graph_data.py compares the object's bytes with these words.
+    """
+    words = _encoded(operations)
+    lines = [', '.join(str(number) for number in words[start:start + _WORDS_PER_LINE])
+             for start in range(0, len(words), _WORDS_PER_LINE)]
+    data = ''.join(f'    ".long {line}\\n"\n' for line in lines or ['0'])
+    return (f'extern const uint32_t {name}[];\n'
+            f'__asm__(".section .rodata\\n.balign 4\\n.globl {name}\\n{name}:\\n"\n'
+            f'{data}'
+            f'    ".text\\n");\n'
             f'static const size_t {name}_count = {len(words)};')
 
 

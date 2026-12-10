@@ -1,0 +1,4 @@
+# the loader takes the arena whose tables it binds, and no other count of actuals
+probe:
+    run:
+        sys\bindNatives()

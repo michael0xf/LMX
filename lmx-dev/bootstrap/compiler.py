@@ -1215,6 +1215,12 @@ class Typing:
             if "lmx" not in self.b.program.c_layouts:
                 raise BootstrapError("parent gives a Structure reference @lmx, which needs the lmx layout", expr.token)
             return STRUCTURE_REFERENCE
+        if name == "sys\\bindNatives":
+            # the loader of the program: it binds the native entries of the methods a lowered program refers to in the tables of an arena; the bootstrap
+            # refers to none (its typed references are the descriptors of its own runtime), so the receiver reads its arena and does nothing
+            self.positional(expr, 1, "sys\\bindNatives takes the arena whose tables it binds")
+            actual(expr.args[1])
+            return VOID
         if name == "sys\\changeParent":
             self.positional(expr, 2, "sys\\changeParent takes a Structure reference and its new parent or 0")
             subject, parent = actual(expr.args[1]).type, actual(expr.args[2]).type
@@ -1665,6 +1671,9 @@ class Body:
             value = self.saved(self.expression(expr.args[1]))
             code = f"{value.code}->parent"
             return Value(code if lmx_reference(value.type) else f"((lmx *){code})", STRUCTURE_REFERENCE)
+        if name == "sys\\bindNatives":
+            arena = self.saved(self.expression(expr.args[1]))
+            return Value(f"((void)({arena.code}))", VOID)
         if name == "sys\\changeParent":
             subject = self.saved(self.expression(expr.args[1]))
             parent = self.saved(self.expression(expr.args[2]))

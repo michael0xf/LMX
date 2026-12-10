@@ -607,6 +607,17 @@ class BootstrapTests(unittest.TestCase):
         self.assertIn("double", process.stderr)
         self.assertFalse(output.exists())
 
+    def test_bind_natives_is_a_receiver_that_binds_nothing_here(self):
+        # sys\\bindNatives(arena): the loader of a lowered program, a no-op where no graph of references is lowered
+        self.native([FIXTURES / "header_operators_layout.lm2", FIXTURES / "bind_natives.lm2"], {"bound": 7})
+
+    def test_bind_natives_takes_one_actual(self):
+        output = self.work / "refused.c"
+        process = self.translate([FIXTURES / "header_operators_layout.lm2", FIXTURES / "bind_natives_refused.lm2"], output)
+        self.assertNotEqual(process.returncode, 0)
+        self.assertIn("sys\\bindNatives takes the arena whose tables it binds", process.stderr)
+        self.assertFalse(output.exists())
+
     def test_ambiguous_entry_requires_package(self):
         inputs = []
         for name, result in (("A", 11), ("B", 22)):

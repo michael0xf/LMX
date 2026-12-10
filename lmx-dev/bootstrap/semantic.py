@@ -720,11 +720,12 @@ def written_path(node: Expr) -> str | None:
 
 
 def door_callee(node: Expr, program, shadows: Callable) -> Callee | None:
-    """The one recognition of a door written as a callee: sys\\c\\zero, sys\\c\\callback and sys\\changeParent, a C
+    """The one recognition of a door written as a callee: sys\\c\\zero, sys\\c\\callback, sys\\changeParent and
+    sys\\bindNatives (the loader of the program: a no-op where no graph of references is lowered, P5-LOWERING 7.1), a C
     function behind c. (a thread variable behind c. is a place), and the header queries length and parent where no
     declaration shadows them."""
     path = written_path(node)
-    if path in ("sys\\c\\zero", "sys\\c\\callback", "sys\\changeParent"):
+    if path in ("sys\\c\\zero", "sys\\c\\callback", "sys\\changeParent", "sys\\bindNatives"):
         return Callee("door", name=path)
     if node.kind == "name" and path.startswith("c.") and path[2:] not in program.c_tls:
         return Callee("door", name=path[2:])

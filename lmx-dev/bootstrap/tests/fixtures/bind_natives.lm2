@@ -1,0 +1,13 @@
+include: "<stdlib.h>"
+# sys\bindNatives(arena) is the loader of a lowered program: where no graph of references is lowered it binds nothing and only reads its arena
+probe:
+    Seen:
+        int: bound 0
+    ---
+    run:
+        @lmx: arena c.calloc(1U sizeof(lmx))
+        if: arena = 0
+            c.exit(30)
+        sys\bindNatives(arena)
+        probe\Seen\bound := 7
+        c.free(arena)

@@ -19,14 +19,14 @@ old worked version tests/bracket_closer_owner_level.lmx	tests/parser/imported/01
 old worked version tests/comma_semicolon_short_form.lmx	tests/parser/imported/01-old-worked/tests/comma_semicolon_short_form.lmx	SAME	yes
 old worked version tests/compact_operator_split.lmx	tests/parser/imported/01-old-worked/tests/compact_operator_split.lmx	representation: squares, composite heads	no
 old worked version tests/dash_fence_length.lmx	tests/parser/imported/01-old-worked/tests/dash_fence_length.lmx	SAME	yes
-old worked version tests/disabled_block.lmx	tests/parser/imported/01-old-worked/tests/disabled_block.lmx	UNEXPLAINED	no
+old worked version tests/disabled_block.lmx	tests/parser/imported/01-old-worked/tests/disabled_block.lmx	documented: disable sign # from 8 Dec 2026 (grammar 2.7); the body equals the former P0 of the same source with the sign removed; the new head carries the sign	no
 old worked version tests/disabled_block_string.lmx	tests/parser/imported/01-old-worked/tests/disabled_block_string.lmx	layer: comma	no
-old worked version tests/disabled_comments.lmx	tests/parser/imported/01-old-worked/tests/disabled_comments.lmx	UNEXPLAINED	no
-old worked version tests/disabled_inline.lmx	tests/parser/imported/01-old-worked/tests/disabled_inline.lmx	UNEXPLAINED	no
-old worked version tests/disabled_marker_space.lmx	tests/parser/imported/01-old-worked/tests/disabled_marker_space.lmx	UNEXPLAINED	no
-old worked version tests/disabled_minimal_empty_colon.lmx	tests/parser/imported/01-old-worked/tests/disabled_minimal_empty_colon.lmx	UNEXPLAINED	no
-old worked version tests/disabled_python_string.lmx	tests/parser/imported/01-old-worked/tests/disabled_python_string.lmx	UNEXPLAINED	no
-old worked version tests/disabled_raw_comment.lmx	tests/parser/imported/01-old-worked/tests/disabled_raw_comment.lmx	UNEXPLAINED	no
+old worked version tests/disabled_comments.lmx	tests/parser/imported/01-old-worked/tests/disabled_comments.lmx	documented: disable sign # from 8 Dec 2026 (grammar 2.7); the body equals the former P0 of the same source with the sign removed; the new head carries the sign	no
+old worked version tests/disabled_inline.lmx	tests/parser/imported/01-old-worked/tests/disabled_inline.lmx	documented: disable sign # from 8 Dec 2026 (grammar 2.7); the body equals the former P0 of the same source with the sign removed; the new head carries the sign	no
+old worked version tests/disabled_marker_space.lmx	tests/parser/imported/01-old-worked/tests/disabled_marker_space.lmx	documented: % with a space is an atom, not a disable (8 Dec 2026, grammar 2.7); the new tree is % and the frame print	no
+old worked version tests/disabled_minimal_empty_colon.lmx	tests/parser/imported/01-old-worked/tests/disabled_minimal_empty_colon.lmx	documented: disable sign # from 8 Dec 2026 (grammar 2.7); the body equals the former P0 of the same source with the sign removed; the new head carries the sign	no
+old worked version tests/disabled_python_string.lmx	tests/parser/imported/01-old-worked/tests/disabled_python_string.lmx	documented: disable sign # from 8 Dec 2026 (grammar 2.7); the body equals the former P0 of the same source with the sign removed; the new head carries the sign	no
+old worked version tests/disabled_raw_comment.lmx	tests/parser/imported/01-old-worked/tests/disabled_raw_comment.lmx	documented: disable sign # from 8 Dec 2026 (grammar 2.7); the body equals the former P0 of the same source with the sign removed; the new head carries the sign	no
 old worked version tests/empty_bounded_structure_body.lmx	tests/parser/imported/01-old-worked/tests/empty_bounded_structure_body.lmx	SAME	yes
 old worked version tests/empty_bounded_structure_compact.lmx	tests/parser/imported/01-old-worked/tests/empty_bounded_structure_compact.lmx	SAME	yes
 old worked version tests/empty_colon_frames.lmx	tests/parser/imported/01-old-worked/tests/empty_colon_frames.lmx	SAME	yes
@@ -99,7 +99,7 @@ old worked version tests/paren_receiver_head.lmx	tests/parser/imported/01-old-wo
 old worked version tests/parser_c_char_literals.lmx	tests/parser/imported/01-old-worked/tests/parser_c_char_literals.lmx	representation: squares, composite heads	no
 old worked version tests/parser_signed_number_call.lmx	tests/parser/imported/01-old-worked/tests/parser_signed_number_call.lmx	layer: comma	no
 old worked version tests/positional_skip_separator.lmx	tests/parser/imported/01-old-worked/tests/positional_skip_separator.lmx	SAME	yes
-old worked version tests/python_string_double.lmx	tests/parser/imported/01-old-worked/tests/python_string_double.lmx	UNEXPLAINED	no
+old worked version tests/python_string_double.lmx	tests/parser/imported/01-old-worked/tests/python_string_double.lmx	documented: a multiline quote run of M > N keeps M-1 quotes (author 4 Dec 2026, grammar 1.4.2); the new value matches the grammar examples	no
 old worked version tests/python_string_in_paren.lmx	tests/parser/imported/01-old-worked/tests/python_string_in_paren.lmx	SAME	yes
 old worked version tests/python_string_inline_multiline_tail.lmx	tests/parser/imported/01-old-worked/tests/python_string_inline_multiline_tail.lmx	SAME	yes
 old worked version tests/python_string_quote_runs.lmx	tests/parser/imported/01-old-worked/tests/python_string_quote_runs.lmx	SAME	yes
@@ -116,7 +116,7 @@ old worked version tests/tail_words_in_short_and_paren.lmx	tests/parser/imported
 old worked version tests/test2.lmx	tests/parser/imported/01-old-worked/tests/test2.lmx	SAME	yes
 old worked version tests/test2_strict.lmx	tests/parser/imported/01-old-worked/tests/test2_strict.lmx	SAME	yes
 old worked version tests/test3.lmx	tests/parser/imported/01-old-worked/tests/test3.lmx	documented: refusal accepted now	yes
-old worked version tests/test4.lmx	tests/parser/imported/01-old-worked/tests/test4.lmx	UNEXPLAINED	yes
+old worked version tests/test4.lmx	tests/parser/imported/01-old-worked/tests/test4.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	yes
 old worked version tests/whitespace_tabs.lmx	tests/parser/imported/01-old-worked/tests/whitespace_tabs.lmx	SAME	yes
 imported 02-lingvamyxa/tests/invalid_empty_colon_nested.lmx	tests/parser/imported/02-lingvamyxa/tests/invalid_empty_colon_nested.lmx	SAME	yes
 imported 02-lingvamyxa/tests/invalid_empty_colon_standalone.lmx	tests/parser/imported/02-lingvamyxa/tests/invalid_empty_colon_standalone.lmx	SAME	yes
@@ -124,19 +124,19 @@ imported 02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx	tests/parser/imported
 imported 02-lingvamyxa/tests/ok_colon_vertical_body.lmx	tests/parser/imported/02-lingvamyxa/tests/ok_colon_vertical_body.lmx	SAME	yes
 imported 02-lingvamyxa/tests/p0_tree_contract/C_nested_short_ok.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/C_nested_short_ok.lmx	SAME	yes
 imported 02-lingvamyxa/tests/p0_tree_contract/F_eq_inner_longer.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_eq_inner_longer.lmx	SAME	yes
-imported 02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx	UNEXPLAINED	no
+imported 02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx	documented: end is an ordinary node, no trailer role (AGENTS, 6 Dec 2026); only the end node differs	no
 imported 02-lingvamyxa/tests/p0_tree_contract/invalid_triple_unclosed.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_triple_unclosed.lmx	SAME	yes
 imported 02-lingvamyxa/tests/p0_tree_contract/Q_triple_double.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/Q_triple_double.lmx	SAME	yes
 imported 02-lingvamyxa/tests/p0_tree_contract/Q_triple_single.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/Q_triple_single.lmx	SAME	yes
 level_corpora.hand.word_deeper_then_deeper	tests/parser/current/levels_hand_word_deeper_then_deeper.lmx	documented: refusal accepted now	no
 level_corpora.hand.short_in_short_deeper_two	tests/parser/current/levels_hand_short_in_short_deeper_two.lmx	documented: refusal accepted now	no
-level_corpora.mix_fence.fence_mark	tests/parser/current/levels_mix_fence_fence_mark.lmx	UNEXPLAINED	no
-level_corpora.mix_fence.fence_mark_deeper	tests/parser/current/levels_mix_fence_fence_mark_deeper.lmx	UNEXPLAINED	no
-level_corpora.mix_fence.fence_mark_comment	tests/parser/current/levels_mix_fence_fence_mark_comment.lmx	UNEXPLAINED	no
-level_corpora.mix_fence.fence_mark_blank	tests/parser/current/levels_mix_fence_fence_mark_blank.lmx	UNEXPLAINED	no
-level_corpora.mix_fence.fence_mark_eof	tests/parser/current/levels_mix_fence_fence_mark_eof.lmx	UNEXPLAINED	no
-level_corpora.mix_fence.fence_two_marks	tests/parser/current/levels_mix_fence_fence_two_marks.lmx	UNEXPLAINED	no
-level_corpora.mix_fence.fence_mark_before_item	tests/parser/current/levels_mix_fence_fence_mark_before_item.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_mark	tests/parser/current/levels_mix_fence_fence_mark.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
+level_corpora.mix_fence.fence_mark_deeper	tests/parser/current/levels_mix_fence_fence_mark_deeper.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
+level_corpora.mix_fence.fence_mark_comment	tests/parser/current/levels_mix_fence_fence_mark_comment.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
+level_corpora.mix_fence.fence_mark_blank	tests/parser/current/levels_mix_fence_fence_mark_blank.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
+level_corpora.mix_fence.fence_mark_eof	tests/parser/current/levels_mix_fence_fence_mark_eof.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
+level_corpora.mix_fence.fence_two_marks	tests/parser/current/levels_mix_fence_fence_two_marks.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
+level_corpora.mix_fence.fence_mark_before_item	tests/parser/current/levels_mix_fence_fence_mark_before_item.lmx	documented: a Mix mark right after a fence is a separate node (grammar 2.6.1; author 10 Dec 2026); only that node differs	no
 level_corpora.colon.colon_then_sign_comma	tests/parser/current/levels_colon_colon_then_sign_comma.lmx	layer: comma	no
 level_corpora.colon.compact_then_sign_comma	tests/parser/current/levels_colon_compact_then_sign_comma.lmx	layer: comma	no
 level_corpora.colon.call_plus_comma	tests/parser/current/levels_colon_call_plus_comma.lmx	layer: comma	no

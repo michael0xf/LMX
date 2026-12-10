@@ -36,22 +36,26 @@ RunningWork:
             if: item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
-            # a handle the starter owns: join the payload (the carrier has finished), take the reply from the starter's inbox (the take
-            # gives its donor to the starter's arena), check its ticket, copy its status into the handle, then settle the child, which
-            # the payload keeps; the handle keeps no child
+            # a handle the starter owns: join the payload (the carrier has finished), take the reply whose ticket is this request's from
+            # the starter's inbox (the selective receive leaves the other replies there), copy its status into the handle, then settle
+            # the child, which the payload keeps; the handle keeps no child
             if: (cast: (@lmx) \fields\payload) != 0
                 @lmx: work (cast: (@lmx) \fields\payload)
                 if: RunningWork\item\join(work) != 0
                     return: 1
                 @RunningWorkFields: work_fields (cast: (@RunningWorkFields) work\storage)
                 int: replied 0
-                @lmx: answer ThreadMail\item\take(Thread\ref_lmx\current())
-                if: answer != 0 && length(answer) = 2U
-                    @@: answer_slots (cast: (@@) answer\storage)
-                    @int: answer_status (cast: (@int) answer_slots[0])
-                    @size_t: answer_ticket (cast: (@size_t) answer_slots[1])
-                    if: answer_status != 0 && answer_ticket != 0 && \answer_ticket = \fields\ticket
-                        \fields\status := \answer_status,
+                # the reply whose ticket is this request's, taken out of the starter's inbox by the selective receive; the replies of the
+                # other works stay in the inbox for their own joins. The receive reports ok also when nothing matched: taken stays 0 then
+                @lmx: starter Thread\ref_lmx\current()
+                @KernelArena: starter_space Thread\item_to_ref_KernelArena\arena(starter)
+                @lmx: taken 0
+                if: starter != 0 && starter_space != 0 && ThreadMail\arena_item_model_admit_result\select(starter_space starter (cast: (@lmx) fields\ticket) @RunningWork\ticket_admission\same (cast: (@@) @taken)) = Post\status\ok && taken != 0 && length(taken) = 2U
+                    @@: taken_slots (cast: (@@) taken\storage)
+                    @int: taken_status (cast: (@int) taken_slots[0])
+                    @size_t: taken_ticket (cast: (@size_t) taken_slots[1])
+                    if: taken_status != 0 && taken_ticket != 0 && \taken_ticket = \fields\ticket
+                        \fields\status := \taken_status,
                         \fields\finished := 1
                         replied := 1
                 @lmx: settled (cast: (@lmx) \work_fields\child)
@@ -267,4 +271,21 @@ RunningWork:
             if: ThreadMail\arena_item_target_donor_queue\accept(starter_arena starter letter donor Post\lane\inbox) != Post\status\ok
                 return: 1
             return: 0
+        ---
+    # the admission of the selective receive (ThreadMail\admission): a reply is the one of this request when the ticket in its second
+    # record, the payload given to the admission, is the ticket of the request; the answer is yes then, and no for every other reply
+    ticket_admission:
+        @KernelArena: arena
+        @lmx: payload
+        @lmx: model
+        @int: answer
+        return: int
+        same:
+            if: payload = 0 || model = 0
+                return: Post\status\invalid
+            @size_t: got (cast: (@size_t) payload)
+            @size_t: wanted (cast: (@size_t) model)
+            if: \got = \wanted
+                \answer := ThreadMail\decision\yes
+            return: Post\status\ok
         ---

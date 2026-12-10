@@ -1,9 +1,9 @@
 include: "<stddef.h>"
 
 # The reply of a RunningWork (kernel/running_work.lm2): the child posts the outcome and the ticket of its request to the inbox of the
-# starter when the work ends. running reads the finished flag, which the post sets, and not the inbox; join takes the reply from the
-# inbox, checks its ticket and settles the child. The works here are joined in the order their replies arrive, so each join takes
-# its own reply. The case is a program of its own, with its own R0 Thread, as running_loop is.
+# starter when the work ends. running reads the finished flag, which the post sets, and not the inbox; join takes the reply whose
+# ticket is its own from the inbox (the selective receive) and leaves every other reply there. The case is a program of its own,
+# with its own R0 Thread, as running_loop is.
 RunningReplyCheck:
     return: int
     gate:
@@ -14,6 +14,12 @@ RunningReplyCheck:
             while: Memory\flag\acquire(gate) = 0
                 Platform\ms\milliseconds(1U)
             return: 23
+        ---
+        other:
+            @int: gate (cast: (@int) argument)
+            while: Memory\flag\acquire(gate) = 0
+                Platform\ms\milliseconds(1U)
+            return: 24
         ---
     # waits, a bounded number of milliseconds, until the work has posted its reply: 1 when it has, 0 when the wait ran out
     waiting:
@@ -63,30 +69,35 @@ RunningReplyCheck:
             return: 11
         if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 0U
             return: 12
-        # two works, the second one finishing first: its reply is the first in the inbox, and its join takes that reply
+        # two works, the second one finishing first: its reply is first in the inbox, the first work is joined first and takes its own
+        # reply, which is not the next one, and the second reply stays in the inbox for its own join; each join gives its own status
         @int: first_gate (cast: (@int) RuntimeRecords\arena_value_to_ref_int\make(root_arena 0))
         @int: second_gate (cast: (@int) RuntimeRecords\arena_value_to_ref_int\make(root_arena 0))
         if: first_gate = 0 || second_gate = 0
             return: 13
         @lmx: first RunningWork\arena_entry_argument\start(root_arena @RunningReplyCheck\gate\run (cast: (@) first_gate))
-        @lmx: second RunningWork\arena_entry_argument\start(root_arena @RunningReplyCheck\gate\run (cast: (@) second_gate))
+        @lmx: second RunningWork\arena_entry_argument\start(root_arena @RunningReplyCheck\gate\other (cast: (@) second_gate))
         if: first = 0 || second = 0 || RunningWork\item\running(first) != 1 || RunningWork\item\running(second) != 1
             return: 14
         Memory\flag_value\release(second_gate 1)
         if: RunningReplyCheck\waiting\done(second) = 0 || ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 1U
             return: 15
-        if: RunningWork\item\join(second) != 0 || RunningWork\item\result(second) != 23
-            return: 16
-        if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 0U
-            return: 17
         Memory\flag_value\release(first_gate 1)
-        if: RunningReplyCheck\waiting\done(first) = 0 || RunningWork\item\join(first) != 0 || RunningWork\item\result(first) != 23
+        if: RunningReplyCheck\waiting\done(first) = 0 || ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 2U
+            return: 16
+        if: RunningWork\item\join(first) != 0 || RunningWork\item\result(first) != 23
+            return: 17
+        if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 1U
             return: 18
+        if: RunningWork\item\join(second) != 0 || RunningWork\item\result(second) != 24
+            return: 19
+        if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 0U
+            return: 20
         # each start and join gives back the arenas it made
         if: Thread\count\value\run(5) != arenas_before
-            return: 19
+            return: 21
         Platform\text\line("kernel running reply: PASS")
         Thread\item\make_current(0)
         if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
-            return: 20
+            return: 22
         return: 0

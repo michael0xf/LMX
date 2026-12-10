@@ -248,12 +248,11 @@ Literal:
                 family := Types\arena_to_ref_lmx\octal(arena)
             # a signed TYPE and its unsigned one at each rank; a decimal without u takes the signed ones only
             int: unsigned_suffix suffix % 2
-            []@char: candidates ["int" "uint" "long" "ulong" "longlong" "ulonglong"]
             size_t: index 2U * (cast: (size_t) (suffix / 2))
-            while: index < length(candidates)
+            while: index < 6U
                 int: unsigned_type (index % 2U) != 0U
                 if: (unsigned_suffix != 0 && unsigned_type != 0) || (unsigned_suffix = 0 && (unsigned_type = 0 || radix != 10U))
-                    @lmx: type Literal\arena_spelled\system(arena candidates[index])
+                    @lmx: type Literal\arena_spelled\system(arena Literal\integer_spelling\of(index))
                     size_t: bytes Types\item\bytes(type)
                     ulonglong: greatest (cast: (ulonglong) -1) >> (64U - 8U * bytes)
                     if: unsigned_type = 0
@@ -475,14 +474,44 @@ Literal:
             @KernelTypeFields: character_fields (cast: (@KernelTypeFields) Types\arena_to_ref_lmx\characters(arena)\storage)
             return: Types\arena_element_axes\intern(arena, Literal\arena_spelled\system(arena "wchar_t"), (cast: (@lmx) \character_fields\axes))
     ---
+    # the spellings of the integer and floating TYPEs of a literal's suffix and family, by index: the names are closed and in rank
+    # order, and the start of the TYPEs (which reads them) uses no language Array
+    integer_spelling:
+        size_t: index
+        return: @char
+        of:
+            if: index = 0U
+                return: "int"
+            if: index = 1U
+                return: "uint"
+            if: index = 2U
+                return: "long"
+            if: index = 3U
+                return: "ulong"
+            if: index = 4U
+                return: "longlong"
+            if: index = 5U
+                return: "ulonglong"
+            return: 0
+        ---
+    floating_spelling:
+        size_t: index
+        return: @char
+        of:
+            if: index = 0U
+                return: "float"
+            if: index = 1U
+                return: "double"
+            if: index = 2U
+                return: "ldouble"
+            return: 0
+        ---
     # every TYPE of a literal, made with the canonical context and found from then on, so that neither the parser nor a
     # builder in a Thread writes anything shared; the TYPE of a literal spelling is a pointer of its own
     arena_to_int:
         @KernelArena: arena
         return: int
         descriptors:
-            []@char: integers ["int" "uint" "long" "ulong" "longlong" "ulonglong"]
-            []@char: floats ["float" "double" "ldouble"]
             @lmx: decimal Types\arena_to_ref_lmx\decimal(arena)
             @lmx: hex Types\arena_to_ref_lmx\hex(arena)
             @lmx: octal Types\arena_to_ref_lmx\octal(arena)
@@ -491,13 +520,13 @@ Literal:
             roots\literal_spelling := Types\arena_item\pointer(arena, Types\arena_bytes_alignment\primary(arena, 0U, 1U))
             int: missing roots\literal_spelling = 0
             size_t: i 0U
-            while: i < length(integers)
-                @lmx: whole Literal\arena_spelled\system(arena integers[i])
+            while: i < 6U
+                @lmx: whole Literal\arena_spelled\system(arena Literal\integer_spelling\of(i))
                 missing := missing || Types\arena_family_target\literal(arena decimal whole) = 0 || Types\arena_family_target\literal(arena hex whole) = 0 || Types\arena_family_target\literal(arena octal whole) = 0
                 i := i + 1U
             i := 0U
-            while: i < length(floats)
-                @lmx: floating Literal\arena_spelled\system(arena floats[i])
+            while: i < 3U
+                @lmx: floating Literal\arena_spelled\system(arena Literal\floating_spelling\of(i))
                 missing := missing || Types\arena_family_target\literal(arena decimal floating) = 0 || Types\arena_family_target\literal(arena hex floating) = 0
                 i := i + 1U
             return: missing || Types\arena_family_target\literal(arena, quoted, Types\arena_to_ref_lmx\character(arena)) = 0 || Types\arena_family_target\literal(arena, quoted, Literal\arena_spelled\system(arena "wchar_t")) = 0 || Literal\arena_to_ref_lmx\wide_characters(arena) = 0

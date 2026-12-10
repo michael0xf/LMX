@@ -6377,6 +6377,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_same_level.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=5\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6384,6 +6385,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_semicolon.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  structure fields=4\n    atom \"\\\"\n    atom \"p\"\n    atom \":=\"\n    atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6391,6 +6393,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=3\n    atom \"n\"\n    atom \"0\"\n    structure fields=4\n      atom \"\\\"\n      atom \"p\"\n      atom \":=\"\n      atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6398,6 +6401,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_two_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"int\" body=structure fields=3\n    atom \"n\"\n    atom \"0\"\n    structure fields=4\n      atom \"\\\"\n      atom \"p\"\n      atom \":=\"\n      atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6405,6 +6409,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_in_block_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"a\" body=structure fields=5\n    frame head=\"int\" body=structure fields=2\n      atom \"n\"\n      atom \"0\"\n    atom \"\\\"\n    atom \"p\"\n    atom \":=\"\n    atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6412,6 +6417,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_in_block_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"a\" body=structure fields=1\n    frame head=\"int\" body=structure fields=3\n      atom \"n\"\n      atom \"0\"\n      structure fields=4\n        atom \"\\\"\n        atom \"p\"\n        atom \":=\"\n        atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6419,6 +6425,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_author_in_block_outer.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=5\n  frame head=\"a\" body=structure fields=1\n    frame head=\"int\" body=structure fields=2\n      atom \"n\"\n      atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -6426,6 +6433,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_word_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n  atom \"c\"\n  atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6433,6 +6441,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_word_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    structure fields=2\n      atom \"c\"\n      atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6440,6 +6449,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_word_two_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    structure fields=2\n      atom \"c\"\n      atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6447,6 +6457,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_word_deeper_then_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    structure fields=2\n      atom \"c\"\n      atom \"d\"\n  atom \"e\"\n  atom \"f\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6454,6 +6465,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_word_deeper_twice.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    structure fields=4\n      atom \"c\"\n      atom \"d\"\n      atom \"e\"\n      atom \"f\"\n  atom \"g\"\n  atom \"h\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6461,6 +6473,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_word_deeper_then_back_one.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    atom \"b\"\n    structure fields=5\n      atom \"c\"\n      atom \"d\"\n      structure fields=2\n        atom \"e\"\n        atom \"f\"\n      atom \"g\"\n      atom \"h\"\n  atom \"i\"\n  atom \"j\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6468,6 +6481,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_vertical_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n  atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6475,6 +6489,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_vertical_after_short_tail.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"b\"\n      atom \"c\"\n  atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6482,6 +6497,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_short_in_short_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    frame head=\"g\" body=structure fields=1\n      atom \"a\"\n    structure fields=1\n      atom \"b\"\n  atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6489,6 +6505,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_compact_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n  atom \"c\"\n  atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6496,6 +6513,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_compact_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n  structure fields=2\n    atom \"c\"\n    atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6503,6 +6521,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_atoms_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=4\n  atom \"a\"\n  atom \"b\"\n  atom \"c\"\n  atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6510,6 +6529,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_atoms_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"a\"\n  atom \"b\"\n  structure fields=2\n    atom \"c\"\n    atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6517,6 +6537,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_atoms_sign_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=5\n  atom \"1\"\n  atom \"+\"\n  atom \"2\"\n  atom \"+\"\n  atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6524,6 +6545,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_atoms_sign_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=4\n  atom \"1\"\n  atom \"+\"\n  atom \"2\"\n  structure fields=2\n    atom \"+\"\n    atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6531,6 +6553,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_compact_sign_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"+\"\n  atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6538,6 +6561,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_compact_sign_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  structure fields=2\n    atom \"+\"\n    atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6545,6 +6569,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_short_sign_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"+\"\n  atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6552,6 +6577,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_short_sign_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"+\"\n      atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6559,6 +6585,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_short_semicolon_sign.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  structure fields=2\n    atom \"+\"\n    atom \"3\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6566,6 +6593,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_nested_inline.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    frame head=\"g\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n  atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6573,6 +6601,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_nested_inline_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    frame head=\"g\" body=structure fields=2\n      atom \"b\"\n      atom \"c\"\n    structure fields=1\n      atom \"d\"\n  atom \"e\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6580,6 +6609,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_two_short_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  frame head=\"g\" body=structure fields=1\n    atom \"b\"\n  frame head=\"h\" body=structure fields=1\n    atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6587,6 +6617,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_two_short_second_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      frame head=\"g\" body=structure fields=1\n        atom \"b\"\n      frame head=\"h\" body=structure fields=1\n        atom \"c\"\n  frame head=\"i\" body=structure fields=1\n    atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6594,6 +6625,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_short_block_inside.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      frame head=\"g\" body=structure fields=2\n        atom \"b\"\n        atom \"c\"\n      atom \"d\"\n  atom \"e\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6601,6 +6633,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_comment_between.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"g\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6608,6 +6641,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_comment_deeper_between.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"g\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6615,6 +6649,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_blank_between.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  structure fields=2\n    atom \"g\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6622,6 +6657,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_blank_then_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"g\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6629,6 +6665,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_blank_in_block.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  structure fields=1\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6636,6 +6673,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_dots_after_short.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      atom \"g\"\n      atom \"b\"\n  atom \"h\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6643,6 +6681,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_fence_after_short.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  atom \"g\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6650,6 +6689,7 @@
   },
   {
     "path": "tests/parser/current/levels_hand_fence_between_block.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6657,6 +6697,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_comment.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"fo\"\n  MIX structure fields=0\n  atom \"r\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6664,6 +6705,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_plain.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"fo\"\n  MIX structure fields=1\n    atom \"mark\"\n  atom \"r\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6671,6 +6713,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_two.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=6\n  atom \"f\"\n  MIX structure fields=1\n    atom \"a\"\n  atom \"o\"\n  MIX structure fields=1\n    atom \"b\"\n  atom \"r\"\n  atom \"x\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6678,6 +6721,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_start.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  structure fields=2\n    MIX structure fields=1\n      atom \"mark\"\n    atom \"for\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6685,6 +6729,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_end.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  atom \"for\"\n  MIX structure fields=1\n    atom \"mark\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6692,6 +6737,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_call.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"f\"\n  MIX structure fields=1\n    atom \"m\"\n  frame head=\"oo\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6699,6 +6745,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_head.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"fo\"\n  MIX structure fields=1\n    atom \"m\"\n  frame head=\"o\" body=structure fields=2\n    atom \"a\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6706,6 +6753,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_word_mark_path.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=5\n  atom \"a\"\n  atom \"\\\"\n  atom \"b\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6713,6 +6761,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_comment.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"text {# a comment inside the string} more\"\"\n      MIX at 6 structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6720,6 +6769,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_plain.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {mark} inside string\"\"\n      MIX at 6 structure fields=1\n        atom \"mark\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6727,6 +6777,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_head.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"keep {color: red} inside\"\"\n      MIX at 6 structure fields=1\n        frame head=\"color\" body=structure fields=1\n          atom \"red\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6734,6 +6785,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_end.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {end: red} b\"\"\n      MIX at 3 structure fields=1\n        frame head=\"end\" body=structure fields=1\n          atom \"red\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6741,6 +6793,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_two.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {m} b {n} c\"\"\n      MIX at 3 structure fields=1\n        atom \"m\"\n      MIX at 9 structure fields=1\n        atom \"n\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6748,6 +6801,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_mark_nested.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {outer {inner} more} b\"\"\n      MIX at 3 structure fields=3\n        atom \"outer\"\n        MIX structure fields=1\n          atom \"inner\"\n        atom \"more\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6755,6 +6809,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_broken_close.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {broken mix}} b\"\"\n      MIX at 3 structure fields=2\n        atom \"broken\"\n        atom \"mix\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6762,6 +6817,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_broken_open.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a {broken mix b\"\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6769,6 +6825,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_broken_brace_in_text.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"a } b\"\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6776,6 +6833,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_author.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    atom \"\"это {# mix внутри строки } а тут {битый MIX который падает {)} до кавычки}} \"\"\n      MIX at 5 structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6783,6 +6841,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_string_unclosed_mark_to_quote.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    atom \"\"a {b c\"\"\n    atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6790,6 +6849,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_outside_unclosed.lmx",
+    "parts": "bytes",
     "exit": 1,
     "diagnostic": "31@1:6",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6797,6 +6857,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_lead_mark.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  structure fields=2\n    MIX structure fields=1\n      frame head=\"color\" body=structure fields=1\n        atom \"red\"\n    frame head=\"item\" body=structure fields=1\n      atom \"value\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6804,6 +6865,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_lead_mark_deeper.lmx",
+    "parts": "bytes",
     "exit": 1,
     "diagnostic": "17@3:5",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6811,6 +6873,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_lead_mark_dotted.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"root\" body=structure fields=3\n    MIX structure fields=1\n      frame head=\"style\" body=structure fields=1\n        atom \"x\"\n    atom \"item\"\n    atom \"other\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6818,6 +6881,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_lead_mark_run.lmx",
+    "parts": "bytes",
     "exit": 1,
     "diagnostic": "17@3:5",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6825,6 +6889,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_lead_mark_only_line.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"root\" body=structure fields=3\n    MIX structure fields=1\n      frame head=\"style\" body=structure fields=1\n        atom \"x\"\n    atom \"item\"\n    atom \"other\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6832,6 +6897,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_only_between.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"dataset\" body=structure fields=2\n    atom \"harvest\"\n    structure fields=1\n      frame head=\"meta\" body=structure fields=2\n        MIX structure fields=1\n          frame head=\"color\" body=structure fields=1\n            atom \"blue\"\n        frame head=\"title\" body=structure fields=1\n          atom \"\"R\"\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6839,6 +6905,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_only_then_same.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6846,6 +6913,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_only_end.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6853,6 +6921,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_only_blank.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6860,6 +6929,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_only_indented.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=1\n      atom \"m\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6867,6 +6937,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_trailing.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"item\" body=structure fields=2\n    atom \"value\"\n    MIX structure fields=1\n      frame head=\"color\" body=structure fields=1\n        atom \"red\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6874,6 +6945,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_inline.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"item\" body=structure fields=2\n    MIX structure fields=1\n      frame head=\"color\" body=structure fields=1\n        atom \"red\"\n    atom \"value\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6881,6 +6953,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_inline_tail_line.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"item\" body=structure fields=3\n    atom \"value\"\n    MIX structure fields=1\n      frame head=\"color\" body=structure fields=1\n        atom \"red\"\n    structure fields=1\n      atom \"next\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6888,6 +6961,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_multiline.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"item\" body=structure fields=2\n    MIX structure fields=1\n      frame head=\"color\" body=structure fields=1\n        atom \"red\"\n    atom \"value\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6895,6 +6969,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_multiline_blank.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"item\" body=structure fields=2\n    MIX structure fields=2\n      frame head=\"color\" body=structure fields=0\n      structure fields=1\n        atom \"red\"\n    atom \"value\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6902,6 +6977,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_after_short.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  frame head=\"f\" body=structure fields=1\n    atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  frame head=\"g\" body=structure fields=1\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6909,6 +6985,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_after_short_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    atom \"a\"\n    structure fields=2\n      MIX structure fields=1\n        atom \"m\"\n      frame head=\"g\" body=structure fields=1\n        atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6916,6 +6993,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_prefix_eats.lmx",
+    "parts": "bytes",
     "exit": 1,
     "diagnostic": "17@3:5",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6923,6 +7001,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_prefix_eats_second.lmx",
+    "parts": "bytes",
     "exit": 1,
     "diagnostic": "17@3:7",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6930,6 +7009,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_prefix_run_next_indent.lmx",
+    "parts": "bytes",
     "exit": 1,
     "diagnostic": "17@3:7",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6937,6 +7017,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_margin_next_indent.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    MIX structure fields=1\n      atom \"m\"\n    atom \"a\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6944,6 +7025,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_in_group.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=1\n      atom \"m\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6951,6 +7033,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_in_group_lines.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=3\n    atom \"a\"\n    MIX structure fields=1\n      atom \"m\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6958,6 +7041,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_in_square.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    Square structure fields=3\n      atom \"a\"\n      MIX structure fields=1\n        atom \"m\"\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6965,6 +7049,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_in_call_arg.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    MIX structure fields=1\n      atom \"m\"\n    atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6972,6 +7057,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_mark_comment_close.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  MIX structure fields=0\n  atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6979,6 +7065,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_fence_fence_comment_mark.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  atom \"a\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6986,6 +7073,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_fence_dots_mark.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  atom \"a\"\n  structure fields=2\n    MIX structure fields=1\n      atom \"m\"\n    structure fields=1\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -6993,6 +7081,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_fence_dots_mark_only.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=2\n  atom \"a\"\n  structure fields=2\n    MIX structure fields=1\n      atom \"m\"\n    atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7000,6 +7089,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_fence_fence_then_mark_line.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=3\n  atom \"a\"\n  MIX structure fields=1\n    atom \"m\"\n  atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7007,6 +7097,7 @@
   },
   {
     "path": "tests/parser/current/levels_mix_fence_fence_then_mark_line_deeper.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=2\n      MIX structure fields=1\n        atom \"m\"\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7014,6 +7105,7 @@
   },
   {
     "path": "tests/parser/current/levels_colon_compact_then_sign.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=5\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -7021,6 +7113,7 @@
   },
   {
     "path": "tests/parser/current/levels_colon_colon_comma_before.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=6\n  atom \"x\"\n  frame head=\"int\" body=structure fields=2\n    atom \"n\"\n    atom \"0\"\n  atom \"\\\"\n  atom \"p\"\n  atom \":=\"\n  atom \"m\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square); a short form after `:=` is written as the atoms the new parser reads (`:=` is an atom: author, 9 Dec 2026)",
@@ -7028,6 +7121,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_db4d4936.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7035,6 +7129,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_cdf2dc00.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7042,6 +7137,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_6fdd95be.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7049,6 +7145,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_b286375f.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7056,6 +7153,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_175352c6.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7063,6 +7161,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_a1f966ed.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7070,6 +7169,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_e5f6e731.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7077,6 +7177,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_062920d1.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7084,6 +7185,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_88b0c46e.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7091,6 +7193,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_6560022f.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7098,6 +7201,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_81402d74.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7105,6 +7209,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_ae0b1aa0.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7112,6 +7217,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_4b0c8e94.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7119,6 +7225,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_b75b7733.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7126,6 +7233,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_25ad96b9.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7133,6 +7241,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_2f56579c.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=2\n      atom \"a\"\n      atom \"b\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7140,6 +7249,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_1c273483.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=1\n      atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7147,6 +7257,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_a594adaf.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=1\n      atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7154,6 +7265,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_ab46e64a.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7161,6 +7273,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_129f8a91.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7168,6 +7281,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_e5c7b662.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=1\n      atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7175,6 +7289,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_510b687e.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=1\n    structure fields=1\n      atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7182,6 +7297,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_94c09671.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7189,6 +7305,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_d3169f04.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7196,6 +7313,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_e2937e49.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7203,6 +7321,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_7b2a23f7.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7210,6 +7329,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_7ebffb05.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7217,6 +7337,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_79ae2c49.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7224,6 +7345,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_919febe6.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7231,6 +7353,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_65d28343.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7238,6 +7361,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_80d8bc78.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7245,6 +7369,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_064ea1e7.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"f\" body=structure fields=2\n    structure fields=1\n      atom \"a\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7252,6 +7377,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_4a5a9d3e.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=1\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7259,6 +7385,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_e97202f9.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=1\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7266,6 +7393,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_4375f3e3.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7273,6 +7401,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_2fde58f0.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7280,6 +7409,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_79d20589.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=1\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7287,6 +7417,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_1266e939.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=1\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7294,6 +7425,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_a758b6b6.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7301,6 +7433,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_0df493fc.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7308,6 +7441,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_60842ad5.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7315,6 +7449,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_f0e7685b.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7322,6 +7457,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_6310795e.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7329,6 +7465,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_5a1ddf16.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7336,6 +7473,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_1c20f625.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7343,6 +7481,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_d9d7ea3d.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7350,6 +7489,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_b70e02ad.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7357,6 +7497,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_4121fe3c.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"g\" body=structure fields=2\n    structure fields=1\n      frame head=\"f\" body=structure fields=1\n        atom \"a\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7364,6 +7505,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_ad6b718c.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      atom \"5\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7371,6 +7513,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_7adcf5d5.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      atom \"5\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7378,6 +7521,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_ab1ce154.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7385,6 +7529,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_71db877e.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=2\n        atom \"c\"\n        atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7392,6 +7537,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_845919fb.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      atom \"5\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7399,6 +7545,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_a3119245.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=1\n    structure fields=1\n      atom \"5\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7406,6 +7553,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_66f43934.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7413,6 +7561,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_8b7a9958.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        atom \"c\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7420,6 +7569,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_c81ffd28.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7427,6 +7577,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_af41010d.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7434,6 +7585,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_09bc5009.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7441,6 +7593,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_4f87e560.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        frame head=\"f\" body=structure fields=0\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7448,6 +7601,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_7a28411a.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7455,6 +7609,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_f437cb0b.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        structure fields=2\n          atom \"c\"\n          atom \"d\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7462,6 +7617,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_92b52b64.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",
@@ -7469,6 +7625,7 @@
   },
   {
     "path": "tests/parser/current/levels_semi_ebac517c.lmx",
+    "parts": "bytes",
     "exit": 0,
     "stdout_exact": "structure fields=1\n  frame head=\"x\" body=structure fields=2\n    structure fields=1\n      atom \"5\"\n    structure fields=1\n      structure fields=1\n        Square structure fields=1\n          atom \"i\"\n",
     "authority": "the former P0 (win-s5-19 graph tool, `0 entry 0 -- p0 FILE`), run on 10 Dec 2026 by Sonnet for design/stage-2-parser/PARSER-LEVELS.md; the tree as the set converts its records (the spellings the graph does not keep dropped, a string as its value, a square as a Square)",

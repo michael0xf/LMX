@@ -1,0 +1,129 @@
+diff --git a/lmx-dev/bootstrap/check_kernel_draft.py b/lmx-dev/bootstrap/check_kernel_draft.py
+index a879ad686..79e1c49d6 100644
+--- a/lmx-dev/bootstrap/check_kernel_draft.py
++++ b/lmx-dev/bootstrap/check_kernel_draft.py
+@@ -9,6 +9,12 @@ Each chosen case is translated on its own: the entry is the case's program
+ (CASES[name]) through the draft closure of that entry, then compiled and run
+ before the next case starts; translations never run in parallel (author, 8 Dec:
+ «приёмку черновика переводить по случаям, а не одной программой на все 18»).
++
++A case can also be lowered by the draft itself (--lowered NAME, repeatable; stage 3, P5): the case lower_case, the translator program of the draft built by the
++bootstrap, is run first like any case; then, for each NAME, it is run again with the entry of the case (LMX_LOWER_ENTRY) and the file to write (LMX_LOWER_OUT):
++it lowers the call tree of the entry, prints C and writes it. That C is compiled with the same flags and run with the same expected exit as the case is when
++the bootstrap translates it. The two steps are one case of the report ("lowered"); the second one is the check that the draft's own translation of the case
++agrees with the program it translates.
+ """
+ 
+ from __future__ import annotations
+@@ -314,6 +320,9 @@ def main(argv=None) -> int:
+     parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
+                         help="Run a selected program in its own process; repeatable. Each chosen case is translated "
+                              "on its own, one after another, through its own draft closure.")
++    parser.add_argument("--lowered", choices=tuple(CASES), action="append", dest="lowered", default=[],
++                        help="Also lower this case with the draft's own translator (the case lower_case, which runs first), compile "
++                             "the C it writes and run it with the expected exit of the case; repeatable.")
+     parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
+                         help="One GCC/Clang executable or path (default: CC, then cc); not a shell command.")
+     parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
+@@ -334,8 +343,10 @@ def main(argv=None) -> int:
+     target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}
+     if target is not None and (args.target_os == "win") != (os.name == "nt"):
+         parser.error("--target-os must name the host platform: the verified executable runs on this host")
+-    chosen = list(dict.fromkeys(args.cases or CASES))
+-    entries = [CASES[name] for name in chosen]
++    # lowering needs the translator program: it is the one case run when no other is asked for, and the first one run otherwise
++    chosen = list(dict.fromkeys((["lower_case"] if args.lowered else []) + (args.cases or ([] if args.lowered else list(CASES)))))
++    lowered_names = list(dict.fromkeys(args.lowered))
++    entries = [CASES[name] for name in dict.fromkeys(chosen + lowered_names)]
+     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
+     output = ROOT / "build2/kernel-draft" / run_id
+     output.mkdir(parents=True, exist_ok=False)
+@@ -362,6 +373,7 @@ def main(argv=None) -> int:
+                                      "In the refusedAllocation cases ASAN returns NULL for a size it cannot satisfy, as the host allocator does."}}
+     for name in chosen:
+         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
++    report["lowered"] = [{"case": name, "entry": CASES[name], "result": "notRun"} for name in lowered_names]
+     before_run = None
+     try:
+         first, _ = source_inventory(entries[0], runner, target)
+@@ -481,6 +493,71 @@ def main(argv=None) -> int:
+                 case.update(result="failed", message=str(error))
+             write_json(report_path, report)
+             print(name + ": " + case["result"].upper(), flush=True)
++        translator = next((case for case in report["cases"] if case["case"] == "lower_case"), None)
++        for lowered in report["lowered"]:
++            name = lowered["case"]
++            if cancel.is_set():
++                lowered.update(result="notRun", message="Verification cancelled")
++                continue
++            directory = output / ("lowered-" + name)
++            directory.mkdir()
++            lowered["directory"] = str(directory)
++            try:
++                if translator is None or translator["result"] != "passed":
++                    raise ValueError("The translator program lower_case did not pass, so no case is lowered")
++                target_os = report["target"]["targetOs"]
++                if name in EXPECTED_EXIT and EXPECTED_EXIT[name].get(target_os, 0) != 0:
++                    raise ValueError("A case that must end abnormally is not lowered by this verifier")
++                program = directory / "program.c"
++                environment = dict(os.environ)
++                environment.update(LMX_KERNEL_TEST_CASE="lower_case", LMX_KERNEL_TEST_ROOT=str(ROOT),
++                                   LMX_KERNEL_TEST_MODULES=draft_modules(), LMX_LOWER_ENTRY=CASES[name],
++                                   LMX_LOWER_OUT=str(program), LMX_LOWER_TARGET=target_os)
++                if not args.no_sanitizers:
++                    environment["ASAN_OPTIONS"] = "detect_leaks=0"
++                    environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
++                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
++                    print(name + ": lowering by the draft (" + CASES[name] + ")", flush=True)
++                    lowered["lowering"] = process([translator["executable"]["path"]], directory, "lower", args.timeout, cancel,
++                                                  env=environment, memory_floor=config.get("memory_floor_mb", 0))
++                if not passed(lowered["lowering"]) or not program.is_file():
++                    raise ValueError("The draft's translator did not write the C of the case")
++                lowered["c"] = {"path": str(program), "sha256": sha(program), "bytes": program.stat().st_size}
++                executable = directory / ("program.exe" if os.name == "nt" else "program")
++                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
++                    print(name + ": C compilation of the lowered case", flush=True)
++                    compilation = process([compiler, *flags, str(program), "-o", str(executable)], directory, "compile",
++                                          args.timeout, cancel, memory_floor=config.get("memory_floor_mb", 0))
++                    log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
++                    compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
++                    lowered["compilation"] = compilation
++                    if not passed(compilation) or not executable.is_file():
++                        raise ValueError("Native C compilation of the lowered case did not complete successfully")
++                    lowered["executable"] = {"path": str(executable), "sha256": sha(executable),
++                                             "bytes": executable.stat().st_size}
++                environment = dict(os.environ)
++                environment.update(LMX_KERNEL_TEST_CASE=name, LMX_KERNEL_TEST_ROOT=str(ROOT),
++                                   LMX_KERNEL_TEST_MODULES=draft_modules())
++                if not args.no_sanitizers:
++                    asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
++                    if name in REFUSED_ALLOCATION:
++                        asan.append("allocator_may_return_null=1")
++                    environment["ASAN_OPTIONS"] = ":".join(asan)
++                    environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
++                expected_exit = EXPECTED_EXIT.get(name, {}).get(target_os, 0)
++                lowered["expectedExitCode"] = expected_exit
++                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
++                    print(name + ": native execution of the lowered case", flush=True)
++                    lowered["execution"] = process([str(executable)], directory, "execute", args.timeout, cancel,
++                                                   env=environment, memory_floor=config.get("memory_floor_mb", 0))
++                if (lowered["execution"].get("execution") != "completed"
++                        or lowered["execution"].get("exitCode") != expected_exit):
++                    raise ValueError(f"The lowered case did not complete with its expected exit {expected_exit}")
++                lowered["result"] = "passed"
++            except Exception as error:
++                lowered.update(result="failed", message=str(error))
++            write_json(report_path, report)
++            print(name + " (lowered): " + lowered["result"].upper(), flush=True)
+     except Exception as error:
+         report["message"] = str(error)
+     finally:
+@@ -492,7 +569,7 @@ def main(argv=None) -> int:
+             report.update(stale=True, inputCheckError=str(error))
+         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())
+         report["result"] = ("passed" if not report["stale"] and not cancel.is_set()
+-                            and all(case["result"] == "passed" for case in report["cases"]) else "failed")
++                            and all(case["result"] == "passed" for case in report["cases"] + report["lowered"]) else "failed")
+         write_json(report_path, report)
+         for number, handler in previous_handlers.items():
+             signal.signal(number, handler)

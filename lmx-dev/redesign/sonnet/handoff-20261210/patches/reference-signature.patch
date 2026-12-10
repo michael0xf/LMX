@@ -1,0 +1,95 @@
+diff --git a/lmx-dev/kernel-draft/kernel/lower.lm2 b/lmx-dev/kernel-draft/kernel/lower.lm2
+index 287e0c13d..a8c6a3add 100644
+--- a/lmx-dev/kernel-draft/kernel/lower.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower.lm2
+@@ -357,6 +357,14 @@ Lower:
+                     # a place whose default is the address of a method is its record in the context (section 7.1): the function of defaults takes the context for it
+                     @lmx: method_value LowerRef\job_slot_to_ref_lmx\referred(job given)
+                     if: method_value != 0
++                        # a place with a description takes a method with its places and its result (section 7.1, item 1)
++                        @lmx: described LowerRef\job_slot_to_ref_lmx\description(job given)
++                        if: described != 0
++                            int: compared LowerRef\job_lmx_lmx_to_int\compared(job described method_value\parent)
++                            if: compared = 2
++                                return: -1
++                            if: compared != 0
++                                return: 0 - Lower\job_slot_rule_to_int\refuse(job given "reference_signature") - 1
+                         int: reference_at LowerRef\job_lmx_to_int\index(job method_value)
+                         if: reference_at < 0
+                             return: -1
+@@ -1230,7 +1238,19 @@ Lower:
+             if: count = 2U
+                 if: LowerOut\text_char_to_int\put(out ' ') != 0
+                     return: 2
+-                int: value Lower\job_node_to_int\expression(job Expression\walk_index_number_to_size_t\root(grouping list 1U))
++                # a place with a description that receives the address of a method: the method has the places and the result of the description (section 7.1, item 1)
++                size_t: value_node Expression\walk_index_number_to_size_t\root(grouping list 1U)
++                @lmx: described LowerRef\job_slot_to_ref_lmx\description(job slot)
++                @lmx: target 0
++                if: described != 0
++                    target := LowerRef\job_size_t_to_ref_lmx\address(job value_node)
++                if: target != 0
++                    int: compared LowerRef\job_lmx_lmx_to_int\compared(job described target\parent)
++                    if: compared = 2
++                        return: 2
++                    if: compared != 0
++                        return: Lower\job_slot_rule_to_int\refuse(job slot "reference_signature")
++                int: value Lower\job_node_to_int\expression(job value_node)
+                 if: value != 0
+                     return: value
+             if: LowerOut\text_char_to_int\put(out '\n') != 0
+diff --git a/lmx-dev/kernel-draft/kernel/lower_ref.lm2 b/lmx-dev/kernel-draft/kernel/lower_ref.lm2
+index 159a91826..c01a175c7 100644
+--- a/lmx-dev/kernel-draft/kernel/lower_ref.lm2
++++ b/lmx-dev/kernel-draft/kernel/lower_ref.lm2
+@@ -225,6 +225,50 @@ LowerRef:
+                 return: 0
+             return: made
+     ---
++    # whether the DATA of a method has the places and the result of a description (section 7.1, item 1): the same number of places, each of the TYPE the lowered text writes
++    # for the other, and the same TYPE of the result; 0 where it has, 1 where it has not, 2 where memory is short. The two are Structures of DATA, the groups above the
++    # declarations
++    job_lmx_lmx_to_int:
++        @LowerJob: job
++        @lmx: description
++        @lmx: data
++        return: int
++        compared:
++            @BindingWalk: binding job\grouping\binding
++            @KernelArena: arena binding\arena
++            size_t: count Binding\walk_level_word_occurrence\count(binding description 0 (cast: (size_t) -1))
++            size_t: other Binding\walk_level_word_occurrence\count(binding data 0 (cast: (size_t) -1))
++            if: count = (cast: (size_t) -1) || other = (cast: (size_t) -1)
++                return: 2
++            if: count != other || Lower\arena_data_to_lmx\returned(arena description) != Lower\arena_data_to_lmx\returned(arena data)
++                return: 1
++            @LowerText: left LowerOut\to_ref_text\new()
++            @LowerText: right LowerOut\to_ref_text\new()
++            int: outcome 0
++            if: left = 0 || right = 0
++                outcome := 2
++            size_t: at 0U
++            while: outcome = 0 && at < count
++                if: Binding\walk_level_word_occurrence\count(binding description 0 at) = (cast: (size_t) -1)
++                    outcome := 2
++                    continue
++                @@: first binding\slot
++                if: Binding\walk_level_word_occurrence\count(binding data 0 at) = (cast: (size_t) -1)
++                    outcome := 2
++                    continue
++                @@: second binding\slot
++                left\used := 0U
++                right\used := 0U
++                if: LowerRef\job_slot_to_int\spelled(job first left) != 0 || LowerRef\job_slot_to_int\spelled(job second right) != 0
++                    outcome := 2
++                    continue
++                if: left\used != right\used || Memory\left_right_count\compare(left\bytes right\bytes left\used) != 0
++                    outcome := 1
++                at := at + 1U
++            LowerOut\text_to_int\release(left)
++            LowerOut\text_to_int\release(right)
++            return: outcome
++    ---
+     job_to_int:
+         @LowerJob: job
+         return: int

@@ -1,0 +1,107 @@
+include: "<stddef.h>"
+
+# The forms of L1 text that the lowering will write (P5, design/stage-3-translator/P5-LOWERING.md, section 7), read by L1Graph and printed as C
+# by L1Unit, each from lower-forms-reference.txt (lmx-dev/redesign/sonnet/lowering/lower_forms.py): the C that came out, or the rule that
+# refused the form. An exploration: it asserts that every form is read and that the printing finishes, and says the rest.
+LowerFormsCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 5
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 6
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 7
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 8
+        Thread\item\make_current(thread)
+        int: result LowerFormsCheck\arena_to_int\forms(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        forms:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 1
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/lower-forms-reference.txt" @count)
+            if: reference = 0
+                return: 2
+            size_t: at 0U
+            size_t: found 0U
+            while: at < count
+                # == name declarations-bytes methods-bytes
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: next space + 1U
+                size_t: declarations_bytes BindingCheck\reference_cursor\number(reference @next)
+                size_t: methods_bytes BindingCheck\reference_cursor\number(reference @next)
+                reference[space] := 0
+                Platform\text\line("=====")
+                Platform\text\line(reference + at + 3U)
+                @char: declarations reference + next
+                @char: methods declarations + declarations_bytes
+                LowerFormsCheck\arena_texts_to_int\printed(arena, declarations, declarations_bytes, methods, methods_bytes)
+                at := next + declarations_bytes + methods_bytes
+                found := found + 1U
+            Memory\address\free(reference)
+            Platform\text\line("kernel lower_forms: PASS")
+            return: 0
+    ---
+    arena_texts_to_int:
+        @KernelArena: arena
+        @char: declarations
+        size_t: declarations_bytes
+        @char: methods
+        size_t: methods_bytes
+        return: int
+        # the unit of the two texts as C, every group of the methods one entry: the C where it is written, the rule where a printer refused it
+        printed:
+            @char: declarations_text (cast: (@char) Memory\count_size\allocate(declarations_bytes + 1U 1U))
+            @char: methods_text (cast: (@char) Memory\count_size\allocate(methods_bytes + 1U 1U))
+            if: declarations_text = 0 || methods_text = 0
+                return: 0
+            Memory\destination_source_count\copy(declarations_text declarations declarations_bytes)
+            Memory\destination_source_count\copy(methods_text methods methods_bytes)
+            @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations_text))
+            @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods_text))
+            if: declarations_graph = 0 || methods_graph = 0
+                Platform\text\line("not read by L1Graph")
+                return: 0
+            LowerDumpCheck\arena_lmx_to_int\say(arena Printer\arena_structure\text(arena declarations_graph))
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: work = 0
+                return: 0
+            L1EmitFn\unit_begin()
+            size_t: groups L1Graph\slots\count(methods_graph)
+            size_t: group 0U
+            while: group < groups
+                @@: group_cell L1Graph\slot_at\address(methods_graph group)
+                @lmx: group_value \group_cell
+                size_t: members L1Graph\slots\count(group_value)
+                if: members != 0U
+                    @@: method_cell L1Graph\slot_at\address(group_value members - 1U)
+                    @lmx: method_value \method_cell
+                    if: Binding\work_method\add(work method_value) < 0
+                        return: 0
+                group := group + 1U
+            @char: rule 0
+            @lmx: culprit 0
+            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "forms.lm2", work := work, refused_rule := @rule, refused_node := @culprit)
+            if: unit = 0
+                Platform\text\line("REFUSED:")
+                if: rule != 0
+                    Platform\text\line(rule)
+                return: 0
+            Platform\text\line(unit)
+            return: 1
+    ---

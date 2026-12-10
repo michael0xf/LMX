@@ -441,6 +441,21 @@ declared("s8_two_expressions_keep_the_tree", "[2 3]int: sk6", "sk6", "?")
 declared("s8_call_keeps_the_tree", "[two\\go(1 2)]int: sk7", "sk7", "?")
 
 
+# a constant that holds a number is the static integer of its record, in an expression too; one that holds an expression, a floating number or
+# is no constant is not static. sys\priority("sign") is the priority of that sign in the table of signs
+declared_all = lambda name, extra, code, expected: CASES.__setitem__(name, (source_with(extra, code), expected))
+declared_all("const_word", ["const: int: K 6"], "K", "list code\n  K<int 6>\n")
+declared_all("const_word_in_an_expression", ["const: int: K 6"], "K * 2", "list code\n  (* K<int 6> 2<int 2>)<int 12>\n")
+declared_all("const_word_unsigned", ["const: uint: KU 7U"], "KU - 8", "list code\n  (- KU<uint 7> 8<int 8>)<uint !>\n")
+declared_all("const_word_with_an_expression_is_none", ["const: int: K 6", "const: int: L K + 1"], "L", "list code\n  L<int>\n")
+declared_all("const_word_floating_is_none", ["const: double: D 1.5"], "D", "list code\n  D<double>\n")
+declared_all("word_that_is_no_constant_is_none", ["int: V 6"], "V", "list code\n  V<int>\n")
+raw("priority_of_a_sum", 'sys\\priority("+")', 'list code\n  (\\ sys<?> priority:<int 100>)<int 100>\nlist frame priority\n  "+"<[]char>\n')
+raw("priority_of_a_power", 'sys\\priority("**")', 'list code\n  (\\ sys<?> priority:<int 131>)<int 131>\nlist frame priority\n  "**"<[]char>\n')
+raw("priority_of_a_product", 'sys\\priority("*")', 'list code\n  (\\ sys<?> priority:<int 110>)<int 110>\nlist frame priority\n  "*"<[]char>\n')
+raw("priority_of_no_sign_is_none", 'sys\\priority("nosuch")', 'list code\n  (\\ sys<?> priority:<int>)<int>\nlist frame priority\n  "nosuch"<[]char>\n')
+
+
 def undefined(name, extra, word):
     """an extent that is static and not defined is refused (E18) at the declaration, which is the field of the DATA that the word takes"""
     CASES[name] = (source_with([extra], word), f"refused E18 1 {base.RUN - 1}\n")

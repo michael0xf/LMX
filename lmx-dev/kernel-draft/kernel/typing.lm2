@@ -239,7 +239,9 @@ Typing:
             @lmx: head Names\arena_slot\lookup(arena made\slot)
             if: head = 0
                 return: 0
-            if: Printer\arena_name_word\equals(arena head "sizeof") != 0 || Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "alignof") != 0
+            if: Binding\walk_name_to_int\evaluated(binding head) != 0
+                return: Typing\walk_number_closed_to_int\framed(walk number)
+            if: Printer\arena_name_word\equals(arena head "length") != 0
                 made\sort := Expression\sorts\value
                 made\type := Types\arena_to_ref_lmx\size(arena)
                 return: 0
@@ -419,13 +421,29 @@ Typing:
             if: made\form = Expression\forms\conditional
                 return: conditional_valued()
             return: 0
+        # a receiver that the contract table marks as evaluated: sizeof and alignof are a size_t, priority an int
+        framed:
+            @KernelArena: arena walk\binding\arena
+            @ExpressionNode: made walk\nodes + (number - 1U)
+            made\sort := Expression\sorts\value
+            made\type := Types\arena_to_ref_lmx\size(arena)
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena made\slot) "priority") != 0
+                made\type := Types\arena_to_ref_lmx\integer(arena)
+            return: 0
         operand_valued:
             @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
             @ExpressionNode: made walk\nodes + (number - 1U)
             @StaticValue: here walk\values + (number - 1U)
             int: field Printer\arena_place\field(arena made\slot)
             if: field = Printer\field\literal
                 Static\arena_record_result_to_int\literal(arena (cast: (@byte) \made\slot) here)
+                return: 0
+            # a word of a variable that is a constant and holds a number: its record is its value
+            if: field = Printer\field\atom
+                @BindingResult: result Binding\walk_slot_to_ref_result\result(binding made\slot)
+                if: result != 0 && result\kind = Binding\denotes\variable && result\target != 0 && Printer\arena_place\field(arena result\target) = Printer\field\record && Typing\arena_lmx_to_int\constant(arena result\container) != 0
+                    Static\arena_record_result_to_int\literal(arena (cast: (@byte) \result\target) here)
                 return: 0
             if: field = Printer\field\group
                 size_t: inside Expression\walk_node_to_size_t\inner(walk number)
@@ -452,6 +470,20 @@ Typing:
                     Static\arena_type_result_to_int\sized(arena shown\type here)
                     return: 0
                 Static\arena_type_result_to_int\aligned(arena shown\type here)
+                return: 0
+            if: Printer\arena_name_word\equals(arena head "priority") != 0 && walk\lists[made\opens - 1U]\count = 1U
+                @ExpressionNode: written walk\nodes + (first - 1U)
+                if: Printer\arena_place\field(arena written\slot) != Printer\field\literal
+                    return: 0
+                @lmx: text (cast: (@lmx) \written\slot)
+                size_t: count length(text)
+                if: count != 0U && (cast: (@char) text\storage)[count - 1U] = 0
+                    count := count - 1U
+                int: found Expression\walk_name_to_int\priority(walk Names\arena_bytes_count\intern(arena (cast: (@char) text\storage) count))
+                if: found >= 0
+                    here\negative := 0
+                    here\magnitude := (cast: (ulonglong) found)
+                    here\state := Static\states\known
                 return: 0
             if: Printer\arena_name_word\equals(arena head "cast") != 0 && walk\lists[made\opens - 1U]\count = 2U
                 size_t: taken walk\roots[walk\lists[made\opens - 1U]\first + 1U]
@@ -716,6 +748,17 @@ Typing:
         @KernelArena: arena
         @lmx: head
         return: int
+        # whether a Structure is the modifier const: the declarations in it are constants. 1 where it is
+        constant:
+            if: head = 0
+                return: 0
+            @lmx: above head\parent
+            if: above = 0
+                return: 0
+            size_t: at Binding\arena_list_child_to_size_t\position(arena above head)
+            if: at >= length(above)
+                return: 0
+            return: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena (cast: (@@) above\storage) + at) "const")
         # whether a square of a head holds an expression of records alone whose evaluation is not defined: 1 where one does
         undefined:
             @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
@@ -726,7 +769,7 @@ Typing:
             size_t: i 0U
             while: i < length(head) && refused = 0
                 if: Admission\arena_value_name\square(arena, (cast: (@byte) parts[i]), Names\arena_slot\lookup(arena parts + i)) != 0
-                    if: Extent\arena_square_result_to_int\evaluate(arena (cast: (@lmx) parts[i]) found) = Static\states\undefined
+                    if: Extent\arena_square_first_result_to_int\evaluate(arena (cast: (@lmx) parts[i]) 0U found) = Static\states\undefined
                         refused := 1
                 i := i + 1U
             Memory\address\free(found)

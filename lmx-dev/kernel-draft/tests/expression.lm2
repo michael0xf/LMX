@@ -82,7 +82,10 @@ ExpressionCheck:
                         if: outcome = 0
                             @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
                             if: grouping != 0
-                                outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                                # the rows of the words that name an operation come before the grouping, which asks for them
+                                outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                                if: outcome = 0
+                                    outcome := Expression\walk_refusal_to_int\group(grouping refusal)
                                 # the analysis of the TYPEs is read only where the case asks for them
                                 if: outcome = 0 && typed != 0
                                     outcome := Typing\walk_to_int\analyse(grouping)

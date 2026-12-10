@@ -189,6 +189,36 @@ PATHS = {
 }
 CASES.update(PATHS)
 
+
+def percent(priority, code):
+    """the operation of the grammar's example (3.6) with the PRIORITY written as given, and a method that uses it"""
+    return ("Percent:\n    @int: left\n    int: depth\n    @int: right\n    const: int: PRIORITY " + priority + "\n"
+            "    return: int\n    addPercent:\n        return: \\left + \\left * \\right / 100\n"
+            "probe:\n    int: x 1\n    return: int\n    run:\n        " + code + "\n")
+
+
+# the priority of a word that names an operation is the PRIORITY in the DATA of what it names (EXPRESSION_ALGORITHM, grammar 3.6): a number,
+# the priority of a sign that sys\priority gives, or an expression of those, all known before the program runs; where it is none of them the
+# word has the priority of a sum, the common row; where its evaluation is not defined (1 / 0) it is E18 at the declaration
+PRIORITIES = {
+    "priority_of_a_sum": (percent('sys\\priority("+")', "200 Percent\\addPercent 5 * 2"), "list code\n  (addPercent 200 (* 5 2))\n"),
+    "priority_literal_above_a_product": (percent("120", "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
+    "priority_literal_below_a_sum": (percent("50", "1 * 200 Percent\\addPercent 5 + 2"), "list code\n  (addPercent (* 1 200) (+ 5 2))\n"),
+    "priority_of_a_product": (percent('sys\\priority("*")', "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
+    "priority_of_a_power": (percent('sys\\priority("**")', "2 * 200 Percent\\addPercent 5"), "list code\n  (* 2 (addPercent 200 5))\n"),
+    "priority_of_a_sum_and_more": (percent('sys\\priority("+") + 20', "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
+    "priority_of_a_sum_less": (percent('sys\\priority("+") - 50', "1 * 200 Percent\\addPercent 5 + 2"), "list code\n  (addPercent (* 1 200) (+ 5 2))\n"),
+    "priority_with_a_group": (percent("(100 + 20)", "200 Percent\\addPercent 5 * 2"), "list code\n  (* (addPercent 200 5) 2)\n"),
+    "priority_of_a_name_is_the_common_one": (percent("x", "200 Percent\\addPercent 5 * 2"), "list code\n  (addPercent 200 (* 5 2))\n"),
+    "priority_of_an_unknown_sign_is_the_common_one": (percent('sys\\priority("nosuch")', "200 Percent\\addPercent 5 * 2"),
+                                                      "list code\n  (addPercent 200 (* 5 2))\n"),
+    "priority_not_defined_is_refused": (percent("1 / 0", "200 Percent\\addPercent 5 * 2"), "refused E18 0 3 0\n"),
+    "priority_without_a_declaration_is_the_common_one": ("Percent:\n    @int: left\n    int: depth\n    @int: right\n    return: int\n"
+                                                         "    addPercent:\n        return: 0\nprobe:\n    return: int\n    run:\n"
+                                                         "        200 Percent\\addPercent 5 * 2\n", "list code\n  (addPercent 200 (* 5 2))\n"),
+}
+CASES.update(PRIORITIES)
+
 # a question mark and its colon make a conditional that binds to the right above the assignments; the colon closes the nearest
 # question mark that still waits for it in the list, and the first arm is a whole expression
 CONDITIONALS = {

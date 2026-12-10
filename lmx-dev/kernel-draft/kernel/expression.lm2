@@ -40,6 +40,7 @@ Expression:
         int: address 8
         int: increment 9
         int: other 10
+        int: word 11
     ---
     # what a node is, once it is typed: nothing known, a value, or a TYPE written as an operand
     sorts:
@@ -65,6 +66,7 @@ Expression:
                 return: 0
             walk\word\priority := 100
             walk\word\threshold := 130
+            walk\word\kind := Expression\kinds\word
             @KernelArena: arena binding\arena
             walk\question := Names\arena_bytes_count\intern(arena "?" 1U)
             walk\colon := Names\arena_bytes_count\intern(arena ":" 1U)
@@ -149,7 +151,7 @@ Expression:
             if: Printer\arena_place\field(arena slot) = Printer\field\square
                 return: squared()
             if: Printer\arena_place\operator(arena slot) = 0
-                return: walk\word
+                return: Expression\walk_slot_to_ref_word\row(walk slot)
             @lmx: name Names\arena_slot\lookup(arena slot)
             size_t: i 0U
             while: i < walk\sign_count
@@ -175,12 +177,99 @@ Expression:
                 return: 0
             @lmx: name Names\arena_slot\lookup(arena binding\fields[row\first + k]\slot)
             if: Binding\arena_name_to_int\operation_sign(arena name) = 0
-                return: walk\word
+                return: Expression\walk_slot_to_ref_word\row(walk binding\fields[row\first + k]\slot)
             size_t: i 0U
             while: i < walk\sign_count
                 if: walk\signs[i]\name = name
                     return: walk\signs + i
                 i := i + 1U
+            return: 0
+    ---
+    walk_slot_to_ref_word:
+        @ExpressionWalk: walk
+        @@: slot
+        return: @ExpressionSign
+        # the row of a word that names an operation: that of the Structure it names where the PRIORITY of that was read (priorities),
+        # the common one, which has the priority of a sum, where it was not
+        row:
+            @BindingWalk: binding walk\binding
+            @BindingResult: result Binding\walk_slot_to_ref_result\result(binding slot)
+            if: result = 0
+                return: walk\word
+            size_t: i 0U
+            while: i < walk\word_count
+                if: walk\word_keys[i] = result\target
+                    return: walk\words + i
+                i := i + 1U
+            return: walk\word
+    ---
+    walk_name_to_int:
+        @ExpressionWalk: walk
+        @lmx: name
+        return: int
+        # the priority of the sign that a name spells, as the table of signs has it, the priority of the operation the sign is for two
+        # arguments and 0 for one that has no other; -1 where the table has no such sign
+        priority:
+            size_t: i 0U
+            while: i < walk\sign_count
+                if: walk\signs[i]\name = name
+                    return: walk\signs[i]\priority
+                i := i + 1U
+            return: -1
+    ---
+    walk_words_to_int:
+        @ExpressionWalk: walk
+        @BindingRefusal: refusal
+        return: int
+        # the rows of the words that name an operation, one for each Structure the walk of Binding found one named, which the grouping takes
+        # from: the row of a sum, with the priority that the PRIORITY in the DATA of that Structure has. A PRIORITY is a constant: a
+        # number, which the builder made a record of, or an expression of records alone (sys\priority("+") + 20), which Extent reads; one
+        # that is no static integer leaves the Structure the common row, one that is not defined is E18 at its declaration. It is
+        # made before the grouping, which asks for the rows and cannot ask Extent, whose grouping it would be: 0, 1 where one is refused,
+        # -1 where memory is short
+        priorities:
+            walk\refusal := refusal
+            @BindingWalk: binding walk\binding
+            @KernelArena: arena binding\arena
+            walk\words := (cast: (@ExpressionSign) Memory\count_size\allocate(binding\result_count + 1U sizeof(ExpressionSign)))
+            walk\word_keys := (cast: (@@) Memory\count_size\allocate(binding\result_count + 1U sizeof(@)))
+            @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+            @lmx: named Names\arena_bytes_count\intern(arena "PRIORITY" 8U)
+            if: walk\words = 0 || walk\word_keys = 0 || found = 0 || named = 0
+                Memory\address\free(found)
+                return: -1
+            walk\word_count := 0U
+            size_t: i 0U
+            while: i < binding\result_count
+                @BindingResult: result binding\results + i
+                i := i + 1U
+                if: result\kind != Binding\denotes\operator || result\target = 0
+                    continue
+                size_t: at 0U
+                while: at < walk\word_count && walk\word_keys[at] != result\target
+                    at := at + 1U
+                if: at < walk\word_count
+                    continue
+                @lmx: data Binding\walk_slot_to_lmx\data(binding result\target)
+                if: data = 0 || Binding\walk_level_word_occurrence\count(binding data named 0U) = 0U
+                    continue
+                @@: declared binding\slot
+                found\state := Static\states\none
+                if: Printer\arena_place\field(arena declared) = Printer\field\record
+                    Static\arena_record_result_to_int\literal(arena (cast: (@byte) \declared) found)
+                if: Printer\arena_place\field(arena declared) = Printer\field\frame
+                    Extent\arena_square_first_result_to_int\evaluate(arena (cast: (@lmx) \declared) 1U found)
+                if: found\state = Static\states\undefined
+                    Memory\address\free(found)
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E18" declared)
+                if: found\state = Static\states\known && found\negative = 0 && found\magnitude <= 2147483647ULL
+                    @ExpressionSign: row walk\words + walk\word_count
+                    row\priority := (cast: (int) found\magnitude)
+                    row\threshold := walk\word\threshold
+                    row\kind := Expression\kinds\word
+                    walk\word_keys[walk\word_count] := result\target
+                    walk\word_count := walk\word_count + 1U
+            Memory\address\free(found)
             return: 0
     ---
     walk_slot_to_int:
@@ -195,7 +284,7 @@ Expression:
             @ExpressionSign: row Expression\walk_slot_to_ref_sign\of(walk slot)
             if: row = 0
                 return: 0
-            if: row != walk\word
+            if: row\kind != Expression\kinds\word
                 return: row\shapes
             # a matrix operator that is a word takes the two forms of a sign that is both: between two values, or before one
             if: Printer\arena_place\field(arena slot) = Printer\field\square
@@ -388,6 +477,8 @@ Expression:
         release:
             Memory\address\free(walk\signs)
             Memory\address\free(walk\word)
+            Memory\address\free(walk\words)
+            Memory\address\free(walk\word_keys)
             Memory\address\free(walk\nodes)
             Memory\address\free(walk\values)
             Memory\address\free(walk\roots)

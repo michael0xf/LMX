@@ -705,6 +705,7 @@ layout:
     BindingContract:
         @lmx: name
         int: class
+        int: evaluated
     # a field of a list the walk read: its slot, its class as an argument of an operation, and what stands before the next field once
     # it was read; each an Operand class, or Binding fields skipped, which no field of an expression is, or depth, the modifier of
     # the operation after it, or qualifier, a word or a step of a path that names an operation, which only qualifies the word that does.
@@ -870,6 +871,9 @@ layout:
         @ExpressionSign: signs
         size_t: sign_count
         @ExpressionSign: word
+        @ExpressionSign: words
+        @@: word_keys
+        size_t: word_count
         @lmx: question
         @lmx: colon
         @lmx: twice

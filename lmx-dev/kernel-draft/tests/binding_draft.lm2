@@ -218,7 +218,9 @@ BindingDraftCheck:
                 if: grouping = 0
                     outcome := -1
                 else:
-                    outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                    if: outcome = 0
+                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
                     if: outcome = 0
                         outcome := Typing\walk_to_int\analyse(grouping)
                     if: outcome = 0 && work != 0

@@ -170,10 +170,46 @@ Binding:
             if: Binding\walk_text_class_to_int\rows(walk "os" Binding\receivers\platform) != 0 || Binding\walk_text_class_to_int\rows(walk "const" Binding\receivers\modifier) != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
-            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof alignof zero" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "length parent" Binding\receivers\system) != 0
+            if: Binding\walk_text_class_to_int\rows(walk "cast sizeof alignof zero" Binding\receivers\typed) != 0 || Binding\walk_text_class_to_int\rows(walk "length parent priority" Binding\receivers\system) != 0
+                Binding\walk_to_int\release(walk)
+                return: 0
+            # the receivers whose value the translator knows before the program runs: the contract marks them, and Extent reads the mark
+            if: Binding\walk_words_to_int\evaluated(walk "sizeof alignof priority") != 0
                 Binding\walk_to_int\release(walk)
                 return: 0
             return: walk
+    ---
+    walk_words_to_int:
+        @BindingWalk: walk
+        @char: words
+        return: int
+        # marks the rows of the table of receivers for the words, separated by one space, as evaluated by the translator: sizeof and
+        # alignof are the size of a TYPE and its alignment, priority is the priority of a sign (sys\priority("+")), each a value known
+        # before the program runs; the rows must exist. 0, or 1 where a word has none or memory is short
+        evaluated:
+            @KernelArena: arena walk\arena
+            size_t: at 0U
+            while: words[at] != 0
+                size_t: end at
+                while: words[end] != 0 && words[end] != ' '
+                    end := end + 1U
+                @lmx: name Names\arena_bytes_count\intern(arena words + at end - at)
+                if: name = 0
+                    return: 1
+                int: marked 0
+                size_t: i 0U
+                while: i < walk\contract_count
+                    @BindingContract: row walk\contracts + i
+                    if: row\name = name
+                        row\evaluated := 1
+                        marked := 1
+                    i := i + 1U
+                if: marked = 0
+                    return: 1
+                at := end
+                if: words[at] = ' '
+                    at := at + 1U
+            return: 0
     ---
     walk_text_class_to_int:
         @BindingWalk: walk
@@ -220,6 +256,15 @@ Binding:
             if: spelled() != 0
                 return: Binding\receivers\declaring
             return: Binding\receivers\structure
+        # whether the contract of a word marks it as evaluated by the translator (sizeof, alignof, sys\priority): 1 where it does
+        evaluated:
+            size_t: i 0U
+            while: i < walk\contract_count
+                @BindingContract: row walk\contracts + i
+                if: row\name = name
+                    return: row\evaluated
+                i := i + 1U
+            return: 0
         # a TYPE written by its spelling: a pointer series before a word, a prefix [...] before one, a base TYPE of the language, or
         # a door word whose tail is a record of a layout
         spelled:

@@ -22,19 +22,21 @@ Extent:
             if: found = 0
                 return: 0
             @byte: made 0
-            if: Extent\arena_square_result_to_int\evaluate(arena square found) = Static\states\known
+            if: Extent\arena_square_first_result_to_int\evaluate(arena square 0U found) = Static\states\known
                 found\type := Types\arena_to_ref_lmx\size(arena)
                 made := Static\arena_value_to_ref_byte\record(arena found)
             Memory\address\free(found)
             return: made
     ---
-    arena_square_result_to_int:
+    arena_square_first_result_to_int:
         @KernelArena: arena
         @lmx: square
+        size_t: first
         @StaticValue: result
         return: int
-        # the static integer of the expression that a square holds, in result, and its state (Static states): none where the square holds
-        # no expression of records alone, or more than one
+        # the static integer of the expression that the fields of a square hold from the one at first on (the fields before it, the NAME
+        # of a declaration, are no part of it), in result, and its state (Static states): none where they hold no expression of records
+        # alone, or more than one
         evaluate:
             result\state := Static\states\none
             result\negative := 0
@@ -45,7 +47,7 @@ Extent:
                 return: result\state
             @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
             @ExpressionWalk: grouping 0
-            if: refusal != 0 && Extent\walk_square_to_int\read(context square) = 0
+            if: refusal != 0 && Extent\walk_square_size_t_to_int\read(context square first) = 0
                 grouping := Expression\binding_to_ref_walk\make(context)
             if: grouping != 0
                 if: Expression\walk_refusal_to_int\group(grouping refusal) = 0 && grouping\lists[0]\count = 1U
@@ -57,37 +59,39 @@ Extent:
             Binding\walk_to_int\release(context)
             return: result\state
     ---
-    arena_slot_to_int:
-        @KernelArena: arena
+    walk_slot_to_int:
+        @BindingWalk: walk
         @@: slot
         return: int
         # the class of the field at a slot as an argument of an operation (Operand classes), told by its record alone; Binding fields
-        # skipped where it is a comment; -1 where it is a field that an expression of records alone has none of
+        # skipped where it is a comment; -1 where it is a field that an expression of records alone has none of. A Frame is one where its
+        # head is a receiver that the contract table marks as evaluated (sizeof, alignof, priority), and sys, the word those after it
+        # are said under, is a value
         class:
+            @KernelArena: arena walk\arena
             int: kind Printer\arena_place\field(arena slot)
             if: kind = Printer\field\comment || kind = Printer\field\skip
                 return: Binding\fields\skipped
-            if: kind = Printer\field\literal
-                if: Types\arena_record_to_ref_lmx\numeric(arena (cast: (@byte) \slot)) = 0
-                    return: -1
-                return: Operand\class\value
-            if: kind = Printer\field\group
+            if: kind = Printer\field\literal || kind = Printer\field\group
                 return: Operand\class\value
             if: kind = Printer\field\frame
-                if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "sizeof") != 0
+                if: Binding\walk_name_to_int\evaluated(walk Names\arena_slot\lookup(arena slot)) != 0
                     return: Operand\class\value
                 return: -1
             if: kind != Printer\field\atom
                 return: -1
             if: Printer\arena_place\operator(arena slot) != 0
                 return: Operand\class\operation
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "sys") != 0
+                return: Operand\class\value
             if: Builder\arena_word\base(arena Names\arena_slot\lookup(arena slot)) != 0
                 return: Operand\class\type
             return: -1
     ---
-    walk_square_to_int:
+    walk_square_size_t_to_int:
         @BindingWalk: walk
         @lmx: square
+        size_t: first
         return: int
         # the log of the lists of an expression of records alone, as Binding writes it for a method: the list the square is, then the list
         # of each group and of each sizeof, in the order they are opened, with the class of each field; the walk of a stack, so that no
@@ -99,6 +103,7 @@ Extent:
             if: frames = 0
                 return: 1
             frames\list := square
+            frames\next := first
             frames\class := Binding\classes\plain
             frames\opening := Binding\openings\group
             if: Binding\walk_row_to_int\reserved(walk frames) != 0
@@ -113,7 +118,7 @@ Extent:
                 size_t: at top\next
                 top\next := top\next + 1U
                 @@: slots (cast: (@@) top\list\storage)
-                int: class Extent\arena_slot_to_int\class(arena slots + at)
+                int: class Extent\walk_slot_to_int\class(walk slots + at)
                 if: class < 0
                     Memory\address\free(frames)
                     return: 1
@@ -209,10 +214,10 @@ Extent:
             if: field = Printer\field\group
                 return: Typing\walk_number_closed_to_int\grouped(walk number)
             if: field = Printer\field\atom
-                made\sort := Expression\sorts\type
                 made\type := Builder\arena_word\base(arena Names\arena_slot\lookup(arena made\slot))
+                made\sort := Expression\sorts\type
+                if: made\type = 0
+                    made\sort := Expression\sorts\value
                 return: 0
-            made\sort := Expression\sorts\value
-            made\type := Types\arena_to_ref_lmx\size(arena)
-            return: 0
+            return: Typing\walk_number_closed_to_int\framed(walk number)
 end: Extent

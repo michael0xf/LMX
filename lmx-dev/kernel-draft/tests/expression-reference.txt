@@ -3433,6 +3433,108 @@ probe:
         []int: z
 list code
   []int: z
+== head_extent_unwritten 624 56
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        []@int: z p
+list code
+  []@int:
+list head
+list frame []@int
+  z
+  p
+== head_extent_unwritten_then_written 627 76
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [][a]@int: z p
+list code
+  [][a]@int:
+list head
+list head
+  a
+list frame [][a]@int
+  z
+  p
 == head_extent_group 632 109
 probe:
     int: a 1
@@ -3628,7 +3730,57 @@ probe:
     run:
         [nothere + 1]int: z
 refused B1 0 18 0
-== refuse_head_colon 626 18
+== head_extent_conditional 630 80
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [a ? b : c]int: z
+list code
+  [a ? b : c]int:
+list head
+  (? a b c)
+list frame [a ? b : c]int
+  z
+== refuse_head_colon 626 19
 probe:
     int: a 1
     int: b 2
@@ -3672,7 +3824,322 @@ probe:
     return: int
     run:
         [a : b]int: z
-refused E5 0 18 0
+refused E21 0 18 0
+== refuse_head_slice_stop_left_out 624 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [a :]int: z
+refused E21 0 18 0
+== refuse_head_slice_start_left_out 624 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [: a]int: z
+refused E21 0 18 0
+== refuse_head_slice_bare 622 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [:]int: z
+refused E21 0 18 0
+== refuse_head_slice_three_parts 630 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [a : b : c]int: z
+refused E21 0 18 0
+== refuse_head_slice_four_parts 634 18
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [a : b : c : d]int: z
+refused E6 0 18 0
+== refuse_head_part_two_expressions 628 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [a b : c]int: z
+refused E17 0 18 0
+== refuse_head_slice_frame_start 625 19
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    int: d 4
+    int: e 5
+    int: v 6
+    int: w 7
+    int: x 8
+    int: y 9
+    @int: p
+    int: depth 0
+    inner:
+        int: m 1
+        int: n 2
+    f:
+        int: s
+        int: t
+        return: int
+    util:
+        int: s
+        g:
+            return: 0
+    pure:
+        return: int
+        h:
+            return: 0
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    three:
+        int: s
+        int: t
+        int: u
+        return: int
+        go:
+            return: 0
+    return: int
+    run:
+        [a: b]int: z
+refused E21 0 18 0
 == slice_start_stop 626 61
 probe:
     int: a 1

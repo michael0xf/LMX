@@ -371,7 +371,7 @@ Binding:
                         piece := piece - 1U
                         @@: held (cast: (@@) head\storage) + piece
                         if: Printer\arena_place_square\square(arena held) != 0
-                            if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@lmx) \held) Binding\classes\plain 0 Binding\openings\head 0 0 1 0) != 0
+                            if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@lmx) \held) Binding\classes\plain 0 Binding\openings\head 0 1 1 0) != 0
                                 return: -1
             return: 0
     ---
@@ -980,7 +980,8 @@ Binding:
                     walk\refusal\rule := "E14"
                     walk\refusal\slot := slot
                     return: 1
-                # the squares of a head are expressions as any is, read in the list that holds the Frame, where the Frame stands
+                # the squares of a head are read as any square is, in the list that holds the Frame, where the Frame stands; what the place
+                # asks of them (one value) is checked after
                 walk\head_squares := head
                 walk\head_opener := slot
             # a Frame headed by a sign in a free square names an operation with arguments

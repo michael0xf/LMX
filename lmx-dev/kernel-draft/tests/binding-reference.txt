@@ -1039,14 +1039,14 @@ probe:
     run:
         []int: z
 declaration []int: z -> variable local 0 1 0
-== head_square_call 81 86 0
+== head_square_call 81 71 0
 probe:
     lo:
         return: int
     return: int
     run:
         [lo()]int: z
-call lo: -> method 0 0 formals returns
+frame lo: -> method 0 0
 declaration [lo()]int: -> variable local 0 2 0
 == head_square_in_data 79 114 0
 probe:

@@ -257,12 +257,28 @@ HEADS = {
     "head_extents_in_order": case("[a][b * 2]int: z", "list code\n  [a][b * 2]int:\nlist head\n  a\nlist head\n  (* b 2)\nlist frame [a][b * 2]int\n  z\n"),
     # [] with no expression is a word of the TYPE (an Array of an extent obtained later), no square of a head
     "head_extent_none": case("[]int: z", "list code\n  []int: z\n"),
+    # an empty square glued to a pointer is a square of the head, with no expression, when the declaration has an initializer and is a Frame
+    # (the draft writes []@lmx: primary [...]): the extent is left unwritten, and an index with none, a[], is E17 only because an index
+    # needs an expression
+    "head_extent_unwritten": case("[]@int: z p", "list code\n  []@int:\nlist head\nlist frame []@int\n  z\n  p\n"),
+    "head_extent_unwritten_then_written": case("[][a]@int: z p", "list code\n  [][a]@int:\nlist head\nlist head\n  a\nlist frame [][a]@int\n  z\n  p\n"),
     "head_extent_group": case("[(a + 1) * 2]int: z", "list code\n  [(a + 1) * 2]int:\nlist head\n  (* (a + 1) 2)\nlist group\n  (+ a 1)\nlist frame [(a + 1) * 2]int\n  z\n"),
     "head_extent_call": case("[f(a b)]int: z", "list code\n  [f(a b)]int:\nlist head\n  f:\nlist frame f\n  a => a\n  b => b\nlist frame [f(a b)]int\n  z\n"),
     "refuse_head_two_expressions": case("[a b]int: z", refused_at("E17", 0)),
     "refuse_head_unknown_word": case("[nothere + 1]int: z", refused_at("B1", 0)),
-    # the square of a head is no index and no slice: a colon with no question mark open in it is E5
-    "refuse_head_colon": case("[a : b]int: z", refused_at("E5", 0)),
+    # the square of a head is read as any square is (the author: one parse of the brackets, with no context, and the check against the context
+    # after it): a colon is a separator, the parts of a slice are parts, `?` and its colon are a conditional; the place then asks for one value,
+    # so a slice is E21 and not E5 of another parse, and what the parse itself refuses stays what it is (E6 for a fourth part, E17 for two
+    # expressions in a part)
+    "head_extent_conditional": case("[a ? b : c]int: z", "list code\n  [a ? b : c]int:\nlist head\n  (? a b c)\nlist frame [a ? b : c]int\n  z\n"),
+    "refuse_head_colon": case("[a : b]int: z", refused_at("E21", 0)),
+    "refuse_head_slice_stop_left_out": case("[a :]int: z", refused_at("E21", 0)),
+    "refuse_head_slice_start_left_out": case("[: a]int: z", refused_at("E21", 0)),
+    "refuse_head_slice_bare": case("[:]int: z", refused_at("E21", 0)),
+    "refuse_head_slice_three_parts": case("[a : b : c]int: z", refused_at("E21", 0)),
+    "refuse_head_slice_four_parts": case("[a : b : c : d]int: z", refused_at("E6", 0)),
+    "refuse_head_part_two_expressions": case("[a b : c]int: z", refused_at("E17", 0)),
+    "refuse_head_slice_frame_start": case("[a: b]int: z", refused_at("E21", 0)),
 }
 CASES.update(HEADS)
 

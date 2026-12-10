@@ -1047,7 +1047,8 @@ index a[] -> variable local 0 1 0
         return: nothere[1]
 """, "refused B1 0 1 0 0\n"),
     # the squares of a composite head are lists of their own (the book, 12.1.2: written extents are full VALUE expressions, obtained in the
-    # original context): the words in them are bound as everywhere, back and up from the Frame, and a refusal in one is told at the Frame
+    # original context): the words in them are bound as everywhere, back and up from the Frame, and a refusal in one is told at the Frame.
+    # A square is read as any square is, so that a call in it is a Frame in a square (`frame`, as in frame_head)
     "head_square_word": ("""probe:
     int: k 3
     return: int
@@ -1097,7 +1098,7 @@ declaration [k][2]int: -> variable local 0 2 0
     return: int
     run:
         [lo()]int: z
-""", """call lo: -> method 0 0 formals returns
+""", """frame lo: -> method 0 0
 declaration [lo()]int: -> variable local 0 2 0
 """),
     "head_square_in_data": ("""probe:

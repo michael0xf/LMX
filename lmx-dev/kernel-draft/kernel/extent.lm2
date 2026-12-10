@@ -132,6 +132,7 @@ Extent:
             frames\next := first
             frames\class := Binding\classes\plain
             frames\opening := Binding\openings\group
+            frames\squared := 1
             if: Binding\walk_row_to_int\reserved(walk frames) != 0
                 Memory\address\free(frames)
                 return: 1

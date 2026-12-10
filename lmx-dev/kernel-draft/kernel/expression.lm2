@@ -674,13 +674,11 @@ Expression:
         # most, a declaration its NAME and one initializer (E17), a call actuals that its inputs take (E10 to E13), a square the shape
         # of an index, of a slice or of an Array literal. 0, or 1 where it is refused
         contract:
-            # the square of a head holds the extent of one axis: no expression, which leaves it unwritten, or one (E17), the slot being the
-            # Frame the head belongs to
+            # the square of a head holds the extent of one axis: it is read as any square is, and what the place asks of it, one value and
+            # no slice, is checked after, the slot being the Frame the head belongs to
             @BindingList: heading walk\binding\lists + index
             if: heading\opening = Binding\openings\head
-                if: walk\lists[index]\count > 1U
-                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" heading\opener)
-                return: 0
+                return: squared()
             size_t: number walk\lists[index]\owner
             if: number = 0U
                 return: 0
@@ -721,9 +719,16 @@ Expression:
             @BindingWalk: binding walk\binding
             if: binding\lists[index]\operation != 0
                 return: 0
-            @ExpressionNode: owner walk\nodes + (walk\lists[index]\owner - 1U)
-            @lmx: name Names\arena_slot\lookup(arena owner\slot)
-            int: indexed (cast: (int) ((name != 0 && length(name) > 1U) || owner\form = Expression\forms\subscript))
+            # a square of a head is read as the square of an index is; the node whose field opened it is the Frame of the head, which
+            # no node holds, so that the slot of the Frame stands for it
+            int: heading (cast: (int) (binding\lists[index]\opening = Binding\openings\head))
+            @@: where binding\lists[index]\opener
+            int: indexed 1
+            if: heading = 0
+                @ExpressionNode: owner walk\nodes + (walk\lists[index]\owner - 1U)
+                where := owner\slot
+                @lmx: name Names\arena_slot\lookup(arena where)
+                indexed := (cast: (int) ((name != 0 && length(name) > 1U) || owner\form = Expression\forms\subscript))
             size_t: current index
             size_t: parts 1U
             size_t: held 0U
@@ -748,7 +753,7 @@ Expression:
                     else:
                         held := held + 1U
                         if: held > 1U && indexed != 0
-                            return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E17" where)
                         # the part is the expression, which a Frame whose head is a value ends with the head of
                         if: parts = 1U
                             partial := root
@@ -771,8 +776,12 @@ Expression:
                 if: following = 0U
                     break
                 current := following - 1U
-            if: indexed != 0 && parts = 1U && held = 0U
-                return: Expression\walk_rule_slot_to_int\refused(walk "E17" owner\slot)
+            # an index holds an expression; a square of a head with none leaves the extent unwritten, as []@lmx: names does
+            if: heading = 0 && indexed != 0 && parts = 1U && held = 0U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E17" where)
+            # the extent of an axis is one value, and a slice is none (E21)
+            if: heading != 0 && parts > 1U
+                return: Expression\walk_rule_slot_to_int\refused(walk "E21" where)
             walk\lists[index]\parts := parts
             walk\lists[index]\start := partial
             walk\lists[index]\stop := stopped

@@ -6030,6 +6030,49 @@ probe:
     run:
         sk6
 refused E17 1 21
+== s8_a_slice_in_an_axis_is_refused 604 17
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [2 : 3]int: sk6
+    return: int
+    run:
+        sk6
+refused E21 1 21
 == s8_call_keeps_the_tree 610 19
 Rec:
     int: m 1

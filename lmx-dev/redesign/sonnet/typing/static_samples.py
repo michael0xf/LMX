@@ -437,6 +437,7 @@ declared("s8_zero_extent", "[2 - 2]int: s0", "s0", "[0]int")
 declared("s8_name_keeps_the_tree", "[a + 1]int: sk1", "sk1", "?")
 declared("s8_floating_keeps_the_tree", "[1.5 * 2]int: sk5", "sk5", "?")
 CASES["s8_two_expressions_in_an_axis_are_refused"] = (source_with(["[2 3]int: sk6"], "sk6"), f"refused E17 1 {base.RUN - 1}\n")
+CASES["s8_a_slice_in_an_axis_is_refused"] = (source_with(["[2 : 3]int: sk6"], "sk6"), f"refused E21 1 {base.RUN - 1}\n")
 declared("s8_call_keeps_the_tree", "[two\\go(1 2)]int: sk7", "sk7", "?")
 
 

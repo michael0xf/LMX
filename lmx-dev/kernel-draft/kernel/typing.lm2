@@ -777,14 +777,27 @@ Typing:
         @lmx: head
         @StaticValue: found
         return: int
-        # whether a square of a head holds an expression of records alone whose evaluation is refused: 1 where one does, found being that
-        # value (its rule is none where the refusal is E18, the evaluation not being defined, and the rule it carries where it is another)
+        # whether a square of a head holds an extent that is refused: 1 where one does, found carrying the rule where it is not E18. An
+        # expression of records alone whose evaluation is not defined is E18 (or the rule the value carries, B10); one that is static and
+        # below zero, or a floating number written alone, is E20 (the book, 12.1.2: "a noninteger or negative extent ... is invalid"); a
+        # square that holds a word or a call is an extent obtained when the declaration runs, a TYPE the translator does not know yet
         refused:
             @@: parts (cast: (@@) head\storage)
             size_t: i 0U
             while: i < length(head)
                 if: Admission\arena_value_name\square(arena, (cast: (@byte) parts[i]), Names\arena_slot\lookup(arena parts + i)) != 0
-                    if: Extent\arena_square_first_result_to_int\evaluate(arena (cast: (@lmx) parts[i]) 0U found) = Static\states\undefined
+                    @lmx: square (cast: (@lmx) parts[i])
+                    found\rule := 0
+                    if: length(square) = 1U
+                        @byte: only (cast: (@byte) (cast: (@@) square\storage)[0])
+                        if: Admission\arena_value\number(arena only) != 0 && Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\floating_class(arena)
+                            found\rule := "E20"
+                            return: 1
+                    int: state Extent\arena_square_first_result_to_int\evaluate(arena square 0U found)
+                    if: state = Static\states\undefined
+                        return: 1
+                    if: state = Static\states\known && found\negative != 0 && found\magnitude != 0ULL
+                        found\rule := "E20"
                         return: 1
                 i := i + 1U
             return: 0

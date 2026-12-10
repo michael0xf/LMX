@@ -5943,50 +5943,6 @@ probe:
         sk1
 list code
   sk1<?>
-== s8_negative_keeps_the_tree 604 19
-Rec:
-    int: m 1
-    long: wide 2L
-probe:
-    int: a 1
-    int: b 2
-    uint: u 3U
-    ulong: ul 5UL
-    size_t: n 6U
-    char: ch 'a'
-    uchar: k 7
-    ushort: h 8
-    double: r 1.5
-    float: g
-    @int: p
-    @@int: pp
-    @char: str
-    uint32_t: x32 5U
-    @uint: pu
-    [4]int: arr
-    @Rec: q
-    inner:
-        int: m 1
-    two:
-        int: s
-        int: t
-        return: int
-        go:
-            return: 0
-    pure:
-        return: double
-        h:
-            return: 0
-    util:
-        int: s
-        g:
-            return: 0
-    [1 - 2]int: sk2
-    return: int
-    run:
-        sk2
-list code
-  sk2<?>
 == s8_floating_keeps_the_tree 606 19
 Rec:
     int: m 1
@@ -7001,6 +6957,266 @@ probe:
     run:
         sk10
 refused E18 1 21
+== s8_negative_extent_is_refused 606 17
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [1 - 2]int: sk13
+    return: int
+    run:
+        sk13
+refused E20 1 21
+== s8_negative_literal_extent_is_refused 603 17
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [-1]int: sk14
+    return: int
+    run:
+        sk14
+refused E20 1 21
+== s8_negative_second_axis_is_refused 609 17
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [2][0 - 3]int: sk15
+    return: int
+    run:
+        sk15
+refused E20 1 21
+== s8_floating_extent_is_refused 604 17
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [1.5]int: sk16
+    return: int
+    run:
+        sk16
+refused E20 1 21
+== s8_zero_extent_is_a_type 602 25
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [0]int: sk17
+    return: int
+    run:
+        sk17
+list code
+  sk17<[0]int>
+== s8_zero_by_difference_is_a_type 606 25
+Rec:
+    int: m 1
+    long: wide 2L
+probe:
+    int: a 1
+    int: b 2
+    uint: u 3U
+    ulong: ul 5UL
+    size_t: n 6U
+    char: ch 'a'
+    uchar: k 7
+    ushort: h 8
+    double: r 1.5
+    float: g
+    @int: p
+    @@int: pp
+    @char: str
+    uint32_t: x32 5U
+    @uint: pu
+    [4]int: arr
+    @Rec: q
+    inner:
+        int: m 1
+    two:
+        int: s
+        int: t
+        return: int
+        go:
+            return: 0
+    pure:
+        return: double
+        h:
+            return: 0
+    util:
+        int: s
+        g:
+            return: 0
+    [3 - 3]int: sk18
+    return: int
+    run:
+        sk18
+list code
+  sk18<[0]int>
 == s8_priority_of_no_sign_is_refused 623 17
 Rec:
     int: m 1

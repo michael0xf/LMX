@@ -152,11 +152,37 @@ Types:
                 axis_values[0] := absent
                 @KernelTypeFields: character_fields (cast: (@KernelTypeFields) characters\storage)
                 \character_fields\axes := axes
-                []@lmx: primary [meta size pointer structure character integer unsigned_integer long_integer real characters absent_size message thread_type]
                 size_t: index 0U
                 @lmx: previous 0
-                while: index < length(primary)
-                    @lmx: item primary[index]
+                while: index < 13U
+                    # the primary TYPEs of the rows, in their order, taken by index (the start of the TYPEs uses no language Array)
+                    @lmx: item 0
+                    if: index = 0U
+                        item := meta
+                    if: index = 1U
+                        item := size
+                    if: index = 2U
+                        item := pointer
+                    if: index = 3U
+                        item := structure
+                    if: index = 4U
+                        item := character
+                    if: index = 5U
+                        item := integer
+                    if: index = 6U
+                        item := unsigned_integer
+                    if: index = 7U
+                        item := long_integer
+                    if: index = 8U
+                        item := real
+                    if: index = 9U
+                        item := characters
+                    if: index = 10U
+                        item := absent_size
+                    if: index = 11U
+                        item := message
+                    if: index = 12U
+                        item := thread_type
                     if: Records\value\type_of((cast: (@byte) item)) != meta || length(item) != sizeof(KernelTypeFields) / sizeof(@)
                         return: 0
                     @lmx: row (cast: (@lmx) Records\arena_description_bytes_alignment_source\write(arena structure sizeof(lmx) sys\alignof(lmx) 0))
@@ -278,14 +304,13 @@ Types:
             roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
             if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
                 return: 1
-            []@char: spellings ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t" "lmx"]
-            roots\types := Graph\arena_parent_count\create(arena arena\root length(spellings))
+            roots\types := Graph\arena_parent_count\create(arena arena\root 33U)
             if: roots\types = 0
                 return: 1
             @@: slots (cast: (@@) roots\types\storage)
             size_t: i 0U
-            while: i < length(spellings)
-                @char: spelled spellings[i]
+            while: i < 33U
+                @char: spelled spelling_at\of(i)
                 if: Names\arena_slot_bytes_count\bind(arena @slots[i] spelled Memory\text\measure(spelled)) != 0
                     return: 1
                 i := i + 1U
@@ -324,7 +349,7 @@ Types:
             spelled_description\put("lmx" roots\structure)
             # every name of the set holds its description
             i := 0U
-            while: i < length(spellings)
+            while: i < 33U
                 if: Records\value\type_of((cast: (@byte) slots[i])) != roots\meta
                     return: 1
                 i := i + 1U
@@ -338,12 +363,32 @@ Types:
             roots\opaque_class := Types\arena_bytes_alignment\primary(arena 0U 1U)
             if: roots\signed_class = 0 || roots\unsigned_class = 0 || roots\logical_class = 0 || roots\floating_class = 0 || roots\opaque_class = 0
                 return: 1
-            []@char: signed_spellings ["schar" "short" "int" "long" "longlong" "ptrdiff_t" "intptr_t" "int8_t" "int16_t" "int32_t" "int64_t"]
-            []@char: unsigned_spellings ["uchar" "ushort" "uint" "ulong" "ulonglong" "size_t" "uintptr_t" "uint8_t" "uint16_t" "uint32_t" "uint64_t"]
-            []@char: floating_spellings ["float" "double" "ldouble"]
-            words_numeric\mark(signed_spellings roots\signed_class)
-            words_numeric\mark(unsigned_spellings roots\unsigned_class)
-            words_numeric\mark(floating_spellings roots\floating_class)
+            # the numeric classes of the names, written one call each: the Array machinery is not used by the start of the TYPEs
+            spelled_numeric\mark("schar" roots\signed_class)
+            spelled_numeric\mark("short" roots\signed_class)
+            spelled_numeric\mark("int" roots\signed_class)
+            spelled_numeric\mark("long" roots\signed_class)
+            spelled_numeric\mark("longlong" roots\signed_class)
+            spelled_numeric\mark("ptrdiff_t" roots\signed_class)
+            spelled_numeric\mark("intptr_t" roots\signed_class)
+            spelled_numeric\mark("int8_t" roots\signed_class)
+            spelled_numeric\mark("int16_t" roots\signed_class)
+            spelled_numeric\mark("int32_t" roots\signed_class)
+            spelled_numeric\mark("int64_t" roots\signed_class)
+            spelled_numeric\mark("uchar" roots\unsigned_class)
+            spelled_numeric\mark("ushort" roots\unsigned_class)
+            spelled_numeric\mark("uint" roots\unsigned_class)
+            spelled_numeric\mark("ulong" roots\unsigned_class)
+            spelled_numeric\mark("ulonglong" roots\unsigned_class)
+            spelled_numeric\mark("size_t" roots\unsigned_class)
+            spelled_numeric\mark("uintptr_t" roots\unsigned_class)
+            spelled_numeric\mark("uint8_t" roots\unsigned_class)
+            spelled_numeric\mark("uint16_t" roots\unsigned_class)
+            spelled_numeric\mark("uint32_t" roots\unsigned_class)
+            spelled_numeric\mark("uint64_t" roots\unsigned_class)
+            spelled_numeric\mark("float" roots\floating_class)
+            spelled_numeric\mark("double" roots\floating_class)
+            spelled_numeric\mark("ldouble" roots\floating_class)
             spelled_numeric\mark("bool" roots\logical_class)
             @lmx: char_class roots\unsigned_class
             if: (cast: (int) (cast: (char) -1)) < 0
@@ -357,14 +402,79 @@ Types:
             if: ConversionTable\build\authored(arena) != 0
                 return: 1
             return: Literal\arena_to_int\descriptors(arena)
-        words_numeric:
-            []@char: words
-            @lmx: numeric
-            mark:
-                size_t: i 0U
-                while: i < length(words)
-                    spelled_numeric\mark(words[i] numeric)
-                    i := i + 1U
+        # the spellings of the closed set of system TYPEs, by their index in the set (the names are bound to their slots, and checked,
+        # by index): the start of the TYPEs uses no language Array
+        spelling_at:
+            size_t: index
+            return: @char
+            of:
+                if: index = 0U
+                    return: "void"
+                if: index = 1U
+                    return: "bool"
+                if: index = 2U
+                    return: "char"
+                if: index = 3U
+                    return: "schar"
+                if: index = 4U
+                    return: "uchar"
+                if: index = 5U
+                    return: "short"
+                if: index = 6U
+                    return: "ushort"
+                if: index = 7U
+                    return: "int"
+                if: index = 8U
+                    return: "uint"
+                if: index = 9U
+                    return: "long"
+                if: index = 10U
+                    return: "ulong"
+                if: index = 11U
+                    return: "longlong"
+                if: index = 12U
+                    return: "ulonglong"
+                if: index = 13U
+                    return: "float"
+                if: index = 14U
+                    return: "double"
+                if: index = 15U
+                    return: "ldouble"
+                if: index = 16U
+                    return: "size_t"
+                if: index = 17U
+                    return: "ptrdiff_t"
+                if: index = 18U
+                    return: "intptr_t"
+                if: index = 19U
+                    return: "uintptr_t"
+                if: index = 20U
+                    return: "wchar_t"
+                if: index = 21U
+                    return: "int8_t"
+                if: index = 22U
+                    return: "uint8_t"
+                if: index = 23U
+                    return: "int16_t"
+                if: index = 24U
+                    return: "uint16_t"
+                if: index = 25U
+                    return: "int32_t"
+                if: index = 26U
+                    return: "uint32_t"
+                if: index = 27U
+                    return: "int64_t"
+                if: index = 28U
+                    return: "uint64_t"
+                if: index = 29U
+                    return: "byte"
+                if: index = 30U
+                    return: "sbyte"
+                if: index = 31U
+                    return: "ssize_t"
+                if: index = 32U
+                    return: "lmx"
+                return: 0
         ---
         spelled_numeric:
             @char: spelled

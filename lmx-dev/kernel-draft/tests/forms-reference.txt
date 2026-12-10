@@ -67,7 +67,50 @@ probe:
             x := 5,
             x := x + 1,
         return: x
-x = 5;== else_three_statements 57 199 6
+x = 5;== lmx_local 57 78 8
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @lmx: p
+        return: 0
+Lmx * p;== lmx_field 61 62 13
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: parent
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 0
+Lmx * parent;== tls_places 93 62 52
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+tls:
+    size_t: lmx_unattributed 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 1
+static LMX_THREAD_LOCAL size_t lmx_unattributed = 0;== lmx_cast 57 85 22
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: @lmx
+    run:
+        return: cast: (@lmx) e\cells[0]
+((Lmx *)e -> cells[0])== else_three_statements 57 199 6
 struct: Ctx
     @@: cells 0
 struct: Frame_1

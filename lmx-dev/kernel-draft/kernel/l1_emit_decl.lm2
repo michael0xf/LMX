@@ -171,7 +171,7 @@ L1EmitDecl:
                 return: refusal\refuse(rule\spelling(), 0)
             @lmx: system Types\arena_bytes_description\get(arena text count)
             if: system != 0
-                # a system TYPE is written by its C spelling (L1Text ctype); a name that C spells no type (lmx) is refused
+                # a system TYPE is written by its C spelling (L1Text ctype), lmx by Lmx, the C struct of its layout record; a name that C spells no type is refused
                 @char: spelled L1Text\ctype\of(text count)
                 if: spelled = 0
                     return: refusal\refuse(rule\spelling(), 0)

@@ -38,6 +38,22 @@ CASES = [
     ("else_statements", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            x := 5,\n            x := x + 1,\n        return: x\n",
      "x = 5;"),
+    # H4: the record lmx is a TYPE of the printers, spelled Lmx (the C struct of the runtime): a pointer local of it
+    ("lmx_local", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        @lmx: p\n        return: 0\n",
+     "Lmx * p;"),
+    # H4: a field of the record lmx is a pointer to the C struct Lmx
+    ("lmx_field", "struct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    @lmx: parent\n",
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        return: 0\n",
+     "Lmx * parent;"),
+    # H7: the registry tls is printed as the OS-thread-local places of the unit, after the declarations
+    ("tls_places", DECLARATIONS + "tls:\n    size_t: lmx_unattributed 0\n",
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        return: 1\n",
+     "static LMX_THREAD_LOCAL size_t lmx_unattributed = 0;"),
+    # H4: a cast to a pointer to the record lmx is ((Lmx *)operand)
+    ("lmx_cast", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: @lmx\n    run:\n        return: cast: (@lmx) e\\cells[0]\n",
+     "((Lmx *)e -> cells[0])"),
     # H1 (repair): an else block with three statements prints the first of them, which a last-cell reading lost
     ("else_three_statements", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            x := 5,\n            x := x + 1,\n            x := x * 2,\n        return: x\n",

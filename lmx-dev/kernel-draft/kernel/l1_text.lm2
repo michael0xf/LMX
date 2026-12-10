@@ -40,14 +40,15 @@ L1Text:
     ---
     # The C spelling of a system TYPE by its name, the receiver of the C names: the C99 spellings of the former primitive table
     # (P1 keeps no C names in the table of TYPEs, and the names are printed here, by sys\c). The aliases byte, sbyte and ssize_t
-    # are the spellings of their TYPEs. A name that C spells no type (lmx) and a text that is no system name give 0.
+    # are the spellings of their TYPEs. The record lmx of the layout is spelled Lmx, the C struct the runtime declares (runtime.py:
+    # struct Lmx); a text that is no system name gives 0.
     ctype:
         @char: name
         size_t: count
         return: @char
         of:
-            []@char: lmx_names ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t"]
-            []@char: c_names ["void" "_Bool" "char" "signed char" "unsigned char" "short" "unsigned short" "int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long" "float" "double" "long double" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "unsigned char" "signed char" "ptrdiff_t"]
+            []@char: lmx_names ["void" "bool" "char" "schar" "uchar" "short" "ushort" "int" "uint" "long" "ulong" "longlong" "ulonglong" "float" "double" "ldouble" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "byte" "sbyte" "ssize_t" "lmx"]
+            []@char: c_names ["void" "_Bool" "char" "signed char" "unsigned char" "short" "unsigned short" "int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long" "float" "double" "long double" "size_t" "ptrdiff_t" "intptr_t" "uintptr_t" "wchar_t" "int8_t" "uint8_t" "int16_t" "uint16_t" "int32_t" "uint32_t" "int64_t" "uint64_t" "unsigned char" "signed char" "ptrdiff_t" "Lmx"]
             size_t: i 0U
             while: i < length(lmx_names)
                 if: L1Text\words\equals\text(name count lmx_names[i]) != 0

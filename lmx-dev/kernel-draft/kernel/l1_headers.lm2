@@ -532,6 +532,9 @@ L1Headers:
                 return: L1Headers\types\add\run(arena state (cast: (@char) alias\storage) length(alias) L1Headers\kinds\of(arena (cast: (@char) head\storage) length(head)))
             if: L1Headers\heads\same(arena head "if" 2U) != 0 || L1Headers\heads\same(arena head "while" 5U) != 0 || L1Headers\heads\same(arena head "for" 3U) != 0 || L1Headers\heads\same(arena head "switch" 6U) != 0 || L1Headers\heads\same(arena head "goto" 4U) != 0 || L1Headers\heads\same(arena head "throw" 5U) != 0 || L1Headers\heads\same(arena head "return" 6U) != 0
                 return: "executable body"
+            # the registry tls is printed by the unit writer, as its OS-thread-local places (L1Receivers tls_unit_text)
+            if: L1Headers\heads\same(arena head "tls" 3U) != 0
+                return: 0
             if: L1Headers\heads\same(arena head "predef" 6U) != 0
                 return: 0
             if: L1Headers\heads\same(arena head "import" 6U) != 0 || L1Headers\heads\same(arena head "os" 2U) != 0 || L1Headers\heads\same(arena head "ifdef" 5U) != 0

@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import time
 
 from compiler import Backend
 from model import Scope, analyze, resolve
@@ -49,6 +50,57 @@ def publish(path: Path, data: str):
             temporary.unlink(missing_ok=True)
 
 
+class Phases:
+    """Seconds per phase on this process's clock. It changes no output; it only tells where the time goes."""
+
+    def __init__(self):
+        self.seconds = {}
+        self._mark = time.perf_counter()
+
+    def lap(self, name: str):
+        now = time.perf_counter()
+        self.seconds[name] = self.seconds.get(name, 0.0) + (now - self._mark)
+        self._mark = now
+
+    def total(self) -> float:
+        return sum(self.seconds.values())
+
+
+def peak_rss() -> tuple[int | None, str | None]:
+    """Peak resident memory of this process in bytes: getrusage on POSIX, PeakWorkingSetSize on Windows."""
+    try:
+        import resource
+    except ImportError:
+        resource = None
+    if resource is not None:
+        peak = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+        # ru_maxrss is in kilobytes on Linux and in bytes on macOS
+        return (peak if sys.platform == "darwin" else peak * 1024), "getrusage RUSAGE_SELF ru_maxrss"
+    try:
+        import ctypes
+        from ctypes import wintypes
+
+        class Counters(ctypes.Structure):
+            _fields_ = [("cb", wintypes.DWORD), ("PageFaultCount", wintypes.DWORD),
+                        ("PeakWorkingSetSize", ctypes.c_size_t), ("WorkingSetSize", ctypes.c_size_t),
+                        ("QuotaPeakPagedPoolUsage", ctypes.c_size_t), ("QuotaPagedPoolUsage", ctypes.c_size_t),
+                        ("QuotaPeakNonPagedPoolUsage", ctypes.c_size_t), ("QuotaNonPagedPoolUsage", ctypes.c_size_t),
+                        ("PagefileUsage", ctypes.c_size_t), ("PeakPagefileUsage", ctypes.c_size_t)]
+
+        counters = Counters()
+        counters.cb = ctypes.sizeof(counters)
+        psapi = ctypes.WinDLL("psapi")
+        kernel32 = ctypes.WinDLL("kernel32")
+        kernel32.GetCurrentProcess.restype = wintypes.HANDLE
+        psapi.GetProcessMemoryInfo.argtypes = [wintypes.HANDLE, ctypes.POINTER(Counters), wintypes.DWORD]
+        psapi.GetProcessMemoryInfo.restype = wintypes.BOOL
+        if psapi.GetProcessMemoryInfo(kernel32.GetCurrentProcess(), ctypes.byref(counters), counters.cb):
+            return int(counters.PeakWorkingSetSize), "GetProcessMemoryInfo PeakWorkingSetSize"
+    except (OSError, AttributeError, ValueError):
+        pass
+    return None, None
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("inputs", nargs="+", type=Path, help="LM2 sources or source directories")
@@ -58,24 +110,29 @@ def main(argv=None) -> int:
                         help="print a ready scalar graph field after entry, for bootstrap checks")
     parser.add_argument("--manifest", type=Path, help="write deterministic source/closure information as JSON")
     parser.add_argument("--catalogue-output", type=Path, help="export the source graph and completed analysis for development tooling")
+    parser.add_argument("--timings", type=Path, help="write seconds per phase and the peak memory of this process as JSON")
     parser.add_argument("--data-model", required=True, choices=("lp64", "llp64", "ilp32"),
                         help="target C data model, always explicit; generated C checks it before compilation")
     parser.add_argument("--target-os", choices=("linux", "win"),
                         help="target platform for os: branches, always explicit; the translator host never decides it")
     args = parser.parse_args(argv)
     try:
+        phases = Phases()
         files = input_files(args.inputs)
         if args.output.resolve() in files or (args.manifest and args.manifest.resolve() in files):
             raise ValueError("an output must not replace an input")
         if args.manifest and args.manifest.resolve() == args.output.resolve():
             raise ValueError("C output and manifest need different paths")
-        outputs = [p.resolve() for p in (args.output, args.manifest, args.catalogue_output) if p is not None]
+        outputs = [p.resolve() for p in (args.output, args.manifest, args.catalogue_output, args.timings)
+                   if p is not None]
         if len(set(outputs)) != len(outputs) or any(path in files for path in outputs):
             raise ValueError("Outputs must have distinct paths and must not replace inputs")
         common_parent = Path(os.path.commonpath([path.parent for path in files]))
         sources = [(path.relative_to(common_parent).as_posix(), path.read_text(encoding="utf-8-sig")) for path in files]
+        phases.lap("read")
         abi = NumericABI.for_model(args.data_model)
         program = analyze(sources, abi=abi, entry=args.entry, target_os=args.target_os)
+        phases.lap("analyze")
         entries = []
         for root in program.roots:
             try:
@@ -89,10 +146,13 @@ def main(argv=None) -> int:
         if len(entries) != 1:
             raise ValueError(f"entry is ambiguous; name its package explicitly: {args.entry}")
         entry = entries[0]
+        phases.lap("resolve")
         from flow import validate_entry
         validate_entry(program, entry)
+        phases.lap("validateEntry")
         backend = Backend(program, abi)
         result = backend.compile(entry, args.observe)
+        phases.lap("compile")
         manifest = {
             "format": "lmx-bootstrap-closure-1",
             "entry": "\\".join(entry.path),
@@ -105,16 +165,35 @@ def main(argv=None) -> int:
             "build_check_policy": "reject forms requiring execution before C publication",
             "output_sha256": hashlib.sha256(result.encode("utf-8")).hexdigest(),
         }
+        phases.lap("manifest")
         catalogue = None
         if args.catalogue_output:
             from catalogue import export_graph
             catalogue = export_graph(sources, program, backend, phase="translate")
+        phases.lap("catalogue")
         # Analysis, all lowering and manifest construction finish before publication.
         publish(args.output, result)
         if args.manifest:
             publish(args.manifest, json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         if args.catalogue_output:
             publish(args.catalogue_output, json.dumps(catalogue, ensure_ascii=False) + "\n")
+        phases.lap("write")
+        if args.timings:
+            peak, method = peak_rss()
+            timings = {
+                "format": "lmx-bootstrap-timings-1",
+                "entry": "\\".join(entry.path),
+                "dataModel": abi.name,
+                "targetOs": args.target_os,
+                "sourceFiles": len(files),
+                "catalogue": bool(args.catalogue_output),
+                "outputBytes": len(result.encode("utf-8")),
+                "seconds": {name: round(value, 6) for name, value in phases.seconds.items()},
+                "secondsTotal": round(phases.total(), 6),
+                "peakRssBytes": peak,
+                "peakRssMethod": method,
+            }
+            publish(args.timings, json.dumps(timings, ensure_ascii=False, indent=2) + "\n")
         return 0
     except (BootstrapError, ValueError, OSError) as error:
         print(f"bootstrap: {error}", file=sys.stderr)

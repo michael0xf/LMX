@@ -185,7 +185,8 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                            sourceHashes={Path(path).relative_to(runner.root).as_posix(): sha(Path(path))
                                          for path in request["sources"]},
                            producer=bootstrap_hash, producerHashes=bootstrap_hashes,
-                           catalogue_output=str(run_dir / "catalogue.json"))
+                           catalogue_output=str(run_dir / "catalogue.json"),
+                           timings_output=str(run_dir / "timings.json"))
             request.update(root=str(runner.root), phase=phase, output=str(run_dir / "output.c"),
                            output_manifest=str(run_dir / "closure.json"), report=str(run_dir / "validation.json"))
             request_path = run_dir / "request.json"
@@ -201,6 +202,9 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
                                   cancel, config.get("memory_floor_mb", 0))
             result.update(execution=state, exitCode=code, result="indeterminate",
                           durationSeconds=round(time.monotonic() - started, 3))
+            timings_path = run_dir / "timings.json"
+            if phase == "translate" and timings_path.is_file():
+                result["timings"] = json.loads(timings_path.read_bytes())
             report_path = run_dir / "validation.json"
             if state == "completed":
                 if code not in (0, 1, 3) or not report_path.is_file():

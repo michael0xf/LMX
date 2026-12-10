@@ -22,6 +22,7 @@ import math
 import os
 from pathlib import Path
 import platform
+import re
 import shutil
 import signal
 import subprocess
@@ -187,6 +188,76 @@ class MemorySampler:
 
 def utc_now() -> str:
     return datetime.now(timezone.utc).isoformat()
+
+
+def children_peak_rss_mb() -> float | None:
+    """Largest peak resident memory of any waited child so far, in MiB (getrusage RUSAGE_CHILDREN; Linux only)."""
+    if os.name == "nt":
+        return None
+    import resource
+    return round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024, 1)
+
+
+def stage_memory(before: float | None, after: float | None) -> dict | None:
+    """A stage's peak. Exact when the stage raised the child high-water mark; otherwise only an upper bound."""
+    if before is None or after is None:
+        return None
+    return {"scope": "children high-water mark (getrusage RUSAGE_CHILDREN, Linux)", "peakRssMb": after,
+            "raisedHighWaterMark": after > before}
+
+
+def bootstrap_peak_mb(timings: dict | None) -> float | None:
+    """Peak memory of the translator process itself, from its own --timings file (both platforms)."""
+    if not isinstance(timings, dict) or timings.get("peakRssBytes") is None:
+        return None
+    return round(timings["peakRssBytes"] / 2 ** 20, 1)
+
+
+FUNCTION_START = re.compile(r"^[A-Za-z_].*\) \{$")
+ARRAY_START = re.compile(r"^[A-Za-z_].*= \{$")
+NUMBER_LINE = re.compile(r"^\s*[-+0-9a-fA-FxX., ]*$")
+
+
+def c_composition(path: Path) -> dict:
+    """Bytes of a translated C file by kind: function bodies, numeric initializer arrays, and the rest.
+
+    A body runs from a column-zero signature to the next column-zero brace; an array runs from a column-zero
+    `= {` to the next column-zero `};`. An array counts as numeric when every body line is only numbers.
+    """
+    data = path.read_bytes()
+    lines = data.splitlines(keepends=True)
+    kinds = {"bodyBytes": 0, "numericArrayBytes": 0, "restBytes": 0, "functions": 0, "numericArrays": 0}
+    index = 0
+    while index < len(lines):
+        text = lines[index].rstrip(b"\r\n").decode("utf-8", errors="replace")
+        if FUNCTION_START.match(text):
+            end = index + 1
+            while end < len(lines) and lines[end].rstrip(b"\r\n") != b"}":
+                end += 1
+            if end < len(lines):
+                kinds["bodyBytes"] += sum(len(line) for line in lines[index:end + 1])
+                kinds["functions"] += 1
+                index = end + 1
+                continue
+        if ARRAY_START.match(text):
+            end = index + 1
+            while end < len(lines) and not lines[end].startswith(b"};"):
+                end += 1
+            if end < len(lines):
+                body = [line.rstrip(b"\r\n").decode("utf-8", errors="replace") for line in lines[index + 1:end]]
+                block = sum(len(line) for line in lines[index:end + 1])
+                if all(NUMBER_LINE.match(line) for line in body):
+                    kinds["numericArrayBytes"] += block
+                    kinds["numericArrays"] += 1
+                else:
+                    kinds["restBytes"] += block
+                index = end + 1
+                continue
+        kinds["restBytes"] += len(lines[index])
+        index += 1
+    kinds["totalBytes"] = len(data)
+    kinds["partsAddUp"] = kinds["bodyBytes"] + kinds["numericArrayBytes"] + kinds["restBytes"] == len(data)
+    return kinds
 
 
 def git_state() -> dict:
@@ -414,18 +485,23 @@ def main(argv=None) -> int:
                                          cancel=cancel, closure=NAME, entry=entry, target=target)
                 finally:
                     peak = sampler.stop()
+                timings = service.get("timings")
                 case["translation"] = {"entry": entry, "seconds": round(time.monotonic() - started, 3),
-                                       "memory": peak}
+                                       "memory": peak, "processPeakRssMb": bootstrap_peak_mb(timings),
+                                       "bootstrapTimings": timings}
                 write_json(directory / "service-result.json", service)
                 case["service"] = service
                 artifacts = verified_artifacts(service, case_request, before_case, directory)
                 case["artifacts"] = artifacts
+                case["cComposition"] = c_composition(Path(artifacts["c"]["path"]))
                 executable = directory / ("program.exe" if os.name == "nt" else "program")
                 with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
                     print(name + ": C compilation", flush=True)
+                    compile_before = children_peak_rss_mb()
                     compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
                                           directory, "compile", args.timeout, cancel,
                                           memory_floor=config.get("memory_floor_mb", 0))
+                    compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb())
                     log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
                     compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
                     case["compilation"] = compilation
@@ -462,8 +538,10 @@ def main(argv=None) -> int:
                                        "LMX_KERNEL_TEST_MODULES": draft_modules()}
                 with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
                     print(name + ": native execution", flush=True)
+                    execute_before = children_peak_rss_mb()
                     case["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
                                                 env=environment, memory_floor=config.get("memory_floor_mb", 0))
+                    case["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb())
                 if (case["execution"].get("execution") != "completed"
                         or case["execution"].get("exitCode") != expected_exit):
                     raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")

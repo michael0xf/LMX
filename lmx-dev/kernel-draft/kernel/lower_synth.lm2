@@ -154,10 +154,10 @@ LowerSynth:
             @KernelTypeFields: fields (cast: (@KernelTypeFields) kind\storage)
             return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\characters(arena) && fields\target != 0))
     ---
-    # a local that is a language Array written with its elements, []@char: names ["a" "bb"] (section 7.2): the library makes the graph record of that many
-    # elements in the arena of the current Thread, the local takes it, and each element is stored into its storage, names\storage[0] := "a". Only
-    # literal elements (a string, a character, a number) are written; the form of any other element is refused. 0 written, 1 where it is refused,
-    # 2 where memory is short
+    # a local that is a language Array written with its elements, []@char: names ["a" "bb"] (section 7.2): the library makes the Array of that many elements of the
+    # TYPE of the written head, by the typed path of the kernel (the canonical description of the Array TYPE), in the arena of the current Thread; the local takes
+    # it; a pointer to the dense storage of its elements, of the element TYPE, takes each element, lm_d1[0] := "a". Only literal elements (a string, a character,
+    # a number) are written; the form of any other element is refused. 0 written, 1 where it is refused, 2 where memory is short
     job_item_indent_to_int:
         @LowerJob: job
         size_t: item
@@ -170,7 +170,7 @@ LowerSynth:
             @KernelArena: arena binding\arena
             @LowerText: out job\body
             @@: slot Expression\walk_node_to_ref\slot(grouping item)
-            # the elements of the storage are pointers; an Array of numbers holds its values dense in its storage, which the library does not make (section 7.2)
+            # the element TYPE, as the head of a TYPE writes it (the TYPE the Array holds dense in its storage)
             @lmx: kind Lower\arena_slot_to_lmx\recorded(arena slot)
             if: kind = 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
@@ -178,11 +178,18 @@ LowerSynth:
             @lmx: element (cast: (@lmx) \kind_fields\target)
             if: element = 0
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
-            @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
-            if: element_fields\family != Types\arena_to_ref_lmx\pointer(arena)
-                return: Lower\job_slot_rule_to_int\refuse(job slot "array_numeric")
+            @LowerText: element_text LowerOut\to_ref_text\new()
+            if: element_text = 0
+                return: 2
+            int: element_spelled Lower\arena_type_text_to_int\spelled(arena element element_text)
+            if: element_spelled != 0
+                LowerOut\text_to_int\release(element_text)
+                if: element_spelled = 1
+                    return: 2
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_element_type")
             @lmx: spelled Lower\arena_slot_to_lmx\item(arena slot)
             if: spelled = 0
+                LowerOut\text_to_int\release(element_text)
                 return: 2
             @char: text (cast: (@char) spelled\storage)
             size_t: size length(spelled)
@@ -191,6 +198,7 @@ LowerSynth:
             while: at < size && text[at] != ':'
                 at := at + 1U
             if: at + 2U >= size
+                LowerOut\text_to_int\release(element_text)
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
             at := at + 2U
             size_t: name_start at
@@ -198,6 +206,7 @@ LowerSynth:
                 at := at + 1U
             size_t: name_bytes at - name_start
             if: name_bytes = 0U || at + 1U >= size || text[at + 1U] != '['
+                LowerOut\text_to_int\release(element_text)
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
             at := at + 2U
             size_t: first at
@@ -219,39 +228,58 @@ LowerSynth:
                     scan := scan + 1U
                 else:
                     if: (text[scan] < '0' || text[scan] > '9') && text[scan] != '-'
+                        LowerOut\text_to_int\release(element_text)
                         return: Lower\job_slot_rule_to_int\refuse(job slot "array_element")
                     while: scan < size && text[scan] != ' ' && text[scan] != ']'
                         scan := scan + 1U
                 elements := elements + 1U
             if: scan >= size
+                LowerOut\text_to_int\release(element_text)
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
-            # the library method that makes the record, part of the work of the unit
-            @lmx: callee LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\count_to_ref_lmx\\array")
+            # the library method that makes the Array, part of the work of the unit
+            @lmx: callee LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\text_count_to_ref_lmx\\array")
             if: callee = 0
+                LowerOut\text_to_int\release(element_text)
                 return: Lower\job_slot_rule_to_int\refuse(job slot "array_library")
             if: Binding\work_method\add(binding\work callee) < 0
+                LowerOut\text_to_int\release(element_text)
                 return: 2
+            # its actuals as texts: the element TYPE as a string, and the count
+            @LowerText: quoted LowerOut\to_ref_text\new()
             @LowerText: count_text LowerOut\to_ref_text\new()
-            if: count_text = 0
-                return: 2
-            if: LowerOut\text_number_to_int\write(count_text elements) != 0 || LowerOut\text_word_to_int\add(count_text "U") != 0
+            @@char: actuals (cast: (@@char) Memory\count_size\allocate(2U sizeof(@)))
+            if: quoted = 0 || count_text = 0 || actuals = 0
+                LowerOut\text_to_int\release(element_text)
+                LowerOut\text_to_int\release(quoted)
                 LowerOut\text_to_int\release(count_text)
+                Memory\address\free(actuals)
                 return: 2
-            @@char: actuals (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
-            if: actuals = 0
+            # the TYPE as a string is the value of a cast, an expression: a typed local holds a number as its literal value, and the printers write no text there
+            if: LowerOut\text_word_to_int\add(quoted "cast: (@char) \"") != 0 || LowerOut\text_bytes_count_to_int\add(quoted element_text\bytes element_text\used) != 0 || LowerOut\text_char_to_int\put(quoted '\"') != 0 || LowerOut\text_number_to_int\write(count_text elements) != 0 || LowerOut\text_word_to_int\add(count_text "U") != 0
+                LowerOut\text_to_int\release(element_text)
+                LowerOut\text_to_int\release(quoted)
                 LowerOut\text_to_int\release(count_text)
+                Memory\address\free(actuals)
                 return: 2
-            actuals[0] := count_text\bytes
+            actuals[0] := quoted\bytes
+            actuals[1] := count_text\bytes
             job\call_count := job\call_count + 1U
             size_t: k job\call_count
-            int: made LowerSynth\job_callee_site_indent_to_int\call(job callee k indent actuals 1U)
+            int: made LowerSynth\job_callee_site_indent_to_int\call(job callee k indent actuals 2U)
             Memory\address\free(actuals)
+            LowerOut\text_to_int\release(quoted)
             LowerOut\text_to_int\release(count_text)
             if: made != 0
+                LowerOut\text_to_int\release(element_text)
                 return: made
-            # the local takes the record, and each element goes into its storage
+            # the local takes the Array, and a pointer to its storage of the element TYPE takes each element
             if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "@lmx: ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                LowerOut\text_to_int\release(element_text)
                 return: 2
+            if: elements != 0U
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_char_to_int\put(out '@') != 0 || LowerOut\text_bytes_count_to_int\add(out element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 'd' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " cast: (@") != 0 || LowerOut\text_bytes_count_to_int\add(out element_text\bytes element_text\used) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out "\\storage\n") != 0
+                    LowerOut\text_to_int\release(element_text)
+                    return: 2
             size_t: stored 0U
             scan := first
             while: stored < elements
@@ -269,8 +297,10 @@ LowerSynth:
                 else:
                     while: scan < size && text[scan] != ' ' && text[scan] != ']'
                         scan := scan + 1U
-                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out "\\storage[") != 0 || LowerOut\text_number_to_int\write(out stored) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + element_start scan - element_start) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'd' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '[') != 0 || LowerOut\text_number_to_int\write(out stored) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + element_start scan - element_start) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                    LowerOut\text_to_int\release(element_text)
                     return: 2
                 stored := stored + 1U
+            LowerOut\text_to_int\release(element_text)
             return: 0
     ---

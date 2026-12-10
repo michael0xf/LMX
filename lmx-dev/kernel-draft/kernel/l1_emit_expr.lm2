@@ -370,9 +370,10 @@ L1EmitExpr:
                 return: 1
             return: operand_done\mark(was_deref)
     ---
-    # a number of a floating TYPE of the decimal family (2.5, 0.0f, 18446744073709551616.0), written at the end of the text: the digits that read the value back (17
-    # significant for a double, 9 for a float, 21 for a long double), the point the digits lack (an integer constant would divide as an integer), and the suffix of
-    # its C TYPE (f, none, L). 1 when the form is refused or the memory is out
+    # a number of a floating TYPE of the decimal family (2.5, 0.0f, 0.1, 18446744073709551616.0), written at the end of the text: the fewest digits that read the value
+    # back in its own TYPE (as the printer of toLmx writes a floating value: 1, 2, 3 significant digits on, until the C reading of the text is the value, which 17 do
+    # for a double, 9 for a float and 21 for a long double), the point the digits lack (an integer constant would divide as an integer), and the suffix of its C TYPE
+    # (f, none, L). 1 when the form is refused or the memory is out
     floating_number:
         @lmx: value
         return: int
@@ -385,18 +386,18 @@ L1EmitExpr:
                 target := (cast: (@lmx) \fields\target)
             size_t: width Types\item\bytes(target)
             ldouble: number (cast: (ldouble) 0)
-            int: precision 21
+            int: limit 21
             @char: suffix ""
             if: width = sizeof(float)
                 @float: single (cast: (@float) value)
                 number := (cast: (ldouble) \single)
-                precision := 9
+                limit := 9
                 suffix := "f"
             else:
                 if: width = sizeof(double)
                     @double: twice (cast: (@double) value)
                     number := (cast: (ldouble) \twice)
-                    precision := 17
+                    limit := 17
                 else:
                     @ldouble: longest (cast: (@ldouble) value)
                     number := \longest
@@ -404,10 +405,22 @@ L1EmitExpr:
             @char: buffer (cast: (@char) Memory\count_size\allocate(64U 1U))
             if: buffer = 0
                 return: refusal\refuse(rule\memory(), 0)
-            int: written Memory\buffer_count_precision_value\digits(buffer 63U precision number)
-            if: written < 0 || written >= 63
-                Memory\address\free(buffer)
-                return: refusal\refuse(rule\literal(), 0)
+            int: precision 1
+            int: exact 0
+            int: written 0
+            while: exact = 0 && precision <= limit
+                written := Memory\buffer_count_precision_value\digits(buffer 63U precision number)
+                if: written < 0 || written >= 63
+                    Memory\address\free(buffer)
+                    return: refusal\refuse(rule\literal(), 0)
+                if: width = sizeof(float)
+                    exact := Memory\text_end_to_float\parse(buffer 0) = (cast: (float) number)
+                else:
+                    if: width = sizeof(double)
+                        exact := Memory\text_end_to_double\parse(buffer 0) = (cast: (double) number)
+                    else:
+                        exact := Memory\text_end_to_ldouble\parse(buffer 0) = number
+                precision := precision + 1
             # a point or an exponent marks a floating constant; digits of an integer value get a point
             int: marked 0
             size_t: at 0U
@@ -435,6 +448,8 @@ L1EmitExpr:
             # written with U, which a C99 decimal constant takes as the first unsigned type that fits it (section 7n)
             @lmx: target kind_type
             int: sized 0
+            # a number of a TYPE narrower than int, a char, a short, a bool, is written with no suffix (H12): the constant is an int and the declaration converts it
+            int: plain 0
             size_t: radix 10U
             if: fields\family = Types\arena_to_ref_lmx\hex(arena)
                 radix := 16U
@@ -450,17 +465,33 @@ L1EmitExpr:
                     # long double are primary descriptions)
                     if: Types\item_to_ref_lmx\numeric(kind_type) = Types\arena_to_ref_lmx\floating_class(arena)
                         return: floating_number\write(value)
-                    if: fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
+                    # the null pointer of a typed local, @T: p 0, is the number 0 and no suffix (H11): a pointer TYPE holds no other literal
+                    if: fields\family = Types\arena_to_ref_lmx\pointer(arena)
+                        @byte: pointer_bytes (cast: (@byte) value)
+                        size_t: pointer_at 0U
+                        while: pointer_at < sizeof(@)
+                            if: pointer_bytes[pointer_at] != 0
+                                return: refusal\refuse(rule\literal(), 0)
+                            pointer_at := pointer_at + 1U
+                        return: word\add("0")
+                    # the TYPEs that have a description of their own (short, unsigned char, bool) hold numbers by their numeric class
+                    @lmx: numeric_class Types\item_to_ref_lmx\numeric(kind_type)
+                    int: numbered 0
+                    if: numeric_class != 0 && (numeric_class = Types\arena_to_ref_lmx\signed_class(arena) || numeric_class = Types\arena_to_ref_lmx\unsigned_class(arena) || numeric_class = Types\arena_to_ref_lmx\logical_class(arena))
+                        numbered := 1
+                    if: numbered = 0 && fields\family != Types\arena_to_ref_lmx\character(arena) && fields\family != Types\arena_to_ref_lmx\integer(arena) && fields\family != Types\arena_to_ref_lmx\unsigned_integer(arena) && fields\family != Types\arena_to_ref_lmx\long_integer(arena)
                         return: refusal\refuse(rule\literal(), 0)
             if: target = 0
                 return: refusal\refuse(rule\literal(), 0)
             # a decimal number of a floating TYPE is written as its value with the digits that read it back, a point, and the suffix of its C TYPE (H8)
             if: Types\item_to_ref_lmx\numeric(target) = Types\arena_to_ref_lmx\floating_class(arena)
                 return: floating_number\write(value)
+            if: Types\item\bytes(target) < sizeof(int)
+                plain := 1
             []@char: c_names ["int" "unsigned int" "long" "unsigned long" "long long" "unsigned long long"]
             []@char: suffixes ["" "U" "L" "UL" "LL" "ULL"]
             size_t: k 0U
-            if: sized = 0
+            if: sized = 0 && plain = 0
                 @lmx: target_name Types\arena_type_to_ref_lmx\system_name(arena target)
                 if: target_name = 0
                     return: refusal\refuse(rule\literal_type(), 0)
@@ -522,7 +553,8 @@ L1EmitExpr:
             if: sized != 0
                 word\add("U")
             else:
-                word\add(suffixes[k])
+                if: plain = 0
+                    word\add(suffixes[k])
             return: 0
     ---
     # the literal of a typed record's number, as a new text (section 7n): literal_value is the record, given by the caller
@@ -704,7 +736,12 @@ L1EmitExpr:
                         if: operand_begin\check(name) != 0
                             return: 1
                         job\operands := job\operands + 1U
-                        bytes\add(chars n - 1U)
+                        # the address of an element, @names[i], is &names[i] (H13): the & binds looser than the subscript, so it is the address of the element
+                        if: n > 2U && chars[0] = '@' && chars[1] != '@'
+                            word\add("&")
+                            bytes\add(chars + 1U n - 2U)
+                        else:
+                            bytes\add(chars n - 1U)
                     word\add("[")
                     return: push\body(2 value 0)
                 # sizeof of a TYPE is written as its C spelling (section 7r); a value argument is written as any call

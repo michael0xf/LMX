@@ -291,7 +291,12 @@ L1EmitStmt:
                                             word\add(index_text)
                                             Memory\address\free(index_text)
                                 else:
-                                    bytes\add((cast: (@char) part_name\storage) length(part_name))
+                                    # the door c. names a foreign C symbol, written without it (L1_spec section 21), as an operand is (H14)
+                                    @char: head_text (cast: (@char) part_name\storage)
+                                    if: length(part_name) > 2U && head_text[0] = 'c' && head_text[1] = '.'
+                                        bytes\add(head_text + 2U length(part_name) - 2U)
+                                    else:
+                                        bytes\add(head_text length(part_name))
                                 if: previous = 3
                                     previous := 4
                                 else:

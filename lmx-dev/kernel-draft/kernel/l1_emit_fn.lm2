@@ -453,6 +453,8 @@ L1EmitFn:
                 used := held_used_again
                 room := held_room_again
                 if: piece = 0
+                    # a refusal that names no node of its own (a literal, which is a record and no Structure) is named by the function it stands in
+                    refusal\refuse(0, text_name)
                     unit_begin()
                     return: 0
                 if: word\add(piece) != 0

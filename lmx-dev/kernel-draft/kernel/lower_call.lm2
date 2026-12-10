@@ -331,6 +331,10 @@ LowerCall:
                     return: Lower\job_slot_rule_to_int\refuse(job slot "place_type")
                 if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
                     return: 2
+                # a text as the value of a local: the record of a typed local keeps no length of it, so the local takes it as a cast takes it
+                if: Lower\arena_slot_to_int\text_literal(arena Expression\walk_node_to_ref\slot(grouping Expression\walk_owner_at_to_size_t\actual(grouping held which))) != 0
+                    if: LowerOut\text_word_to_int\add(out "cast: (") != 0 || Lower\arena_slot_to_int\type_text(arena (cast: (@@) unit\owners[at]\places[place]) out) != 0 || LowerOut\text_word_to_int\add(out ") ") != 0
+                        return: 2
                 int: written Lower\job_node_to_int\expression(job Expression\walk_owner_at_to_size_t\actual(grouping held which))
                 if: written != 0
                     return: written

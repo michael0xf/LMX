@@ -3,14 +3,87 @@
 # like any other, bound, grouped and lowered into the unit; the lowering finds it by its path and adds it to the work of the unit where a form
 # needs it. A program that holds none of the forms does not call it.
 Lowered:
-    # a language Array of count elements, a graph Structure whose storage holds the pointers of its elements (each starts as the absent record), in the
-    # arena of the current Thread; 0 where the Thread has no arena. The lowering of a local Array written with its elements calls it, then stores
-    # each element into the storage (section 7.2)
-    count_to_ref_lmx:
+    # a language Array of count elements of the TYPE that a TYPE word writes (@char, int, size_t), of one dimension with no written extent, []T. It is made
+    # by the typed path of the kernel: the canonical description of the Array TYPE, as the builder makes the TYPE of a written head (Builder arena_word base for
+    # the element, then arena_element_slots_count array for the one empty square), and then Arrays arena_description_parent_count_source create in the arena
+    # of the current Thread. Its storage holds the elements dense, as the TYPE says (a number is its own width, a pointer is a pointer), and its length is
+    # count. 0 where the Thread has no arena or the word names no TYPE. The lowering of a local Array written with its elements calls it, then stores each
+    # element into the storage (section 7.2)
+    text_count_to_ref_lmx:
+        @char: element
         size_t: count
         return: @lmx
         array:
             @KernelArena: arena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
-            if: arena = 0
+            if: arena = 0 || element = 0
                 return: 0
-            return: Graph\arena_parent_count\create(arena 0 count)
+            @lmx: word Names\arena_bytes_count\intern(arena element Memory\text\measure(element))
+            if: word = 0
+                return: 0
+            @lmx: type Builder\arena_word\base(arena word)
+            if: type = 0
+                return: 0
+            @@: squares (cast: (@@) Memory\count_size\allocate(1U sizeof(@)))
+            if: squares = 0
+                return: 0
+            squares[0] := (cast: (@) Graph\arena_parent_count\create(arena 0 0U))
+            @lmx: description 0
+            if: squares[0] != 0
+                description := Builder\arena_element_slots_count\array(arena type squares 1U)
+            Memory\address\free(squares)
+            if: description = 0
+                return: 0
+            return: Arrays\arena_description_parent_count_source\create(arena description 0 count 0)
+        ---
+    # the stand-ins of the methods a program refers to by @M, until the graph of the program stands in the binary (P5-LOWERING section 7.1): count records, each a
+    # Structure of no fields, made once for the program in the canonical arena of arena, which outlives every arena that shares it, and the pointers to them
+    # in one array that the context holds as its methods. 0 where memory is short or the arena has no canonical one
+    arena_count_to_ref_ref:
+        @KernelArena: arena
+        size_t: count
+        return: @@
+        methods:
+            @KernelArena: root Types\arena_to_ref_KernelArena\canonical(arena)
+            if: root = 0
+                return: 0
+            @lmx: holder Graph\arena_parent_count\create(root 0 count)
+            if: holder = 0
+                return: 0
+            @@: cells (cast: (@@) holder\storage)
+            size_t: at 0U
+            while: at < count
+                cells[at] := (cast: (@) Graph\arena_parent_count\create(root 0 0U))
+                if: cells[at] = 0
+                    return: 0
+                at := at + 1U
+            return: cells
+        ---
+    # the native row of a method: the code that a reference to the method stands for (the address of its bridge) in the table of the arena, as the row of a graph
+    # holds the body that runs it (Calls arena_graph_body install); 0 where the row is put
+    arena_key_pointer_to_int:
+        @KernelArena: arena
+        @lmx: key
+        @: pointer
+        return: int
+        row:
+            if: arena = 0 || key = 0 || pointer = 0
+                return: 1
+            @lmx: entry RuntimeRecords\arena_parent_count\create_shape(arena, key, sizeof(NativeEntryFields) / sizeof(@))
+            if: entry = 0
+                return: 1
+            @NativeEntryFields: fields (cast: (@NativeEntryFields) entry\storage)
+            fields\body := RuntimeRecords\arena_value_to_ref_ref\make(arena pointer)
+            if: fields\body = 0
+                return: 1
+            return: Tables\arena_key_value\native(arena key entry)
+        ---
+    # the code that a reference stands for, by its row in the table of the arena of the current Thread; 0 where the Thread has no arena or no row holds the reference
+    reference_to_ref:
+        @: reference
+        return: @
+        bridge:
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            @: body 0
+            if: arena = 0 || reference = 0 || Tables\arena_key_body\read(arena reference @body) != 0
+                return: 0
+            return: body

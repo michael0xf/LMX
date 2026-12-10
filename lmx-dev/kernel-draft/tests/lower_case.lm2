@@ -1,10 +1,10 @@
 include: "<stddef.h>"
 
 # The lowering of one case of the draft (P5, design/stage-3-translator/P5-LOWERING.md, the acceptance by case): the modules of the draft are built as graphs in
-# one arena (their paths are in LMX_KERNEL_TEST_MODULES, from the root LMX_KERNEL_TEST_ROOT), the entry the environment names in LMX_LOWER_ENTRY (the path
+# one arena (their paths are in LMX_KERNEL_TEST_MODULES, from the root LMX_KERNEL_TEST_ROOT; the target the C is written for is LMX_LOWER_TARGET), the entry the environment names in LMX_LOWER_ENTRY (the path
 # the manifest gives for the case, DraftChecks\run) and the call tree below it are bound, grouped, typed and lowered into one unit, the entry of the unit
 # (an exported main that makes the context and the frame of the entry's group, calls the method and returns what it returned) is added, the unit is printed
-# as C, and the C is written to the file LMX_LOWER_OUT. A method that is refused ends the case with its rule, the module, the group and the method written, and the
+# as C, and the C is written to the file LMX_LOWER_OUT (with no file named the case is lowered and counted, and not printed). A method that is refused ends the case with its rule, the module, the group and the method written, and the
 # exit 3. The second step of the case (the C compiler and the run) is the manifest's; this program is its first. With no entry named it lowers nothing and
 # exits 0, which is what the manifest sees of it when it runs the case as a program.
 LowerCaseCheck:
@@ -16,7 +16,9 @@ LowerCaseCheck:
         @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
         if: arena = 0
             return: 6
-        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        # the parser service reads the two texts of L1 of a case (hundreds of kilobytes) within the limit of the turn of its thread: an hour, which a case under the sanitizers
+        # never reaches, and which keeps a loaded machine from turning a slow read into a refusal
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 3600000U)
         if: thread = 0
             return: 7
         if: ParserService\arena_thread\start(arena thread) != 0
@@ -34,6 +36,7 @@ LowerCaseCheck:
         # the case: 0 where the C was written, 1 where the environment is incomplete, 2 where memory is short, 3 where a method was refused, 4 where the entry is not
         # found, 5 where the unit was not printed, 6 where the file was not written
         case:
+            size_t: began Clock\size_t\now()
             @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
             @char: modules Platform\name\environment("LMX_KERNEL_TEST_MODULES")
             @char: path Platform\name\environment("LMX_LOWER_ENTRY")
@@ -42,8 +45,8 @@ LowerCaseCheck:
             if: root != 0 && modules != 0 && path = 0 && written = 0
                 Platform\text\line("kernel lower_case: no entry named in LMX_LOWER_ENTRY; nothing lowered")
                 return: 0
-            if: root = 0 || modules = 0 || path = 0 || written = 0
-                Platform\text\line("LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES, LMX_LOWER_ENTRY and LMX_LOWER_OUT are all needed")
+            if: root = 0 || modules = 0 || path = 0
+                Platform\text\line("LMX_KERNEL_TEST_ROOT, LMX_KERNEL_TEST_MODULES and LMX_LOWER_ENTRY are needed (LMX_LOWER_OUT names the file for the C)")
                 return: 1
             size_t: files 1U
             size_t: i 0U
@@ -78,6 +81,7 @@ LowerCaseCheck:
             if: problems != 0U
                 Platform\text\line("a module of the draft is not built")
                 return: 2
+            Platform\text_code\line("milliseconds, modules built:" (cast: (int) (Clock\size_t\now() - began)))
             # the entry: the first word of the path names a Structure at the root of a module, each next word a field of the one before
             @lmx: entry 0
             @@: held (cast: (@@) roots\storage)
@@ -107,7 +111,11 @@ LowerCaseCheck:
                     at := at + 1U
             @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
             @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
-            @lmx: win Names\arena_bytes_count\intern(built_arena "win" 3U)
+            # the target the C is written for: the name the manifest gives in LMX_LOWER_TARGET (win or linux), win where it gives none
+            @char: target_word Platform\name\environment("LMX_LOWER_TARGET")
+            if: target_word = 0
+                target_word := "win"
+            @lmx: win Names\arena_bytes_count\intern(built_arena target_word Memory\text\measure(target_word))
             @LowerUnit: unit LowerPlan\to_ref_unit\new(roots win)
             if: work = 0 || refusal = 0 || unit = 0 || win = 0
                 return: 2
@@ -156,6 +164,7 @@ LowerCaseCheck:
                     lowered := lowered + 1U
                 else:
                     refused := refused + 1U
+            Platform\text_code\line("milliseconds, lowered:" (cast: (int) (Clock\size_t\now() - began)))
             Platform\text_code\line("methods lowered:" (cast: (int) lowered))
             if: refused != 0U
                 Platform\text_code\line("methods refused:" (cast: (int) refused))
@@ -164,6 +173,10 @@ LowerCaseCheck:
                 return: 2
             Platform\text_code\line("declarations bytes:" (cast: (int) unit\declarations\used))
             Platform\text_code\line("methods bytes:" (cast: (int) unit\methods_text\used))
+            # with no file named the case is lowered and counted, and not printed
+            if: written = 0
+                Platform\text\line("kernel lower_case: lowered, not printed")
+                return: 0
             # the two texts of L1 are kept next to the C, for whoever reads a refusal of the printers: the declarations, a line of three dashes, the methods
             @char: kept (cast: (@char) Memory\count_size\allocate(Memory\text\measure(written) + 4U 1U))
             if: kept = 0
@@ -178,6 +191,7 @@ LowerCaseCheck:
                 Platform\stream\close(kept_stream)
             Memory\address\free(kept)
             @char: printed LowerCaseCheck\arena_texts_to_ref_char\printed(arena unit\declarations unit\methods_text path)
+            Platform\text_code\line("milliseconds, printed:" (cast: (int) (Clock\size_t\now() - began)))
             if: printed = 0
                 return: 5
             Platform\text_code\line("C bytes:" (cast: (int) Memory\text\measure(printed)))
@@ -204,11 +218,13 @@ LowerCaseCheck:
         # the unit as C: its two texts of L1 are read back by the parser service, the call tree of the exported main is bound as L1 text, and the printers write the
         # C; 0, with what refused it written, where it was not printed
         printed:
+            size_t: started Clock\size_t\now()
             @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
             @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
             if: declarations_graph = 0 || methods_graph = 0
                 Platform\text\line("the lowered text is not read by L1Graph")
                 return: 0
+            Platform\text_code\line("milliseconds, the L1 texts read by the parser service:" (cast: (int) (Clock\size_t\now() - started)))
             @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
             @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
             if: roots = 0 || work = 0
@@ -238,6 +254,7 @@ LowerCaseCheck:
                 if: refusal = 0
                     return: 0
                 refusal\rule := 0
+                size_t: before Clock\size_t\now()
                 if: Binding\walk_group_code_refusal_work_to_int\bind(walk item\parent item refusal work) != 0
                     Platform\text\line("the lowered text is not bound:")
                     if: refusal\rule != 0
@@ -248,6 +265,15 @@ LowerCaseCheck:
                         LowerCaseCheck\arena_lmx_to_int\say(arena Names\arena_slot\lookup(arena refusal\slot))
                     return: 0
                 at := at + 1U
+                # a method that takes more than a second is named: what is slow is the shape of one method, not the number of them
+                if: Clock\size_t\now() - before > 1000U
+                    LowerCaseCheck\arena_lmx_to_int\say(arena Lower\arena_structure_to_lmx\named(arena item\parent))
+                    LowerCaseCheck\arena_lmx_to_int\say(arena Lower\arena_structure_to_lmx\named(arena item))
+                    Platform\text_code\line("  slow, milliseconds:" (cast: (int) (Clock\size_t\now() - before)))
+                if: at % 20U = 0U
+                    Platform\text_code\line("methods bound:" (cast: (int) at))
+                    Platform\text_code\line("  milliseconds:" (cast: (int) (Clock\size_t\now() - started)))
+            Platform\text_code\line("milliseconds, the L1 texts bound:" (cast: (int) (Clock\size_t\now() - started)))
             @char: rule 0
             @lmx: culprit 0
             @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := source, calls := walk, work := work, refused_rule := @rule, refused_node := @culprit)
@@ -258,6 +284,10 @@ LowerCaseCheck:
                 if: culprit != 0 && Records\value\type_of((cast: (@byte) culprit)) = Types\arena_to_ref_lmx\structure(arena)
                     @lmx: shown Printer\arena_structure\text(arena culprit)
                     LowerCaseCheck\arena_lmx_to_int\say(arena shown)
+                # a name of characters is the function a refusal stands in (the printers name the function where the form names no node)
+                if: culprit != 0 && Records\value\type_of((cast: (@byte) culprit)) = Types\arena_to_ref_lmx\characters(arena)
+                    Platform\text\line("in the function:")
+                    LowerCaseCheck\arena_lmx_to_int\say(arena culprit)
                 return: 0
             return: unit
     ---

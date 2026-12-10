@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Steps P5a to P5c so far (43 cases, `kernel lower: PASS`; 12 end-to-end probes; census 1970 of 1991 methods)
+## Steps P5a to P5c so far (54 cases, `kernel lower: PASS`; 16 end-to-end probes; census 1971 of 1991 methods; `base` lowered, printed, compiled and run: `kernel base: PASS`)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -70,20 +70,43 @@ place of the group above), the typed reference `chosen`.
 by Haiku, the rest as library calls with an `arena` field of `Ctx`), `call_in_head_and_value` 0. The census compares rule names by length first: the first version read the bytes of a longer rule from a
 shorter literal, which AddressSanitizer found on WSL (a global-buffer-overflow in `Memory\compare`) and Windows does not show.
 
-## The case run (`lower_case`, 11 Dec 2026)
+## The case run (`lower_case`, 10 Dec 2026)
 
 `tests/lower_case.lm2` (`LowerCaseCheck`, registered as case `lower_case`) lowers one case: the modules of the draft are built (`LMX_KERNEL_TEST_ROOT`, `LMX_KERNEL_TEST_MODULES`), the entry named in
-`LMX_LOWER_ENTRY` (the path of the manifest, `DraftChecks\run`) and its call tree are bound, grouped, typed and lowered into one unit, the entry (`LowerPlan\unit_arena_lmx_char_to_int\entry`: an exported
-`main` that makes the context and the frame of the entry's group, calls the method, gives the memory back and returns what it returned) is added, the unit is printed as C and written to
-`LMX_LOWER_OUT` (its two L1 texts next to it as `.l1`). With no entry named it exits 0. Run by hand:
-`LMX_LOWER_ENTRY='DraftChecks\run' LMX_LOWER_OUT=$S/x/base.c bash $S/s9/affected_wt.sh OUT lower_case`.
-State: the call tree of `base` is 110 methods, all lowered (with the four language Arrays of `Types\start` unrolled in the scratch tree; they are Haiku's, Q6b); the L1 text of 400 KB is read and bound
-(75 s on Windows); the printers refuse it twice: the record `lmx` has no C spelling (H4) and the `tls:` registry is not printed by `L1Unit\write` (H7). Then the second step: gcc and the run of the C.
+`LMX_LOWER_ENTRY` (the path of the manifest, `DraftChecks\run`) and its call tree are bound, grouped, typed and lowered into one unit for the target `LMX_LOWER_TARGET` (win or linux), the entry
+(`LowerPlan\unit_arena_lmx_char_to_int\entry`: an exported `main` that makes the context and the frame of the entry's group, calls the method, gives the memory back and returns what it returned) is
+added, the unit is printed as C and written to `LMX_LOWER_OUT` (its two L1 texts next to it as `.l1`). With no entry it exits 0; with an entry and no out file it lowers and counts. It prints the time of
+each phase (modules built, lowered, the L1 read by the parser service, bound, printed) and every 20 methods bound. Its parser service has a turn limit of an hour: the 1 s of the checks made a read of the
+400 KB of L1 fail once on a loaded machine. Run by hand: `LMX_LOWER_ENTRY='DraftChecks\run' LMX_LOWER_OUT=$S/x/base.c bash $S/s9/affected_wt.sh OUT lower_case`.
+
+The manifest runs it as the first step of `check_kernel_draft.py --lowered NAME` (several allowed; Windows needs `--target-os win --data-model llp64`): the case `lower_case` is built by the bootstrap and
+run as a case, then once for each NAME with its entry; the C it writes is compiled with the flags of the manifest and run with the exit the case has when the bootstrap translates it. The report holds
+`lowered`: the lowering, the compilation, the execution of each. Tried 10 Dec on `base`: step 1 runs (PASSED for `lower_case`, the lowering ends refused by the printers), steps 2 and 3 are not tried.
+
+Survey of the 51 manifest cases (lowering only): 16 lower fully (base, conversions, lexer, parser_stream, binding, binding_draft, expression, expression_draft, typing, static, graph_tables, arrays, memory,
+deadline_expiry, c_call_one_actual, l1_platform), 2 stop at language Arrays (physical, parser_output), 33 at typed references only (`Calls` call and invoke, `Manager` round, `RunningWork` begin, `ThreadMail` select,
+`Callback` enter, `Thread` within, `@Calls\Entry` declarations): the thread machinery. Base: 111 methods lower and bind (54 s); printed 1 and 3 methods entries are written; the whole stops at the printers: H8 (floating
+literals), H4b (`struct: lmx` must print as `Lmx`), H9 (a cast to the bare `@` or `@@`: 202 of the 1608 casts of the draft).
+
+## Done since (10 Dec 2026)
+
+- **`base` end to end (10 Dec, 16:40):** the draft's own translator lowers the call tree of `DraftChecks\run` (200 methods), the printers write 379 KB of C, gcc compiles it with no error and it prints `kernel base: PASS`, exit 0; the only thing
+  added by hand is a stub of `lmx_callback_release`, the carrier that Haiku writes. `LMX_LOWER_ENTRY='DraftChecks\run' LMX_LOWER_OUT=$S/x/base.c bash $S/s9/affected_wt.sh OUT lower_case`, then `gcc -std=c99 -Wall -Wextra`.
+- Printers (mine since the order of Opus): H8 floating literals with the fewest digits that read back in their TYPE; H9 casts to `@`; H4b `struct: lmx` as `struct Lmx`; H10 `fnptr:` TYPEs (parameters separated by `;`), a cast to one by value and
+  the address of a method as its function; H11 the null pointer of a typed local; H12 numbers of the TYPEs narrower than int written plain (a char holds the number of its byte; short, unsigned char and bool by numeric class); H13 `@names[i]` is
+  `&names[i]`; H14 the head of an assignment `c.name :=` without the door. 31 cases of `forms`.
+- Binding (P3): `sys\X` is an ordinary step where the program holds a module `sys` (the graph is searched before the word `sys` is taken for the receiver of the language); `binding_draft` binds 2013 methods, none refused.
+- Arrays (P5, section 7.2): a local `[]T: x [...]` is the Array `Lowered\text_count_to_ref_lmx\array(element count)` makes in the arena of the current Thread with the description of its TYPE (the way of the type system, dense storage);
+  elements are stored through a pointer to the storage of their TYPE and read and written as `\((cast: (@T) x\storage) + (i))`. Refusals: `array_library`, `array_element`, `array_element_type`, `array_form`.
+- Constants (section 4, a limitation of the stage until P6): a path to a place of a group whose fields are all records with values is the literal that place was written with; a write to it or its address are refused (`constant_written`,
+  `constant_address`).
+- A text as the value of a local or of an actual is written `cast: (@char) "text"` (section 7.3, a known deviation from the author's ruling of 9 Dec).
+- The loader receiver `sys\bindNatives(arena)` is in the bootstrap as a no-op (two tests); the library `Lowered` has the methods for the records of the references, the rows of the arena table and the bridge lookup (written, not called yet).
 
 ## Next
 
-- Haiku: H4 (`lmx` as a TYPE), H7 (`tls:` in `L1Unit\write`), Q6b (the four Arrays of `Types\start`). Then retry base.
-- The manifest: the second step of a case in `check_kernel_draft.py` (translate the program `lower_case` with the bootstrap, run it with the entry of the case and the out file, compile the C with
-  `-std=c99 -Wall -Wextra`, run it with the expected exit of the case).
-- P5d: library calls for the language Arrays elsewhere (`arena` field of `Ctx`, set by the entry from the thread arena); typed references wait for P6.
-- The other cases one at a time, then the gate (every method of the draft lowers, prints and compiles).
+- Binding (decisions of Opus, 10 Dec): a `sys\X` that is neither a member of the module sys nor a word the language tells is refused B2; a TYPE written as a path (`@Calls\Host: x`) is resolved by `shape`, the one binding.
+- References (section 7.1) in order: the TYPE spelling of a reference place (`@lmx`), the cast to one, `@M` as `e\methods[k]` everywhere (the bridge is made from the frame of the method; `reference_signature` where a typed place receives it),
+  the groups `LmBridge_k`, `LmRow_k` and `LmInstall`, the call through a reference, `init_Frame_n(e, f)` for the owners whose defaults are `@M`; then an end-to-end probe with a stub library.
+- The manifest: the second step of a case in `check_kernel_draft.py` (`--lowered NAME`) is written and waits to be committed with `base` as its first case.
+- Later, measured: the constant tables of the printers rebuilt at each call (the Arrays of `digits\write`), and the rows of the loader for each letter.

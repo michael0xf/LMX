@@ -1060,6 +1060,77 @@ probe:
     run:
         size_t: n sys\alignof(int)
         return: 0
+== sys_module_method 159 119 725
+sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    @lmx: text
+    return: @lmx
+    run:
+        return: sys\fromLmx(text)
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @lmx: text 0
+struct: Frame_2
+    @lmx: operand 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+init_Frame_2:
+    @Frame_2: f
+    init:
+        c.memset(f 0 sizeof(Frame_2))
+sys:
+    @Ctx: e
+    @Frame_2: f
+    return: @lmx
+    fromLmx:
+        return: f\operand
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: @lmx
+    run:
+        Frame_2: lm_local_2
+        @Frame_2: lm_f1 e\cells[1]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_2\init(@lm_local_2)
+            lm_f1 := @lm_local_2,
+            e\cells[1] := lm_f1,
+            lm_m1 := 1,
+        @lmx: lm_t1_0 f\text
+        lm_f1\operand := lm_t1_0,
+        @lmx: lm_r1 sys\fromLmx(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[1] := 0,
+        return: lm_r1
+== sys_alignof_with_module 162 50 97
+sys:
+    @lmx: operand
+    return: @lmx
+    fromLmx:
+        return: operand
+probe:
+    return: int
+    run:
+        size_t: n sys\alignof(int)
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        size_t: n sys\alignof(int)
+        return: 0
 == else_after_if 150 79 265
 probe:
     int: a 1
@@ -1363,9 +1434,10 @@ probe:
     return: int
     run:
         return: \ (f\p)
-== array_local 279 86 870
+== array_local 307 107 1040
 Lowered:
-    count_to_ref_lmx:
+    text_count_to_ref_lmx:
+        @char: element
         size_t: count
         return: @lmx
         array:
@@ -1382,13 +1454,14 @@ include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
+    @char: element 0
     size_t: count 0
 init_Frame_1:
     @Frame_1: f
     init:
         c.memset(f 0 sizeof(Frame_1))
 Lowered:
-    count_to_ref_lmx:
+    text_count_to_ref_lmx:
         @Ctx: e
         @Frame_1: f
         return: @lmx
@@ -1406,27 +1479,85 @@ probe:
             lm_f1 := @lm_local_1,
             e\cells[0] := lm_f1,
             lm_m1 := 1,
-        size_t: lm_t1_0 2U
-        lm_f1\count := lm_t1_0,
-        @lmx: lm_r1 Lowered\count_to_ref_lmx\array(e, lm_f1)
+        @char: lm_t1_0 cast: (@char) "@char"
+        size_t: lm_t1_1 2U
+        lm_f1\element := lm_t1_0,
+        lm_f1\count := lm_t1_1,
+        @lmx: lm_r1 Lowered\text_count_to_ref_lmx\array(e, lm_f1)
         if: lm_m1 != 0
             e\cells[0] := 0,
         @lmx: names lm_r1
-        names\storage[0] := "a",
-        names\storage[1] := "bb",
+        @@char: lm_d1 cast: (@@char) names\storage
+        lm_d1[0] := "a",
+        lm_d1[1] := "bb",
         int: n names\length
-        @char: second names\storage[1]
-        names\storage[0] := "z",
+        @char: second \((cast: (@@char) names\storage) + (1))
+        \((cast: (@@char) names\storage) + (0)) := "z",
         return: n
+== array_numbers 225 107 922
+Lowered:
+    text_count_to_ref_lmx:
+        @char: element
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    return: int
+    run:
+        []int: values [3 4]
+        return: values[1]
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: element 0
+    size_t: count 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+Lowered:
+    text_count_to_ref_lmx:
+        @Ctx: e
+        @Frame_1: f
+        return: @lmx
+        array:
+            return: 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        @char: lm_t1_0 cast: (@char) "int"
+        size_t: lm_t1_1 2U
+        lm_f1\element := lm_t1_0,
+        lm_f1\count := lm_t1_1,
+        @lmx: lm_r1 Lowered\text_count_to_ref_lmx\array(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        @lmx: values lm_r1
+        @int: lm_d1 cast: (@int) values\storage
+        lm_d1[0] := 3,
+        lm_d1[1] := 4,
+        return: \((cast: (@int) values\storage) + (1))
 == refuse_array_library 79 13 0
 probe:
     return: int
     run:
         []@char: names ["a"]
         return: 0
-array_library== refuse_array_element 202 13 0
+array_library== refuse_array_element 230 13 0
 Lowered:
-    count_to_ref_lmx:
+    text_count_to_ref_lmx:
+        @char: element
         size_t: count
         return: @lmx
         array:
@@ -1437,16 +1568,140 @@ probe:
     run:
         []@char: values [a]
         return: 0
-array_element== refuse_array_numeric 189 13 0
-Lowered:
-    count_to_ref_lmx:
-        size_t: count
-        return: @lmx
-        array:
-            return: 0
+array_element== constant_path 146 50 79
+Static:
+    states:
+        int: none 0
+        int: known 1
 probe:
     return: int
     run:
-        []int: values [3 4]
+        int: v Static\states\known
+        return: v
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: v 1
+        return: v
+== constant_in_condition 199 79 216
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    int: x 1
+    return: int
+    run:
+        if: x = Static\states\known
+            return: Static\states\none
+        return: 2
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: x 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\x := 1,
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        if: f\x = 1
+            return: 0
+        return: 2
+== refuse_constant_written 144 16 0
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        Static\states\known := 2
         return: 0
-array_numeric
+constant_written== refuse_constant_added 144 16 0
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        Static\states\known += 2
+        return: 0
+constant_written== refuse_constant_address 148 16 0
+Static:
+    states:
+        int: none 0
+        int: known 1
+probe:
+    return: int
+    run:
+        @int: p @Static\states\known
+        return: 0
+constant_address== text_local 72 50 98
+probe:
+    return: int
+    run:
+        @char: s "ab"
+        return: 0
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        @char: s cast: (@char) "ab"
+        return: 0
+== text_actual 128 84 624
+Take:
+    @char: text
+    return: int
+    run:
+        return: 0
+probe:
+    return: int
+    run:
+        return: Take\run("ab")
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @char: text 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+Take:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        @char: lm_t1_0 cast: (@char) "ab"
+        lm_f1\text := lm_t1_0,
+        int: lm_r1 Take\run(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        return: lm_r1

@@ -79,10 +79,41 @@ CASES = [
     ("float_literal_single", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        float: s 0.0f\n        return: 0\n",
      "float s = 0.0f;"),
-    # H8: 0.1 is the double nearest to it, and 17 digits write that double exactly
+    # H8: 0.1 is the double nearest to it, and the fewest digits that read back as that double are the one digit written
     ("float_literal_digits", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        double: h 0.1\n        return: 0\n",
-     "double h = 0.10000000000000001;"),
+     "double h = 0.1;"),
+    # H8: a double that 0.1 does not reach by its short spelling takes the digits it needs: the double after 0.3 is 0.30000000000000004 (17 digits)
+    ("float_literal_more_digits", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        double: n 0.30000000000000004\n        return: 0\n",
+     "double n = 0.30000000000000004;"),
+    # H8: a float takes the fewest digits that read back as the float: 0.1f is the float nearest 0.1, and its single digit reads back as it
+    ("float_literal_single_digits", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        float: s 0.1f\n        return: 0\n",
+     "float s = 0.1f;"),
+    # H11: the null pointer of a typed local, @T: p 0, is the number 0 and no suffix: a pointer TYPE holds no other literal
+    ("pointer_zero_local", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        @int: p 0\n        return: 0\n",
+     "int * p = 0;"),
+    # H12: a number of a TYPE narrower than int (a char, a short, an unsigned char) is written with no suffix: the declaration converts the constant; a char holds the number of
+    # its byte, whatever the spelling it was read from ('a' is 97)
+    ("char_local", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        char: c 'a'\n        return: 0\n",
+     "char c = 97;"),
+    ("short_local", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        short: n 5\n        return: 0\n",
+     "short n = 5;"),
+    ("uchar_local", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        uchar: u 200\n        return: 0\n",
+     "unsigned char u = 200;"),
+    # H13: the address of an element, @names[i], is &names[i]
+    ("element_address", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        @int: base 0\n        @int: item @base[1]\n        return: 0\n",
+     "int * item = &base[1];"),
+    # H14: the door c. of the head of an assignment names a C symbol, written without it
+    ("door_assignment", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        c.counter := 5,\n        return: 0\n",
+     "    counter = 5;\n"),
     # H8: 2 to the 64 is written with an exponent, the 17 digits of the double 18446744073709551616
     ("float_literal_exponent", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        double: big 18446744073709551616.0\n        return: 0\n",

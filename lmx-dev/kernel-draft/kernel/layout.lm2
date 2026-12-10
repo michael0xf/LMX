@@ -923,12 +923,47 @@ layout:
         size_t: used
         size_t: room
         int: failed
-    # one lowering of a method (P5, kernel/lower.lm2): the grouping it reads, the two texts of its unit, the stack of what is left to write
-    # of the expression being written, and the stack of the blocks of statements that are open
-    LowerJob:
-        @ExpressionWalk: grouping
+    # a group that holds methods the unit lowers (P5, kernel/lower_unit.lm2): its DATA Structure, the places of it in the order of their
+    # declaration (their positions in the DATA) and how many they are, the number of its frame (1 and up in the order the groups were
+    # met, 0 where it has no place and so no frame), and where three texts stand in the bodies text of the unit: the header of its group
+    # (the parameters and the result), the fields of its frame record, and the lines that give its places their defaults
+    LowerOwner:
+        @lmx: data
+        @size_t: places
+        size_t: count
+        size_t: number
+        size_t: header_start
+        size_t: header_bytes
+        size_t: fields_start
+        size_t: fields_bytes
+        size_t: init_start
+        size_t: init_bytes
+    # a method lowered into the unit: its Structure, and where its text (the line of its name, then its lines) stands in the bodies text
+    LowerMethod:
+        @lmx: code
+        size_t: start
+        size_t: bytes
+    # the unit being lowered (P5): the roots of the program, the groups met, the methods lowered, how many frames there are, and the
+    # texts: the bodies written one after another, and the declarations and the methods the unit ends with
+    LowerUnit:
+        @lmx: roots
+        @LowerOwner: owners
+        size_t: owner_count
+        size_t: owner_room
+        @LowerMethod: methods
+        size_t: method_count
+        size_t: method_room
+        size_t: frame_count
+        size_t: depth
+        @LowerText: bodies
         @LowerText: declarations
-        @LowerText: methods
+        @LowerText: methods_text
+    # one lowering of a method (P5, kernel/lower.lm2): the unit it is part of, the grouping it reads, the text of its lines, the stack
+    # of what is left to write of the expression being written, and the stack of the blocks of statements that are open
+    LowerJob:
+        @LowerUnit: unit
+        @ExpressionWalk: grouping
+        @LowerText: body
         @size_t: stack
         size_t: top
         size_t: room

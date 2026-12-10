@@ -54,7 +54,9 @@ LowerCheck:
                 @char: source reference + next
                 @char: declarations source + source_bytes
                 @char: methods declarations + declarations_bytes
-                if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes) = 0
+                # a case whose name starts with refuse_ expects the refusal of the lowering: the rule is the text of the declarations
+                int: refusing (cast: (int) (Memory\left_right_count\compare(reference + at + 3U "refuse_" 7U) = 0))
+                if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes, refusing) = 0
                     reference[space] := 0
                     Platform\text\line("failed case:")
                     Platform\text\line(reference + at + 3U)
@@ -89,7 +91,10 @@ LowerCheck:
         size_t: declarations_bytes
         @char: methods
         size_t: methods_bytes
+        int: refusing
         return: int
+        # one case: the source is read, every method of the call tree from the entries is bound, grouped, typed and lowered into one unit,
+        # and the two texts of the unit are those expected, or the lowering refuses by the rule expected
         matches:
             @KernelArena: arena Arena\chunk_size\create(4096U)
             if: arena = 0 || Types\arena_to_int\start(arena) != 0
@@ -99,60 +104,75 @@ LowerCheck:
                 return: 0
             int: same 0
             @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
-            @LowerText: lowered_declarations LowerOut\to_ref_text\new()
-            @LowerText: lowered_methods LowerOut\to_ref_text\new()
-            if: refusal != 0 && lowered_declarations != 0 && lowered_methods != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
-                # the group probe is the one whose method run is read, with the group as its DATA
-                @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
-                @lmx: code 0
-                if: group != 0
-                    code := BindingCheck\arena_group\method(arena group)
-                @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
-                if: code != 0 && roots != 0
-                    @@: held (cast: (@@) roots\storage)
-                    held[0] := (cast: (@) document\root)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            @LowerUnit: unit 0
+            if: roots != 0
+                unit := LowerPlan\to_ref_unit\new(roots)
+            if: refusal != 0 && work != 0 && unit != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                @@: held (cast: (@@) roots\storage)
+                held[0] := (cast: (@) document\root)
+                int: outcome BindingDraftCheck\arena_root_work\entries(arena document\root work)
+                size_t: next 0U
+                while: outcome = 0 && next < work\count
+                    @lmx: item (cast: (@lmx) work\items[next])
+                    next := next + 1U
+                    refusal\rule := 0
                     @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
-                    if: context != 0
-                        refusal\rule := 0
-                        int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+                    if: context = 0
+                        outcome := 2
+                        continue
+                    outcome := Binding\walk_group_code_refusal_work_to_int\bind(context item\parent item refusal work)
+                    if: outcome = 0
+                        @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
+                        if: grouping = 0
+                            outcome := 2
+                        else:
+                            outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                            if: outcome = 0
+                                outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                            if: outcome = 0
+                                outcome := Typing\walk_to_int\analyse(grouping)
+                            if: outcome = 0
+                                outcome := Lower\unit_grouping_to_int\method(unit grouping)
+                            Expression\walk_to_int\release(grouping)
+                    Binding\walk_to_int\release(context)
+                if: outcome = 0
+                    outcome := LowerPlan\unit_arena_to_int\finish(unit arena)
+                if: refusing != 0
+                    # the lowering refused the method by the rule expected: the refusal of the walk names it
+                    if: outcome = 1 && refusal\rule != 0 && LowerCheck\text_bytes_expected_to_int\same(refusal\rule declarations_bytes declarations) != 0
+                        same := 1
+                    else:
+                        Platform\text\line("expected the refusal:")
+                        Platform\text\line(declarations)
                         if: outcome = 0
-                            @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
-                            if: grouping != 0
-                                outcome := Expression\walk_words_to_int\priorities(grouping refusal)
-                                if: outcome = 0
-                                    outcome := Expression\walk_refusal_to_int\group(grouping refusal)
-                                if: outcome = 0
-                                    outcome := Typing\walk_to_int\analyse(grouping)
-                                if: outcome = 0
-                                    outcome := Lower\grouping_declarations_methods_to_int\unit(grouping lowered_declarations lowered_methods)
-                                    if: outcome != 0
-                                        Platform\text\line("refused:")
-                                        if: context\refusal != 0 && context\refusal\rule != 0
-                                            Platform\text\line(context\refusal\rule)
-                                            @lmx: culprit Names\arena_slot\lookup(arena context\refusal\slot)
-                                            if: context\refusal\slot != 0 && culprit != 0
-                                                @char: line (cast: (@char) Memory\count_size\allocate(512U 1U))
-                                                if: line != 0
-                                                    size_t: used BindingCheck\written_at_lmx\copy(line 0U culprit)
-                                                    line[used] := 0
-                                                    Platform\text\line(line)
-                                                    Memory\address\free(line)
-                                same := outcome = 0 && LowerCheck\text_bytes_expected_to_int\same(lowered_declarations\bytes declarations_bytes declarations) != 0 && LowerCheck\text_bytes_expected_to_int\same(lowered_methods\bytes methods_bytes methods) != 0
-                                if: same = 0 && outcome = 0
-                                    Platform\text\line("declarations:")
-                                    Platform\text\line(lowered_declarations\bytes)
-                                    Platform\text\line("methods:")
-                                    Platform\text\line(lowered_methods\bytes)
-                                # what was written is read back and printed as C by the printers of P2
-                                if: same != 0
-                                    same := LowerCheck\arena_texts_to_int\printed(thread_arena lowered_declarations lowered_methods)
-                                Expression\walk_to_int\release(grouping)
-                        Binding\walk_to_int\release(context)
+                            Platform\text\line("the unit was lowered")
+                        if: outcome != 0 && refusal\rule != 0
+                            Platform\text\line("refused by:")
+                            Platform\text\line(refusal\rule)
+                else:
+                    if: outcome != 0
+                        Platform\text\line("refused:")
+                        if: refusal\rule != 0
+                            Platform\text\line(refusal\rule)
+                        Platform\text_code\line("outcome" outcome)
+                    else:
+                        same := LowerCheck\text_bytes_expected_to_int\same(unit\declarations\bytes declarations_bytes declarations) != 0 && LowerCheck\text_bytes_expected_to_int\same(unit\methods_text\bytes methods_bytes methods) != 0
+                        if: same = 0
+                            Platform\text\line("declarations:")
+                            Platform\text\line(unit\declarations\bytes)
+                            Platform\text\line("methods:")
+                            Platform\text\line(unit\methods_text\bytes)
+                        # what was written is read back and printed as C by the printers of P2
+                        if: same != 0
+                            same := LowerCheck\arena_texts_to_int\printed(thread_arena unit\declarations unit\methods_text)
             if: refusal != 0
                 Memory\address\free(refusal\path)
             Memory\address\free(refusal)
-            LowerOut\text_to_int\release(lowered_declarations)
-            LowerOut\text_to_int\release(lowered_methods)
+            Memory\address\free(work\items)
+            Memory\address\free(work)
+            LowerPlan\unit_to_int\release(unit)
             Parser\document\close(document)
             Arena\arena\release(arena)
             return: same
@@ -162,28 +182,43 @@ LowerCheck:
         @LowerText: declarations
         @LowerText: methods
         return: int
-        # the unit of the two texts as C: L1Graph reads each, the method of the first group of the methods is the entry of the unit, and L1Unit
-        # writes it; 1 where the text of the unit is written, 0 where a printer refused it (its rule is written)
+        # the unit of the two texts as C: L1Graph reads each, the methods named run are the entries of the unit, the methods they reach are
+        # bound among the roots (the methods and the declarations), and L1Unit writes the unit; 1 where the text of the unit is written, 0
+        # where a printer refused it (its rule is written)
         printed:
             @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
             @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
             if: declarations_graph = 0 || methods_graph = 0
                 Platform\text\line("the lowered text is not read by L1Graph")
                 return: 0
-            @@: group_cell L1Graph\slot_at\address(methods_graph 0U)
-            @lmx: group_value \group_cell
-            size_t: members L1Graph\slots\count(group_value)
-            @@: method_cell L1Graph\slot_at\address(group_value members - 1U)
-            @lmx: method_value \method_cell
+            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
             @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
-            if: work = 0
+            if: roots = 0 || work = 0
+                return: 0
+            @@: held (cast: (@@) roots\storage)
+            held[0] := (cast: (@) methods_graph)
+            held[1] := (cast: (@) declarations_graph)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: walk = 0
                 return: 0
             L1EmitFn\unit_begin()
-            if: Binding\work_method\add(work method_value) < 0
+            if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0
                 return: 0
+            size_t: at 0U
+            while: at < work\count
+                @lmx: item (cast: (@lmx) work\items[at])
+                @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+                if: refusal = 0
+                    return: 0
+                if: Binding\walk_group_code_refusal_work_to_int\bind(walk item\parent item refusal work) != 0
+                    Platform\text\line("the lowered text is not bound:")
+                    if: refusal\rule != 0
+                        Platform\text\line(refusal\rule)
+                    return: 0
+                at := at + 1U
             @char: rule 0
             @lmx: culprit 0
-            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "lower.lm2", work := work, refused_rule := @rule, refused_node := @culprit)
+            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "lower.lm2", calls := walk, work := work, refused_rule := @rule, refused_node := @culprit)
             if: unit = 0
                 Platform\text\line("L1Unit refused the lowered text:")
                 if: rule != 0

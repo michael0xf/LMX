@@ -1,0 +1,163 @@
+include: "<stddef.h>"
+
+# The plan of the unit a lowering writes (P5, module LowerPlan, record LowerUnit in layout.lm2; design/stage-3-translator/P5-LOWERING.md): the groups whose methods were lowered, the frames of their
+# places, the methods themselves, and the two texts of L1 the unit ends with, the declarations and the methods. The record of the unit
+# is LowerUnit in layout.lm2; the lowering of one method into it is Lower\unit_grouping_to_int\method. Nothing here walks the graph of
+# a method: it holds what the methods leave, and writes it out in the order of the program, a group once with all the methods in it.
+LowerPlan:
+    # a new unit over the roots of the program (the array of the documents that were read): 0 where memory is short
+    to_ref_unit:
+        @lmx: roots
+        return: @LowerUnit
+        new:
+            @LowerUnit: made (cast: (@LowerUnit) Memory\count_size\allocate(1U sizeof(LowerUnit)))
+            if: made = 0
+                return: 0
+            made\roots := roots
+            made\bodies := LowerOut\to_ref_text\new()
+            made\declarations := LowerOut\to_ref_text\new()
+            made\methods_text := LowerOut\to_ref_text\new()
+            if: made\bodies = 0 || made\declarations = 0 || made\methods_text = 0
+                LowerPlan\unit_to_int\release(made)
+                return: 0
+            return: made
+    ---
+    unit_to_int:
+        @LowerUnit: unit
+        return: int
+        # everything the unit holds is given back
+        release:
+            if: unit = 0
+                return: 0
+            size_t: at 0U
+            while: at < unit\owner_count
+                Memory\address\free(unit\owners[at]\places)
+                at := at + 1U
+            Memory\address\free(unit\owners)
+            Memory\address\free(unit\methods)
+            LowerOut\text_to_int\release(unit\bodies)
+            LowerOut\text_to_int\release(unit\declarations)
+            LowerOut\text_to_int\release(unit\methods_text)
+            Memory\address\free(unit)
+            return: 0
+    ---
+    unit_lmx_to_int:
+        @LowerUnit: unit
+        @lmx: structure
+        return: int
+        # the number, from 1, of the method of the unit that is the Structure; 0 where none is
+        method_at:
+            size_t: at 0U
+            while: at < unit\method_count
+                if: unit\methods[at]\code = structure
+                    return: (cast: (int) at) + 1
+                at := at + 1U
+            return: 0
+        # whether a method of the unit stands below the Structure
+        above:
+            size_t: at 0U
+            while: at < unit\method_count
+                @lmx: up unit\methods[at]\code\parent
+                while: up != 0
+                    if: up = structure
+                        return: 1
+                    up := up\parent
+                at := at + 1U
+            return: 0
+        # the number, from 1, of the owner whose DATA is the Structure; 0 where none is
+        owner_at:
+            size_t: at 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\data = structure
+                    return: (cast: (int) at) + 1
+                at := at + 1U
+            return: 0
+    ---
+    unit_arena_to_int:
+        @LowerUnit: unit
+        @KernelArena: arena
+        return: int
+        # the two texts of the unit written out of what the methods left: 0, 1 where memory is short
+        finish:
+            if: LowerPlan\unit_arena_to_int\declarations(unit arena) != 0 || LowerPlan\unit_arena_to_int\inits(unit arena) != 0
+                return: 1
+            return: LowerPlan\unit_arena_to_int\tree(unit arena)
+        # the declarations text: the include the frames need, the record of the context, which holds a cell for each frame, and the record
+        # of each frame, from its fields as they were written when its group was met; 0 written, 1 where memory is short
+        declarations:
+            @LowerText: out unit\declarations
+            if: LowerOut\text_word_to_int\add(out "include: \"<string.h>\"\nstruct: Ctx\n    @@: cells 0\n") != 0
+                return: 1
+            size_t: at 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\number != 0U
+                    if: LowerOut\text_word_to_int\add(out "struct: Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                        return: 1
+                    if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[at]\fields_start unit\owners[at]\fields_bytes 0U) != 0
+                        return: 1
+                at := at + 1U
+            return: 0
+        # the functions that give a frame its defaults: zero bytes, then the literal each place was written with
+        inits:
+            @LowerText: out unit\methods_text
+            size_t: at 0U
+            while: at < unit\owner_count
+                if: unit\owners[at]\number != 0U
+                    if: LowerOut\text_word_to_int\add(out "init_Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out ":\n    @Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out ": f\n    init:\n        c.memset(f 0 sizeof(Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[at]\number) != 0 || LowerOut\text_word_to_int\add(out "))\n") != 0
+                        return: 1
+                    if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[at]\init_start unit\owners[at]\init_bytes 8U) != 0
+                        return: 1
+                at := at + 1U
+            return: 0
+        # the groups that stand above a method, in the order of the program, each once: its name, the header where it holds methods, then
+        # what stands in it, the methods with their lines and the groups below
+        tree:
+            @LowerText: out unit\methods_text
+            @@: held (cast: (@@) unit\roots\storage)
+            @@: nodes (cast: (@@) Memory\count_size\allocate(unit\depth + 2U sizeof(@)))
+            @size_t: next (cast: (@size_t) Memory\count_size\allocate(unit\depth + 2U sizeof(size_t)))
+            int: outcome 0
+            if: nodes = 0 || next = 0
+                outcome := 1
+            size_t: root_at 0U
+            while: outcome = 0 && root_at < length(unit\roots)
+                size_t: height 1U
+                nodes[0] := held[root_at]
+                next[0] := 0U
+                while: outcome = 0 && height != 0U
+                    @lmx: here (cast: (@lmx) nodes[height - 1U])
+                    size_t: child next[height - 1U]
+                    if: child >= length(here)
+                        height := height - 1U
+                        continue
+                    next[height - 1U] := child + 1U
+                    @@: cells (cast: (@@) here\storage)
+                    if: Records\value\type_of((cast: (@byte) cells[child])) != Types\arena_to_ref_lmx\structure(arena)
+                        continue
+                    @lmx: below (cast: (@lmx) cells[child])
+                    size_t: indent (height - 1U) * 4U
+                    int: method LowerPlan\unit_lmx_to_int\method_at(unit below)
+                    if: method != 0
+                        size_t: made (cast: (size_t) (method - 1))
+                        if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\methods[made]\start unit\methods[made]\bytes indent) != 0
+                            outcome := 1
+                        continue
+                    if: LowerPlan\unit_lmx_to_int\above(unit below) = 0
+                        continue
+                    if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena cells + child)) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
+                        outcome := 1
+                        continue
+                    int: owner LowerPlan\unit_lmx_to_int\owner_at(unit below)
+                    if: owner != 0
+                        size_t: held_owner (cast: (size_t) (owner - 1))
+                        if: LowerOut\text_text_start_bytes_indent_to_int\indented(out unit\bodies unit\owners[held_owner]\header_start unit\owners[held_owner]\header_bytes indent + 4U) != 0
+                            outcome := 1
+                            continue
+                    nodes[height] := (cast: (@) below)
+                    next[height] := 0U
+                    height := height + 1U
+                root_at := root_at + 1U
+            Memory\address\free(nodes)
+            Memory\address\free(next)
+            return: outcome
+    ---

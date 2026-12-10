@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Step P5a, first slice (done, 11 Dec 2026: 15 cases, `kernel lower: PASS`)
+## Step P5a (first slice and the unit: 16 cases, `kernel lower: PASS`)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -16,14 +16,24 @@ Facts the slice showed (also in the design note, section 6): assignments end wit
 a block under `if: cond` are an anonymous group after the condition, read as a block of the same indent; the DATA word is `f\name`; the deref of a place
 is written `\ (f\p)`, and an assignment through it is refused by P2 (H5).
 
-What `Lower\grouping_declarations_methods_to_int\unit(grouping declarations methods)` does today: the declarations text (`struct: Ctx`,
-`struct: Frame_1` with a field for each place of the DATA of the group of the method) and the methods text (the group with the parameters
-`@Ctx: e` and `@Frame_1: f`, the `return:` line, the method and its lines). Lines: declarations, assignments `:=`, `return`, `break`,
-`continue`, `if` and `while` with their blocks (a stack of open lists, no recursion). Expressions: operands (a place of the DATA is `f\name`, a
-local its name, a literal as toLmx writes it, a group that wraps one expression keeps its brackets), infix, prefix, suffix with brackets by
-priority (strength: operand 1000, suffix/step 150, prefix 140, infix its priority). Everything else is refused by a rule that names the form:
-`statement`, `expression_form`, `operand_form`, `operand_word`, `lexical_place`, `group_fields`, `place_form`, `place_type`, `method_name`,
-`frame_head` (a call: P5b), `frame_list`, `return_values`, `condition`, `declaration_form`, `declaration_name`, `block_group`, `code_list`.
+The unit (11 Dec 2026, second increment): `LowerPlan\to_ref_unit\new(roots)` makes a unit (record `LowerUnit`); for each method the walk of Binding
+bound and Expression grouped and typed, `Lower\unit_grouping_to_int\method(unit grouping)` lowers it into the unit; `LowerPlan\unit_arena_to_int\finish(unit arena)`
+writes the two texts, `unit\declarations` and `unit\methods_text`. What the unit holds: the owners (a group whose methods were lowered: its DATA, the positions of
+its places, the number of its frame, the header of its group, the fields of its frame record, the lines of its defaults), the methods (the Structure and where
+its block stands in the bodies text) and the bodies text. The declarations text: `include: "<string.h>"` (for the memset of the init functions), `struct: Ctx`
+(`@@: cells 0`), and `struct: Frame_n` for each group with places, a field `T: name 0` for each place. The methods text: first `init_Frame_n` for each frame (zero
+bytes by `c.memset`, then the literal each place was written with), then the groups above the methods in the order of the program, each once: its name, its
+header (`@Ctx: e`, `@Frame_n: f` where it has places, `return: T`), the blocks of its methods and the groups below. Lines of a method: declarations, assignments `:=` (a
+comma at the end), `return`, `break`, `continue`, `if` and `while` with their blocks (a stack of open lists, no recursion). Expressions: operands (a place of the DATA
+is `f\name`, a local its name, a literal as toLmx writes it, a group that wraps one expression keeps its brackets), infix, prefix, suffix with brackets by priority
+(strength: operand 1000, suffix/step 150, prefix 140, infix its priority). Everything else is refused by a rule that names the form: `statement`,
+`expression_form`, `operand_form`, `operand_word`, `lexical_place`, `group_fields`, `place_form`, `place_type`, `method_name`, `frame_head` (a call: P5b),
+`frame_list`, `return_values`, `condition`, `declaration_form`, `declaration_name`, `block_group`, `code_list`, `deref_head` (an assignment through a dereferenced
+place: P2 does not print it yet, H5; it is refused and not written through a temporary).
+
+Check: `tests/lower.lm2` drives a whole unit (the entries are the methods run of the root groups; each method of the work list is bound by its own walk, grouped,
+typed and lowered), compares both texts byte for byte, reads them with L1Graph, binds them among the roots (methods and declarations) and prints the unit with
+L1Unit (calls := the walk, work := the list). A case named refuse_* expects the refusal and its rule.
 
 ## Next
 

@@ -3,9 +3,10 @@ r"""The expected results of tests/lower.lm2 (stage 3, phase P5): a method lowere
 usage: python -I -B lower_samples.py OUT_FILE
 
 A case is a source whose group `probe` holds the DATA places and the method `run`; Binding binds it, Expression groups and types it, and
-Lower writes the unit: the declarations text (the context record and the frame record of the owner of the DATA, a field for each place) and
-the methods text (the function of the method: its owner for the group, the parameters e and f for its DATA, the result, and the method
-with the lines of its CODE). The expectations are written by hand from the rules of design/stage-3-translator/P5-LOWERING.md and the
+Lower writes the unit: the declarations text (the include of the frames, the context record and the frame record of the owner of the DATA, a
+field for each place) and the methods text (the function that gives the frame its defaults, then the group of the method: the parameters e
+and f for its DATA, the result, and the method with the lines of its CODE). A case whose name starts with refuse_ expects the refusal of the lowering: the rule is the text where the declarations
+are, and the methods text is empty. The expectations are written by hand from the rules of design/stage-3-translator/P5-LOWERING.md and the
 printers of P2 (P2-C-BODIES 7l, 7m, 7n), never taken from a run. OUT_FILE is tests/lower-reference.txt: for each case a line
 `== name source-bytes declarations-bytes methods-bytes`, then the source, the declarations and the methods.
 """
@@ -24,16 +25,27 @@ def case(places, result, code, body, name=None):
     lines.append("    run:")
     lines += ["        " + line for line in code]
     source = "\n".join(lines) + "\n"
-    declarations = "struct: Ctx\n    @@: cells 0\n"
+    declarations = 'include: "<string.h>"\nstruct: Ctx\n    @@: cells 0\n'
+    methods = ""
     if places:
         declarations += "struct: Frame_1\n" + "".join(f"    {kind}: {label} 0\n" for kind, label, _ in places)
-    methods = "probe:\n    @Ctx: e\n"
+        # the function that gives the frame its defaults: zero bytes, then the literal each place was written with
+        methods += "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        methods += "".join(f"        f\\{label} := {value},\n" for _, label, value in places if value)
+    methods += "probe:\n    @Ctx: e\n"
     if places:
         methods += "    @Frame_1: f\n"
     if result:
         methods += f"    return: {result}\n"
     methods += "    run:\n" + "".join("        " + line + "\n" for line in body)
     return (source, declarations, methods)
+
+
+def refusal(places, result, code, rule):
+    """a case whose method the lowering refuses: the first block after the source is the name of the rule, the second is empty; the name of the
+    case starts with refuse_, which the check reads"""
+    source = case(places, result, code, [])[0]
+    return (source, rule, "")
 
 
 A = ("int", "a", "1")
@@ -56,6 +68,8 @@ CASES = {
     "assign_after_literal_decl": case([], "int", ["int: x 5", "x := 2", "return: x"], ["int: x 5", "x := 2,", "return: x"]),
     "assign_after_expression_decl": case([A], "int", ["int: x a + 1", "x := 2", "return: x"], ["int: x f\\a + 1", "x := 2,", "return: x"]),
     "assign_then_return": case([A], "int", ["a := 1", "return: a"], ["f\\a := 1,", "return: f\\a"]),
+    # a place the printers do not write as the head of an assignment is refused by the rule that names it, and not written through a temporary
+    "refuse_deref_head": refusal([("@int", "p", "")], "int", ["\\p := 3", "return: \\p"], "deref_head"),
     # the priorities are those of C, and the tree of Expression is written in its order with no bracket the priorities do not need
     "priorities": case([A, B, C], "int", ["return: a + b * c"], ["return: f\\a + f\\b * f\\c"]),
     # the brackets of the source stay

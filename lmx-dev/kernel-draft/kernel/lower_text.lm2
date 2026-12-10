@@ -114,3 +114,26 @@ LowerOut:
                 return: 0
             return: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) length(name))
     ---
+    text_text_start_bytes_indent_to_int:
+        @LowerText: text
+        @LowerText: other
+        size_t: start
+        size_t: bytes
+        size_t: indent
+        return: int
+        # the bytes of other from start, with indent spaces put before each of its lines that holds something: 0 written, 1 where
+        # memory is short
+        indented:
+            size_t: at start
+            int: fresh 1
+            while: at < start + bytes
+                char: here other\bytes[at]
+                if: fresh != 0 && here != '\n'
+                    if: LowerOut\text_count_to_int\spaces(text indent) != 0
+                        return: 1
+                fresh := (cast: (int) (here = '\n'))
+                if: LowerOut\text_char_to_int\put(text here) != 0
+                    return: 1
+                at := at + 1U
+            return: 0
+    ---

@@ -15,9 +15,9 @@ Lower:
     stacked:
         size_t: byte 1048576U
     ---
-    # the indent of the lines of the body of a method: the group holds the method, the method holds its lines
+    # the indent of the lines of the body of a method, in the block of the method (the line of its name is at 0): and the step of a block
     margin:
-        size_t: body 8U
+        size_t: body 4U
         size_t: step 4U
     ---
     # a refusal: the rule that names the form, and the slot of the graph where it starts, written into the refusal of the walk of Binding
@@ -78,20 +78,6 @@ Lower:
                 return: 0
             return: 2
     ---
-    # how many places the DATA of the group of the walk declares: its variables, in the order of their declaration
-    binding_to_size_t:
-        @BindingWalk: binding
-        return: size_t
-        places:
-            @lmx: data binding\group
-            size_t: count 0U
-            size_t: at 0U
-            while: at < length(data)
-                if: Binding\walk_container_at_coded_to_int\declares(binding data at 0) = 1
-                    count := count + 1U
-                at := at + 1U
-            return: count
-    ---
     # the field that is the Frame with the head return in the DATA, as its body: the TYPE of the result written as a word; 0 where the
     # DATA holds none, or its Frame holds nothing (a method with no result)
     arena_data_to_lmx:
@@ -135,65 +121,201 @@ Lower:
                 return: (cast: (@lmx) \fields\target)
             return: written
     ---
-    # the declarations text of the unit: the context record, which holds a cell for each owner of a frame, and the frame record of the
-    # owner of the method, a field for each place of its DATA, `T: name 0` as the header printer reads a field; 0 written, 1 where memory is
-    # short, 2 where a place is none that this step writes
-    job_to_int:
-        @LowerJob: job
+    # the text of the value a record was written with, as toLmx writes the record `TYPE: name value`: what follows the name; nothing written
+    # where the record has no value; 0 written, 1 where memory is short
+    arena_slot_to_int:
+        @KernelArena: arena
+        @@: slot
+        @LowerText: out
         return: int
-        declarations:
-            @ExpressionWalk: grouping job\grouping
-            @BindingWalk: binding grouping\binding
-            @KernelArena: arena binding\arena
-            @LowerText: out job\declarations
-            if: LowerOut\text_word_to_int\add(out "struct: Ctx\n    @@: cells 0\n") != 0
-                return: 1
-            if: Lower\binding_to_size_t\places(binding) = 0U
+        value_text:
+            if: Printer\arena_value_to_int\written(arena (cast: (@byte) \slot)) = 0
                 return: 0
-            if: LowerOut\text_word_to_int\add(out "struct: Frame_1\n") != 0
+            @lmx: spelled Lower\arena_slot_to_lmx\item(arena slot)
+            if: spelled = 0
                 return: 1
-            @lmx: data binding\group
-            @@: slots (cast: (@@) data\storage)
+            @char: bytes (cast: (@char) spelled\storage)
+            size_t: stop length(spelled)
+            size_t: i 0U
+            while: i < stop && bytes[i] != ':'
+                i := i + 1U
+            i := i + 2U
+            while: i < stop && bytes[i] != ' '
+                i := i + 1U
+            i := i + 1U
+            while: stop > i && (bytes[stop - 1U] = '\n' || bytes[stop - 1U] = ' ')
+                stop := stop - 1U
+            if: i >= stop
+                return: 0
+            return: LowerOut\text_bytes_count_to_int\add(out bytes + i stop - i)
+    ---
+    # the owner of the frame the group at data holds, among the owners of the unit: its index, made where it is not there (its places
+    # collected in the order of their declaration, its frame numbered where it has any, the fields of the frame record and the lines of
+    # its defaults written into the bodies of the unit); -1 where memory is short, -2 where a place is refused
+    job_data_to_int:
+        @LowerJob: job
+        @lmx: data
+        return: int
+        owner:
+            @LowerUnit: unit job\unit
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
             size_t: at 0U
-            while: at < length(data)
-                if: Binding\walk_container_at_coded_to_int\declares(binding data at 0) = 1
-                    if: Printer\arena_place\field(arena slots + at) != Printer\field\record
-                        return: Lower\job_slot_rule_to_int\refuse(job slots + at "place_form")
-                    @lmx: type Lower\arena_slot_to_lmx\recorded(arena slots + at)
-                    if: LowerOut\text_word_to_int\add(out "    ") != 0
-                        return: 1
+            while: at < unit\owner_count
+                if: unit\owners[at]\data = data
+                    return: (cast: (int) at)
+                at := at + 1U
+            if: unit\owner_count >= unit\owner_room
+                size_t: room 2U * unit\owner_room + 8U
+                @LowerOwner: grown (cast: (@LowerOwner) Memory\count_size\allocate(room sizeof(LowerOwner)))
+                if: grown = 0
+                    return: -1
+                if: unit\owner_count != 0U
+                    Memory\destination_source_count\copy(grown unit\owners unit\owner_count * sizeof(LowerOwner))
+                Memory\address\free(unit\owners)
+                unit\owners := grown
+                unit\owner_room := room
+            size_t: count 0U
+            size_t: i 0U
+            while: i < length(data)
+                if: Binding\walk_container_at_coded_to_int\declares(binding data i 0) = 1
+                    count := count + 1U
+                i := i + 1U
+            @size_t: places 0
+            if: count != 0U
+                places := (cast: (@size_t) Memory\count_size\allocate(count sizeof(size_t)))
+                if: places = 0
+                    return: -1
+            size_t: filled 0U
+            i := 0U
+            while: i < length(data)
+                if: Binding\walk_container_at_coded_to_int\declares(binding data i 0) = 1
+                    places[filled] := i
+                    filled := filled + 1U
+                i := i + 1U
+            size_t: made_at unit\owner_count
+            unit\owners[made_at]\data := data
+            unit\owners[made_at]\places := places
+            unit\owners[made_at]\count := count
+            unit\owner_count := unit\owner_count + 1U
+            if: count = 0U
+                return: (cast: (int) made_at)
+            unit\frame_count := unit\frame_count + 1U
+            unit\owners[made_at]\number := unit\frame_count
+            @LowerText: out unit\bodies
+            @@: cells (cast: (@@) data\storage)
+            # the fields of the frame record, `TYPE: name 0` each, as the header printer reads a field
+            unit\owners[made_at]\fields_start := out\used
+            size_t: place 0U
+            while: place < count
+                @@: slot cells + places[place]
+                int: field Printer\arena_place\field(arena slot)
+                if: LowerOut\text_word_to_int\add(out "    ") != 0
+                    return: -1
+                if: field = Printer\field\record
+                    @lmx: type Lower\arena_slot_to_lmx\recorded(arena slot)
                     int: spelled Lower\arena_type_text_to_int\spelled(arena type out)
                     if: spelled = 1
-                        return: 1
+                        return: -1
                     if: spelled != 0
-                        return: Lower\job_slot_rule_to_int\refuse(job slots + at "place_type")
-                    if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slots + at)) != 0 || LowerOut\text_word_to_int\add(out " 0\n") != 0
-                        return: 1
-                at := at + 1U
-            return: 0
-        # the methods text of the unit: the group that is the owner of the method, with the parameters e and f and the result for its
-        # DATA, and the method with its lines
-        methods:
+                        return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_type") - 1
+                    if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena slot)) != 0
+                        return: -1
+                else:
+                    return: 0 - Lower\job_slot_rule_to_int\refuse(job slot "place_form") - 1
+                if: LowerOut\text_word_to_int\add(out " 0\n") != 0
+                    return: -1
+                place := place + 1U
+            unit\owners[made_at]\fields_bytes := out\used - unit\owners[made_at]\fields_start
+            # the lines of the defaults: each place written with a value gets it, the rest are the zero bytes of the function
+            unit\owners[made_at]\init_start := out\used
+            place := 0U
+            while: place < count
+                @@: given cells + places[place]
+                if: Printer\arena_value_to_int\written(arena (cast: (@byte) \given)) != 0
+                    if: LowerOut\text_word_to_int\add(out "f\\") != 0 || LowerOut\text_lmx_to_int\add(out Names\arena_slot\lookup(arena given)) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0
+                        return: -1
+                    if: Lower\arena_slot_to_int\value_text(arena given out) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                        return: -1
+                place := place + 1U
+            unit\owners[made_at]\init_bytes := out\used - unit\owners[made_at]\init_start
+            return: (cast: (int) made_at)
+    ---
+    # a method the walk of Binding bound and Expression grouped, lowered into the unit: its group is met (the header of the group is
+    # written the first time), its lines are written, and its block, the line of its name and the lines, is kept; 0, 1 where it is
+    # refused (the refusal of the walk of Binding says the rule and the slot), 2 where memory is short
+    job_to_int:
+        @LowerJob: job
+        size_t: owner
+        return: int
+        method:
+            @LowerUnit: unit job\unit
             @ExpressionWalk: grouping job\grouping
             @BindingWalk: binding grouping\binding
             @KernelArena: arena binding\arena
-            @LowerText: out job\methods
-            @lmx: group_name Lower\arena_structure_to_lmx\named(arena binding\group)
             @lmx: method_name Lower\arena_structure_to_lmx\named(arena binding\code)
-            if: group_name = 0 || method_name = 0
+            if: method_name = 0
                 return: Lower\job_slot_rule_to_int\refuse(job 0 "method_name")
-            if: LowerOut\text_lmx_to_int\add(out group_name) != 0 || LowerOut\text_word_to_int\add(out ":\n    @Ctx: e\n") != 0
+            int: found Lower\job_data_to_int\owner(job binding\group)
+            if: found = -1
+                return: 2
+            if: found < 0
                 return: 1
-            if: Lower\binding_to_size_t\places(binding) != 0U
-                if: LowerOut\text_word_to_int\add(out "    @Frame_1: f\n") != 0
-                    return: 1
+            size_t: made (cast: (size_t) found)
+            if: unit\owners[made]\header_bytes = 0U
+                int: headed Lower\job_to_int\header(job made)
+                if: headed != 0
+                    return: headed
+            int: written Lower\job_to_int\lines(job)
+            if: written != 0
+                return: written
+            # the block of the method: the line of its name, then its lines
+            @LowerText: out unit\bodies
+            if: unit\method_count >= unit\method_room
+                size_t: room 2U * unit\method_room + 16U
+                @LowerMethod: grown (cast: (@LowerMethod) Memory\count_size\allocate(room sizeof(LowerMethod)))
+                if: grown = 0
+                    return: 2
+                if: unit\method_count != 0U
+                    Memory\destination_source_count\copy(grown unit\methods unit\method_count * sizeof(LowerMethod))
+                Memory\address\free(unit\methods)
+                unit\methods := grown
+                unit\method_room := room
+            size_t: at unit\method_count
+            unit\methods[at]\code := binding\code
+            unit\methods[at]\start := out\used
+            if: LowerOut\text_lmx_to_int\add(out method_name) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0 || LowerOut\text_bytes_count_to_int\add(out job\body\bytes job\body\used) != 0
+                return: 2
+            unit\methods[at]\bytes := out\used - unit\methods[at]\start
+            unit\method_count := unit\method_count + 1U
+            # how deep the groups above the methods go, which the stack of the walk over them is made for
+            size_t: levels 2U
+            @lmx: up binding\code\parent
+            while: up != 0
+                levels := levels + 1U
+                up := up\parent
+            if: levels > unit\depth
+                unit\depth := levels
+            return: 0
+        # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the frame
+        # where the group has places, then the TYPE of the result written after return
+        header:
+            @LowerUnit: unit job\unit
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
+            @LowerText: out unit\bodies
+            unit\owners[owner]\header_start := out\used
+            if: LowerOut\text_word_to_int\add(out "@Ctx: e\n") != 0
+                return: 2
+            if: unit\owners[owner]\number != 0U
+                if: LowerOut\text_word_to_int\add(out "@Frame_") != 0 || LowerOut\text_number_to_int\write(out unit\owners[owner]\number) != 0 || LowerOut\text_word_to_int\add(out ": f\n") != 0
+                    return: 2
             @lmx: result Lower\arena_data_to_lmx\returned(arena binding\group)
             if: result != 0
-                if: LowerOut\text_word_to_int\add(out "    return: ") != 0 || LowerOut\text_lmx_to_int\add(out result) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
-                    return: 1
-            if: LowerOut\text_word_to_int\add(out "    ") != 0 || LowerOut\text_lmx_to_int\add(out method_name) != 0 || LowerOut\text_word_to_int\add(out ":\n") != 0
-                return: 1
-            return: Lower\job_to_int\lines(job)
+                if: LowerOut\text_word_to_int\add(out "return: ") != 0 || LowerOut\text_lmx_to_int\add(out result) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                    return: 2
+            unit\owners[owner]\header_bytes := out\used - unit\owners[owner]\header_start
+            return: 0
         # the lines of the CODE of the method: the lists that are open, the next root of each, and the indent of its lines
         lines:
             @ExpressionWalk: grouping job\grouping
@@ -279,7 +401,7 @@ Lower:
         expression:
             @ExpressionWalk: grouping job\grouping
             @KernelArena: arena grouping\binding\arena
-            @LowerText: out job\methods
+            @LowerText: out job\body
             job\top := 0U
             if: Lower\job_item_to_int\push(job start) != 0
                 return: 2
@@ -363,7 +485,7 @@ Lower:
             @ExpressionWalk: grouping job\grouping
             @BindingWalk: binding grouping\binding
             @KernelArena: arena binding\arena
-            @LowerText: out job\methods
+            @LowerText: out job\body
             @@: slot Expression\walk_node_to_ref\slot(grouping item)
             int: field Printer\arena_place\field(arena slot)
             if: field = Printer\field\group
@@ -405,7 +527,7 @@ Lower:
             @ExpressionWalk: grouping job\grouping
             @BindingWalk: binding grouping\binding
             @KernelArena: arena binding\arena
-            @LowerText: out job\methods
+            @LowerText: out job\body
             # a comma wraps the expression it ends in a group of its own, which the line stands for
             size_t: item Expression\walk_node_to_size_t\unwrapped(grouping root)
             int: form Expression\walk_node_to_int\form(grouping item)
@@ -413,9 +535,14 @@ Lower:
             if: form = Expression\forms\infix
                 if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) ":=") = 0
                     return: Lower\job_slot_rule_to_int\refuse(job slot "statement")
+                # the head of an assignment is a place the printers write as an assignment head: a dereference of a place is not one yet
+                # (the request H5 to P2), so it is refused by its rule and not written through a temporary
+                size_t: head Expression\walk_node_to_size_t\left(grouping item)
+                if: Expression\walk_node_to_int\form(grouping head) = Expression\forms\prefix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping head)) "\\") != 0
+                    return: Lower\job_slot_rule_to_int\refuse(job Expression\walk_node_to_ref\slot(grouping head) "deref_head")
                 if: LowerOut\text_count_to_int\spaces(out indent) != 0
                     return: 2
-                int: written Lower\job_node_to_int\expression(job Expression\walk_node_to_size_t\left(grouping item))
+                int: written Lower\job_node_to_int\expression(job head)
                 if: written != 0
                     return: written
                 if: LowerOut\text_word_to_int\add(out " := ") != 0
@@ -469,7 +596,7 @@ Lower:
             @ExpressionWalk: grouping job\grouping
             @BindingWalk: binding grouping\binding
             @KernelArena: arena binding\arena
-            @LowerText: out job\methods
+            @LowerText: out job\body
             @@: slot Expression\walk_node_to_ref\slot(grouping root)
             @lmx: head Names\arena_slot\lookup(arena slot)
             size_t: opened Expression\walk_node_to_size_t\opened(grouping root)
@@ -518,7 +645,7 @@ Lower:
         declaration:
             @ExpressionWalk: grouping job\grouping
             @KernelArena: arena grouping\binding\arena
-            @LowerText: out job\methods
+            @LowerText: out job\body
             @@: slot Expression\walk_node_to_ref\slot(grouping root)
             size_t: list Expression\walk_node_to_size_t\opened(grouping root) - 1U
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
@@ -542,30 +669,27 @@ Lower:
                 return: 2
             return: 0
     ---
-    # the lowering of the method the walk of Binding bound and Expression grouped: the declarations and the methods text of its unit,
-    # written into the two texts the caller gives; 0 written, 1 refused (the refusal of the walk of Binding says the rule and the slot), 2
-    # where memory is short
-    grouping_declarations_methods_to_int:
+    # the lowering of a method the walk of Binding bound and Expression grouped, into the unit: 0 written, 1 refused (the refusal of the walk
+    # of Binding says the rule and the slot), 2 where memory is short
+    unit_grouping_to_int:
+        @LowerUnit: unit
         @ExpressionWalk: grouping
-        @LowerText: declarations
-        @LowerText: methods
         return: int
-        unit:
+        method:
             @LowerJob: job (cast: (@LowerJob) Memory\count_size\allocate(1U sizeof(LowerJob)))
             if: job = 0
                 return: 2
+            job\unit := unit
             job\grouping := grouping
-            job\declarations := declarations
-            job\methods := methods
+            job\body := LowerOut\to_ref_text\new()
             job\room := 12U * grouping\node_count + 64U
             job\stack := (cast: (@size_t) Memory\count_size\allocate(job\room sizeof(size_t)))
             job\block_room := grouping\binding\list_count + 2U
             job\blocks := (cast: (@size_t) Memory\count_size\allocate(job\block_room * 3U sizeof(size_t)))
             int: outcome 2
-            if: job\stack != 0 && job\blocks != 0
-                outcome := Lower\job_to_int\declarations(job)
-                if: outcome = 0
-                    outcome := Lower\job_to_int\methods(job)
+            if: job\body != 0 && job\stack != 0 && job\blocks != 0
+                outcome := Lower\job_to_int\method(job)
+            LowerOut\text_to_int\release(job\body)
             Memory\address\free(job\stack)
             Memory\address\free(job\blocks)
             Memory\address\free(job)

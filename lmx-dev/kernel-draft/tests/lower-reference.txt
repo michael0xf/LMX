@@ -1,24 +1,31 @@
-== return_place 63 57 80
+== return_place 63 79 176
 probe:
     int: a 1
     return: int
     run:
         return: a
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
 probe:
     @Ctx: e
     @Frame_1: f
     return: int
     run:
         return: f\a
-== no_places 50 28 62
+== no_places 50 50 62
 probe:
     return: int
     run:
         return: 7
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 probe:
@@ -26,26 +33,33 @@ probe:
     return: int
     run:
         return: 7
-== void_method 44 57 62
+== void_method 44 79 158
 probe:
     int: a 1
     run:
         a := 2
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
 probe:
     @Ctx: e
     @Frame_1: f
     run:
         f\a := 2,
-== local_literal 67 28 79
+== local_literal 67 50 79
 probe:
     return: int
     run:
         int: x 5
         return: x
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 probe:
@@ -54,7 +68,7 @@ probe:
     run:
         int: x 5
         return: x
-== local_expression 116 70 123
+== local_expression 116 92 237
 probe:
     int: a 1
     int: b 2
@@ -63,11 +77,18 @@ probe:
         int: x a + b
         x := x * 2
         return: x
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
     int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
 probe:
     @Ctx: e
     @Frame_1: f
@@ -76,7 +97,7 @@ probe:
         int: x f\a + f\b
         x := x * 2,
         return: x
-== decl_expression_only 97 70 103
+== decl_expression_only 97 92 217
 probe:
     int: a 1
     int: b 2
@@ -84,11 +105,18 @@ probe:
     run:
         int: x a + b
         return: x
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
     int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
 probe:
     @Ctx: e
     @Frame_1: f
@@ -96,13 +124,14 @@ probe:
     run:
         int: x f\a + f\b
         return: x
-== assign_after_literal_decl 82 28 95
+== assign_after_literal_decl 82 50 95
 probe:
     return: int
     run:
         int: x 5
         x := 2
         return: x
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 probe:
@@ -112,7 +141,7 @@ probe:
         int: x 5
         x := 2,
         return: x
-== assign_after_expression_decl 99 57 117
+== assign_after_expression_decl 99 79 213
 probe:
     int: a 1
     return: int
@@ -120,10 +149,16 @@ probe:
         int: x a + 1
         x := 2
         return: x
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
 probe:
     @Ctx: e
     @Frame_1: f
@@ -132,17 +167,23 @@ probe:
         int: x f\a + 1
         x := 2,
         return: x
-== assign_then_return 78 57 98
+== assign_then_return 78 79 194
 probe:
     int: a 1
     return: int
     run:
         a := 1
         return: a
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
 probe:
     @Ctx: e
     @Frame_1: f
@@ -150,7 +191,14 @@ probe:
     run:
         f\a := 1,
         return: f\a
-== priorities 97 83 92
+== refuse_deref_head 79 10 0
+probe:
+    @int: p
+    return: int
+    run:
+        \p := 3
+        return: \p
+deref_head== priorities 97 105 224
 probe:
     int: a 1
     int: b 2
@@ -158,19 +206,27 @@ probe:
     return: int
     run:
         return: a + b * c
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
     int: b 0
     int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
 probe:
     @Ctx: e
     @Frame_1: f
     return: int
     run:
         return: f\a + f\b * f\c
-== brackets_kept 99 83 94
+== brackets_kept 99 105 226
 probe:
     int: a 1
     int: b 2
@@ -178,19 +234,27 @@ probe:
     return: int
     run:
         return: (a + b) * c
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
     int: b 0
     int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
 probe:
     @Ctx: e
     @Frame_1: f
     return: int
     run:
         return: (f\a + f\b) * f\c
-== chain_and_logic 138 83 145
+== chain_and_logic 138 105 277
 probe:
     int: a 1
     int: b 2
@@ -199,12 +263,20 @@ probe:
     run:
         return: a - b - c
         return: a = b && b != c || c < a
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
     int: b 0
     int: c 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
+        f\c := 3,
 probe:
     @Ctx: e
     @Frame_1: f
@@ -212,7 +284,7 @@ probe:
     run:
         return: f\a - f\b - f\c
         return: f\a = f\b && f\b != f\c || f\c < f\a
-== if_while 215 57 233
+== if_while 215 79 329
 probe:
     int: a 1
     return: int
@@ -225,10 +297,16 @@ probe:
             if: i = 6
                 continue
         return: i
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
 probe:
     @Ctx: e
     @Frame_1: f
@@ -242,34 +320,46 @@ probe:
             if: i = 6
                 continue
         return: i
-== prefix 84 70 90
+== prefix 84 92 204
 probe:
     int: a 1
     int: b 2
     return: int
     run:
         return: - a + ! b
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     int: a 0
     int: b 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+        f\a := 1,
+        f\b := 2,
 probe:
     @Ctx: e
     @Frame_1: f
     return: int
     run:
         return: - f\a + ! f\b
-== deref_read 63 58 84
+== deref_read 63 80 162
 probe:
     @int: p
     return: int
     run:
         return: \p
+include: "<string.h>"
 struct: Ctx
     @@: cells 0
 struct: Frame_1
     @int: p 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
 probe:
     @Ctx: e
     @Frame_1: f

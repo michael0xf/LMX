@@ -164,14 +164,19 @@ Executor:
                 return: status\invalid
             @lmx: thread (cast: (@lmx) \fields\thread)
             @ThreadFields: thread_fields Thread\item_to_ref_ThreadFields\fields(thread)
+            # the executor's own loop is R0's work: R0 is current while the loop runs, and the previous Thread is restored after it
+            @lmx: previous Thread\ref_lmx\current()
+            Thread\item\make_current(thread)
             while: Thread\item_to_int\running(thread) != 0 && Memory\flag\load(thread_fields\success) = 0
                 int: outcome item_entry_ticks_now\step(item entry 1U Clock\ulong\now())
                 if: outcome = status\done
                     break
                 if: outcome != status\ok
+                    Thread\item\make_current(previous)
                     return: status\invalid
                 # R0 gets its next step in the next millisecond slot, as a Thread on its own lane does: the loop does not spin
                 Platform\ms\milliseconds(1U)
+            Thread\item\make_current(previous)
             # a refused turn of R0 refuses the run
             if: \thread_fields\body_status != 0
                 return: status\invalid

@@ -125,6 +125,11 @@ Message:
                 thread\api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\mail_api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\requests := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
+                # the four counters of the Thread, one size_t value record each, made here with the other slots of every Thread
+                thread\allocations := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
+                thread\growth := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
+                thread\searches := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
+                thread\name_rows := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             \roots\owner := item

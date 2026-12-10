@@ -24,6 +24,55 @@ Thread:
                 return: 0
             return: (cast: (@ThreadFields) item\storage)
         ---
+    # the counters of the current Thread: a Thread owns its counters, so there are no globals; with no current Thread
+    # (a pure C carrier) an increment is skipped and a read is 0
+    count:
+        allocation:
+            Thread\count\add\run(0)
+        growth:
+            Thread\count\add\run(1)
+        search:
+            Thread\count\add\run(2)
+        name_row:
+            Thread\count\add\run(3)
+        value:
+            int: which
+            return: size_t
+            run:
+                # 4 is the diagnostic of increments made with no current Thread, kept per OS thread (thread_tls.lm2)
+                if: which = 4
+                    return: c.lmx_unattributed
+                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                if: fields = 0
+                    return: 0U
+                @@: slot (cast: (@@) fields\allocations)
+                if: which = 1
+                    slot := (cast: (@@) fields\growth)
+                if: which = 2
+                    slot := (cast: (@@) fields\searches)
+                if: which = 3
+                    slot := (cast: (@@) fields\name_rows)
+                @size_t: counted (cast: (@size_t) slot)
+                return: \counted
+        add:
+            int: which
+            return: int
+            run:
+                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
+                if: fields = 0
+                    c.lmx_unattributed := c.lmx_unattributed + 1U
+                    return: 0
+                @@: slot (cast: (@@) fields\allocations)
+                if: which = 1
+                    slot := (cast: (@@) fields\growth)
+                if: which = 2
+                    slot := (cast: (@@) fields\searches)
+                if: which = 3
+                    slot := (cast: (@@) fields\name_rows)
+                @size_t: value (cast: (@size_t) slot)
+                \value := \value + 1U
+                return: 1
+        ---
     ref_lmx:
         return: @lmx
         current:
@@ -433,7 +482,6 @@ Thread:
                 return: status\invalid
             if: \fields\state = state\turn
                 \fields\state := state\idle
-            Thread\item\make_current(0)
             if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
                 Memory\flag_value\store(fields\handoff_ready 1)
                 Memory\flag_value\store(fields\running 0)
@@ -646,6 +694,8 @@ Thread:
             arena\context\ticks := ticks
             arena\context\now := now
             @lmx: previous ref_lmx\current()
+            # the scheduler works for this subject: its activation, its collection and its turn bookkeeping are counted on it
+            Thread\item\make_current(item)
             int: outcome activation\enter(arena\context)
             Thread\item\make_current(previous)
             return: outcome

@@ -172,7 +172,7 @@ Arena:
             # the page index, the activation context of the arena's Thread and the scratch of its collections go with it
             unindex()
             if: arena\context != 0
-                c.lmx_callback_release(arena\context\packet)
+                Platform\callback_release\release(arena\context\packet)
                 Memory\address\free(arena\context)
                 arena\context := 0
             if: arena\scratch != 0

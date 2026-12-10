@@ -116,23 +116,25 @@ Memory:
     statistics:
         return: size_t
         allocations:
-            return: c.lmx_allocations()
+            return: Thread\count\value\run(0)
         growth:
-            return: c.lmx_growth()
+            return: Thread\count\value\run(1)
         searches:
-            return: c.lmx_searches()
+            return: Thread\count\value\run(2)
         name_rows:
-            return: c.lmx_name_rows()
+            return: Thread\count\value\run(3)
+        unattributed:
+            return: Thread\count\value\run(4)
         ---
     observed:
         allocation:
-            c.lmx_count_allocation()
+            Thread\count\allocation()
         growth:
-            c.lmx_count_growth()
+            Thread\count\growth()
         search:
-            c.lmx_count_search()
+            Thread\count\search()
         name_row:
-            c.lmx_count_name_row()
+            Thread\count\name_row()
         ---
     flag:
         @int: flag

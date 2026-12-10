@@ -176,13 +176,26 @@ NamesCheck:
             while: i < count
                 used := used + (cast: (size_t) c.snprintf(source + used 16U "%c%u: v\n" letter (cast: (uint) i)))
                 i := i + 1U
+            # the counter is the current Thread's: the measurement runs with a Thread of its own made current, and the previous one is restored
+            @KernelArena: thread_arena Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) 8192U)
+            if: thread_arena = 0
+                return: 0U
+            @lmx: thread_graph Graph\arena_parent_count\create(thread_arena 0 0U)
+            @lmx: thread Thread\arena_graph_limit\create(thread_arena thread_graph 100000U)
+            if: thread = 0
+                return: 0U
+            @lmx: previous Thread\ref_lmx\current()
+            Thread\item\make_current(thread)
             size_t: before Memory\statistics\name_rows()
             @P0Document: document Parser\arena_source_count\parse(arena source used)
             Memory\address\free(source)
             if: document = 0 || document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                Thread\item\make_current(previous)
                 return: 0U
             Parser\document\close(document)
-            return: (Memory\statistics\name_rows() - before) / count
+            size_t: rows (Memory\statistics\name_rows() - before) / count
+            Thread\item\make_current(previous)
+            return: rows
     ---
     many:
         @KernelArena: canonical

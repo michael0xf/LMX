@@ -200,7 +200,7 @@ def percent(priority, code):
 # the priority of a word that names an operation is the PRIORITY in the DATA of what it names (EXPRESSION_ALGORITHM, grammar 3.6): a number,
 # the priority of a sign that sys\priority gives, or an expression of those, all known before the program runs. The operation has an explicit
 # ready constant PRIORITY (semantics 6.2) and no priority is made up (L2, the queries of priority): a word whose target has none, or none that is a
-# static integer from 0 to the largest int, is E19 at the word; one that is not defined (1 / 0) is E18 at the declaration; a string of
+# static integer that an int holds (a negative one too: it binds looser than the assignment), is E19 at the word; one that is not defined (1 / 0) is E18 at the declaration; a string of
 # sys\priority that names no sign is B10 at the string. The path of E19 is the last word of the path that names the operation
 PRIORITIES = {
     "priority_of_a_sum": (percent('sys\\priority("+")', "200 Percent\\addPercent 5 * 2"), "list code\n  (addPercent 200 (* 5 2))\n"),
@@ -214,7 +214,12 @@ PRIORITIES = {
     "refuse_priority_of_a_name": (percent("x", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
     "refuse_priority_of_a_prefix_only_sign": (percent('sys\\priority("!")', "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
     "refuse_priority_floating": (percent("1.5", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
-    "refuse_priority_negative": (percent("-5", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
+    "priority_negative_binds_outside_assignment": (percent("-5", "x := 200 Percent\\addPercent 5"), "list code\n  (addPercent (:= x 200) 5)\n"),
+    "priority_positive_below_assignment_is_the_same": (percent("5", "x := 200 Percent\\addPercent 5"), "list code\n  (addPercent (:= x 200) 5)\n"),
+    "priority_above_assignment_binds_inside": (percent("11", "x := 200 Percent\\addPercent 5"), "list code\n  (:= x (addPercent 200 5))\n"),
+    "priority_least_int_suffix": ("Suffixed:\n    @int: left\n    int: depth\n    const: int: PRIORITY -2147483648\n    inc:\n        return: 0\n"
+                                   "probe:\n    int: x 1\n    return: int\n    run:\n        x := 3 Suffixed\\inc\n", "list code\n  (post inc (:= x 3))\n"),
+    "refuse_priority_below_int": (percent("-3000000000", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
     "refuse_priority_beyond_int": (percent("3000000000", "200 Percent\\addPercent 5 * 2"), "refused E19 1 2 3\n"),
     "refuse_priority_of_an_unknown_name": (percent('sys\\priority("nosuch")', "200 Percent\\addPercent 5 * 2"), "refused B10 0 3 0 3 0\n"),
     "refuse_priority_name_in_code": ("probe:\n    int: x 1\n    return: int\n    run:\n        x := sys\\priority(\"nosuch\")\n", "refused B10 0 2 4 0\n"),

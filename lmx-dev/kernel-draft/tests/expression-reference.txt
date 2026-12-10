@@ -2592,12 +2592,74 @@ probe:
     run:
         200 Percent\addPercent 5 * 2
 refused E19 1 2 3
-== refuse_priority_negative 242 18
+== priority_negative_binds_outside_assignment 243 38
 Percent:
     @int: left
     int: depth
     @int: right
     const: int: PRIORITY -5
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        x := 200 Percent\addPercent 5
+list code
+  (addPercent (:= x 200) 5)
+== priority_positive_below_assignment_is_the_same 242 38
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 5
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        x := 200 Percent\addPercent 5
+list code
+  (addPercent (:= x 200) 5)
+== priority_above_assignment_binds_inside 243 38
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY 11
+    return: int
+    addPercent:
+        return: \left + \left * \right / 100
+probe:
+    int: x 1
+    return: int
+    run:
+        x := 200 Percent\addPercent 5
+list code
+  (:= x (addPercent 200 5))
+== priority_least_int_suffix 177 32
+Suffixed:
+    @int: left
+    int: depth
+    const: int: PRIORITY -2147483648
+    inc:
+        return: 0
+probe:
+    int: x 1
+    return: int
+    run:
+        x := 3 Suffixed\inc
+list code
+  (post inc (:= x 3))
+== refuse_priority_below_int 251 18
+Percent:
+    @int: left
+    int: depth
+    @int: right
+    const: int: PRIORITY -3000000000
     return: int
     addPercent:
         return: \left + \left * \right / 100

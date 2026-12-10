@@ -268,7 +268,8 @@ Expression:
         # takes from: the priority that the PRIORITY in the DATA of that Structure has, a constant that is a number, which the builder
         # made a record of, or an expression of records alone (sys\priority("+") + 20), which Extent reads. The book (6.2) says that "the
         # operation has an explicit ready constant PRIORITY": a Structure named by a word as an operation whose DATA has none, or none that
-        # is a static integer from 0 to the largest int, is E19 at the word (no common priority is made up); one whose PRIORITY is not
+        # is a static integer that an int holds, a negative one too (it binds looser than the assignment), is E19 at the word (no common
+        # priority is made up); one whose PRIORITY is not
         # defined (1 / 0) is E18 at its declaration. It is made before the grouping, which asks for the rows and cannot ask Extent,
         # whose grouping it would be: 0, 1 where one is refused, -1 where memory is short
         priorities:
@@ -313,11 +314,14 @@ Expression:
                             where := found\slot
                         Memory\address\free(found)
                         return: Expression\walk_rule_slot_to_int\refused(walk rule where)
-                if: found\state != Static\states\known || found\negative != 0 || found\magnitude > 2147483647ULL
+                if: found\state != Static\states\known || (found\negative = 0 && found\magnitude > 2147483647ULL) || (found\negative != 0 && found\magnitude > 2147483648ULL)
                     Memory\address\free(found)
                     return: Expression\walk_rule_slot_to_int\refused(walk "E19" result\key)
                 @ExpressionSign: row walk\words + walk\word_count
-                row\priority := (cast: (int) found\magnitude)
+                longlong: level (cast: (longlong) found\magnitude)
+                if: found\negative != 0
+                    level := 0LL - level
+                row\priority := (cast: (int) level)
                 # the argument of a prefix operation that is a word binds as that of the unary + and - does
                 row\threshold := 130
                 row\kind := Expression\kinds\word
@@ -473,12 +477,13 @@ Expression:
     ---
     walk_priority_rightward_to_int:
         @ExpressionWalk: walk
-        int: priority
+        longlong: priority
         int: rightward
         return: int
         # reduces what waits on the stack for its argument and binds tighter than an operation of priority, or as tight where that one
         # binds to the left: a prefix operation holds its argument by its threshold, and so it is reduced only by a priority below it.
-        # 0, or 1 where one is refused
+        # The priority is compared in a wider type than the int the priorities are, so that the least int, which a PRIORITY may be, has a
+        # priority below it to reduce by (the one of a suffix is one less). 0, or 1 where one is refused
         reduced:
             while: walk\step_count != 0U
                 @ExpressionStep: top walk\steps + (walk\step_count - 1U)
@@ -866,7 +871,7 @@ Expression:
             if: template = 0 || sign = 0
                 return: Expression\walk_rule_slot_to_int\refused(walk "E7" slot)
             if: template = Operand\shapes\bilateral
-                if: Expression\walk_priority_rightward_to_int\reduced(walk sign\priority sign\rightward) != 0
+                if: Expression\walk_priority_rightward_to_int\reduced(walk (cast: (longlong) sign\priority) sign\rightward) != 0
                     return: 1
                 Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\infix sign\priority)
                 walk\have := 0
@@ -877,7 +882,7 @@ Expression:
                 Expression\walk_slot_form_strength_to_int\pushed(walk slot Expression\forms\prefix sign\threshold)
                 walk\have := 0
                 return: 0
-            if: Expression\walk_priority_rightward_to_int\reduced(walk sign\priority - 1 1) != 0
+            if: Expression\walk_priority_rightward_to_int\reduced(walk (cast: (longlong) sign\priority) - 1 1) != 0
                 return: 1
             if: Expression\walk_slot_form_to_int\wrapped(walk slot Expression\forms\suffix) != 0
                 return: 1

@@ -29,9 +29,17 @@ def digest(data):
     return hashlib.sha256(data.replace(b"\r\n", b"\n")).hexdigest()
 
 
+def retired(repo):
+    """The imports a recorded revision retired (provenance/parser-tests.json, removed_by): the check of the documents forbids their return; their
+    counterparts are the pending cohort of tests/parser/current/imported_revision_2026-12-01."""
+    inventory = json.loads((repo / "provenance/parser-tests.json").read_text(encoding="utf-8"))
+    return {item["sha256"] for item in inventory["files"] if item.get("removed_by")}
+
+
 def candidates(repo):
     """(origin, name for the file, source text, where the file is) of every source to port."""
     found = []
+    gone = retired(repo)
     # the old worked version's lmx tests: the contract of its tree, its tests, its fixtures; those the imported suite holds are read there
     imported = repo / "tests/parser/imported"
     held = {}
@@ -41,6 +49,8 @@ def candidates(repo):
     for path in sorted(list((OLD_WORKED / "tests").glob("*.lmx")) + list((OLD_WORKED / "tests/p0_tree_contract").glob("*.lmx"))
                        + list((OLD_WORKED / "tests/fixtures").glob("*.lmx"))):
         data = path.read_bytes()
+        if hashlib.sha256(data).hexdigest() in gone:
+            continue
         here = held.get(digest(data))
         relative = path.relative_to(OLD_WORKED / "tests").as_posix()
         target = here if here is not None else imported / "01-old-worked/tests" / relative
@@ -94,6 +104,7 @@ def main():
     news = lc.new_trees(probe, str(workdir), names)
     records, rows = [], []
     classes = collections.Counter()
+    recorded = {record["path"] for record in json.loads((current / "expectations.json").read_text(encoding="utf-8"))}
     for (origin, name, text, target, copy), file in zip(items, names):
         path = workdir / file
         plain = lc.old_tree(lc.OLD, path)
@@ -123,7 +134,7 @@ def main():
             else:
                 kind = "UNEXPLAINED"
         classes[kind] += 1
-        rows.append((origin, str(target.relative_to(repo)).replace("\\", "/"), kind))
+        rows.append((origin, str(target.relative_to(repo)).replace("\\", "/"), kind, "yes" if str(target.relative_to(repo)).replace("\\", "/") in recorded else "no"))
         if not kind.startswith("SAME"):
             continue
         record = {"path": str(target.relative_to(repo)).replace("\\", "/")}
@@ -136,7 +147,7 @@ def main():
         record["authority"] = AUTHORITY.format(extra=extra)
         record["history"] = f"added by Sonnet, 10 Dec 2026, from {origin} (PARSER-LEVELS.md, the tests section)"
         records.append((record, text, target, copy))
-    pathlib.Path(plan).write_text("origin\tfile\tclass\n" + "".join("\t".join(row) + "\n" for row in rows), encoding="utf-8", newline="\n")
+    pathlib.Path(plan).write_text("origin\tfile\tclass\thas a record\n" + "".join("\t".join(row) + "\n" for row in rows), encoding="utf-8", newline="\n")
     for kind, count in sorted(classes.items()):
         print(f"{count:5d}  {kind}")
     print(len(items), "sources;", len(records), "records to write")

@@ -743,6 +743,9 @@ L1EmitExpr:
                     int: declared_record 0
                     if: spelled = 0 && stars > 0U && L1Headers\declared\named(arena unit_declarations base_text base_size) != 0
                         declared_record := 1
+                    # a function pointer type the unit declares is cast to by value, by its name: the cast of a raw address to a callable (H10)
+                    if: spelled = 0 && stars = 0U && L1Headers\declared\named(arena unit_declarations base_text base_size 1) != 0
+                        declared_record := 1
                     if: spelled = 0 && declared_record = 0
                         return: refusal\refuse(rule\cast_type(), name)
                     if: operand_begin\check(name) != 0
@@ -1002,7 +1005,15 @@ L1EmitExpr:
                             @@: call_cell L1Graph\slot_at\address(job\list call_at)
                             one\step(call_cell)
                         else:
-                            one\step(cell)
+                            # an @ path of the unit that ends in a method that is not called is the address of its function (H10)
+                            size_t: address_at path_address\of(list := job\list, start := start)
+                            if: address_at != 0U
+                                job\at := address_at + 1U
+                                @@: address_cell L1Graph\slot_at\address(job\list address_at)
+                                if: path_address\write(last := address_cell) != 0
+                                    failed := 1
+                            else:
+                                one\step(cell)
         ---
         return: 0
     ---
@@ -1032,6 +1043,55 @@ L1EmitExpr:
                 k := k + 1U
             return: 0U
         ---
+    ---
+    # the index of the last word of the @ path that starts at start in list when the path is the address of a method of the unit: a word that
+    # starts with @, then steps and plain words, the last one bound as a Structure by name (not called). 0 where the cells are no such path (H10)
+    path_address:
+        @lmx: list
+        size_t: start
+        @@: last
+        return: size_t
+        of:
+            if: calls = 0
+                return: 0U
+            size_t: count L1Graph\slots\count(list)
+            if: start + 2U >= count
+                return: 0U
+            @@: first L1Graph\slot_at\address(list start)
+            @lmx: first_name L1Graph\cell_name\lookup(arena first)
+            if: first_name = 0 || length(first_name) < 2U || (cast: (@char) first_name\storage)[0] != '@' || plain_word\check(first) = 0
+                return: 0U
+            size_t: k start + 1U
+            size_t: end_at 0U
+            while: k + 1U < count
+                @@: step L1Graph\slot_at\address(list k)
+                @@: word L1Graph\slot_at\address(list k + 1U)
+                if: path_part\check(step) = 0 || path_part\check(word) = 0 || plain_word\check(word) = 0
+                    return: 0U
+                @lmx: step_name L1Graph\cell_name\lookup(arena step)
+                if: length(step_name) != 1U || (cast: (int) ((cast: (@byte) step_name\storage)[0])) != 92
+                    return: 0U
+                end_at := k + 1U
+                k := k + 2U
+            if: end_at = 0U
+                return: 0U
+            @@: end_cell L1Graph\slot_at\address(list end_at)
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, end_cell)
+            if: bound != 0 && bound\noun = Binding\nouns\name && bound\kind = Binding\denotes\structure
+                return: end_at
+            return: 0U
+        ---
+        # the C name of the function whose address the path ending at last holds, as an operand; 1 where refused
+        write:
+            @BindingResult: bound Binding\walk_slot_to_ref_result\result(calls, last)
+            if: operand_begin\check(0) != 0
+                return: 1
+            @char: callee L1Callee\reference(arena := arena, unit_body := callee_root, result := bound, refused_rule := refused_rule, refused_node := refused_node)
+            if: callee = 0
+                return: 1
+            word\add(callee)
+            Memory\address\free(callee)
+            return: operand_done\mark(0)
     ---
     # a name cell with no Structure value and no step: the first word of a path
     plain_word:

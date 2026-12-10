@@ -38,6 +38,18 @@ L1Callee:
         if: result = 0 || result\noun != Binding\nouns\call || result\kind != Binding\denotes\method
             refusal\refuse(rule\not_a_method(), 0)
             return: 0
+        return: c_name()
+    ---
+    # the C name of the method whose address is written, @Group\method: the last word of the path is bound as a name that is a Structure of the
+    # unit, as a new text; 0 where refused. The address of a method is its C function (L1 section 8, P5-LOWERING section 7.1)
+    reference:
+        if: result = 0 || result\noun != Binding\nouns\name || result\kind != Binding\denotes\structure
+            refusal\refuse(rule\not_a_method(), 0)
+            return: 0
+        return: c_name()
+    ---
+    # the name of the path of the method that result holds, the C name of that path (L1CName): the same for a call and for an address
+    c_name:
         @lmx: target_name L1Graph\cell_name\lookup(arena result\target)
         if: target_name = 0 || length(target_name) = 0U
             refusal\refuse(rule\no_name(), 0)

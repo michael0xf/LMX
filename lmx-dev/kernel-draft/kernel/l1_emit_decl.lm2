@@ -366,6 +366,16 @@ L1EmitDecl:
                 i := L1Graph\first_active\index(arena structure i + 1U)
             return: 0
     ---
+    # the name of a struct as C writes it: the layout record lmx is the C struct Lmx (the system TYPE lmx has the same spelling, L1Text ctype; H4b),
+    # any other name is written as it is
+    struct_name:
+        @lmx: name
+        return: int
+        write:
+            if: L1Text\words\equals\text((cast: (@char) name\storage) length(name) "lmx") != 0
+                return: text_put\add("Lmx")
+            return: ident_put\write((cast: (@char) name\storage) length(name))
+    ---
     # typedef struct NAME NAME; for a struct whose name is given
     struct_forward:
         @KernelArena: arena
@@ -374,7 +384,7 @@ L1EmitDecl:
         write:
             if: name = 0
                 return: refusal\refuse(rule\name(), 0)
-            if: text_put\add("typedef struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0
+            if: text_put\add("typedef struct ") != 0 || struct_name\write(name) != 0 || text_put\add(" ") != 0 || struct_name\write(name) != 0
                 return: refusal\refuse(0, name)
             if: text_put\add(";\n") != 0
                 return: refusal\refuse(0, name)
@@ -389,7 +399,7 @@ L1EmitDecl:
             @lmx: name L1Headers\frame\name\of(arena value)
             if: name = 0
                 return: refusal\refuse(rule\name(), 0)
-            if: text_put\add("struct ") != 0 || ident_put\write((cast: (@char) name\storage) length(name)) != 0 || text_put\add(" {\n") != 0
+            if: text_put\add("struct ") != 0 || struct_name\write(name) != 0 || text_put\add(" {\n") != 0
                 return: refusal\refuse(0, name)
             if: fields\write(arena L1Headers\frame\fields\of(arena value)) != 0
                 return: refusal\refuse(0, name)

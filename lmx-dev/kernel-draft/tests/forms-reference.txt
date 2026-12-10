@@ -230,4 +230,50 @@ probe:
     return: @@
     run:
         return: cast: (@@) e\cells[3]
-((void **)e -> cells[3])
+((void **)e -> cells[3])== struct_lmx_forward 68 50 23
+struct: lmx
+    @lmx: parent
+    size_t: length 0
+    @@: storage 0
+probe:
+    return: int
+    run:
+        return: 0
+typedef struct Lmx Lmx;== struct_lmx_definition 68 50 73
+struct: lmx
+    @lmx: parent
+    size_t: length 0
+    @@: storage 0
+probe:
+    return: int
+    run:
+        return: 0
+struct Lmx {
+    Lmx * parent;
+    size_t length;
+    void ** storage;
+};== fnptr_two_params 103 62 49
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 0
+typedef int (*Bridge_1)(Ctx * e, Frame_1 * args);== fnptr_local_cast_call 103 142 39
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_a
+        Bridge_1: p cast: (Bridge_1) e\cells[0]
+        return: p(e, @lm_a)
+Bridge_1 p = ((Bridge_1)e -> cells[0]);

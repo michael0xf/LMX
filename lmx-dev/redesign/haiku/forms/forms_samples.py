@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parents[4]
 OUT = ROOT / "lmx-dev/kernel-draft/tests/forms-reference.txt"
 
 DECLARATIONS = "struct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    int: a 0\n"
+FNPTR_DECLARATIONS = DECLARATIONS + "fnptr: Bridge_1 (@Ctx: e; @Frame_1: args) int\n"
 # a Frame with a pointer field, for a place written through a dereference
 DECLARATIONS_POINTER = "struct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    @int: p 0\n"
 
@@ -94,6 +95,22 @@ CASES = [
     ("cast_void_pointer_pointer", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: @@\n    run:\n        return: cast: (@@) e\\cells[3]\n",
      "((void **)e -> cells[3])"),
+    # H4b: the layout record named lmx is the C struct Lmx, in its typedef and in its definition (the system TYPE lmx has the same spelling)
+    ("struct_lmx_forward", "struct: lmx\n    @lmx: parent\n    size_t: length 0\n    @@: storage 0\n",
+     "probe:\n    return: int\n    run:\n        return: 0\n",
+     "typedef struct Lmx Lmx;"),
+    ("struct_lmx_definition", "struct: lmx\n    @lmx: parent\n    size_t: length 0\n    @@: storage 0\n",
+     "probe:\n    return: int\n    run:\n        return: 0\n",
+     "struct Lmx {\n    Lmx * parent;\n    size_t length;\n    void ** storage;\n};"),
+    # H10: a function pointer type with two parameters (the parameters of a header form are separated by ;)
+    ("fnptr_two_params", FNPTR_DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        return: 0\n",
+     "typedef int (*Bridge_1)(Ctx * e, Frame_1 * args);"),
+    # H10: a local of a function pointer type the unit declares is a declaration with a value (a cast to the type by its name is by value), and a
+    # call through it is the call of its name. The address of a method is a case of the unit check (it needs the walk of binding)
+    ("fnptr_local_cast_call", FNPTR_DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        Frame_1: lm_a\n        Bridge_1: p cast: (Bridge_1) e\\cells[0]\n        return: p(e, @lm_a)\n",
+     "Bridge_1 p = ((Bridge_1)e -> cells[0]);"),
 ]
 
 

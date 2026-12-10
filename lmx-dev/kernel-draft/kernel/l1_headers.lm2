@@ -84,14 +84,17 @@ L1Headers:
                 return: 0
         ---
     ---
-    # whether the unit declares a Structure named by the first bytes of text: its declaration is a struct item (the head struct), and its
-    # name is the type word of the first cell of its value, read as frame's name reads it. A name the unit declares is a TYPE: a local of
-    # it is a declaration (H2), and a cast to a pointer to it names the record (H3). 0 with no declarations
+    # whether the unit declares a Structure named by the first bytes of text: its declaration is a struct item (the head struct) or a function
+    # pointer type (fnptr), and its name is the type word of the first cell of its value, read as frame's name reads it. A name the unit declares is
+    # a TYPE: a local of it is a declaration (H2), a cast to a pointer to it names the record (H3), and a cast by value to a fnptr is its name
+    # (H10). 0 with no declarations
     declared:
         @KernelArena: arena
         @lmx: declarations
         @char: text
         size_t: bytes
+        # 1 asks only for a function pointer type (a cast to one is by value, a cast to a struct is only through a pointer)
+        int: only_fnptr 0
         return: int
         named:
             if: declarations = 0 || text = 0 || bytes = 0U
@@ -102,7 +105,7 @@ L1Headers:
                 @@: item L1Graph\slot_at\address(declarations k)
                 @lmx: head L1Graph\cell_name\lookup(arena item)
                 @lmx: value \item
-                if: head != 0 && value != 0 && L1Headers\heads\same(arena head "struct" 6U) != 0
+                if: head != 0 && value != 0 && ((L1Headers\heads\same(arena head "struct" 6U) != 0 && only_fnptr = 0) || L1Headers\heads\same(arena head "fnptr" 5U) != 0)
                     @@: first L1Headers\cells\nth(arena value 0U)
                     if: first != 0
                         @lmx: word_name L1State\types\word\of(arena first)

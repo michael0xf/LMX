@@ -539,6 +539,12 @@ layout:
         @int: status
         @@: child
         @@: payload
+        # the ticket of the request, numbered by the starter, which the reply carries back; the starter and the arena of its thread, to post to
+        @size_t: ticket
+        @@: starter
+        @@: starter_arena
+        # the ready donor the reply is made in; taking the reply gives it to the starter's arena, which releases it with that arena
+        @@: reply_donor
     ProcessDeadlineFields:
         @@: thread
         @@: callback

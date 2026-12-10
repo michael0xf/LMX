@@ -74,6 +74,7 @@ CASES = {
     "thread_leave": "ThreadLeaveCheck\\run",
     "collect_current": "CollectCurrentCheck\\run",
     "running_loop": "RunningLoopCheck\\run",
+    "running_reply": "RunningReplyCheck\\run",
     "forms": "FormsCheck\\run",
     "thread": "ThreadCheck\\run",
     "running": "RunningCheck\\run",

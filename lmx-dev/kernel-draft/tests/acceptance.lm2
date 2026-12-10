@@ -71,6 +71,8 @@ DraftAcceptance:
             return: CollectCurrentCheck\run()
         if: Memory\left_right\compare(selected "running_loop") = 0
             return: RunningLoopCheck\run()
+        if: Memory\left_right\compare(selected "running_reply") = 0
+            return: RunningReplyCheck\run()
         if: Memory\left_right\compare(selected "forms") = 0
             return: FormsCheck\run()
         if: Memory\left_right\compare(selected "thread") = 0

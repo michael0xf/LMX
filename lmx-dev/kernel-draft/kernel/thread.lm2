@@ -459,7 +459,7 @@ Thread:
                 \fields\state := state\done
                 return: status\stopped
             \fields\turn += 1U,
-            \fields\state := state\turn
+            \fields\state := state\turn,
             \fields\entered_from := Thread\ref_lmx\current()
             Thread\item\make_current(item)
             return: status\ok

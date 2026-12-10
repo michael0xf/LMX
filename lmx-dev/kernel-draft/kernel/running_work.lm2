@@ -42,7 +42,7 @@ RunningWork:
                 if: RunningWork\item\join(work) != 0
                     return: 1
                 @RunningWorkFields: outcome (cast: (@RunningWorkFields) work\storage)
-                \fields\finished := \outcome\finished
+                \fields\finished := \outcome\finished,
                 \fields\status := \outcome\status
                 if: (cast: (@lmx) \fields\child) != 0
                     @lmx: settled (cast: (@lmx) \fields\child)
@@ -53,7 +53,7 @@ RunningWork:
                         return: 1
                     if: Ownership\arena\release(settled_arena) != 0
                         return: 1
-                    \fields\child := 0
+                    \fields\child := 0,
                 \fields\payload := 0
                 return: 0
             @: handle (cast: (@) \fields\thread)

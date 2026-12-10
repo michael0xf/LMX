@@ -598,6 +598,8 @@ item: value {color: red}
 {color: red}    item: value
 ```
 
+A mark whose `{` directly follows a byte of a word, and whose closing `}` is directly followed by another byte of a word, is cut out of the word: `fo{# c}r` is the one word `for`, and the mark is in no field of the graph (the author, 10 Dec). Marks written one after another with no space between them count as one mark. A mark anywhere else stands among the fields as before: after a space, at the start or the end of a word, before `(`, `[` or `:`, after `.`, `\` or `@`.
+
 Inline and trailing marks belong to the current field sequence. A leading mark is placed before the ordinary item at that item's level. In relaxed notation its prefix width may occupy part of the indentation; in dotted notation the dots still determine the level.
 
 Marks on separate, unindented lines belong to the next ordinary item. If a blank line or the document end comes first, they remain in the current block. Indented standalone Mix lines follow the ordinary levels.

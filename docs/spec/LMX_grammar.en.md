@@ -838,6 +838,8 @@ Sources: §§0.0.2, 3.4.4.4, 15.0.
 
 `{...}` is a bounded Mix form. Outside shielded content, `{` enters the same P0 with its own local level-0 root; the opener's column does not become the indentation base. Quotes, comments, levels, and nested forms use the common rules. A `}` within a shielded literal does not close the mark. A `#` comment in the mark ends at newline or the document's closing `}`, so `{# )}` is valid. The parsed result is retained as a Mix-flagged Structure with its source span. Internal newlines do not produce outer level events. A blank line completes the current local block only; it neither closes the outer document nor replaces the Mix wrapper's required `}`.
 
+A mark whose `{` directly follows a byte of a word, and whose closing `}` is directly followed by another byte of a word, is cut out of the word: `fo{# c}r` is the one word `for`, and the mark is in no field of the graph (the author, 10 Dec). Marks written one after another with no space between them count as one mark. A mark anywhere else stands among the fields as before: after a space, at the start or the end of a word, before `(`, `[` or `:`, after `.`, `\` or `@`.
+
 Each `{...}` form is parsed as a separate document. In `{end: blue}`, the parser retains a separate Structure headed by `end` with the field `blue`. Mix semantics then connects such documents into markup and uses `blue` as the range's closing value.
 
 Braces are not comments. Their content is parsed by the same automaton, so a malformed mark is an error and its internal delimiter cannot pair with an outer one. `x: a {)} b`, `x: a {(} b`, and `f(a {)} b)` are errors. The separately described string-mark exception below does not change ordinary Mix parsing.

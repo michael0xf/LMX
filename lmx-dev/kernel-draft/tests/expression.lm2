@@ -93,6 +93,8 @@ ExpressionCheck:
                                     used := ExpressionCheck\arena_grouping_written_typed\lists(arena grouping written typed)
                                 Expression\walk_to_int\release(grouping)
                         if: outcome != 0
+                            # a square of a head is no field of a list: the refusal is told at the Frame of the head
+                            refusal\slot := Binding\walk_slot_to_ref_slot\anchored(context refusal\slot)
                             BindingCheck\arena_group_refusal\locate(arena document\root refusal)
                             used := BindingCheck\refusal_written\line(refusal written)
                         written[used] := 0
@@ -200,7 +202,7 @@ ExpressionCheck:
         size_t: used
         return: size_t
         # the line of a list: `list`, then `code` for the CODE of the method, `group` for a group, `depth` for a depth modifier,
-        # `square` for a square, and `frame` and the head of the Frame for any other
+        # `head` for a square of the head of a Frame, `square` for a square, and `frame` and the head of the Frame for any other
         header:
             used := ExpressionCheck\written_used_text\add(written used "list ")
             if: row\opener = 0
@@ -212,6 +214,8 @@ ExpressionCheck:
                     used := ExpressionCheck\written_used_text\add(written used "group")
                 if: row\opening = Binding\openings\depth
                     used := ExpressionCheck\written_used_text\add(written used "depth")
+                if: row\opening = Binding\openings\head
+                    used := ExpressionCheck\written_used_text\add(written used "head")
                 if: row\class != Binding\classes\args && row\opening = Binding\openings\frame && row\operation != 0
                     used := ExpressionCheck\written_used_text\add(written used "operation")
                 if: row\class != Binding\classes\args && row\opening = Binding\openings\frame && row\operation = 0 && (row\squared = 1 || row\squared = 2)
@@ -219,9 +223,15 @@ ExpressionCheck:
                 if: row\class != Binding\classes\args && row\opening = Binding\openings\frame && row\operation = 0 && (row\squared = 0 || row\squared = 3)
                     @lmx: head Names\arena_slot\lookup(arena row\opener)
                     used := ExpressionCheck\written_used_text\add(written used "frame")
-                    if: head != 0
+                    if: head != 0 && Printer\arena_name\composite(arena head) = 0
                         written[used] := ' '
                         used := BindingCheck\written_at_lmx\copy(written used + 1U head)
+                    # a head that has squares is written as toLmx writes it, without its colon
+                    if: head != 0 && Printer\arena_name\composite(arena head) != 0
+                        written[used] := ' '
+                        used := ExpressionCheck\arena_slot_written_used\operand(arena row\opener written used + 1U)
+                        if: written[used - 1U] = ':'
+                            used := used - 1U
             written[used] := '\n'
             return: used + 1U
     ---

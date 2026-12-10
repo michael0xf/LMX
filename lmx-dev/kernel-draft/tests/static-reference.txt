@@ -5987,7 +5987,7 @@ probe:
         sk5
 list code
   sk5<?>
-== s8_two_expressions_keep_the_tree 602 19
+== s8_two_expressions_in_an_axis_are_refused 602 17
 Rec:
     int: m 1
     long: wide 2L
@@ -6029,8 +6029,7 @@ probe:
     return: int
     run:
         sk6
-list code
-  sk6<?>
+refused E17 1 21
 == s8_call_keeps_the_tree 610 19
 Rec:
     int: m 1

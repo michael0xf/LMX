@@ -674,6 +674,13 @@ Expression:
         # most, a declaration its NAME and one initializer (E17), a call actuals that its inputs take (E10 to E13), a square the shape
         # of an index, of a slice or of an Array literal. 0, or 1 where it is refused
         contract:
+            # the square of a head holds the extent of one axis: no expression, which leaves it unwritten, or one (E17), the slot being the
+            # Frame the head belongs to
+            @BindingList: heading walk\binding\lists + index
+            if: heading\opening = Binding\openings\head
+                if: walk\lists[index]\count > 1U
+                    return: Expression\walk_rule_slot_to_int\refused(walk "E17" heading\opener)
+                return: 0
             size_t: number walk\lists[index]\owner
             if: number = 0U
                 return: 0

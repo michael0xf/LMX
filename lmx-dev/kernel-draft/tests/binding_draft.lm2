@@ -228,6 +228,9 @@ BindingDraftCheck:
                         work\nodes := work\nodes + Expression\walk_to_size_t\nodes(grouping)
                         work\known := work\known + Expression\walk_to_size_t\known(grouping)
                     Expression\walk_to_int\release(grouping)
+            # a square of a head is no field of a list: the refusal is told at the Frame of the head
+            if: outcome = 1
+                refusal\slot := Binding\walk_slot_to_ref_slot\anchored(context refusal\slot)
             Binding\walk_to_int\release(context)
             if: outcome < 0
                 return: -1

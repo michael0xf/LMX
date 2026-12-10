@@ -994,6 +994,78 @@ probe:
     run:
         return: nothere[1]
 refused B1 0 1 0 0
+== head_square_word 63 116 0
+probe:
+    int: k 3
+    return: int
+    run:
+        [k]int: z
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k]int: -> variable local 0 2 0
+== head_square_unknown 51 17 0
+probe:
+    return: int
+    run:
+        [kk]int: z
+refused B1 0 1 0
+== head_square_own_name 50 17 0
+probe:
+    return: int
+    run:
+        [z]int: z
+refused B1 0 1 0
+== head_square_group 69 122 0
+probe:
+    int: k 3
+    return: int
+    run:
+        [(k + 1)]int: z
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [(k + 1)]int: -> variable local 0 2 0
+== head_square_two_axes 66 119 0
+probe:
+    int: k 3
+    return: int
+    run:
+        [k][2]int: z
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k][2]int: -> variable local 0 2 0
+== head_square_empty 49 45 0
+probe:
+    return: int
+    run:
+        []int: z
+declaration []int: z -> variable local 0 1 0
+== head_square_call 81 86 0
+probe:
+    lo:
+        return: int
+    return: int
+    run:
+        [lo()]int: z
+call lo: -> method 0 0 formals returns
+declaration [lo()]int: -> variable local 0 2 0
+== head_square_in_data 79 114 0
+probe:
+    int: k 3
+    [k]int: arr
+    return: int
+    run:
+        return: 0
+declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k]int: -> variable input 0 1
+== head_square_forward 79 15 0
+probe:
+    [k]int: arr
+    int: k 3
+    return: int
+    run:
+        return: 0
+refused B1 0 0
 == frame_head 104 103 0
 probe:
     lo:

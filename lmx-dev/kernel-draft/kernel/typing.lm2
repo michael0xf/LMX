@@ -39,7 +39,7 @@ Typing:
             int: outcome Typing\walk_to_int\assign(walk)
             if: outcome != 0
                 return: outcome
-            if: Typing\walk_to_int\values(walk) != 0 || Typing\walk_to_int\places(walk) != 0 || Typing\walk_to_int\extents(walk) != 0
+            if: Typing\walk_to_int\values(walk) != 0 || Typing\walk_to_int\places(walk) != 0 || Typing\walk_to_int\extents(walk) != 0 || Typing\walk_to_int\extent_values(walk) != 0
                 return: 1
             return: Typing\walk_to_int\admission(walk)
         # the extents of the heads of declarations that are static and not defined (E18): a Frame whose head writes a square that holds an
@@ -63,6 +63,23 @@ Typing:
                         return: Expression\walk_rule_slot_to_int\refused(walk rule made\slot)
                 number := number + 1U
             Memory\address\free(found)
+            return: 0
+        # the expression of the square of a head is the extent of an axis, a nonnegative integer obtained when the declaration runs (the
+        # book, 12.1.2): where the TYPE of its value is known it must be a number's, as a pointer, a string or a Structure of the program
+        # is none (E21); a floating number is no integer, but whether its value is one the run knows. 0, or 1 where one is refused
+        extent_values:
+            @KernelArena: arena walk\binding\arena
+            @BindingWalk: binding walk\binding
+            size_t: index 0U
+            while: index < binding\list_count
+                if: binding\lists[index]\opening = Binding\openings\head
+                    size_t: at 0U
+                    while: at < walk\lists[index]\count
+                        @ExpressionNode: made walk\nodes + (walk\roots[walk\lists[index]\first + at] - 1U)
+                        if: made\sort != Expression\sorts\type && (made\type != 0 || made\owner != 0) && Typing\arena_made_to_int\number(arena made) = 0
+                            return: Expression\walk_rule_slot_to_int\refused(walk "E21" made\slot)
+                        at := at + 1U
+                index := index + 1U
             return: 0
         # where a value is required, an expression that is a TYPE is refused (E15): the actuals of a method, the initializer of a
         # declaration, the expression of a cast after its TYPE, of a length, of a return in the CODE of a method, of an index or of a slice;
@@ -122,6 +139,9 @@ Typing:
             @BindingWalk: binding walk\binding
             @BindingList: row binding\lists + index
             size_t: none (cast: (size_t) -1)
+            # the expression of the square of a head is a value, from the first
+            if: row\opening = Binding\openings\head
+                return: 0U
             size_t: owner walk\lists[index]\owner
             if: owner = 0U || row\operation != 0
                 return: none

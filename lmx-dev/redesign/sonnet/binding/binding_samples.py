@@ -1046,6 +1046,77 @@ index a[] -> variable local 0 1 0
     run:
         return: nothere[1]
 """, "refused B1 0 1 0 0\n"),
+    # the squares of a composite head are lists of their own (the book, 12.1.2: written extents are full VALUE expressions, obtained in the
+    # original context): the words in them are bound as everywhere, back and up from the Frame, and a refusal in one is told at the Frame
+    "head_square_word": ("""probe:
+    int: k 3
+    return: int
+    run:
+        [k]int: z
+""", """declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k]int: -> variable local 0 2 0
+"""),
+    "head_square_unknown": ("""probe:
+    return: int
+    run:
+        [kk]int: z
+""", "refused B1 0 1 0\n"),
+    "head_square_own_name": ("""probe:
+    return: int
+    run:
+        [z]int: z
+""", "refused B1 0 1 0\n"),
+    "head_square_group": ("""probe:
+    int: k 3
+    return: int
+    run:
+        [(k + 1)]int: z
+""", """declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [(k + 1)]int: -> variable local 0 2 0
+"""),
+    "head_square_two_axes": ("""probe:
+    int: k 3
+    return: int
+    run:
+        [k][2]int: z
+""", """declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k][2]int: -> variable local 0 2 0
+"""),
+    "head_square_empty": ("""probe:
+    return: int
+    run:
+        []int: z
+""", """declaration []int: z -> variable local 0 1 0
+"""),
+    "head_square_call": ("""probe:
+    lo:
+        return: int
+    return: int
+    run:
+        [lo()]int: z
+""", """call lo: -> method 0 0 formals returns
+declaration [lo()]int: -> variable local 0 2 0
+"""),
+    "head_square_in_data": ("""probe:
+    int: k 3
+    [k]int: arr
+    return: int
+    run:
+        return: 0
+""", """declaration int: k 3 -> variable input 0 0
+name k -> variable input 0 0
+declaration [k]int: -> variable input 0 1
+"""),
+    "head_square_forward": ("""probe:
+    [k]int: arr
+    int: k 3
+    return: int
+    run:
+        return: 0
+""", "refused B1 0 0\n"),
     "frame_head": ("""probe:
     lo:
         return: int

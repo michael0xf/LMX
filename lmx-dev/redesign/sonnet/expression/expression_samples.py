@@ -249,6 +249,23 @@ CONDITIONALS = {
 }
 CASES.update(CONDITIONALS)
 
+# the squares of a composite head are lists of their own, `head`, in the order they are written and before the body of the Frame: each holds the
+# extent of one axis, none (it stays unwritten) or one expression (E17), the words of which are bound back and up from the Frame (P3e; the
+# book, 12.1.2: written extents are full VALUE expressions)
+HEADS = {
+    "head_extent_expression": case("[a + 1]int: z", "list code\n  [a + 1]int:\nlist head\n  (+ a 1)\nlist frame [a + 1]int\n  z\n"),
+    "head_extents_in_order": case("[a][b * 2]int: z", "list code\n  [a][b * 2]int:\nlist head\n  a\nlist head\n  (* b 2)\nlist frame [a][b * 2]int\n  z\n"),
+    # [] with no expression is a word of the TYPE (an Array of an extent obtained later), no square of a head
+    "head_extent_none": case("[]int: z", "list code\n  []int: z\n"),
+    "head_extent_group": case("[(a + 1) * 2]int: z", "list code\n  [(a + 1) * 2]int:\nlist head\n  (* (a + 1) 2)\nlist group\n  (+ a 1)\nlist frame [(a + 1) * 2]int\n  z\n"),
+    "head_extent_call": case("[f(a b)]int: z", "list code\n  [f(a b)]int:\nlist head\n  f:\nlist frame f\n  a => a\n  b => b\nlist frame [f(a b)]int\n  z\n"),
+    "refuse_head_two_expressions": case("[a b]int: z", refused_at("E17", 0)),
+    "refuse_head_unknown_word": case("[nothere + 1]int: z", refused_at("B1", 0)),
+    # the square of a head is no index and no slice: a colon with no question mark open in it is E5
+    "refuse_head_colon": case("[a : b]int: z", refused_at("E5", 0)),
+}
+CASES.update(HEADS)
+
 # in a square a colon that closes no question mark separates the parts of a slice, which are the expressions of the list of the square
 # with the colons between them; a third separator is refused (E6), and a question mark that no colon of its own square closes is E1.
 # A colon glued to a name or to a group makes a Frame (grammar 5.5.1), so that the colons after names and groups are written apart

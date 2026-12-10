@@ -658,6 +658,7 @@ layout:
         @lmx: structure
         size_t: at
         int: coded
+        int: before
     # a Structure a scan of the fields of a level has open, and the next of its fields
     BindingScan:
         @lmx: parent
@@ -692,6 +693,7 @@ layout:
         size_t: path_first
         int: ended
         int: operating
+        int: rowed
     # a node Binding bound: the slot of the node, how it was bound (Binding nouns), what it denotes (Binding denotes), where a
     # variable stands (Binding stands), the slot it denotes and the Structure that holds that slot
     BindingResult:
@@ -798,6 +800,9 @@ layout:
         int: push_squared
         int: push_yields
         int: push_member
+        @lmx: head_squares
+        @@: head_opener
+        size_t: bridge_at
     # a static integer (Static): whether it is one (Static states: none, known or undefined), its sign and its magnitude, and the integer
     # or logical TYPE it is a value of
     StaticValue:

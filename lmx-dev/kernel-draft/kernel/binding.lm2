@@ -78,6 +78,7 @@ Binding:
         int: group 1
         int: frame 2
         int: depth 3
+        int: head 4
     ---
     # what a field of a list the walk read is, besides an Operand class: none of an expression, or the modifier of the operation after it
     fields:
@@ -332,8 +333,14 @@ Binding:
             first\count := 0U
             if: Binding\walk_row_to_int\reserved(walk first) != 0
                 return: -1
+            first\rowed := 1
             while: 1
                 @BindingFrame: top walk\frames + walk\depth
+                # the rows of a list are made when it is first read
+                if: top\rowed = 0
+                    top\rowed := 1
+                    if: Binding\walk_row_to_int\reserved(walk top) != 0
+                        return: -1
                 @lmx: here top\list
                 if: top\next >= length(here)
                     if: walk\depth = 0U
@@ -345,38 +352,27 @@ Binding:
                 top\next := index + 1U
                 @@: slot (cast: (@@) here\storage) + index
                 walk\push_list := 0
+                walk\head_squares := 0
                 int: outcome Binding\walk_frame_slot_to_int\read(walk top slot)
                 if: outcome != 0
                     return: outcome
                 if: walk\push_list = 0
                     Binding\walk_row_index_to_int\logged(walk top index)
+                # the list the field opened is read after the squares of its head: it goes first onto the stack, and the squares over it,
+                # the last of them first, so that they are read in the order they are written (their rows in the log are made when each is
+                # first read, in the order of the graph)
                 if: walk\push_list != 0
-                    if: walk\depth + 1U = walk\room
-                        walk\room := 2U * walk\room
-                        @BindingFrame: grown (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
-                        if: grown = 0
-                            return: -1
-                        Memory\destination_source_count\copy(grown walk\frames (walk\depth + 1U) * sizeof(BindingFrame))
-                        Memory\address\free(walk\frames)
-                        walk\frames := grown
-                        top := walk\frames + walk\depth
-                    @BindingFrame: pushed walk\frames + (walk\depth + 1U)
-                    pushed\list := walk\push_list
-                    pushed\next := 0U
-                    pushed\class := walk\push_class
-                    pushed\members := walk\push_members
-                    pushed\opening := walk\push_opening
-                    pushed\typing := walk\push_typing
-                    pushed\squared := walk\push_squared
-                    pushed\yields := walk\push_yields
-                    pushed\member := walk\push_member
-                    pushed\opener := slot
-                    pushed\placed := here
-                    Binding\walk_frame_to_int\clear(pushed)
-                    pushed\count := 0U
-                    if: Binding\walk_row_to_int\reserved(walk pushed) != 0
+                    if: Binding\walk_pushed_to_int\frame(walk slot here walk\push_list walk\push_class walk\push_members walk\push_opening walk\push_typing walk\push_squared walk\push_yields walk\push_member) != 0
                         return: -1
-                    walk\depth := walk\depth + 1U
+                @lmx: head walk\head_squares
+                if: head != 0
+                    size_t: piece length(head)
+                    while: piece != 0U
+                        piece := piece - 1U
+                        @@: held (cast: (@@) head\storage) + piece
+                        if: Printer\arena_place_square\square(arena held) != 0
+                            if: Binding\walk_pushed_to_int\frame(walk walk\head_opener here (cast: (@lmx) \held) Binding\classes\plain 0 Binding\openings\head 0 0 1 0) != 0
+                                return: -1
             return: 0
     ---
     walk_frame_to_int:
@@ -478,6 +474,9 @@ Binding:
         # expression, in class, any other list is a value; a depth modifier leaves what stood before it as it was. The field that opened the list takes its class
         # in the log
         closed:
+            # a square of a head is no field of the list that holds the Frame: what the Frame leaves is told by its body
+            if: popped\opening = Binding\openings\head
+                return: 0
             @BindingFrame: parent walk\frames + walk\depth
             @BindingField: logged walk\fields + (parent\first + (parent\next - 1U))
             logged\opens := popped\row + 1U
@@ -517,6 +516,48 @@ Binding:
             if: start >= length(popped\list)
                 return: 0
             return: (cast: (int) (Binding\arena_list_at_to_size_t\expression(arena popped\list start) >= length(popped\list)))
+    ---
+    walk_pushed_to_int:
+        @BindingWalk: walk
+        @@: slot
+        @lmx: here
+        @lmx: list
+        int: class
+        int: members
+        int: opening
+        int: typing
+        int: squared
+        int: yields
+        int: member
+        return: int
+        # list put on the stack of the lists the walk reads, as the list that the field at slot of here opened; its rows in the log of
+        # the walk are made when it is first read: 0, or -1 where memory is short
+        frame:
+            if: walk\depth + 1U = walk\room
+                walk\room := 2U * walk\room
+                @BindingFrame: grown (cast: (@BindingFrame) Memory\count_size\allocate(walk\room sizeof(BindingFrame)))
+                if: grown = 0
+                    return: -1
+                Memory\destination_source_count\copy(grown walk\frames (walk\depth + 1U) * sizeof(BindingFrame))
+                Memory\address\free(walk\frames)
+                walk\frames := grown
+            @BindingFrame: pushed walk\frames + (walk\depth + 1U)
+            pushed\list := list
+            pushed\next := 0U
+            pushed\class := class
+            pushed\members := members
+            pushed\opening := opening
+            pushed\typing := typing
+            pushed\squared := squared
+            pushed\yields := yields
+            pushed\member := member
+            pushed\opener := slot
+            pushed\placed := here
+            Binding\walk_frame_to_int\clear(pushed)
+            pushed\count := 0U
+            pushed\rowed := 0
+            walk\depth := walk\depth + 1U
+            return: 0
     ---
     walk_top_list_to_int:
         @BindingWalk: walk
@@ -939,6 +980,9 @@ Binding:
                     walk\refusal\rule := "E14"
                     walk\refusal\slot := slot
                     return: 1
+                # the squares of a head are expressions as any is, read in the list that holds the Frame, where the Frame stands
+                walk\head_squares := head
+                walk\head_opener := slot
             # a Frame headed by a sign in a free square names an operation with arguments
             if: top\squared = 1 && Binding\arena_name_to_int\operation_sign(arena head) != 0
                 return: operating()
@@ -1524,7 +1568,9 @@ Binding:
                 # the declarations of the DATA of the method are all seen from its CODE, a later one of CODE is not; the Structure
                 # that holds the word is seen by name, as every lexical ancestor is, wherever it stands in its own level
                 size_t: limit level\at
-                if: i != 0U
+                # a Structure above sees the field that holds the way down to the word, as a lexical ancestor is seen by name, but not the
+                # Frame whose head holds the square the word stands in: the extent is obtained before the declaration is made
+                if: i != 0U && level\before = 0
                     limit := limit + 1U
                 if: level\coded = 0 && walk\coded != 0
                     limit := length(level\structure)
@@ -1628,6 +1674,7 @@ Binding:
             @lmx: level container
             size_t: at (cast: (size_t) (first - (cast: (@@) level\storage)))
             int: coded walk\coded
+            int: entered 0
             while: level != 0
                 if: walk\count = walk\capacity
                     walk\capacity := 2U * walk\capacity
@@ -1641,13 +1688,20 @@ Binding:
                 made\structure := level
                 made\at := at
                 made\coded := coded
+                made\before := entered
+                entered := 0
                 walk\count := walk\count + 1U
                 if: level = walk\code
                     coded := 0
                 @lmx: above level\parent
+                if: above != 0
+                    at := Binding\arena_list_child_to_size_t\position(arena above level)
+                if: above = 0
+                    above := Binding\walk_level_to_ref_lmx\bridged(walk level)
+                    at := walk\bridge_at
+                    entered := 1
                 if: above = 0
                     break
-                at := Binding\arena_list_child_to_size_t\position(arena above level)
                 level := above
             return: 1
     ---
@@ -2032,6 +2086,52 @@ Binding:
             Memory\address\free(walk\lists)
             Memory\address\free(walk)
             return: 0
+    ---
+    walk_level_to_ref_lmx:
+        @BindingWalk: walk
+        @lmx: level
+        return: @lmx
+        # where a Structure that has no parent is read from: the head of a Frame is a Structure of its own, whose squares stand where the
+        # Frame does, so that a word in a square sees what a word sees at the field of the Frame in the list that holds it. The list,
+        # and in walk\bridge_at the number of the field; 0 where there is none
+        bridged:
+            @KernelArena: arena walk\arena
+            size_t: held walk\depth + 1U
+            while: held != 0U
+                held := held - 1U
+                @BindingFrame: frame walk\frames + held
+                if: frame\opening = Binding\openings\head && frame\opener != 0 && Names\arena_slot\lookup(arena frame\opener) = level
+                    walk\bridge_at := Binding\arena_list_slot_to_size_t\index(arena frame\placed frame\opener)
+                    return: frame\placed
+            return: 0
+    ---
+    walk_slot_to_ref_slot:
+        @BindingWalk: walk
+        @@: slot
+        return: @@
+        # the slot where a refusal at slot is told: a square of a head is no field of any list, so the refusal stands at the field of the
+        # Frame whose head holds the square, the outermost where a head stands in a square; the slot itself where it is in none
+        anchored:
+            @KernelArena: arena walk\arena
+            @@: told slot
+            @@: current slot
+            size_t: guard 0U
+            while: guard <= walk\list_count
+                guard := guard + 1U
+                size_t: at 0U
+                int: found 0
+                while: at < walk\list_count && found = 0
+                    @BindingList: row walk\lists + at
+                    size_t: place (cast: (size_t) (current - (cast: (@@) row\list\storage)))
+                    if: place < length(row\list)
+                        found := 1
+                        if: row\opening = Binding\openings\head
+                            told := row\opener
+                        current := row\opener
+                    at := at + 1U
+                if: found = 0 || current = 0
+                    break
+            return: told
     ---
     walk_level_word_occurrence:
         @BindingWalk: walk

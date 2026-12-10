@@ -94,6 +94,8 @@ BindingCheck:
                         if: outcome = 0
                             used := BindingCheck\arena_root_context_written\results(arena document\root context written)
                         else:
+                            # a square of a head is no field of a list: the refusal is told at the Frame of the head
+                            refusal\slot := Binding\walk_slot_to_ref_slot\anchored(context refusal\slot)
                             BindingCheck\arena_group_refusal\locate(arena document\root refusal)
                             used := BindingCheck\refusal_written\line(refusal written)
                         Binding\walk_to_int\release(context)

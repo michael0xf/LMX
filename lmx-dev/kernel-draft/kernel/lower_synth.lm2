@@ -1,0 +1,276 @@
+include: "<stddef.h>"
+
+# The forms the lowering writes at no node of the source (P5, design/stage-3-translator/P5-LOWERING.md section 7.2): a call of a method of the
+# library of lowered code, whose actuals are given as texts, and the local Array written with its elements. The call is the one of section 3.2:
+# the frame of the owner of the DATA of the method from the cell of the context, or a new one with its defaults where the cell holds none; every
+# actual into a variable of its own, of the TYPE of the place it fills; the places in the order of their declaration; the call with the context
+# and the frame; and the cell given back where the call made the frame. It is written at the indent of the line where the form stands.
+LowerSynth:
+    # the Structure that a path names, the words of the path separated by backslashes: the first word names a Structure at the root of a module (the roots hold
+    # the document of each module), each next word a field of the one before; 0 where there is none
+    arena_roots_text_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: roots
+        @char: path
+        return: @lmx
+        found:
+            @lmx: here 0
+            size_t: size Memory\text\measure(path)
+            size_t: start 0U
+            while: start < size
+                size_t: stop start
+                while: stop < size && path[stop] != '\\'
+                    stop := stop + 1U
+                @lmx: word Names\arena_bytes_count\intern(arena path + start stop - start)
+                if: word = 0
+                    return: 0
+                @@: cell 0
+                if: here = 0
+                    @@: documents (cast: (@@) roots\storage)
+                    size_t: which 0U
+                    while: cell = 0 && which < length(roots)
+                        if: Records\value\type_of((cast: (@byte) documents[which])) = Types\arena_to_ref_lmx\structure(arena)
+                            cell := Names\arena_structure_name_index\field(arena (cast: (@lmx) documents[which]) word 0U)
+                        which := which + 1U
+                else:
+                    cell := Names\arena_structure_name_index\field(arena here word 0U)
+                if: cell = 0 || Records\value\type_of((cast: (@byte) \cell)) != Types\arena_to_ref_lmx\structure(arena)
+                    return: 0
+                here := (cast: (@lmx) \cell)
+                start := stop + 1U
+            return: here
+    ---
+    # the call of callee, given the texts of its actuals for the first places in the order of their declaration: the lines of the call at indent in the
+    # body of the job, the result in lm_r<site> where the method gives one; 0 written, 1 where it is refused, 2 where memory is short
+    job_callee_site_indent_to_int:
+        @LowerJob: job
+        @lmx: callee
+        size_t: site
+        size_t: indent
+        @@char: actuals
+        size_t: count
+        return: int
+        call:
+            @LowerUnit: unit job\unit
+            @BindingWalk: binding job\grouping\binding
+            @KernelArena: arena binding\arena
+            @LowerText: out job\body
+            @lmx: container callee\parent
+            int: found Lower\job_data_to_int\owner(job container)
+            if: found = -1
+                return: 2
+            if: found < 0
+                return: 1
+            size_t: at (cast: (size_t) found)
+            size_t: number unit\owners[at]\number
+            size_t: k site
+            if: count > unit\owners[at]\count
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "synthetic_actuals")
+            if: number != 0U
+                if: LowerCall\job_number_to_int\frame(job number) != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "@Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "]\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "int: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'm' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " 0\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " = 0\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "init_Frame_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out "\\init(@lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ")\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := @lm_local_") != 0 || LowerOut\text_number_to_int\write(out number) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerCall\lm_name_text_to_int\write(out 'm' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " := 1,\n") != 0
+                    return: 2
+            # every actual into a variable of its own, of the TYPE of the place it fills
+            size_t: which 0U
+            while: which < count
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                    return: 2
+                int: spelled Lower\arena_slot_to_int\type_text(arena (cast: (@@) unit\owners[at]\places[which]) out)
+                if: spelled = 1
+                    return: 2
+                if: spelled != 0
+                    return: Lower\job_slot_rule_to_int\refuse(job 0 "place_type")
+                if: LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0 || LowerOut\text_word_to_int\add(out actuals[which]) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                    return: 2
+                which := which + 1U
+            # the places take their values in the order of their declaration
+            which := 0U
+            while: which < count
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out "\\") != 0 || LowerOut\text_lmx_to_int\add(out Lower\arena_slot_to_lmx\place_name(arena (cast: (@@) unit\owners[at]\places[which]))) != 0 || LowerOut\text_word_to_int\add(out " := ") != 0 || LowerCall\lm_name_text_to_int\write(out 't' k which 1) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                    return: 2
+                which := which + 1U
+            # the call: its result into a variable of the TYPE the method gives
+            @lmx: result_type Lower\arena_data_to_lmx\returned(arena container)
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0
+                return: 2
+            if: result_type != 0
+                if: LowerOut\text_lmx_to_int\add(out result_type) != 0 || LowerOut\text_word_to_int\add(out ": ") != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0
+                    return: 2
+            int: pathed LowerCall\arena_lmx_to_int\path(arena callee out)
+            if: pathed = 1
+                return: 2
+            if: pathed != 0
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "callee_name")
+            if: LowerOut\text_word_to_int\add(out "(e") != 0
+                return: 2
+            if: number != 0U
+                if: LowerOut\text_word_to_int\add(out ", ") != 0 || LowerCall\lm_name_text_to_int\write(out 'f' k 0U 0) != 0
+                    return: 2
+            if: LowerOut\text_word_to_int\add(out ")\n") != 0
+                return: 2
+            # the cell is given back where the call made the frame
+            if: number != 0U
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "if: ") != 0 || LowerCall\lm_name_text_to_int\write(out 'm' k 0U 0) != 0 || LowerOut\text_word_to_int\add(out " != 0\n") != 0
+                    return: 2
+                if: LowerOut\text_count_to_int\spaces(out indent + Lower\margin\step) != 0 || LowerOut\text_word_to_int\add(out "e\\cells[") != 0 || LowerOut\text_number_to_int\write(out number - 1U) != 0 || LowerOut\text_word_to_int\add(out "] := 0,\n") != 0
+                    return: 2
+            return: 0
+    ---
+    # whether the item at slot is a language Array: a record whose TYPE is the characters family over an element TYPE, or a Frame whose head is written with [ in front
+    # (the head of the TYPE of an Array, []@char). 1, or 0
+    arena_slot_to_int:
+        @KernelArena: arena
+        @@: slot
+        return: int
+        array:
+            int: field Printer\arena_place\field(arena slot)
+            if: field = Printer\field\frame
+                # the head of an Array is a name of several parts, [] and the TYPE of its elements: its text starts with [
+                @lmx: head Names\arena_slot\lookup(arena slot)
+                if: head = 0 || Printer\arena_name\composite(arena head) = 0
+                    return: 0
+                @lmx: written Printer\arena_structure\text(arena head)
+                if: written = 0 || length(written) < 1U
+                    return: 0
+                return: (cast: (int) ((cast: (@char) written\storage)[0] = '['))
+            if: field != Printer\field\record
+                return: 0
+            @lmx: kind Lower\arena_slot_to_lmx\recorded(arena slot)
+            if: kind = 0
+                return: 0
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) kind\storage)
+            return: (cast: (int) (fields\family = Types\arena_to_ref_lmx\characters(arena) && fields\target != 0))
+    ---
+    # a local that is a language Array written with its elements, []@char: names ["a" "bb"] (section 7.2): the library makes the graph record of that many
+    # elements in the arena of the current Thread, the local takes it, and each element is stored into its storage, names\storage[0] := "a". Only
+    # literal elements (a string, a character, a number) are written; the form of any other element is refused. 0 written, 1 where it is refused,
+    # 2 where memory is short
+    job_item_indent_to_int:
+        @LowerJob: job
+        size_t: item
+        size_t: indent
+        return: int
+        array:
+            @LowerUnit: unit job\unit
+            @ExpressionWalk: grouping job\grouping
+            @BindingWalk: binding grouping\binding
+            @KernelArena: arena binding\arena
+            @LowerText: out job\body
+            @@: slot Expression\walk_node_to_ref\slot(grouping item)
+            # the elements of the storage are pointers; an Array of numbers holds its values dense in its storage, which the library does not make (section 7.2)
+            @lmx: kind Lower\arena_slot_to_lmx\recorded(arena slot)
+            if: kind = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
+            @KernelTypeFields: kind_fields (cast: (@KernelTypeFields) kind\storage)
+            @lmx: element (cast: (@lmx) \kind_fields\target)
+            if: element = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
+            @KernelTypeFields: element_fields (cast: (@KernelTypeFields) element\storage)
+            if: element_fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_numeric")
+            @lmx: spelled Lower\arena_slot_to_lmx\item(arena slot)
+            if: spelled = 0
+                return: 2
+            @char: text (cast: (@char) spelled\storage)
+            size_t: size length(spelled)
+            # the name after the first colon and its space, then the list of elements in square brackets
+            size_t: at 0U
+            while: at < size && text[at] != ':'
+                at := at + 1U
+            if: at + 2U >= size
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
+            at := at + 2U
+            size_t: name_start at
+            while: at < size && text[at] != ' '
+                at := at + 1U
+            size_t: name_bytes at - name_start
+            if: name_bytes = 0U || at + 1U >= size || text[at + 1U] != '['
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
+            at := at + 2U
+            size_t: first at
+            # the elements: a quoted text (a string or a character) to its closing quote, any other literal to the next space or the closing bracket
+            size_t: elements 0U
+            size_t: scan first
+            while: scan < size
+                while: scan < size && text[scan] = ' '
+                    scan := scan + 1U
+                if: scan >= size || text[scan] = ']'
+                    break
+                if: text[scan] = '\"' || text[scan] = '\''
+                    char: quote text[scan]
+                    scan := scan + 1U
+                    while: scan < size && text[scan] != quote
+                        if: text[scan] = '\\' && scan + 1U < size
+                            scan := scan + 1U
+                        scan := scan + 1U
+                    scan := scan + 1U
+                else:
+                    if: (text[scan] < '0' || text[scan] > '9') && text[scan] != '-'
+                        return: Lower\job_slot_rule_to_int\refuse(job slot "array_element")
+                    while: scan < size && text[scan] != ' ' && text[scan] != ']'
+                        scan := scan + 1U
+                elements := elements + 1U
+            if: scan >= size
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
+            # the library method that makes the record, part of the work of the unit
+            @lmx: callee LowerSynth\arena_roots_text_to_ref_lmx\found(arena binding\roots "Lowered\\count_to_ref_lmx\\array")
+            if: callee = 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_library")
+            if: Binding\work_method\add(binding\work callee) < 0
+                return: 2
+            @LowerText: count_text LowerOut\to_ref_text\new()
+            if: count_text = 0
+                return: 2
+            if: LowerOut\text_number_to_int\write(count_text elements) != 0 || LowerOut\text_word_to_int\add(count_text "U") != 0
+                LowerOut\text_to_int\release(count_text)
+                return: 2
+            @@char: actuals (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
+            if: actuals = 0
+                LowerOut\text_to_int\release(count_text)
+                return: 2
+            actuals[0] := count_text\bytes
+            job\call_count := job\call_count + 1U
+            size_t: k job\call_count
+            int: made LowerSynth\job_callee_site_indent_to_int\call(job callee k indent actuals 1U)
+            Memory\address\free(actuals)
+            LowerOut\text_to_int\release(count_text)
+            if: made != 0
+                return: made
+            # the local takes the record, and each element goes into its storage
+            if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_word_to_int\add(out "@lmx: ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_char_to_int\put(out ' ') != 0 || LowerCall\lm_name_text_to_int\write(out 'r' k 0U 0) != 0 || LowerOut\text_char_to_int\put(out '\n') != 0
+                return: 2
+            size_t: stored 0U
+            scan := first
+            while: stored < elements
+                while: scan < size && text[scan] = ' '
+                    scan := scan + 1U
+                size_t: element_start scan
+                if: text[scan] = '\"' || text[scan] = '\''
+                    char: closing text[scan]
+                    scan := scan + 1U
+                    while: scan < size && text[scan] != closing
+                        if: text[scan] = '\\' && scan + 1U < size
+                            scan := scan + 1U
+                        scan := scan + 1U
+                    scan := scan + 1U
+                else:
+                    while: scan < size && text[scan] != ' ' && text[scan] != ']'
+                        scan := scan + 1U
+                if: LowerOut\text_count_to_int\spaces(out indent) != 0 || LowerOut\text_bytes_count_to_int\add(out text + name_start name_bytes) != 0 || LowerOut\text_word_to_int\add(out "\\storage[") != 0 || LowerOut\text_number_to_int\write(out stored) != 0 || LowerOut\text_word_to_int\add(out "] := ") != 0 || LowerOut\text_bytes_count_to_int\add(out text + element_start scan - element_start) != 0 || LowerOut\text_word_to_int\add(out ",\n") != 0
+                    return: 2
+                stored := stored + 1U
+            return: 0
+    ---

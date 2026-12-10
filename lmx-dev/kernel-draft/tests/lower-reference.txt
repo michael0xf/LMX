@@ -1363,3 +1363,90 @@ probe:
     return: int
     run:
         return: \ (f\p)
+== array_local 279 86 870
+Lowered:
+    count_to_ref_lmx:
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    return: int
+    run:
+        []@char: names ["a" "bb"]
+        int: n length(names)
+        @char: second names[1]
+        names[0] := "z"
+        return: n
+include: "<string.h>"
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    size_t: count 0
+init_Frame_1:
+    @Frame_1: f
+    init:
+        c.memset(f 0 sizeof(Frame_1))
+Lowered:
+    count_to_ref_lmx:
+        @Ctx: e
+        @Frame_1: f
+        return: @lmx
+        array:
+            return: 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        Frame_1: lm_local_1
+        @Frame_1: lm_f1 e\cells[0]
+        int: lm_m1 0
+        if: lm_f1 = 0
+            init_Frame_1\init(@lm_local_1)
+            lm_f1 := @lm_local_1,
+            e\cells[0] := lm_f1,
+            lm_m1 := 1,
+        size_t: lm_t1_0 2U
+        lm_f1\count := lm_t1_0,
+        @lmx: lm_r1 Lowered\count_to_ref_lmx\array(e, lm_f1)
+        if: lm_m1 != 0
+            e\cells[0] := 0,
+        @lmx: names lm_r1
+        names\storage[0] := "a",
+        names\storage[1] := "bb",
+        int: n names\length
+        @char: second names\storage[1]
+        names\storage[0] := "z",
+        return: n
+== refuse_array_library 79 13 0
+probe:
+    return: int
+    run:
+        []@char: names ["a"]
+        return: 0
+array_library== refuse_array_element 202 13 0
+Lowered:
+    count_to_ref_lmx:
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    @char: a
+    return: int
+    run:
+        []@char: values [a]
+        return: 0
+array_element== refuse_array_numeric 189 13 0
+Lowered:
+    count_to_ref_lmx:
+        size_t: count
+        return: @lmx
+        array:
+            return: 0
+probe:
+    return: int
+    run:
+        []int: values [3 4]
+        return: 0
+array_numeric

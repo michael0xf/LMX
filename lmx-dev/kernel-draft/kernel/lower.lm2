@@ -67,7 +67,12 @@ Lower:
                     current := (cast: (@lmx) \fields\target)
                     continue
                 if: fields\family = Types\arena_to_ref_lmx\characters(arena)
-                    return: 2
+                    # a language Array is a graph Structure on Lmx: the place that holds one holds a pointer to it (L1 section 20)
+                    if: fields\target = 0
+                        return: 2
+                    if: LowerOut\text_word_to_int\add(text "@lmx") != 0
+                        return: 1
+                    return: 0
                 @lmx: named Types\arena_type_to_ref_lmx\system_name(arena current)
                 if: named = 0
                     return: 2
@@ -163,6 +168,11 @@ Lower:
         type_text:
             if: Printer\arena_place\field(arena slot) = Printer\field\frame
                 @lmx: head Names\arena_slot\lookup(arena slot)
+                # the head of a language Array is the TYPE of a pointer to Lmx
+                if: LowerSynth\arena_slot_to_int\array(arena slot) != 0
+                    if: LowerOut\text_word_to_int\add(out "@lmx") != 0
+                        return: 1
+                    return: 0
                 if: head = 0 || Printer\arena_name\composite(arena head) != 0
                     return: 2
                 if: LowerOut\text_lmx_to_int\add(out head) != 0
@@ -663,7 +673,13 @@ Lower:
                 @lmx: glued Names\arena_slot\lookup(arena slot)
                 if: glued = 0 || length(glued) < 2U
                     return: Lower\job_slot_rule_to_int\refuse(job slot "operand_word")
-                if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0 || LowerOut\text_char_to_int\put(out '[') != 0
+                if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0
+                    return: 2
+                # a language Array is a graph Structure on Lmx: its element i is the pointer at i of its storage, names\storage[i] (section 7.2)
+                if: indexed != 0 && indexed\target != 0 && LowerSynth\arena_slot_to_int\array(arena indexed\target) != 0
+                    if: LowerOut\text_word_to_int\add(out "\\storage") != 0
+                        return: 2
+                if: LowerOut\text_char_to_int\put(out '[') != 0
                     return: 2
                 if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ']')) != 0 || Lower\job_item_to_int\push(job Expression\walk_index_number_to_size_t\root(grouping opened_square - 1U 0U)) != 0
                     return: 2
@@ -829,8 +845,11 @@ Lower:
                 group_block[2] := indent
                 job\block_top := job\block_top + 1U
                 return: 0
-            # a declaration with a literal for its value is a typed record; the line is as toLmx writes it
+            # a declaration with a literal for its value is a typed record; the line is as toLmx writes it. A local that is a language Array is the record
+            # the library makes, with each element stored into its storage (section 7.2)
             if: field = Printer\field\record
+                if: LowerSynth\arena_slot_to_int\array(arena slot) != 0
+                    return: LowerSynth\job_item_indent_to_int\array(job item indent)
                 @lmx: spelled Lower\arena_slot_to_lmx\item(arena slot)
                 if: spelled = 0
                     return: 2
@@ -931,6 +950,9 @@ Lower:
             size_t: opened Expression\walk_node_to_size_t\opened(grouping root)
             if: opened = 0U
                 return: Lower\job_slot_rule_to_int\refuse(job slot "frame_list")
+            # a language Array declared with an expression for its elements: only literal elements are written (section 7.2)
+            if: LowerSynth\arena_slot_to_int\array(arena slot) != 0
+                return: Lower\job_slot_rule_to_int\refuse(job slot "array_element")
             size_t: list opened - 1U
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
             if: Printer\arena_name_word\equals(arena head "return") != 0

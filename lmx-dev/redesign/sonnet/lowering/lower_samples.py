@@ -363,6 +363,37 @@ CASES = {
     "prefix": case([A, B], "int", ["return: - a + ! b"], ["return: - f\\a + ! f\\b"]),
     # a dereference of a place is written with the brackets the printer needs: the place is a step of the frame
     "deref_read": case([("@int", "p", "")], "int", ["return: \\p"], ["return: \\ (f\\p)"]),
+    # a local language Array written with its elements (section 7.2): the library makes the graph record of that many elements (a call at no node of the source, with the
+    # count as its actual), the local takes it, each element goes into its storage, and the length and the subscript of the Array are those of the record and its storage.
+    # The library is the group Lowered\\count_to_ref_lmx\\array of the program; its frame is the first one
+    "array_local": whole(
+        "Lowered:\n    count_to_ref_lmx:\n        size_t: count\n        return: @lmx\n        array:\n            return: 0\n"
+        "probe:\n    return: int\n    run:\n        []@char: names [\"a\" \"bb\"]\n        int: n length(names)\n        @char: second names[1]\n        names[0] := \"z\"\n        return: n\n",
+        "struct: Frame_1\n    size_t: count 0\n",
+        "init_Frame_1:\n    @Frame_1: f\n    init:\n        c.memset(f 0 sizeof(Frame_1))\n"
+        "Lowered:\n    count_to_ref_lmx:\n        @Ctx: e\n        @Frame_1: f\n        return: @lmx\n        array:\n            return: 0\n"
+        "probe:\n    @Ctx: e\n    return: int\n    run:\n"
+        "        Frame_1: lm_local_1\n"
+        + frame_lines(1, 1, 8)
+        + "        size_t: lm_t1_0 2U\n        lm_f1\\count := lm_t1_0,\n"
+        "        @lmx: lm_r1 Lowered\\count_to_ref_lmx\\array(e, lm_f1)\n"
+        + give_back(1, 1, 8)
+        + "        @lmx: names lm_r1\n        names\\storage[0] := \"a\",\n        names\\storage[1] := \"bb\",\n"
+        "        int: n names\\length\n        @char: second names\\storage[1]\n        names\\storage[0] := \"z\",\n        return: n\n"),
+    # a program without the library of lowered code has no Array: the form is refused
+    "refuse_array_library": (
+        "probe:\n    return: int\n    run:\n        []@char: names [\"a\"]\n        return: 0\n",
+        "array_library", ""),
+    # an element that is no literal is refused: the elements are written into the storage as they stand
+    "refuse_array_element": (
+        "Lowered:\n    count_to_ref_lmx:\n        size_t: count\n        return: @lmx\n        array:\n            return: 0\n"
+        "probe:\n    @char: a\n    return: int\n    run:\n        []@char: values [a]\n        return: 0\n",
+        "array_element", ""),
+    # an Array of numbers holds its values dense in its storage, not pointers: the library does not make it, and the form is refused
+    "refuse_array_numeric": (
+        "Lowered:\n    count_to_ref_lmx:\n        size_t: count\n        return: @lmx\n        array:\n            return: 0\n"
+        "probe:\n    return: int\n    run:\n        []int: values [3 4]\n        return: 0\n",
+        "array_numeric", ""),
 }
 
 

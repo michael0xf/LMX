@@ -1,0 +1,16 @@
+# The library that lowered code calls (P5, design/stage-3-translator/P5-LOWERING.md section 7.2): what the lowering of a form of the language needs
+# of the kernel and writes as an ordinary call, in the arena of the current Thread, as sys\fromLmx takes its arena. Each member is a kernel method
+# like any other, bound, grouped and lowered into the unit; the lowering finds it by its path and adds it to the work of the unit where a form
+# needs it. A program that holds none of the forms does not call it.
+Lowered:
+    # a language Array of count elements, a graph Structure whose storage holds the pointers of its elements (each starts as the absent record), in the
+    # arena of the current Thread; 0 where the Thread has no arena. The lowering of a local Array written with its elements calls it, then stores
+    # each element into the storage (section 7.2)
+    count_to_ref_lmx:
+        size_t: count
+        return: @lmx
+        array:
+            @KernelArena: arena Thread\item_to_ref_KernelArena\arena(Thread\ref_lmx\current())
+            if: arena = 0
+                return: 0
+            return: Graph\arena_parent_count\create(arena 0 count)

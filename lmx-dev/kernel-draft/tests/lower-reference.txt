@@ -1,0 +1,278 @@
+== return_place 63 57 80
+probe:
+    int: a 1
+    return: int
+    run:
+        return: a
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a
+== no_places 50 28 62
+probe:
+    return: int
+    run:
+        return: 7
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        return: 7
+== void_method 44 57 62
+probe:
+    int: a 1
+    run:
+        a := 2
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    run:
+        f\a := 2,
+== local_literal 67 28 79
+probe:
+    return: int
+    run:
+        int: x 5
+        return: x
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 5
+        return: x
+== local_expression 116 70 123
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        int: x a + b
+        x := x * 2
+        return: x
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: x f\a + f\b
+        x := x * 2,
+        return: x
+== decl_expression_only 97 70 103
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        int: x a + b
+        return: x
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: x f\a + f\b
+        return: x
+== assign_after_literal_decl 82 28 95
+probe:
+    return: int
+    run:
+        int: x 5
+        x := 2
+        return: x
+struct: Ctx
+    @@: cells 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: x 5
+        x := 2,
+        return: x
+== assign_after_expression_decl 99 57 117
+probe:
+    int: a 1
+    return: int
+    run:
+        int: x a + 1
+        x := 2
+        return: x
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: x f\a + 1
+        x := 2,
+        return: x
+== assign_then_return 78 57 98
+probe:
+    int: a 1
+    return: int
+    run:
+        a := 1
+        return: a
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        f\a := 1,
+        return: f\a
+== priorities 97 83 92
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        return: a + b * c
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a + f\b * f\c
+== brackets_kept 99 83 94
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        return: (a + b) * c
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: (f\a + f\b) * f\c
+== chain_and_logic 138 83 145
+probe:
+    int: a 1
+    int: b 2
+    int: c 3
+    return: int
+    run:
+        return: a - b - c
+        return: a = b && b != c || c < a
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+    int: c 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: f\a - f\b - f\c
+        return: f\a = f\b && f\b != f\c || f\c < f\a
+== if_while 215 57 233
+probe:
+    int: a 1
+    return: int
+    run:
+        int: i 0
+        while: i < a
+            i := i + 1
+            if: i = 5
+                break
+            if: i = 6
+                continue
+        return: i
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        int: i 0
+        while: i < f\a
+            i := i + 1,
+            if: i = 5
+                break
+            if: i = 6
+                continue
+        return: i
+== prefix 84 70 90
+probe:
+    int: a 1
+    int: b 2
+    return: int
+    run:
+        return: - a + ! b
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+    int: b 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: - f\a + ! f\b
+== deref_read 63 58 84
+probe:
+    @int: p
+    return: int
+    run:
+        return: \p
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    @int: p 0
+probe:
+    @Ctx: e
+    @Frame_1: f
+    return: int
+    run:
+        return: \ (f\p)

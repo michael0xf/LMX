@@ -920,5 +920,24 @@ layout:
         int: held
         @@: depth
         size_t: separators
+    # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
+    # short once
+    LowerText:
+        @char: bytes
+        size_t: used
+        size_t: room
+        int: failed
+    # one lowering of a method (P5, kernel/lower.lm2): the grouping it reads, the two texts of its unit, the stack of what is left to write
+    # of the expression being written, and the stack of the blocks of statements that are open
+    LowerJob:
+        @ExpressionWalk: grouping
+        @LowerText: declarations
+        @LowerText: methods
+        @size_t: stack
+        size_t: top
+        size_t: room
+        @size_t: blocks
+        size_t: block_top
+        size_t: block_room
 end: layout
 sys\c\layout:

@@ -1,0 +1,116 @@
+include: "<stddef.h>"
+
+# The writer of the text a lowering writes (P5, module LowerOut, record LowerText in layout.lm2; design/stage-3-translator/P5-LOWERING.md): a growing buffer, which the lowering of a method writes the
+# texts of its unit into, the declarations and the methods that L1Graph reads back. The buffer is a record of its own (LowerText in
+# layout.lm2) that every writer takes as an actual, so that no writer holds state in its DATA; once memory runs short the text is
+# failed, and every writer after that refuses to write.
+LowerOut:
+    # a new empty text; 0 where memory is short
+    to_ref_text:
+        return: @LowerText
+        new:
+            @LowerText: made (cast: (@LowerText) Memory\count_size\allocate(1U sizeof(LowerText)))
+            if: made = 0
+                return: 0
+            made\room := 256U
+            made\used := 0U
+            made\failed := 0
+            made\bytes := (cast: (@char) Memory\count_size\allocate(made\room 1U))
+            if: made\bytes = 0
+                Memory\address\free(made)
+                return: 0
+            made\bytes[0] := 0
+            return: made
+    ---
+    text_to_int:
+        @LowerText: text
+        return: int
+        # the buffer and the record are given back
+        release:
+            if: text = 0
+                return: 0
+            Memory\address\free(text\bytes)
+            Memory\address\free(text)
+            return: 0
+    ---
+    text_bytes_count_to_int:
+        @LowerText: text
+        @char: bytes
+        size_t: count
+        return: int
+        # count bytes after the used ones; 1 where memory is short
+        add:
+            if: text\failed != 0
+                return: 1
+            if: text\used + count + 1U > text\room
+                size_t: wider (text\used + count + 1U) * 2U
+                @char: grown (cast: (@char) Memory\count_size\allocate(wider 1U))
+                if: grown = 0
+                    text\failed := 1
+                    return: 1
+                Memory\destination_source_count\copy(grown text\bytes text\used)
+                Memory\address\free(text\bytes)
+                text\bytes := grown
+                text\room := wider
+            if: count != 0U
+                Memory\destination_source_count\copy(text\bytes + text\used bytes count)
+            text\used := text\used + count
+            text\bytes[text\used] := 0
+            return: 0
+    ---
+    text_word_to_int:
+        @LowerText: text
+        @char: word
+        return: int
+        # a word that ends with a zero byte
+        add:
+            return: LowerOut\text_bytes_count_to_int\add(text word Memory\text\measure(word))
+    ---
+    text_char_to_int:
+        @LowerText: text
+        char: value
+        return: int
+        # one byte
+        put:
+            char: one value
+            return: LowerOut\text_bytes_count_to_int\add(text @one 1U)
+    ---
+    text_count_to_int:
+        @LowerText: text
+        size_t: count
+        return: int
+        # count spaces, the indent of a line
+        spaces:
+            size_t: i 0U
+            while: i < count
+                if: LowerOut\text_char_to_int\put(text ' ') != 0
+                    return: 1
+                i := i + 1U
+            return: 0
+    ---
+    text_number_to_int:
+        @LowerText: text
+        size_t: value
+        return: int
+        # the decimal digits of a number
+        write:
+            size_t: scale 1U
+            while: value / scale >= 10U
+                scale := scale * 10U
+            while: scale != 0U
+                char: digit (cast: (char) ('0' + (cast: (int) (value / scale % 10U))))
+                if: LowerOut\text_char_to_int\put(text digit) != 0
+                    return: 1
+                scale := scale / 10U
+            return: 0
+    ---
+    text_lmx_to_int:
+        @LowerText: text
+        @lmx: name
+        return: int
+        # the bytes of a name, the text of a Structure of characters
+        add:
+            if: name = 0
+                return: 0
+            return: LowerOut\text_bytes_count_to_int\add(text (cast: (@char) name\storage) length(name))
+    ---

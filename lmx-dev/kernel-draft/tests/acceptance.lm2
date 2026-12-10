@@ -37,6 +37,8 @@ DraftAcceptance:
             return: ExpressionCheck\run()
         if: Memory\left_right\compare(selected "expression_draft") = 0
             return: ExpressionDraftCheck\run()
+        if: Memory\left_right\compare(selected "lower") = 0
+            return: LowerCheck\run()
         if: Memory\left_right\compare(selected "typing") = 0
             return: TypingCheck\run()
         if: Memory\left_right\compare(selected "graph_tables") = 0

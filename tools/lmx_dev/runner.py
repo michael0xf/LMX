@@ -165,6 +165,21 @@ def machine_lock(path: Path, markers: list[Path]):
         path.rmdir()  # Never remove someone else's files or recursively delete a lock.
 
 
+@contextmanager
+def held_machine_lock(path: Path, markers: list[Path]):
+    """The machine lock this same process already holds for its whole run. It takes nothing and releases nothing."""
+    owner = path / "lmx-dev-owner.json"
+    try:
+        holder = json.loads(owner.read_bytes()).get("pid")
+    except (OSError, ValueError, AttributeError):
+        holder = None
+    if holder != os.getpid():
+        raise Unavailable("The machine lock is not held by this process; the run did not take it")
+    if any(p.exists() for p in markers):
+        raise Unavailable("The existing docs/timing pipeline marker is present.")
+    yield
+
+
 class Runner:
     def __init__(self, root: Path, config: Path):
         self.root, self.config = root.resolve(), config.resolve()
@@ -229,21 +244,22 @@ class Runner:
 
     def run(self, operation: str, file: str | None = None, cancel: Event | None = None, closure: str = "",
             entry: str = "", target: dict | None = None, catalogue: bool = True,
-            keep_runs: int | None = None) -> dict:
+            keep_runs: int | None = None, held_lock: bool = False) -> dict:
         cancel = cancel or Event()
         if keep_runs is not None and (type(keep_runs) is not int or keep_runs < 1):
             raise ValueError("keep_runs must be a positive integer, or None for unlimited")
         from .new_sources import run as bootstrap_run, selected as bootstrap_selected
         if operation.startswith("check:") and bootstrap_selected(self.root, file, closure):
-            return bootstrap_run(self, operation, file or "", cancel, closure, entry, target, catalogue, keep_runs)
+            return bootstrap_run(self, operation, file or "", cancel, closure, entry, target, catalogue, keep_runs,
+                                 held_lock)
         result = {"operation": operation, "execution": "unavailable", "result": "notRun",
                   "achievedPhase": None, "stale": None}
         run_dir = None
         try:
             if entry or target is not None:
                 raise ValueError("entry and target apply only to the Python bootstrap source-check route")
-            if not catalogue or keep_runs is not None:
-                raise ValueError("catalogue and keep_runs apply only to the Python bootstrap source-check route")
+            if not catalogue or keep_runs is not None or held_lock:
+                raise ValueError("catalogue, keep_runs and held_lock apply only to the Python bootstrap source-check route")
             config = self.load()
             op = config.get("operations", {}).get(operation)
             if op is None or op.get("unavailable"):

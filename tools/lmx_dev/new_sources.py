@@ -160,8 +160,8 @@ def status(runner) -> dict:
 
 
 def run(runner, operation: str, file: str, cancel, closure: str, entry: str, target: dict | None = None,
-        catalogue: bool = True, keep_runs: int | None = None) -> dict:
-    from .runner import Unavailable, machine_lock, sha, snapshot, write_json
+        catalogue: bool = True, keep_runs: int | None = None, held_lock: bool = False) -> dict:
+    from .runner import Unavailable, held_machine_lock, machine_lock, sha, snapshot, write_json
     result = {"operation": operation, "execution": "unavailable", "result": "notRun",
               "achievedPhase": None, "stale": None, "executesProgram": False}
     run_dir = None
@@ -181,7 +181,8 @@ def run(runner, operation: str, file: str, cancel, closure: str, entry: str, tar
         if not (bootstrap / "bootstrap.py").is_file():
             raise Unavailable("The temporary Python bootstrap translator is missing")
         config = settings(runner)
-        with machine_lock(Path(config["lock"]), [Path(p) for p in config.get("busy_markers", [])]):
+        lock = held_machine_lock if held_lock else machine_lock
+        with lock(Path(config["lock"]), [Path(p) for p in config.get("busy_markers", [])]):
             if runner.config.exists():
                 if config.get("_loadedHash") != sha(runner.config):
                     raise Unavailable("Service configuration changed before the source check; retry on the current configuration")

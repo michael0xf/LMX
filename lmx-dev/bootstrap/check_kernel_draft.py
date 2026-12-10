@@ -6,14 +6,16 @@ neither a C compiler nor LMX; native compilation and execution are separate,
 explicit steps of this driver. It never reads src/ or updates a service permit.
 
 Each chosen case is translated on its own: the entry is the case's program
-(CASES[name]) through the draft closure of that entry, then compiled and run
-before the next case starts; translations never run in parallel (author, 8 Dec:
+(CASES[name]) through the draft closure of that entry. Translations run one
+after another; each translated case is compiled and run in a pool of --jobs
+workers (default 1) while the next case is translated (author, 8 Dec:
 «приёмку черновика переводить по случаям, а не одной программой на все 18»).
 """
 
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 import ctypes
 import hashlib
@@ -200,12 +202,15 @@ def children_peak_rss_mb() -> float | None:
     return round(resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss / 1024, 1)
 
 
-def stage_memory(before: float | None, after: float | None) -> dict | None:
-    """A stage's peak. Exact when the stage raised the child high-water mark; otherwise only an upper bound."""
+def stage_memory(before: float | None, after: float | None, shared: bool = False) -> dict | None:
+    """A stage's peak. Exact when the stage raised the child high-water mark; otherwise only an upper bound.
+
+    The mark belongs to all children of this process: with concurrent stages (shared) it is not one stage's peak.
+    """
     if before is None or after is None:
         return None
     return {"scope": "children high-water mark (getrusage RUSAGE_CHILDREN, Linux)", "peakRssMb": after,
-            "raisedHighWaterMark": after > before}
+            "raisedHighWaterMark": after > before, "sharedWithConcurrentStages": shared}
 
 
 def bootstrap_peak_mb(timings: dict | None) -> float | None:
@@ -382,6 +387,169 @@ def verified_artifacts(service: dict, request: dict, before: dict, directory: Pa
     return copies
 
 
+class Ledger:
+    """The report is written from several threads: every change to a case goes through one lock."""
+
+    def __init__(self, report: dict, path: Path):
+        self.report = report
+        self.path = path
+        self.lock = threading.Lock()
+
+    def merge(self, case: dict, values: dict) -> None:
+        with self.lock:
+            case.update(values)
+            write_json(self.path, self.report)
+
+
+def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Event, jobs: int) -> dict:
+    """Translate one case through the service and check what it returns. Runs in the main thread, one case at a time."""
+    entry = work["entry"]
+    directory = Path(work["directory"])
+    case_request, before_case = source_inventory(entry, runner, target)
+    work["sourceManifest"] = case_request["manifest"]
+    work["sourceFiles"] = case_request["sources"]
+    work["inputsBeforeSha256"] = inventory_hash(before_case)
+    print(work["case"] + ": lmx-dev translate (" + entry + ")", flush=True)
+    sampler = MemorySampler()
+    sampler.start()
+    started = time.monotonic()
+    try:
+        service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
+                             cancel=cancel, closure=NAME, entry=entry, target=target,
+                             catalogue=False, keep_runs=SERVICE_RUNS_KEPT, held_lock=True)
+    finally:
+        peak = sampler.stop()
+    timings = service.get("timings")
+    work["translation"] = {"entry": entry, "seconds": round(time.monotonic() - started, 3),
+                           "memory": peak, "memoryIncludesConcurrentStages": jobs > 1,
+                           "processPeakRssMb": bootstrap_peak_mb(timings), "bootstrapTimings": timings}
+    write_json(directory / "service-result.json", service)
+    work["service"] = service
+    artifacts = verified_artifacts(service, case_request, before_case, directory)
+    work["artifacts"] = artifacts
+    work["cComposition"] = c_composition(Path(artifacts["c"]["path"]))
+    return {"request": case_request, "before": before_case, "artifacts": artifacts}
+
+
+def finish_case(work: dict, ctx: dict, runner: Runner, target: dict | None, cancel: Event, args,
+                compiler: str, flags: list[str], config: dict, shared: bool) -> None:
+    """Compile, check and run one translated case. Runs in the pool; `work` is this case's own record."""
+    name = work["case"]
+    entry = work["entry"]
+    directory = Path(work["directory"])
+    before_case, artifacts = ctx["before"], ctx["artifacts"]
+    target_os = ctx["request"]["target_os"]
+    executable = directory / ("program.exe" if os.name == "nt" else "program")
+    try:
+        print(name + ": C compilation", flush=True)
+        compile_before = children_peak_rss_mb()
+        compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
+                              directory, "compile", args.timeout, cancel,
+                              memory_floor=config.get("memory_floor_mb", 0))
+        compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
+        log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
+        compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
+        work["compilation"] = compilation
+        if not passed(compilation) or not executable.is_file():
+            raise ValueError("Native C compilation did not complete successfully")
+        binary = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
+        work["executable"] = binary
+        _, current = source_inventory(entry, runner, target)
+        if current != before_case or sha(executable) != binary["sha256"]:
+            raise ValueError("Source/producer bytes or this case's executable changed before its execution")
+        environment = dict(os.environ)
+        environment["LMX_KERNEL_TEST_CASE"] = name
+        environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
+        environment["LMX_KERNEL_TEST_MODULES"] = draft_modules()
+        if not args.no_sanitizers:
+            asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
+            if name in REFUSED_ALLOCATION:
+                asan.append("allocator_may_return_null=1")
+            environment["ASAN_OPTIONS"] = ":".join(asan)
+            environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
+        native_argv = [str(executable)]
+        expected_exit = EXPECTED_EXIT.get(name, {}).get(target_os, 0)
+        native_timeout = args.timeout
+        if name in EXPECTED_EXIT:
+            native_timeout = min(args.timeout, 5.0)
+            if os.name != "nt":
+                # an expected abort must not leave a core dump
+                native_argv = [sys.executable, "-c",
+                               "import os,resource,sys; "
+                               "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
+                               "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
+        work["expectedExitCode"] = expected_exit
+        work["environment"] = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
+                               "LMX_KERNEL_TEST_MODULES": draft_modules()}
+        print(name + ": native execution", flush=True)
+        execute_before = children_peak_rss_mb()
+        work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
+                                    env=environment, memory_floor=config.get("memory_floor_mb", 0))
+        work["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb(), shared)
+        if (work["execution"].get("execution") != "completed"
+                or work["execution"].get("exitCode") != expected_exit):
+            raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")
+        if name == "deadline_expiry":
+            output_text = Path(work["execution"]["log"]).read_text(encoding="utf-8", errors="replace")
+            if DEADLINE_DIAGNOSTIC not in output_text:
+                raise ValueError("Deadline probe aborted without the expected watchdog diagnostic")
+            work["deadlineDiagnostic"] = DEADLINE_DIAGNOSTIC
+        _, after_case = source_inventory(entry, runner, target)
+        work["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
+        if work["stale"]:
+            raise ValueError("Source/producer bytes or this case's executable changed during this case")
+        work["result"] = "passed"
+    except Exception as error:
+        work.update(result="failed", message=str(error))
+
+
+def finish_and_record(ledger: Ledger, case: dict, work: dict, ctx: dict, slots: threading.BoundedSemaphore,
+                      runner: Runner, target: dict | None, cancel: Event, args, compiler: str, flags: list[str],
+                      config: dict, shared: bool) -> None:
+    try:
+        finish_case(work, ctx, runner, target, cancel, args, compiler, flags, config, shared)
+    finally:
+        slots.release()
+        work["finishedUtc"] = utc_now()
+        ledger.merge(case, work)
+        print(work["case"] + ": " + work["result"].upper(), flush=True)
+
+
+def run_cases(ledger: Ledger, runner: Runner, target: dict | None, args, config: dict, compiler: str,
+              flags: list[str], cancel: Event, output: Path, cases: list[dict]) -> None:
+    """Translate the cases one after another here; compile and run them in a pool of args.jobs workers.
+
+    At most args.jobs translated cases wait for the pool: a translation of the next case overlaps the compilation
+    and execution of the earlier ones, and the report keeps the order of the cases. Each case has its own folder.
+    """
+    shared = args.jobs > 1
+    slots = threading.BoundedSemaphore(args.jobs)
+    pool = ThreadPoolExecutor(max_workers=args.jobs, thread_name_prefix="case")
+    try:
+        for case in cases:
+            name = case["case"]
+            if cancel.is_set():
+                ledger.merge(case, {"result": "notRun", "message": "Verification cancelled"})
+                continue
+            directory = output / name
+            directory.mkdir()
+            work = {"case": name, "entry": CASES[name], "directory": str(directory), "result": "notRun",
+                    "startedUtc": utc_now()}
+            try:
+                ctx = translate_case(work, runner, target, cancel, args.jobs)
+            except Exception as error:
+                work.update(result="failed", message=str(error), finishedUtc=utc_now())
+                ledger.merge(case, work)
+                print(name + ": FAILED", flush=True)
+                continue
+            ledger.merge(case, work)
+            slots.acquire()
+            pool.submit(finish_and_record, ledger, case, work, ctx, slots, runner, target, cancel, args,
+                        compiler, flags, config, shared)
+    finally:
+        pool.shutdown(wait=True)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
@@ -392,6 +560,9 @@ def main(argv=None) -> int:
     parser.add_argument("--no-sanitizers", action="store_true", help="Disable ASAN/UBSAN; record that reduced coverage.")
     parser.add_argument("--timeout", type=float, default=900,
                         help="Timeout in seconds per native compilation/execution (default: 900).")
+    parser.add_argument("--jobs", type=int, default=1,
+                        help="Compile and run this many translated cases at once in a pool, while the next case is "
+                             "translated (default 1: one case at a time, as before).")
     parser.add_argument("--target-os", choices=("linux", "win"),
                         help="Check this target instead of the one in bootstrap-check.json; it must be the host platform "
                              "because the executable is run here. Needs --data-model.")
@@ -402,6 +573,8 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
+    if args.jobs < 1:
+        parser.error("--jobs must be a positive integer")
     if (args.target_os is None) != (args.data_model is None):
         parser.error("--target-os and --data-model are given together")
     target = None if args.target_os is None else {"data_model": args.data_model, "target_os": args.target_os}
@@ -426,6 +599,11 @@ def main(argv=None) -> int:
               "translation": {"mode": "per case, one at a time",
                               "rule": "приёмка переводит каждый случай отдельно (автор, 8 декабря)",
                               "source": ACCEPTANCE_SOURCE},
+              "jobs": {"workers": args.jobs,
+                       "translation": "one case after another, in the main thread, through the service",
+                       "compileAndExecute": "a pool of workers; the next case is translated while they run",
+                       "machineLock": "taken once for the whole run; the service's translations use it held by this process",
+                       "startAndEnd": "each case records startedUtc (translation) and finishedUtc; overlaps are visible"},
               "coverage": "Draft component programs, not generation B1/B2/B3 or a self-build.",
               "sanitizers": {"enabled": not args.no_sanitizers,
                              "options": [] if args.no_sanitizers else ["address", "undefined"],
@@ -435,6 +613,7 @@ def main(argv=None) -> int:
                                      "In the refusedAllocation cases ASAN returns NULL for a size it cannot satisfy, as the host allocator does."}}
     for name in chosen:
         report["cases"].append({"case": name, "entry": CASES[name], "result": "notRun"})
+    ledger = Ledger(report, report_path)
     before_run = None
     try:
         first, _ = source_inventory(entries[0], runner, target)
@@ -464,104 +643,9 @@ def main(argv=None) -> int:
         if not args.no_sanitizers:
             flags += ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
         config = settings(runner)
-        for case in report["cases"]:
-            if cancel.is_set():
-                case.update(result="notRun", message="Verification cancelled")
-                continue
-            name = case["case"]
-            entry = CASES[name]
-            directory = output / name
-            directory.mkdir()
-            case["directory"] = str(directory)
-            try:
-                case_request, before_case = source_inventory(entry, runner, target)
-                case["sourceManifest"] = case_request["manifest"]
-                case["sourceFiles"] = case_request["sources"]
-                case["inputsBeforeSha256"] = inventory_hash(before_case)
-                print(name + ": lmx-dev translate (" + entry + ")", flush=True)
-                sampler = MemorySampler()
-                sampler.start()
-                started = time.monotonic()
-                try:
-                    service = runner.run("check:translate", str(ROOT / ACCEPTANCE_SOURCE),
-                                         cancel=cancel, closure=NAME, entry=entry, target=target,
-                                         catalogue=False, keep_runs=SERVICE_RUNS_KEPT)
-                finally:
-                    peak = sampler.stop()
-                timings = service.get("timings")
-                case["translation"] = {"entry": entry, "seconds": round(time.monotonic() - started, 3),
-                                       "memory": peak, "processPeakRssMb": bootstrap_peak_mb(timings),
-                                       "bootstrapTimings": timings}
-                write_json(directory / "service-result.json", service)
-                case["service"] = service
-                artifacts = verified_artifacts(service, case_request, before_case, directory)
-                case["artifacts"] = artifacts
-                case["cComposition"] = c_composition(Path(artifacts["c"]["path"]))
-                executable = directory / ("program.exe" if os.name == "nt" else "program")
-                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
-                    print(name + ": C compilation", flush=True)
-                    compile_before = children_peak_rss_mb()
-                    compilation = process([compiler, *flags, artifacts["c"]["path"], "-o", str(executable)],
-                                          directory, "compile", args.timeout, cancel,
-                                          memory_floor=config.get("memory_floor_mb", 0))
-                    compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb())
-                    log_text = Path(compilation["log"]).read_text(encoding="utf-8", errors="replace")
-                    compilation["warnings"] = sum(1 for line in log_text.splitlines() if "warning:" in line)
-                    case["compilation"] = compilation
-                    if not passed(compilation) or not executable.is_file():
-                        raise ValueError("Native C compilation did not complete successfully")
-                    binary = {"path": str(executable), "sha256": sha(executable), "bytes": executable.stat().st_size}
-                    case["executable"] = binary
-                _, current = source_inventory(entry, runner, target)
-                if current != before_case or sha(executable) != binary["sha256"]:
-                    raise ValueError("Source/producer bytes or this case's executable changed before its execution")
-                environment = dict(os.environ)
-                environment["LMX_KERNEL_TEST_CASE"] = name
-                environment["LMX_KERNEL_TEST_ROOT"] = str(ROOT)
-                environment["LMX_KERNEL_TEST_MODULES"] = draft_modules()
-                if not args.no_sanitizers:
-                    asan = ["detect_leaks=" + ("1" if name in LEAK_CHECKED else "0")]
-                    if name in REFUSED_ALLOCATION:
-                        asan.append("allocator_may_return_null=1")
-                    environment["ASAN_OPTIONS"] = ":".join(asan)
-                    environment["UBSAN_OPTIONS"] = "halt_on_error=1:print_stacktrace=1"
-                native_argv = [str(executable)]
-                expected_exit = EXPECTED_EXIT.get(name, {}).get(case_request["target_os"], 0)
-                native_timeout = args.timeout
-                if name in EXPECTED_EXIT:
-                    native_timeout = min(args.timeout, 5.0)
-                    if os.name != "nt":
-                        # an expected abort must not leave a core dump
-                        native_argv = [sys.executable, "-c",
-                                       "import os,resource,sys; "
-                                       "resource.setrlimit(resource.RLIMIT_CORE,(0,resource.getrlimit(resource.RLIMIT_CORE)[1])); "
-                                       "os.execv(sys.argv[1],[sys.argv[1]])", str(executable)]
-                case["expectedExitCode"] = expected_exit
-                case["environment"] = {"LMX_KERNEL_TEST_CASE": name, "LMX_KERNEL_TEST_ROOT": str(ROOT),
-                                       "LMX_KERNEL_TEST_MODULES": draft_modules()}
-                with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
-                    print(name + ": native execution", flush=True)
-                    execute_before = children_peak_rss_mb()
-                    case["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
-                                                env=environment, memory_floor=config.get("memory_floor_mb", 0))
-                    case["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb())
-                if (case["execution"].get("execution") != "completed"
-                        or case["execution"].get("exitCode") != expected_exit):
-                    raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")
-                if name == "deadline_expiry":
-                    output_text = Path(case["execution"]["log"]).read_text(encoding="utf-8", errors="replace")
-                    if DEADLINE_DIAGNOSTIC not in output_text:
-                        raise ValueError("Deadline probe aborted without the expected watchdog diagnostic")
-                    case["deadlineDiagnostic"] = DEADLINE_DIAGNOSTIC
-                _, after_case = source_inventory(entry, runner, target)
-                case["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
-                if case["stale"]:
-                    raise ValueError("Source/producer bytes or this case's executable changed during this case")
-                case["result"] = "passed"
-            except Exception as error:
-                case.update(result="failed", message=str(error))
-            write_json(report_path, report)
-            print(name + ": " + case["result"].upper(), flush=True)
+        # One machine lock for the whole run. The translations take it held by this process, so they do not wait on it.
+        with machine_lock(Path(config["lock"]), [Path(path) for path in config.get("busy_markers", [])]):
+            run_cases(ledger, runner, target, args, config, compiler, flags, cancel, output, report["cases"])
     except Exception as error:
         report["message"] = str(error)
     finally:

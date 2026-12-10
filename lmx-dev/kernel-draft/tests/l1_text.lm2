@@ -70,14 +70,16 @@ L1TextCheck:
             if: reason = 0 || Memory\left_right_count\compare(reason "source outside the unit root" 28U) != 0
                 return: 57
             Memory\address\free(buffer)
-            # the C spelling of a system TYPE, the one spelling path: uint and byte by their C names, lmx by none
+            # the C spelling of a system TYPE, the one spelling path: uint and byte by their C names, lmx by its C name Lmx (the approved
+            # H4, 65ed1feaa: lmx is a system TYPE whose C spelling is the layout record's struct name)
             @char: uint_c L1Text\ctype\of("uint" 4U)
             if: uint_c = 0 || Memory\text\measure(uint_c) != 12U || Memory\left_right_count\compare(uint_c "unsigned int" 12U) != 0
                 return: 60
             @char: byte_c L1Text\ctype\of("byte" 4U)
             if: byte_c = 0 || Memory\text\measure(byte_c) != 13U || Memory\left_right_count\compare(byte_c "unsigned char" 13U) != 0
                 return: 61
-            if: L1Text\ctype\of("lmx" 3U) != 0
+            @char: lmx_c L1Text\ctype\of("lmx" 3U)
+            if: lmx_c = 0 || Memory\text\measure(lmx_c) != 3U || Memory\left_right_count\compare(lmx_c "Lmx" 3U) != 0
                 return: 62
             if: L1Text\ctype\of("abc" 3U) != 0
                 return: 63

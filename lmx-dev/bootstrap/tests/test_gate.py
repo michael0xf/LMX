@@ -15,7 +15,7 @@ ROOT = Path(__file__).resolve().parents[3]
 GATE = ROOT / "lmx-dev/gate"
 KERNEL = ROOT / "lmx-dev/kernel-draft/kernel"
 SOURCES = [GATE / "records.lm2", GATE / "lexer.lm2", GATE / "rules.lm2", GATE / "gate.lm2",
-           KERNEL / "memory.lm2", KERNEL / "platform.lm2"]
+           KERNEL / "thread_tls.lm2", KERNEL / "counts.lm2", KERNEL / "memory.lm2", KERNEL / "platform.lm2"]
 WINDOWS = sys.platform == "win32"
 TARGET = ("llp64", "win") if WINDOWS else ("lp64", "linux")
 SANITIZERS = [] if WINDOWS else ["-g", "-fsanitize=address,undefined", "-fno-sanitize-recover=undefined"]

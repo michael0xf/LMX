@@ -1,0 +1,37 @@
+# The counters of the current Thread, counted and read by Memory without any knowledge of Thread. Thread's make_current
+# sets c.lmx_counts to the record of its counters (0 with no current Thread, as in a pure C carrier): five size_t values,
+# in this order: allocations, growth, searches, name rows, live arenas. An increment with no record counts on the
+# diagnostic c.lmx_unattributed. Only this wrapper names the C variables.
+Counts:
+    set:
+        @lmx: record
+        return: int
+        run:
+            if: record = 0
+                c.lmx_counts := 0
+                return: 0
+            c.lmx_counts := (cast: (@) record\storage)
+            return: 0
+    add:
+        int: which
+        return: int
+        run:
+            @size_t: counts (cast: (@size_t) c.lmx_counts)
+            if: counts = 0
+                c.lmx_unattributed := c.lmx_unattributed + 1U
+                return: 0
+            counts[which] := counts[which] + 1U
+            return: 1
+    value:
+        int: which
+        return: size_t
+        run:
+            # 4 is the diagnostic of increments made with no current Thread; 5 is the live arenas made on the current Thread
+            if: which = 4
+                return: c.lmx_unattributed
+            @size_t: counts (cast: (@size_t) c.lmx_counts)
+            if: counts = 0
+                return: 0U
+            if: which = 5
+                return: counts[4]
+            return: counts[which]

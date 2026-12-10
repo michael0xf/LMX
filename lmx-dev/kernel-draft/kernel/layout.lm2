@@ -436,11 +436,7 @@ layout:
         @@: parent
         @@: service
         @@: children
-        @@: allocations
-        @@: growth
-        @@: searches
-        @@: name_rows
-        @@: arenas
+        @@: counts
         @size_t: alive
         @ulong: stopped
         @size_t: close_deadline

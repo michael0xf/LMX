@@ -1,4 +1,5 @@
 tls:
     @: lmx_thread_current 0
     size_t: lmx_unattributed 0
+    @: lmx_counts 0
 sys\c\tls:

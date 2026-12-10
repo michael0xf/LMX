@@ -27,14 +27,6 @@ Thread:
     # the counters of the current Thread: a Thread owns its counters, so there are no globals; with no current Thread
     # (a pure C carrier) an increment is skipped and a read is 0
     count:
-        allocation:
-            Thread\count\add\run(0)
-        growth:
-            Thread\count\add\run(1)
-        search:
-            Thread\count\add\run(2)
-        name_row:
-            Thread\count\add\run(3)
         adjust:
             @lmx: thread
             int: delta
@@ -44,52 +36,22 @@ Thread:
                 @ThreadFields: owner Thread\item_to_ref_ThreadFields\fields(thread)
                 if: owner = 0
                     return: 0
-                @@: owned (cast: (@@) owner\arenas)
-                @size_t: counted (cast: (@size_t) owned)
+                @lmx: record (cast: (@lmx) \owner\counts)
+                if: record = 0
+                    return: 0
+                # the live arenas are the fifth value of the record (see Counts)
+                @size_t: counts (cast: (@size_t) record\storage)
                 if: delta > 0
-                    \counted := \counted + 1U
+                    counts[4] := counts[4] + 1U
                 if: delta < 0
-                    \counted := \counted - 1U
+                    counts[4] := counts[4] - 1U
                 return: 1
         value:
             int: which
             return: size_t
             run:
-                # 4 is the diagnostic of increments made with no current Thread, kept per OS thread (thread_tls.lm2)
-                if: which = 4
-                    return: c.lmx_unattributed
-                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
-                if: fields = 0
-                    return: 0U
-                @@: slot (cast: (@@) fields\allocations)
-                if: which = 1
-                    slot := (cast: (@@) fields\growth)
-                if: which = 2
-                    slot := (cast: (@@) fields\searches)
-                if: which = 3
-                    slot := (cast: (@@) fields\name_rows)
-                if: which = 5
-                    slot := (cast: (@@) fields\arenas)
-                @size_t: counted (cast: (@size_t) slot)
-                return: \counted
-        add:
-            int: which
-            return: int
-            run:
-                @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(Thread\ref_lmx\current())
-                if: fields = 0
-                    c.lmx_unattributed := c.lmx_unattributed + 1U
-                    return: 0
-                @@: slot (cast: (@@) fields\allocations)
-                if: which = 1
-                    slot := (cast: (@@) fields\growth)
-                if: which = 2
-                    slot := (cast: (@@) fields\searches)
-                if: which = 3
-                    slot := (cast: (@@) fields\name_rows)
-                @size_t: value (cast: (@size_t) slot)
-                \value := \value + 1U
-                return: 1
+                # the counters of the current Thread, read through Counts (4 is the diagnostic, 5 the live arenas)
+                return: Counts\value\run(which)
         ---
     ref_lmx:
         return: @lmx
@@ -100,6 +62,12 @@ Thread:
         @lmx: item
         make_current:
             c.lmx_thread_current := item
+            # the counters of the Thread become the current ones (Memory counts on them through Counts); none for 0
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
+            @lmx: record 0
+            if: fields != 0
+                record := (cast: (@lmx) \fields\counts)
+            Counts\set\run(record)
         ---
     item_to_ref_lmx:
         @lmx: item

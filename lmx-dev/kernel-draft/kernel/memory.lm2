@@ -116,25 +116,25 @@ Memory:
     statistics:
         return: size_t
         allocations:
-            return: Thread\count\value\run(0)
+            return: Counts\value\run(0)
         growth:
-            return: Thread\count\value\run(1)
+            return: Counts\value\run(1)
         searches:
-            return: Thread\count\value\run(2)
+            return: Counts\value\run(2)
         name_rows:
-            return: Thread\count\value\run(3)
+            return: Counts\value\run(3)
         unattributed:
-            return: Thread\count\value\run(4)
+            return: Counts\value\run(4)
         ---
     observed:
         allocation:
-            Thread\count\allocation()
+            Counts\add\run(0)
         growth:
-            Thread\count\growth()
+            Counts\add\run(1)
         search:
-            Thread\count\search()
+            Counts\add\run(2)
         name_row:
-            Thread\count\name_row()
+            Counts\add\run(3)
         ---
     flag:
         @int: flag

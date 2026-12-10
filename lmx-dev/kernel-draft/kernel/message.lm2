@@ -125,12 +125,11 @@ Message:
                 thread\api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\mail_api := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
                 thread\requests := RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U)
-                # the four counters of the Thread, one size_t value record each, made here with the other slots of every Thread
-                thread\allocations := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
-                thread\growth := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
-                thread\searches := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
-                thread\name_rows := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
-                thread\arenas := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
+                # the counters of the Thread: five size_t values (a size_t is one unit of the record), made here with the other slots of every Thread; Counts reads them
+                @lmx: counts RuntimeRecords\arena_parent_count\create_shape(arena, 0, 5U)
+                if: counts = 0
+                    return: 0
+                thread\counts := RuntimeRecords\arena_value_to_ref_ref\make(arena counts)
                 # the Thread that was current when this one was entered, given back by leave: a slot like the others, made here
                 thread\entered_from := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0

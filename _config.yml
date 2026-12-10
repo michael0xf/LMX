@@ -350,6 +350,7 @@ include:
   - '[C]ORE_SEQUENCES_REGEX.en.md'
   - '[C]ORE_SEQUENCES_REGEX.ru.md'
   - '[E]XPRESSION_ALGORITHM.md'
+  - '[E]XPRESSION_GROUPING.md'
   - '[E]XPRESSION_DOCS_REVIEW_2026-12-03.md'
   - '[L]2_spec_en.md'
   - '[L]2_spec_ru.md'

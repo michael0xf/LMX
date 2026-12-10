@@ -60,8 +60,38 @@ RunningWork:
         @: argument
         return: @lmx
         start:
-            @lmx: item prepare()
-            if: item = 0 || RunningWork\item\launch(item) != 0
+            # the work is the graph of a message in a donor arena; the starter posts the message to the inbox of a child it makes,
+            # and the child takes it in its own context and launches the work (RunningWork on post/receive, decisions (i)-(iii))
+            @lmx: starter Thread\ref_lmx\current()
+            if: starter = 0 || arena = 0
+                return: 0
+            @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
+            if: canonical = 0
+                return: 0
+            @KernelArena: donor Message\canonical_chunk_size\open(canonical 8192U)
+            if: donor = 0
+                return: 0
+            @lmx: item arena_entry_argument\prepare(donor entry argument)
+            if: item = 0
+                return: 0
+            @lmx: message Message\arena_graph\plain(donor item)
+            if: message = 0
+                return: 0
+            @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 8192U)
+            if: child_arena = 0
+                return: 0
+            @lmx: child_graph Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: child Child\source_arena_child_arena_graph_eternal_roots_limit\create(arena child_arena child_graph 0 100000U)
+            if: child = 0
+                return: 0
+            if: ThreadMail\arena_item_target_donor_queue\accept(child_arena child message donor Post\lane\inbox) != Post\status\ok
+                return: 0
+            Thread\item\make_current(child)
+            @lmx: received ThreadMail\item_queue_to_ref_lmx\take(child Post\lane\inbox)
+            Thread\item\make_current(starter)
+            if: received != message
+                return: 0
+            if: RunningWork\item\launch(item) != 0
                 return: 0
             return: item
         prepare:

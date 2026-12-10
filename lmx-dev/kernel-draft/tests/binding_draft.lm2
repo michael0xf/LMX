@@ -7,8 +7,9 @@ include: "<stddef.h>"
 # is a group, or is not compiled. Every word the draft writes as a reference must be bound; the refusals are printed, with the module
 # and the name of the method, and the check fails while one stands. The number of the methods bound is printed. The gate of Expression
 # (tests/expression_draft.lm2) is this one with the lists of each method grouped into expressions after the words are bound. With grouped
-# 2 (tests/expression_dump.lm2, run by name, outside the acceptance) the groupings of the first target are written as lines for the
-# comparison with the expression parser of the seed (lmx-dev/redesign/sonnet/expression/compare/compare_seed.py).
+# 2 (lmx-dev/redesign/sonnet/expression/compare/expression_dump.lm2, a source outside the manifest of the draft, named when the draft is
+# translated and run by its method run) the groupings of the first target are written as lines for the comparison with the expression
+# parser of the seed (compare_seed.py in the same directory).
 BindingDraftCheck:
     return: int
     run:

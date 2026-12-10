@@ -1,0 +1,11 @@
+include: "<stddef.h>"
+
+# The dump of the groupings of the draft's methods, for the comparison with the expression parser of the seed (compare_seed.py in this
+# directory): the gate of Expression (lmx-dev/kernel-draft/tests/expression_draft.lm2) in its mode 2, which writes the lists, their fields and the
+# trees of their expressions as lines for the first target. A development check outside the manifest of the draft: it is translated with the draft
+# by naming this file as one more source and its method run as the entry, and run with the modules of the draft in LMX_KERNEL_TEST_MODULES, so
+# that the gates read the same modules as before.
+ExpressionDumpCheck:
+    return: int
+    run:
+        return: BindingDraftCheck\grouped_to_int\check(2)

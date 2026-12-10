@@ -2,9 +2,15 @@ r"""The groupings of the draft's expressions against the expression parser of th
 the acceptance: it judges nothing by itself, it shows where the two groupings differ, and the divergences are judged by the norms
 (design/stage-3-translator/P4-EXPRESSIONS.md, [grammar 3.4], [EXPRESSION_ALGORITHM]), never by which side wrote them.
 
-usage: python -I -B compare_seed.py DUMP [--examples N] [--classes N]
+usage: python -I -B compare_seed.py DUMP [--examples N] [--classes N] [--control]
 
-DUMP is what tests/expression_dump.lm2 writes: the gate of Expression in its mode 2, for the first target (win), as lines
+DUMP is what expression_dump.lm2 (in this directory) writes: the gate of Expression in its mode 2, for the first target (win). It is not a
+module of the draft's manifest: translate the draft with it as one more source and run the executable with the draft's modules named, e.g.
+    python lmx-dev/bootstrap/bootstrap.py lmx-dev/kernel-draft/kernel lmx-dev/kernel-draft/tests \
+        lmx-dev/redesign/sonnet/expression/compare/expression_dump.lm2 --entry ExpressionDumpCheck\run \
+        --data-model llp64 --target-os win -o dump.c
+    (gcc, then run with LMX_KERNEL_TEST_ROOT the checkout and LMX_KERNEL_TEST_MODULES the kernel/*.lm2 and tests/*.lm2 of the draft joined by ;)
+and the output, as lines
   M module Structure method            a method grouped
   L index opening squared class operation members coded    a list of fields that Binding read, as the log has it
   F at kind class opens [text]         a field of it: Printer field kind, Operand class or Binding fields, the list it opens plus one,

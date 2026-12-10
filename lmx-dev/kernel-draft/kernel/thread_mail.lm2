@@ -112,7 +112,7 @@ ThreadMail:
                 return: Post\status\invalid
             @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(item)
             if: fields = 0 || \fields\mail = 0
-                return: Post\status\ok
+                return: Post\status\empty
             @lmx: box (cast: (@lmx) \fields\mail)
             @lmx: cursor Post\arena_box_to_ref_lmx\open(arena box)
             if: cursor = 0
@@ -121,7 +121,7 @@ ThreadMail:
                 @lmx: target Post\cursor_to_ref_lmx\next(cursor)
                 if: target = 0
                     Post\cursor_to_int\close(cursor)
-                    return: Post\status\ok
+                    return: Post\status\empty
                 @MessageFields: letter Message\item_to_ref_MessageFields\fields(target)
                 @lmx: graph (cast: (@lmx) \letter\graph)
                 if: graph != 0 && length(graph) > payload\position

@@ -82,6 +82,10 @@ RunningReplyCheck:
         Memory\flag_value\release(second_gate 1)
         if: RunningReplyCheck\waiting\done(second) = 0 || ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 1U
             return: 15
+        # a ticket that no reply carries admits no reply: the receive reports empty, takes nothing, and the inbox keeps the reply
+        @lmx: unmatched 0
+        if: ThreadMail\arena_item_model_admit_result\select(root_arena root (cast: (@lmx) RuntimeRecords\arena_value_to_ref_size_t\make(root_arena 999U)) @RunningWork\ticket_admission\same (cast: (@@) @unmatched)) != Post\status\empty || unmatched != 0 || ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 1U
+            return: 23
         Memory\flag_value\release(first_gate 1)
         if: RunningReplyCheck\waiting\done(first) = 0 || ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 2U
             return: 16
@@ -93,6 +97,10 @@ RunningReplyCheck:
             return: 19
         if: ThreadMail\item_queue_to_size_t\count(root Post\lane\inbox) != 0U
             return: 20
+        # an empty inbox admits no reply either: the receive reports empty
+        @lmx: none_left 0
+        if: ThreadMail\arena_item_model_admit_result\select(root_arena root (cast: (@lmx) RuntimeRecords\arena_value_to_ref_size_t\make(root_arena 999U)) @RunningWork\ticket_admission\same (cast: (@@) @none_left)) != Post\status\empty || none_left != 0
+            return: 24
         # each start and join gives back the arenas it made
         if: Thread\count\value\run(5) != arenas_before
             return: 21

@@ -242,8 +242,16 @@ MailCheck:
                 return: 52
             if: selected != second_graph || Post\box_to_size_t\inbox(box) != 1U || Arena\arena_address\owns_value(arena, (cast: (@byte) second)) = 0
                 return: 53
+            # no letter is admitted: the receive reports empty, takes nothing and leaves the first letter in the inbox
+            @: unmatched 0
+            if: ThreadMail\arena_item_model_admit_result\select(arena thread wanted @MailCheck\arena_payload_model_answer\accept @unmatched) != Post\status\empty || unmatched != 0 || Post\box_to_size_t\inbox(box) != 1U
+                return: 56
             if: ThreadMail\item\take(thread) != first_graph || Post\box_to_size_t\inbox(box) != 0U
                 return: 54
+            # an empty inbox admits no letter either
+            @: none_left 0
+            if: ThreadMail\arena_item_model_admit_result\select(arena thread wanted @MailCheck\arena_payload_model_answer\accept @none_left) != Post\status\empty || none_left != 0
+                return: 57
             @lmx: no_cursor 0
             if: Post\cursor_to_int\close(no_cursor) != Post\status\ok
                 return: 55

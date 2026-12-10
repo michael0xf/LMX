@@ -7,6 +7,8 @@ Post:
         int: invalid 1
         int: refused 2
         int: full 3
+        # no letter: a selective receive found no letter that its admission admits, or the receiver has no mailbox
+        int: empty 4
     lane:
         int: inbox 0
         int: outbox 1

@@ -28,6 +28,24 @@ Extent:
             Memory\address\free(found)
             return: made
     ---
+    arena_square_size_t_to_int:
+        @KernelArena: arena
+        @lmx: square
+        @size_t: number
+        @StaticValue: found
+        return: int
+        # the number of an occurrence that a square of records alone holds, s\[1 + 1]f: 1 where its expression is a static integer that is
+        # defined, no less than zero and a size_t, in number; -1 where its evaluation is refused (found says by which rule, E18 where it
+        # carries none); 0 where it is none (a word, a call, a floating number, a negative one), which leaves the step without a result
+        occurrence:
+            int: state Extent\arena_square_first_result_to_int\evaluate(arena square 0U found)
+            if: state = Static\states\undefined
+                return: -1
+            if: state = Static\states\known && found\negative = 0 && found\magnitude <= (cast: (ulonglong) (cast: (size_t) -1))
+                \number := (cast: (size_t) found\magnitude)
+                return: 1
+            return: 0
+    ---
     arena_square_first_result_to_int:
         @KernelArena: arena
         @lmx: square

@@ -750,7 +750,21 @@ Binding:
                     return: 2
                 @lmx: square (cast: (@lmx) \pieces)
                 if: length(square) != 1U || Binding\arena_value_size_t_to_int\number(arena, (cast: (@byte) (cast: (@@) square\storage)[0]) @occurrence) = 0
-                    return: 2
+                    # an expression of records alone is a number as well, [1 + 1]; one with a word is not known here (P6)
+                    @StaticValue: found (cast: (@StaticValue) Memory\count_size\allocate(1U sizeof(StaticValue)))
+                    if: found = 0
+                        return: -1
+                    int: counted Extent\arena_square_size_t_to_int\occurrence(arena square @occurrence found)
+                    if: counted < 0
+                        walk\refusal\rule := "E18"
+                        if: found\rule != 0
+                            walk\refusal\rule := found\rule
+                        walk\refusal\slot := slot
+                        Memory\address\free(found)
+                        return: 1
+                    Memory\address\free(found)
+                    if: counted = 0
+                        return: 2
                 word := Names\arena_slot\lookup(arena pieces + 1U)
                 written := 1
             # a step glued to a square, keys[i], is the member keys, and what is taken of it is for the operator that reads the square

@@ -401,7 +401,7 @@ tests__trans_l2_table_indexed_pointer_cell.lm2	403	2057	representation: squares,
 tests__trans_l2_table_indexed_pointer_printf.lm2	340	1594	representation: squares, composite heads
 tests__trans_l2_table_indexed_pointer_suffix.lm2	463	2294	representation: squares, composite heads
 tests__trans_l2_table_layout_source_rows.lm2	4583	17172	layer: comma
-tests__trans_l2_table_module_c_surface_prefix_collision.lm2	426	1618	UNEXPLAINED (new): after the approved word splits, the former tree has 1 extra Structure around a Mix document; removing it gives equal trees. Same question as the row above
+tests__trans_l2_table_module_c_surface_prefix_collision.lm2	426	1618	UNEXPLAINED (new): after the approved word splits, the former tree has 1 extra Structure around a Mix document; removing it gives equal trees. Same question as the row above Facts (Haiku, 10 Dec): P0 adds that Structure around a mark body only when the text after { starts with a space or tab (`x: "a { m } b"`, `x: "a { p; q } b"`, `x: "a {\tp; q} b"`; the same marks without the space agree). Top-level documents whose first line starts with a space agree with P0 (six probes), so the level code of the main document is not the cause. Parked by the lead: the body is read as a document of its own from column 0 at {, under the same level rules (grammar 2.8), with no new trigger. Not fixed; no commit yet.
 tests__trans_l2_table_module_dispatcher_name_collision.lm2	535	1893	representation: squares, composite heads
 tests__trans_l2_table_module_helper_name_collision.lm2	562	2054	representation: squares, composite heads
 tests__trans_l2_table_module_hidden_name_shadow.lm2	445	1726	representation: squares, composite heads
@@ -435,7 +435,7 @@ tests__trans_l4_alias_source_rows.lm2	4694	14729	SAME
 tests__trans_l4_column_param_rules.lm2	341	1494	SAME
 tests__trans_l4_constant_source_rows.lm2	4667	14125	SAME
 tests__trans_l4_core_include_source_rows.lm2	3209	16	SAME
-tests__trans_l4_define_source_rows.lm2	5180	16641	UNEXPLAINED (new): the former tree escapes quotes in a printed atom (\") where the new prints them raw; the former prints Tail cutter trailer where the new prints the end Frame (approved, AGENTS 6 Dec). Full equality not established: the atom text after the empty string is printed alike by both (a shared artifact)
+tests__trans_l4_define_source_rows.lm2	5180	16641	UNEXPLAINED (new): decision 2 (10 Dec, Haiku). The former dump's quotes are unescaped and the atom sequences compared; the 29 former trailers map to the end Frames, as approved. Not equal: at source line 9 (`LM_TEST_DEFINE_EMPTY` with an empty quoted atom, then the line `LM_TEST_DEFINE_LATE_NONE 17`) the former prints `atom """"` and the next atom on its own line, while the new prints one atom `""` whose text holds the following lines (printed with the two characters \n). The earlier note that both print this atom alike is wrong. Minimal sources with an empty quoted atom at a line end agree with the former (e1-e5 on a scratch copy), so the cause is in the context of this test and is not found yet. Exact source bytes: `            LM_TEST_DEFINE_EMPTY            ""\n             LM_TEST_DEFINE_LATE_NONE        17\n`. Stays UNEXPLAINED.
 tests__trans_l4_forward_source_rows.lm2	6083	17055	SAME
 tests__trans_l4_ifdef_join_order_source_rows.lm2	1375	4428	SAME
 tests__trans_l4_ifdef_source_rows.lm2	4903	14835	SAME
@@ -447,7 +447,7 @@ tests__trans_l4_os_join_order_source_rows.lm2	1968	6090	SAME
 tests__trans_l4_os_source_rows.lm2	3883	13179	SAME
 tests__trans_l4_os_wide_source_rows.lm2	2285	7733	SAME
 tests__trans_l4_sequence_source_rows.lm2	2311	8124	SAME
-tests__trans_l4_unit_source_rows.lm2	6146	17521	UNEXPLAINED (new): after the approved word splits, the former tree has 2 extra Structures around Mix documents; removing them gives equal trees. Grammar 2.8.x: a mark is a document whose fields are its own, no extra Structure is named. Not yet approved; for the author/Opus
+tests__trans_l4_unit_source_rows.lm2	6146	17521	UNEXPLAINED (new): after the approved word splits, the former tree has 2 extra Structures around Mix documents; removing them gives equal trees. Grammar 2.8.x: a mark is a document whose fields are its own, no extra Structure is named. Not yet approved; for the author/Opus Facts (Haiku, 10 Dec): the mechanism measured in the row above (a mark body whose first character after { is a space or tab) is not re-measured on this test's own text yet. Parked by the lead with the same rule (column 0 at {, grammar 2.8); not fixed.
 tests__trans_layout_backend_merge_consumers.lm2	4228	14033	layer: comma
 tests__trans_layout_backend_source_rows.lm2	5010	15527	SAME
 tests__trans_managed_external_thread_context.lm2	1637	5206	SAME

@@ -338,6 +338,7 @@ layout:
         size_t: bytes
         @lmx: owner
     KernelArena:
+        @lmx: creator
         @KernelChunk: first
         @KernelChunk: last
         @KernelChunk: eternal_first
@@ -439,6 +440,7 @@ layout:
         @@: growth
         @@: searches
         @@: name_rows
+        @@: arenas
         @size_t: alive
         @ulong: stopped
         @size_t: close_deadline
@@ -537,6 +539,8 @@ layout:
         @int: finished
         @int: started
         @int: status
+        @@: child
+        @@: payload
     ProcessDeadlineFields:
         @@: thread
         @@: callback

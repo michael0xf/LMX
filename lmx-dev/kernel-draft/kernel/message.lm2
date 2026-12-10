@@ -130,6 +130,7 @@ Message:
                 thread\growth := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
                 thread\searches := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
                 thread\name_rows := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
+                thread\arenas := (cast: (@@) RuntimeRecords\arena_value_to_ref_size_t\make(arena 0U))
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             \roots\owner := item

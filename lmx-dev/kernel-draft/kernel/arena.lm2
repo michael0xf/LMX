@@ -26,6 +26,10 @@ Arena:
             arena\mark_owned := 0U
             arena\warm := 0
             arena\pages := 0
+            # the arena counts on the Thread that creates it (none, for a C carrier): its release takes the count back there
+            arena\creator := Thread\ref_lmx\current()
+            if: arena\creator != 0
+                Thread\count\adjust\run(arena\creator, 1)
             return: arena
     ---
     arena_count_alignment:
@@ -155,6 +159,10 @@ Arena:
         release:
             if: arena = 0
                 return
+            # the count goes back to the Thread that created the arena, whoever is current now
+            if: arena\creator != 0
+                Thread\count\adjust\run(arena\creator, -1)
+                arena\creator := 0
             release_attached()
             @KernelChunk: chunk Memory\cell\acquire(@arena\first)
             @KernelChunk: sealed Memory\cell\acquire(@arena\eternal_first)

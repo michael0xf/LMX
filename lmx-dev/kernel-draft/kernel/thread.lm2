@@ -35,6 +35,22 @@ Thread:
             Thread\count\add\run(2)
         name_row:
             Thread\count\add\run(3)
+        adjust:
+            @lmx: thread
+            int: delta
+            return: int
+            run:
+                # an arena counts on the Thread that created it, so the count is adjusted on that Thread, whoever is current
+                @ThreadFields: owner Thread\item_to_ref_ThreadFields\fields(thread)
+                if: owner = 0
+                    return: 0
+                @@: owned (cast: (@@) owner\arenas)
+                @size_t: counted (cast: (@size_t) owned)
+                if: delta > 0
+                    \counted := \counted + 1U
+                if: delta < 0
+                    \counted := \counted - 1U
+                return: 1
         value:
             int: which
             return: size_t
@@ -52,6 +68,8 @@ Thread:
                     slot := (cast: (@@) fields\searches)
                 if: which = 3
                     slot := (cast: (@@) fields\name_rows)
+                if: which = 5
+                    slot := (cast: (@@) fields\arenas)
                 @size_t: counted (cast: (@size_t) slot)
                 return: \counted
         add:

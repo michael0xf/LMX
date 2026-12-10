@@ -11,6 +11,9 @@ RunningWork:
             if: item = 0 || item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 0
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
+            # a handle: the work runs in its payload until join copies the outcome into the handle
+            if: (cast: (@lmx) \fields\payload) != 0
+                return: RunningWork\item\running((cast: (@lmx) \fields\payload))
             if: \fields\thread = 0
                 return: 0
             return: (cast: (int) (Memory\flag\acquire(fields\finished) = 0))
@@ -32,6 +35,27 @@ RunningWork:
             if: item\storage = 0 || length(item) != sizeof(RunningWorkFields) / sizeof(@)
                 return: 1
             @RunningWorkFields: fields (cast: (@RunningWorkFields) item\storage)
+            # a handle the starter owns: join the payload, copy the outcome by value into the handle, then settle the child,
+            # which releases the payload with the donor; the handle keeps the outcome after that
+            if: (cast: (@lmx) \fields\payload) != 0
+                @lmx: work (cast: (@lmx) \fields\payload)
+                if: RunningWork\item\join(work) != 0
+                    return: 1
+                @RunningWorkFields: outcome (cast: (@RunningWorkFields) work\storage)
+                \fields\finished := \outcome\finished
+                \fields\status := \outcome\status
+                if: (cast: (@lmx) \fields\child) != 0
+                    @lmx: settled (cast: (@lmx) \fields\child)
+                    @KernelArena: settled_arena Thread\item_to_ref_KernelArena\arena(settled)
+                    # the child's mailbox is closed first, which gives back its private arena, then its arena is released:
+                    # the same pair parent.discard runs for each row (this child is not in the parent's rows)
+                    if: ThreadMail\arena_item\close(settled_arena settled) != Post\status\ok
+                        return: 1
+                    if: Ownership\arena\release(settled_arena) != 0
+                        return: 1
+                    \fields\child := 0
+                \fields\payload := 0
+                return: 0
             @: handle (cast: (@) \fields\thread)
             @: callback (cast: (@) \fields\callback)
             if: handle = 0 && callback = 0
@@ -65,6 +89,8 @@ RunningWork:
             @lmx: starter Thread\ref_lmx\current()
             if: starter = 0 || arena = 0
                 return: 0
+            # prepare binds the group's arena to the donor when it is called from here, so the starter's arena is kept in a local first
+            @KernelArena: starter_arena arena
             @KernelArena: canonical Types\arena_to_ref_KernelArena\canonical(arena)
             if: canonical = 0
                 return: 0
@@ -80,8 +106,8 @@ RunningWork:
             @KernelArena: child_arena Message\canonical_chunk_size\open(canonical 8192U)
             if: child_arena = 0
                 return: 0
-            @lmx: child_graph Graph\arena_parent_count\create(arena 0 0U)
-            @lmx: child Child\source_arena_child_arena_graph_eternal_roots_limit\create(arena child_arena child_graph 0 100000U)
+            @lmx: child_graph Graph\arena_parent_count\create(starter_arena 0 0U)
+            @lmx: child Child\source_arena_child_arena_graph_eternal_roots_limit\create(starter_arena child_arena child_graph 0 100000U)
             if: child = 0
                 return: 0
             if: ThreadMail\arena_item_target_donor_queue\accept(child_arena child message donor Post\lane\inbox) != Post\status\ok
@@ -93,7 +119,23 @@ RunningWork:
                 return: 0
             if: RunningWork\item\launch(item) != 0
                 return: 0
-            return: item
+            # the caller holds a handle the starter owns: join copies the outcome into it and settles the child through it
+            @lmx: handle RuntimeRecords\arena_parent_count\create_shape(starter_arena, 0, sizeof(RunningWorkFields) / sizeof(@))
+            if: handle = 0
+                return: 0
+            @RunningWorkFields: held (cast: (@RunningWorkFields) handle\storage)
+            held\entry := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
+            held\argument := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
+            held\thread := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
+            held\callback := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena 0)
+            held\finished := RuntimeRecords\arena_value_to_ref_int\make(starter_arena 0)
+            held\started := RuntimeRecords\arena_value_to_ref_int\make(starter_arena 0)
+            held\status := RuntimeRecords\arena_value_to_ref_int\make(starter_arena 0)
+            held\child := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena child)
+            held\payload := RuntimeRecords\arena_value_to_ref_ref\make(starter_arena item)
+            if: RuntimeRecords\item\complete(handle) = 0
+                return: 0
+            return: handle
         prepare:
             @lmx: item RuntimeRecords\arena_parent_count\create_shape(arena, 0, sizeof(RunningWorkFields) / sizeof(@))
             if: item = 0
@@ -106,6 +148,8 @@ RunningWork:
             fields\finished := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             fields\started := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
             fields\status := RuntimeRecords\arena_value_to_ref_int\make(arena 0)
+            fields\child := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
+            fields\payload := RuntimeRecords\arena_value_to_ref_ref\make(arena 0)
             if: RuntimeRecords\item\complete(item) = 0
                 return: 0
             @: handle Platform\ref\create()

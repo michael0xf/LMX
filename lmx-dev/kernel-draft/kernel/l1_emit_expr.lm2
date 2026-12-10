@@ -528,9 +528,10 @@ L1EmitExpr:
                 word\add("&")
                 last_kind := 1
                 return: 0
+            # @b is one word, an operand, never a sign: after an operand it is an actual of a call, which takes its comma (operand_begin)
             if: n > 1U && chars[0] = '@'
-                if: last_kind = 0
-                    return: refusal\refuse(rule\operator_missing(), name)
+                if: operand_begin\check(name) != 0
+                    return: 1
                 word\add("&")
                 return: ident_operand\write(chars + 1U n - 1U was_deref)
             if: n = 1U && chars[0] = '='

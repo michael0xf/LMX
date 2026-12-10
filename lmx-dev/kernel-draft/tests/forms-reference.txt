@@ -84,7 +84,20 @@ probe:
             x := x + 1,
             x := x * 2,
         return: x
-x = 5;== else_declaration 57 172 10
+x = 5;== actual_address_word 57 114 11
+struct: Ctx
+    @@: cells 0
+struct: Frame_1
+    int: a 0
+probe:
+    @Ctx: e
+    return: int
+    run:
+        int: a 1
+        int: b 2
+        ext(a @b)
+        return: 0
+ext(a, &b);== else_declaration 57 172 10
 struct: Ctx
     @@: cells 0
 struct: Frame_1

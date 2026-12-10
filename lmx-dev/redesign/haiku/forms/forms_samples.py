@@ -42,6 +42,10 @@ CASES = [
     ("else_three_statements", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            x := 5,\n            x := x + 1,\n            x := x * 2,\n        return: x\n",
      "x = 5;"),
+    # an address of a name written as one word (@b) is an operand: after an operand of a call it takes the comma between the actuals
+    ("actual_address_word", DECLARATIONS,
+     "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: a 1\n        int: b 2\n        ext(a @b)\n        return: 0\n",
+     "ext(a, &b);"),
     # H1 (repair): an else block that starts with a declaration prints the declaration with its initializer
     ("else_declaration", DECLARATIONS,
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        int: x 0\n        if: x = 0\n            x := 1,\n        else:\n            int: y 2\n            x := y,\n        return: x\n",

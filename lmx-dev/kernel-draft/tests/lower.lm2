@@ -1,0 +1,196 @@
+include: "<stddef.h>"
+
+# The lowering of a method into L1 (P5, design/stage-3-translator/P5-LOWERING.md): each case of lower-reference.txt
+# (lmx-dev/redesign/sonnet/lowering/lower_samples.py) is a source whose group probe has its method run bound by Binding, grouped and typed
+# by Expression and Typing, and lowered by Lower into the two texts of its unit, the declarations and the methods. Each is compared byte
+# for byte with the text expected, written by hand from the rules of the design; then L1Graph reads both texts and L1Unit prints the unit as
+# C, which must be a text (the printers of P2 refuse nothing of what the lowering wrote). The texts are read in the arena of the current
+# Thread, as the unit check of P2 reads its own.
+LowerCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 5
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 6
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 7
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 8
+        Thread\item\make_current(thread)
+        int: result LowerCheck\arena_to_int\cases(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        return: result
+    ---
+    # the cases of the reference, with the arena of the current Thread, in which the texts of the lowering are read back
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        cases:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 1
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/lower-reference.txt" @count)
+            if: reference = 0
+                return: 2
+            size_t: at 0U
+            size_t: found 0U
+            size_t: failed 0U
+            while: at < count
+                # == name source-bytes declarations-bytes methods-bytes
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: next space + 1U
+                size_t: source_bytes BindingCheck\reference_cursor\number(reference @next)
+                size_t: declarations_bytes BindingCheck\reference_cursor\number(reference @next)
+                size_t: methods_bytes BindingCheck\reference_cursor\number(reference @next)
+                @char: source reference + next
+                @char: declarations source + source_bytes
+                @char: methods declarations + declarations_bytes
+                if: LowerCheck\arena_source_count_declarations_methods_to_int\matches(arena, source, source_bytes, declarations, declarations_bytes, methods, methods_bytes) = 0
+                    reference[space] := 0
+                    Platform\text\line("failed case:")
+                    Platform\text\line(reference + at + 3U)
+                    failed := failed + 1U
+                at := next + source_bytes + declarations_bytes + methods_bytes
+                found := found + 1U
+            Memory\address\free(reference)
+            if: failed != 0U
+                Platform\text_code\line("failed cases:" (cast: (int) failed))
+                return: 3
+            if: found < 5U
+                return: 4
+            Platform\text\line("kernel lower: PASS")
+            return: 0
+    ---
+    # the text is the expected one when the two are equal byte for byte
+    text_bytes_expected_to_int:
+        @char: text
+        size_t: bytes
+        @char: expected
+        return: int
+        same:
+            if: text = 0
+                return: 0
+            return: Memory\text\measure(text) = bytes && Memory\left_right_count\compare(text expected bytes) = 0
+    ---
+    arena_source_count_declarations_methods_to_int:
+        @KernelArena: thread_arena
+        @char: source
+        size_t: count
+        @char: declarations
+        size_t: declarations_bytes
+        @char: methods
+        size_t: methods_bytes
+        return: int
+        matches:
+            @KernelArena: arena Arena\chunk_size\create(4096U)
+            if: arena = 0 || Types\arena_to_int\start(arena) != 0
+                return: 0
+            @P0Document: document Parser\arena_source_count\parse(arena source count)
+            if: document = 0
+                return: 0
+            int: same 0
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @LowerText: lowered_declarations LowerOut\to_ref_text\new()
+            @LowerText: lowered_methods LowerOut\to_ref_text\new()
+            if: refusal != 0 && lowered_declarations != 0 && lowered_methods != 0 && document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                # the group probe is the one whose method run is read, with the group as its DATA
+                @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
+                @lmx: code 0
+                if: group != 0
+                    code := BindingCheck\arena_group\method(arena group)
+                @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+                if: code != 0 && roots != 0
+                    @@: held (cast: (@@) roots\storage)
+                    held[0] := (cast: (@) document\root)
+                    @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+                    if: context != 0
+                        refusal\rule := 0
+                        int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context group code refusal 0)
+                        if: outcome = 0
+                            @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
+                            if: grouping != 0
+                                outcome := Expression\walk_words_to_int\priorities(grouping refusal)
+                                if: outcome = 0
+                                    outcome := Expression\walk_refusal_to_int\group(grouping refusal)
+                                if: outcome = 0
+                                    outcome := Typing\walk_to_int\analyse(grouping)
+                                if: outcome = 0
+                                    outcome := Lower\grouping_declarations_methods_to_int\unit(grouping lowered_declarations lowered_methods)
+                                    if: outcome != 0
+                                        Platform\text\line("refused:")
+                                        if: context\refusal != 0 && context\refusal\rule != 0
+                                            Platform\text\line(context\refusal\rule)
+                                            @lmx: culprit Names\arena_slot\lookup(arena context\refusal\slot)
+                                            if: context\refusal\slot != 0 && culprit != 0
+                                                @char: line (cast: (@char) Memory\count_size\allocate(512U 1U))
+                                                if: line != 0
+                                                    size_t: used BindingCheck\written_at_lmx\copy(line 0U culprit)
+                                                    line[used] := 0
+                                                    Platform\text\line(line)
+                                                    Memory\address\free(line)
+                                same := outcome = 0 && LowerCheck\text_bytes_expected_to_int\same(lowered_declarations\bytes declarations_bytes declarations) != 0 && LowerCheck\text_bytes_expected_to_int\same(lowered_methods\bytes methods_bytes methods) != 0
+                                if: same = 0 && outcome = 0
+                                    Platform\text\line("declarations:")
+                                    Platform\text\line(lowered_declarations\bytes)
+                                    Platform\text\line("methods:")
+                                    Platform\text\line(lowered_methods\bytes)
+                                # what was written is read back and printed as C by the printers of P2
+                                if: same != 0
+                                    same := LowerCheck\arena_texts_to_int\printed(thread_arena lowered_declarations lowered_methods)
+                                Expression\walk_to_int\release(grouping)
+                        Binding\walk_to_int\release(context)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            LowerOut\text_to_int\release(lowered_declarations)
+            LowerOut\text_to_int\release(lowered_methods)
+            Parser\document\close(document)
+            Arena\arena\release(arena)
+            return: same
+    ---
+    arena_texts_to_int:
+        @KernelArena: arena
+        @LowerText: declarations
+        @LowerText: methods
+        return: int
+        # the unit of the two texts as C: L1Graph reads each, the method of the first group of the methods is the entry of the unit, and L1Unit
+        # writes it; 1 where the text of the unit is written, 0 where a printer refused it (its rule is written)
+        printed:
+            @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
+            @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
+            if: declarations_graph = 0 || methods_graph = 0
+                Platform\text\line("the lowered text is not read by L1Graph")
+                return: 0
+            @@: group_cell L1Graph\slot_at\address(methods_graph 0U)
+            @lmx: group_value \group_cell
+            size_t: members L1Graph\slots\count(group_value)
+            @@: method_cell L1Graph\slot_at\address(group_value members - 1U)
+            @lmx: method_value \method_cell
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: work = 0
+                return: 0
+            L1EmitFn\unit_begin()
+            if: Binding\work_method\add(work method_value) < 0
+                return: 0
+            @char: rule 0
+            @lmx: culprit 0
+            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "lower.lm2", work := work, refused_rule := @rule, refused_node := @culprit)
+            if: unit = 0
+                Platform\text\line("L1Unit refused the lowered text:")
+                if: rule != 0
+                    Platform\text\line(rule)
+                Platform\text\line("the text:")
+                Platform\text\line(methods\bytes)
+                return: 0
+            Platform\text\line(unit)
+            return: 1
+    ---

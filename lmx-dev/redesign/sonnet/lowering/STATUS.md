@@ -3,7 +3,7 @@
 The design is `design/stage-3-translator/P5-LOWERING.md` (approved by Opus, 10 Dec 2026). This file says where the code stands and what comes
 next, so that a new window can go on.
 
-## Steps P5a and P5b so far (25 cases, `kernel lower: PASS`)
+## Steps P5a and P5b so far (25 cases, `kernel lower: PASS`; 6 end-to-end probes)
 
 Files: `lmx-dev/kernel-draft/kernel/lower_text.lm2` (the text writer, module `LowerOut`, record `LowerText`), `kernel/lower.lm2` (`Lower`), the records `LowerText` and
 `LowerJob` in `kernel/layout.lm2`, `tests/lower.lm2` (`LowerCheck`), the generator `lmx-dev/redesign/sonnet/lowering/lower_samples.py`
@@ -45,6 +45,17 @@ written glued.
 Cases named `text_*` compare text only: they wait for the printers (now only `text_length_step`: H4, the record `lmx`). The driver names the declarations root to
 the walk that binds the L1 text (`walk\declarations := declarations`), so that a `struct: Frame_n` item names a record TYPE there (P3-BINDING 11). To read what the grouping
 of a form is: `tests/lower_dump.lm2` with `lower_dump.py` (a probe, never committed, registered locally by `scratchpad/dump_registration.py on`).
+
+## End-to-end probes (11 Dec 2026)
+
+Case `lower_run` (`tests/lower_run.lm2`, probes in `lower_run.py` -> `tests/lower-run-reference.txt`): each probe is an L2 program that runs; the case lowers it as a unit, adds
+the entry the driver will write (an exported `lmx_probe` in L1: the cells of the context, the context, the frame of the group of the entry method, the call, the memory given
+back) and prints the unit as C after a `=== c` line. `run_probes.py LOWER_RUN_OUT WORKDIR` compiles each with gcc (`-std=c99 -Wall -Wextra`), runs it and compares what it
+returns with the value the norm gives (worked out by hand in `lower_run.py`). Run by hand: `bash $S/s9/affected_wt.sh OUT lower_run`, then `python run_probes.py OUT/lower_run.out WORK`.
+Result: 6/6 agree with the norm: `pair\sum(1 2)` = 3; `pair\sum(1 pair\sum(10 20))` = 31; `pair\sum(5 doubled\sum(1 2))` = 11; `a\fill()` = 17 (siblings share the frame, `read(7)` writes the
+place); `n\check()` = 1201 (recursion with a copy; the place ends as 1); `n\shared(5)` = 1 (recursion on the shared place). The only gcc warning left is an unused
+parameter `e` of a method that calls nothing. Not yet probed (of places.lm2): `x\check()` = 399 (pointers to places, the path `PlacesCheck\x\x`, a group in a group that names a
+place of the group above), the typed reference `chosen`.
 
 ## Next
 

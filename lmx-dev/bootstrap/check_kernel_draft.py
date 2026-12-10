@@ -57,6 +57,7 @@ CASES = {
     "expression": "ExpressionCheck\\run",
     "expression_draft": "ExpressionDraftCheck\\run",
     "lower": "LowerCheck\\run",
+    "lower_run": "LowerRunCheck\\run",
     "typing": "TypingCheck\\run",
     "static": "StaticCheck\\run",
     "graph_tables": "GraphTablesCheck\\run",

@@ -1,0 +1,98 @@
+== sum_literals 3 137
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 2)
+== sum_nested_actual 31 151
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+probe:
+    return: int
+    run:
+        return: pair\sum(1 pair\sum(10 20))
+== sum_through_doubled 11 242
+pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+doubled:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: pair\sum(a b) * 2
+probe:
+    return: int
+    run:
+        return: pair\sum(5 doubled\sum(1 2))
+== fill_shares_the_frame 17 218
+a:
+    int: a
+    return: int
+    read:
+        return: a
+    fill:
+        a := 1
+        int: first read()
+        read(7)
+        return: first * 10 + read()
+probe:
+    return: int
+    run:
+        return: a\fill()
+== recursion_with_a_copy 1201 418
+n:
+    int: n
+    return: int
+    kept:
+        int: mine n
+        if: mine <= 1
+            return: 1
+        int: product kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        int: product shared(n - 1)
+        return: product * n
+    check:
+        int: product kept(5)
+        return: product * 10 + n
+probe:
+    return: int
+    run:
+        return: n\check()
+== recursion_on_the_shared_place 1 420
+n:
+    int: n
+    return: int
+    kept:
+        int: mine n
+        if: mine <= 1
+            return: 1
+        int: product kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        int: product shared(n - 1)
+        return: product * n
+    check:
+        int: product kept(5)
+        return: product * 10 + n
+probe:
+    return: int
+    run:
+        return: n\shared(5)

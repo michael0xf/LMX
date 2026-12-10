@@ -1,0 +1,91 @@
+r"""The probes of tests/lower_run.lm2 (a development probe of the lowering, P5): programs of L2 that run, and what the norm gives each.
+
+usage: python -I -B lower_run.py OUT_FILE
+OUT_FILE is tests/lower-run-reference.txt: for each probe a line `== name expected source-bytes`, then the source.
+
+The values are worked out by hand from the book (the retained data frame, 7.3 and 7.6.2) and the note of the lowering, not taken from a run:
+a call that finds the frame of its owner in the context uses it, at any depth and in recursion; a call that finds none makes one; the actuals are
+all evaluated, in the written order, before any place takes its value; the frame is not given back as it was and not copied back.
+"""
+import pathlib
+import sys
+
+PAIR = """pair:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: a + b
+"""
+DOUBLED = """doubled:
+    int: a
+    int: b
+    return: int
+    sum:
+        return: pair\\sum(a b) * 2
+"""
+FILL = """a:
+    int: a
+    return: int
+    read:
+        return: a
+    fill:
+        a := 1
+        int: first read()
+        read(7)
+        return: first * 10 + read()
+"""
+COUNT = """n:
+    int: n
+    return: int
+    kept:
+        int: mine n
+        if: mine <= 1
+            return: 1
+        int: product kept(mine - 1)
+        return: mine * product
+    shared:
+        if: n <= 1
+            return: 1
+        int: product shared(n - 1)
+        return: product * n
+    check:
+        int: product kept(5)
+        return: product * 10 + n
+"""
+
+
+def probe(body, run_return="int"):
+    return body + f"probe:\n    return: {run_return}\n    run:\n"
+
+
+PROBES = {
+    # the actuals are evaluated into variables, then the places take them: 1 + 2
+    "sum_literals": (3, PAIR + "probe:\n    return: int\n    run:\n        return: pair\\sum(1 2)\n"),
+    # the second actual is a call of the same method: it finds the frame of the outer call, binds its places there and gives nothing back; the outer call then
+    # binds a := 1 and b := 30 (the value of the inner), 31 (the book: every actual is evaluated before any place takes its value)
+    "sum_nested_actual": (31, PAIR + "probe:\n    return: int\n    run:\n        return: pair\\sum(1 pair\\sum(10 20))\n"),
+    # the second actual calls a method that calls pair\sum: (1 + 2) * 2 = 6, and 5 + 6 = 11
+    "sum_through_doubled": (11, PAIR + DOUBLED + "probe:\n    return: int\n    run:\n        return: pair\\sum(5 doubled\\sum(1 2))\n"),
+    # a method of a group calls its sibling: the frame of the group is the one the outer call made; a := 1, first = 1, read(7) sets a := 7, the last read gives 7
+    "fill_shares_the_frame": (17, FILL + "probe:\n    return: int\n    run:\n        return: a\\fill()\n"),
+    # kept copies the place into a local before it calls itself with a smaller value, which the place takes: 5! = 120, and the place ends as 1 (the frame is not given
+    # back as it was): 120 * 10 + 1
+    "recursion_with_a_copy": (1201, COUNT + "probe:\n    return: int\n    run:\n        return: n\\check()\n"),
+    # shared reads the place after the call, which has set it to 1 at the bottom: every level multiplies by 1
+    "recursion_on_the_shared_place": (1, COUNT + "probe:\n    return: int\n    run:\n        return: n\\shared(5)\n"),
+}
+
+
+def main(argv):
+    out = pathlib.Path(argv[0])
+    parts = []
+    for name, (expected, source) in PROBES.items():
+        parts.append(f"== {name} {expected} {len(source.encode('utf-8'))}\n".encode("utf-8"))
+        parts.append(source.encode("utf-8"))
+    out.write_bytes(b"".join(parts))
+    print(len(PROBES), "probes")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

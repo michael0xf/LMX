@@ -453,6 +453,8 @@ layout:
         @@: mail_api
         # the requests this Thread has sent to the parser service, which number their replies
         @size_t: requests
+        # the Thread that was current when this Thread was entered: leave gives it back, so no arena is released under a current Thread
+        @@: entered_from
     ScheduleFields:
         @@: owner
         @@: arena

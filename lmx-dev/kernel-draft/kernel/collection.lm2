@@ -88,6 +88,11 @@ Collection:
                 @KernelRootFields: roots (cast: (@KernelRootFields) root\storage)
                 if: state_value_ref_to_int\push(state, \roots\owner) != 0 || state_value_ref_to_int\push(state, \roots\thread) != 0 || state_value_ref_to_int\push(state, \roots\absents) != 0 || state_value_ref_to_int\push(state, \roots\execution_roots) != 0 || state_value_ref_to_int\push(state thread) != 0
                     return: 1
+                # the current Thread is a root as well: a Thread of this arena that is current keeps its record while the collection runs
+                @lmx: current_thread Thread\ref_lmx\current()
+                if: current_thread != 0 && Arena\arena_address\held_value(arena, (cast: (@byte) current_thread)) != 0
+                    if: state_value_ref_to_int\push(state current_thread) != 0
+                        return: 1
                 @lmx: own_thread (cast: (@lmx) \roots\thread)
                 if: own_thread != 0
                     @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(own_thread)

@@ -492,6 +492,7 @@ Thread:
                 return: status\stopped
             \fields\turn += 1U,
             \fields\state := state\turn
+            \fields\entered_from := Thread\ref_lmx\current()
             Thread\item\make_current(item)
             return: status\ok
         leave:
@@ -500,6 +501,11 @@ Thread:
                 return: status\invalid
             if: \fields\state = state\turn
                 \fields\state := state\idle
+            # leaving gives the current Thread back to the one that was current when this Thread was entered; a Thread that is
+            # not the current one (never entered) gives nothing back, so no arena is released under a current Thread
+            if: Thread\ref_lmx\current() = item
+                Thread\item\make_current((cast: (@lmx) \fields\entered_from))
+            \fields\entered_from := 0
             if: Memory\flag\load(fields\running) = 0 || Memory\flag\load(fields\success) != 0
                 Memory\flag_value\store(fields\handoff_ready 1)
                 Memory\flag_value\store(fields\running 0)
@@ -724,11 +730,13 @@ Thread:
             ulong: reading now
             @lmx: schedule item_to_ref_lmx\schedule(subject)
             @ScheduleFields: slot Schedule\item_to_ref_ScheduleFields\fields(schedule)
+            @lmx: previous ref_lmx\current()
             Thread\item\make_current(subject)
             int: outcome item_entry_now\within(subject, (cast: (@Calls\Host) \slot\body), reading)
             Schedule\item_now\tick(schedule reading)
             if: outcome = status\ok
                 outcome := children(subject budget reading)
+            Thread\item\make_current(previous)
             return: outcome
         children:
             @lmx: owner item

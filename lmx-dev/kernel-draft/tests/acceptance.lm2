@@ -57,6 +57,12 @@ DraftAcceptance:
             return: CallbackCheck\check\run()
         if: Memory\left_right\compare(selected "running_message") = 0
             return: RunningMessageCheck\run()
+        if: Memory\left_right\compare(selected "thread_leave") = 0
+            return: ThreadLeaveCheck\run()
+        if: Memory\left_right\compare(selected "collect_current") = 0
+            return: CollectCurrentCheck\run()
+        if: Memory\left_right\compare(selected "running_loop") = 0
+            return: RunningLoopCheck\run()
         if: Memory\left_right\compare(selected "thread") = 0
             return: ThreadCheck\run()
         if: Memory\left_right\compare(selected "running") = 0

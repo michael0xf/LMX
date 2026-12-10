@@ -1098,6 +1098,12 @@ class _Analysis:
         if isinstance(value.target, Scope):
             return self.call(value.target, analysis.actuals, context, state)
         candidates = self.signature_targets(callee.scope, expr.token)
+        if not candidates:
+            # no method of the program can be held by this reference, so the call reaches no target: its actuals are still
+            # evaluated in written order (as the compiler evaluates them), and its value is unknown
+            for _, value_expr, _ in analysis.actuals:
+                self.expression(value_expr, context, state)
+            return Value(type=callee.scope.result)
         outcomes = []
         for target in candidates:
             branch = state.fork()
@@ -1146,13 +1152,12 @@ class _Analysis:
             raise BootstrapError("call target requires a declared method signature", token)
         result = signature.result or Type("void", "void")
         types = [field.type for field in signature.fields.values()]
-        targets = [method for method in self.program.methods
-                   if method in self.program.formed
-                   and [field.type for field in method_parameters(method)] == types
-                   and (method.parent.result or Type("void", "void")) == result]
-        if not targets:
-            raise BootstrapError("typed method reference has no translated compatible target", token)
-        return targets
+        # A reference holds only a formed method with the signature. Which methods are formed depends on what the entry
+        # reaches, so the list may be empty: that is no refusal, the call then reaches no target (invocation).
+        return [method for method in self.program.methods
+                if method in self.program.formed
+                and [field.type for field in method_parameters(method)] == types
+                and (method.parent.result or Type("void", "void")) == result]
 
     @staticmethod
     def actual_mapping(target: Scope, pairs) -> list[tuple[Field | None, Expr]]:

@@ -1,0 +1,29 @@
+RunningLoopCheck:
+    return: int
+    run:
+        # the case is a program of its own: its R0 Thread is made first and stays current for the whole run
+        @KernelArena: root_canonical Message\chunk_size\open(4096U)
+        if: root_canonical = 0
+            return: 1
+        @KernelArena: root_arena Message\canonical_chunk_size\open(root_canonical 8192U)
+        if: root_arena = 0
+            return: 2
+        @lmx: root_graph Graph\arena_parent_count\create(root_arena 0 0U)
+        @lmx: root Thread\arena_graph_limit\create(root_arena root_graph 100000U)
+        if: root = 0
+            return: 3
+        Thread\item\make_current(root)
+        # each start and join gives back every arena it made: the arenas counted on R0 return to their value before the loop
+        size_t: arenas_before Thread\count\value\run(5)
+        uint: looped 0U
+        while: looped < 3U
+            @lmx: work RunningWork\arena_entry\start(root_arena @RunningCheck\argument\run)
+            if: work = 0 || RunningWork\item\join(work) != 0 || RunningWork\item\running(work) != 0 || RunningWork\item\result(work) != 23
+                return: 4
+            looped += 1U
+        if: Thread\count\value\run(5) != arenas_before
+            return: 5
+        Thread\item\make_current(0)
+        if: Ownership\arena\release(root_arena) != 0 || Ownership\arena\release(root_canonical) != 0
+            return: 6
+        return: 0

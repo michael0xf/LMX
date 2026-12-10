@@ -26,7 +26,7 @@ L1Unit:
         if: statics = 0
             Memory\address\free(head)
             return: 0
-        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, calls := calls, work := work, refused_rule := refused_rule, refused_node := refused_node)
+        @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, unit_declarations := declarations, calls := calls, work := work, refused_rule := refused_rule, refused_node := refused_node)
         if: functions = 0
             Memory\address\free(head)
             Memory\address\free(statics)

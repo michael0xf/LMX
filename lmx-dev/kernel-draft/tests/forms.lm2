@@ -1,0 +1,140 @@
+include: "<stddef.h>"
+
+# The printers of P2 on the forms that P5 writes (design/stage-3-translator/P5-LOWERING.md, section 7, requests H1 to H6): each
+# case of forms-reference.txt (lmx-dev/redesign/haiku/forms/forms_samples.py) is the declarations text and the methods text of one
+# L1 unit. They are read back by L1Graph and written as C by L1Unit; the C must contain the expected text of the case. The texts are
+# read in the arena of the current Thread, as the lowering check reads its own.
+FormsCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 5
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            return: 6
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            return: 7
+        if: ParserService\arena_thread\start(arena thread) != 0
+            return: 8
+        Thread\item\make_current(thread)
+        int: result FormsCheck\arena_to_int\cases(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread, arena, Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 9
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        cases:
+            @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+            if: root = 0
+                return: 1
+            size_t: count 0U
+            @char: reference TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/forms-reference.txt" @count)
+            if: reference = 0
+                return: 2
+            size_t: at 0U
+            size_t: found 0U
+            size_t: failed 0U
+            while: at < count
+                # == name declarations-bytes methods-bytes expected-bytes
+                size_t: space at + 3U
+                while: reference[space] != ' '
+                    space := space + 1U
+                size_t: next space + 1U
+                size_t: declarations_bytes BindingCheck\reference_cursor\number(reference @next)
+                size_t: methods_bytes BindingCheck\reference_cursor\number(reference @next)
+                size_t: expected_bytes BindingCheck\reference_cursor\number(reference @next)
+                @char: declarations reference + next
+                @char: methods declarations + declarations_bytes
+                @char: expected methods + methods_bytes
+                if: FormsCheck\case_to_int\holds(arena declarations declarations_bytes methods methods_bytes expected expected_bytes) = 0
+                    reference[space] := 0
+                    Platform\text\line("failed case:")
+                    Platform\text\line(reference + at + 3U)
+                    failed := failed + 1U
+                at := next + declarations_bytes + methods_bytes + expected_bytes
+                found := found + 1U
+            Memory\address\free(reference)
+            if: failed != 0U
+                Platform\text_code\line("failed cases:" (cast: (int) failed))
+                return: 3
+            if: found < 1U
+                return: 4
+            Platform\text\line("kernel forms: PASS")
+            return: 0
+    ---
+    case_to_int:
+        @KernelArena: arena
+        @char: declarations
+        size_t: declarations_bytes
+        @char: methods
+        size_t: methods_bytes
+        @char: expected
+        size_t: expected_bytes
+        return: int
+        holds:
+            @LowerText: lowered_declarations LowerOut\to_ref_text\new()
+            @LowerText: lowered_methods LowerOut\to_ref_text\new()
+            if: lowered_declarations = 0 || lowered_methods = 0
+                return: 0
+            if: LowerOut\text_bytes_count_to_int\add(lowered_declarations declarations declarations_bytes) != 0 || LowerOut\text_bytes_count_to_int\add(lowered_methods methods methods_bytes) != 0
+                return: 0
+            @char: unit FormsCheck\printed_text_to_char\run(arena lowered_declarations lowered_methods)
+            if: unit = 0
+                return: 0
+            if: FormsCheck\contains_to_int\inside(unit Memory\text\measure(unit) expected expected_bytes) = 0
+                # the C that was written is shown with the failure, so that the form can be read where it went wrong
+                Platform\text\line("the C written does not contain the expected text:")
+                Platform\text\line(unit)
+                return: 0
+            return: 1
+    ---
+    printed_text_to_char:
+        @KernelArena: arena
+        @LowerText: declarations
+        @LowerText: methods
+        return: @char
+        run:
+            @lmx: declarations_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena declarations\bytes))
+            @lmx: methods_graph L1Graph\read\source(PrinterCheck\arena_text\made(arena methods\bytes))
+            if: declarations_graph = 0 || methods_graph = 0
+                Platform\text\line("the lowered text is not read by L1Graph")
+                return: 0
+            @@: group_cell L1Graph\slot_at\address(methods_graph 0U)
+            @lmx: group_value \group_cell
+            size_t: members L1Graph\slots\count(group_value)
+            @@: method_cell L1Graph\slot_at\address(group_value members - 1U)
+            @lmx: method_value \method_cell
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            if: work = 0
+                return: 0
+            L1EmitFn\unit_begin()
+            if: Binding\work_method\add(work method_value) < 0
+                return: 0
+            @char: rule 0
+            @lmx: culprit 0
+            @char: unit L1Unit\write(arena := arena, declarations := declarations_graph, methods := methods_graph, source := "forms.lm2", work := work, refused_rule := @rule, refused_node := @culprit)
+            if: unit = 0
+                Platform\text\line("L1Unit refused the form:")
+                if: rule != 0
+                    Platform\text\line(rule)
+            return: unit
+    ---
+    contains_to_int:
+        @char: text
+        size_t: text_bytes
+        @char: needle
+        size_t: needle_bytes
+        return: int
+        inside:
+            size_t: index 0U
+            while: index + needle_bytes <= text_bytes
+                if: Memory\left_right_count\compare(text + index needle needle_bytes) = 0
+                    return: 1
+                index := index + 1U
+            return: 0
+    ---

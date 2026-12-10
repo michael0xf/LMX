@@ -27,6 +27,9 @@ L1EmitStmt:
     # the finished walk of the binding of the unit and the root of the unit (section 7q), given by the caller: a call bound to a
     # method of the unit is written by the C name of the method; 0 where no binding is given, and every call is written as before
     @BindingWalk: calls 0
+    # the declarations of the unit (the graph of its declaration items; 0 where none is given): a head that names a Structure
+    # declared there is a TYPE, so a cell with that head is a declaration of a local of the record (P5 writes Frame_1: local)
+    @lmx: unit_declarations 0
     @lmx: callee_root 0
     return: @char
     rule:
@@ -345,6 +348,29 @@ L1EmitStmt:
                 return: 1
             return: 0
     ---
+    # a head that names a Structure the unit declares (a layout record, such as struct: Frame_1) is a TYPE, and the cell is a
+    # declaration of a local of that record; 0 where the unit gives no declarations
+    declared_head:
+        @lmx: name
+        return: int
+        is:
+            if: unit_declarations = 0 || name = 0
+                return: 0
+            size_t: count L1Graph\slots\count(unit_declarations)
+            size_t: k 0U
+            while: k < count
+                # a declared Structure is a struct item: its head is the word struct, and its name is the type word of the
+                # first cell of its value (the same reading as the header's frame name)
+                @@: declared_cell L1Graph\slot_at\address(unit_declarations k)
+                @lmx: declared_head L1Graph\cell_name\lookup(arena declared_cell)
+                @lmx: declared_value \declared_cell
+                if: declared_head != 0 && declared_value != 0 && L1Headers\heads\same(arena declared_head "struct" 6U) != 0
+                    @@: first L1Headers\cells\nth(arena declared_value 0U)
+                    if: first != 0 && L1State\types\word\of(arena first) = name
+                        return: 1
+                k := k + 1U
+            return: 0
+    ---
     # a head that names a system TYPE, or a pointer TYPE written with @, is a declaration of the body and not a call: a
     # Structure named size_t with an expression for its initializer has the graph of a call (section 7m), so its name decides
     declaration_head:
@@ -431,7 +457,7 @@ L1EmitStmt:
             if: composite\check(name) != 0 && square_head\check(name) = 0
                 refusal\refuse(rule\composite_head(), name)
                 return: invoked + 1U
-            if: declaration_head\check(name) != 0 || declaration_head_bound\is(cell) != 0
+            if: declaration_head\check(name) != 0 || declaration_head_bound\is(cell) != 0 || declared_head\is(name) != 0
                 if: at < invoked
                     refusal\refuse(rule\head_shape(), name)
                     return: invoked + 1U
@@ -607,6 +633,57 @@ L1EmitStmt:
             size_t: body_count L1Graph\slots\count(body)
             return: push_frame\body(source := body, at := 0U, count := body_count, closes := 1)
     ---
+    # an else follows the if whose body is the frame at top: the if is the statement block_open advanced past (at - 1 in the frame
+    # below), and the statement after it is an else
+    else_follows:
+        size_t: top
+        return: int
+        run:
+            if: top = 0U
+                return: 0
+            @L1StmtFrame: above frames + (top - 1U)
+            if: above\at = 0U || above\at >= above\count
+                return: 0
+            @@: opened_cell L1Graph\slot_at\address(above\list above\at - 1U)
+            @lmx: opened_name L1Graph\cell_name\lookup(arena opened_cell)
+            if: opened_name = 0 || name_is\check(opened_name "if") = 0
+                return: 0
+            @@: next_cell L1Graph\slot_at\address(above\list above\at)
+            @lmx: next_name L1Graph\cell_name\lookup(arena next_cell)
+            return: (cast: (int) (next_name != 0 && name_is\check(next_name "else") != 0))
+    ---
+    # the else after the if of frame top: its block is its own last cell (an else has no condition), written as the else
+    # of the if, which the walk then goes on in; a block that is no structure is refused (1)
+    else_open:
+        size_t: top
+        return: int
+        run:
+            @L1StmtFrame: above frames + (top - 1U)
+            @L1StmtFrame: frame frames + top
+            @@: else_cell L1Graph\slot_at\address(above\list above\at)
+            @lmx: else_name L1Graph\cell_name\lookup(arena else_cell)
+            @lmx: else_struct \else_cell
+            if: Records\value\type_of((cast: (@byte) else_struct)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), else_name)
+                return: 1
+            size_t: count L1Graph\slots\count(else_struct)
+            if: count = 0U
+                refusal\refuse(rule\block_form(), else_name)
+                return: 1
+            @@: body_cell L1Graph\slot_at\address(else_struct count - 1U)
+            @lmx: body \body_cell
+            if: Records\value\type_of((cast: (@byte) body)) != Types\arena_to_ref_lmx\structure(arena)
+                refusal\refuse(rule\block_form(), else_name)
+                return: 1
+            above\at := above\at + 1U
+            spaces\add()
+            word\add("} else {\n")
+            frame\list := body
+            frame\at := 0U
+            frame\count := L1Graph\slots\count(body)
+            frame\closes := 1
+            return: 0
+    ---
     # the C lines of the statements of the list from index first to index last, each at the indentation: 0 when refused.
     # The walk keeps the bodies of the blocks in the explicit stack of frames: a block pushes its body, and a body whose
     # statements are all written ends with its closing brace, so a nested block never recurses
@@ -625,10 +702,15 @@ L1EmitStmt:
             size_t: top depth - 1U
             @L1StmtFrame: frame frames + top
             if: frame\at >= frame\count
-                if: frame\closes != 0
-                    spaces\add()
-                    word\add("}\n")
-                depth := top
+                # the body of an if that an else follows in its list: the else's block is written as the else of that if
+                if: frame\closes != 0 && else_follows\run(top := top) != 0
+                    if: else_open\run(top := top) != 0
+                        failed := 1
+                else:
+                    if: frame\closes != 0
+                        spaces\add()
+                        word\add("}\n")
+                    depth := top
             else:
                 size_t: stop frame\count - 1U
                 @@: cell L1Graph\slot_at\address(frame\list frame\at)
@@ -647,7 +729,12 @@ L1EmitStmt:
                         if: block_open\run(source := frame\list, at := block_index) != 0
                             failed := 1
                     else:
-                        frame\at := statement_at\run(source := frame\list, at := frame\at, end := stop)
+                        if: name != 0 && name_is\check(name "else") != 0
+                            # an else is written only by the end of the if it follows (else_open): met here, it has no if
+                            refusal\refuse(rule\head_shape(), name)
+                            failed := 1
+                        else:
+                            frame\at := statement_at\run(source := frame\list, at := frame\at, end := stop)
         ---
         if: frames != 0
             Memory\address\free(frames)

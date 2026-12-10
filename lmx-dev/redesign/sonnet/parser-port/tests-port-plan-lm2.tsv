@@ -33,7 +33,7 @@ tests__trans_c_array_raw_element_compatibility.lm2	387	2069	SAME
 tests__trans_c_array_shadow_array_reference.lm2	351	1736	representation: squares, composite heads
 tests__trans_c_array_static_element_address.lm2	165	1002	SAME
 tests__trans_c_surface_call_parens.lm2	1235	4770	layer: comma
-tests__trans_c_surface_compact.lm2	661	2812	documented: a word ends at a bracket (grammar 7.3, 5.5); a square after a word is a suffix, shown as Square
+tests__trans_c_surface_compact.lm2	661	2812	documented: a word ends at a bracket (grammar 7.3, 5.5); a square after a word is a suffix, shown as Square | confirmed: the whole trees are equal on a neutral copy
 tests__trans_c_surface_variable_expr.lm2	152	669	SAME
 tests__trans_c_tagged_declaration.lm2	397	1301	SAME
 tests__trans_call_lowering_source_rows.lm2	1395	5314	SAME
@@ -57,7 +57,7 @@ tests__trans_class_metadata_relation_parity_core.lm2	1442	4561	layer: comma
 tests__trans_class_range_source_rows.lm2	1215	5013	SAME
 tests__trans_class_receiver_source_rows.lm2	1061	3759	SAME
 tests__trans_class_reference_base_source_rows.lm2	2603	8684	documented: a word ends at a bracket and a sign (grammar 7.3, 5.5); a number is kept by value (author's set rule): 9.0f is 9.
-tests__trans_class_semantic_source_rows.lm2	2446	8552	documented: a word ends at a bracket (grammar 7.3, 5.5); a square after a word is a suffix, shown as Square
+tests__trans_class_semantic_source_rows.lm2	2446	8552	documented: a word ends at a bracket (grammar 7.3, 5.5); a square after a word is a suffix, shown as Square | confirmed: the whole trees are equal on a neutral copy
 tests__trans_class_spelling_source_rows.lm2	1391	15	SAME
 tests__trans_compatible_named_structure_redeclaration.lm2	337	1324	SAME
 tests__trans_contextual_literal_value_source_rows.lm2	6191	16	SAME
@@ -103,7 +103,7 @@ tests__trans_getenv_index_probe.lm2	466	2202	SAME
 tests__trans_ifdef_l1_nested.lm2	405	1144	SAME
 tests__trans_ifdef_l2.lm2	626	2183	SAME
 tests__trans_ifdef_root.lm2	535	2159	SAME
-tests__trans_implements_admission.lm2	475	2110	documented: a backslash begins a path step (grammar 5.5, 7.3); the former P0 kept the path as one head
+tests__trans_implements_admission.lm2	475	2110	documented: a backslash begins a path step (grammar 5.5, 7.3); the former P0 kept the path as one head | confirmed: the whole trees are equal on a neutral copy
 tests__trans_implements_argument.lm2	310	1421	SAME
 tests__trans_implements_assignment.lm2	275	1149	SAME
 tests__trans_implements_methods.lm2	1396	4983	SAME
@@ -290,12 +290,12 @@ tests__trans_invalid_l2_table_postincrement_row.lm2	252	984	SAME
 tests__trans_invalid_l2_table_prefix_pointer_type.lm2	374	1791	representation: squares, composite heads
 tests__trans_invalid_l2_table_preincrement_binding.lm2	255	933	SAME
 tests__trans_invalid_l2_table_repeated_local_binding.lm2	577	15	SAME
-tests__trans_invalid_l2_table_row_type_escape.lm2	371	1525	documented: a backslash begins a path step (grammar 5.5, 7.3); the former P0 kept the path as one head
+tests__trans_invalid_l2_table_row_type_escape.lm2	371	1525	documented: a backslash begins a path step (grammar 5.5, 7.3); the former P0 kept the path as one head | confirmed: the whole trees are equal on a neutral copy
 tests__trans_invalid_l2_table_ungrouped_expression_spaced.lm2	159	584	SAME
 tests__trans_invalid_l2_table_ungrouped_expression_wide.lm2	161	580	SAME
 tests__trans_invalid_l2_table_unknown_indexed_field.lm2	219	1036	representation: squares, composite heads
 tests__trans_invalid_l2_table_unmanaged_external.lm2	338	15	SAME
-tests__trans_invalid_l2_unit_missing_payload.lm2	181	602	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word
+tests__trans_invalid_l2_unit_missing_payload.lm2	181	602	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word | confirmed: the whole trees are equal on a neutral copy
 tests__trans_invalid_l3_address_of.lm2	135	671	SAME
 tests__trans_invalid_l3_c_array.lm2	162	807	representation: squares, composite heads
 tests__trans_invalid_l3_c_struct.lm2	154	633	SAME
@@ -401,7 +401,7 @@ tests__trans_l2_table_indexed_pointer_cell.lm2	403	2057	representation: squares,
 tests__trans_l2_table_indexed_pointer_printf.lm2	340	1594	representation: squares, composite heads
 tests__trans_l2_table_indexed_pointer_suffix.lm2	463	2294	representation: squares, composite heads
 tests__trans_l2_table_layout_source_rows.lm2	4583	17172	layer: comma
-tests__trans_l2_table_module_c_surface_prefix_collision.lm2	426	1618	representation: the same atoms in the same order; the former P0 prints the Square and the Mix node differently (nesting only)
+tests__trans_l2_table_module_c_surface_prefix_collision.lm2	426	1618	UNEXPLAINED (new): after the approved word splits, the former tree has 1 extra Structure around a Mix document; removing it gives equal trees. Same question as the row above
 tests__trans_l2_table_module_dispatcher_name_collision.lm2	535	1893	representation: squares, composite heads
 tests__trans_l2_table_module_helper_name_collision.lm2	562	2054	representation: squares, composite heads
 tests__trans_l2_table_module_hidden_name_shadow.lm2	445	1726	representation: squares, composite heads
@@ -425,7 +425,7 @@ tests__trans_l2_table_structure_cell.lm2	1244	5322	representation: squares, comp
 tests__trans_l2_table_typedef_guard_name_collision_after.lm2	440	1454	representation: squares, composite heads
 tests__trans_l2_table_typedef_guard_name_collision_before.lm2	443	1457	representation: squares, composite heads
 tests__trans_l3_exclusion_depth_reset.lm2	415	1704	SAME
-tests__trans_l3_l4_unit_payload.lm2	519	1741	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word
+tests__trans_l3_l4_unit_payload.lm2	519	1741	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word | confirmed: the whole trees are equal on a neutral copy
 tests__trans_l3_level_receiver.lm2	142	659	SAME
 tests__trans_l3_predef_inside.lm2	217	782	SAME
 tests__trans_l3_predef_preload.lm2	229	860	SAME
@@ -435,7 +435,7 @@ tests__trans_l4_alias_source_rows.lm2	4694	14729	SAME
 tests__trans_l4_column_param_rules.lm2	341	1494	SAME
 tests__trans_l4_constant_source_rows.lm2	4667	14125	SAME
 tests__trans_l4_core_include_source_rows.lm2	3209	16	SAME
-tests__trans_l4_define_source_rows.lm2	5180	16641	representation: quotes inside a string value are printed escaped by the former P0 (same count of atoms); line-by-line equality not checked
+tests__trans_l4_define_source_rows.lm2	5180	16641	UNEXPLAINED (new): the former tree escapes quotes in a printed atom (\") where the new prints them raw; the former prints Tail cutter trailer where the new prints the end Frame (approved, AGENTS 6 Dec). Full equality not established: the atom text after the empty string is printed alike by both (a shared artifact)
 tests__trans_l4_forward_source_rows.lm2	6083	17055	SAME
 tests__trans_l4_ifdef_join_order_source_rows.lm2	1375	4428	SAME
 tests__trans_l4_ifdef_source_rows.lm2	4903	14835	SAME
@@ -447,7 +447,7 @@ tests__trans_l4_os_join_order_source_rows.lm2	1968	6090	SAME
 tests__trans_l4_os_source_rows.lm2	3883	13179	SAME
 tests__trans_l4_os_wide_source_rows.lm2	2285	7733	SAME
 tests__trans_l4_sequence_source_rows.lm2	2311	8124	SAME
-tests__trans_l4_unit_source_rows.lm2	6146	17521	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word
+tests__trans_l4_unit_source_rows.lm2	6146	17521	UNEXPLAINED (new): after the approved word splits, the former tree has 2 extra Structures around Mix documents; removing them gives equal trees. Grammar 2.8.x: a mark is a document whose fields are its own, no extra Structure is named. Not yet approved; for the author/Opus
 tests__trans_layout_backend_merge_consumers.lm2	4228	14033	layer: comma
 tests__trans_layout_backend_source_rows.lm2	5010	15527	SAME
 tests__trans_managed_external_thread_context.lm2	1637	5206	SAME
@@ -488,7 +488,7 @@ tests__trans_named_native_position.lm2	496	2639	SAME
 tests__trans_named_structure_construction.lm2	1066	15	SAME
 tests__trans_named_structure_field_chain.lm2	1003	4384	SAME
 tests__trans_namespace_descriptor_core.lm2	6277	21018	layer: comma
-tests__trans_namespace_l2_source_rows.lm2	2142	6785	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word
+tests__trans_namespace_l2_source_rows.lm2	2142	6785	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word | confirmed: the whole trees are equal on a neutral copy
 tests__trans_namespace_ncolumn_receiver_rows.lm2	3408	10789	representation: the same atoms in the same order; the former P0 prints the Square and the Mix node differently (nesting only)
 tests__trans_namespace_shadow_receiver.lm2	167	899	SAME
 tests__trans_namespace_source_rows.lm2	1624	4740	SAME
@@ -532,7 +532,7 @@ tests__trans_structural_descriptor_no_implicit_field_rows_core.lm2	18574	15	docu
 tests__trans_structural_namespace_top_level.lm2	438	1812	SAME
 tests__trans_structural_semantic_bridge_core.lm2	30786	15	documented: refusal of a decrease or a disabled block, accepted now
 tests__trans_structure_graph_array_rect.lm2	460	15	SAME
-tests__trans_structure_graph_call.lm2	705	3524	documented: a backslash begins a path step (grammar 5.5, 7.3); the former P0 kept the path as one head
+tests__trans_structure_graph_call.lm2	705	3524	documented: a backslash begins a path step (grammar 5.5, 7.3); the former P0 kept the path as one head | confirmed: the whole trees are equal on a neutral copy
 tests__trans_structure_graph_cycle.lm2	777	15	SAME
 tests__trans_structure_graph_descriptor_share.lm2	1112	15	SAME
 tests__trans_structure_graph_empty.lm2	811	15	SAME
@@ -552,7 +552,7 @@ tests__trans_unsigned_alias_declarations.lm2	376	1999	SAME
 tests__trans_value_field_dot.lm2	650	2749	SAME
 tests__fixtures__fn_external_source_rows.lm2	484	1594	SAME
 tests__fixtures__implements_namespace_descriptors.lm2	150	488	SAME
-tests__fixtures__l2_abi_receiver_tables.lm2	4111	13237	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word
+tests__fixtures__l2_abi_receiver_tables.lm2	4111	13237	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word | confirmed: the whole trees are equal on a neutral copy
 tests__fixtures__l2_bootstrap_registry.lm2	497	1757	SAME
 tests__fixtures__l2_bootstrap_unmarked_table_invalid.lm2	351	1151	SAME
 tests__fixtures__l2_conditional_import_fixture.lm2	479	1624	representation: squares, composite heads
@@ -583,7 +583,7 @@ tests__fixtures__parser_registry_source_table_marker_order_invalid.lm2	138	551	S
 tests__fixtures__parser_registry_source_tables.lm2	1032	4002	SAME
 tests__fixtures__registry_ifdef_load_headers_after.lm2	377	1192	SAME
 tests__fixtures__registry_view_parity_base.lm2	2746	8176	SAME
-tests__fixtures__unsupported_unit_payload_import_probe.lm2	383	1291	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word
+tests__fixtures__unsupported_unit_payload_import_probe.lm2	383	1291	documented: a word ends at a sign (grammar 7.3): c.static-unit is c.static, -, unit; the former P0 kept one word | confirmed: the whole trees are equal on a neutral copy
 tests__old__trans_mix_cursor_tag.lm2	3483	15	SAME
 tests__old__trans_mix_key_dict_upper.lm2	3181	15	SAME
 tests__old__trans_mix_open_tags.lm2	2228	15	SAME

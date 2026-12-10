@@ -1,0 +1,146 @@
+origin	file	class	has a record
+old worked version tests/arr.lmx	tests/parser/imported/01-old-worked/tests/arr.lmx	SAME	yes
+old worked version tests/block_in_paren.lmx	tests/parser/imported/01-old-worked/tests/block_in_paren.lmx	SAME	yes
+old worked version tests/block_string.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_eq_fence.lmx	SAME	yes
+old worked version tests/block_string_equals_fence.lmx	tests/parser/imported/01-old-worked/tests/block_string_equals_fence.lmx	SAME	yes
+old worked version tests/brace_mark_block_string_payload.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_block_string_payload.lmx	SAME	yes
+old worked version tests/brace_mark_inline_multiline_tail.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_inline_multiline_tail.lmx	SAME	yes
+old worked version tests/brace_mark_margin_next_indent.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_margin_next_indent.lmx	SAME	yes
+old worked version tests/brace_mark_margin_run_next_indent.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_margin_run_next_indent.lmx	SAME	yes
+old worked version tests/brace_mark_nested.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_nested.lmx	SAME	yes
+old worked version tests/brace_mark_prefix_dotted_indent.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_prefix_dotted_indent.lmx	SAME	yes
+old worked version tests/brace_mark_prefix_eats_indent.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_prefix_eats_indent.lmx	SAME	yes
+old worked version tests/brace_mark_prefix_indent.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_prefix_indent.lmx	SAME	yes
+old worked version tests/brace_mark_quoted_close.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_quoted_close.lmx	SAME	yes
+old worked version tests/brace_mark_string_payload.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_string_payload.lmx	SAME	yes
+old worked version tests/brace_mark_tail_line.lmx	tests/parser/imported/01-old-worked/tests/brace_mark_tail_line.lmx	SAME	yes
+old worked version tests/bracket_bounded_standalone.lmx	tests/parser/imported/01-old-worked/tests/bracket_bounded_standalone.lmx	layer: comma	no
+old worked version tests/bracket_closer_owner_level.lmx	tests/parser/imported/01-old-worked/tests/bracket_closer_owner_level.lmx	representation: squares, composite heads	no
+old worked version tests/comma_semicolon_short_form.lmx	tests/parser/imported/01-old-worked/tests/comma_semicolon_short_form.lmx	SAME	yes
+old worked version tests/compact_operator_split.lmx	tests/parser/imported/01-old-worked/tests/compact_operator_split.lmx	representation: squares, composite heads	no
+old worked version tests/dash_fence_length.lmx	tests/parser/imported/01-old-worked/tests/dash_fence_length.lmx	SAME	yes
+old worked version tests/disabled_block.lmx	tests/parser/imported/01-old-worked/tests/disabled_block.lmx	UNEXPLAINED	no
+old worked version tests/disabled_block_string.lmx	tests/parser/imported/01-old-worked/tests/disabled_block_string.lmx	layer: comma	no
+old worked version tests/disabled_comments.lmx	tests/parser/imported/01-old-worked/tests/disabled_comments.lmx	UNEXPLAINED	no
+old worked version tests/disabled_inline.lmx	tests/parser/imported/01-old-worked/tests/disabled_inline.lmx	UNEXPLAINED	no
+old worked version tests/disabled_marker_space.lmx	tests/parser/imported/01-old-worked/tests/disabled_marker_space.lmx	UNEXPLAINED	no
+old worked version tests/disabled_minimal_empty_colon.lmx	tests/parser/imported/01-old-worked/tests/disabled_minimal_empty_colon.lmx	UNEXPLAINED	no
+old worked version tests/disabled_python_string.lmx	tests/parser/imported/01-old-worked/tests/disabled_python_string.lmx	UNEXPLAINED	no
+old worked version tests/disabled_raw_comment.lmx	tests/parser/imported/01-old-worked/tests/disabled_raw_comment.lmx	UNEXPLAINED	no
+old worked version tests/empty_bounded_structure_body.lmx	tests/parser/imported/01-old-worked/tests/empty_bounded_structure_body.lmx	SAME	yes
+old worked version tests/empty_bounded_structure_compact.lmx	tests/parser/imported/01-old-worked/tests/empty_bounded_structure_compact.lmx	SAME	yes
+old worked version tests/empty_colon_frames.lmx	tests/parser/imported/01-old-worked/tests/empty_colon_frames.lmx	SAME	yes
+old worked version tests/exact_identifier_multiline.lmx	tests/parser/imported/01-old-worked/tests/exact_identifier_multiline.lmx	SAME	yes
+old worked version tests/fixtures/predef_non_lm2.lmx	tests/parser/imported/01-old-worked/tests/fixtures/predef_non_lm2.lmx	SAME	yes
+old worked version tests/fixtures/serializer_source_marker_roundtrip.lmx	tests/parser/imported/01-old-worked/tests/fixtures/serializer_source_marker_roundtrip.lmx	SAME	yes
+old worked version tests/hash_comment.lmx	tests/parser/imported/01-old-worked/tests/hash_comment.lmx	SAME	yes
+old worked version tests/if_else_blank_line_probe.lmx	tests/parser/imported/01-old-worked/tests/if_else_blank_line_probe.lmx	SAME	yes
+old worked version tests/if_else_compact_probe.lmx	tests/parser/imported/01-old-worked/tests/if_else_compact_probe.lmx	SAME	yes
+old worked version tests/if_else_dotted_empty_body_gap_probe.lmx	tests/parser/imported/01-old-worked/tests/if_else_dotted_empty_body_gap_probe.lmx	SAME	yes
+old worked version tests/if_else_dotted_nested_empty_body_gap_probe.lmx	tests/parser/imported/01-old-worked/tests/if_else_dotted_nested_empty_body_gap_probe.lmx	SAME	yes
+old worked version tests/if_else_empty_body_gap_probe.lmx	tests/parser/imported/01-old-worked/tests/if_else_empty_body_gap_probe.lmx	SAME	yes
+old worked version tests/index_brackets_nested.lmx	tests/parser/imported/01-old-worked/tests/index_brackets_nested.lmx	layer: comma	no
+old worked version tests/invalid_block_string_fence_too_long.lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_fence_too_long.lmx	SAME	yes
+old worked version tests/invalid_block_string_hash.lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_hash.lmx	SAME	yes
+old worked version tests/invalid_block_string_trailing_text.lmx	tests/parser/imported/01-old-worked/tests/invalid_block_string_trailing_text.lmx	SAME	yes
+old worked version tests/invalid_block_string_unclosed.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_eq_unclosed.lmx	SAME	yes
+old worked version tests/invalid_brace_mark_unclosed.lmx	tests/parser/imported/01-old-worked/tests/invalid_brace_mark_unclosed.lmx	SAME	yes
+old worked version tests/invalid_dash_fence_too_long.lmx	tests/parser/imported/01-old-worked/tests/invalid_dash_fence_too_long.lmx	SAME	yes
+old worked version tests/invalid_dash_fence_trailer_word.lmx	tests/parser/imported/01-old-worked/tests/invalid_dash_fence_trailer_word.lmx	SAME	yes
+old worked version tests/invalid_dash_fence_trailing_text.lmx	tests/parser/imported/01-old-worked/tests/invalid_dash_fence_trailing_text.lmx	SAME	yes
+old worked version tests/invalid_disabled_block_string_fence_too_long.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_fence_too_long.lmx	SAME	yes
+old worked version tests/invalid_disabled_block_string_hash.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_block_string_hash.lmx	SAME	yes
+old worked version tests/invalid_disabled_dash_fence_too_long.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_dash_fence_too_long.lmx	SAME	yes
+old worked version tests/invalid_disabled_marker_empty.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_marker_empty.lmx	documented: refusal accepted now	no
+old worked version tests/invalid_disabled_raw_comment_fence_too_long.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_fence_too_long.lmx	SAME	yes
+old worked version tests/invalid_disabled_raw_comment_hash.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_raw_comment_hash.lmx	SAME	yes
+old worked version tests/invalid_disabled_unclosed_block.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_block.lmx	documented: refusal accepted now	no
+old worked version tests/invalid_disabled_unclosed_paren.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_paren.lmx	SAME	yes
+old worked version tests/invalid_disabled_unclosed_string.lmx	tests/parser/imported/01-old-worked/tests/invalid_disabled_unclosed_string.lmx	SAME	yes
+old worked version tests/invalid_index_bracket_unclosed.lmx	tests/parser/imported/01-old-worked/tests/invalid_index_bracket_unclosed.lmx	SAME	yes
+old worked version tests/invalid_missing_quote_separator.lmx	tests/parser/imported/01-old-worked/tests/invalid_missing_quote_separator.lmx	SAME	yes
+old worked version tests/invalid_multilevel_plain_cut.lmx	tests/parser/imported/01-old-worked/tests/invalid_multilevel_plain_cut.lmx	documented: refusal accepted now	no
+old worked version tests/invalid_multilevel_plain_open.lmx	tests/parser/imported/01-old-worked/tests/invalid_multilevel_plain_open.lmx	SAME	yes
+old worked version tests/invalid_paren_bounded_level_return.lmx	tests/parser/imported/01-old-worked/tests/invalid_paren_bounded_level_return.lmx	SAME	yes
+old worked version tests/invalid_python_string_missing_separator.lmx	tests/parser/imported/01-old-worked/tests/invalid_python_string_missing_separator.lmx	SAME	yes
+old worked version tests/invalid_python_string_unclosed_double.lmx	tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_double.lmx	SAME	yes
+old worked version tests/invalid_python_string_unclosed_single.lmx	tests/parser/imported/01-old-worked/tests/invalid_python_string_unclosed_single.lmx	SAME	yes
+old worked version tests/invalid_raw_comment_fence_too_long.lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_fence_too_long.lmx	SAME	yes
+old worked version tests/invalid_raw_comment_hash.lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_hash.lmx	SAME	yes
+old worked version tests/invalid_raw_comment_trailing_text.lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_trailing_text.lmx	SAME	yes
+old worked version tests/invalid_raw_comment_unclosed.lmx	tests/parser/imported/01-old-worked/tests/invalid_raw_comment_unclosed.lmx	SAME	yes
+old worked version tests/invalid_string_newline.lmx	tests/parser/imported/01-old-worked/tests/invalid_string_newline.lmx	SAME	yes
+old worked version tests/invalid_tail_cutter_does_not_close_parenthesis.lmx	tests/parser/imported/01-old-worked/tests/invalid_tail_cutter_does_not_close_parenthesis.lmx	SAME	yes
+old worked version tests/multiline_paren.lmx	tests/parser/imported/01-old-worked/tests/multiline_paren.lmx	SAME	yes
+old worked version tests/multiline_quote.lmx	tests/parser/imported/01-old-worked/tests/multiline_quote.lmx	SAME	yes
+old worked version tests/named_end_frame.lmx	tests/parser/imported/01-old-worked/tests/named_end_frame.lmx	SAME	yes
+old worked version tests/operator_atoms.lmx	tests/parser/imported/01-old-worked/tests/operator_atoms.lmx	SAME	yes
+old worked version tests/p0_dotted.lmx	tests/parser/imported/01-old-worked/tests/p0_dotted.lmx	SAME	yes
+old worked version tests/p0_tree_contract/A_compact_f_paren.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/A_compact_f_paren.lmx	SAME	yes
+old worked version tests/p0_tree_contract/A_inline_f_abc.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/A_inline_f_abc.lmx	SAME	yes
+old worked version tests/p0_tree_contract/A_vertical_no_inline.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/A_vertical_no_inline.lmx	SAME	yes
+old worked version tests/p0_tree_contract/B_call_int_a_semi_b.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/B_call_int_a_semi_b.lmx	SAME	yes
+old worked version tests/p0_tree_contract/B_call_int_ab_ret.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/B_call_int_ab_ret.lmx	SAME	yes
+old worked version tests/p0_tree_contract/B_comma.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/B_comma.lmx	SAME	yes
+old worked version tests/p0_tree_contract/B_print_ab_semi_c.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/B_print_ab_semi_c.lmx	SAME	yes
+old worked version tests/p0_tree_contract/B_repeat_decl_p0.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/B_repeat_decl_p0.lmx	SAME	yes
+old worked version tests/p0_tree_contract/B_semicolon.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/B_semicolon.lmx	SAME	yes
+old worked version tests/p0_tree_contract/C_nested_short.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/C_nested_short.lmx	SAME	yes
+old worked version tests/p0_tree_contract/D_utf8_inline.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/D_utf8_inline.lmx	SAME	yes
+old worked version tests/p0_tree_contract/D_utf8_vertical.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/D_utf8_vertical.lmx	SAME	yes
+old worked version tests/p0_tree_contract/E_dash_anon_pair.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/E_dash_anon_pair.lmx	SAME	yes
+old worked version tests/p0_tree_contract/E_dotted_anon_pair.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/E_dotted_anon_pair.lmx	SAME	yes
+old worked version tests/p0_tree_contract/F_trailer_word.lmx	tests/parser/imported/03-l1/tests/p0_tree_contract/F_trailer_word.lmx	SAME	yes
+old worked version tests/p0_tree_contract/printf_inline_then_vertical.lmx	tests/parser/imported/01-old-worked/tests/p0_tree_contract/printf_inline_then_vertical.lmx	SAME	yes
+old worked version tests/p0_tree_contract/printf_vertical_only.lmx	tests/parser/imported/01-old-worked/tests/p0_tree_contract/printf_vertical_only.lmx	SAME	yes
+old worked version tests/paren_bounded_multiline.lmx	tests/parser/imported/01-old-worked/tests/paren_bounded_multiline.lmx	SAME	yes
+old worked version tests/paren_closer_owner_level.lmx	tests/parser/imported/01-old-worked/tests/paren_closer_owner_level.lmx	SAME	yes
+old worked version tests/paren_receiver_head.lmx	tests/parser/imported/01-old-worked/tests/paren_receiver_head.lmx	SAME	yes
+old worked version tests/parser_c_char_literals.lmx	tests/parser/imported/01-old-worked/tests/parser_c_char_literals.lmx	representation: squares, composite heads	no
+old worked version tests/parser_signed_number_call.lmx	tests/parser/imported/01-old-worked/tests/parser_signed_number_call.lmx	layer: comma	no
+old worked version tests/positional_skip_separator.lmx	tests/parser/imported/01-old-worked/tests/positional_skip_separator.lmx	SAME	yes
+old worked version tests/python_string_double.lmx	tests/parser/imported/01-old-worked/tests/python_string_double.lmx	UNEXPLAINED	no
+old worked version tests/python_string_in_paren.lmx	tests/parser/imported/01-old-worked/tests/python_string_in_paren.lmx	SAME	yes
+old worked version tests/python_string_inline_multiline_tail.lmx	tests/parser/imported/01-old-worked/tests/python_string_inline_multiline_tail.lmx	SAME	yes
+old worked version tests/python_string_quote_runs.lmx	tests/parser/imported/01-old-worked/tests/python_string_quote_runs.lmx	SAME	yes
+old worked version tests/python_string_single.lmx	tests/parser/imported/01-old-worked/tests/python_string_single.lmx	SAME	yes
+old worked version tests/python_string_vertical.lmx	tests/parser/imported/01-old-worked/tests/python_string_vertical.lmx	SAME	yes
+old worked version tests/raw_comment.lmx	tests/parser/imported/01-old-worked/tests/raw_comment.lmx	SAME	yes
+old worked version tests/raw_encoding_examples.lmx	tests/parser/imported/01-old-worked/tests/raw_encoding_examples.lmx	SAME	yes
+old worked version tests/short_block_string_then_args.lmx	tests/parser/imported/01-old-worked/tests/short_block_string_then_args.lmx	SAME	yes
+old worked version tests/short_in_paren.lmx	tests/parser/imported/01-old-worked/tests/short_in_paren.lmx	SAME	yes
+old worked version tests/string_continuation_indent.lmx	tests/parser/imported/01-old-worked/tests/string_continuation_indent.lmx	SAME	yes
+old worked version tests/t0.lmx	tests/parser/imported/01-old-worked/tests/t0.lmx	SAME	yes
+old worked version tests/tail_cutters.lmx	tests/parser/imported/01-old-worked/tests/tail_cutters.lmx	SAME	yes
+old worked version tests/tail_words_in_short_and_paren.lmx	tests/parser/imported/01-old-worked/tests/tail_words_in_short_and_paren.lmx	SAME	yes
+old worked version tests/test2.lmx	tests/parser/imported/01-old-worked/tests/test2.lmx	SAME	yes
+old worked version tests/test2_strict.lmx	tests/parser/imported/01-old-worked/tests/test2_strict.lmx	SAME	yes
+old worked version tests/test3.lmx	tests/parser/imported/01-old-worked/tests/test3.lmx	documented: refusal accepted now	yes
+old worked version tests/test4.lmx	tests/parser/imported/01-old-worked/tests/test4.lmx	UNEXPLAINED	yes
+old worked version tests/whitespace_tabs.lmx	tests/parser/imported/01-old-worked/tests/whitespace_tabs.lmx	SAME	yes
+imported 02-lingvamyxa/tests/invalid_empty_colon_nested.lmx	tests/parser/imported/02-lingvamyxa/tests/invalid_empty_colon_nested.lmx	SAME	yes
+imported 02-lingvamyxa/tests/invalid_empty_colon_standalone.lmx	tests/parser/imported/02-lingvamyxa/tests/invalid_empty_colon_standalone.lmx	SAME	yes
+imported 02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx	tests/parser/imported/02-lingvamyxa/tests/l1/p0_mix_string_boundary.lmx	SAME	yes
+imported 02-lingvamyxa/tests/ok_colon_vertical_body.lmx	tests/parser/imported/02-lingvamyxa/tests/ok_colon_vertical_body.lmx	SAME	yes
+imported 02-lingvamyxa/tests/p0_tree_contract/C_nested_short_ok.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/C_nested_short_ok.lmx	SAME	yes
+imported 02-lingvamyxa/tests/p0_tree_contract/F_eq_inner_longer.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_eq_inner_longer.lmx	SAME	yes
+imported 02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/F_star_fence.lmx	UNEXPLAINED	no
+imported 02-lingvamyxa/tests/p0_tree_contract/invalid_triple_unclosed.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/invalid_triple_unclosed.lmx	SAME	yes
+imported 02-lingvamyxa/tests/p0_tree_contract/Q_triple_double.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/Q_triple_double.lmx	SAME	yes
+imported 02-lingvamyxa/tests/p0_tree_contract/Q_triple_single.lmx	tests/parser/imported/02-lingvamyxa/tests/p0_tree_contract/Q_triple_single.lmx	SAME	yes
+level_corpora.hand.word_deeper_then_deeper	tests/parser/current/levels_hand_word_deeper_then_deeper.lmx	documented: refusal accepted now	no
+level_corpora.hand.short_in_short_deeper_two	tests/parser/current/levels_hand_short_in_short_deeper_two.lmx	documented: refusal accepted now	no
+level_corpora.mix_fence.fence_mark	tests/parser/current/levels_mix_fence_fence_mark.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_mark_deeper	tests/parser/current/levels_mix_fence_fence_mark_deeper.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_mark_comment	tests/parser/current/levels_mix_fence_fence_mark_comment.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_mark_blank	tests/parser/current/levels_mix_fence_fence_mark_blank.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_mark_eof	tests/parser/current/levels_mix_fence_fence_mark_eof.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_two_marks	tests/parser/current/levels_mix_fence_fence_two_marks.lmx	UNEXPLAINED	no
+level_corpora.mix_fence.fence_mark_before_item	tests/parser/current/levels_mix_fence_fence_mark_before_item.lmx	UNEXPLAINED	no
+level_corpora.colon.colon_then_sign_comma	tests/parser/current/levels_colon_colon_then_sign_comma.lmx	layer: comma	no
+level_corpora.colon.compact_then_sign_comma	tests/parser/current/levels_colon_compact_then_sign_comma.lmx	layer: comma	no
+level_corpora.colon.call_plus_comma	tests/parser/current/levels_colon_call_plus_comma.lmx	layer: comma	no
+level_corpora.colon.colon_plus_next_line_comma	tests/parser/current/levels_colon_colon_plus_next_line_comma.lmx	layer: comma	no
+level_corpora.colon.compact_plus_next_line_comma	tests/parser/current/levels_colon_compact_plus_next_line_comma.lmx	layer: comma	no
+level_corpora.colon.semicolon_colon_comma	tests/parser/current/levels_colon_semicolon_colon_comma.lmx	layer: comma	no
+level_corpora.colon.block_colon_comma	tests/parser/current/levels_colon_block_colon_comma.lmx	layer: comma	no

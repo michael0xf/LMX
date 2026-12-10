@@ -1,0 +1,42 @@
+include: "<stddef.h>"
+
+# The level probe of design/stage-2-parser/PARSER-LEVELS.md: a development tool, named as one more source with --entry and not part of the
+# draft's manifest. The sources named in list.txt of the directory LMX_PROBE_DIR (one name a line) are read by the parser whole and printed
+# as the former P0 printed its trees, each after a line `=== name`, so that the trees are compared with the former parser's
+# (lmx-dev/redesign/sonnet/parser-port/level_compare.py).
+LevelProbe:
+    return: int
+    run:
+        @char: dir Platform\name\environment("LMX_PROBE_DIR")
+        if: dir = 0
+            return: 1
+        size_t: count 0U
+        @char: list TestFile\root_path_out_count\read(dir "list.txt" @count)
+        if: list = 0
+            return: 2
+        size_t: at 0U
+        while: at < count
+            size_t: stop at
+            while: stop < count && list[stop] != '\n'
+                stop := stop + 1U
+            if: stop > at
+                @char: name (cast: (@char) Memory\count_size\allocate(stop - at + 1U, 1U))
+                Memory\destination_source_count\copy(name, list + at, stop - at)
+                name[stop - at] := 0
+                size_t: size 0U
+                @char: source TestFile\root_path_out_count\read(dir name @size)
+                Platform\text\line(name)
+                if: source = 0
+                    Platform\text\line("UNREADABLE")
+                else:
+                    @char: printed ParserSetCheck\source_size_first_each_to_ref_char\printed(source size size 0U)
+                    if: printed = 0
+                        Platform\text\line("NOTHING")
+                    else:
+                        Platform\text\line(printed)
+                        Memory\address\free(printed)
+                    Memory\address\free(source)
+                Memory\address\free(name)
+            at := stop + 1U
+        Memory\address\free(list)
+        return: 0

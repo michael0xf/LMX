@@ -354,6 +354,8 @@ Parser:
                 made\fields := 0
                 made\count := 0U
                 made\capacity := 0U
+                made\outer := 0
+                made\outer_slot := 0U
             return: made
     ---
     document_body_value_name:
@@ -1070,11 +1072,15 @@ Parser:
             if: entry\body = 0 || entry\owner = 0
                 return: 0
             if: entry\wrap != 0
-                @lmx: wrapped Parser\document_body_to_ref_lmx\close(document entry\wrap)
-                if: wrapped = 0
-                    return: out_of_memory()
-                @P0Field: place entry\body\fields + entry\wrap_slot
-                place\value := (cast: (@byte) wrapped)
+                # the later lines that wrote no field (a separator alone) have no wrapper: the former P0 wrapped the fields of those lines only
+                if: entry\wrap\count = 0U && entry\wrap_slot + 1U = entry\body\count
+                    entry\body\count := entry\body\count - 1U
+                else:
+                    @lmx: wrapped Parser\document_body_to_ref_lmx\close(document entry\wrap)
+                    if: wrapped = 0
+                        return: out_of_memory()
+                    @P0Field: place entry\body\fields + entry\wrap_slot
+                    place\value := (cast: (@byte) wrapped)
             ---
             @lmx: made Parser\document_body_to_ref_lmx\close(document entry\body)
             if: made = 0
@@ -1538,6 +1544,8 @@ Parser:
                     return: 0
                 entry\wrap := wrap
                 entry\wrap_slot := entry\body\count - 1U
+                wrap\outer := entry\body
+                wrap\outer_slot := entry\wrap_slot
             ---
             return: entry\wrap
         # the body a comment at level joins; comments alone make no Structure

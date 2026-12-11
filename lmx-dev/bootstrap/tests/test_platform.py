@@ -124,7 +124,7 @@ os:
 
 class PlatformDriver(unittest.TestCase):
     def work_directory(self):
-        root = Path(__file__).resolve().parents[3] / "build2/lmx_dev/bootstrap-tests"
+        root = Path(__file__).resolve().parents[3] / "build/lmx_dev/bootstrap-tests"
         root.mkdir(parents=True, exist_ok=True)
         return tempfile.TemporaryDirectory(dir=root, prefix="lmx-platform-")
 

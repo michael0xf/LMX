@@ -36,7 +36,7 @@ sudo apt install time
 From the repository root in WSL (after `git pull --ff-only`), with the run folder of a checker run as the argument:
 
 ```
-python3 dev/acceptance_speed/haiku/measure_step5.py build2/kernel-draft/verification-YYYYMMDD-HHMMSS-XXXXXXXXXXXX
+python3 dev/acceptance_speed/haiku/measure_step5.py build/kernel-draft/verification-YYYYMMDD-HHMMSS-XXXXXXXXXXXX
 ```
 
 Options:

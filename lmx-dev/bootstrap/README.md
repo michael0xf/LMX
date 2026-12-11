@@ -22,13 +22,13 @@ python -B lmx-dev/bootstrap/bootstrap.py \
   --observe 'probe\Seen\sum' \
   --observe 'probe\Seen\product' \
   --observe 'probe\Seen\named' \
-  --manifest build2/bootstrap/p01.json \
-  -o build2/bootstrap/p01.c
+  --manifest build/bootstrap/p01.json \
+  -o build/bootstrap/p01.c
 
 gcc -std=c99 -Wall -Wextra -Werror=implicit-function-declaration \
-  build2/bootstrap/p01.c -o build2/bootstrap/p01
+  build/bootstrap/p01.c -o build/bootstrap/p01
 
-build2/bootstrap/p01
+build/bootstrap/p01
 ```
 
 Ожидаемый вывод:
@@ -49,8 +49,8 @@ probe\Seen\named=13
 ```sh
 python -B lmx-dev/bootstrap/bootstrap.py src \
   --entry 'Compiler\run' \
-  --manifest build2/bootstrap/kernel.json \
-  -o build2/bootstrap/kernel.c
+  --manifest build/bootstrap/kernel.json \
+  -o build/bootstrap/kernel.c
 ```
 
 `Compiler\run` здесь — пример будущей точки входа, а не существующий путь. Пока `src/` содержит только
@@ -677,7 +677,7 @@ LMX → C → GCC → executable. Она не запускает прежний 
 3. B2 переводит их снова; C-компилятор собирает B3. Сравниваются заранее определённые продукты B2 и B3
    побайтно, без нормализации расхождений задним числом.
 4. Снимок C поколения B2 становится seed. Его восстановление проверяется в чистом клоне без Python-затравки,
-   прежнего executable и `build2/`.
+   прежнего executable и `build/`.
 5. Только после этой приёмки затравка удаляется. Полные самосборки выполняются в WSL Ubuntu по общему плану.
 
 До этих переходов положительный результат отдельных проб подтверждает ровно проверенные формы
@@ -689,7 +689,7 @@ LMX → C → GCC → executable. Она не запускает прежний 
 [воспроизведении проверки черновика](../kernel-draft/VERIFICATION.md#reproduce).
 
 ```sh
-python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
+python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
 Временный проверочный драйвер переводит общий `DraftAcceptance\run` из `lmx-dev/kernel-draft/tests/`
@@ -700,7 +700,7 @@ python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/accept
 выбирает один случай, сохраняя полное входное замыкание. По умолчанию включены ASAN и UBSAN;
 `--no-sanitizers` явно сокращает проверку. LeakSanitizer отключён из-за ограничения среды с ptrace.
 
-Каждый запуск пишет отдельный `build2/kernel-draft/verification-…/report.json`: хеши исходников и producer,
+Каждый запуск пишет отдельный `build/kernel-draft/verification-…/report.json`: хеши исходников и producer,
 расписки службы, хеши C и manifest, команды и версию компилятора, журналы stdout/stderr и результаты.
 Изменение входов во время серии, отказ службы, timeout или неожиданный exit не дают PASS.
 Для watchdog expiry ожидаются точная диагностика дедлайна и exit status, заданный полем `EXPECTED_EXIT` по ОС цели:

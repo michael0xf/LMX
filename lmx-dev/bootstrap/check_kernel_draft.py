@@ -689,7 +689,7 @@ def main(argv=None) -> int:
                              "because the executable is run here. Needs --data-model.")
     parser.add_argument("--data-model", choices=("lp64", "llp64", "ilp32"),
                         help="C data model of the explicit --target-os.")
-    parser.add_argument("--config", type=Path, default=ROOT / "build2/lmx_dev/config.json",
+    parser.add_argument("--config", type=Path, default=ROOT / "build/lmx_dev/config.json",
                         help="Service configuration, including bootstrapSourceChecks.timeout and the shared machine lock.")
     args = parser.parse_args(argv)
     if not math.isfinite(args.timeout) or args.timeout <= 0:
@@ -710,7 +710,7 @@ def main(argv=None) -> int:
     covered = list(dict.fromkeys(chosen + lowered_names))
     entries = [CASES[name] for name in covered]
     run_id = datetime.now(timezone.utc).strftime("verification-%Y%m%d-%H%M%S-") + uuid.uuid4().hex[:12]
-    output = ROOT / "build2/kernel-draft" / run_id
+    output = ROOT / "build/kernel-draft" / run_id
     output.mkdir(parents=True, exist_ok=False)
     report_path = output / "report.json"
     cancel = Event()

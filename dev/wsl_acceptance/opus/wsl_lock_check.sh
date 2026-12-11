@@ -1,7 +1,7 @@
 #!/bin/bash
 # Inspect the shared WSL machine lock; remove it only when its owner process is not alive.
 # Usage: wsl_lock_check.sh [remove]
-lock_dir=/opt/apps/LMX/build2/lmx_dev/machine.lock.d
+lock_dir=/opt/apps/LMX/build/lmx_dev/machine.lock.d
 echo "uptime: $(uptime)"
 if [ ! -d "$lock_dir" ]; then
     echo "no lock"
@@ -29,7 +29,7 @@ running=$(pgrep -f 'check_kernel_draft.py|lmx_dev' | wc -l)
 echo "owner alive: $alive; lmx_dev or acceptance processes: $running"
 if [ "$1" = "remove" ]; then
     if [ "$alive" = "0" ] && [ "$running" = "0" ]; then
-        rm -rf -- /opt/apps/LMX/build2/lmx_dev/machine.lock.d
+        rm -rf -- /opt/apps/LMX/build/lmx_dev/machine.lock.d
         echo "removed stale lock"
     else
         echo "NOT removed: owner alive or a run is active"

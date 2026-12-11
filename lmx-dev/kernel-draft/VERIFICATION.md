@@ -113,7 +113,14 @@
 | `145b8bc2c` (с `06f1be371`, `7ae1d039f`) | Перепись Lower: 1971 из 1991 методов, сравнение в переписи по длине; единица несёт include, записи раскладки и tls; P2: `@b` — операнд | **PASS 52 из 52** (цель `linux`, `lp64`, WSL), `verification-20261210-144341-b3b34648fbe4` | 6200 | см. отчёт |
 | `2b29d6fe6` (с `eb1fd2d15`, `5c365b382`, `2dced6f14`, `cf337cfc2`, `3daedf8fc`) | P2: H8 десятичные числа с плавающей точкой, H9 приведение к `@`/`@@`; ответ RunningWork по почте, `join` по своему билету, статус `empty` у выборочного приёма | **FAIL: 51 из 52**, `l1_text` — выход 62: проверка ждёт, что у `lmx` нет написания в C, а H4 (`65ed1feaa`) дал ему `Lmx`; ожидание устарело по H4, исправление у Haiku (цель `linux`, `lp64`, WSL), `verification-20261210-162840-1f06225eebde` | 6363 | см. отчёт |
 | `e3dc419d5` (с `c02970cc0`, `230a454cc`) | `l1_text` по H4; P3: `sys\X` связывается как члены модуля `sys`; затравка: приёмник `sys\bindNatives` | **FAIL: 50 из 53**, `running`, `running_reply`, `running_loop` — ASan heap-use-after-free в `RunningWork\item\join`: запись `\work_fields\child := 0` после освобождения арены ребёнка; исправлено `c60149745` (цель `linux`, `lp64`, WSL), `verification-20261210-191302-d82c85260edc` | 6544 | см. отчёт |
+| `32f256c91` | Проект ускорения: пакетный перевод с тремя процессами, компиляция и исполнение в общем пуле из трёх работников | **PASS 53 из 53**, Linux LP64, ASan+UBSan, `verification-20261211-094245-2322b6e0f9db`, `stale=false` | 1633 | 16; см. отчёт |
 | `c2f0737e6` (с `b0e501956`) | C9: знаки по общему списку, точка внутри слова — байт слова, дверей `c.`/`py.` у парсера нет, правила пары `?`/`:` нет | PASS 20/20 (цель `linux`, `lp64`, WSL), `verification-20261208-193910-aea0cbc15a83` | 958 | 1: намеренный `-Wint-to-pointer-cast` в `PhysicalCheck` |
+
+Историческая база на `1d2c45923` — 53/53 за `7376,49` с; порядок, вердикты и коды совпали. На `32f256c91`
+три случая при переводе с одним и тремя процессами дали одинаковые C, манифесты и журналы исполнения. При полном
+замере шла очистка старых сборочных каталогов. Четыре отчёта с проверенными SHA артефактов и журналами сохранены в
+`C:/Nyasha_Planet/lmx_acceptance_evidence/terra-20261211.tar.gz`, SHA-256
+`9f384e63cad6855718c2125838d3e86bf0b99015bd8ad1194453e0258d5d79df`.
 
 Отчёты в клоне WSL: `build2/kernel-draft/verification-20261206-234420-e5408d704333/` (FAIL),
 `build2/kernel-draft/verification-20261207-004708-864059e0cef9/` (PASS),
@@ -397,21 +404,21 @@ from pathlib import Path
 import json
 
 root = Path.cwd()
-base = root / "build2/lmx_dev/config.json"
+base = root / "build/lmx_dev/config.json"
 config = json.loads(base.read_text(encoding="utf-8")) if base.exists() else {
     "version": 1,
-    "runs": str(root / "build2/lmx_dev/runs"),
-    "lock": str(root / "build2/lmx_dev/machine.lock.d"),
+    "runs": str(root / "build/lmx_dev/runs"),
+    "lock": str(root / "build/lmx_dev/machine.lock.d"),
     "busy_markers": [],
     "memory_start_mb": 0,
     "memory_floor_mb": 0,
 }
 config.setdefault("bootstrapSourceChecks", {})["timeout"] = 1800
-target = root / "build2/lmx_dev/acceptance-source-config.json"
+target = root / "build/lmx_dev/acceptance-source-config.json"
 target.parent.mkdir(parents=True, exist_ok=True)
 target.write_text(json.dumps(config, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 PY
-python -B lmx-dev/bootstrap/check_kernel_draft.py --config build2/lmx_dev/acceptance-source-config.json --timeout 900
+python -B lmx-dev/bootstrap/check_kernel_draft.py --config build/lmx_dev/acceptance-source-config.json --timeout 900
 ```
 
 Существующее отключение source checks, если оно записано в исходной конфигурации, сохраняется.

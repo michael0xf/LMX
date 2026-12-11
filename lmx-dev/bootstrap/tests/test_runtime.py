@@ -9,7 +9,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[3]
-OUTPUT = ROOT / 'build2/lmx_dev/bootstrap-tests'
+OUTPUT = ROOT / 'build/lmx_dev/bootstrap-tests'
 OUTPUT.mkdir(parents=True, exist_ok=True)
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from runtime import PRELUDE

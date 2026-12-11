@@ -175,7 +175,7 @@ class ConstTests(unittest.TestCase):
         gcc = shutil.which("gcc")
         if not gcc:
             self.fail("gcc is unavailable; native verification was not run")
-        output = ROOT / "build2/lmx_dev/bootstrap-tests"
+        output = ROOT / "build/lmx_dev/bootstrap-tests"
         output.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=output, prefix="lmx-const-") as work:
             source, binary = Path(work) / "program.c", Path(work) / "program"

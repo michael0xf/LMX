@@ -116,7 +116,7 @@ class BootstrapTests(unittest.TestCase):
             raise RuntimeError("gcc is unavailable; native verification was not run")
 
     def setUp(self):
-        output = ROOT / "build2/lmx_dev/bootstrap-tests"
+        output = ROOT / "build/lmx_dev/bootstrap-tests"
         output.mkdir(parents=True, exist_ok=True)
         self.temporary = tempfile.TemporaryDirectory(dir=output, prefix="lmx-bootstrap-check-")
         self.addCleanup(self.temporary.cleanup)

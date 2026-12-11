@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Step 5 of the acceptance-speed project: compile and run the translated cases with each flag combination.
 
-For each case of a checker run folder (build2/kernel-draft/verification-...), it takes the verified translated.c
+For each case of a checker run folder (build/kernel-draft/verification-...), it takes the verified translated.c
 and measures, one measurement at a time and with no parallel work:
 - the compile of that C with -O0 and -O1, each with ASan+UBSan, with ASan only, and with no sanitizer (six
   combinations), with the wall time, CPU time and peak RSS from /usr/bin/time -v;
@@ -163,7 +163,7 @@ def plan(cases: list[str]) -> list[tuple]:
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("run", type=Path, help="a checker run folder, e.g. build2/kernel-draft/verification-...")
+    parser.add_argument("run", type=Path, help="a checker run folder, e.g. build/kernel-draft/verification-...")
     parser.add_argument("--cases", default=",".join(CASES), help="comma-separated case names")
     parser.add_argument("--cc", default="gcc", help="C compiler (GCC with the sanitizer runtimes)")
     parser.add_argument("--timeout", type=float, default=3600.0, help="seconds per run of one executable")

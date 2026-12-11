@@ -8,17 +8,15 @@ zero-iteration path, and a recursive edge contributes no unproved writes.
 from __future__ import annotations
 
 from dataclasses import dataclass, field, replace
-from itertools import compress
 import json
 import os
 import time
 
-from compiler import ensure_typed
-from ctables import SIZE, STRUCTURE_REFERENCE
-from model import (Field, Program, Scope, Signature, Type, c_member_base, member_owner, method_parameters,
-                   parse_type, pointer_depth_message, resolve, string_pointer_record)
-from semantic import ASSIGNMENTS, LOGICAL
-from syntax import BootstrapError, Expr, Statement, bare, destination_root, is_destination, literal_value
+from ctables import FOREIGN_MEMBERS
+from model import (Field, Program, Scope, Signature, Type, c_member_base, match_actuals, member_owner, method_parameters,
+                   parse_type, resolve)
+from semantic import Meaning, UNKNOWN, analyse
+from syntax import BootstrapError, Expr, Statement, parse_expression
 
 
 @dataclass(frozen=True)
@@ -66,11 +64,9 @@ class Context:
     invocation: int = 0
     blocks: list[dict[str, Place]] = field(default_factory=list)
     bindings: dict[Scope, tuple[str, int]] = field(default_factory=dict)
-    receivers: dict[str, Place] | None = None   # inside an actual: the receiving call's places (semantics 6.1.3)
-    rooted: tuple[Expr, Place] | None = None    # inside such an assignment: its destination's first name and place
 
     def nested(self) -> Context:
-        return replace(self, blocks=[*self.blocks, {}])
+        return Context(self.scope, self.invocation, [*self.blocks, {}], self.bindings)
 
 
 @dataclass
@@ -84,63 +80,28 @@ class _NoMatch(Exception):
     """A recorded footprint does not match the current state, so the memo cannot be used."""
 
 
-def _changed(before: dict, after: dict):
-    """The keys of two dicts whose entries may differ: those not held as the same key and value objects in both.  The
-    comparison is of identities alone, so it calls no hash or equality of the keys."""
-    if before is after:
-        return ()
-    old = set(zip(map(id, before), map(id, before.values())))
-    new = set(zip(map(id, after), map(id, after.values())))
-    differing = {key for key, _ in old ^ new}
-    if not differing:
-        return ()
-    return [key for entries in (before, after) for key in entries if id(key) in differing]
-
-
 MEMO_REPORT: dict = {}
-
-
-def _first_of(outer: dict, inner: dict) -> dict:
-    """The union of two footprints, where the outer entries come first; it reuses the larger dict, so a chain of nested
-    regions passes each entry up at the cost of the smaller side."""
-    if len(inner) > len(outer):
-        inner.update(outer)
-        return inner
-    for key in inner.keys() - outer.keys():
-        outer[key] = inner[key]
-    return outer
 
 
 @dataclass
 class _Recorder:
-    """The footprint of one callee region being analysed: pre-states at first touch and the call states it tests.
-
-    deps records, for each call state the region tests against the call stack, whether that state was on the stack
-    outside the region. A state whose every occurrence lies inside the region is fixed by the region and is not recorded.
-    """
+    """The footprint of one callee region being analysed: pre-states at first touch and the callees it executes."""
 
     target: Scope
     serial0: int
     table: dict
     callbacks: int
-    key: tuple = ()
-    depth: int = 0
-    deps: dict = field(default_factory=dict)
     pre: dict = field(default_factory=dict)
     owners: dict = field(default_factory=dict)
+    guard: set = field(default_factory=set)
+    invalid: bool = False
     snapshot: dict = field(default_factory=dict)
     active_snapshot: dict = field(default_factory=dict)
-    recursions: int = 0  # the recursive calls counted when it began
-    shape: tuple = ()    # the lexical bindings of its context, owner and kind
 
 
-@dataclass(frozen=True, slots=True)
+@dataclass(frozen=True)
 class _Memo:
-    """A region outcome in symbolic form: the footprint to check, the effects to replay, and the returned value.
-
-    A region that met no call already on the stack depends on the state only through its footprint and on the stack only
-    through its callees (itself among them): it is found by its footprint, whatever the call state, and replays where none
-    of them is on the stack.  A recursive region replays at its call state, with the stack answering as in deps."""
+    """A region outcome in symbolic form: the footprint to check, the effects to replay, and the returned value."""
 
     footprint: tuple
     owners: tuple
@@ -149,11 +110,7 @@ class _Memo:
     returned: tuple
     had_exits: bool
     width: int
-    deps: tuple
-    entry: tuple
-    callees: int = 0
-    off: int = 0         # the targets a replay needs off the stack
-    recursive: bool = True
+    guard: frozenset
 
 
 def _number_table(state: State, context: Context) -> dict:
@@ -278,41 +235,69 @@ def _c_name(expr: Expr) -> str | None:
     return None
 
 
-class FlowMemory:
-    """What the flow analyses of one program may keep for the next entry of a batch (batch.py).
+def _scalar_literal(expr: Expr | None) -> bool:
+    if expr is None:
+        return False
+    expr = _unwrap(expr)
+    return expr.kind in {"number", "char", "string"} or (
+        expr.kind == "unary" and expr.value in {"+", "-", "!", "~"}
+        and _scalar_literal(expr.args[0])
+    )
 
-    Each of these facts is a property of a callee region or of a method, not of the entry that reached it: the recorded
-    regions (memo, free, and the symbols and bits they are written in), the proof that a native leaf is cacheable and its
-    summary, and the callbacks already checked in isolation (check_callback gives each its own empty call stack and state). A
-    recorded region replays only where the state it read is the same, whichever entry is running.
+
+class FlowTyping:
+    """The environment of semantic.analyse for the flow analysis: the context's blocks and the program's fields.
+
+    The flow analysis does not refuse what it cannot type: an unknown name, member or node is an unknown TYPE and the
+    place stays opaque.
     """
 
-    def __init__(self):
-        self.memo: dict = {}
-        self.free: dict = {}
-        self.symbols: dict = {}
-        self.target_bits: dict = {}
-        self.shape_bits: dict = {}
-        self.leaf_inputs: dict = {}
-        self.leaf_owners: dict = {}
-        self.leaf_summaries: dict = {}
-        self.callback_complete: set = set()
+    def __init__(self, analysis: "_Analysis", context: "Context"):
+        self.analysis = analysis
+        self.context = context
+
+    def name(self, expr: Expr) -> Meaning:
+        for block in reversed(self.context.blocks):
+            if expr.value in block:
+                return Meaning(block[expr.value].field.type)
+        try:
+            item = resolve(self.context.scope, str(expr.value), self.analysis.program, token=expr.token)
+        except BootstrapError:
+            return UNKNOWN
+        return Meaning(item.type) if isinstance(item, Field) else UNKNOWN
+
+    def path(self, expr: Expr, base) -> Meaning:
+        known = base().type
+        native = c_member_base(known)
+        if native is not None:
+            layout = self.analysis.program.c_layouts.get(native.name)
+            if layout:
+                return Meaning(next((item.type for item in layout.fields if item.name == expr.value), None))
+            return Meaning(FOREIGN_MEMBERS.get(native.name, {}).get(str(expr.value)))
+        owner = member_owner(known)
+        if owner is not None and expr.value in owner.fields:
+            return Meaning(owner.fields[expr.value].type)
+        return UNKNOWN
+
+    def type_from(self, tokens) -> Type:
+        return parse_type(tokens, self.context.scope, self.analysis.program)
+
+    def other(self, expr: Expr) -> Meaning:
+        return UNKNOWN
 
 
 class _Analysis:
-    def __init__(self, program: Program, diagnostics: bool = False, memory: FlowMemory | None = None):
-        ensure_typed(program)
-        memory = FlowMemory() if memory is None else memory
+    def __init__(self, program: Program, diagnostics: bool = False):
         self.program = program
         self.serial = 0
         self.calls: list[tuple] = []
-        self.call_positions: dict[tuple, list[int]] = {}
         self.contexts: list[Context] = []
         self.initializing: set[Place] = set()
-        self.leaf_inputs: dict[Scope, set[Field] | None] = memory.leaf_inputs
-        self.leaf_owners: dict[Scope, set[Scope]] = memory.leaf_owners
-        self.leaf_summaries: dict[Scope, Value] = memory.leaf_summaries
-        self.callback_complete: set[tuple[Scope, Type | None]] = memory.callback_complete
+        self.parsed_expressions: dict[tuple[int, ...], Expr] = {}
+        self.leaf_inputs: dict[Scope, set[Field] | None] = {}
+        self.leaf_owners: dict[Scope, set[Scope]] = {}
+        self.leaf_summaries: dict[Scope, Value] = {}
+        self.callback_complete: set[tuple[Scope, Type | None]] = set()
         self.callback_pending: set[tuple[Scope, Type | None]] = set()
         self.diagnostics = diagnostics
         self.call_count = self.leaf_cache_hits = self.callback_hits = 0
@@ -320,137 +305,46 @@ class _Analysis:
         self.started = time.monotonic() if diagnostics else 0.0
         self.next_progress = self.started
         self.recorders: list[_Recorder] = []
-        self.memo: dict[Scope, dict[tuple, list[_Memo]]] = memory.memo
-        # the regions that met no call on the stack, by target and binding shape, then by the places they read
-        self.free: dict[tuple, dict] = memory.free
-        # the targets on the call stack, one bit each; of the open region, the targets it has called and those the
-        # memos it replayed need off the stack; and the recursive calls counted so far
-        self.target_bits: dict[Scope, int] = memory.target_bits
-        self.stack_counts: dict[Scope, int] = {}
-        self.stack_targets = 0
-        self.collected = 0
-        self.kept_off = 0
-        self.recursions = 0
-        # A large entry stores millions of references to a few thousand memo symbols and cell shapes: equal symbols are
-        # one object, and each distinct shape of a call state is one bit of its set
-        self.symbols: dict = memory.symbols
-        self.shape_bits: dict[tuple, int] = memory.shape_bits
+        self.memo: dict[Scope, list[_Memo]] = {}
         self.memo_enabled = os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO", "1") != "0"
         self.memo_verify = self.memo_enabled and os.environ.get("LMX_BOOTSTRAP_FLOW_MEMO_VERIFY") == "1"
         self.callback_touches = 0
         self.backedges = 0
-        self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "free_hits": 0, "refused": 0, "invalid": 0,
+        self.memo_stats = {"regions": 0, "stored": 0, "hits": 0, "refused": 0, "invalid": 0,
                            "verified": 0, "mismatches": 0, "unrecorded": 0}
         self.memo_mismatch_log: list[dict] = []
 
     def _touch(self, place: Place, state: State) -> None:
-        # a touch is recorded in the innermost region; the region passes it to the one around it when it ends
-        if self.recorders:
-            pre = self.recorders[-1].pre
-            if place not in pre:
-                pre[place] = state.cells.get(place)
+        for recorder in self.recorders:
+            if place not in recorder.pre:
+                recorder.pre[place] = state.cells.get(place)
 
     def _touch_owner(self, owner: Scope, state: State) -> None:
-        if self.recorders:
-            owners = self.recorders[-1].owners
-            if owner not in owners:
-                owners[owner] = state.active.get(owner)
-
-    def _close_region(self) -> None:
-        """The innermost region ends: what it saw first the region around it has seen first too, unless it had already."""
-        child = self.recorders.pop()
-        if self.recorders:
-            parent = self.recorders[-1]
-            parent.pre = _first_of(parent.pre, child.pre)
-            parent.owners = _first_of(parent.owners, child.owners)
+        for recorder in self.recorders:
+            if owner not in recorder.owners:
+                recorder.owners[owner] = state.active.get(owner)
 
     def _mark_backedge(self) -> None:
         self.backedges += 1
-        self.recursions += 1
-
-    def _stack_query(self, key: tuple) -> bool:
-        """Whether a call state is on the call stack. Each enclosing region records the dependency this query has on the
-        stack outside itself, so a recorded region can be replayed only where the same call states are on the stack."""
-        positions = self.call_positions.get(key)
         for recorder in self.recorders:
-            if positions and positions[0] >= recorder.depth:
-                continue
-            recorder.deps.setdefault(key, bool(positions))
-        return bool(positions)
+            recorder.invalid = True
 
-    def _pop_position(self, key: tuple) -> None:
-        positions = self.call_positions[key]
-        positions.pop()
-        if not positions:
-            del self.call_positions[key]
-
-    def _memo_begin(self, target: Scope, context: Context, state: State, key: tuple) -> _Recorder:
+    def _memo_begin(self, target: Scope, context: Context, state: State) -> _Recorder:
         return _Recorder(target, self.serial, _number_table(state, context), self.callback_touches,
-                         key=key, depth=len(self.calls), snapshot=dict(state.cells), active_snapshot=dict(state.active),
-                         recursions=self.recursions, shape=self._shape(context))
+                         snapshot=dict(state.cells), active_snapshot=dict(state.active))
 
-    def _target_bit(self, target: Scope) -> int:
-        bit = self.target_bits.get(target)
-        if bit is None:
-            bit = self.target_bits[target] = 1 << len(self.target_bits)
-        return bit
-
-    def _shape(self, context: Context) -> tuple:
-        return tuple((id(owner), space) for owner, (space, _) in context.bindings.items())
-
-    def _memo_find(self, target: Scope, context: Context, state: State, call_state: tuple):
-        entries = self.memo.get(target, {}).get(call_state)
+    def _memo_find(self, target: Scope, context: Context, state: State):
+        entries = self.memo.get(target)
         if not entries:
             return None
         table = _number_table(state, context)
+        stack = {frame[0] for frame in self.calls}
         for memo in entries:
-            if self.stack_targets & memo.off:
-                continue
-            if any(bool(self.call_positions.get(key)) != on_stack for key, on_stack in memo.deps):
+            if not memo.guard.isdisjoint(stack):
                 continue
             if self._memo_matches(memo, state, context, table):
                 return memo
         return None
-
-    def _free_find(self, target: Scope, context: Context, state: State):
-        """A region that met no call on the stack, whose places and owners hold what it read."""
-        groups = self.free.get((target, self._shape(context)))
-        if not groups:
-            return None
-        table = _number_table(state, context)
-        for order, owner_order, entries in groups.values():
-            try:
-                cells = []
-                for place_symbol in order:
-                    cell = state.cells.get(_concrete_place(place_symbol, state, context, None))
-                    cells.append(None if cell is None else _sym_cell(cell, table))
-                owners = []
-                for owner in owner_order:
-                    current = state.active.get(owner)
-                    owners.append(None if current is None else table.get(current, ("raw", current)))
-                found = entries.get((tuple(cells), tuple(owners)), ())
-            except (_NoMatch, TypeError):   # TypeError: a pending initializer is an unhashable Expr
-                continue
-            for memo in found:
-                if not self.stack_targets & memo.off:
-                    return memo
-        return None
-
-    def _free_add(self, key: tuple, memo: _Memo) -> bool:
-        try:
-            places = tuple(place for place, _ in memo.footprint)
-            owners = tuple(owner for owner, _ in memo.owners)
-            groups = self.free.setdefault(key, {})
-            group = groups.get((frozenset(places), frozenset(owners)))
-            if group is None:
-                group = groups[frozenset(places), frozenset(owners)] = (places, owners, {})
-            order, owner_order, entries = group
-            cells, pre = dict(memo.footprint), dict(memo.owners)
-            entries.setdefault((tuple(cells[place] for place in order), tuple(pre[owner] for owner in owner_order)),
-                               []).append(memo)
-            return True
-        except TypeError:   # a pending initializer is an unhashable Expr
-            return False
 
     def _memo_matches(self, memo: _Memo, state: State, context: Context, table: dict) -> bool:
         for owner, symbol in memo.owners:
@@ -495,19 +389,15 @@ class _Analysis:
 
     def _memo_note(self, memo: _Memo) -> None:
         self.memo_stats["hits"] += 1
-        self.collected |= memo.callees
-        self.kept_off |= memo.off
-        if memo.recursive:
-            self.recursions += 1
-            for key, _ in memo.deps:
-                self._stack_query(key)
+        for recorder in self.recorders:
+            recorder.guard.update(memo.guard)
 
     def _memo_store(self, recorder: _Recorder, state: State, returned: Value, had_exits: bool) -> None:
         self.memo_stats["regions"] += 1
-        if recorder.callbacks != self.callback_touches:
+        if recorder.invalid or recorder.callbacks != self.callback_touches:
             self.memo_stats["invalid"] += 1
             return
-        for place in _changed(recorder.snapshot, state.cells):
+        for place in set(recorder.snapshot) | set(state.cells):
             if recorder.snapshot.get(place) is not state.cells.get(place) and place not in recorder.pre:
                 self.memo_stats["unrecorded"] += 1
                 return
@@ -525,11 +415,11 @@ class _Analysis:
                 return
             symbol_place = _sym_place(place, table, serial0, serial_end)
             if post is not None:
-                effects.append(self._shared((symbol_place, _sym_cell(post, table, serial0, serial_end))))
+                effects.append((symbol_place, _sym_cell(post, table, serial0, serial_end)))
             if pre is not None:
-                footprint.append(self._shared((symbol_place, _sym_cell(pre, table, serial0, serial_end))))
+                footprint.append((symbol_place, _sym_cell(pre, table, serial0, serial_end)))
             elif not _has_new(symbol_place):
-                footprint.append(self._shared((symbol_place, None)))
+                footprint.append((symbol_place, None))
         owner_footprint = []
         owner_effects = []
         for owner, pre in recorder.owners.items():
@@ -540,23 +430,11 @@ class _Analysis:
             owner_footprint.append((owner, None if pre is None else _sym_number(pre, table, serial0, serial_end)))
             if post is not None:
                 owner_effects.append((owner, _sym_number(post, table, serial0, serial_end)))
-        recursive = self.recursions != recorder.recursions
-        memo = _Memo(
-            self._shared(tuple(footprint)), self._shared(tuple(owner_footprint)), self._shared(tuple(effects)),
-            self._shared(tuple(owner_effects)), self._shared(_sym_value(returned, table, serial0, serial_end)),
-            had_exits, serial_end - serial0,
-            self._shared(tuple(map(self._shared, recorder.deps.items()))) if recursive else (), recorder.key,
-            self._shared(self.collected), self._shared(self.kept_off if recursive else self.collected), recursive)
-        if recursive or not self._free_add((recorder.target, recorder.shape), memo):
-            self.memo.setdefault(recorder.target, {}).setdefault(recorder.key, []).append(memo)
+        self.memo.setdefault(recorder.target, []).append(_Memo(
+            tuple(footprint), tuple(owner_footprint), tuple(effects), tuple(owner_effects),
+            _sym_value(returned, table, serial0, serial_end), had_exits, serial_end - serial0,
+            frozenset(recorder.guard)))
         self.memo_stats["stored"] += 1
-
-    def _shared(self, symbol):
-        """The one object of an equal symbol.  A cell with a pending initializer holds an unhashable Expr: it stays."""
-        try:
-            return self.symbols.setdefault(symbol, symbol)
-        except TypeError:
-            return symbol
 
     def _memo_verify(self, target: Scope, shadow: State, shadow_returned: Value, shadow_exits: bool,
                      state: State, returned: Value, had_exits: bool) -> None:
@@ -619,13 +497,20 @@ class _Analysis:
         previous = self.calls, self.contexts, self.initializing
         self.calls, self.contexts, self.initializing = [], [], set()
         try:
-            if len(method_parameters(target)) == 1:   # else the compiler refuses the callback
-                self.call(target, [(0, actual, actual.token)], Context(target), State(),
-                          supplied=[Value(type=argument.type)])
+            self.call(target, [actual], None, Context(target), State(),
+                      supplied=[Value(type=argument.type)])
             self.callback_complete.add(key)
         finally:
             self.calls, self.contexts, self.initializing = previous
             self.callback_pending.remove(key)
+
+    def parsed_expression(self, tokens) -> Expr:
+        key = tuple(map(id, tokens))
+        expression = self.parsed_expressions.get(key)
+        if expression is None:
+            expression = parse_expression(tokens)
+            self.parsed_expressions[key] = expression
+        return expression
 
     def native_leaf_inputs(self, target: Scope) -> set[Field] | None:
         """Prove native helper trees with initialized, unaliased inputs.
@@ -683,28 +568,26 @@ class _Analysis:
                 inputs.add(item)
                 return True
             if expr.kind == "call":
-                analysis = self.stored(expr)
-                if analysis is None or analysis.callee is None or analysis.actuals is None:
-                    return False
-                if analysis.callee.kind == "operator":
-                    return True   # sizeof and its kin read nothing at run time
-                if analysis.callee.kind == "door":
-                    if _c_name(expr.args[0]) is None:   # the sys\c forms and length are not proved
-                        return False
+                name = _c_name(expr.args[0])
+                if name is not None:
+                    if name in {"sizeof", "offsetof"}:
+                        return True
                     return all(expression(actual.args[0] if actual.kind == "named" else actual)
                                for actual in expr.args[1:])
-                if analysis.callee.kind != "method":
+                path = _path(expr.args[0])
+                if path is None or path.split("\\", 1)[0] in local_names:
                     return False
-                callee = analysis.callee.scope
                 try:
+                    callee = resolve(target, path, self.program, token=expr.args[0].token)
+                    if not isinstance(callee, Scope) or not callee.is_method:
+                        return False
                     nested_inputs = self.native_leaf_inputs(callee)
                     if nested_inputs is None:
                         return False
-                    mapping = self.actual_mapping(callee, analysis.actuals)
+                    mapping = self.actual_mapping(callee, expr.args[1:], None)
                 except BootstrapError:
                     return False
                 parameters = set(method_parameters(callee))
-                # every formal supplied; an assignment that supplies nothing writes DATA and rules the proof out
                 if {item for item, _ in mapping} != parameters:
                     return False
                 # Actual expressions and local initializers can themselves
@@ -722,7 +605,8 @@ class _Analysis:
                 # A native field address is opaque. An address of an LMX
                 # scalar/local would transport a tracked alias and is excluded.
                 return expr.args[0].kind == "path" and expression(expr.args[0])
-            modifying = (expr.kind == "binary" and expr.value in ASSIGNMENTS
+            modifying = (expr.kind == "binary" and expr.value in {
+                ":=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}
                 or expr.kind in {"unary", "postfix"} and expr.value in {"++", "--"})
             if modifying:
                 destination = _unwrap(expr.args[0])
@@ -733,9 +617,14 @@ class _Analysis:
             tokens = stmt.tokens
             name = tokens[0].text
             item = self.program.fields_by_node.get(id(stmt))
-            if name in {"else", "break", "continue"}:
+            if item is not None:
+                expr = item.init
+            elif name in {"if", "while", "return"}:
+                expr = self.parsed_expression(tokens[2:]) if len(tokens) > 2 else None
+            elif name in {"else", "break", "continue"}:
                 continue
-            expr = self.program.statement_expression(stmt)
+            else:
+                expr = self.program.code_calls.get(id(stmt)) or self.parsed_expression(tokens)
             if not expression(expr):
                 return None
         self.leaf_inputs[target] = inputs
@@ -786,18 +675,14 @@ class _Analysis:
                         pointed.pending is not None if pointed is not None else None)
             return ()
 
-        shapes = 0    # the set of the cell shapes, one bit of shape_bits each
+        cells = set()
         for place, cell in state.cells.items():
             if place.space in {"local", "fallback"}:
                 continue
             if place.space == "data" and state.active.get(place.field.scope) != place.activation:
                 continue
-            shape = (place_shape(place), cell.ready, cell.pending is not None, value_shape(cell.value))
-            bit = self.shape_bits.get(shape)
-            if bit is None:
-                bit = self.shape_bits[shape] = 1 << len(self.shape_bits)
-            shapes |= bit
-        return (target, shapes)
+            cells.add((place_shape(place), cell.ready, cell.pending is not None, value_shape(cell.value)))
+        return (target, frozenset(cells))
 
     def graph_place(self, item: Field) -> Place:
         return Place("graph", item)
@@ -839,16 +724,11 @@ class _Analysis:
                     for candidate in state.cells:
                         bound.setdefault((candidate.field.scope, candidate.space, candidate.activation), []).append(candidate)
                 roots.extend(bound.get((owner, space, activation), ()))
-        dead = [place for place in state.cells if place not in live]
-        if not dead:
-            return
         if touch and self.recorders:
-            for place in dead:
-                self._touch(place, state)
-        cells = dict(state.cells)
-        for place in dead:
-            del cells[place]
-        state.cells = cells
+            for place in state.cells:
+                if place not in live:
+                    self._touch(place, state)
+        state.cells = {place: cell for place, cell in state.cells.items() if place in live}
 
     def cell(self, place: Place, state: State) -> Cell:
         self._touch(place, state)
@@ -871,10 +751,7 @@ class _Analysis:
             target = (self.graph_place(item) if item.type.kind == "record"
                       and place.space in {"data", "fallback"} else place)
             cell = Cell(True, value=Value(target, item.type))
-        # a string given to a pointer is a record (the record rule of 8 December); any other string taken by a pointer place
-        # is converted to an address, and the written field holds no ready value
-        elif literal_value(item.init) and not (place.space == "graph" and bare(item.init).kind == "string"
-                                               and not string_pointer_record(item.type, item.init)):
+        elif _scalar_literal(item.init):
             cell = Cell(True, value=Value(type=item.type))
         elif item.init is not None and not graph:
             cell = Cell(False, item.init, item.scope, Value(type=item.type))
@@ -938,27 +815,8 @@ class _Analysis:
             state.cells[place] = replace(cell, bindings=context.bindings)
         return place
 
-    def destination(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | None:
-        """Where an assignment writes; inside an actual, through the receiving call's place (semantics 6.1.3). None for
-        a form the compiler refuses."""
-        if context.receivers is None or not is_destination(expr):
-            return self.location(expr, context, state)
-        root = destination_root(expr)
-        place = context.receivers.get(str(root.value)) if root.kind == "name" else None
-        if place is None:
-            return None
-        cell = self.cell(place, state)
-        if cell.pending is not None and cell.bindings is None:
-            # a computed default reads the names of the receiving call, as in bare()
-            state.cells[place] = replace(cell, bindings=self.context(place.field.scope, state).bindings)
-        if bare(expr) is root:
-            return place
-        return self.location(expr, replace(context, rooted=(root, place)), state)
-
     def location(self, expr: Expr, context: Context, state: State) -> Scope | Signature | Place | None:
         expr = _unwrap(expr)
-        if context.rooted is not None and expr is context.rooted[0]:
-            return context.rooted[1]
         if expr.kind == "name":
             if _c_name(expr) is not None:
                 return None
@@ -974,7 +832,7 @@ class _Analysis:
             if isinstance(base, Scope):
                 member = base.fields.get(str(expr.value)) or base.children.get(str(expr.value)) or base.signatures.get(str(expr.value))
                 if member is None:
-                    return None
+                    raise BootstrapError(f"unknown field {expr.value!r}", expr.token)
                 return self.graph_place(member) if isinstance(member, Field) else member
             if isinstance(base, Place):
                 value = self.read(base, context, state, expr.args[0])
@@ -983,7 +841,7 @@ class _Analysis:
             if isinstance(value.target, Scope):
                 member = value.target.fields.get(str(expr.value)) or value.target.children.get(str(expr.value))
                 if member is None:
-                    return None
+                    raise BootstrapError(f"unknown field {expr.value!r}", expr.token)
                 return self.graph_place(member) if isinstance(member, Field) else member
             native = c_member_base(value.type)
             if native is not None:
@@ -991,9 +849,12 @@ class _Analysis:
                 # C layout checker owns native field names and storage.
                 return None
             owner = member_owner(value.type)
-            item = None if owner is None else owner.fields.get(str(expr.value))
+            if owner is None:
+                raise BootstrapError("a field path requires a known record requirement; a path removes one pointer level, "
+                                     "write a prefix \\ for each extra level", expr.token)
+            item = owner.fields.get(str(expr.value))
             if item is None:
-                return None
+                raise BootstrapError(f"unknown record field {expr.value!r}", expr.token)
             # Opaque C storage has no statically known LMX place. Its native L2
             # memory operations remain governed by its explicit C contract.
             return Place("member", item, parent=value.target) if isinstance(value.target, Place) else None
@@ -1004,12 +865,14 @@ class _Analysis:
             self.expression(expr.args[0], context, state)
             self.expression(expr.args[1], context, state)
             return None
-        return None   # not a place: the compiler refuses the form that needs one
+        raise BootstrapError("expression does not identify a bootstrap place", expr.token)
 
     def write(self, destination: Scope | Signature | Place | None, value: Value,
               state: State, expr: Expr) -> None:
-        if not isinstance(destination, Place):
+        if destination is None:
             return
+        if not isinstance(destination, Place):
+            raise BootstrapError("assignment requires a variable place", expr.token)
         cell = self.cell(destination, state)
         if destination.space in {"graph", "member"} and not cell.ready:
             raise BootstrapError("an absent source-graph value has no payload to write", expr.token)
@@ -1017,15 +880,9 @@ class _Analysis:
         state.cells[destination] = replace(cell, ready=True, pending=None,
                                            value=Value(target, destination.field.type), bindings=None)
 
-    def stored(self, expr: Expr):
-        """The stored analysis, or None inside a form the analysis refuses without entering it: the compiler refuses."""
-        found = self.program.results.get(id(expr))
-        return found[1] if found is not None and found[0] is expr else None
-
-    def native_type(self, expr: Expr) -> Type | None:
+    def native_type(self, expr: Expr, context: Context) -> Type | None:
         """Inspect described storage without inventing an LMX place for it."""
-        analysis = self.stored(expr)
-        return None if analysis is None else analysis.type
+        return analyse(FlowTyping(self, context), expr).type
 
     def expression(self, expr: Expr, context: Context, state: State) -> Value:
         expr = _unwrap(expr)
@@ -1040,12 +897,12 @@ class _Analysis:
             if isinstance(where, Scope):
                 return Value(where, Type("record", target=where))
             if where is None:
-                return Value(type=self.native_type(expr))
-            return Value()   # a signature is no value: the compiler refuses it
+                return Value(type=self.native_type(expr, context))
+            raise BootstrapError("a signature is a description, not a runtime value", expr.token)
         if expr.kind == "unary":
             if expr.value == "@":
                 if expr.args[0].kind == "group":
-                    return Value()
+                    raise BootstrapError("compact pointer declaration @(...) is outside the bootstrap subset", expr.token)
                 where = self.location(expr.args[0], context, state)
                 if isinstance(where, Scope):
                     return Value(where, Type("pointer", target=Type("record", target=where)))
@@ -1068,15 +925,15 @@ class _Analysis:
             self.write(where, value, state, expr)
             return value
         if expr.kind == "binary":
-            if expr.value in ASSIGNMENTS:
-                where = self.destination(expr.args[0], context, state)
+            if expr.value in {":=", "+=", "-=", "*=", "/=", "%=", "&=", "|=", "^=", "<<=", ">>="}:
+                where = self.location(expr.args[0], context, state)
                 if expr.value != ":=" and isinstance(where, Place):
                     self.read(where, context, state, expr.args[0])
                 value = self.expression(expr.args[1], context, state)
                 self.write(where, value, state, expr)
                 return value
             self.expression(expr.args[0], context, state)
-            if expr.value in LOGICAL:
+            if expr.value in {"&&", "||"}:
                 branch = state.fork()
                 self.expression(expr.args[1], context, branch)
                 self.overwrite(state, self.meet([state, branch]))
@@ -1097,71 +954,60 @@ class _Analysis:
             for item in expr.args:
                 self.expression(item, context, state)
             return Value()
+        if expr.kind == "group":
+            raise BootstrapError("multi-field value groups are outside the bootstrap closure", expr.token)
         if expr.kind == "call":
-            return self.invocation(expr, context, state)
-        return Value()   # any other form is outside the subset and the compiler refuses it
-
-    def invocation(self, expr: Expr, context: Context, state: State) -> Value:
-        """A call: the analysis says what it calls and how its actuals pair; the state says which method a reference
-        holds. A call the compiler refuses has no effect here."""
-        analysis = self.stored(expr)
-        callee = None if analysis is None else analysis.callee
-        if callee is not None and callee.kind == "operator":
-            return Value()   # an operator evaluates nothing
-        if callee is not None and callee.kind == "door":
-            return self.door(expr, callee.name, replace(context, receivers={}), state)
-        if callee is None or analysis.actuals is None:
-            return Value()
-        where = self.location(expr.args[0], context, state)
-        if callee.kind == "method":
-            return self.call(callee.scope, analysis.actuals, context, state)
-        value = (self.read(where, context, state, expr.args[0]) if isinstance(where, Place)
-                 else self.expression(expr.args[0], context, state))
-        if isinstance(value.target, Scope):
-            return self.call(value.target, analysis.actuals, context, state)
-        candidates = self.signature_targets(callee.scope, expr.token)
-        if not candidates:
-            # no method of the program can be held by this reference, so the call reaches no target: its actuals are still
-            # evaluated in written order (as the compiler evaluates them), and its value is unknown
-            for _, value_expr, _ in analysis.actuals:
-                self.expression(value_expr, context, state)
-            return Value(type=callee.scope.result)
-        outcomes = []
-        for target in candidates:
-            branch = state.fork()
-            outcomes.append((branch, self.call(target, analysis.actuals, context, branch)))
-        self.overwrite(state, self.meet([branch for branch, _ in outcomes]))
-        values = [value for _, value in outcomes]
-        return values[0] if all(value == values[0] for value in values) else Value(type=callee.scope.result)
-
-    def door(self, expr: Expr, name: str, context: Context, state: State) -> Value:
-        """A door's actuals are read by the caller; it has no places of its own (context.receivers is empty)."""
-        if name == "sys\\c\\zero":
-            if len(expr.args) != 2 or expr.args[1].kind != "name":
+            if _path(expr.args[0]) == "sys\\c\\zero":
+                if len(expr.args) != 2 or expr.args[1].kind != "name":
+                    raise BootstrapError("sys\\c\\zero takes one named foreign C TYPE", expr.token)
+                return Value(type=parse_type([expr.args[1].token], context.scope, self.program))
+            if _path(expr.args[0]) == "sys\\c\\callback":
+                if len(expr.args) != 3:
+                    raise BootstrapError("sys\\c\\callback needs a typed reference and explicit pointer payload", expr.token)
+                reference = self.expression(expr.args[1], context, state)
+                argument = self.expression(expr.args[2], context, state)
+                # An OS invocation receives one explicit argument in a fresh
+                # namespace. It never inherits the creator's active DATA.
+                candidates = [reference.target] if isinstance(reference.target, Scope) else self.signature_targets(reference.type, expr.token)
+                for target in candidates:
+                    self.check_callback(target, argument, expr.args[2])
+                return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
+            c_name = _c_name(expr.args[0])
+            if c_name is not None:
+                if c_name not in {"sizeof", "offsetof"}:
+                    for actual in expr.args[1:]:
+                        self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
                 return Value()
-            return Value(type=parse_type([expr.args[1].token], context.scope, self.program))
-        if name == "sys\\c\\callback":
-            if len(expr.args) != 3:
-                return Value()
-            reference = self.expression(expr.args[1], context, state)
-            argument = self.expression(expr.args[2], context, state)
-            if not isinstance(reference.target, Scope) and self.signature(reference.type) is None:
-                return Value()
-            # An OS invocation receives one explicit argument in a fresh namespace. It never inherits the creator's
-            # active DATA.
-            candidates = ([reference.target] if isinstance(reference.target, Scope)
-                          else self.signature_targets(self.signature(reference.type), expr.token))
+            callee = _unwrap(expr.args[0])
+            if callee.kind == "name" and callee.value == "length":
+                local = any("length" in block for block in context.blocks)
+                try:
+                    resolve(context.scope, "length", self.program, token=callee.token)
+                except BootstrapError as error:
+                    if not local and error.message == "unknown name 'length'":
+                        if len(expr.args) != 2 or expr.args[1].kind == "named":
+                            raise BootstrapError("bootstrap length needs one positional Array or Structure", expr.token)
+                        self.expression(expr.args[1], context, state)
+                        return Value(type=Type("scalar", "size_t"))
+            where = self.location(expr.args[0], context, state)
+            if isinstance(where, Scope):
+                return self.call(where, expr.args[1:], None, context, state)
+            value = self.read(where, context, state, expr.args[0]) if isinstance(where, Place) else self.expression(expr.args[0], context, state)
+            type_ = where.field.type if isinstance(where, Place) else value.type
+            signature = self.signature(type_)
+            labels = list(signature.fields) if signature is not None else None
+            if isinstance(value.target, Scope):
+                return self.call(value.target, expr.args[1:], labels, context, state)
+            candidates = self.signature_targets(type_, expr.token)
+            outcomes = []
             for target in candidates:
-                self.check_callback(target, argument, expr.args[2])
-            return Value(type=Type("pointer", target=Type("c", "LmxCallback")))
-        if name in ("length", "parent"):
-            if len(expr.args) != 2 or expr.args[1].kind == "named":
-                return Value()
-            self.expression(expr.args[1], context, state)
-            return Value(type=SIZE if name == "length" else STRUCTURE_REFERENCE)
-        for actual in expr.args[1:]:
-            self.expression(actual.args[0] if actual.kind == "named" else actual, context, state)
-        return Value()
+                branch = state.fork()
+                result = self.call(target, expr.args[1:], labels, context, branch)
+                outcomes.append((branch, result))
+            self.overwrite(state, self.meet([branch for branch, _ in outcomes]))
+            values = [value for _, value in outcomes]
+            return values[0] if all(value == values[0] for value in values) else Value(type=signature.result)
+        raise BootstrapError(f"unsupported expression {expr.kind!r} in initialization analysis", expr.token)
 
     @staticmethod
     def signature(type_: Type | None) -> Scope | None:
@@ -1169,32 +1015,47 @@ class _Analysis:
             type_ = type_.target
         return type_.target if type_ is not None and type_.kind == "signature" else None
 
-    def signature_targets(self, signature: Scope | None, token) -> list[Scope]:
+    def signature_targets(self, type_: Type | None, token) -> list[Scope]:
+        signature = self.signature(type_)
         if signature is None:
             raise BootstrapError("call target requires a declared method signature", token)
         result = signature.result or Type("void", "void")
         types = [field.type for field in signature.fields.values()]
-        # A reference holds only a formed method with the signature. Which methods are formed depends on what the entry
-        # reaches, so the list may be empty: that is no refusal, the call then reaches no target (invocation).
-        return [method for method in self.program.methods
-                if method in self.program.formed
-                and [field.type for field in method_parameters(method)] == types
-                and (method.parent.result or Type("void", "void")) == result]
+        targets = [method for method in self.program.methods
+                   if [field.type for field in method_parameters(method)] == types
+                   and (method.parent.result or Type("void", "void")) == result]
+        if not targets:
+            raise BootstrapError("typed method reference has no translated compatible target", token)
+        return targets
 
-    @staticmethod
-    def actual_mapping(target: Scope, pairs) -> list[tuple[Field | None, Expr]]:
-        """(parameter, expression) in written order; no parameter for an assignment that supplies nothing."""
+    def call_target(self, expr: Expr, context: Context, state: State) -> tuple[Scope, list[str] | None]:
+        where = self.location(expr, context, state)
+        if isinstance(where, Scope):
+            return where, None
+        if isinstance(where, Place):
+            value = self.read(where, context, state, expr)
+            if isinstance(value.target, Scope):
+                type_ = where.field.type
+                signature = type_.target if type_.kind == "pointer" else None
+                labels = (list(signature.target.fields) if isinstance(signature, Type)
+                          and signature.kind == "signature" and isinstance(signature.target, Scope) else None)
+                return value.target, labels
+        raise BootstrapError("bootstrap call target must have a statically known method identity", expr.token)
+
+    def actual_mapping(self, target: Scope, actuals: list[Expr], labels: list[str] | None) -> list[tuple[Field, Expr]]:
         parameters = method_parameters(target)
-        return [(None if index is None else parameters[index], value) for index, value, _ in pairs]
+        names = labels if labels is not None else [p.name for p in parameters]
+        return [(parameters[index], value) for index, value, _ in match_actuals(names, len(parameters), actuals)]
 
-    def call(self, target: Scope, pairs, caller: Context, state: State, supplied: list[Value] | None = None) -> Value:
+    def call(self, target: Scope, actuals: list[Expr], labels: list[str] | None,
+             caller: Context, state: State, supplied: list[Value] | None = None) -> Value:
         if self.diagnostics:
             self.call_count += 1
             self.max_cells = max(self.max_cells, len(state.cells))
             self.max_depth = max(self.max_depth, len(self.calls))
             if self.call_count % 1024 == 1 and time.monotonic() >= self.next_progress:
                 self.report_progress(target, state)
-        mapping = self.actual_mapping(target, pairs)
+        mapping = self.actual_mapping(target, actuals, labels)
         returned = Value()
         cached = False
         created_places: set[Place] = set()
@@ -1209,25 +1070,11 @@ class _Analysis:
                     created_places.add(place)
                     self.cell(place, state)
         try:
-            places = {parameter.name: Place("data", parameter, state.active[parameter.scope])
-                      for parameter in method_parameters(target)}
-            bound = []
             for index, (parameter, expression) in enumerate(mapping):
-                value = (supplied[index] if supplied is not None
-                         else self.expression(expression, replace(caller, receivers=places), state))
-                if parameter is None:
-                    continue
-                message = pointer_depth_message(parameter.type, value.type)
-                if message:
-                    raise BootstrapError(message, expression.token)
-                bound.append((parameter, value, expression))
-            # the places take their values only after every actual is evaluated
-            for parameter, value, expression in bound:
+                value = supplied[index] if supplied is not None else self.expression(expression, caller, state)
                 self._touch_owner(parameter.scope, state)
                 self.write(Place("data", parameter, state.active[parameter.scope]), value, state, expression)
             context = self.context(target, state)
-            bit = self._target_bit(target)
-            self.collected |= bit
             leaf_inputs = self.native_leaf_inputs(target)
             cacheable = False
             if leaf_inputs is not None:
@@ -1242,18 +1089,10 @@ class _Analysis:
                 returned = self.leaf_summaries[target]
                 cached = True
                 return returned
-            call_state = self.call_state(target, state)
-            if self._stack_query(call_state):
-                self._mark_backedge()
-                return Value()
             recording = self.memo_enabled and not self.initializing
             shadow = None
             if recording:
-                match = self._free_find(target, context, state)
-                if match is not None:
-                    self.memo_stats["free_hits"] += 1
-                else:
-                    match = self._memo_find(target, context, state, call_state)
+                match = self._memo_find(target, context, state)
                 if match is not None:
                     if not self.memo_verify:
                         returned, had_exits = self._memo_apply(match, context, state, advance=True)
@@ -1264,25 +1103,22 @@ class _Analysis:
                     shadow_state = State(dict(state.active), dict(state.cells))
                     shadow_returned, shadow_exits = self._memo_apply(match, context, shadow_state, advance=False)
                     shadow = (shadow_state, shadow_returned, shadow_exits)
-            recorder = self._memo_begin(target, context, state, call_state) if recording else None
+            call_state = self.call_state(target, state)
+            if call_state in self.calls:
+                self._mark_backedge()
+                return Value()
+            recorder = self._memo_begin(target, context, state) if recording else None
             if recorder is not None:
                 self.recorders.append(recorder)
-            outer = self.collected, self.kept_off
-            self.collected, self.kept_off = bit, 0
+            for active in self.recorders:
+                active.guard.add(target)
             try:
                 self.calls.append(call_state)
-                self.call_positions.setdefault(call_state, []).append(len(self.calls) - 1)
                 self.contexts.append(context)
-                self.stack_counts[target] = self.stack_counts.get(target, 0) + 1
-                self.stack_targets |= bit
                 try:
                     exits = self.block(target.statements, self.contexts[-1], state)
                 finally:
-                    self.stack_counts[target] -= 1
-                    if not self.stack_counts[target]:
-                        self.stack_targets &= ~bit
                     self.contexts.pop()
-                    self._pop_position(call_state)
                     self.calls.pop()
                 if any(out.kind in {"break", "continue"} for out in exits):
                     raise BootstrapError("loop control outside a loop", target.node.tokens[0])
@@ -1299,10 +1135,8 @@ class _Analysis:
                 if recorder is not None:
                     self._memo_store(recorder, state, returned, bool(exits))
             finally:
-                self.collected |= outer[0]
-                self.kept_off |= outer[1]
                 if recorder is not None:
-                    self._close_region()
+                    self.recorders.pop()
             return returned
         finally:
             for owner in created:
@@ -1324,7 +1158,7 @@ class _Analysis:
             tokens = stmt.tokens
             head = tokens[0].text
             if head == "if" and len(tokens) > 1 and tokens[1].text == ":":
-                self.expression(self.program.statement_expression(stmt), context, current)
+                self.expression(self.parsed_expression(tokens[2:]), context, current)
                 yes = self.block(stmt.children, context.nested(), current.fork())
                 if index + 1 < len(statements) and statements[index + 1].tokens[0].text == "else":
                     index += 1
@@ -1336,7 +1170,7 @@ class _Analysis:
                 onward = [out.state for out in all_exits if out.kind == "normal"]
                 current = self.meet(onward) if onward else None
             elif head == "while" and len(tokens) > 1 and tokens[1].text == ":":
-                condition = self.program.statement_expression(stmt)
+                condition = self.parsed_expression(tokens[2:])
                 self.expression(condition, context, current)
                 exits = self.block(stmt.children, context.nested(), current.fork())
                 onward = [current]
@@ -1351,8 +1185,7 @@ class _Analysis:
             elif head == "else":
                 raise BootstrapError("else has no preceding if", tokens[0])
             elif head == "return":
-                value = self.program.statement_expression(stmt)
-                value = self.expression(value, context, current) if value is not None else Value()
+                value = self.expression(self.parsed_expression(tokens[2:]), context, current) if len(tokens) > 2 else Value()
                 completed.append(Exit("return", current, value))
                 current = None
             elif head in {"break", "continue"} and len(tokens) == 1:
@@ -1371,7 +1204,8 @@ class _Analysis:
                                                 value=Value(value.target, item.type))
                     context.blocks[-1][item.name] = place
                 else:
-                    self.expression(self.program.statement_expression(stmt), context, current)
+                    expression = self.program.code_calls.get(id(stmt)) or self.parsed_expression(tokens)
+                    self.expression(expression, context, current)
             index += 1
         if current is not None:
             completed.append(Exit("normal", current))
@@ -1386,21 +1220,13 @@ class _Analysis:
         if all(state.active == first.active and state.cells == first.cells for state in others):
             return first.fork()
         result = State({scope: frame for scope, frame in first.active.items()
-                        if all(state.active.get(scope) == frame for state in others)}, dict(first.cells))
-        # only the cells that some state does not hold as the same objects are met; the others stay as in the first
-        held = set(zip(map(id, first.cells), map(id, first.cells.values())))
-        kept = held
-        for state in others:
-            kept = kept.intersection(zip(map(id, state.cells), map(id, state.cells.values())))
-        differing = held - kept
-        met = compress(first.cells, map(differing.__contains__,
-                                        zip(map(id, first.cells), map(id, first.cells.values()))))
-        for key in met:
-            cells = [first.cells[key], *(state.cells.get(key) for state in others)]
+                        if all(state.active.get(scope) == frame for state in others)})
+        for key, initial in first.cells.items():
+            cells = [initial, *(state.cells.get(key) for state in others)]
             if any(cell is None for cell in cells):
-                del result.cells[key]
                 continue
             if all(cell is cells[0] for cell in cells):
+                result.cells[key] = cells[0]
                 continue
             ready = all(cell.ready for cell in cells)
             pending = next((cell.pending for cell in cells if not cell.ready), None)
@@ -1416,7 +1242,7 @@ class _Analysis:
         target.active, target.cells = source.active, source.cells
 
 
-def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = None) -> None:
+def validate_entry(program: Program, entry: Scope) -> None:
     """Reject a provably absent scalar/pointer read in the selected call closure.
 
     C memory writes and values are opaque. Array element initialization and
@@ -1424,11 +1250,11 @@ def validate_entry(program: Program, entry: Scope, memory: FlowMemory | None = N
     no language-level interpreter or accepting-test phase is implemented here.
     """
     diagnostics = os.environ.get("LMX_BOOTSTRAP_FLOW_DIAGNOSTICS") == "1"
-    analysis = _Analysis(program, diagnostics=diagnostics, memory=memory)
+    analysis = _Analysis(program, diagnostics=diagnostics)
     state = State()
     complete = False
     try:
-        analysis.call(entry, [], Context(entry), state)
+        analysis.call(entry, [], None, Context(entry), state)
         complete = True
     finally:
         MEMO_REPORT.clear()

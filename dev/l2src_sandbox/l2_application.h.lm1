@@ -1,0 +1,305 @@
+predef: "l1src/p0.h.lm1"
+
+# Translation-owned contracts. These records are not runtime graph objects.
+# A constructor has one ordinary operand contract; no Array rank/depth table.
+struct: L2TypeContract
+    int: kind
+    int: depth
+    @: LmP0Text word
+    @: L2TypeContract operand
+    @: L2TypeContract allocated_next
+end: L2TypeContract
+
+# A receiver may derive this contract from an application. Name visibility is
+# resolved at the source position, never cached from allocated storage.
+struct: L2Declaration
+    @: LmP0Node source
+    @: L2TypeContract contract
+    @: LmP0Text name
+    @: LmP0Field candidate
+    int: candidate_count
+    @: LmP0Text extent
+    @: L2Declaration allocated_next
+end: L2Declaration
+
+# A later source operation may write an already declared field. This is a
+# translator-only association: the runtime graph retains the source operation,
+# while the field still has exactly one physical cell.
+struct: L2OwnReuse
+    @: LmP0Node source
+    int: method
+    int: own
+    @: L2OwnReuse allocated_next
+end: L2OwnReuse
+
+# A resolved source location, not another binding table. kind selects the
+# existing own/argument/local-slot/machine-local/namespace entry; descriptor
+# distinguishes the actual Structure from a cell holding a reference to it.
+struct: L2Address
+    int: kind
+    int: index
+    int: descriptor
+    int: model
+    int: type
+    @: LmP0Field target
+    int: target_count
+    int: immutable
+end: L2Address
+
+# A field projected from either existing named or composed compiler metadata.
+# This record has no runtime representation and contains no binding identity.
+struct: L2SchemaField
+    @: LmP0Text name
+    @: LmP0Text type_word
+    int: kind
+    int: model
+end: L2SchemaField
+
+# Translation-only source projection, made before candidate evaluation. schema
+# names complete candidate metadata, not the required receiving model. layout
+# is absent unless a real descriptor producer establishes that schema. A held
+# own/input/result uses the existing D105 source place. Tagged schema handles
+# are decoded only by the shared schema helpers; -1 alone means absent. A handle
+# at or below -1500000000 is one method occurrence's own fields, not a merge tag.
+struct: L2ReferenceSource
+    int: schema
+    int: layout
+    int: method
+    int: place
+end: L2ReferenceSource
+
+# The text the emitter builds (FIXED-BLOCKS-AUDIT, the expression text): `data` holds `len` bytes and a NUL in
+# `cap` bytes -- its owner's buffer while that suffices, then storage of the translation (l2trans.lm1, l2_tx_*).
+struct: L2Tx
+    @: char data
+    size_t: len
+    size_t: cap
+end: L2Tx
+
+# A bounded source operand view. All source pointers are borrowed; no AST or
+# runtime graph is copied. The index is either a literal, an existing joined
+# own-name projection, or the original P0 index expression.
+struct: L2IndexedOperand
+    int: own
+    int: type
+    int: count
+    int: address
+    int: dynamic
+    size_t: literal
+    @: LmP0Node index
+    @: LmP0Field after
+end: L2IndexedOperand
+
+# One borrowed operand or operator in a bounded expression. No joined text or
+# replacement P0 node is retained: consumers resolve the original source span.
+struct: L2ValueSpan
+    @: LmP0Field first
+    int: count
+    @: LmP0Node node
+end: L2ValueSpan
+
+# One transient decision for a written `call:` operand. The current supported
+# static route is recorded without claiming that it proves a mutable binding's
+# future body; that provenance remains an M2 gate. `ni` selects the procedure
+# and hidden-input contract; `target_ns` selects a unit slot, or `oi` an own
+# place. A compatible layout or field type alone is not body identity. No
+# source text is joined and this record is never part of a runtime Lmx graph.
+struct: L2StructCallPlan
+    L2ValueSpan: operand
+    # N4 (LMX_semantics.ru.md #method-parts): the data operand of `call: code data` (count 0 for the one-operand
+    # call), the operand shape l2_struct_call_operands gives, and the field a refused shape names.
+    L2ValueSpan: data
+    int: shape
+    @: LmP0Field extra
+    # The executable body and the place holding the current value are
+    # independent. A named unit slot may later hold another body.
+    int: ni
+    int: target_ns
+    int: oi
+    int: result
+    int: inert
+end: L2StructCallPlan
+
+# A CHECK-time source-site certificate for a written call. It is translator
+# metadata, not a runtime graph field: body selects the executable occurrence,
+# while target_ns/oi select the physical slot whose current value is called.
+struct: L2CallBodySite
+    @: LmP0Node source
+    int: method
+    int: body
+    int: target_ns
+    int: oi
+    int: inert
+    # N4 `call: code data`: split is 1 and data_node is the data operand. data_place is its analysis place
+    # (l2_m2_root_own), data_target_ns or data_oi the unit slot or own place holding it, and data_layout the named
+    # Structure whose layout it keeps (l2_m2_fixed). prow is the place row the kind-9 check reserves, and can_fail is
+    # 1 when that row can refuse the call at run time.
+    int: split
+    @: LmP0Node data_node
+    int: data_place
+    int: data_target_ns
+    int: data_oi
+    int: data_layout
+    int: prow
+    int: can_fail
+end: L2CallBodySite
+
+# Borrowed raw-pointer indexing, distinct from a real Array descriptor's ELEM.
+# Text belongs to an original frame head; fields belong to an original operand.
+# Groups are iterated, not stored in a fixed-rank buffer.
+struct: L2RawIndex
+    LmP0Text: base
+    LmP0Text: root
+    const: @: LmP0Text text
+    @: LmP0Field first
+    int: count
+    int: groups
+    int: type
+    int: foreign
+    size_t: begin
+end: L2RawIndex
+
+# A compact head's expression is parsed by P0 once, from its original byte
+# slice. The document is translation-owned so deferred checks can borrow it.
+# No binding, runtime object, or independently invented grammar is retained.
+struct: L2HeadExpression
+    @: LmP0Node source
+    @: LmP0Document document
+    @: LmP0Structure body
+    LmP0Text: base
+    L2ValueSpan: index
+    int: steps
+    @: LmP0Field after
+    @: L2HeadExpression allocated_next
+end: L2HeadExpression
+
+# One Array place: a base -- an ordinary own binding or field path -- and its index steps (R5-3b: `index` is the
+# first group, `steps` their number, the following groups read from the source after it, l2_place_step; no step
+# is the Array value itself).  Each step resolves against the current level of the base's contract; the result's
+# type is the last level's element (or the descriptor reference).  Index expressions use the same field-span
+# consumers as any other expression.  `said` is the node of a located refusal (an index on no Array, a field after
+# an index).
+struct: L2ArrayPlace
+    int: own
+    LmP0Text: base
+    int: type
+    int: model
+    @: L2HeadExpression expression
+    L2ValueSpan: index
+    int: count
+    int: steps
+    @: LmP0Node said
+    int: allocated_base
+end: L2ArrayPlace
+
+# A borrowed source environment for deferred checks and actual call sites.
+# Names still resolve through the existing own/formal rows; this is not a
+# binding table. source_method records the source owner separately when a
+# partial callable borrows its model's body; unrelated offsets are not compared.
+struct: L2SourceSite
+    int: kind
+    int: method
+    int: current_method
+    int: source_method
+    int: count
+    int: target
+    int: scope_count
+    @@: LmP0Node scopes
+    int: excluded
+    int: visibility
+    size_t: visible_at
+    @: void site
+    @: LmP0Node source
+end: L2SourceSite
+
+# Translation-only physical child edges, in parent-before-child allocation order.
+# A null parent starts at the selected callable occurrence, never its lexical node.
+# These rows name existing graph places; they allocate no runtime graph objects.
+struct: L2GraphPlace
+    size_t: id
+    int: method
+    size_t: child
+    @: L2GraphPlace parent
+    @: L2GraphPlace allocated_next
+end: L2GraphPlace
+
+# A field's physical slot, independent of the lexical scope that resolves it.
+# A null holder means the field owner's selected occurrence itself.
+struct: L2GraphField
+    @: L2GraphPlace holder
+    size_t: child
+end: L2GraphField
+
+# A source container's committed producer, in one construction view. These
+# records borrow P0 identity and disappear with the translation; they are not
+# graph fields, source leaves, primitive wrappers or runtime binding metadata.
+struct: L2SourceContainer
+    size_t: id
+    int: view_kind
+    int: view_index
+    # Actual callable owner, distinct from a projection site's view index.
+    int: source_mi
+    @: LmP0Structure body
+    int: fid
+    int: inert
+    int: root
+    int: width
+    int: temp
+    int: fills
+    int: shell_state
+    @: L2GraphPlace place
+    @: L2SourceField fields
+    @: L2SourceContainer allocated_next
+end: L2SourceContainer
+
+# Original declaration cells of this actual source body, in its construction
+# view. Only compiler planning owns these records; the graph keeps real cells.
+struct: L2SourceField
+    int: own
+    int: slot
+    # PLACE handle of the existing computed-output operand, preallocated
+    # before any borrow; -1 for a separately written typed declaration cell.
+    int: storage_temp
+    L2GraphField: place
+    @: L2SourceField next
+end: L2SourceField
+
+# PLACE records actual constructor/attachment edges. Temp numbers are private
+# emission handles; only the resulting ordinary GraphPlace reaches backends.
+struct: L2ConstructionTemp
+    int: view_kind
+    int: view_index
+    int: index
+    int: parent
+    int: slot
+    int: root
+    @: L2GraphPlace place
+    @: L2ConstructionTemp allocated_next
+end: L2ConstructionTemp
+
+# A source expression site's construction in one view (G1): the first written
+# node of its field run and the run's count identify the exact P0 occurrence;
+# the construction view and the selecting method keep each walk of that node
+# apart (a T7 projection, a merge result's body). `temp` is the expression's
+# root node in PLACE and resolves to an ordinary GraphPlace after bind. Only
+# the translator reads these records; the graph keeps no site, name or P0.
+struct: L2ExpressionSite
+    int: view_kind
+    int: view_index
+    int: method
+    const: @: LmP0Node node
+    int: count
+    # 0 = complete field run; 1 = source numeric LIT leaf; 2 = numeric binary
+    # source node. Role 2 uses value_type as the graph-lowering layout:
+    # bit 0 swaps source operands in physical child order, bit 1 means the
+    # root is SUB(LIT 1, inner OP). This is translation-only, not graph data.
+    # A conversion may wrap a leaf in another run.
+    int: role
+    int: value_type
+    int: temp
+    # 0 noted; 1 bound to `place`; 2 no owning attachment in its view; 3 two
+    # sibling constructions of one run in one view (refused, never chosen).
+    int: state
+    @: L2GraphPlace place
+    @: L2ExpressionSite allocated_next
+end: L2ExpressionSite

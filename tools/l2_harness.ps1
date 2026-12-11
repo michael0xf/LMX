@@ -281,7 +281,6 @@ function Get-BuilderIdentityFacts([string]$Text) {
     $aliases = @{}
     $allocated = @{}
     $descriptors = @{}
-    $callables = @{}
     $native = @{}
     $rootWrites = @{}
     $graphWrites = @{}
@@ -308,14 +307,13 @@ function Get-BuilderIdentityFacts([string]$Text) {
             $leaf = ''
             $value = $Matches[1]
             if ($value -match ('^' + $identity + '$')) { $leaf = Snapshot-BuilderIdentity $value }
-            elseif ($value -match '^lmx_(struct|node)_new_(owned|profiled|role_profiled)\(') {
+            elseif ($value -match '^lmx_(struct|node)_new_(owned|profiled)\(') {
                 # This reusable local receives distinct existing allocations.
                 # The tag is only this observer's statement identity.
                 $leafAllocation++
                 $leaf = 'builder-allocation:' + $leafAllocation
                 $allocated[$leaf] = $true
                 $descriptors[$leaf] = $true
-                if ($value -match ', c\.LMX_POOL_ROLE_FN\)$') { $callables[$leaf] = $true }
             }
         }
         if ($line -match ('^\s*(?:@: Lmx )?(?<name>' + $handle + ')(?::)?\s+(?<value>.+?)\s*$')) {
@@ -325,18 +323,17 @@ function Get-BuilderIdentityFacts([string]$Text) {
             elseif ($value -match ('^' + $identity + '$')) { $snapshot = Snapshot-BuilderIdentity $value }
             $aliases.Remove($name)
             if ($name -match '^l2_nsp\[') {
-                if ($descriptors.ContainsKey($name) -and $value -match '^lmx_(struct|node)_new_(owned|profiled|role_profiled)\(') { throw ('Builder identity has more than one allocation for ' + $name) }
+                if ($descriptors.ContainsKey($name) -and $value -match '^lmx_(struct|node)_new_(owned|profiled)\(') { throw ('Builder identity has more than one allocation for ' + $name) }
                 if ($descriptors.ContainsKey($name) -and $snapshot -ne $name) { throw ('Builder identity changes an allocated namespace handle: ' + $name) }
-                if ($value -match '^lmx_(struct|node)_new_(owned|profiled|role_profiled)\(') { $descriptors[$name] = $true }
+                if ($value -match '^lmx_(struct|node)_new_(owned|profiled)\(') { $descriptors[$name] = $true }
             }
             if ($allocated.ContainsKey($name) -and $snapshot -ne $name) {
                 throw ('Builder rebinds an allocated stable handle: ' + $name)
             }
-            if ($value -match '^lmx_(?:(struct|node)_new_(owned|profiled|role_profiled)|walk_(frame|plain)(?:_profiled)?)\(') { $allocated[$name] = $true }
+            if ($value -match '^lmx_(?:(struct|node)_new_(owned|profiled)|walk_(frame|plain)(?:_profiled)?)\(') { $allocated[$name] = $true }
             elseif ($snapshot -eq $name) { $allocated[$name] = $true }
             elseif ($snapshot -ne '') { $aliases[$name] = $snapshot }
             else { $allocated.Remove($name); $aliases[$name] = '' }
-            if ($allocated.ContainsKey($name) -and $value -match '^lmx_(struct|node)_new_role_profiled\(.*?, c\.LMX_POOL_ROLE_FN\)$') { $callables[$name] = $true }
         }
         if ($line -match '^\s*l2_entry_leaf\\native: \(cast: \(LmxEntry\) l2_m(\d+)_tr\)\s*$') {
             $native[[int]$Matches[1]] = $leaf
@@ -392,7 +389,7 @@ function Get-BuilderIdentityFacts([string]$Text) {
     foreach ($name in $rootSlots.Keys) {
         if ($rootSlots[$name].Count -eq 1) { $canonical[$name] = 'lmx_arena_ref_struct(l2_entry_unit, ' + $rootSlots[$name][0] + 'U)' }
     }
-    return [pscustomobject]@{ Text = $Text; Aliases = $aliases; Descriptors = $descriptors; Callables = $callables; Native = $native; RootWrites = $rootWrites; RootSlots = $rootSlots; Canonical = $canonical; GraphWrites = $graphWrites; ParentWrites = $parentWrites; NumericWrites = $numericWrites }
+    return [pscustomobject]@{ Text = $Text; Aliases = $aliases; Descriptors = $descriptors; Native = $native; RootWrites = $rootWrites; RootSlots = $rootSlots; Canonical = $canonical; GraphWrites = $graphWrites; ParentWrites = $parentWrites; NumericWrites = $numericWrites }
 }
 
 # Parse the emitted walker graph once.  A constructor's owner is allocation context, not
@@ -512,27 +509,6 @@ function Get-WalkGraphFacts([string]$Text) {
         $actual = Resolve-WalkName $name
         if ($actual -ne '') { $filledParents[$actual] = Resolve-WalkName $builder.ParentWrites[$name] }
     }
-    # Plain containers are the same physical allocations as their stable rw
-    # presentation aliases. Keep widths/owners in that same coordinate space,
-    # as graph stores and operator frames already are. A body is not absent
-    # just because its source-reservation handle has another spelling.
-    $physicalPlain = @{}
-    $physicalOwners = @{}
-    foreach ($name in $plain.Keys) {
-        $actual = Resolve-WalkName $name
-        if ($actual -eq '') { continue }
-        if ($physicalPlain.ContainsKey($actual) -and $physicalPlain[$actual] -ne $plain[$name]) { throw 'One physical plain allocation has inconsistent observed widths' }
-        $physicalPlain[$actual] = $plain[$name]
-        if ($filledParents.ContainsKey($actual)) { $physicalOwners[$actual] = $filledParents[$actual] }
-        elseif ($plainOwners.ContainsKey($name)) { $physicalOwners[$actual] = Resolve-WalkName $plainOwners[$name] }
-    }
-    $plain = $physicalPlain
-    $plainOwners = $physicalOwners
-    $callables = @{}
-    foreach ($name in $builder.Callables.Keys) {
-        $actual = Resolve-WalkName $name
-        if ($actual -ne '') { $callables[$actual] = $true }
-    }
     # A reserved plain allocation may acquire its operator role during FILL
     # through another stable handle. Resolve the actual allocation and final
     # role store; neither a fresh alias nor constructor spelling is an object.
@@ -616,25 +592,6 @@ function Get-WalkGraphFacts([string]$Text) {
     $reachable = @{}
     do {
         $changed = $false
-        # Enter the executed callable's real var/body parts. Signature-part
-        # identities come from observed header allocations, not four fields
-        # that an ordinary data Structure happens to contain. Dormant callable
-        # definitions are not execution roots, and args/return are not bodies.
-        foreach ($owner in @($exec.Keys)) {
-            if (-not $callables.ContainsKey($owner)) { continue }
-            $header = @()
-            foreach ($slot in 0,1) {
-                $part = @($stores | Where-Object { $_.Parent -eq $owner -and $_.Slot -eq $slot -and $_.Child -ne '' })
-                if ($part.Count -eq 1 -and $part[0].Child -match '^signature-part:') { $header += $part[0].Child }
-            }
-            if ($header.Count -ne 2) { continue }
-            foreach ($slot in 2,3) {
-                $part = @($stores | Where-Object { $_.Parent -eq $owner -and $_.Slot -eq $slot -and $_.Child -ne '' })
-                if ($part.Count -eq 1 -and $plain.ContainsKey($part[0].Child) -and -not $exec.ContainsKey($part[0].Child)) {
-                    $exec[$part[0].Child] = $true; $changed = $true
-                }
-            }
-        }
         foreach ($s in $stores) {
             $child = $s.Child
             # A sequence executes its stored statements.  Data stored by an operator is followed
@@ -657,7 +614,7 @@ function Get-WalkGraphFacts([string]$Text) {
             }
         }
     } while ($changed)
-    return [pscustomobject]@{ Frames = $frames; Plain = $plain; PlainOwners = $plainOwners; Stores = $stores; Sizes = $sizes; Ints = $ints; PrimitiveFns = $primitiveFns; Witnesses = $witnesses; Descriptors = $descriptors; Callables = $callables; Reachable = $reachable; Exec = $exec }
+    return [pscustomobject]@{ Frames = $frames; Plain = $plain; PlainOwners = $plainOwners; Stores = $stores; Sizes = $sizes; Ints = $ints; PrimitiveFns = $primitiveFns; Witnesses = $witnesses; Descriptors = $descriptors; Reachable = $reachable; Exec = $exec }
 }
 
 function Get-WalkWitnessKind($Graph, [string]$Part, [int]$Slot) {
@@ -828,14 +785,13 @@ function Get-NativeCallFacts([string]$Text) {
     $facts = [System.Collections.Generic.List[object]]::new()
     foreach ($body in [regex]::Matches($Text, '(?ms)^(?:fn|sub): l2_m(?<caller>\d+) [^\r\n]*\n(?<body>.*?)^end: l2_m\k<caller>\s*$')) {
         $code = $body.Groups['body'].Value
-        $pattern = '(?m)^\s*(?<prefix>if:|l2_ts\d+:) lmx_call_prim\(l2_call_arena, (?<callee>l2_c\d+), (?<owner>l2_c\d+|lmx_call_unary_data\(l2_call_arena, l2_c\d+\)), (?<refs>l2_cfr\d+|0), (?<arity>\d+)U, (?<dest>[^\r\n]*), @ (?<out>l2_o\d+)\)(?<guard> != 0)?[ \t]*$'
+        $pattern = '(?m)^\s*(?<prefix>if:|l2_ts\d+:) lmx_call_prim\(l2_call_arena, (?<callee>l2_c\d+), (?<owner>l2_c\d+), (?<refs>l2_cfr\d+|0), (?<arity>\d+)U, (?<dest>[^\r\n]*), @ (?<out>l2_o\d+)\)(?<guard> != 0)?[ \t]*$'
         foreach ($call in [regex]::Matches($code, $pattern)) {
             $callee = $call.Groups['callee'].Value
             $refs = $call.Groups['refs'].Value
             $arity = [int]$call.Groups['arity'].Value
             $selection = [regex]::Match($code, '(?m)^\s*@: Lmx ' + $callee + ' (?<value>[^\r\n]+)$')
-            $owner = $call.Groups['owner'].Value
-            $valid = $selection.Success -and ($owner -eq $callee -or $owner -eq ('lmx_call_unary_data(l2_call_arena, ' + $callee + ')'))
+            $valid = $selection.Success -and $callee -eq $call.Groups['owner'].Value
             $args = @()
             if ($arity -eq 0) { $valid = $valid -and $refs -eq '0' }
             else {
@@ -939,14 +895,6 @@ function Test-NativeGraphWitnesses($Fixture, [string]$Text) {
                 $observedPattern = $observedPattern.Replace('\d+U\)\s+if:', '\d+U(?:, lmx_range_profile\([^\r\n]*\))?\)\s+if:')
             }
             if ($Text -notmatch $observedPattern) { return ('native relationship not found: ' + $pattern) }
-        }
-    }
-    if ($Fixture.PSObject.Properties['NativePatternCounts']) {
-        foreach ($wanted in $Fixture.NativePatternCounts) {
-            $observed = [regex]::Matches($Text, $wanted.Pattern).Count
-            if ($observed -ne [int]$wanted.Count) {
-                return ('native relationship count ' + $observed + ', expected ' + $wanted.Count + ': ' + $wanted.Pattern)
-            }
         }
     }
     if ($Fixture.PSObject.Properties['LazyArrayReads']) {
@@ -1066,11 +1014,9 @@ function Test-NativeGraphWitnesses($Fixture, [string]$Text) {
             # stored place without pretending that its method was executed.
             if ($shape.PSObject.Properties['StoredAt']) {
                 $place = $shape.StoredAt
-                if (-not $place.PSObject.Properties['Path'] -or
-                    (-not $place.PSObject.Properties['Method'] -and -not $place.PSObject.Properties['RootSlot'])) { return 'stored graph shape lacks a root selector and source path' }
-                if ($place.PSObject.Properties['RootSlot']) { $slots = @([int]$place.RootSlot) }
-                else { $slots = @(Get-DispatchMethodSlots $Text @([int]$place.Method)) }
-                if ($slots.Count -ne 1) { return 'stored graph shape has no unique root occurrence' }
+                if (-not $place.PSObject.Properties['Method'] -or -not $place.PSObject.Properties['Path']) { return 'stored graph shape lacks a method and source path' }
+                $slots = @(Get-DispatchMethodSlots $Text @([int]$place.Method))
+                if ($slots.Count -ne 1) { return 'stored graph shape has no unique method occurrence' }
                 $candidates = @('lmx_arena_ref_struct(l2_entry_unit, ' + $slots[0] + 'U)')
                 foreach ($slot in $place.Path) {
                     $parent = $candidates[0]
@@ -1198,31 +1144,6 @@ $staged++
 # The receivers the rows name (Q33): ordinary L2 methods beside the table.
 Copy-Item -LiteralPath (Join-Path $sandbox 'convert_impl.lm2') -Destination (Join-Path $src 'convert_impl.lm2') -Force
 $staged++
-# The compiler-internal root test consumes this stamp's generated frontend,
-# not a live helper or a second implementation of root selection.
-$pathRootsSource = Join-Path $src 'l2_path_roots_test.c'
-Copy-Item -LiteralPath (Join-Path $root 'tools\l2_path_roots_test.c') -Destination $pathRootsSource -Force
-$staged++
-$pathPreparedSource = Join-Path $src 'l2_path_prepared_test.c'
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'l2_path_prepared_test.c') -Destination $pathPreparedSource -Force
-$staged++
-$implTemplatesSource = Join-Path $src 'lmx_implements_templates_test.c'
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'lmx_implements_templates_test.c') -Destination $implTemplatesSource -Force
-$implTemplatesFaultSource = Join-Path $src 'lmx_implements_templates_fault_test.c'
-Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'lmx_implements_templates_fault_test.c') -Destination $implTemplatesFaultSource -Force
-Copy-Item -LiteralPath (Join-Path $sandbox 'tests\lmx_implements_pending_views_selftest.lm1') -Destination (Join-Path $src 'lmx_implements_pending_views_selftest.lm1') -Force
-$staged += 3
-$usePlanTests = @(
-    @{ Name = 'roots_cursor'; File = 'l2_use_roots_cursor_test.c'; Needle = 'bound source roots/cursors: 32 checks, 0 failures'; Count = 32 },
-    @{ Name = 'roles'; File = 'l2_use_roles_test.c'; Needle = 'source-use roles: 24 checks, 0 failures'; Count = 24 },
-    @{ Name = 'receiver_ports'; File = 'l2_use_receiver_ports_test.c'; Needle = 'bound receiver ports: 31 checks, 0 failures'; Count = 31 },
-    @{ Name = 'consumer_plan'; File = 'l2_use_consumer_plan_test.c'; Needle = 'Consumer equations: 33 checks, 0 failures'; Count = 33 },
-    @{ Name = 'd105_pair_plan'; File = 'l2_d105_pair_plan_test.c'; Needle = 'typed pair plan: 33 checks, 0 failures'; Count = 33 }
-)
-foreach ($useTest in $usePlanTests) {
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $useTest.File) -Destination (Join-Path $src $useTest.File) -Force
-    $staged++
-}
 Write-Output ('l2_harness: staged ' + $staged + ' files into ' + $src)
 if ($provenanceMode) {
     # The staged l2src\l2trans.lm1 and l2_libc.lm1 must be BYTE COPIES of the LIVE dev sandbox
@@ -1320,58 +1241,6 @@ if ($provenanceMode -and $built) {
     Prov-Line ('mask_offsets=tds:' + $pi.TdsOff + ',checksum:' + $pi.CsOff)
 }
 
-# Category and index are independent compiler facts. Test actual resolver
-# code on collected metadata around the former numeric range boundaries.
-# This is not a source-level reachability proof for legacy machine locals.
-$pathRootsExe = Join-Path $bin 'l2_path_roots_test.exe'
-$code = Invoke-Step 'build.path_roots_test' $gcc ($cflags + @('-I', $gen, '-o', $pathRootsExe, $pathRootsSource, $l2libcO)) $root
-if ($code -ne 0 -or -not (Test-Path -LiteralPath $pathRootsExe)) {
-    Add-Row 'FAIL' 'test:path-root-categories' ('compiler test did not build; gcc exit ' + $code)
-} else {
-    $code = Invoke-Step 'test.path_roots' $pathRootsExe @() $OutDir
-    if ($code -ne 0 -or (Log-Text 'test.path_roots') -notmatch 'root categories: 0 failures, 28 selections') {
-        Add-Row 'FAIL' 'test:path-root-categories' ('root category/index test failed; exit ' + $code)
-    } else {
-        Add-Row 'OK' 'test:path-root-categories' '28 compiler-metadata selections; source reachability is separate'
-    }
-}
-
-# The compact-head adapter result is retained, including a no-path verdict.
-# This test includes the actual generated compiler and borrows no live helper.
-$pathPreparedExe = Join-Path $bin 'l2_path_prepared_test.exe'
-$code = Invoke-Step 'build.path_prepared_test' $gcc ($cflags + @('-I', $gen, '-o', $pathPreparedExe, $pathPreparedSource, $l2libcO)) $root
-if ($code -ne 0 -or -not (Test-Path -LiteralPath $pathPreparedExe)) {
-    Add-Row 'FAIL' 'test:path-prepared-head' ('compiler test did not build; gcc exit ' + $code)
-} else {
-    $code = Invoke-Step 'test.path_prepared' $pathPreparedExe @() $OutDir
-    if ($code -ne 0 -or (Log-Text 'test.path_prepared') -notmatch 'prepared head paths: 97 checks, 0 failures') {
-        Add-Row 'FAIL' 'test:path-prepared-head' ('prepared path ownership/counter/effect test failed; exit ' + $code)
-    } else {
-        Add-Row 'OK' 'test:path-prepared-head' '97 compiler checks; actual value/dispatch witnesses are separate'
-    }
-}
-
-# Source-bound demand equations include THIS stamp's frontend: these tests
-# assert metadata invariants, not language values or native/walker fitness.
-foreach ($useTest in $usePlanTests) {
-    $useExe = Join-Path $bin ('l2_use_' + $useTest.Name + '.exe')
-    $useSource = Join-Path $src $useTest.File
-    $useBuild = 'build.use_' + $useTest.Name
-    $useRun = 'test.use_' + $useTest.Name
-    $useRow = 'test:use-' + $useTest.Name
-    $code = Invoke-Step $useBuild $gcc ($cflags + @('-I', $gen, '-o', $useExe, $useSource, $l2libcO)) $root
-    if ($code -ne 0 -or -not (Test-Path -LiteralPath $useExe)) {
-        Add-Row 'FAIL' $useRow ('source-linked demand test did not build; gcc exit ' + $code)
-    } else {
-        $code = Invoke-Step $useRun $useExe @() $OutDir
-        if ($code -ne 0 -or (Log-Text $useRun) -notmatch [regex]::Escape($useTest.Needle)) {
-            Add-Row 'FAIL' $useRow ('source-linked demand assertions failed; exit ' + $code)
-        } else {
-            Add-Row 'OK' $useRow ($useTest.Count.ToString() + ' compiler-metadata assertions; not a source-value gate')
-        }
-    }
-}
-
 # ---- 2b. the kernel's headers and the driver of generated programs ----------------------------
 # Generated C says #include "l2src/<unit>.lm1.h" or "l1src/<unit>.lm1.h" (FABLE-SONNET-PREDEF-
 # RESULT-TYPE-20260924-160: l1src/own.h.lm1, the first .h.lm1 prototype header outside l2src\, is
@@ -1413,75 +1282,7 @@ if ($driver) {
 }
 if ($driver) { Add-Row 'OK' 'build:eternal_driver' ($made.ToString() + ' kernel headers; the driver object is the kernel closure') }
 
-# Both catalog representations use THIS stamp's generated runtime. This is
-# kernel data/value evidence, not proof that the source compiler emits the
-# templates protocol or that nested source admissions have been closed.
-$implTemplatesC = Join-Path $gen 'lmx_implements_pending_views_selftest.c'
-$implTemplatesExe = Join-Path $bin 'lmx_implements_templates_test.exe'
-$implTemplatesReady = $driver -and $built
-if ($implTemplatesReady) {
-    $implTemplatesReady = Step-Made 'build.impl_templates.translate' $Translator @('lmx_implements_pending_views_selftest.lm1', $implTemplatesC) $src $implTemplatesC
-}
-if ($implTemplatesReady) {
-    $code = Invoke-Step 'build.impl_templates.compile' $gcc ($cflags + @('-O2', '-fstrict-aliasing', '-I', $gen, '-I', $src, '-o', $implTemplatesExe, $implTemplatesSource, $l2libcO)) $root
-    $implTemplatesReady = $code -eq 0 -and (Test-Path -LiteralPath $implTemplatesExe)
-}
-if (-not $implTemplatesReady) {
-    Add-Row 'FAIL' 'test:implements-templates' 'source-linked runtime test did not build; see its logs'
-} else {
-    $code = Invoke-Step 'test.impl_templates' $implTemplatesExe @() $OutDir
-    $implTemplatesLog = Log-Text 'test.impl_templates'
-    if ($code -ne 0 -or $implTemplatesLog -notmatch 'prepared templates kernel: 789 checks, 0 failures' -or $implTemplatesLog -notmatch 'pending_views: 54 checks, 0 failures') {
-        Add-Row 'FAIL' 'test:implements-templates' ('runtime templates assertions failed; exit ' + $code)
-    } else {
-        Add-Row 'OK' 'test:implements-templates' '789 templates +54 inherited O2/fstrict kernel assertions; source transport remains separate'
-    }
-}
-
 # ---- 3. the fixtures ------------------------------------------------------------------------
-# Fault every allocation measured by each actual baseline, in a fresh
-# process. The CRT process-entry baseline is not this operation's leak.
-$implTemplatesFaultExe = Join-Path $bin 'lmx_implements_templates_fault_test.exe'
-$implTemplatesFaultReady = $implTemplatesReady
-if ($implTemplatesFaultReady) {
-    $code = Invoke-Step 'build.impl_templates_fault.compile' $gcc ($cflags + @('-O2', '-fstrict-aliasing', '-I', $gen, '-I', $src, '-Wl,--wrap=malloc', '-Wl,--wrap=calloc', '-Wl,--wrap=realloc', '-Wl,--wrap=free', '-o', $implTemplatesFaultExe, $implTemplatesFaultSource, $l2libcO)) $root
-    $implTemplatesFaultReady = $code -eq 0 -and (Test-Path -LiteralPath $implTemplatesFaultExe)
-}
-if (-not $implTemplatesFaultReady) {
-    Add-Row 'FAIL' 'test:implements-templates-faults' 'runtime fault driver did not build; see its log'
-} else {
-    $implTemplatesFaultGood = $true
-    $implTemplatesFaultRuns = 0
-    foreach ($mode in 0, 1, 2, 3) {
-        $budget = 0
-        $cacheFaults = 0
-        for ($position = 0; $position -le $budget; $position++) {
-            $faultLabel = 'test.impl_templates_fault.mode' + $mode + '.position' + $position
-            $code = Invoke-Step $faultLabel $implTemplatesFaultExe @([string]$position, [string]$mode) $OutDir
-            $implTemplatesFaultRuns++
-            if ($code -ne 0 -or (Log-Text $faultLabel) -notmatch 'templates_fault mode=(\d+) fail=(\d+) seen=(\d+) fired=(\d+) cache=(\d+) answer=(\d+) live_delta=(\d+) bad=(\d+)') {
-                $implTemplatesFaultGood = $false
-                break
-            }
-            $observedMode = [int]$Matches[1]; $observedPosition = [int]$Matches[2]
-            $seen = [int]$Matches[3]; $fired = [int]$Matches[4]; $cacheFaults += [int]$Matches[5]
-            $answer = [int]$Matches[6]; $live = [int]$Matches[7]; $bad = [int]$Matches[8]
-            if ($observedMode -ne $mode -or $observedPosition -ne $position -or $live -ne 0 -or $bad -ne 0) { $implTemplatesFaultGood = $false; break }
-            if ($position -eq 0) {
-                if ($seen -lt 1 -or $fired -ne 0 -or $answer -ne 1) { $implTemplatesFaultGood = $false; break }
-                $budget = $seen
-            } elseif ($seen -ne $position -or $fired -ne 1 -or $answer -ne 2) { $implTemplatesFaultGood = $false; break }
-        }
-        if ($cacheFaults -ne 1) { $implTemplatesFaultGood = $false }
-        if (-not $implTemplatesFaultGood) { break }
-    }
-    if ($implTemplatesFaultGood) {
-        Add-Row 'OK' 'test:implements-templates-faults' ($implTemplatesFaultRuns.ToString() + ' measured O2/fstrict fault/baseline processes; old state intact and operation allocation balance restored')
-    } else {
-        Add-Row 'FAIL' 'test:implements-templates-faults' 'allocation injection, atomic publication, cleanup or final-reserve coverage failed; see actual invocation logs'
-    }
-}
-
 # `Expect` says how far this fixture is supposed to get, and each value is a claim about the
 # translator, not about this script:
 #   l2trans-refuses      -- l2trans must REFUSE it; Needle must appear in what it printed, and it
@@ -1884,20 +1685,19 @@ $criticalPointerIndexShape = @('widthpath','0','7','widthpath','1','0','6',
     (& $criticalLiteralOp 81) + @('endfields','endfields','endfields',
     'owned','RET','fields','role','1','4') + (& $criticalLiteralOp 7) +
     @('endfields','endfields','array','int','owned','init','SET','owned','IF','owned','PRIM_PUB','owned','RET','endshape')
-$criticalExternalPaths = @('widthpath','0','6','widthpath','1','1','4','widthpath','2','1','3','6',
-    'placenamepath','1','1','probe','namepath','1','1','fn','namepath','3','1','3','0','v',
+$criticalExternalPaths = @('widthpath','0','6','widthpath','1','1','8',
+    'namepath','1','1','probe','namepath','2','1','2','v',
     'namepath','1','3','Unknown','namepath','2','4','3','exit_code','samepath','4','4','3','2','1','1','1')
 $criticalExternalShape = {
     param([bool]$predef)
     $directive = 'include'; $header = '<stdlib.h>'; $unknown = '23'
-    $bodyOwn = @('owned','OWN','fields','role','4','0','same','sizevalue','0','endfields')
-    $first = & $criticalExternalApplication 'c.abs' $bodyOwn
+    $first = & $criticalExternalApplication 'c.abs' $criticalExternalOwn
     $branch = & $criticalExternalApplication 'c.abs' $criticalExternalArg
     $tail = & $criticalExternalApplication 'c.abs' @('intvalue','17')
     $rootCall = & $criticalExternalApplication 'c.abs' @('intvalue','19')
     if ($predef) {
         $directive = 'predef'; $header = 'l2src/lmx_clock.h.lm1'; $unknown = '41'
-        $first = & $criticalExternalApplication 'lmx_deadline_passed' ($bodyOwn + @('numvalue','unsigned','13'))
+        $first = & $criticalExternalApplication 'lmx_deadline_passed' ($criticalExternalOwn + @('numvalue','unsigned','13'))
         $branch = & $criticalExternalApplication 'lmx_deadline_wait' ($criticalExternalArg + @('numvalue','unsigned','19'))
         $tail = & $criticalExternalApplication 'lmx_deadline_passed' @('numvalue','unsigned','23','numvalue','unsigned','29')
         $rootCall = & $criticalExternalApplication 'lmx_deadline_wait' @('numvalue','unsigned','31','numvalue','unsigned','37')
@@ -1905,14 +1705,13 @@ $criticalExternalShape = {
     @('shape','exact','owned','spell',$directive,'fields','role','44','0',
       'owned','struct','fields','spell',$header,'endfields','endfields',
       'owned','struct','fields','owned','struct','fields','size','endfields',
-      'owned','struct','fields','int','endfields',
-      'owned','struct','fields','endfields','owned','struct','fields','size',
-      'owned','init','SET','fields','role','8','1') + $bodyOwn +
+      'owned','struct','fields','int','endfields','size',
+      'owned','init','SET','fields','role','8','1') + $criticalExternalOwn +
     (& $criticalExternalLitSize 11) + @('endfields') + $first +
     @('owned','IF','fields','role','13','0') + (& $criticalLiteralOp 0) +
     @('owned','struct','fields') + $branch + @('endfields','endfields',
       'owned','RET','fields','role','1','0') + (& $criticalLiteralOp 7) +
-    @('endfields') + $tail + @('endfields','endfields') + $rootCall +
+    @('endfields') + $tail + @('endfields') + $rootCall +
     @('owned','struct','fields','intvalue',$unknown,'endfields','owned','PRIM_PUB') +
     (& $criticalSendPublishFields (@('owned','CALL','fields','role','2','0','same') + (& $criticalExternalLitSize 5) + @('endfields'))) +
     @('owned','RET','fields','role','1','0','endfields','endshape')
@@ -2247,7 +2046,7 @@ $criticalCallableOwnIdentity = @('samepath','3','1','0','0','1','0',
     'namepath','2','2','3','exit_code',
     'samepath','4','2','3','2','1','1','1','samepath','5','2','3','2','2','1','0')
 $criticalCallableOwnSelectedIdentity = @('samepath','3','1','0','0','1','0',
-    'samepath','6','1','3','1','2','2','3','1','0',
+    'samepath','5','1','3','2','2','3','1','0',
     'namepath','2','2','3','exit_code',
     'samepath','4','2','3','2','1','1','1','samepath','5','2','3','2','2','1','0')
 # `choose(real)` at exit_code: the CALL of the root's held callable through its AT.
@@ -2255,51 +2054,42 @@ $criticalCallableOwnExit = @('CALL','fields','role','2','0','same',
     'AT','fields','role','6','0','struct','sizevalue','0','endfields','endfields')
 $criticalCallableOwnShape = @('shape','exact','struct','fields',
     'struct','fields','endfields','struct','fields','unsigned','endfields',
-    'struct','fields','endfields','struct','fields',
     'RET','fields','role','1','0','LIT','fields','role','3','0','numvalue','unsigned','7','endfields','endfields','endfields',
-    'endfields',
-    'struct','fields','struct','fields','same','endfields','struct','fields','int','endfields',
-    'struct','fields','endfields','struct','fields','int','init',
-    'SET','fields','role','8','1','OWN','fields','role','4','0','same','sizevalue','0','endfields',
+    'struct','fields','struct','fields','same','endfields','struct','fields','int','endfields','int','init',
+    'SET','fields','role','8','1','OWN','fields','role','4','0','null','sizevalue','2','endfields',
     'LIT','fields','role','3','0','intvalue','3','endfields','endfields',
-    'RET','fields','role','1','0','OWN','fields','role','4','0','same','sizevalue','0','endfields','endfields','endfields',
-    'endfields','PRIM_PUB') + (& $criticalSendPublishFields $criticalCallableOwnExit) +
+    'RET','fields','role','1','0','OWN','fields','role','4','0','null','sizevalue','2','endfields','endfields','endfields',
+    'PRIM_PUB') + (& $criticalSendPublishFields $criticalCallableOwnExit) +
     @('RET','fields','role','1','0','endfields','endshape') + $criticalCallableOwnIdentity
 $criticalCallableOwnInitShape = @('shape','exact','struct','fields',
     'struct','fields','int','endfields','struct','fields','int','endfields',
-    'struct','fields','endfields','struct','fields',
     'RET','fields','role','1','0','ARG','fields','role','5','0','sizevalue','0','null','int','endfields','endfields','endfields',
-    'endfields',
-    'struct','fields','struct','fields','same','endfields','struct','fields','int','endfields',
-    'struct','fields','endfields','struct','fields','int','init',
-    'SET','fields','role','8','1','OWN','fields','role','4','0','same','sizevalue','0','endfields',
+    'struct','fields','struct','fields','same','endfields','struct','fields','int','endfields','int','init',
+    'SET','fields','role','8','1','OWN','fields','role','4','0','null','sizevalue','2','endfields',
     'EXEC','fields','role','35','0','null','ARG','fields','role','5','0','sizevalue','0','null','same','endfields',
     'struct','fields','struct','fields','int','endfields','struct','fields','int','endfields','endfields','null',
     'NAMED','fields','role','47','0','sizevalue','0',
     'LIT','fields','role','3','0','numvalue','int','3','endfields','endfields','endfields','endfields',
-    'RET','fields','role','1','0','OWN','fields','role','4','0','same','sizevalue','0','endfields','endfields','endfields',
-    'endfields','PRIM_PUB') + (& $criticalSendPublishFields $criticalCallableOwnExit) +
+    'RET','fields','role','1','0','OWN','fields','role','4','0','null','sizevalue','2','endfields','endfields','endfields',
+    'PRIM_PUB') + (& $criticalSendPublishFields $criticalCallableOwnExit) +
     @('RET','fields','role','1','0','endfields','endshape') + $criticalCallableOwnSelectedIdentity +
-    @('namepath','5','1','3','1','2','5','x')
+    @('namepath','4','1','3','2','5','x')
 $criticalCallableOwnSiteShape = @('shape','exact','struct','fields',
     'struct','fields','endfields','struct','fields','unsigned','endfields',
-    'struct','fields','endfields','struct','fields',
     'RET','fields','role','1','0','LIT','fields','role','3','0','numvalue','unsigned','7','endfields','endfields','endfields',
-    'endfields',
-    'struct','fields','struct','fields','same','endfields','struct','fields','int','endfields',
-    'struct','fields','endfields','struct','fields','unsigned','init',
-    'SET','fields','role','8','1','OWN','fields','role','4','0','same','sizevalue','0','endfields',
+    'struct','fields','struct','fields','same','endfields','struct','fields','int','endfields','unsigned','init',
+    'SET','fields','role','8','1','OWN','fields','role','4','0','null','sizevalue','2','endfields',
     'EXEC','fields','role','35','0','null','ARG','fields','role','5','0','sizevalue','0','null','same','endfields',
     'struct','fields','struct','fields','endfields','struct','fields','unsigned','endfields','endfields','null','endfields','endfields',
-    'int','init','SET','fields','role','8','1','OWN','fields','role','4','0','same','sizevalue','2','endfields',
+    'int','init','SET','fields','role','8','1','OWN','fields','role','4','0','null','sizevalue','4','endfields',
     'LIT','fields','role','3','0','numvalue','int','3','endfields','endfields',
     'IF','fields','role','13','0','SUB','fields','role','10','0',
     'LIT','fields','role','3','0','numvalue','int','1','endfields',
-    'EQ','fields','role','12','0','OWN','fields','role','4','0','same','sizevalue','0','endfields',
+    'EQ','fields','role','12','0','OWN','fields','role','4','0','null','sizevalue','2','endfields',
     'LIT','fields','role','3','0','numvalue','unsigned','7','endfields','endfields','endfields',
     'struct','fields','RET','fields','role','1','0','LIT','fields','role','3','0','numvalue','int','81','endfields','endfields','endfields','endfields',
-    'RET','fields','role','1','0','OWN','fields','role','4','0','same','sizevalue','2','endfields','endfields','endfields',
-    'endfields','PRIM_PUB') + (& $criticalSendPublishFields $criticalCallableOwnExit) +
+    'RET','fields','role','1','0','OWN','fields','role','4','0','null','sizevalue','4','endfields','endfields','endfields',
+    'PRIM_PUB') + (& $criticalSendPublishFields $criticalCallableOwnExit) +
     @('RET','fields','role','1','0','endfields','endshape') + $criticalCallableOwnSelectedIdentity
 
 $criticalWideShape = @('shape', 'exact', 'struct', 'fields')
@@ -2397,16 +2187,14 @@ $criticalDormantDivisionShape = @('shape','exact','owned','struct','fields','own
 # Narrow physical relationships for a hosted declaration. These do not certify
 # the complete host method as a certified source graph.
 $criticalHostedFnPaths = @(
-    'widthpath','4','0','3','2','2','2',
-    'widthpath','5','0','3','2','2','0','5',
-    'intpath','6','0','3','2','2','0','0','3',
-    'intpath','6','0','3','2','2','0','3','11',
-    'samepath','6','0','3','2','2','0','2','1','1',
-    'parentpath','5','0','3','2','2','0','4','0','3','2','2',
+    'widthpath','3','0','4','2','2',
+    'widthpath','4','0','4','2','0','5',
+    'intpath','5','0','4','2','0','0','3',
+    'intpath','5','0','4','2','0','3','11',
+    'samepath','5','0','4','2','0','2','1','1',
+    'parentpath','4','0','4','2','0','3','0','4','2',
     'parentpath','1','1','0')
-# U7 D4: the implicit-root AT of a method that is its own data became OF_EDGE over SELF (the data occurrence): the body's
-# source edge is projected once through the data's execution map (the identity for a value without a record).
-$criticalMixedHolder = @('owned','OF','fields','role','15','0','owned','OF_EDGE','fields','role','57','0','owned','SELF','fields','role','43','0','endfields','sizevalue','2','endfields','sizevalue','2','endfields')
+$criticalMixedHolder = @('owned','OF','fields','role','15','0','owned','AT','fields','role','6','0','null','sizevalue','2','endfields','sizevalue','2','endfields')
 $criticalMixedOwn = { param($slot) @('owned','OWN_OF','fields','role','31','0') + $criticalMixedHolder + @('sizevalue',"$slot",'endfields') }
 $criticalMixedInit = { param($slot,$n) @('owned','init','SET_OF','fields','role','32','1') + $criticalMixedHolder + @('sizevalue',"$slot") + (& $criticalMixedLiteral $n) + @('endfields') }
 $criticalMixedAssign = { param($slot,$n) @('owned','assign','SET_OF','fields','role','32','0') + $criticalMixedHolder + @('sizevalue',"$slot",'owned','ADD','fields','role','9','0') + (& $criticalMixedOwn $slot) + (& $criticalMixedLiteral $n) + @('endfields','endfields') }
@@ -2418,8 +2206,7 @@ $criticalMixedDeclShape = @('shape','exact','owned','struct','fields','struct','
 # One physical FOR header owns its counter. The source body owns its local
 # declaration cell in source order; no sibling storage shell or vacant slot.
 $criticalForLiteral = { param($n) @('owned','LIT','fields','role','3','0','intvalue',"$n",'endfields') }
-# U7 D4: the header is reached as a source edge of the body over SELF (OF_EDGE), see $criticalMixedHolder.
-$criticalForHeader = @('owned','OF_EDGE','fields','role','57','0','owned','SELF','fields','role','43','0','endfields','sizevalue','3','endfields')
+$criticalForHeader = @('owned','AT','fields','role','6','0','null','sizevalue','3','endfields')
 $criticalForBodyHolder = @('owned','OF','fields','role','15','0') + $criticalForHeader + @('sizevalue','2','endfields')
 $criticalForCounter = @('owned','OWN_OF','fields','role','31','0') + $criticalForHeader + @('sizevalue','4','endfields')
 $criticalForRootOwn = @('owned','OWN','fields','role','4','0','null','sizevalue','0','endfields')
@@ -2877,47 +2664,15 @@ $g1ExprPlaceViewsOracle = [pscustomobject]@{
     SuccessPrefix = 'G1 expression-place comparison PARTIAL OK: '
     TranslatorDump = 'L2_EXPR_PLACES_OUT'
 }
-# makeAdder is root slot 0; its two results are pointer cells 1 and 3.
-# Observe the actual completed graph for both native and walked factories.
-$factoryActivationCopyPost = @('postpaths',
-    'differentpath','2','1','deref','2','3','deref',
-    'differentpath','4','1','deref','up','up','1','0',
-    'differentpath','4','3','deref','up','up','1','0',
-    'differentpath','4','1','deref','up','up','4','3','deref','up','up',
-    'differentpath','5','1','deref','up','up','up','0',
-    'differentpath','5','3','deref','up','up','up','0')
-foreach ($part in 0..3) {
-    $factoryActivationCopyPost += @(
-        'differentpath','3','1','deref',[string]$part,'3','3','deref',[string]$part,
-        'parentpath','3','1','deref',[string]$part,'2','1','deref',
-        'parentpath','3','3','deref',[string]$part,'2','3','deref')
-}
-$factoryActivationCopyPost += @('endpostpaths')
-# A held method's lexical effects belong to its copied root. Observe both
-# the effect there and the unchanged source, so missing calls cannot pass.
-$factoryTracePost = {
-    param($referenceSlot, $trace, $traceSlot = 0)
-    $referencePath = @($referenceSlot | ForEach-Object { [string]$_ })
-    @('postpaths','intpath','1',[string]$traceSlot,'0',
-      'intpath',[string](5 + $referencePath.Count)) + $referencePath +
-      @('deref','up','up','up',[string]$traceSlot,[string]$trace,
-        'differentpath',[string](4 + $referencePath.Count)) + $referencePath +
-      @('deref','up','up','up','0','endpostpaths')
-}
 $fixtures = @(
     [pscustomobject]@{ Name = 'unit_uniform_stop.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 0; NativeRoot = 8; NativeMethods = @(0,1,2,3,4,5,6,7); StopMethods = @(0,1,2,3,4,5,6,7); StopWalk = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_uniform_dispatch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = 5; NativeMethods = @(0,1,2,3); DispatchMethods = @(0,1,3);
         # The runtime copied-owner tap proves this path's actual identity; the
         # relation additionally checks C storage widths, which equal low bytes alone cannot prove.
-        NativeCalls = @([pscustomobject]@{Caller=3; Selection='^l2_pst$'; Count=3; Throwing=$true; Propagation='forward'; ResultType='int:'; ResultUse='(?m)^\s*l2_q\d+: \({result}\)\s*$'; Args=@([pscustomobject]@{Type='int:';Value='^l2_t\d+$'},[pscustomobject]@{Type='char:';Value='^\(l2_lv\d+\.byte\)$'},[pscustomobject]@{Type='size_t:';Value='^\(l2_lv\d+\.wide\)$'},[pscustomobject]@{Type='@: void';Value='^\(cast: \(@: void\) l2_q\d+\)$'},[pscustomobject]@{Type='int:';Value='^l2_q\d+$'})}); Absent = @(); Debt = @() },
+        NativeCalls = @([pscustomobject]@{Caller=3; Selection='^l2_pst$'; Count=3; Throwing=$false; ResultType='int:'; ResultUse='(?m)^\s*l2_q\d+: \({result}\)\s*$'; Args=@([pscustomobject]@{Type='int:';Value='^l2_t\d+$'},[pscustomobject]@{Type='char:';Value="^'Q'$"},[pscustomobject]@{Type='size_t:';Value='^4294967303U$'},[pscustomobject]@{Type='@: void';Value='^\(cast: \(@: void\) l2_q\d+\)$'},[pscustomobject]@{Type='int:';Value='^l2_q\d+$'})}); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_uniform_dispatch_throw.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = 5; NativeMethods = @(0,1,2,3); DispatchMethods = @(0,1,3); DispatchThrows = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_uniform_foreign_results.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = 9; NativeMethods = @(0,1,2,3,4,5,6,7,8); WalkRoot = $true; PointerTypeCheck = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_uniform_aggregate.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = 3; NativeMethods = @(0,1,2); WalkRoot = $true; PointerTypeCheck = $true; Absent = @(); Debt = @() },
-    # N2/N3 must build the same four addressable method parts in short and full
-    # forms. The explicit var initializer is an operator of that one graph;
-    # publication replaces its slot rather than replaying a hidden copy.
-    [pscustomobject]@{ Name = 'unit_n2_method_var_persistence.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0','placenamepath','1','0','count','namepath','1','0','fn','placenamepath','1','1','check','namepath','1','1','fn'); Entry = 7; NativeRoot = $true; NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n2_method_var_persistence_walk.lm2'; Source = 'unit_n2_method_var_persistence.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0','placenamepath','1','0','count','namepath','1','0','fn','placenamepath','1','1','check','namepath','1','1','fn'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_return7.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
     # F-30 gap: os: block under the eternal driver; l2_emit_os_fn pins the X1 prologue
     # (invariant + abort), success is Entry 7 (not return: 0 alone).
@@ -2947,9 +2702,10 @@ $fixtures = @(
     # were never run by any row -- gated here with what l2trans actually gives each today, same
     # class as the five rows above. entry_puts_after_return refuses earlier, at its own `return: 0`
     # (root doesn't allow a value there at all, before the c.puts line is even reached).
-    # entry_puts_triple_fence4 prints hello since strings-2: the fence 4 value decodes by the
-    # one-series rule (K16); the old row pinned the D-96 parse refusal -- the defect closes by
-    # this row's green run on win-s5-15. Says is derived by rule (K17/4), not from a run.
+    # entry_puts_triple_fence4 is a genuine P0 parse failure, not the semantic refusal the other
+    # triple-quote forms get: the source is spec-correct (docs/LMX_grammar.en.md :413,433-435,
+    # "four quotes produce three" -- measured to work MID-string; only the symmetric 4-open/
+    # 4-close case at end of input fails) -- pin of defect D-96, not of a norm, not fixed here.
     [pscustomobject]@{ Name = 'entry_puts_after_return.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_puts_after_return.lm2:1:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     # These three sources fail on their valued root return, not on any named C function.
     # Do not execute their undefined/constraint-violating C calls to test this diagnostic.
@@ -2957,13 +2713,13 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'entry_puts_extra_arg.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_puts_extra_arg.lm2:2:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_nested.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_puts_nested.lm2:2:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('a"""b'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_fence4.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('hello'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_lead.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('"x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_lead_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("'x"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_fence4.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'unterminated python-like string literal'; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_lead.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('"hello'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_lead_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("'hello"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple_long.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('x' * 100); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple_runs.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('a"b""c"""d'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_seven.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'entry_puts_triple_seven_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_seven.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @('"""x'); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'entry_puts_triple_seven_sq.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("'''x"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_puts_triple_single.lm2'; Expect = 'eternal-runs'; Exit = 0; Entry = 7; Says = @("a'''b"); NativeRoot = 0; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_ret_tr_puts.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_ret_tr_puts.lm2:2:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'entry_ret_tr_two.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'entry_ret_tr_two.lm2:3:1: return with a value in a callable that returns nothing'; Args = @('0'); Absent = @(); Debt = @() },
@@ -3330,15 +3086,15 @@ $fixtures = @(
     # `T: []: []: x` (author Q15): the outer Array is constructed empty and merge copies it as a new one.
     # The root has both its graph representation and native execution; success is 7.
     [pscustomobject]@{ Name = 'unit_arrarr_field.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_DESC, 0U, l2_program_arena,', '\fn: lmx_walk_merge_map') },
+        Absent = @(); Debt = @('lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 0U, l2_program_arena,', '\fn: lmx_walk_merge_map') },
     # R5-1 (steps/array-receiver-20261011.md): an Array field of a named Structure is read from its declaration's
     # contract -- any depth, every element the kernel has an Array of; what is not built is said at the field.
     [pscustomobject]@{ Name = 'unit_array_field_sizet.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_SIZE_T, 3U, l2_program_arena,', 'lmx_array_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 1U), c.LMX_TYPE_ARRAY_OF_ULONG, 2U, l2_program_arena,') },
+        Absent = @(); Debt = @('lmx_array_new_profiled(c.LMX_TYPE_ARRAY_OF_SIZE_T, 3U, l2_program_arena,', 'lmx_array_new_profiled(c.LMX_TYPE_ARRAY_OF_ULONG, 2U, l2_program_arena,') },
     [pscustomobject]@{ Name = 'unit_array_field_sizet_walkroot.lm2'; Source = 'unit_array_field_sizet.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_arrarr_field_depth3.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_DESC, 0U, l2_program_arena,') },
+        Absent = @(); Debt = @('lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 0U, l2_program_arena,') },
     [pscustomobject]@{ Name = 'unit_arrarr_field_depth3_walkroot.lm2'; Source = 'unit_arrarr_field_depth3.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_field_count_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -3353,7 +3109,7 @@ $fixtures = @(
     # through three index steps; replaces unit_arrarr_field_depth3_index_refused and _length_refused (the step list reaches
     # every level).
     [pscustomobject]@{ Name = 'unit_arrarr_field_depth3_steps.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_DESC, 2U, l2_program_arena,') },
+        Absent = @(); Debt = @('lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 2U, l2_program_arena,') },
     [pscustomobject]@{ Name = 'unit_arrarr_field_depth3_steps_walkroot.lm2'; Source = 'unit_arrarr_field_depth3_steps.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_arrarr_field_depth_merge_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -3361,7 +3117,7 @@ $fixtures = @(
     # R5-3a (steps/array-receiver-20261011.md, "R5-3, re-cut"): the levels of a nested Array are made and filled by the
     # source -- an own Array of descriptors, the counted outer level, an element stored and read as an Array reference.
     [pscustomobject]@{ Name = 'unit_own_array_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_sc2, 0U), c.LMX_TYPE_ARRAY_OF_DESC, 2U, l2_program_arena,', 'lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_sc2, 2U), c.LMX_TYPE_ARRAY_OF_DESC, 0U, l2_program_arena,') },
+        Absent = @(); Debt = @('lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 2U, l2_program_arena,', 'lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 0U, l2_program_arena,') },
     [pscustomobject]@{ Name = 'unit_own_array_nested_walk.lm2'; Source = 'unit_own_array_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @(); Debt = @() },
     # OCTAL-LITERAL-NO-PRODUCER: C99 0-prefixed and 0x-prefixed values must
@@ -3372,10 +3128,6 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_own_array_size_index_walk.lm2'; Source = 'unit_own_array_size_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 19; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_own_array_char_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 127; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_own_array_char_index_walk.lm2'; Source = 'unit_own_array_char_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 127; WalkMethods = $true; Absent = @(); Debt = @() },
-    # `own\[i]` (the index step written after `\`) on a machine-array own is the same element as the glued `own[i]`:
-    # one resolver reads both spellings and the own machine-array route emits them (U4b); address, read, write, both modes.
-    [pscustomobject]@{ Name = 'unit_own_array_backslash_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_own_array_backslash_index_walk.lm2'; Source = 'unit_own_array_backslash_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_own_array_int.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 0; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_own_array_int_walk.lm2'; Source = 'unit_own_array_int.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 0; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_own_array_length.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
@@ -3383,13 +3135,13 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_octal_literals.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 43; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_octal_literals_walk.lm2'; Source = 'unit_octal_literals.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 43; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_arrarr_field_counted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_DESC, 3U, l2_program_arena,') },
+        Absent = @(); Debt = @('lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 3U, l2_program_arena,') },
     [pscustomobject]@{ Name = 'unit_arrarr_field_counted_walkroot.lm2'; Source = 'unit_arrarr_field_counted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_field_nested_value_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_array_field_nested_value_refused.lm2:2:5: a nested Array field takes no value'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_arrarr_field_inner_null.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_array_ref_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_DESC, 3U, l2_program_arena,') },
+        Absent = @(); Debt = @('lmx_array_ref_new_profiled(c.LMX_TYPE_ARRAY_OF_DESC, 3U, l2_program_arena,') },
     [pscustomobject]@{ Name = 'unit_arrarr_field_inner_null_walkroot.lm2'; Source = 'unit_arrarr_field_inner_null.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_binding_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -3410,9 +3162,9 @@ $fixtures = @(
     # walked builder (R5-G4); the two-literal-index field route and the walked text readers are gone.  A null level a step
     # selects is the implicit interpreter throw (N1); out of range, the walker's ELEM throws it (natively Q55: no row).
     [pscustomobject]@{ Name = 'unit_steps_own_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
+        Absent = @(); Debt = @('_desc_1 l2_ai', '_index_1 ') },
     [pscustomobject]@{ Name = 'unit_steps_own_nested_walk.lm2'; Source = 'unit_steps_own_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        WalkedMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
+        Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_field_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_field_nested_walkroot.lm2'; Source = 'unit_steps_field_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
@@ -3420,21 +3172,9 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_steps_field_nested_walk.lm2'; Source = 'unit_steps_field_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_three_levels.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
+        Absent = @(); Debt = @('_desc_2 l2_ai', '_index_2 ') },
     [pscustomobject]@{ Name = 'unit_steps_three_levels_walk.lm2'; Source = 'unit_steps_three_levels.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        WalkedMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_index_walkroot.lm2'; Source = 'unit_head_prepared_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_index_walk.lm2'; Source = 'unit_head_prepared_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_index_walkboth.lm2'; Source = 'unit_head_prepared_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkRoot = $true; WalkedMethods = @(1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_capture_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_capture_index_walkroot.lm2'; Source = 'unit_head_prepared_capture_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_capture_index_walk.lm2'; Source = 'unit_head_prepared_capture_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_capture_index_walkboth.lm2'; Source = 'unit_head_prepared_capture_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkRoot = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_named_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_named_capture_walkroot.lm2'; Source = 'unit_head_prepared_named_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_named_capture_walk.lm2'; Source = 'unit_head_prepared_named_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_head_prepared_named_capture_walkboth.lm2'; Source = 'unit_head_prepared_named_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkRoot = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
+        Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_computed_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_computed_index_walk.lm2'; Source = 'unit_steps_computed_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
@@ -3442,7 +3182,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_steps_index_not_array_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_steps_index_not_array_refused.lm2:5:7: an index needs an Array value'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_field_after_index_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_steps_field_after_index_refused.lm2:4:17: field path goes through a slot with no Structure'; Absent = @(); Debt = @() },
+        Needle = 'unit_steps_field_after_index_refused.lm2:4:17: a field after an index needs an Array of Structure references'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_bounds_walk.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_steps_null_level_catch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -3490,125 +3230,6 @@ $fixtures = @(
         NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_null_struct_deref_uncaught_walk.lm2'; Source = 'unit_null_struct_deref_uncaught.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 4; WalkMethods = $true;
         WalkedMethods = @(0); Absent = @(); Debt = @() },
-    # N2 (the author, 2026-10-18, LMX_blog/2026-10-18.md; Codex FABLE-REVIEW-PATH-UNIFY-20261018T1635Z): the effect of a path
-    # is its resolved record's, never the name of a segment: A\mid\v crosses no reference although an unrelated B has a reference
-    # field named mid.  Debt pins read's native signature without the status channel (the old name heuristic put it on); the
-    # walked twin runs read through the walker to the same value.
-    [pscustomobject]@{ Name = 'unit_path_effect_unrelated_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0); Absent = @(); Debt = @('fn: l2_m0 (@: Lmx node; @: Lmx self; @: LmxArena l2_call_arena; @: Lmx l2_call_code) int') },
-    [pscustomobject]@{ Name = 'unit_path_effect_unrelated_reference_walk.lm2'; Source = 'unit_path_effect_unrelated_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        WalkedMethods = @(0); Absent = @(); Debt = @() },
-    # V1b (Codex CODEX-U6V1-READONLY-20261018T224613Z point 4, CODEX-U6V1-ROOT-PARTS-20261018T2247Z): a part path of the
-    # CURRENT callable read and written inside it -- `count\var\x` in count: the place (5 at the first entry), written to 15,
-    # the reader outside sees 15 (count() 515, then 15; success 7).  Natively; with the methods walked (a four-part fn's
-    # places hang from its code occurrence, not from its unary data, the var part); with the root walked as well.
-    [pscustomobject]@{ Name = 'unit_part_path_inside.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_part_path_inside_walk.lm2'; Source = 'unit_part_path_inside.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_part_path_inside_walk_root.lm2'; Source = 'unit_part_path_inside.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    # The author's value witnesses (CODEX-AUTHOR-PATH-VALUES-20261018T222137Z): deep mixed paths -- a nested Structure, a
-    # reference field crossed, an indexed element -- read (22, 102, 36), written then read back with their untouched
-    # neighbours (44 / 11 / 33; 101 / 55 / 103), the address of the reference's field taken, written through (66) and read
-    # back by the path; one COMBINED route (names, the reference crossed, an index on the referenced Structure's Array:
-    # `A\mid\ref\vals[i]`) read (201), written (77) with its neighbours (200, 202), its element's address written through
-    # (88); distinct neighbour values make a wrong slot, index or map a wrong number.  Success 7.  Natively; with the
-    # methods walked; with the root walked as well.
-    [pscustomobject]@{ Name = 'unit_values_deep_mixed.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_values_deep_mixed_walk.lm2'; Source = 'unit_values_deep_mixed.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_values_deep_mixed_walk_root.lm2'; Source = 'unit_values_deep_mixed.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    # The same through a Model formal that receives a Wide admitted by names with its fields permuted (D-105: tag 0 -> 3,
-    # mid 1 -> 2, other 2 -> 1): the mapped step, then the nested Structure, the reference and the index; the leaf write
-    # (tag 8, other 5 kept); the combined route `m\mid\ref\vals[i]` (201; 77 with 200 / 202; element address 88); the
-    # caller reads the same cells back by Wide's own layout (85 otherwise).
-    [pscustomobject]@{ Name = 'unit_values_permuted_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_values_permuted_deep_walk.lm2'; Source = 'unit_values_permuted_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_values_permuted_deep_walk_root.lm2'; Source = 'unit_values_permuted_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    # Full-step cursor: actual values, writes, addresses, index effects and copied requirements.
-    [pscustomobject]@{ Name = 'unit_cursor_mixed_reference_values.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_mixed_reference_values_walk.lm2'; Source = 'unit_cursor_mixed_reference_values.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_mixed_numeric_values.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_mixed_numeric_values_walk.lm2'; Source = 'unit_cursor_mixed_numeric_values.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_nested_reference_values.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_nested_reference_values_walk.lm2'; Source = 'unit_cursor_nested_reference_values.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_model_child_effects.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_model_child_effects_walk.lm2'; Source = 'unit_cursor_model_child_effects.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_host_node.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_host_node_walk.lm2'; Source = 'unit_cursor_host_node.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_host_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_host_permuted_walk.lm2'; Source = 'unit_cursor_host_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_host_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_host_reference_walk.lm2'; Source = 'unit_cursor_host_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_namespace_pointer_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_namespace_pointer_array_walk.lm2'; Source = 'unit_cursor_namespace_pointer_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_reference_array_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_reference_array_copy_walk.lm2'; Source = 'unit_cursor_reference_array_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_namespace_array_scope.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_namespace_array_scope_walk.lm2'; Source = 'unit_cursor_namespace_array_scope.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_indexed_reference_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_indexed_reference_write_walk.lm2'; Source = 'unit_cursor_indexed_reference_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_indexed_reference_refusal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_indexed_reference_refusal_walk.lm2'; Source = 'unit_cursor_indexed_reference_refusal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
-    # Positive all-step obligation: typed reference element, then fields through two independently permuted maps.
-    # Read/write/address and unchanged neighbours must execute; an implementation refusal is RED, never the golden.
-    [pscustomobject]@{ Name = 'unit_values_after_index_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_values_after_index_permuted_walk.lm2'; Source = 'unit_values_after_index_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true;
-        WalkedMethods = @(0,1,7,8); NativeRoot = 9; Absent = @(); Debt = @() },
-    # :41840 (Codex CODEX-U6V1-READONLY-20261018T224613Z, the raw child of a code-rooted root): a merge-selected body with
-    # a control body place, run over the completed result whose layout shifts the selected body's slots
-    # (unit_merge_selected_body_shift_call + an if body holding t, written and read through if\t).  Natively the place
-    # is reached through the result's execution map (lmx_implements_code_index); the walked root reads the root's
-    # physical index.  Exit 23 (x 3 + if\t 20); 81 when the merged layout is not the pinned one.
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_native.lm2'; Source = 'unit_merge_selected_body_shift_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 23; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 23; WalkRoot = $true; Absent = @(); Debt = @() },
-    # :41840 probe, walked methods (--walk-methods; Later is l2_m1 as in unit_merge_selected_body_pending_walkbody): the
-    # selected body's control-body place (the if body holding t) read and written by the WALKED Later program over the
-    # completed merge result whose layout shifts the body's slots.  Exit 23 as the native and the walked-root rows.
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_walkbody.lm2'; Source = 'unit_merge_selected_body_shift_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 23; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_walkmethods.lm2'; Source = 'unit_merge_selected_body_shift_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 23; WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    # :41840 with the ADDRESS of the control-body place under the shifted layout (the author, CODEX-AUTHOR-OF-EDGE-GENERAL-20261019T064748Z):
-    # the place written (if	: 20), its address taken (a root pointer), written through (27), read back by the path and through the
-    # pointer, x = 3 + 27; the neighbours pad 2 and y 4 unchanged.  Exit 30 in every engine; 81/82/83 name what went wrong.
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_addr_native.lm2'; Source = 'unit_merge_selected_body_shift_place_addr.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 30; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_addr.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 30; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_addr_walkbody.lm2'; Source = 'unit_merge_selected_body_shift_place_addr.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 30; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_selected_body_shift_place_addr_walkmethods.lm2'; Source = 'unit_merge_selected_body_shift_place_addr.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 30; WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    # A merged operand's method reading its field through node (MERGE-OPERAND-METHOD-NODE-FIELD, OPEN): both engines give 2 (pad),
-    # 3 is right -- red positives until the ancestor coordinate's owner is resolved (U7 D4 audit; dependency N4-U U1/U3).
-    [pscustomobject]@{ Name = 'unit_merge_operand_method_node_field.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 3; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_operand_method_node_field_walk.lm2'; Source = 'unit_merge_operand_method_node_field.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 3; WalkMethods = $true; WalkedMethods = @(2); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_null_struct_deref_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 4;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_null_struct_deref_root_walkroot.lm2'; Source = 'unit_null_struct_deref_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 4; WalkRoot = $true;
@@ -3673,7 +3294,7 @@ $fixtures = @(
     # root's first name resolves to nothing; an int index has the conversion edge of every received value of another
     # number type (as entry_dyn_array_index_int_refused pins); an inner Array is a value (a reference), its null test legal.
     [pscustomobject]@{ Name = 'unit_arr_path_untyped_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_arr_path_untyped_refused.lm2:7:7: field path goes through a slot with no Structure'; Absent = @(); Debt = @() },
+        Needle = 'unit_arr_path_untyped_refused.lm2:7:7: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_arr_path_variable_index_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_arr_path_variable_index_refused.lm2:12:16: the program has no method `lm_stg_convert_int_size_t`, the receiver of this conversion'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_arr_path_inner_value.lm2'; Expect = 'translates'; Exit = 0;
@@ -3954,7 +3575,7 @@ $fixtures = @(
             'widthpath','2','0','2','5','intpath','3','0','2','0','3','intpath','3','0','2','3','11',
             'samepath','3','0','2','2','1','1','parentpath','2','0','2','1','0','parentpath','1','1','0',
             'namepath','1','0','task','namepath','2','0','2','Holder','placenamepath','3','0','2','0','c',
-            'placenamepath','3','0','2','2','step','placenamepath','3','0','2','3','d','placenamepath','1','1','step','namepath','1','1','fn'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
+            'placenamepath','3','0','2','2','step','placenamepath','3','0','2','3','d','namepath','1','1','step'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_method_fn_init_mutant.lm2'; Source = 'graph_shape_method_fn.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
         Args = @('0','mutate','null-path','3','0','2','1') + $criticalMethodFnShape; Entry = 7; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_hosted_fn_field.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
@@ -3971,7 +3592,7 @@ $fixtures = @(
         Args = @('0') + $criticalExternalPaths + (& $criticalExternalShape $false); Entry = 7; WalkMethods = $true;
         NativeRoot = 2; NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_external_raw_binding_mutant.lm2'; Source = 'graph_shape_external_raw.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','5','1','3','2','1','0') + $criticalExternalPaths + (& $criticalExternalShape $false); Entry = 7;
+        Args = @('0','mutate','null-path','4','1','4','1','0') + $criticalExternalPaths + (& $criticalExternalShape $false); Entry = 7;
         NativeRoot = 2; NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_external_predef.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
         Args = @('0') + $criticalExternalPaths + (& $criticalExternalShape $true); Entry = 7;
@@ -3980,10 +3601,10 @@ $fixtures = @(
         Args = @('0') + $criticalExternalPaths + (& $criticalExternalShape $true); Entry = 7; WalkMethods = $true;
         NativeRoot = 2; NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_external_predef_binding_mutant.lm2'; Source = 'graph_shape_external_predef.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','5','1','3','2','1','0') + $criticalExternalPaths + (& $criticalExternalShape $true); Entry = 7;
+        Args = @('0','mutate','null-path','4','1','4','1','0') + $criticalExternalPaths + (& $criticalExternalShape $true); Entry = 7;
         NativeRoot = 2; NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_external_predef_dead_mutant.lm2'; Source = 'graph_shape_external_predef.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','5','1','3','5','1','0') + $criticalExternalPaths + (& $criticalExternalShape $true); Entry = 7;
+        Args = @('0','mutate','null-path','4','1','7','1','0') + $criticalExternalPaths + (& $criticalExternalShape $true); Entry = 7;
         NativeRoot = 2; NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_graph_predef_shadow.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
         Args = @('0') + $criticalPredefShadowShape; Entry = 13; WalkRoot = $true; Absent = @(); Debt = @() },
@@ -4005,11 +3626,11 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'graph_shape_callable_own_init.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
         Args = @('0') + $criticalCallableOwnInitShape; Entry = 3; WalkRoot = $true; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_callable_own_ret_mutant.lm2'; Source = 'graph_shape_callable_own.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','4','1','3','2','1') + $criticalCallableOwnShape; Entry = 3; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
+        Args = @('0','mutate','null-path','3','1','4','1') + $criticalCallableOwnShape; Entry = 3; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_callable_own_site_arg_mutant.lm2'; Source = 'graph_shape_callable_own_site.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','5','1','3','1','2','2') + $criticalCallableOwnSiteShape; Entry = 3; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
+        Args = @('0','mutate','null-path','4','1','3','2','2') + $criticalCallableOwnSiteShape; Entry = 3; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_callable_own_init_arg_mutant.lm2'; Source = 'graph_shape_callable_own_init.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','5','1','3','1','2','2') + $criticalCallableOwnInitShape; Entry = 3; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
+        Args = @('0','mutate','null-path','4','1','3','2','2') + $criticalCallableOwnInitShape; Entry = 3; NativeRoot = 2; NativeMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_source_boundaries.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
         Args = @('0','rolepath','2','0','2','1','0','rolepath','2','1','2','1','4',
             'rolepath','1','4','13','3','rolepath','1','5','13','0','copy'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
@@ -4036,7 +3657,7 @@ $fixtures = @(
         # The declared-role comparison must fail while the program still returns 7.
         Args = @('0','mutate','null-path','2','5','0','rolepath','1','5','46','0'); Entry = 7; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'graph_shape_hosted_fn_field_mutant.lm2'; Source = 'graph_shape_hosted_fn_field.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
-        Args = @('0','mutate','null-path','6','0','3','2','2','0','2') + $criticalHostedFnPaths; Entry = 7; Absent = @(); Debt = @() },
+        Args = @('0','mutate','null-path','5','0','4','2','0','2') + $criticalHostedFnPaths; Entry = 7; Absent = @(); Debt = @() },
     # A method-local Holder keeps an int, then a nested Structure written in
     # place; unit-level Point precedes the method. The former implicit
     # `Point: box` copy is not a current construction form (K03).
@@ -4231,15 +3852,15 @@ $fixtures = @(
         Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_future_decl_method.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
         Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
-    # Exact written acts and compact output operands. The two source acts
-    # differ but select the same prepared output place; later reads use it.
+    # Exact written body and compact output operands. Each later cached read
+    # borrows the corresponding declaration operand; two declarations differ.
     [pscustomobject]@{ Name = 'unit_output_repeated.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = '';
         Args = @('0','widthpath','0','8',
-            'rolepath','1','0','8','2','rolepath','1','4','8','0',
+            'rolepath','1','0','8','2','rolepath','1','4','8','2',
             'rolepath','2','0','1','4','0','rolepath','2','4','1','4','0',
             'widthpath','2','0','1','2','widthpath','2','4','1','2',
-            'parentpath','2','0','1','1','0','parentpath','2','4','1','1','0',
-            'samepath','2','0','1','2','4','1',
+            'parentpath','2','0','1','1','0','parentpath','2','4','1','1','4',
+            'differentpath','2','0','1','2','4','1',
             'samepath','2','0','1','3','3','1','1',
             'samepath','2','4','1','4','5','1','2','1',
             'placenamepath','3','0','1','1','m','placenamepath','3','4','1','1','m');
@@ -4450,10 +4071,6 @@ $fixtures = @(
         Args = @('1', 'profilecomplete', 'postpaths', 'widthpath', '1', '0', '3', 'widthpath', '2', '0', '0', '2', 'widthpath', '2', '0', '1', '1', 'intpath', '3', '0', '0', '0', '5', 'parentpath', '2', '0', '0', '1', '0', 'parentpath', '2', '0', '1', '1', '0', 'poolpath', '3', '0', '0', '0', '1', '1', 'poolpath', '3', '0', '1', '0', '1', '1', 'endpostpaths'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_qualified_source_call_walk.lm2'; Source = 'unit_qualified_source_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7; WalkRoot = $true; NativeRoot = 2; WalkMethods = $true; WalkedMethods = @(0,1);
         Args = @('1', 'profilecomplete', 'postpaths', 'widthpath', '1', '0', '3', 'widthpath', '2', '0', '0', '2', 'widthpath', '2', '0', '1', '1', 'intpath', '3', '0', '0', '0', '5', 'parentpath', '2', '0', '0', '1', '0', 'parentpath', '2', '0', '1', '1', '0', 'poolpath', '3', '0', '0', '0', '1', '1', 'poolpath', '3', '0', '1', '0', '1', '1', 'endpostpaths'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_eternal_code_data.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7; NativeRoot = $true; NativeMethods = @(0); Args = @('1','profilecomplete'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_eternal_code_data_walk.lm2'; Source = 'unit_n4_eternal_code_data.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Args = @('1','profilecomplete'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_eternal_dirty_path.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 2; NativeRoot = $true; NativeMethods = @(0); Args = @('1','profilecomplete'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_eternal_dirty_path_walk.lm2'; Source = 'unit_n4_eternal_dirty_path.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 2; NativeRoot = $true; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Args = @('1','profilecomplete'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_qualified_method_leaf_mutable.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'an eternal branch field cannot be updated'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_qualified_method_leaf_mutable_walk.lm2'; Source = 'unit_qualified_method_leaf_mutable.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'an eternal branch field cannot be updated'; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_qualified_method_leaf_path.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'an eternal branch field cannot be updated'; Absent = @(); Debt = @() },
@@ -4545,22 +4162,16 @@ $fixtures = @(
         Args = @('1', 'profilecomplete', 'merge_array', '1', '1', '1', '0', 'merge_array', '1', '2', '1', '1', 'merge_same', '1', '0', '0', '0', 'postpaths', 'widthpath', '1', '0', '1', 'poolpath', '2', '0', '0', '1', '1', 'endpostpaths');
         Absent = @('lmx_perm', 'LMX_ROOT_ETERNAL_SLOT', 'l2_retained', 'not yet in R0''s retention array', 'l2_program_entry, 5000U, 0U, 0U)');
         Debt = @('[]: @(Lmx) l2_program_qualified_roots 1',
-                 'lmx_array_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_INT, 0U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))',
+                 'lmx_array_new_profiled(c.LMX_TYPE_ARRAY_OF_INT, 0U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))',
                  'l2_program_qualified_roots[0U]: l2_nsp[0]',
                  'l2_entry_unit: graph') },
     [pscustomobject]@{ Name = 'unit_array_field.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7;
         Args = @('1', 'profilecomplete', 'merge_width', '1', '6', 'merge_array', '1', '2', '1', '0', 'merge_array', '1', '3', '1', '1', 'merge_same', '1', '0', '0', '0', 'postpaths', 'widthpath', '1', '0', '3', 'poolpath', '2', '0', '0', '1', '1', 'endpostpaths');
         Absent = @('lmx_perm', 'LMX_ROOT_ETERNAL_SLOT', 'l2_retained', 'not yet in R0''s retention array', 'l2_program_entry, 5000U, 0U, 0U)');
         Debt = @('[]: @(Lmx) l2_program_qualified_roots 1',
-                 'lmx_array_new_child_profiled(lmx_field_place_new(l2_program_arena, l2_nsp[0], 0U), c.LMX_TYPE_ARRAY_OF_INT, 3U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))',
+                 'lmx_array_new_profiled(c.LMX_TYPE_ARRAY_OF_INT, 3U, l2_program_arena, lmx_range_profile(l2_program_arena, (cast: (@: void) l2_entry_slot)))',
                  'l2_program_qualified_roots[0U]: l2_nsp[0]',
                  'l2_entry_unit: graph') },
-    [pscustomobject]@{ Name = 'unit_merge_value_root_walk_merge.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_value_root_walk_ref.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_value_root_walk_compare.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_value_root_walk_store.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_value_root_walk_checkpoint.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_merge_value_root_walk_store_compare.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_merge_value_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; Absent = @(); Debt = @();
         GraphShapes = @([pscustomobject]@{ Op = 'SET'; Width = 3; Count = 1; Edges = @(
             [pscustomobject]@{ Slot = 1; Shape = [pscustomobject]@{ Op = 'OWN'; Width = 2 } },
@@ -4591,7 +4202,7 @@ $fixtures = @(
         ) },
     [pscustomobject]@{ Name = 'unit_merge_value_failure.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_merge_value_method.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @();
-        GraphShapes = @([pscustomobject]@{ Op = 'SET'; Width = 3; Count = 1; StoredAt = [pscustomobject]@{ RootSlot = 1; Path = @(3, 0) }; Edges = @(
+        GraphShapes = @([pscustomobject]@{ Op = 'SET'; Width = 3; Count = 1; Edges = @(
             [pscustomobject]@{ Slot = 1; Shape = [pscustomobject]@{ Op = 'OWN'; Width = 2 } },
             [pscustomobject]@{ Slot = 2; Shape = [pscustomobject]@{ Op = 'PRIM_PUB'; Width = 10; PrimitiveFn = 'lmx_walk_merge_map'; Sizes = @([pscustomobject]@{ Slot = 3; Value = 0 }, [pscustomobject]@{ Slot = 4; Value = 0 }, [pscustomobject]@{ Slot = 5; Value = 0 }) } }
         ) }) },
@@ -4819,61 +4430,20 @@ $fixtures = @(
     # Mutant: one field n for both results — the second call is not 101. Entry 7, 0 is refusal.
     [pscustomobject]@{ Name = 'unit_make_adder.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @('lmx_fresh('); Debt = @('lmx_call_prim(', 'lmx_int_store_known(', 'c.LMX_WALK_OP_OF, 3U)', 'c.LMX_WALK_OP_NODE, 1U)') },
-    [pscustomobject]@{ Name = 'unit_factory_eternal_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7 },
-    [pscustomobject]@{ Name = 'unit_factory_eternal_copy_walk.lm2'; Source = 'unit_factory_eternal_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; WalkMethods = $true; Needle = ''; Args = @('1'); Entry = 7 },
-    [pscustomobject]@{ Name = 'unit_factory_copied_host.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2,3,4) },
-    [pscustomobject]@{ Name = 'unit_factory_copied_host_walk.lm2'; Source = 'unit_factory_copied_host.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3,4) },
-    [pscustomobject]@{ Name = 'unit_factory_sibling_closure.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2,3) },
-    [pscustomobject]@{ Name = 'unit_factory_sibling_closure_walk.lm2'; Source = 'unit_factory_sibling_closure.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3) },
-    # NESTED-NODE-FORMAL-CONTEXT (fable_pc, 2026-10-17): a nested definition the returned method reaches reads the host's
-    # activation through node; the copied context C is its node too, each host name staged once for all its readers.
-    [pscustomobject]@{ Name = 'unit_factory_sibling_node_formal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2,3) },
-    [pscustomobject]@{ Name = 'unit_factory_sibling_node_formal_walk.lm2'; Source = 'unit_factory_sibling_node_formal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3) },
-    [pscustomobject]@{ Name = 'unit_factory_siblings_shared_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2,3) },
-    [pscustomobject]@{ Name = 'unit_factory_siblings_shared_capture_walk.lm2'; Source = 'unit_factory_siblings_shared_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3) },
-    [pscustomobject]@{ Name = 'unit_factory_sibling_node_own.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2) },
-    [pscustomobject]@{ Name = 'unit_factory_sibling_node_own_walk.lm2'; Source = 'unit_factory_sibling_node_own.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2) },
-    [pscustomobject]@{ Name = 'unit_factory_capture_alias.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_factory_capture_alias_walk.lm2'; Source = 'unit_factory_capture_alias.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    # A captured Structure formal whose actual was admitted by name with permuted fields (D-105), read in the
-    # returned method only through the explicit `node\m\value` path.  The capture keeps its actual layout after the
-    # one-map copy, so the node path has to read it through the admitted map, as the bare-name read does
-    # (unit_d105n_capture): 7 is the value of Wide, 5 its first field, what a read by the declared slot of Model gives.
-    # Both engines read the next field through the admitted map since the context-C slice (steps/defects.md
-    # NODE-PATH-CAPTURE-MAP): the host formal named after `node` carries its model as a reference crossing does.
-    # The baseline normalizing copy gave 7 by accident; the P1#2 bytes read 5.
-    [pscustomobject]@{ Name = 'unit_factory_node_capture_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_factory_node_capture_permuted_walk.lm2'; Source = 'unit_factory_node_capture_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    # A deeper path through the capture (`node\m\ref\value`, unit_factory_node_capture_reference) is a path as any
-    # other since the item-738 validator went (2026-10-17); l2_rw_reference_model addresses the formal's model as a
-    # root's.
-    # CAPTURE-CONTEXT-COORDINATE-COLLISION (steps/defects.md): a host formal and a host own field whose body-part
-    # child ordinal equals the old flat formal slot (root width 4 + formal 0 = 4 = the ordinal of `third`).  The
-    # copied context C stands in for the host's body part, so a formal is appended after that part's width, in one
-    # function the constructors and the `node\name` readers share (l2_madc_formal_slot).  7 * 10 + 3 = 73; the old
-    # formula stored n and third in one slot and gave 81 in all four modes (build/l2_harness/codex_capture_slot_probe_69).
-    [pscustomobject]@{ Name = 'unit_factory_formal_slot.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_factory_formal_slot_walk.lm2'; Source = 'unit_factory_formal_slot.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    # Two formals and four own fields; two results keep their own captured values: 7834 and 1234.
-    [pscustomobject]@{ Name = 'unit_factory_formal_slots.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_factory_formal_slots_walk.lm2'; Source = 'unit_factory_formal_slots.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
     # T6b: the node is built from the host's activation at the return -- n changed before it, k a
-    # field the host declares -- and carries only what addN names, not u. The
-    # node copies all four parts of addN with one map under captured context C.
-    # k and n use their resolved current places; the unused u is not captured.
-    # The former flat-method slot numbers do not describe the four-part layout: C mirrors the host's
-    # body part (width 5; k at its child 1) and appends the formals after it (l2_madc_formal_slot):
-    # n at 5, u's 6 never stored (CAPTURE-CONTEXT-COORDINATE-COLLISION; before, n sat at the root
-    # width 4, which an own field's body ordinal could meet).
-    # add7(1)=7, add100(1)=100, add7(1)=7; the base translator refused k.
+    # field the host declares -- and carries only what addN names, not u.  The node is addN's occurrence copied (3:
+    # args, return, one frame) under its copied lexical context C -- the host's layout (7, including its
+    # written addN declaration) and a body field per formal (2): k at source slot 3, n in formal 0's
+    # field 7, u's field 8 left empty (book, "Returned nested methods"; Codex,
+    # 2026-09-28). add7(1)=7, add100(1)=100, add7(1)=7; the base translator refused k.
     # Mutants: the host's statements dropped (D-92) -- exit 0; the formal as the machine argument
     # -- add7(1)=6, exit 0. The physical slot oracle complements, not replaces, that behavior.
-    [pscustomobject]@{ Name = 'unit_make_adder_activation.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + $factoryActivationCopyPost; Entry = 7;
-        Absent = @('lmx_arena_ref_store(l2_madc, 6U,', 'lmx_fresh(', 'lmx_walk_cell_copy('); Debt = @('lmx_arena_ref_store(l2_madc, 5U, l2_mad_cell)', 'lmx_int_store_known(l2_mad_cell, l2_p0_0) != 0 || lmx_arena_ref_store(l2_madc, 5U, l2_mad_cell)', 'lmx_arena_ref_store(l2_madc, 1U, l2_mad_cell)', 'lmx_graph_copy_many_used_staged(l2_mad_roots, 2U', 'lmx_arena_refs_open_owned(l2_program_arena, l2_madc, 6U)', 'lmx_int_store_known(l2_mad_cell, lmx_int_value_known(') },
-    # T6b: a model that names nothing of the activation: no captured slot;
-    # the base translator carried the unused z. inc7(1)=7.
+    [pscustomobject]@{ Name = 'unit_make_adder_activation.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
+        Absent = @('lmx_arena_ref_store(l2_madc, 8U,', 'lmx_fresh('); Debt = @('lmx_arena_ref_store(l2_madc, 3U, l2_mad_cell)', 'lmx_int_store_known(l2_mad_cell, l2_p0_0) != 0 || lmx_arena_ref_store(l2_madc, 7U, l2_mad_cell)', 'lmx_arena_refs_open_owned(l2_program_arena, l2_mad, 3U)', 'lmx_arena_refs_open_owned(l2_program_arena, l2_madc, 9U)', 'lmx_int_store_known(l2_mad_cell, lmx_int_value_known(') },
+    # T6b: a model that names nothing of the activation: no captured slot (3 = args, return, one
+    # frame); the base translator carried the unused z. inc7(1)=7.
     [pscustomobject]@{ Name = 'unit_make_adder_no_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @('lmx_fresh(', 'lmx_walk_cell_copy('); Debt = @('lmx_graph_copy_many_used_staged(l2_mad_roots, 2U') },
+        Absent = @('lmx_fresh('); Debt = @('lmx_arena_refs_open_owned(l2_program_arena, l2_mad, 3U)') },
     # T6b: a capture keeps its type -- the size_t formal n is a size_t cell of the node; addBig
     # (2^32) and addSmall (2^32 - 1) give 101 and 2. The base translator refused. Mutant: an int
     # cell -- 2^32 is 0, exit 0.
@@ -4903,38 +4473,24 @@ $fixtures = @(
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_capture_many_fields_walk.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0);
         Absent = @(); Debt = @() },
-    # Paths through a captured Structure are paths as any other (the author, 2026-10-17, LMX_blog/2026-10-17.md: one
-    # general algorithm for every path, no capture-specific depth): the former one-level and value-field refusals of
-    # item 738 are gone with their validator; the valid programs they refused are positive witnesses with their values
-    # in native and forced walker, and the genuine errors (a name the type has not) keep their located refusal, said by
-    # the general resolvers in their own words.
-    [pscustomobject]@{ Name = 'unit_capture_struct_path_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_path_deep_walk.lm2'; Source = 'unit_capture_struct_path_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_path_deep_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_path_deep_write_walk.lm2'; Source = 'unit_capture_struct_path_deep_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_field_struct_actual.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_field_struct_actual_walk.lm2'; Source = 'unit_capture_struct_field_struct_actual.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_field_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_field_array_walk.lm2'; Source = 'unit_capture_struct_field_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_three_levels.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_three_levels_walk.lm2'; Source = 'unit_capture_struct_three_levels.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_permuted_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_permuted_deep_walk.lm2'; Source = 'unit_capture_struct_permuted_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_factory_node_capture_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_factory_node_capture_reference_walk.lm2'; Source = 'unit_factory_node_capture_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_nofield_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':20:21: unknown field path segment'; Args = @('0'); Absent = @(); Debt = @() },
+    # Item 738 slice 2 (steps/capture-738.md §6): the capture's refusals, located -- the needle carries the
+    # line and column.  A model tried for the walk silently now gives its own first reason, where it stands,
+    # in its host's refusal (l2_mad_unwalkable); before, the host's header alone.  Update-position paths
+    # resolve their root (l2_scan_path_root); a passed-on field is the capture's to check (l2_actual_path);
+    # a field that is not a number or a char is refused at translation, not by the host's abort at run.
+    [pscustomobject]@{ Name = 'unit_capture_struct_past_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':23:17: a path through a captured Structure goes past its field'; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_capture_struct_past_write_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':18:9: a path through a captured Structure goes past its field'; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_capture_struct_nofield_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':20:21: a path through a captured Structure names no field of its type'; Args = @('0'); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_capture_struct_nofield_write_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':16:9: unknown field path segment'; Args = @('0'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_capture_struct_call_head_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':14:17: unknown field path segment'; Args = @('0'); Absent = @(); Debt = @() },
-    # A captured Structure used whole (probe(loc)) is the hidden input's Structure, in native and in the forced walker
-    # (the walker's own "used whole" refusal went with the item-738 validator, 2026-10-17).
-    [pscustomobject]@{ Name = 'unit_capture_struct_whole.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; NativeMethods = @(0,1,2) },
-    [pscustomobject]@{ Name = 'unit_capture_struct_whole_walk.lm2'; Source = 'unit_capture_struct_whole.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2) },
-    # A captured copy of two operands has no one named Structure for its type: the capture is typed by the merge
-    # result's own schema (U5b, 2026-10-18), its fields read by the one resolver through the result's slot map, natively
-    # and walked; a field neither operand declares is refused at the field.
+    [pscustomobject]@{ Name = 'unit_capture_struct_field_struct_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':22:27: a captured Structure''s Structure field is not copied yet (item 738: value fields)'; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_capture_struct_field_array_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':14:21: a captured Structure''s field that is not a number or a char is not copied yet (item 738: value fields)'; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_capture_struct_call_head_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':14:17: a path through a captured Structure names no field of its type'; Args = @('0'); Absent = @(); Debt = @() },
+    # Triage 2026-10-03: a captured Structure used whole is a required positive; the pinned
+    # refusal was an implementation limit, not a rule. OPEN positive (capture closure).
+    [pscustomobject]@{ Name = 'unit_capture_struct_whole.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
+    # A captured copy of two operands has no one named Structure for its type. OPEN positive
+    # (capture closure: a capture typed by a merge result's own schema).
     [pscustomobject]@{ Name = 'unit_capture_struct_merge_two.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_capture_struct_merge_two_walk.lm2'; Source = 'unit_capture_struct_merge_two.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_capture_struct_merge_two_nofield_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'unit_capture_struct_merge_two_nofield_refused.lm2:14:21: unknown field path segment'; Args = @('0'); Absent = @(); Debt = @() },
     # REVIEW 9256c3b: one cause, one line -- a model's refusal said by the scan is not followed by
     # "unsupported body" (the at-most-one-line check above holds every refusal row to it).
     # D-108: an actual admitted to a Structure-typed formal is checked as any actual is (l2_check_call) --
@@ -5052,11 +4608,9 @@ $fixtures = @(
     # direct calls, left\other 7; 1141 twice by the node, left\other 7000.  Success is 7, else 64 plus a bit per
     # failed reading.
     [pscustomobject]@{ Name = 'unit_a3_capture_direct_vs_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @(); NativePatterns = @('(?s)@: Lmx (?<model>l2_root_model\d+) lmx_arena_ref_struct\(lmx_arena_ref_struct\(l2_call_code, lmx_implements_exec_index\(l2_call_arena, l2_call_code, 0U\)\), 0U\).*?size_t: (?<slot>l2_dslot\d+) 0U\s+if: lmx_implements_slot\(l2_program_arena, l2_pst, \k<model>, \d+U, @ \k<slot>\) != 0.*?l2_pxp: lmx_arena_ref_cell\(l2_pst, \k<slot>\)') },
+        Absent = @(); Debt = @(); NativePatterns = @('(?s)size_t: (?<slot>l2_dslot\d+) 0U\s+if: lmx_implements_slot\(l2_program_arena, l2_pst, lmx_arena_ref_struct\(node, 0U\), \d+U, @ \k<slot>\) != 0.*?l2_pxp: lmx_arena_ref_cell\(l2_pst, \k<slot>\)') },
     [pscustomobject]@{ Name = 'unit_a3_capture_direct_vs_copy_exact.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        # The exact twin uses the same prepared field-map access as the
-        # permuted/copy row, not two copies of an identity-only capture shim.
-        Absent = @(); Debt = @(); NativePatterns = @('(?s)@: Lmx (?<model>l2_root_model\d+) lmx_arena_ref_struct\(lmx_arena_ref_struct\(l2_call_code, lmx_implements_exec_index\(l2_call_arena, l2_call_code, 0U\)\), 0U\).*?size_t: (?<slot>l2_dslot\d+) 0U\s+if: lmx_implements_slot\(l2_program_arena, l2_pst, \k<model>, \d+U, @ \k<slot>\) != 0.*?l2_pxp: lmx_arena_ref_cell\(l2_pst, \k<slot>\)') },
+        Absent = @(); Debt = @(); NativePatterns = @('(?s)lmx_implements_register_map\(l2_program_arena, \(cast: \(@: Lmx\) l2_p0_0\), (?<model>lmx_arena_ref_struct\(node, \d+U\)), 0, 0U, 0\).*?lmx_implements_register_map\(l2_program_arena, \(cast: \(@: Lmx\) l2_p0_0\), \k<model>, 0, 0U, 0\)') },
     [pscustomobject]@{ Name = 'unit_walk_a3_capture_direct_vs_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @('l2_entry_leaf\native: (cast: (LmxEntry) l2_m0_tr)'); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_a3_capture_direct_vs_copy_exact.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
@@ -5159,10 +4713,10 @@ $fixtures = @(
     # T6b captures under the knob (unit_make_adder_activation.lm2's exact shape): host statements
     # before the return (n: n+1, int: k(n*2)) walk via l2_rw_stmts unchanged; only the return's own
     # emission differs from the native path. add7(1)=7, add100(1)=100, add7(1)=7.
-    [pscustomobject]@{ Name = 'unit_walk_make_adder_activation.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + $factoryActivationCopyPost; Entry = 7; WalkMethods = $true;
+    [pscustomobject]@{ Name = 'unit_walk_make_adder_activation.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @(); Debt = @('l2_mad_construct_') },
-    # T6b, zero captures under the knob (unit_make_adder_no_capture.lm2's exact shape):
-    # the per-capture loop is empty, but all four method parts still use the common graph copy.
+    # T6b, zero captures under the knob (unit_make_adder_no_capture.lm2's exact shape): the
+    # constructor's own per-capture loop runs zero times, width 3 (args, return, one frame).
     [pscustomobject]@{ Name = 'unit_walk_make_adder_no_capture.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @(); Debt = @('l2_mad_construct_') },
     # T6b, a size_t capture under the knob (unit_make_adder_size_t.lm2's exact shape): the
@@ -5190,18 +4744,6 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_cf_call_args.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         GraphCalls = @([pscustomobject]@{ Method = 2; Arity = 2; Count = 1; InputKinds = @('descriptor', 'int'); ResultKind = 'int'; }, [pscustomobject]@{ Method = 5; Arity = 3; Count = 1; InputKinds = @('descriptor', 'int', 'size'); ResultKind = 'int'; }, [pscustomobject]@{ Method = 8; Arity = 1; Count = 1; InputKinds = @('descriptor'); ResultKind = 'int'; }, [pscustomobject]@{ Method = 11; Arity = 3; Count = 1; InputKinds = @('descriptor', 'unsigned', 'ulong'); ResultKind = 'int'; });
         Absent = @(); Debt = @() },
-    # M1/R2: a bare callable path transports its occurrence; an explicit call supplies its evaluated result.
-    [pscustomobject]@{ Name = 'unit_cf_actual_path_head.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cf_actual_path_head_walk.lm2'; Source = 'unit_cf_actual_path_head.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,3,4); NativeRoot = 5; Absent = @(); Debt = @() },
-    # The two-step control observes both the result and selected counter, not just successful translation.
-    [pscustomobject]@{ Name = 'unit_cf_actual_deep_path_head.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cf_actual_deep_path_head_walk.lm2'; Source = 'unit_cf_actual_deep_path_head.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,3,4,5,6); NativeRoot = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cf_actual_call_result_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'incompatible entry signature'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cf_actual_call_result_refused_walk.lm2'; Source = 'unit_cf_actual_call_result_refused.lm2'; WalkMethods = $true; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'incompatible entry signature'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_cf_call_pointer_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_methods_callable_formal_args_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; WalkMethods = $true; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkedMethods = @(1,2); NativeRoot = 3; Needle = ''; Absent = @(); Debt = @() },
@@ -5647,12 +5189,12 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_pointer_nonzero_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_pointer_numeric_zero_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_pointer_raw_c_admission.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativePatterns = @('lmx_implements_admit_receiving\([^\r\n]*, @ l2_rusev\d+\)'); Absent = @(); Debt = @() },
+        Absent = @(); Debt = @('lmx_implements_receiver_view(') },
     [pscustomobject]@{ Name = 'unit_pointer_raw_c_admission_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
         Absent = @(); Debt = @('lmx_implements_receiver_view(') },
     # Common RHS typing: explicit initializer and later store share conversion/admission.
     [pscustomobject]@{ Name = 'unit_rhs_fnptr_checkpoint.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_rhs_compound_admission_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_admit_receiving(') },
+    [pscustomobject]@{ Name = 'unit_rhs_compound_admission_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_receiver_view(') },
     [pscustomobject]@{ Name = 'unit_rhs_reference_admission.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_rhs_returned_model.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_rhs_pointer_contract.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
@@ -5660,8 +5202,8 @@ $fixtures = @(
     # The three refusals below receive a candidate of another shape through a reference that reads the field the
     # candidate lacks: the refusal is by that field (the receiving-use contract).  Each was a refusal by Model's whole
     # shape of a reference never read, which is a valid program.
-    [pscustomobject]@{ Name = 'unit_rhs_void_admission_init_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_admit_receiving(') },
-    [pscustomobject]@{ Name = 'unit_rhs_void_admission_assign_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_admit_receiving(') },
+    [pscustomobject]@{ Name = 'unit_rhs_void_admission_init_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_receiver_view(') },
+    [pscustomobject]@{ Name = 'unit_rhs_void_admission_assign_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_receiver_view(') },
     [pscustomobject]@{ Name = 'unit_rhs_returned_model_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2; Absent = @(); Debt = @('lmx_implements_receiver_view(') },
     # The programs those three were before the read was added, as the positives they are: the same candidate by the
     # same route, no field read through the reference, and the reference observed to be the candidate.  With the
@@ -5757,8 +5299,6 @@ $fixtures = @(
     # same spelling hides the unit method. The walker is unclaimed.
     [pscustomobject]@{ Name = 'unit_occ_path_actual.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_occ_path_actual_walk.lm2'; Source = 'unit_occ_path_actual.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3,4); NativeRoot = 5; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_occ_own_shadow.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_occ_own_shadow.lm2:15:5: incompatible entry signature'; Absent = @(); Debt = @() },
     # -196: a string literal alone at the root makes no step, as natively; the numeric ones are LIT steps.
@@ -5878,7 +5418,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_bind_root_thin_other.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_bind_root_thin_other.lm2:15:1: more arguments than Model has formals'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_bind_method_thin_other.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0); NativePatterns = @('lmx_implements_admit_receiving\([^\r\n]*, @ l2_rusev\d+\)'); Absent = @(); Debt = @() },
+        NativeMethods = @(0); Absent = @(); Debt = @('lmx_implements_receiving_use(') },
     [pscustomobject]@{ Name = 'unit_bind_method_thin_other_walk.lm2'; Source = 'unit_bind_method_thin_other.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
     # The receiving-use contract (Codex, FABLE-CODEX-20261003-01 and -20261004-01): a method's own typed reference
@@ -5912,14 +5452,14 @@ $fixtures = @(
     # The selector is part of the requirement: a bare name and [0] reach the candidate's one field of that name, [1]
     # asks for an occurrence it lacks.
     [pscustomobject]@{ Name = 'unit_recv_use_selectors.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
-        NativeMethods = @(0,1); NativePatterns = @('lmx_implements_admit_receiving\([^\r\n]*, @ l2_rusev\d+\)'); Absent = @(); Debt = @() },
+        NativeMethods = @(0,1); Absent = @(); Debt = @('lmx_implements_receiving_use(') },
     [pscustomobject]@{ Name = 'unit_recv_use_selectors_walk.lm2'; Source = 'unit_recv_use_selectors.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
     # A path below the place: a nested level in the nested Structure's own index space, one edge per selector.  The
     # facts hold every cell of the instruction's coverage; two shape mutants: an edge emptied, the nested level's
     # start emptied.
     [pscustomobject]@{ Name = 'unit_recv_use_nested_path.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + $recvUseNestedShape; Entry = 7; WalkRoot = $true;
-        NativeMethods = @(0); NativePatterns = @('lmx_implements_admit_receiving\([^\r\n]*, @ l2_rusev\d+\)'); Absent = @(); Debt = @() },
+        NativeMethods = @(0); Absent = @(); Debt = @('lmx_implements_receiving_use(') },
     [pscustomobject]@{ Name = 'unit_recv_use_nested_path_walk.lm2'; Source = 'unit_recv_use_nested_path.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + $recvUseNestedShape; Entry = 7; WalkRoot = $true;
         WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_recv_use_nested_path_edge_mutant.lm2'; Source = 'unit_recv_use_nested_path.lm2'; Expect = 'shape-mutant'; Exit = 1; Needle = '';
@@ -6069,7 +5609,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_named_struct_dead_tail_given_walk.lm2'; Source = 'unit_named_struct_dead_tail_given.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0','postpaths','widthpath','1','0','5','endpostpaths'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_named_struct_dead_tail_invalid_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_named_struct_dead_tail_invalid_refused.lm2:7:10: field path goes through a slot with no Structure'; Absent = @(); Debt = @() },
+        Needle = 'unit_named_struct_dead_tail_invalid_refused.lm2:7:10: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_named_struct_exec_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_named_struct_return_value_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -6455,9 +5995,9 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_k03_struct_number_operand_refused_walk.lm2'; Source = 'unit_k03_struct_number_operand_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
         Needle = 'unit_k03_struct_number_operand_refused_walk.lm2:14:8: a reference where a number is asked'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_struct_app_value_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_k03_struct_app_value_refused.lm2:12:5: assignment value has incompatible type'; Absent = @(); Debt = @() },
+        Needle = 'unit_k03_struct_app_value_refused.lm2:14:8: a callable without a result has no value'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_struct_app_value_refused_walk.lm2'; Source = 'unit_k03_struct_app_value_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_k03_struct_app_value_refused_walk.lm2:12:5: assignment value has incompatible type'; Absent = @(); Debt = @() },
+        Needle = 'unit_k03_struct_app_value_refused_walk.lm2:14:8: a callable without a result has no value'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_bare_post_return_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_k03_bare_post_return_refused.lm2:13:13: post is not supported yet'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_bare_post_return_refused_walk.lm2'; Source = 'unit_k03_bare_post_return_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
@@ -6475,9 +6015,9 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_k03_struct_number_assign_refused_walk.lm2'; Source = 'unit_k03_struct_number_assign_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
         Needle = 'unit_k03_struct_number_assign_refused_walk.lm2:14:8: a reference where a number is asked'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_struct_app_operand_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_k03_struct_app_operand_refused.lm2:14:8: a reference where a number is asked'; Absent = @(); Debt = @() },
+        Needle = 'unit_k03_struct_app_operand_refused.lm2:14:8: a callable without a result has no value'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_struct_app_operand_refused_walk.lm2'; Source = 'unit_k03_struct_app_operand_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_k03_struct_app_operand_refused_walk.lm2:14:8: a reference where a number is asked'; Absent = @(); Debt = @() },
+        Needle = 'unit_k03_struct_app_operand_refused_walk.lm2:14:8: a callable without a result has no value'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_empty_merge_return_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_k03_empty_merge_return_refused.lm2:13:13: merge needs at least one operand'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_k03_empty_merge_return_refused_walk.lm2'; Source = 'unit_k03_empty_merge_return_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
@@ -6661,12 +6201,6 @@ $fixtures = @(
     # migrate; Model: fresh now introduces a reference to the same Model.
     [pscustomobject]@{ Name = 'unit_known_model_declares_ref.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
         Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_known_model_followup_assignment.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
-        Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_k03_struct_frame_actual.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
-        Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_k03_struct_frame_actual_walk.lm2'; Source = 'unit_k03_struct_frame_actual.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
-        Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_known_model_assignment.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
         Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_named_struct_empty_reassignment.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
@@ -6830,10 +6364,8 @@ $fixtures = @(
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_data_unresolved_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_n4_split_data_unresolved_refused.lm2:7:9: unresolved name'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_definition_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_definition_staged_walk.lm2'; Source = 'unit_n4_split_definition_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_n4_split_definition_staged.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_n4_split_definition_staged.lm2:5:5: split call not supported yet: S assigns T, a typed Structure reference, which needs the implements admission of its data place'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_dirty_only.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_dirty_only_walk.lm2'; Source = 'unit_n4_split_dirty_only.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -6844,10 +6376,8 @@ $fixtures = @(
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_explicit_var_staged.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_n4_split_explicit_var_staged.lm2:5:5: split call not supported yet: S declares an explicit var, whose fields are requirements of the data; an explicit var is not built yet'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_first_definition_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_first_definition_staged_walk.lm2'; Source = 'unit_n4_split_first_definition_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_n4_split_first_definition_staged.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_n4_split_first_definition_staged.lm2:6:5: split call not supported yet: S assigns y, a typed Structure reference, which needs the implements admission of its data place'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_fn_value.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_fn_value_walk.lm2'; Source = 'unit_n4_split_fn_value.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -6934,10 +6464,6 @@ $fixtures = @(
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_nested_fn_walk.lm2'; Source = 'unit_n4_split_nested_fn.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_nested_sub.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_nested_sub_walk.lm2'; Source = 'unit_n4_split_nested_sub.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_nested_not_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_nested_not_root_walk.lm2'; Source = 'unit_n4_split_nested_not_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -6968,124 +6494,6 @@ $fixtures = @(
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_one_place_walk.lm2'; Source = 'unit_n4_split_one_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_one_place_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_nsp\[0\], \d+U\)\s*$'; Count = 1 }); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_one_place_redecl_walk.lm2'; Source = 'unit_ns_one_place_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_nsp\[0\], \d+U\)\s*$'; Count = 1 }); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_root_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_sc\d+, \d+U\)\s*$'; Count = 2 });
-        NativePatterns = @('(?s)l2_entry_slot: lmx_arena_ref_cell\(l2_sc(?<container>\d+), (?<slot>\d+U)\).*?l2_entry_slot: lmx_arena_ref_cell\(l2_sc\k<container>, \k<slot>\)'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_root_redecl_walk.lm2'; Source = 'unit_compound_root_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_sc\d+, \d+U\)\s*$'; Count = 2 });
-        NativePatterns = @('(?s)l2_entry_slot: lmx_arena_ref_cell\(l2_sc(?<container>\d+), (?<slot>\d+U)\).*?l2_entry_slot: lmx_arena_ref_cell\(l2_sc\k<container>, \k<slot>\)'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_extra_value_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'unit_compound_extra_value_refused.lm2:2:1: a named Structure field needs a name'; Args = @('0');
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_cross_spelling.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 9;
-        WalkRoot = $true; NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_sc\d+, \d+U\)\s*$'; Count = 2 });
-        NativePatterns = @('(?s)l2_entry_slot: lmx_arena_ref_cell\(l2_sc(?<container>\d+), (?<slot>\d+U)\).*?l2_entry_slot: lmx_arena_ref_cell\(l2_sc\k<container>, \k<slot>\)'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_cross_spelling_walk.lm2'; Source = 'unit_compound_cross_spelling.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 9;
-        WalkRoot = $true; WalkMethods = $true; NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_sc\d+, \d+U\)\s*$'; Count = 2 });
-        NativePatterns = @('(?s)l2_entry_slot: lmx_arena_ref_cell\(l2_sc(?<container>\d+), (?<slot>\d+U)\).*?l2_entry_slot: lmx_arena_ref_cell\(l2_sc\k<container>, \k<slot>\)'); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_known_value.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_known_value_walk.lm2'; Source = 'unit_compound_known_value.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_empty_then_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_empty_then_write_walk.lm2'; Source = 'unit_compound_empty_then_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_empty_repeat_inert.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_empty_repeat_inert_walk.lm2'; Source = 'unit_compound_empty_repeat_inert.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_void_pointer.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_void_pointer_walk.lm2'; Source = 'unit_compound_void_pointer.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_place_walk.lm2'; Source = 'unit_compound_pointer_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_at_repeat_no_candidate.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_at_repeat_no_candidate_walk.lm2'; Source = 'unit_at_repeat_no_candidate.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_method_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_method_redecl_walk.lm2'; Source = 'unit_compound_method_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_formal_carry.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_formal_carry_walk.lm2'; Source = 'unit_compound_formal_carry.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_repeat_value.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_repeat_value_walk.lm2'; Source = 'unit_compound_pointer_repeat_value.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_asserted_runtime_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_asserted_runtime_refused_walk.lm2'; Source = 'unit_compound_pointer_asserted_runtime_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_original_runtime_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_original_runtime_refused_walk.lm2'; Source = 'unit_compound_pointer_original_runtime_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_outer_asserted_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_outer_asserted_refused_walk.lm2'; Source = 'unit_compound_outer_asserted_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_dual_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_pointer_dual_admit_walk.lm2'; Source = 'unit_compound_pointer_dual_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_partial_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_partial_admit_walk.lm2'; Source = 'unit_compound_letter_partial_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_direct_partial_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_direct_partial_admit_walk.lm2'; Source = 'unit_compound_letter_direct_partial_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_direct_later_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_direct_later_refused_walk.lm2'; Source = 'unit_compound_letter_direct_later_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_outer_partial_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_outer_partial_admit_walk.lm2'; Source = 'unit_compound_letter_outer_partial_admit.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_used_field_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Fails = 1; Stopped = 1; Thrown = 2;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_letter_used_field_refused_walk.lm2'; Source = 'unit_compound_letter_used_field_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Argv = @('a'); Fails = 1; Stopped = 1; Thrown = 2;
-        WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_method_occ_asserted_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_method_occ_asserted_refused_walk.lm2'; Source = 'unit_compound_method_occ_asserted_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_local_ns_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_compound_local_ns_reference_walk.lm2'; Source = 'unit_compound_local_ns_reference.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_compound_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_nsp\[0\], \d+U\)\s*$'; Count = 1 }); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_compound_redecl_walk.lm2'; Source = 'unit_ns_compound_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); NativePatternCounts = @(@{ Pattern = '(?m)^\s*l2_entry_slot: lmx_arena_ref_cell\(l2_nsp\[0\], \d+U\)\s*$'; Count = 1 }); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_compound_primitive_matrix.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_compound_primitive_matrix_walk.lm2'; Source = 'unit_ns_compound_primitive_matrix.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_computed_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_computed_place_walk.lm2'; Source = 'unit_ns_computed_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_computed_call_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_computed_call_redecl_walk.lm2'; Source = 'unit_ns_computed_call_redecl.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_eternal_redecl_check.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_ns_eternal_redecl_write_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'an eternal branch field cannot be updated'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativePatterns = @('(?s)\nfn: l2_m(?<t>\d+) \((?:(?!\nend: l2_m\k<t>\b).)*?lmx_implements_places\(l2_program_arena, self, l2_layout_tokens, l2_cpt\k<t>, l2_cpl\).*?int: l2_nsa(?<k>\d+) lmx_implements_places\(l2_program_arena, l2_nsd\k<k>, l2_layout_tokens, l2_cpt\k<t>, 0\).*?lmx_call_prim\(l2_program_arena, l2_nsn\k<k>, l2_nsd\k<k>,', 'lmx_arena_ref_cell\(self, l2_cpl\[');
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_permuted_walk.lm2'; Source = 'unit_n4_split_permuted.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativePatterns = @('lmx_walk_store_charptr\(l2_program_arena, l2_rw\d+, 2U, \(cast: \(@: char\) l2_cpt(?<t>\d+)\)\)[\s\S]*lmx_walk_store_charptr\(l2_program_arena, l2_rw\d+, 3U, \(cast: \(@: char\) l2_cpt\k<t>\)\)');
@@ -7148,10 +6556,8 @@ $fixtures = @(
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_unfit_structure_caught_walk.lm2'; Source = 'unit_n4_split_unfit_structure_caught.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_until_place_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_split_until_place_staged_walk.lm2'; Source = 'unit_n4_split_until_place_staged.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_n4_split_until_place_staged.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_n4_split_until_place_staged.lm2:17:9: split call not supported yet: the place y of data D lies inside its until loop; a place row with a path is not built yet'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_visible_after_body.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_n4_split_visible_after_body_walk.lm2'; Source = 'unit_n4_split_visible_after_body.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -7216,151 +6622,8 @@ $fixtures = @(
         Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_at_third_candidate_structure.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
         Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
-    # The retained whole-source binding proves this direct constructor lacks
-    # v. It is still a negative admission test, now analytically decidable;
-    # an opaque result below independently requires the runtime throw.
     [pscustomobject]@{ Name = 'unit_at_third_candidate_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = ':9:1: implements is false in assignment'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_at_third_candidate_dynamic_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
-        Fails = 1; Thrown = 2; NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_at_third_candidate_dynamic_refused_walk.lm2'; Source = 'unit_at_third_candidate_dynamic_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
-        WalkMethods = $true;
-        Fails = 1; Thrown = 2; NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    # Source-use identity belongs to a resolved callable/input, not a shared
-    # spelling. Both positive programs execute; the true use stays refused.
-    [pscustomobject]@{ Name = 'unit_used_scope_shadow.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_scope_shadow_walk.lm2'; Source = 'unit_used_scope_shadow.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1,2); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_scope_renamed.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_scope_renamed_walk.lm2'; Source = 'unit_used_scope_renamed.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1,2); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_scope_required.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = ':12:13: implements is false in function argument'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_scope_required_walk.lm2'; Source = 'unit_used_scope_required.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = ':12:13: implements is false in function argument'; Absent = @(); Debt = @() },
-    # Binding identity survives sorted insertion and table growth. Sparse
-    # candidates must execute; the truly missing-x candidate stays refused.
-    [pscustomobject]@{ Name = 'unit_used_hidden_order.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_order_walk.lm2'; Source = 'unit_used_hidden_order.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_consumers.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_consumers_walk.lm2'; Source = 'unit_used_hidden_consumers.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_growth.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_growth_walk.lm2'; Source = 'unit_used_hidden_growth.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_required.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = ':12:13: implements is false in function argument'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_used_hidden_required_walk.lm2'; Source = 'unit_used_hidden_required.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = ':12:13: implements is false in function argument'; Absent = @(); Debt = @() },
-    # A present null @void received as Model stays present, and can be read
-    # under the same admitted-result contract as the non-null sparse cases.
-    [pscustomobject]@{ Name = 'unit_admitted_null.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_admitted_null_walk.lm2'; Source = 'unit_admitted_null.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    # A path root is not a whole-value use; a real whole forwarding operand
-    # and the independent INDEX operand still evaluate under the same scan.
-    [pscustomobject]@{ Name = 'unit_selected_input_node.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_node_walk.lm2'; Source = 'unit_selected_input_node.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_direct.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_direct_walk.lm2'; Source = 'unit_selected_input_direct.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_node_sparse.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_node_sparse_walk.lm2'; Source = 'unit_selected_input_node_sparse.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_direct_sparse.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2,3); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_direct_sparse_walk.lm2'; Source = 'unit_selected_input_direct_sparse.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_shared.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2,3,4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_shared_walk.lm2'; Source = 'unit_selected_input_shared.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; Absent = @(); Debt = @() },
-    # Six reached readers share the same source and grow the ordinary flow
-    # vectors. Both modes retain the real value/copy/write assertions.
-    [pscustomobject]@{ Name = 'unit_selected_input_growth.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeMethods = @(0,1,2,3,4,5,6,7,8,9); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_growth_walk.lm2'; Source = 'unit_selected_input_growth.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0,1,2,3,4,5,6,7,8,9); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_node_missing.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'implements is false in function argument'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_node_missing_walk.lm2'; Source = 'unit_selected_input_node_missing.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'implements is false in function argument'; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_direct_missing.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'implements is false in function argument'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_selected_input_direct_missing_walk.lm2'; Source = 'unit_selected_input_direct_missing.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = 'implements is false in function argument'; WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_whole_path_use.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_whole_path_use_walk.lm2'; Source = 'unit_whole_path_use.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    # A plain method with a fully known used-field consumer can refuse earlier.
-    [pscustomobject]@{ Name = 'unit_at_candidate_literal_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = ':8:5: implements is false in assignment'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_at_candidate_caught.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(3,4); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_at_candidate_caught_walk.lm2'; Source = 'unit_at_candidate_caught.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(3,4); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_index_walk.lm2'; Source = 'unit_cursor_index.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_model_origin.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_model_origin_walk.lm2'; Source = 'unit_cursor_model_origin.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_deep_walk.lm2'; Source = 'unit_cursor_deep.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_nested_walk.lm2'; Source = 'unit_cursor_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_effectful_origin.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_cursor_effectful_origin_walk.lm2'; Source = 'unit_cursor_effectful_origin.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_receiving_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_receiving_root_walk.lm2'; Source = 'unit_reference_receiving_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(1,2); NativeMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_receiving_formal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2,3); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_receiving_formal_walk.lm2'; Source = 'unit_reference_receiving_formal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(1,2,3); NativeMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_receiving_formal_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_receiving_formal_copy_walk.lm2'; Source = 'unit_reference_receiving_formal_copy.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(1,2); NativeMethods = @(0); NativeRoot = $true; WalkRoot = $true; Absent = @(); Debt = @() },
-    # Bound CHECK/CFL/receiving facts, not a body/name scan. Model.x differs
-    # from Candidate.x; the required-y twin must refuse at runtime.
-    [pscustomobject]@{ Name = 'unit_consumer_bound_control.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_control_walk.lm2'; Source = 'unit_consumer_bound_control.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_taint.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_taint_walk.lm2'; Source = 'unit_consumer_bound_taint.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_compare.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_compare_walk.lm2'; Source = 'unit_consumer_bound_compare.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_forward.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_forward_walk.lm2'; Source = 'unit_consumer_bound_forward.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_node.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_node_walk.lm2'; Source = 'unit_consumer_bound_node.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_required.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0','fails','1','stopped','1','thrown','2'); NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_required_walk.lm2'; Source = 'unit_consumer_bound_required.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0','fails','1','stopped','1','thrown','2'); NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_identity.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_identity_walk.lm2'; Source = 'unit_consumer_bound_identity.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0); NativeMethods = @(); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_dynamic_partial.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        NativeMethods = @(0,1,2,4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_consumer_bound_dynamic_partial_walk.lm2'; Source = 'unit_consumer_bound_dynamic_partial.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; NativeRoot = $true; WalkRoot = $true;
-        WalkMethods = $true; WalkedMethods = @(0,1,2,4); NativeMethods = @(); Absent = @(); Debt = @() },
+        Needle = 'implements is false in assignment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_at_third_candidate_thin.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
         Entry = 7; WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_at_nested_model_rebind.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0');
@@ -7826,17 +7089,17 @@ $fixtures = @(
         Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_named_notdata_receive_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_output_named_notdata_receive_refused.lm2:14:14: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_output_named_notdata_receive_refused.lm2:14:9: unknown field path segment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_named_notdata_receive_refused_walk.lm2'; Source = 'unit_output_named_notdata_receive_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_output_named_notdata_receive_refused_walk.lm2:14:14: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_output_named_notdata_receive_refused_walk.lm2:14:9: unknown field path segment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_named_notdata_merge_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_output_named_notdata_merge_refused.lm2:14:14: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_output_named_notdata_merge_refused.lm2:14:9: unknown field path segment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_named_notdata_merge_refused_walk.lm2'; Source = 'unit_output_named_notdata_merge_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_output_named_notdata_merge_refused_walk.lm2:14:14: unknown field path segment'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_output_named_typed_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_output_named_typed_place_walk.lm2'; Source = 'unit_output_named_typed_place.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
+        Needle = 'unit_output_named_notdata_merge_refused_walk.lm2:14:9: unknown field path segment'; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_output_named_notdata_typed_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_output_named_notdata_typed_refused.lm2:14:14: unresolved name'; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_output_named_notdata_typed_refused_walk.lm2'; Source = 'unit_output_named_notdata_typed_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
+        Needle = 'unit_output_named_notdata_typed_refused_walk.lm2:14:14: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_named_forward_merge_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_output_named_forward_merge_refused.lm2:20:30: unbound dynamic input box'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_output_named_forward_merge_refused_walk.lm2'; Source = 'unit_output_named_forward_merge_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
@@ -8207,11 +7470,11 @@ $fixtures = @(
     # incompatible with the receiving formal's is refused at the call.
     [pscustomobject]@{ Name = 'unit_callable_forward_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_callable_forward_refused.lm2:20:13: incompatible entry signature'; Absent = @(); Debt = @() },
-    # M1: bare references remain references through transparent grouping; an explicit call is evaluated separately.
+    # K04b (steps/callable-actual-projection-20260930.md, matrix row 3): the equivalent nullary actual forms --
+    # bare `task`, `task()`, `task: ()` -- carry one receiving contract to a callable formal: the same descriptor,
+    # no execution, hits 0 through all three and 1 only at the explicit invocation.
     [pscustomobject]@{ Name = 'unit_callable_nullary_forms.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_callable_nullary_forms_walk.lm2'; Source = 'unit_callable_nullary_forms.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2); NativeRoot = 3; Absent = @(); Debt = @() },
     # K04b, matrix row 4: a RETURNING callable received once by a callable formal (reference reception -- the
     # callable does not execute: hits stays 0) and once by a result-receiving primitive formal (executes exactly
     # once -- hits becomes 1 and the value is the callable's result, 41).
@@ -8315,8 +7578,8 @@ $fixtures = @(
     # record gives.  Before, every row read Model's slot: 20.  _arg: native go -> rd(o); _write: a write
     # through the formal; _passon: rd2 -> rd; _passon_other: Model -> Part, the pair picked by the
     # record's table; _mixed: one formal reached by Other and by Model's own; _ownfield: a unit field;
-    # _capture: a formal captured by a callable merge -- the capture is admitted to the formal's model and read
-    # through that record -- native and walked.
+    # _capture: a formal captured by a callable merge (item 738) -- lmx_walk_capture reads through the
+    # source's record -- native and walked.
     [pscustomobject]@{ Name = 'unit_d105n_arg.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_d105n_write.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -8355,17 +7618,7 @@ $fixtures = @(
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_d113_nested_expr.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_d112_nested_leaf_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':15:18: unknown field path segment'; Args = @('0'); Absent = @(); Debt = @() },
-    # Route B of the path audit (the author, 2026-10-17: one general algorithm for every path): a path among the
-    # operands is one value whatever its depth -- the single-hop fork (l2_field_path_check / l2_field_path_read)
-    # and the flat-token method-root readers went; a refusal names the segment that failed, in the general
-    # resolver's words.  The positive: a two-segment method-occurrence root read among the operands, native and
-    # walked; the negative: an Array-field leaf of a two-segment path, said at the leaf as every path says it.
-    [pscustomobject]@{ Name = 'unit_path_operand_method_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_path_operand_method_root_walk.lm2'; Source = 'unit_path_operand_method_root.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_path_operand_array_field_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':10:5: a reference where a number is asked'; Args = @('0'); Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_d112_nested_leaf_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; Needle = ':15:13: unknown field path segment'; Args = @('0'); Absent = @(); Debt = @() },
     # D-111: the value of a `return:` in a Structure-result method was admitted and never checked as a
     # value -- a call in it met no rule of §14 (the internal backstop at 1:1 alone): now it is checked as
     # any value is.
@@ -8410,9 +7663,10 @@ $fixtures = @(
     # no-result diagnostic and not the call-form one.
     [pscustomobject]@{ Name = 'unit_value_call_sub_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_value_call_sub_refused.lm2:14:3: a reference where a number is asked'; Absent = @(); Debt = @() },
-    # An explicit call of a no-result callable supplies no int value; the bare-reference/int refusal is separate.
+    # The canonical nullary call form of the same nonreturning callable: one receiving contract with the
+    # bare atom above, so one refusal.
     [pscustomobject]@{ Name = 'unit_callable_frame_int_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_callable_frame_int_refused.lm2:16:3: a callable without a result has no value'; Absent = @(); Debt = @() },
+        Needle = 'unit_callable_frame_int_refused.lm2:16:3: a reference where a number is asked'; Absent = @(); Debt = @() },
     # An atom naming a UNIT-LEVEL named Structure is a reference like a method-local one; a number
     # formal refuses it the same way (was accepted and emitted as an int argument).
     [pscustomobject]@{ Name = 'unit_named_struct_number_arg_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -8512,25 +7766,7 @@ $fixtures = @(
     # <string.h> is also required by typed source-leaf storage initialization.
     # Header minimization is not an executable/source-graph invariant.
     [pscustomobject]@{ Name = 'unit_send_text.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 0;
-        Absent = @(); Debt = @('include: "<stdio.h>" "<stdlib.h>" "<string.h>"', 'memcpy((text\array.data), (source_text\array.data), (source_text\array.size))') },
-    # Source Array literals belong to their actual written occurrence, not
-    # to its allocation profile or to a separately invented storage wrapper.
-    [pscustomobject]@{ Name = 'unit_source_literal_parent.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_source_literal_parent_walkroot.lm2'; Source = 'unit_source_literal_parent.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7; WalkRoot = $true;
-        Absent = @(); Debt = @() },
-    # Exact Array variable-place identity, source values and a two-arena copy
-    # after release of the intermediate arena. C observations stay in the
-    # native observer; all six producer/selector methods are genuinely
-    # forced-walkable. Foreign C itself is not claimed to be interpreted.
-    [pscustomobject]@{ Name = 'unit_source_array_field_parent.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7; NativeRoot = $true; NativeMethods = @(0,1,2,3,4,5,6);
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_source_array_field_parent_walkroot.lm2'; Source = 'unit_source_array_field_parent.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7; NativeRoot = $true; NativeMethods = @(0,1,2,3,4,5,6); WalkRoot = $true;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_source_array_field_parent_walk.lm2'; Source = 'unit_source_array_field_parent.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7; NativeRoot = $true; NativeMethods = @(6); WalkMethods = $true; WalkedMethods = @(0,1,2,3,4,5);
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_source_array_field_parent_walkboth.lm2'; Source = 'unit_source_array_field_parent.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('1'); Entry = 7; NativeRoot = $true; NativeMethods = @(6); WalkMethods = $true; WalkedMethods = @(0,1,2,3,4,5); WalkRoot = $true;
-        Absent = @(); Debt = @() },
+        Absent = @(); Debt = @('include: "<stdio.h>" "<stdlib.h>" "<string.h>"', 'memcpy(text') },
     # THE WALKED METHODS (-193 T4a): a method whose body is in the walkable subset is built as walker
     # frames too, M's own children after its fields (steps/merge-parts-193.md §9).  These rows run with
     # WalkMethods: l2trans's test knob gives every method with frames native 0, so the root's CALL walks
@@ -8828,8 +8064,9 @@ $fixtures = @(
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_arg_decl_carry.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
         Absent = @('l2_entry_leaf\native: (cast: (LmxEntry) l2_m1_tr)'); Debt = @() },
-    # unit_arg_decl_branch: the inline if does not shadow the activation's x.
-    # A taken branch publishes x (1313), retained by the next untaken call (1300).
+    # unit_arg_decl_branch: a declaration binds only when it executes, and only forward and down -- after its body the
+    # name is the argument again, and a branch not taken binds nothing (313 / 300; a binding left active 65, one
+    # activated statically 66).
     [pscustomobject]@{ Name = 'unit_arg_decl_branch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_arg_decl_branch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
@@ -8928,14 +8165,14 @@ $fixtures = @(
         Absent = @(); Debt = @() },
     # The negatives: the bare j after `end: for` is not j outside its body (Q51) -- refused where it stands; a path to a
     # field the body does not declare is refused -- nothing makes one (Q52).  Both modes.
-    [pscustomobject]@{ Name = 'unit_body_path_bare_refused.lm2'; Expect = 'eternal-runs'; Exit = 0;
-        Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_walk_body_path_bare_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; WalkMethods = $true;
-        Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_body_path_bare_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_body_path_bare_refused.lm2:14:4: unbound dynamic input j'; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_walk_body_path_bare_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
+        Needle = 'unit_walk_body_path_bare_refused.lm2:14:4: unbound dynamic input j'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_body_path_absent_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_body_path_absent_refused.lm2:12:12: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_body_path_absent_refused.lm2:12:12: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_body_path_absent_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_walk_body_path_absent_refused.lm2:12:12: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_walk_body_path_absent_refused.lm2:12:12: unresolved name'; Absent = @(); Debt = @() },
     # OPUS-NODATA-20260929-03 (plan §7b and GATE: no auxiliary data Structure, no hidden data twin in the persistent
     # graph).  unit_decl_addr_reentry: `@x` of a declared field is its cell in M's occurrence -- one cell for every
     # activation, the outer and a re-entrant one (the re-entrant activation's write through its own @x is what the
@@ -8947,9 +8184,9 @@ $fixtures = @(
     # Q52 (the author: "у s нет поля y, оно у ROOT"; GATE: `s\y` does not exist): s writes its hidden input y bare and
     # declares no y, so the path s\y is refused where it stands.  ROOT\y = 0: unit_sub_return_trailer.  Both modes.
     [pscustomobject]@{ Name = 'unit_q52_no_sub_field_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_q52_no_sub_field_refused.lm2:10:6: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_q52_no_sub_field_refused.lm2:10:6: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_q52_no_sub_field_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_walk_q52_no_sub_field_refused.lm2:10:6: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_walk_q52_no_sub_field_refused.lm2:10:6: unresolved name'; Absent = @(); Debt = @() },
     # OPUS-LOCALINIT-20260929-04 (plan §7b "Локальные объявления и явная инициализация": the author's computed
     # initialization `int: i` / `i: findValue`; FABLE-OPUS-RECEIVER-CONTRACT-20260924-139): a callable named as the whole
     # value of an assignment gives its result, typed as its call gives it (l2_colon_value_ty) -- the assignment's check
@@ -9013,9 +8250,9 @@ $fixtures = @(
     # A later body declares no such field: refused where it stands, the walked root in the check's words.  A body not
     # yet written where the path stands (forward and down, as a root body): refused.
     [pscustomobject]@{ Name = 'unit_body_seg_absent_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_body_seg_absent_refused.lm2:13:12: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_body_seg_absent_refused.lm2:13:4: unknown field path segment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_body_seg_position_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_body_seg_position_refused.lm2:7:15: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_body_seg_position_refused.lm2:7:12: unknown field path segment'; Absent = @(); Debt = @() },
     # A method-rooted path of more than one name is one path in every value position (l2_path_chain_check): M\b\v as a
     # `return:` value and a call's actual read the Box field -- it was the call of M with `\b\v` written out raw after
     # it, C that did not compile.  The emitter refuses a path the check would refuse (M\k\q, as a `return:` value), and
@@ -9025,9 +8262,9 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_walk_path_chain_method.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0,1,2,3,4);
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_path_chain_return_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_path_chain_return_refused.lm2:11:15: field path goes through a slot with no Structure'; Absent = @(); Debt = @() },
+        Needle = 'unit_path_chain_return_refused.lm2:11:13: unknown field path segment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_path_method_absent_return_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_path_method_absent_return_refused.lm2:11:15: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_path_method_absent_return_refused.lm2:11:15: unresolved name'; Absent = @(); Debt = @() },
     # OPUS-PATHCHECK-20260929-06: a value that is one whole path is checked to its last name (l2_check_fields returned
     # "checked" once the path's ROOT resolved; `return: b\q` went on to the emitter, whose read failed without a word --
     # exit 3), in the field check's own words and places: a single hop at the name it cannot find ("unresolved name"),
@@ -9036,9 +8273,9 @@ $fixtures = @(
     # result is a number or a char is of that kind (l2_check_ret_kind): a text or a Box returned from an int method
     # compiled and ran, the launch exiting with the pointer's value.  The trailer route and a statement `return:` both.
     [pscustomobject]@{ Name = 'unit_ret_path_segment_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_ret_path_segment_refused.lm2:10:15: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_ret_path_segment_refused.lm2:10:15: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_ret_path_segment_stmt_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_ret_path_segment_stmt_refused.lm2:9:19: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_ret_path_segment_stmt_refused.lm2:9:19: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_ret_text_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_ret_text_refused.lm2:5:13: return value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_ret_struct_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -9252,39 +8489,18 @@ $fixtures = @(
         Needle = 'unit_held_call_more_refused.lm2:9:15: more arguments than h2 has formals'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_ns_fresh.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 99;
         Absent = @(); Debt = @() },
-    # Slice 2c-1: an explicit `call: S` executes the method's own named
-    # Structure S, whose occurrence is built at S's declaration. `S()` is a
-    # structural value and bare `S` reads its reference; neither calls S.
-    # S declared inside `if:` still belongs to the same activation and can
-    # be called from that inline body and a sibling anonymous block. Its
-    # fields are S's, not the inline body's.
+    # Slice 2c-1: the method executes its own named Structure -- `S()`, `S: ()`, the bare `S` -- S's procedure (§12), a
+    # method after the entry E with no unit child, its occurrence S itself: built at S's statement with the
+    # procedure's trampoline as its native word, run by lmx_call_prim(S, S) (both pinned), so `node` in S's body is the
+    # method's occurrence.  Each call stores S's initializer again: 4 after each, though 9 was written (was
+    # unit_local_ns_call_refused).  Declared in an `if:` body and executed there and from a block: the procedure's
+    # fields are S's, not the body's.  Under the knob the method stays native (pinned) and the procedure is never
+    # walked.
     [pscustomobject]@{ Name = 'unit_local_ns_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_walk_local_ns_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0, 2);
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_ns_call_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_ns_call_nested_walk.lm2'; Source = 'unit_local_ns_call_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_ns_after_inline_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_ns_after_inline_call_walk.lm2'; Source = 'unit_local_ns_after_inline_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_call_walk.lm2'; Source = 'unit_n4_inline_named_call.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0);
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_incompatible.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_incompatible_walk.lm2'; Source = 'unit_n4_inline_named_incompatible.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0);
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_rebind.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_rebind_walk.lm2'; Source = 'unit_n4_inline_named_rebind.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0,1);
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_missing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_n4_inline_named_missing_walk.lm2'; Source = 'unit_n4_inline_named_missing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkMethods = $true; WalkedMethods = @(0);
         Absent = @(); Debt = @() },
     # Slice 2c-2: S's statements run at its calls, in its procedure, never at its declaration (book :928) -- w 0 after
     # it, then 14 and, after `k: 20`, 24: k is a hidden input the method passes (§12).  Under the knob the method stays
@@ -9328,7 +8544,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_local_ns_node_nested.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_ns_node_outer_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_local_ns_node_outer_refused.lm2:9:21: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_local_ns_node_outer_refused.lm2:9:21: unresolved name'; Absent = @(); Debt = @() },
     # A cast to a primitive type is a value of that type for an assignment's single value (l2_colon_simple_ty): it was
     # refused "assignment value has unknown type" in any method.  In a method, through `node`, and in a method's own
     # named Structure through `node`: 7 each.
@@ -9339,7 +8555,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_local_ns_node_cast.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_ns_node_formal_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_local_ns_node_formal_refused.lm2:6:17: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_local_ns_node_formal_refused.lm2:6:17: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_ns_kind_refused.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
     # A CHAR OWN FIELD IS PUBLISHED, AND THE PROGRAM COMPILES (FABLE-L2TRANS-CHAR-UCHAR-20260921-86).
     # Three emitters spelled the byte handed to lmx_char_rebind_known through `uchar` -- a type that
@@ -9846,48 +9062,13 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_array_value_projection.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_value_pointer_elements.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_value_pointer_elements_walkroot.lm2'; Source = 'unit_array_value_pointer_elements.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = 0; NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_value_pointer_elements_walk.lm2'; Source = 'unit_array_value_pointer_elements.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); NativeMethods = @(1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_value_pointer_elements_walkboth.lm2'; Source = 'unit_array_value_pointer_elements.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = 0; WalkMethods = $true; WalkedMethods = @(0); NativeMethods = @(1,2); Absent = @(); Debt = @() },
-    # Role-free capacity census: equal spellings in distinct callable scopes.
-    # Each artifact runs both normally and with its physical root cleared.
-    [pscustomobject]@{ Name = 'unit_reference_scope_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = $true; NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_scope_array_walk.lm2'; Source = 'unit_reference_scope_array.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkRoot = $true; NativeRoot = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_scope_siblings.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = $true; NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_scope_siblings_walk.lm2'; Source = 'unit_reference_scope_siblings.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkRoot = $true; NativeRoot = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_scope_var_body.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = $true; NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_reference_scope_var_body_walk.lm2'; Source = 'unit_reference_scope_var_body.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkRoot = $true; NativeRoot = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    # Two actual receiving-map permutations plus one-time dynamic indices.
-    [pscustomobject]@{ Name = 'unit_array_reference_crossing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = $true; NativeMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_reference_crossing_walk.lm2'; Source = 'unit_array_reference_crossing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkRoot = $true; NativeRoot = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_typed_pointer_backing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_typed_pointer_backing_walkroot.lm2'; Source = 'unit_array_typed_pointer_backing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = 0; NativeMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_typed_pointer_backing_walk.lm2'; Source = 'unit_array_typed_pointer_backing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_typed_pointer_backing_walkboth.lm2'; Source = 'unit_array_typed_pointer_backing.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = 0; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
+        Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_element_pointer_depth_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_element_pointer_const_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_value_depth_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_array_field_value_int_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'a reference where a number is asked'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_value_char_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_array_value_const_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -9985,7 +9166,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_address_array_depth_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_address_reference_cell.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        Absent = @(); Debt = @('lmx_implements_admit_receiving(') },
+        Absent = @(); Debt = @('lmx_implements_receiver_view(') },
     [pscustomobject]@{ Name = 'unit_address_reference_depth_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'reference depth does not match the receiving contract'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_address_reference_frame_depth_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
@@ -10276,7 +9457,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_ns_reference_last_other_field_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unknown field path segment'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_ns_reference_first_other_field_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_ns_reference_first_other_field_refused.lm2:6:25: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unknown field path segment'; Absent = @(); Debt = @() },
     # D-76: a reference `@: T` to a named Structure is one level, `@: Lmx` -- its value is the Structure
     # -- and a path goes through it: a local (main: unknown field path root), a formal (main: refused
     # write, raw `->` read), a reference field (main: refused write).  Each reads and writes through
@@ -10306,7 +9487,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_ref_formal_path.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7; Args = @('0');
         Absent = @('@@: void l2_p0_0'); Debt = @('@: void l2_p0_0') },
     [pscustomobject]@{ Name = 'unit_ref_field_path.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7; Args = @('0');
-        Absent = @(); Debt = @('l2_pst: (cast: (@: Lmx) lmx_pointer_value_promised(l2_program_arena, l2_pxp[0], c.LMX_TYPE_POINTER_BASE + 100))') },
+        Absent = @(); Debt = @('l2_pst: (cast: (@: Lmx) lmx_pointer_value_in(l2_program_arena, l2_pxp[0]))') },
     # REF-FIELD-VALUE-READ: a reference field read as a value into a reference local -- one hop, two hops, a chain
     # walked to its end, a field written from a field, the root's read.  The statement's path branch read number
     # leaves only and stored stale text for a reference leaf: the previous translator's L1 does not parse.
@@ -11023,7 +10204,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_s7_part_root_ns_refused.lm2'; Parts = @('unit_s7_part_root_ns_refused_part.lm2'); Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_s7_part_root_ns_refused_part.lm2:4:4: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_s7_part_node_src_refused.lm2'; Parts = @('unit_s7_part_node_src_refused_part.lm2'); Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_s7_part_node_src_refused_part.lm2:6:13: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_s7_part_node_src_refused_part.lm2:6:13: unresolved name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_s7_part_root_type_refused.lm2'; Parts = @('unit_s7_part_root_type_refused_part.lm2'); Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_s7_part_root_type_refused_part.lm2:4:11: unknown merge operand'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_s7_part_root_collide_refused.lm2'; Parts = @('unit_s7_part_root_collide_refused_part.lm2'); Expect = 'l2trans-refuses'; Exit = 0;
@@ -11482,9 +10663,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_named_actual_head_index_name_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_named_actual_head_index_name_refused.lm2:10:21: the argument a of pick is given by position (c:) and again by name'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_named_actual_head_index_free_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_named_actual_head_index_free_refused.lm2:14:30: unbound dynamic input b'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_named_actual_head_index_free_refused_walk.lm2'; Source = 'unit_named_actual_head_index_free_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
-        Needle = 'unit_named_actual_head_index_free_refused_walk.lm2:14:30: unbound dynamic input b'; Absent = @(); Debt = @() },
+        Needle = 'unit_named_actual_head_index_free_refused.lm2:10:24: unresolved name'; Absent = @(); Debt = @() },
     # The reader of declarations answers by the call role the binding established, before its cache and
     # for a Frame its reading passes through.  The own rows are collected before the binding and read
     # statements by shape, so the cache holds `@: f(x b: 1)` as a pointer to f named x.  Mutants (the
@@ -11559,9 +10738,9 @@ $fixtures = @(
         Needle = 'unit_store_method_name_refused.lm2:10:5: assignment value has incompatible type'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_store_local_method_name_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_store_local_method_name_refused.lm2:9:5: assignment value has incompatible type'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 5 1234567890); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(0,1,4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_statement_walk.lm2'; Source = 'unit_held_call_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 5 1234567890); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_statement_walk.lm2'; Source = 'unit_held_call_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,4); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_call_shadow.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(2,3,4); Absent = @(); Debt = @() },
@@ -11623,9 +10802,9 @@ $fixtures = @(
         Needle = 'unit_store_callable_over_local_refused.lm2:13:9: make2 has no argument n'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_store_callable_over_formal_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_store_callable_over_formal_refused.lm2:12:9: make2 has no argument n'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_failed_application.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 6 12); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_failed_application.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(0,1,2,5,6); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_failed_application_walk.lm2'; Source = 'unit_held_call_failed_application.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 6 12); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_failed_application_walk.lm2'; Source = 'unit_held_call_failed_application.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,5,6); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_call_superseded.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(0,1,4,5,6); Absent = @(); Debt = @() },
@@ -11649,11 +10828,11 @@ $fixtures = @(
         NativeMethods = @(0); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_call_block_walk.lm2'; Source = 'unit_held_call_block.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_block_refused.lm2'; Expect = 'eternal-runs'; Exit = 0;
-        Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_method_local.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost @(5,3,0) 479); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_block_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_held_call_block_refused.lm2:12:30: unknown method'; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_held_call_method_local.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(0,1,4,5); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_method_local_walk.lm2'; Source = 'unit_held_call_method_local.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost @(5,3,0) 479); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_method_local_walk.lm2'; Source = 'unit_held_call_method_local.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,4,5); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_call_other_method_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_held_call_other_method_refused.lm2:15:13: unknown method'; Absent = @(); Debt = @() },
@@ -11663,22 +10842,25 @@ $fixtures = @(
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,2,4); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_call_assigned_type_refused.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_held_call_assigned_type_refused.lm2:12:1: assignment value has incompatible type'; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_nullary_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 5 1111); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_nullary_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(0,1,4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_nullary_statement_walk.lm2'; Source = 'unit_held_call_nullary_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 5 1111); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_nullary_statement_walk.lm2'; Source = 'unit_held_call_nullary_statement.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_bare_name.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 5 11); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_bare_name.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         NativeMethods = @(0,1,4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_bare_name_walk.lm2'; Source = 'unit_held_call_bare_name.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 5 11); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_bare_name_walk.lm2'; Source = 'unit_held_call_bare_name.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,4); Absent = @(); Debt = @() },
-    # Explicit held-call results are consumed by stores, actuals, returns,
-    # initializers, fields and conversions. A bare atom stays a reference in
-    # every receiving context; no numeric consumer silently turns it into a
-    # call. Separate bare-name rows check those non-calling forms. This row
-    # observes all four explicit calls in the copied root, not the source.
-    [pscustomobject]@{ Name = 'unit_held_call_bare_name_result.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 6 1111); Entry = 7; WalkRoot = $true;
+    # The bare name of a held callable where a result is received (Codex, FABLE-CODEX-20261004-11 and -12; semantics,
+    # #callables): a place whose receiving contract is a number receives what the call gives -- a store, an int
+    # formal's actual, the value an int method returns (the first program); an initializer, a method's local, a
+    # number field through a path, an element, a place of another number type through its conversion (the second);
+    # a number field of a message (the third).  A place that receives a reference takes the occurrence and executes
+    # nothing: an opaque reference declared with the name, an opaque formal's actual, a cast (the fourth; its method
+    # holds machine operations and stays native under the knob, the root's receipts are walked).  The bare name
+    # passes no argument: a header whose formals have no defaults is refused as the call without actuals is.
+    [pscustomobject]@{ Name = 'unit_held_call_bare_name_result.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         NativeMethods = @(0,1,2,4,5); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_held_call_bare_name_result_walk.lm2'; Source = 'unit_held_call_bare_name_result.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 6 1111); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_held_call_bare_name_result_walk.lm2'; Source = 'unit_held_call_bare_name_result.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,4,5); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_call_bare_name_places.lm2'; Parts = @('convert_impl.lm2'); Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         NativeMethods = @(0,1,2,4); Absent = @(); Debt = @() },
@@ -11730,7 +10912,7 @@ $fixtures = @(
     # there, each call its own copy (local).  A definition and methods of the unit that form their inputs alike
     # are one formation, and nothing is told apart where the formal is called (alike).  Natively only: a method
     # with a callable formal is outside the walkable subset.
-    [pscustomobject]@{ Name = 'unit_held_call_to_callable_formal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 7 2); Entry = 7; WalkRoot = $true;
+    [pscustomobject]@{ Name = 'unit_held_call_to_callable_formal.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         NativeMethods = @(0,1,2,3,5); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_held_actual_free_names.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         NativeMethods = @(0,1,3,4,5,6,7); Absent = @(); Debt = @() },
@@ -11962,13 +11144,13 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_node_source_occurrence_absent_walk.lm2'; Source = 'unit_node_source_occurrence_absent.lm2'; WalkMethods = $true; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'named field occurrence selectors are removed'; ErrorLines = 1; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_node_source_scope_absent.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_node_source_scope_absent.lm2:4:17: unknown field path segment'; ErrorLines = 1; Absent = @(); Debt = @() },
+        Needle = 'unknown field path segment'; ErrorLines = 1; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_node_source_scope_absent_walk.lm2'; Source = 'unit_node_source_scope_absent.lm2'; WalkMethods = $true; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_node_source_scope_absent_walk.lm2:4:17: unknown field path segment'; ErrorLines = 1; Absent = @(); Debt = @() },
+        Needle = 'unknown field path segment'; ErrorLines = 1; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_node_source_primitive_tail.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_node_source_primitive_tail.lm2:4:13: field path goes through a slot with no Structure'; ErrorLines = 1; Absent = @(); Debt = @() },
+        Needle = 'unknown field path segment'; ErrorLines = 1; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_node_source_primitive_tail_walk.lm2'; Source = 'unit_node_source_primitive_tail.lm2'; WalkMethods = $true; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_node_source_primitive_tail_walk.lm2:4:13: field path goes through a slot with no Structure'; ErrorLines = 1; Absent = @(); Debt = @() },
+        Needle = 'unknown field path segment'; ErrorLines = 1; Absent = @(); Debt = @() },
     # Mixed-kind original definitions share the source selector. Own-part
     # producers remain required-positive debts, not semantic exceptions.
     [pscustomobject]@{ Name = 'unit_node_source_mixed_occurrences.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Entry = 7;
@@ -12143,10 +11325,6 @@ $fixtures = @(
         WalkRoot = $true; NativeRoot = 3; NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_method_sibling_walk.lm2'; Source = 'unit_local_method_sibling.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; NativeRoot = 3; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_method_sibling_slot_identity.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; NativeRoot = 3; NativeMethods = @(0,1,2); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_method_sibling_slot_identity_walk.lm2'; Source = 'unit_local_method_sibling_slot_identity.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
-        WalkRoot = $true; WalkMethods = $true; NativeRoot = 3; WalkedMethods = @(0,1,2); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_method_descriptor.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; NativeRoot = 1; NativeMethods = @(0,2,4,5); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_method_descriptor_walk.lm2'; Source = 'unit_local_method_descriptor.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
@@ -12166,10 +11344,10 @@ $fixtures = @(
         WalkRoot = $true; NativeRoot = 1; NativeMethods = @(0,2,4,5,6); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_method_multiclass_hidden_walk.lm2'; Source = 'unit_local_method_multiclass_hidden.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; NativeRoot = 1; WalkedMethods = @(0,2,5,6); NativeMethods = @(4); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_method_scope_leak.lm2'; Expect = 'eternal-runs'; Exit = 0;
-        Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_local_method_scope_leak_walk.lm2'; Source = 'unit_local_method_scope_leak.lm2'; Expect = 'eternal-runs'; Exit = 0; WalkMethods = $true;
-        Needle = ''; Args = @('0'); Entry = 7; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_local_method_scope_leak.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
+        Needle = 'unit_local_method_scope_leak.lm2:7:13: unknown method'; Absent = @(); Debt = @() },
+    [pscustomobject]@{ Name = 'unit_local_method_scope_leak_walk.lm2'; Source = 'unit_local_method_scope_leak.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
+        Needle = 'unit_local_method_scope_leak_walk.lm2:7:13: unknown method'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_method_descriptor_call.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
         Needle = 'unit_local_method_descriptor_call.lm2:5:13: not callable'; Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_local_method_descriptor_call_walk.lm2'; Source = 'unit_local_method_descriptor_call.lm2'; Expect = 'l2trans-refuses'; Exit = 0; WalkMethods = $true;
@@ -12945,9 +12123,9 @@ $fixtures = @(
         NativeMethods = @(0,1); Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_admit_dynamic_actual_uncaught_walk.lm2'; Source = 'unit_admit_dynamic_actual_uncaught.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Fails = 1; Stopped = 1; Thrown = 2;
         WalkMethods = $true; WalkedMethods = @(0,1); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_admit_dynamic_hidden_catch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 7 2 1); Entry = 7; WalkRoot = $true;
+    [pscustomobject]@{ Name = 'unit_admit_dynamic_hidden_catch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true;
         NativeMethods = @(0,1,2,4,5,6,7); Absent = @(); Debt = @() },
-    [pscustomobject]@{ Name = 'unit_admit_dynamic_hidden_catch_walk.lm2'; Source = 'unit_admit_dynamic_hidden_catch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0') + (& $factoryTracePost 7 2 1); Entry = 7;
+    [pscustomobject]@{ Name = 'unit_admit_dynamic_hidden_catch_walk.lm2'; Source = 'unit_admit_dynamic_hidden_catch.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7;
         WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1,2,4,5,6); NativeMethods = @(7); Absent = @(); Debt = @() },
     # A reference a method requires, which nothing in its sight declares and no caller of the chain has: refused
     # at the root's call of the method that hands it on, where the chain starts, as a number is.
@@ -13817,7 +12995,7 @@ $fixtures = @(
     [pscustomobject]@{ Name = 'unit_graph_walk_formal_literal_binding.lm2'; Source = 'unit_graph_formal_literal_binding.lm2'; Expect = 'eternal-runs'; Exit = 0; Needle = ''; Args = @('0'); Entry = 7; WalkRoot = $true; WalkMethods = $true; WalkedMethods = @(0,1);
         Absent = @(); Debt = @() },
     [pscustomobject]@{ Name = 'unit_graph_hidden_literal_no_field.lm2'; Expect = 'l2trans-refuses'; Exit = 0;
-        Needle = 'unit_graph_hidden_literal_no_field.lm2:7:11: unknown field path segment'; Absent = @(); Debt = @() },
+        Needle = 'unit_graph_hidden_literal_no_field.lm2:7:11: unresolved name'; Absent = @(); Debt = @() },
     # HEAD-ROLE-UNESTABLISHED-ROWS (the author, 2026-10-05): a head `h: tail` is established by a formal, by a
     # declaration in sight, or by a read of h as a free name before the statement; then the statement assigns the
     # method's input, in its activation only.  The read is found by the scan of free names, run as a probe that

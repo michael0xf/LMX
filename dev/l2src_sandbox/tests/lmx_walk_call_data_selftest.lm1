@@ -1,5 +1,4 @@
 predef: "l2src/lmx_walk.lm1"
-predef: "l2src/lmx_graph_copy_owned.h.lm1"
 predef: "l2src/lmx_thread.lm1"
 predef: "l2src/lmx_schedule.lm1"
 predef: "l2src/tests/walk_contract_fixture.lm1"
@@ -15,11 +14,9 @@ predef: "l2src/lmx_scratch.lm1"
 predef: "l1src/libc_abi.lm1"
 include: "<stdio.h>" "<stdlib.h>" "<string.h>"
 
-# This test's CALL passes the callee itself as its data operand, (M, M) -- a re-entry too: no instance of M is
-# made (the author, 2026-09-28: no auxiliary structures in the graph; what one activation keeps apart from another
-# is its arguments and its working values, §7b).  The callee's exit publishes its dirty own field into M's own cell.
-# Other data reach a callee through EXEC's slot 1 (`call: code data`, N4) or, from the native lmx_call_prim into a
-# walked procedure, a CALL whose slot 2 is that data (KW13).
+# The CALL's data operand is the callee itself, (M, M), at every call -- a re-entry too: no instance of M is made
+# (the author, 2026-09-28: no auxiliary structures in the graph; what one activation keeps apart from another is its
+# arguments and its working values, §7b).  The callee's exit publishes its dirty own field into M's own cell.
 # Mutant: CALL without data -> INVALID.
 
 @: LmxArena ga 0
@@ -401,12 +398,6 @@ sub: check_exec_split ()
     ref(n, 2U, e0)
     st: lmx_walk_run(gctx, caller, 0, 0U, gv)
     check(st = c.LMX_WALK_OK, "a contractless EXEC validates its zero-field code, not its data")
-    icell(n, 3U, 42)
-    st: lmx_walk_run(gctx, caller, 0, 0U, gv)
-    check(st = c.LMX_WALK_INVALID, "a present non-Structure EXEC contract is not an absent contract")
-    lmx_arena_ref_store(n, 3U, 0)
-    st: lmx_walk_run(gctx, caller, 0, 0U, gv)
-    check(st = c.LMX_WALK_OK, "restoring an absent EXEC contract retains the nullary form")
     caller: mk_m(top, 10U, 1U)
     n: fr(caller, 0U, c.LMX_WALK_OP_EXEC, 5U)
     ref(n, 1U, e0)
@@ -768,164 +759,6 @@ sub: check_exec_places ()
     check(st = c.LMX_WALK_INVALID && lmx_int_value_known(lmx_arena_ref_value(d2, 1U)) = 7, "KW13: a CALL over data the callee's table does not admit is INVALID at its entry, never the call throw")
 end: check_exec_places
 
-# A method's selected identity, its executable body and its mutable data are
-# three existing Structures in one graph. The two entries exercise the same
-# working-value load/publication as a flat code/data activation; the body is
-# not copied into the method root or into the data part.
-sub: check_method_parts ()
-    LmxArena: copy_arena
-    @: Lmx root lmx_node_new_owned(ga)
-    @: Lmx method 0
-    @: Lmx clone 0
-    @: Lmx mimic 0
-    @: Lmx args 0
-    @: Lmx returns 0
-    @: Lmx vars 0
-    @: Lmx body 0
-    @: Lmx step 0
-    @: Lmx sum 0
-    @: void value 0
-    @: void selected 0
-    int: st
-    if: root = 0 || lmx_arena_refs_open_owned(ga, root, 1U) != 0
-        broken: broken + 1
-        return
-    ---
-    method: lmx_struct_new_role_profiled(root, ga, 0, c.LMX_POOL_ROLE_FN)
-    if: method = 0 || lmx_arena_refs_open_owned(ga, method, 4U) != 0 || lmx_arena_ref_store(root, 0U, (cast: (@: void) method)) != 0
-        broken: broken + 1
-        return
-    ---
-    args: pl(method, 0U, 0U)
-    returns: pl(method, 1U, 1U)
-    vars: pl(method, 2U, 1U)
-    body: pl(method, 3U, 2U)
-    if: method = 0 || args = 0 || returns = 0 || vars = 0 || body = 0
-        return
-    ---
-    icell(returns, 0U, 0)
-    value: icell(vars, 0U, 5)
-    step: fr(body, 0U, c.LMX_WALK_OP_SET, 3U)
-    own(step, 1U, vars, 0U)
-    sum: fr(step, 2U, c.LMX_WALK_OP_ADD, 3U)
-    own(sum, 1U, vars, 0U)
-    lit(sum, 2U, 1)
-    step: fr(body, 1U, c.LMX_WALK_OP_RET, 2U)
-    own(step, 1U, vars, 0U)
-    if: broken != 0
-        return
-    ---
-    check(body\parent = method && vars\parent = method && lmx_arena_ref_struct(method, 3U) = body, "method parts are original children of one selected Structure")
-    st: lmx_walk_activate_parts(gctx, method, body, vars, vars, 0, 0U, gv)
-    check(st = c.LMX_WALK_OK && gv\present != 0 && gv\number = 6 && lmx_int_value_known(value) = 6, "a separate body runs over var and publishes its first dirty value")
-    st: lmx_walk_activate_parts(gctx, method, body, vars, vars, 0, 0U, gv)
-    check(st = c.LMX_WALK_OK && gv\present != 0 && gv\number = 7 && lmx_int_value_known(value) = 7, "a second entry reads the published var without rebuilding the method")
-    # The same method can be entered with its var (unary form) or with the
-    # method itself as explicit data. Their pointers are not an encoding of
-    # the call form: the explicit alias must reach SELF unchanged.
-    if: lmx_source_name_set(ga, (cast: (@: void) method), "fn", 2U) != 0
-        broken: broken + 1
-        return
-    ---
-    step: lmx_arena_ref_struct(body, 1U)
-    fr(step, 1U, c.LMX_WALK_OP_SELF, 1U)
-    selected: 0
-    st: lmx_call_prim(ga, method, lmx_call_unary_data(ga, method), 0, 0U, 0, @ selected)
-    check(st = 0 && selected = (cast: (@: void) vars), "a unary fn call selects the existing var")
-    # An explicit alias is distinct from that unary choice. Replace the
-    # earlier numeric write before this observation: code=data does not yet
-    # admit the var-specific OWN map (M2), but SELF must still see the exact
-    # Structure the caller supplied.
-    fr(body, 0U, c.LMX_WALK_OP_SELF, 1U)
-    selected: 0
-    st: lmx_call_prim(ga, method, method, 0, 0U, 0, @ selected)
-    check(st = 0 && selected = (cast: (@: void) method), "explicit code=data keeps the code as data")
-    # A data Structure may have the same four children and even the same
-    # spelling without having been produced by the fn receiver. Its pool is
-    # still ordinary and must not make a unary call select child 2.
-    mimic: lmx_node_new_owned(ga)
-    if: mimic = 0 || lmx_arena_refs_open_owned(ga, mimic, 4U) != 0 || pl(mimic, 0U, 0U) = 0 || pl(mimic, 1U, 0U) = 0 || pl(mimic, 2U, 0U) = 0 || pl(mimic, 3U, 0U) = 0 || lmx_source_name_set(ga, (cast: (@: void) mimic), "fn", 2U) != 0
-        broken: broken + 1
-        return
-    ---
-    check(lmx_call_unary_data(ga, mimic) = mimic, "same-shaped named data stays outside the fn result pool")
-    step: fr(mimic, 0U, c.LMX_WALK_OP_RET, 2U)
-    fr(step, 1U, c.LMX_WALK_OP_SELF, 1U)
-    selected: 0
-    st: lmx_call_prim(ga, mimic, mimic, 0, 0U, 0, @ selected)
-    check(st = 0 && selected = (cast: (@: void) mimic), "same-shaped named data executes as plain Structure")
-    memset((cast: (@: void) (@ copy_arena)), 0, c.sizeof(c.LmxArena))
-    if: lmx_arena_open(@ copy_arena) != 0
-        broken: broken + 1
-        return
-    ---
-    st: lmx_graph_copy_owned(method, ga, @ copy_arena, @ clone)
-    check(st = c.LMX_GRAPH_COPY_OK && clone != 0 && clone != method, "fn copy builds a distinct occurrence in another arena")
-    if: clone != 0
-        check(lmx_call_unary_data(@ copy_arena, clone) = lmx_arena_ref_struct(clone, 2U), "copied fn retains its typed pool and selects its own var")
-    ---
-    check(lmx_arena_release(@ copy_arena) = 0, "copied fn arena closes independently")
-end: check_method_parts
-
-# The same one-map used-graph operation emitted by both factory constructors:
-# all four method parts are fresh, a pointer inside the copied body follows
-# the copied var, and two results cannot share mutable graph storage.
-sub: check_method_copy_graph ()
-    @: Lmx root lmx_node_new_owned(ga)
-    @: Lmx method
-    @: Lmx args
-    @: Lmx returns
-    @: Lmx vars
-    @: Lmx body
-    @: Lmx first 0
-    @: Lmx second 0
-    @: void ref
-    @: void first_ref
-    LmxCopyMap: pending
-    int: status
-    if: root = 0 || lmx_arena_refs_open_owned(ga, root, 1U) != 0
-        broken: broken + 1
-        return
-    ---
-    method: lmx_struct_new_role_profiled(root, ga, 0, c.LMX_POOL_ROLE_FN)
-    if: method = 0 || lmx_arena_refs_open_owned(ga, method, 4U) != 0 || lmx_arena_ref_store(root, 0U, (cast: (@: void) method)) != 0
-        broken: broken + 1
-        return
-    ---
-    args: pl(method, 0U, 0U)
-    returns: pl(method, 1U, 0U)
-    vars: pl(method, 2U, 1U)
-    body: pl(method, 3U, 1U)
-    ref: lmx_pointer_new_owned(c.LMX_TYPE_POINTER_BASE + c.LMX_TYPE_LMX, ga)
-    if: vars != 0
-        icell(vars, 0U, 9)
-    ---
-    if: args = 0 || returns = 0 || vars = 0 || body = 0 || ref = 0 || lmx_arena_ref_value(vars, 0U) = 0 || lmx_pointer_store_known(ref, (cast: (@: void) vars)) != 0 || lmx_arena_ref_store(body, 0U, ref) != 0 || lmx_source_name_set(ga, (cast: (@: void) method), "fn", 2U) != 0
-        broken: broken + 1
-        return
-    ---
-    memset((cast: (@: void) (@ pending)), 0, c.sizeof(c.LmxCopyMap))
-    status: lmx_graph_copy_many_used_staged(@ method, 1U, ga, ga, 0, 0U, 0, 0, 0, 0, 0, 0U, 0U, @ first, @ pending)
-    lmx_copy_names_finish(@ pending, (cast: (int) (status = c.LMX_GRAPH_COPY_OK)))
-    check(status = c.LMX_GRAPH_COPY_OK && first != 0 && first != method, "factory copy has a fresh method occurrence")
-    if: first = 0
-        return
-    ---
-    check(lmx_arena_ref_struct(first, 0U) != args && lmx_arena_ref_struct(first, 1U) != returns && lmx_arena_ref_struct(first, 2U) != vars && lmx_arena_ref_struct(first, 3U) != body, "one map copies all four method parts")
-    first_ref: lmx_arena_ref_value(lmx_arena_ref_struct(first, 3U), 0U)
-    check(first_ref != 0 && first_ref != ref && lmx_pointer_value_known(first_ref) = (cast: (@: void) lmx_arena_ref_struct(first, 2U)), "copied body pointer targets the copied var")
-    check(lmx_call_unary_data(ga, first) = lmx_arena_ref_struct(first, 2U), "the copied occurrence preserves its fn pool role")
-    memset((cast: (@: void) (@ pending)), 0, c.sizeof(c.LmxCopyMap))
-    status: lmx_graph_copy_many_used_staged(@ method, 1U, ga, ga, 0, 0U, 0, 0, 0, 0, 0, 0U, 0U, @ second, @ pending)
-    lmx_copy_names_finish(@ pending, (cast: (int) (status = c.LMX_GRAPH_COPY_OK)))
-    check(status = c.LMX_GRAPH_COPY_OK && second != 0 && second != first && lmx_arena_ref_struct(second, 2U) != lmx_arena_ref_struct(first, 2U), "two factory copies do not alias their mutable var")
-    if: second != 0
-        check(lmx_pointer_value_known(lmx_arena_ref_value(lmx_arena_ref_struct(second, 3U), 0U)) = (cast: (@: void) lmx_arena_ref_struct(second, 2U)), "the second copy closes its pointer on its own var")
-        lmx_int_store_known(lmx_arena_ref_value(lmx_arena_ref_struct(first, 2U), 0U), 17)
-        check(lmx_int_value_known(lmx_arena_ref_value(vars, 0U)) = 9 && lmx_int_value_known(lmx_arena_ref_value(lmx_arena_ref_struct(second, 2U), 0U)) = 9, "mutating the first copy leaves the source and second copy unchanged")
-    ---
-end: check_method_copy_graph
-
 fn: main () int
     LmxArena: arena
     LmxArena: context_arena
@@ -1066,8 +899,6 @@ fn: main () int
     check_exec_split()
     check_exec_places()
     check_node_ancestry()
-    check_method_parts()
-    check_method_copy_graph()
     check(broken = 0, "fixture construction")
     if: failures != 0
         c.printf("lmx_walk_call_data_selftest %d/%d FAILED\n", failures, checks)

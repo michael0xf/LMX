@@ -28,7 +28,7 @@ L1Unit:
             Memory\address\free(head)
             return: 0
         @lmx: tls_registry L1Headers\arena_unit\tls(arena declarations)
-        L1CUses: c_uses sys\c\zero(c.L1CUses)
+        c.L1CUses: c_uses sys\c\zero(c.L1CUses)
         @char: functions L1EmitFn\unit_text(arena := arena, unit_body := methods, unit_declarations := declarations, tls_registry := tls_registry, c_uses := @c_uses, calls := calls, work := work, refused_rule := refused_rule, refused_node := refused_node)
         if: functions = 0
             Memory\address\free(head)

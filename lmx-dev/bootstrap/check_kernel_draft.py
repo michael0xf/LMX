@@ -58,6 +58,7 @@ CASES = {
     "printer": "PrinterCheck\\run",
     "parser_random": "ParserRandomCheck\\run",
     "binding": "BindingCheck\\run",
+    "binding_address_trace": "P6BindingAddressTrace\\run",
     "binding_draft": "BindingDraftCheck\\run",
     "expression": "ExpressionCheck\\run",
     "expression_draft": "ExpressionDraftCheck\\run",

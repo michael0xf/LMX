@@ -47,9 +47,9 @@ CASES = [
     ("lmx_field", "struct: Ctx\n    @@: cells 0\nstruct: Frame_1\n    @lmx: parent\n",
      "probe:\n    @Ctx: e\n    return: int\n    run:\n        return: 0\n",
      "Lmx * parent;"),
-    # H7: the registry tls is printed as the OS-thread-local places of the unit, after the declarations
+    # H7: reading a TLS place keeps its typed declaration in the C unit.
     ("tls_places", DECLARATIONS + "tls:\n    size_t: lmx_unattributed 0\n",
-     "probe:\n    @Ctx: e\n    return: int\n    run:\n        return: 1\n",
+     "probe:\n    @Ctx: e\n    return: size_t\n    run:\n        return: c.lmx_unattributed\n",
      "static LMX_THREAD_LOCAL size_t lmx_unattributed = 0;"),
     # H4: a cast to a pointer to the record lmx is ((Lmx *)operand)
     ("lmx_cast", DECLARATIONS,

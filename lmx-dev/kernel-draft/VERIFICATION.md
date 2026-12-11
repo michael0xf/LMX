@@ -133,6 +133,13 @@ ASan и UBSan завершилась `passed` при `stale=false`. Хостов
 `/opt/apps/LMX/build/kernel-draft/verification-20261211-125749-9da8b7021ec8/report.json`.
 [Точечная проверка TinyCC и libatomic](../../dev/wsl_acceptance/terra/TINYCC_ATOMIC_RECEIPT.md)
 
+Проверка отказов POSIX TLS в C затравки на `896ec1ee5` прошла на Linux
+через GCC и GNU ld `--wrap`. Обычный запуск завершился кодом 0, каждый
+из четырёх отказов — кодом 70 со своим сообщением. При отказе привязки
+освобождён ровно выделенный TLS-блок. При отказе отсоединения
+привязанный блок не освобождается перед выходом процесса. Посторонние
+вызовы аллокатора переданы исходным функциям. [Тест и команды](../../dev/acceptance/posix_tls_faults/README.md)
+
 <a id="wsl-tinycc-short-20261211"></a>
 ### Штатный короткий запуск TinyCC на WSL
 
@@ -190,6 +197,13 @@ ASan и UBSan завершилась `passed` при `stale=false`. Хостов
 
 Отчёт `/opt/apps/LMX/build/kernel-draft/verification-20261211-133438-d3dd8bcf03d6/report.json`.
 Сводка памяти `/opt/apps/LMX/build/lmx_dev/terra-tinycc-full-memory-summary.json`.
+
+После трёх исправлений на `fbf732ee5cf992c1e21a7b4f60674dfaa903fed2`
+целевые `lexer`, `forms` и `binding_draft` прошли на том же
+TinyCC с кодами 0/0/0 у каждого, `stale=false`. Связывающий тест прошёл
+139 модулей и связал по 2058 методов в двух целевых проходах. Наблюдаемый
+пик PSS дерева — 636 720 128 байт за 249 полных срезов.
+Отчёт `/opt/apps/LMX/build/kernel-draft/verification-20261211-134905-4ee1f002b086/report.json`.
 
 <a id="tinycc-bootstrap-windows"></a>
 ### Атомарные операции, TLS и ABI Windows-затравки TinyCC

@@ -591,7 +591,35 @@ Expression:
         group:
             walk\refusal := refusal
             @BindingWalk: binding walk\binding
+            # A ROLE provider must bind deferred occurrences before grouping may expose them as values.
+            if: Binding\walk_refusal_to_int\ready(binding refusal) != 0
+                return: 1
+            return: collect()
+        # For a private provisional Binding walk only: deferred fields already logged as opaque
+        # operands may be grouped with the ordinary operators and actual matching. Its rows are
+        # temporary facts for selecting each receiving role, never a completed Expression walk.
+        # The caller discards this walk before binding the selected children and regroups after
+        # every deferred occurrence has been resolved. No user expression is evaluated here.
+        provisional_outer:
+            if: walk = 0 || refusal = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred_count = 0U || walk\binding\deferred = 0
+                return: 1
+            if: walk\nodes != 0 || walk\values != 0 || walk\roots != 0 || walk\actuals != 0 || walk\lists != 0 || walk\operands != 0 || walk\steps != 0
+                return: 1
+            walk\refusal := refusal
+            int: outcome collect()
+            walk\provisional_status := 3
+            if: outcome = 0
+                walk\provisional_status := 1
+            if: outcome = 1
+                walk\provisional_status := 2
+            return: outcome
+        collect:
+            @BindingWalk: binding walk\binding
             size_t: count binding\list_count
+            walk\snapshot_lists := binding\list_count,
+            walk\snapshot_fields := binding\field_count,
+            walk\snapshot_results := binding\result_count,
+            walk\snapshot_deferred := binding\deferred_count
             size_t: widest 0U
             size_t: i 0U
             while: i < count
@@ -623,6 +651,124 @@ Expression:
                 if: required != 0
                     return: required
                 i := i + 1U
+            return: 0
+    ---
+    walk_snapshot_to_int:
+        @ExpressionWalk: walk
+        return: int
+        current:
+            if: walk = 0 || walk\binding = 0 || walk\binding\provisional = 0
+                return: 0
+            @BindingWalk: binding walk\binding
+            return: (cast: (int) (walk\snapshot_lists = binding\list_count && walk\snapshot_fields = binding\field_count && walk\snapshot_results = binding\result_count && walk\snapshot_deferred = binding\deferred_count))
+    ---
+    walk_to_ref_slot:
+        @ExpressionWalk: walk
+        return: @@
+        # Only an actual provisional E17 on a subscript directly following a pending actual qualifies.
+        # Source adjacency, the subscript's left node and its opened free-square row must all agree.
+        square_candidate:
+            if: Expression\walk_snapshot_to_int\current(walk) = 0 || walk\provisional_status != 2 || walk\refusal = 0 || walk\refusal\rule = 0 || walk\refusal\slot = 0 || walk\nodes = 0 || walk\lists = 0
+                return: 0
+            if: Memory\text\measure(walk\refusal\rule) != 3U || Memory\left_right_count\compare(walk\refusal\rule "E17" 3U) != 0
+                return: 0
+            @BindingWalk: binding walk\binding
+            if: binding\fields = 0 || binding\lists = 0 || binding\deferred = 0 || binding\provisional_failed != 0
+                return: 0
+            @@: square walk\refusal\slot
+            @@: found 0
+            size_t: row 0U
+            while: row < binding\list_count
+                @BindingList: list binding\lists + row
+                if: list\class = Binding\classes\actuals && list\list != 0 && list\list\storage != 0 && list\first <= binding\field_count && list\count <= binding\field_count - list\first && list\count = length(list\list)
+                    size_t: i 1U
+                    while: i < list\count
+                        @BindingField: before binding\fields + (list\first + i - 1U)
+                        @BindingField: current binding\fields + (list\first + i)
+                        size_t: deferred before\deferred
+                        if: current\slot = square && before\slot = (cast: (@@) list\list\storage) + i - 1U && current\slot = (cast: (@@) list\list\storage) + i && deferred != 0U && deferred <= binding\deferred_count && binding\deferred[deferred - 1U]\state = Binding\deferred_state\pending && binding\deferred[deferred - 1U]\list = row && binding\deferred[deferred - 1U]\slot = before\slot && current\opens != 0U && current\opens <= binding\list_count
+                            size_t: opened current\opens - 1U
+                            size_t: owner walk\lists[opened]\owner
+                            if: binding\lists[opened]\squared = 1 && binding\lists[opened]\opener = square && owner != 0U && owner <= walk\node_count
+                                @ExpressionNode: item_node walk\nodes + (owner - 1U)
+                                if: item_node\form = Expression\forms\subscript && item_node\slot = square && item_node\left != 0U && item_node\left <= walk\node_count && walk\nodes[item_node\left - 1U]\form = Expression\forms\operand && walk\nodes[item_node\left - 1U]\slot = before\slot
+                                    if: found != 0
+                                        return: 0
+                                    found := square
+                        i := i + 1U
+                row := row + 1U
+            return: found
+    ---
+    walk_probe_slot_refusal_to_int:
+        @ExpressionWalk: walk
+        @ExpressionWalk: probe
+        @@: slot
+        @BindingRefusal: refusal
+        return: int
+        # The failed probe is read-only. A fresh walk tries one explicit boundary, never writes Binding.
+        provisional_boundary:
+            if: walk = 0 || probe = 0 || refusal = 0 || slot = 0 || walk\binding = 0 || walk\binding != probe\binding || Expression\walk_to_ref_slot\square_candidate(probe) != slot
+                return: 1
+            if: walk\nodes != 0 || walk\values != 0 || walk\roots != 0 || walk\actuals != 0 || walk\lists != 0 || walk\operands != 0 || walk\steps != 0
+                return: 1
+            refusal\rule := 0,
+            refusal\slot := 0
+            walk\alternative_square := slot,
+            walk\refusal := refusal
+            int: outcome Expression\walk_refusal_to_int\collect(walk refusal)
+            walk\provisional_status := 3
+            if: outcome = 0
+                walk\provisional_status := 1
+            if: outcome = 1
+                walk\provisional_status := 2
+            return: outcome
+    ---
+    walk_slot_boundary_to_int:
+        @ExpressionWalk: walk
+        @@: slot
+        return: int
+        # Caller must first check both matched formals' Array ROLE. This only commits the already
+        # successfully grouped alternative into its private Binding row, never a public walk.
+        confirm_boundary:
+            if: slot = 0 || Expression\walk_snapshot_to_int\current(walk) = 0 || walk\provisional_status != 1 || walk\alternative_square != slot || walk\lists = 0 || walk\nodes = 0 || walk\actuals = 0
+                return: 1
+            @BindingWalk: binding walk\binding
+            if: binding\fields = 0 || binding\lists = 0 || binding\deferred = 0 || binding\provisional_failed != 0
+                return: 1
+            size_t: row 0U
+            size_t: found binding\field_count
+            while: row < binding\list_count
+                @BindingList: list binding\lists + row
+                if: list\class = Binding\classes\actuals && list\first <= binding\field_count && list\count <= binding\field_count - list\first
+                    size_t: i 1U
+                    while: i < list\count
+                        @BindingField: before binding\fields + (list\first + i - 1U)
+                        @BindingField: current binding\fields + (list\first + i)
+                        if: current\slot = slot && before\deferred != 0U && before\deferred <= binding\deferred_count && current\slot = before\slot + 1U
+                            if: found != binding\field_count || Expression\walk_deferred_to_ref_slot\formal(walk before\deferred - 1U) = 0
+                                return: 1
+                            size_t: owner walk\lists[row]\owner
+                            if: owner = 0U || owner > walk\node_count
+                                return: 1
+                            size_t: at 0U
+                            int: matched 0
+                            while: at < walk\lists[row]\count
+                                size_t: item_node Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                                if: item_node != 0U && item_node <= walk\node_count
+                                    item_node := Expression\walk_node_to_size_t\unwrapped(walk item_node)
+                                    if: item_node != 0U && item_node <= walk\node_count && walk\nodes[item_node - 1U]\slot = slot && walk\nodes[item_node - 1U]\form = Expression\forms\operand
+                                        if: matched != 0 || Expression\walk_owner_at_to_ref\formal(walk owner at) = 0
+                                            return: 1
+                                        matched := 1
+                                at := at + 1U
+                            if: matched = 0
+                                return: 1
+                            found := list\first + i
+                        i := i + 1U
+                row := row + 1U
+            if: found = binding\field_count || binding\fields[found]\private_boundary != 0
+                return: 1
+            binding\fields[found]\private_boundary := 1
             return: 0
     ---
     walk_index_to_int:
@@ -962,7 +1108,10 @@ Expression:
             @KernelArena: arena walk\binding\arena
             @@: slot walk\fields[walk\here]\slot
             int: field Printer\arena_place\field(arena slot)
-            if: walk\have != 0 && walk\held = Operand\class\value && field = Printer\field\square
+            int: boundary (cast: (int) (walk\alternative_square = slot && slot != 0))
+            if: walk\binding\provisional != 0 && walk\fields[walk\here]\private_boundary != 0
+                boundary := 1
+            if: boundary = 0 && walk\have != 0 && walk\held = Operand\class\value && field = Printer\field\square
                 @lmx: name Names\arena_slot\lookup(arena slot)
                 if: name != 0 && length(name) = 1U
                     if: Expression\walk_priority_rightward_to_int\reduced(walk 149 1) != 0
@@ -1370,6 +1519,105 @@ Expression:
             if: result = 0
                 return: 0
             return: Binding\walk_result_size_t_to_ref\formal(binding result place - 1U)
+    ---
+    walk_deferred_to_ref_slot:
+        @ExpressionWalk: walk
+        size_t: deferred
+        return: @@
+        # Resolve an opaque occurrence against the ordinary matched actuals of a private outer
+        # grouping. A returned slot is the receiving formal, not proof of TYPE compatibility.
+        # Unknown, nested and ambiguous uses are left for a later ROLE provider.
+        formal:
+            if: walk = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\binding\deferred = 0 || deferred >= walk\binding\deferred_count || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @@: source walk\binding\deferred[deferred]\slot
+            if: source = 0
+                return: 0
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: actual_node Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: actual_node != 0U && actual_node <= walk\node_count
+                                actual_node := Expression\walk_node_to_size_t\unwrapped(walk actual_node)
+                                if: actual_node != 0U && actual_node <= walk\node_count && walk\nodes[actual_node - 1U]\slot = source
+                                    if: found != 0
+                                        return: 0
+                                    found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                    if: found = 0
+                                        return: 0
+                            at := at + 1U
+                list := list + 1U
+            return: found
+    ---
+    walk_slot_to_ref_formal:
+        @ExpressionWalk: walk
+        @@: source
+        return: @@
+        # The formal filled by this whole immediate actual, even for an empty square. The caller
+        # still checks its Array TYPE and uses this only on the private successful grouping.
+        actual:
+            if: source = 0 || Expression\walk_snapshot_to_int\current(walk) = 0 || walk\provisional_status != 1 || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: item_node Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: item_node != 0U && item_node <= walk\node_count
+                                item_node := Expression\walk_node_to_size_t\unwrapped(walk item_node)
+                                if: item_node != 0U && item_node <= walk\node_count && walk\nodes[item_node - 1U]\slot = source
+                                    if: found != 0
+                                        return: 0
+                                    found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                    if: found = 0
+                                        return: 0
+                            at := at + 1U
+                list := list + 1U
+            return: found
+        # The receiving formal of one direct element of a free-square actual. This is a
+        # structural ROLE query only: the caller must separately admit its Array TYPE.
+        # An index, nested expression, unknown call, or duplicate occurrence is not admitted.
+        square_element:
+            if: walk = 0 || source = 0 || walk\binding = 0 || walk\binding\provisional = 0 || walk\lists = 0 || walk\nodes = 0 || walk\roots = 0 || walk\actuals = 0
+                return: 0
+            @KernelArena: arena walk\binding\arena
+            @@: found 0
+            size_t: list 0U
+            while: list < walk\binding\list_count
+                if: walk\binding\lists[list]\class = Binding\classes\actuals
+                    size_t: owner walk\lists[list]\owner
+                    if: owner != 0U && owner <= walk\node_count && walk\nodes[owner - 1U]\opens = list + 1U
+                        size_t: at 0U
+                        while: at < walk\lists[list]\count
+                            size_t: actual Expression\walk_owner_at_to_size_t\actual(walk owner at)
+                            if: actual != 0U && actual <= walk\node_count
+                                actual := Expression\walk_node_to_size_t\unwrapped(walk actual)
+                                if: actual != 0U && actual <= walk\node_count
+                                    @ExpressionNode: square walk\nodes + (actual - 1U)
+                                    if: square\form = Expression\forms\operand && Printer\arena_place\field(arena square\slot) = Printer\field\square && square\opens != 0U && square\opens <= walk\binding\list_count && walk\binding\lists[square\opens - 1U]\squared = 1
+                                        @ExpressionRoots: elements walk\lists + (square\opens - 1U)
+                                        size_t: k 0U
+                                        while: k < elements\count
+                                            size_t: item walk\roots[elements\first + k]
+                                            if: item != 0U && item <= walk\node_count && walk\nodes[item - 1U]\form = Expression\forms\operand && walk\nodes[item - 1U]\slot = source && Printer\arena_place\field(arena source) = Printer\field\atom
+                                                if: found != 0
+                                                    return: 0
+                                                found := Expression\walk_owner_at_to_ref\formal(walk owner at)
+                                                if: found = 0
+                                                    return: 0
+                                            k := k + 1U
+                            at := at + 1U
+                list := list + 1U
+            return: found
     ---
     walk_owner_at_to_lmx:
         @ExpressionWalk: walk

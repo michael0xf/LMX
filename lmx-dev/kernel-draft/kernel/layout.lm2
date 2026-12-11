@@ -368,6 +368,27 @@ layout:
         size_t: room
         @@: slots
         size_t: mask
+    # Caller-owned pending exit carrier. Tokens keep the corresponding values alive; this is not a catch frame.
+    KernelExitState:
+        @KernelExitState: previous
+        @KernelArena: arena
+        @KernelSavedExit: suspended
+        @lmx: oom_name
+        @lmx: oom_token
+        @lmx: name
+        @lmx: name_token
+        @lmx: payload
+        @lmx: payload_token
+        int: active
+    # Caller-owned saved named exit, linked only while a cleanup is active. Tokens remain in ExecutionRoots.
+    KernelSavedExit:
+        @KernelSavedExit: previous
+        @KernelExitState: owner
+        @lmx: name
+        @lmx: name_token
+        @lmx: payload
+        @lmx: payload_token
+        int: active
     # The activation context of the Thread of an arena, made at its first turn: the packet that enters it, the inputs of
     # the entry now running, and the turn body found (the graph, the row of its native entry, and the table searched
     # when there was no row)
@@ -740,6 +761,30 @@ layout:
         int: class
         int: after
         size_t: opens
+        # A deferred occurrence is referenced by index plus one, never by a pointer into a growable table.
+        size_t: deferred
+        # An explicitly confirmed private alternative before this source square; never set by ordinary Binding.
+        int: private_boundary
+    # A source occurrence awaiting its consuming ROLE. The graph and its containing storage remain held and unchanged
+    # for the whole Binding walk; these are source slots, not pointers into any growable Binding/Expression table.
+    BindingDeferred:
+        @@: slot
+        @lmx: container
+        @lmx: lexical_code
+        size_t: list
+        int: coded
+        int: state
+        int: role
+        int: address_use
+        @@: formal
+    # A potential direct address element of a free square, awaiting the ordinary matched consumer.
+    BindingAddress:
+        @@: source
+        @@: target
+        @lmx: target_container
+        size_t: list
+        int: state
+        @@: formal
     # a list the walk read, in the order it opened: the Structure, where its fields begin in the rows of the fields and how many they
     # are, how its fields were read (Binding classes), whether they are those of a DATA, how it was opened (Binding openings), whether it
     # was read in the CODE of the method, whether it was a square (1 a free one, 2 one glued to a word, 3 the body of a Frame that
@@ -799,6 +844,21 @@ layout:
         @BindingField: fields
         size_t: field_count
         size_t: field_room
+        @BindingDeferred: deferred
+        size_t: deferred_count
+        size_t: deferred_room
+        @BindingAddress: addresses
+        size_t: address_count
+        size_t: address_room
+        # Only an isolated outer pass may register opaque actuals; never publish its private work early.
+        int: provisional
+        # Opt-in only while binding internally generated L1, never source L2/L3.
+        int: l1_controls
+        int: provisional_failed
+        @@: provisional_failed_slot
+        int: provisional_array_child
+        int: provisional_address_unresolved
+        @@: provisional_address_slot
         @BindingList: lists
         size_t: list_count
         size_t: list_room
@@ -965,6 +1025,13 @@ layout:
         int: held
         @@: depth
         size_t: separators
+        # Provisional grouping is private. Snapshot counts invalidate it after Binding growth.
+        int: provisional_status
+        @@: alternative_square
+        size_t: snapshot_lists
+        size_t: snapshot_fields
+        size_t: snapshot_results
+        size_t: snapshot_deferred
     # the text a lowering writes (P5, kernel/lower_text.lm2): its bytes, how many are used and how much room there is, and whether memory ran
     # short once
     LowerText:
@@ -1017,6 +1084,7 @@ layout:
         @LowerText: synthetic
         int: natives
         int: callback_release
+        int: exit_needed
     TranslationJob:
         @KernelArena: arena
         @LowerUnit: unit

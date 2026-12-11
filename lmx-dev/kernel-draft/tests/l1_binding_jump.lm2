@@ -1,0 +1,122 @@
+include: "<stddef.h>"
+include: "<string.h>"
+
+# Exercises the generated-L1 Binding seam, not source-LMX goto or P5 exception delivery.
+L1BindingJumpCheck:
+    return: int
+    run:
+        @KernelArena: canonical Message\chunk_size\open(4096U)
+        if: canonical = 0
+            return: 1
+        @KernelArena: arena Message\canonical_chunk_size\open(canonical 4096U)
+        if: arena = 0
+            Ownership\arena\release(canonical)
+            return: 2
+        @lmx: thread Thread\arena_graph_limit\create(arena Graph\arena_parent_count\create(arena 0 0U) 1000U)
+        if: thread = 0
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 3
+        if: ParserService\arena_thread\start(arena thread) != 0
+            ThreadMail\arena_item\close(arena thread)
+            Ownership\arena\release(arena)
+            Ownership\arena\release(canonical)
+            return: 4
+        Thread\item\make_current(thread)
+        int: result L1BindingJumpCheck\arena_to_int\checks(arena)
+        Thread\item\make_current(0)
+        if: Settle\item_arena_deadline\one_level(thread arena Clock\size_t\now() + 10000U) != 0 || ThreadMail\arena_item\close(arena thread) != 0 || Ownership\arena\release(arena) != 0 || Ownership\arena\release(canonical) != 0
+            return: 5
+        if: result = 0
+            Platform\text\line("l1 binding jump: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        checks:
+            @char: good "external:\n    return: int\n    main:\n        l1_jump(done)\n        l1_label(done)\n        return: 0\n"
+            @char: malformed "external:\n    return: int\n    main:\n        l1_jump(done other)\n        return: 0\n"
+            if: L1BindingJumpCheck\arena_source_mode_to_int\check(arena good 0) != 0
+                return: 6
+            if: L1BindingJumpCheck\arena_source_mode_to_int\check(arena good 1) != 0
+                return: 7
+            if: L1BindingJumpCheck\arena_source_mode_to_int\check(arena malformed 2) != 0
+                return: 8
+            return: 0
+    ---
+    arena_source_mode_to_int:
+        @KernelArena: arena
+        @char: source
+        int: mode
+        return: int
+        check:
+            @lmx: declarations L1Graph\read\source(PrinterCheck\arena_text\made(arena "include: \"<stddef.h>\"\n"))
+            @lmx: methods L1Graph\read\source(PrinterCheck\arena_text\made(arena source))
+            if: declarations = 0 || methods = 0
+                return: 1
+            @lmx: roots Graph\arena_parent_count\create(arena 0 2U)
+            if: roots = 0
+                return: 2
+            @@: items (cast: (@@) roots\storage)
+            items[0] := (cast: (@) methods),
+            items[1] := (cast: (@) declarations)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            int: result 3
+            if: work != 0 && refusal != 0 && walk != 0
+                walk\declarations := declarations
+                if: L1Unit\arena_methods_work_to_int\exports(arena methods work) = 0 && work\count = 1U
+                    @lmx: code (cast: (@lmx) work\items[0])
+                    int: bound 0
+                    if: mode = 0
+                        bound := Binding\walk_group_code_refusal_work_to_int\bind(walk code\parent code refusal work)
+                    else:
+                        bound := Binding\walk_group_code_refusal_work_to_int\bind_l1(walk code\parent code refusal work)
+                    result := L1BindingJumpCheck\arena_methods_declarations_walk_work_refusal_bound_mode_to_int\assert(arena methods declarations walk work refusal bound mode)
+            if: walk != 0
+                Binding\walk_to_int\release(walk)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            return: result
+    ---
+    arena_methods_declarations_walk_work_refusal_bound_mode_to_int:
+        @KernelArena: arena
+        @lmx: methods
+        @lmx: declarations
+        @BindingWalk: walk
+        @BindingWork: work
+        @BindingRefusal: refusal
+        int: bound
+        int: mode
+        return: int
+        assert:
+            if: walk\l1_controls != 0 || work\count != 1U
+                return: 1
+            if: mode = 0
+                if: bound != 1 || refusal\rule = 0 || c.strcmp(refusal\rule "B1") != 0
+                    return: 2
+                return: 0
+            if: mode = 2
+                if: bound != 1 || refusal\rule = 0 || c.strcmp(refusal\rule "l1_control_form") != 0
+                    return: 3
+                return: 0
+            if: bound != 0
+                if: refusal\rule != 0
+                    Platform\text\line(refusal\rule)
+                return: 4
+            @char: detail 0
+            @lmx: culprit 0
+            @char: printed L1Unit\write(arena := arena, declarations := declarations, methods := methods, source := "l1_binding_jump.lm2", calls := walk, work := work, refused_rule := @detail, refused_node := @culprit)
+            if: printed = 0
+                if: detail != 0
+                    Platform\text\line(detail)
+                return: 5
+            int: bad (cast: (int) (c.strstr(printed "goto lm_l1_label_done;") = 0 || c.strstr(printed "lm_l1_label_done: ;") = 0))
+            Memory\address\free(printed)
+            return: bad

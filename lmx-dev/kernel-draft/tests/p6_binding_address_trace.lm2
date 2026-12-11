@@ -1,0 +1,126 @@
+include: "<stddef.h>"
+
+# Diagnostic entry, not an acceptance case. It prints and checks the retained
+# Binding stack on the currently observed S9 without changing the production walk.
+P6BindingAddressTrace:
+    return: int
+    run:
+        @char: source "A:\n    int: value 1\nB:\n    int: value 2\nTarget:\n    []@: values\n    return: int\n    run:\n        return: 0\nprobe:\n    return: int\n    run:\n        return: Target\\run(@(@A, @B))\n"
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: outcome 2
+        if: Types\arena_to_int\start(arena) = 0
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document != 0
+                outcome := P6BindingAddressTrace\arena_document_to_int\check(arena document)
+                Parser\document\close(document)
+        Arena\arena\release(arena)
+        return: outcome
+    ---
+    arena_document_to_int:
+        @KernelArena: arena
+        @P0Document: document
+        return: int
+        check:
+            if: document\code != 0 || Builder\arena_root\graph(arena document\root) != 0
+                return: 4
+            @lmx: group BindingCheck\arena_root_to_lmx\probe(arena document\root)
+            if: group = 0
+                return: 5
+            @lmx: code BindingCheck\arena_group\method(arena group)
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: code = 0 || roots = 0
+                return: 6
+            @@: entries (cast: (@@) roots\storage)
+            entries[0] := (cast: (@) document\root)
+            @BindingWalk: walk Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
+            if: walk = 0
+                return: 7
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            if: refusal = 0
+                Binding\walk_to_int\release(walk)
+                return: 8
+            int: outcome P6BindingAddressTrace\arena_group_code_walk_refusal_to_int\trace(arena group code walk refusal)
+            Binding\walk_to_int\release(walk)
+            Memory\address\free(refusal\path)
+            Memory\address\free(refusal)
+            return: outcome
+    ---
+    arena_group_code_walk_refusal_to_int:
+        @KernelArena: arena
+        @lmx: group
+        @lmx: code
+        @BindingWalk: walk
+        @BindingRefusal: refusal
+        return: int
+        trace:
+            int: outcome Binding\walk_group_code_refusal_work_to_int\bind(walk group code refusal 0)
+            Platform\text_code\line("binding outcome" outcome)
+            Platform\text_code\line("binding depth" (cast: (int) walk\depth))
+            if: refusal\rule != 0
+                Platform\text\line("refusal rule")
+                Platform\text\line(refusal\rule)
+            if: refusal\slot != 0
+                @lmx: refused_head Names\arena_slot\lookup(arena refusal\slot)
+                if: refused_head != 0
+                    Platform\text\line("refusal slot head")
+                    Platform\text_count\line((cast: (@char) refused_head\storage) length(refused_head))
+            size_t: i 0U
+            while: i <= walk\depth
+                @BindingFrame: row walk\frames + i
+                Platform\text_code\line("frame" (cast: (int) i))
+                Platform\text_code\line("class" row\class)
+                Platform\text_code\line("members" row\members)
+                Platform\text_code\line("opening" row\opening)
+                Platform\text_code\line("next" (cast: (int) row\next))
+                if: row\list != 0 && row\next != 0U && row\next <= length(row\list)
+                    @@: current (cast: (@@) row\list\storage) + (row\next - 1U)
+                    @lmx: current_name Names\arena_slot\lookup(arena current)
+                    if: current_name != 0
+                        Platform\text\line("current slot name")
+                        Platform\text_count\line((cast: (@char) current_name\storage) length(current_name))
+                if: row\opener != 0 && row\placed != 0
+                    size_t: place Binding\arena_list_slot_to_size_t\index(arena row\placed row\opener)
+                    Platform\text_code\line("opener index" (cast: (int) place))
+                    @lmx: head Names\arena_slot\lookup(arena row\opener)
+                    if: head != 0
+                        Platform\text\line("opener head")
+                        Platform\text_count\line((cast: (@char) head\storage) length(head))
+                i := i + 1U
+            if: outcome != 1 || refusal\rule = 0 || Memory\left_right_count\compare(refusal\rule "S9" 3U) != 0
+                return: 9
+            if: walk\coded != 1 || walk\depth != 3U
+                return: 10
+            @BindingFrame: outer walk\frames
+            @BindingFrame: returned walk\frames + 1U
+            @BindingFrame: call walk\frames + 2U
+            @BindingFrame: address walk\frames + 3U
+            if: outer\list != code || outer\class != Binding\classes\plain || outer\members != 0 || outer\opening != 0 || outer\opener != 0
+                return: 11
+            if: returned\class != Binding\classes\plain || returned\members != 0 || returned\opening != Binding\openings\frame || returned\placed != code || returned\opener = 0
+                return: 12
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena returned\opener) "return") = 0 || (cast: (@lmx) \returned\opener) != returned\list
+                return: 13
+            if: call\class != Binding\classes\actuals || call\members != 0 || call\opening != Binding\openings\frame || call\placed != returned\list || call\opener = 0
+                return: 14
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena call\opener) "run") = 0 || (cast: (@lmx) \call\opener) != call\list
+                return: 15
+            if: length(returned\list) < 3U
+                return: 16
+            @@: outer_fields (cast: (@@) returned\list\storage)
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer_fields) "Target") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena outer_fields + 1U) "\\") = 0 || call\opener != outer_fields + 2U
+                return: 17
+            if: address\class != Binding\classes\declaring || address\members != 0 || address\opening != Binding\openings\frame || address\placed != call\list || address\opener = 0 || address\next != 1U
+                return: 18
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address\opener) "@") = 0 || (cast: (@lmx) \address\opener) != address\list
+                return: 19
+            if: length(call\list) != 1U || address\opener != (cast: (@@) call\list\storage) || length(address\list) != 2U
+                return: 20
+            @@: address_fields (cast: (@@) address\list\storage)
+            if: Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address_fields) "@A") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena address_fields + 1U) "@B") = 0
+                return: 21
+            if: refusal\slot != address\opener || Binding\walk_slot_to_ref_slot\anchored(walk refusal\slot) != address\opener
+                return: 22
+            Platform\text\line("binding address S9 trace: PASS")
+            return: 0

@@ -1,3 +1,5 @@
+include: "<stdint.h>"
+
 # An owner-local, temporary snapshot of a typed Array. The returned token keeps
 # the snapshot and its pointer elements live until the caller releases it.
 ArraySnapshot:
@@ -50,9 +52,15 @@ ArraySnapshot:
             if: width = 0U || length(original) > (cast: (size_t) -1) / width
                 ExecutionRoots\arena_token\release(owner held)
                 return: 1
-            if: length(original) != 0U && Arena\arena_address_count\held(owner (cast: (@byte) original\storage) length(original) * width) = 0
-                ExecutionRoots\arena_token\release(owner held)
-                return: 1
+            if: length(original) != 0U
+                @KernelOwned: region Arena\arena_address_to_ref_KernelOwned\held(owner (cast: (@byte) original\storage))
+                if: region = 0 || region\start = 0 || (cast: (uintptr_t) original\storage) < (cast: (uintptr_t) region\start)
+                    ExecutionRoots\arena_token\release(owner held)
+                    return: 1
+                size_t: offset (cast: (size_t) ((cast: (uintptr_t) original\storage) - (cast: (uintptr_t) region\start))
+                if: offset > region\bytes || length(original) * width > region\bytes - offset
+                    ExecutionRoots\arena_token\release(owner held)
+                    return: 1
             @lmx: made Arrays\arena_description_parent_count_source\create(owner description 0 length(original) original\storage)
             if: made = 0
                 ExecutionRoots\arena_token\release(owner held)

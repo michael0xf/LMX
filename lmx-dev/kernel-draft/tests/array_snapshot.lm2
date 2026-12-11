@@ -137,6 +137,15 @@ ArraySnapshotCheck:
             source\storage := backing
             if: invalid_storage = 0 || snapshot != 0 || token != 0
                 return: 32
+            # A valid chunk is not enough when the claimed Array extent runs
+            # beyond the specific owned storage region inside that chunk.
+            source\length := 3U
+            snapshot := source,
+            token := source
+            int: short_storage ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @snapshot @token)
+            source\length := 2U
+            if: short_storage = 0 || snapshot != 0 || token != 0
+                return: 34
             source\length := (cast: (size_t) -1)
             snapshot := source,
             token := source

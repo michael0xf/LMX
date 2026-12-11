@@ -145,6 +145,58 @@ class CompareReportsTests(unittest.TestCase):
         self.assertEqual(status, 1)
         self.assertIn("only one run reached the program", text)
 
+    def test_lowered_cases_have_separate_artifacts_and_stages(self):
+        old = {"result": "passed", "cases": [{
+            "case": "base", "result": "passed", "artifacts": {
+                "c": {"sha256": "a" * 64}, "manifest": {"sha256": "b" * 64},
+            },
+        }], "lowered": [{
+            "case": "base", "result": "passed", "artifacts": {"c": {"sha256": "c" * 64}},
+            "lowering": {"exitCode": 0, "durationSeconds": 37.0},
+        }]}
+        self.assertEqual(self.run_compare(old, copy.deepcopy(old), "--same-outputs")[1], 0)
+        changed = copy.deepcopy(old)
+        changed["lowered"][0]["lowering"]["exitCode"] = 2
+        text, status = self.run_compare(old, changed)
+        self.assertEqual(status, 1)
+        self.assertIn("lowered base", text)
+        self.assertIn("lowering: stage state or exit code differs", text)
+        self.assertIn("37.00 / 37.00", text)
+        changed["lowered"].clear()
+        self.assertIn("missing: in the base run only", self.run_compare(old, changed)[0])
+
+    def test_toolchain_control_requires_completed_stages_and_matching_inputs(self):
+        base = {
+            "target": {"targetOs": "linux", "dataModel": "lp64"},
+            "result": "passed", "stale": False, "inputsBeforeSha256": "c" * 64,
+            "finishedUtc": "2026-12-11T13:00:00+00:00",
+            "compiler": {"family": "gcc", "profile": "checked", "underlying": {"sha256": "a" * 64}},
+            "sanitizers": {"enabled": True, "options": ["address", "undefined"]},
+            "cases": [{
+                "case": "base", "result": "passed", "stale": False, "expectedExitCode": 0,
+                "service": {"execution": "completed", "exitCode": 0},
+                "compilation": {"execution": "completed", "exitCode": 0},
+                "execution": {"execution": "completed", "exitCode": 0},
+            }],
+            "lowered": [{
+                "case": "c_call_one_actual", "result": "passed", "stale": False, "expectedExitCode": 7,
+                "lowering": {"execution": "completed", "exitCode": 0},
+                "compilation": {"execution": "completed", "exitCode": 0},
+                "execution": {"execution": "completed", "exitCode": 7},
+            }],
+        }
+        new = copy.deepcopy(base)
+        new["compiler"] = {"family": "tcc", "profile": "fast", "underlying": {"sha256": "b" * 64}}
+        new["sanitizers"] = {"enabled": False, "options": []}
+        self.assertEqual(self.run_compare(base, new, "--toolchain-control")[1], 0)
+        self.assertNotEqual(self.run_compare(base, new)[1], 0)
+        new["inputsBeforeSha256"] = "d" * 64
+        new["lowered"][0]["compilation"]["execution"] = "timeout"
+        text, status = self.run_compare(base, new, "--toolchain-control")
+        self.assertEqual(status, 1)
+        self.assertIn("input snapshot SHA-256", text)
+        self.assertIn("new lowered c_call_one_actual: compilation did not complete", text)
+
 
 if __name__ == "__main__":
     unittest.main()

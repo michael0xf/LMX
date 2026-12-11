@@ -44,14 +44,14 @@ NEW = {"result": "failed", "startedUtc": "2026-12-10T21:00:00+00:00", "finishedU
 
 
 class CompareReportsTests(unittest.TestCase):
-    def run_compare(self, base, new):
+    def run_compare(self, base, new, *options):
         with tempfile.TemporaryDirectory() as directory:
             base_path, new_path = Path(directory) / "base.json", Path(directory) / "new.json"
             base_path.write_text(json.dumps(base), encoding="utf-8")
             new_path.write_text(json.dumps(new), encoding="utf-8")
             out = io.StringIO()
             with redirect_stdout(out):
-                status = compare.main([str(base_path), str(new_path)])
+                status = compare.main([str(base_path), str(new_path), *options])
             return out.getvalue(), status
 
     def test_every_difference_is_marked_and_the_exit_status_is_one(self):
@@ -78,7 +78,7 @@ class CompareReportsTests(unittest.TestCase):
         # base compile 13.00, new compile 13.00; execute base 8.00, new 8.00
         self.assertIn("13.00 / 13.00", text)
         # base: 20:00 to 20:04 = 240 s; new: 21:00 to 21:03 = 180 s
-        self.assertIn("wall time, first start to last finish: base 240.00 s, new 180.00 s", text)
+        self.assertIn("wall time, whole report: base 600.00 s, new 360.00 s", text)
 
     def test_c_bytes_composition_and_peaks_are_printed(self):
         text, _ = self.run_compare(BASE, NEW)
@@ -94,9 +94,56 @@ class CompareReportsTests(unittest.TestCase):
         self.assertIn("no C bytes or composition", text)
         self.assertIn("no peak memory", text)
 
-    def test_the_wall_time_falls_back_to_the_report_times(self):
+    def test_wall_time_is_known_before_cases_have_individual_clocks(self):
         bare = {"startedUtc": "2026-12-10T20:00:00+00:00", "finishedUtc": "2026-12-10T20:00:30+00:00", "cases": []}
         self.assertEqual(compare.wall_seconds(bare), 30.0)
+
+    def test_case_times_cannot_replace_a_missing_batch_start(self):
+        partial = copy.deepcopy(BASE)
+        del partial["startedUtc"]
+        self.assertIsNone(compare.wall_seconds(partial))
+
+    def test_same_outputs_checks_both_hashes_for_every_case(self):
+        old = copy.deepcopy(BASE)
+        for row in old["cases"]:
+            row["artifacts"] = {"c": {"sha256": "a" * 64}, "manifest": {"sha256": "b" * 64}}
+        new = copy.deepcopy(old)
+        self.assertEqual(self.run_compare(old, new, "--same-outputs")[1], 0)
+        new["cases"][0]["artifacts"]["manifest"]["sha256"] = "c" * 64
+        del new["cases"][1]["artifacts"]["c"]
+        text, status = self.run_compare(old, new, "--same-outputs")
+        self.assertEqual(status, 1)
+        self.assertIn("manifest: " + "b" * 64, text)
+        self.assertIn("c: missing or invalid SHA-256", text)
+        self.assertEqual(self.run_compare(old, new)[1], 0)
+
+    def test_incomparable_coverage_and_stale_report_cannot_match(self):
+        old = copy.deepcopy(BASE)
+        old.update(target={"targetOs": "linux", "dataModel": "lp64"},
+                   sanitizers={"enabled": True, "options": ["address", "undefined"]})
+        new = copy.deepcopy(old)
+        new["target"]["dataModel"] = "llp64"
+        new["sanitizers"]["options"].pop()
+        new["cases"].reverse()
+        new.update(cancelled=True, stale=True)
+        text, status = self.run_compare(old, new)
+        self.assertEqual(status, 1)
+        for reason in ("report target", "sanitizer coverage", "case order", "cancelled", "stale"):
+            self.assertIn(reason, text)
+
+    def test_duplicate_and_empty_case_lists_do_not_establish_a_match(self):
+        for cases in ([], [BASE["cases"][0], BASE["cases"][0]]):
+            with self.subTest(count=len(cases)), self.assertRaises(ValueError):
+                compare.compare({"cases": cases}, BASE)
+
+    def test_compiler_and_program_exits_are_distinct(self):
+        new = copy.deepcopy(BASE)
+        failed = new["cases"][1]
+        failed.pop("execution")
+        failed["compilation"]["exitCode"] = 1
+        text, status = self.run_compare(BASE, new)
+        self.assertEqual(status, 1)
+        self.assertIn("only one run reached the program", text)
 
 
 if __name__ == "__main__":

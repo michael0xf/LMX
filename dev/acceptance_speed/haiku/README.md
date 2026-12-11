@@ -1,5 +1,13 @@
 # Step 5 of the acceptance-speed project: compile flags and sanitizers
 
+## Compare two acceptance runs
+
+Run `python3 -B dev/acceptance_speed/haiku/compare_reports.py BASE NEW` with two report files or run directories. The elapsed time spans the whole checker run, including shared batch analysis and translation. Per-case translation, compilation and execution seconds are summed separately. Those sums can overlap with multiple workers.
+
+For changes that must preserve generated output, such as switching the batch from one translator process to several, add `--same-outputs`. Each case must then have matching SHA-256 values for both the generated C and its closure manifest. For optimizations that intentionally change C, compare the verdicts, exit codes, case order, target and sanitizer coverage. A stale or cancelled run cannot establish equivalence.
+
+## Measure compiler flags and sanitizers
+
 Haiku, 10 December 2026, for the step 5 measurement in [PROJECT.md](../../../design/acceptance-speed/PROJECT.md)
 (flags: `-O0` and `-O1`; ASan with UBSan, ASan only, none).
 

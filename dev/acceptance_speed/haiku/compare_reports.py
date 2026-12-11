@@ -3,15 +3,15 @@
 
 Prints, for the cases of both runs:
 - the verdicts, each case with every difference marked (result, exit code, a case missing on one side);
-- the stage seconds per case (translate, compile, execute), their totals, and the wall time from the first start to
-  the last finish of the cases;
+- the stage seconds per case (translate, compile, execute), their totals, and elapsed time for the whole checker run;
 - the C bytes and the composition of the C (cComposition), when a report has them;
 - the peak memory per stage, when a report has it.
 
-Exit status 1 when any verdict differs (a result, an exit code, or a case missing on one side); 0 otherwise.
+Exit status 1 for a difference in verdicts or coverage, or a stale or cancelled report.
+With --same-outputs, also require equal C and closure-manifest SHA-256 for every case.
 Standard library only; it reads the reports and writes nothing.
 
-Usage: compare_reports.py BASE NEW   (each a report.json or the folder that holds it)
+Usage: compare_reports.py [--same-outputs] BASE NEW   (each a report.json or the folder that holds it)
 """
 from __future__ import annotations
 
@@ -19,6 +19,7 @@ import argparse
 from datetime import datetime
 import json
 from pathlib import Path
+import re
 import sys
 
 MISSING = "-"
@@ -30,7 +31,15 @@ def load(path: Path) -> dict:
 
 
 def by_case(report: dict) -> dict[str, dict]:
-    return {case["case"]: case for case in report.get("cases", [])}
+    cases = {}
+    for case in report["cases"]:
+        name = case["case"]
+        if name in cases:
+            raise ValueError(f"duplicate case {name!r} in {report.get('runId', 'report')}")
+        cases[name] = case
+    if not cases:
+        raise ValueError("report has no cases")
+    return cases
 
 
 def exit_of(case: dict) -> int | None:
@@ -65,22 +74,15 @@ def composition(case: dict) -> dict[str, int | None]:
 
 
 def wall_seconds(report: dict) -> float | None:
-    """From the first start to the last finish of the cases; the report's own times when the cases have none."""
-    starts, finishes = [], []
-    for case in report.get("cases", []):
-        if case.get("startedUtc"):
-            starts.append(datetime.fromisoformat(case["startedUtc"]))
-        if case.get("finishedUtc"):
-            finishes.append(datetime.fromisoformat(case["finishedUtc"]))
-    if not starts or not finishes:
-        if report.get("startedUtc") and report.get("finishedUtc"):
-            return round((datetime.fromisoformat(report["finishedUtc"])
-                          - datetime.fromisoformat(report["startedUtc"])).total_seconds(), 3)
+    """The batch is translated before the first per-case clock starts."""
+    if not report.get("startedUtc") or not report.get("finishedUtc"):
         return None
-    return round((max(finishes) - min(starts)).total_seconds(), 3)
+    return round((datetime.fromisoformat(report["finishedUtc"])
+                  - datetime.fromisoformat(report["startedUtc"])).total_seconds(), 3)
 
 
-def verdict_differences(base: dict[str, dict], new: dict[str, dict]) -> list[tuple[str, str, str]]:
+def verdict_differences(base: dict[str, dict], new: dict[str, dict],
+                        same_outputs: bool = False) -> list[tuple[str, str, str]]:
     """(case, what differs, detail) for every difference; a case on one side only is a difference."""
     differences = []
     for name in sorted(set(base) | set(new)):
@@ -94,6 +96,19 @@ def verdict_differences(base: dict[str, dict], new: dict[str, dict]) -> list[tup
             differences.append((name, "result", f"{base[name].get('result')} -> {new[name].get('result')}"))
         if exit_of(base[name]) != exit_of(new[name]):
             differences.append((name, "exit code", f"{exit_of(base[name])} -> {exit_of(new[name])}"))
+        elif bool(base[name].get("execution")) != bool(new[name].get("execution")):
+            differences.append((name, "native execution", "only one run reached the program"))
+        for field in ("entry", "expectedExitCode"):
+            if base[name].get(field) != new[name].get(field):
+                differences.append((name, field, f"{base[name].get(field)} -> {new[name].get(field)}"))
+        if same_outputs:
+            for kind in ("c", "manifest"):
+                left = base[name].get("artifacts", {}).get(kind, {}).get("sha256")
+                right = new[name].get("artifacts", {}).get(kind, {}).get("sha256")
+                if not all(isinstance(h, str) and re.fullmatch(r"[0-9a-f]{64}", h) for h in (left, right)):
+                    differences.append((name, kind, "missing or invalid SHA-256"))
+                elif left != right:
+                    differences.append((name, kind, f"{left} -> {right}"))
     return differences
 
 
@@ -113,11 +128,24 @@ def table(header: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
-def compare(base_report: dict, new_report: dict) -> tuple[str, int]:
+def compare(base_report: dict, new_report: dict, same_outputs: bool = False) -> tuple[str, int]:
     base, new = by_case(base_report), by_case(new_report)
     names = sorted(set(base) | set(new))
     out = []
-    differences = verdict_differences(base, new)
+    differences = verdict_differences(base, new, same_outputs)
+    report_differences = []
+    for label, report in (("base", base_report), ("new", new_report)):
+        for field in ("stale", "cancelled"):
+            if report.get(field):
+                report_differences.append(f"{label} report is {field}")
+    for field in ("result", "target"):
+        if base_report.get(field) != new_report.get(field):
+            report_differences.append(f"report {field}: {base_report.get(field)} -> {new_report.get(field)}")
+    for field in ("enabled", "options", "leakCheck", "refusedAllocation"):
+        if base_report.get("sanitizers", {}).get(field) != new_report.get("sanitizers", {}).get(field):
+            report_differences.append(f"sanitizer coverage differs: {field}")
+    if base.keys() == new.keys() and list(base) != list(new):
+        report_differences.append("case order differs")
     out.append("VERDICTS")
     rows = []
     for name in names:
@@ -128,7 +156,10 @@ def compare(base_report: dict, new_report: dict) -> tuple[str, int]:
                      fmt(exit_of(b)) if b else MISSING, fmt(exit_of(n)) if n else MISSING,
                      "; ".join(marks) if marks else "same"])
     out.append(table(["case", "base", "new", "base exit", "new exit", "difference"], rows))
-    out.append(f"{len(differences)} difference(s)")
+    out.extend(report_differences)
+    out.append(f"{len(differences) + len(report_differences)} difference(s)")
+    if same_outputs:
+        out.append("Compared the recorded C and closure-manifest SHA-256 for every case.")
     out.append("")
     out.append("STAGE SECONDS (base / new)")
     stage_rows, totals = [], {"base": {k: 0.0 for k in ("translate", "compile", "execute")},
@@ -146,7 +177,7 @@ def compare(base_report: dict, new_report: dict) -> tuple[str, int]:
                                    for s in ("translate", "compile", "execute")])
     out.append(table(["case", "translate", "compile", "execute"], stage_rows))
     base_wall, new_wall = wall_seconds(base_report), wall_seconds(new_report)
-    out.append(f"wall time, first start to last finish: base {fmt(base_wall)} s, new {fmt(new_wall)} s")
+    out.append(f"wall time, whole report: base {fmt(base_wall)} s, new {fmt(new_wall)} s")
     out.append("")
     out.append("C BYTES AND COMPOSITION (base / new)")
     comp_rows = []
@@ -173,15 +204,20 @@ def compare(base_report: dict, new_report: dict) -> tuple[str, int]:
         out.append(table(["case", "translate", "compile", "execute"], peak_rows))
     else:
         out.append("no peak memory in these reports")
-    return "\n".join(out) + "\n", (1 if differences else 0)
+    return "\n".join(out) + "\n", int(bool(differences or report_differences))
 
 
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("base", type=Path, help="report.json of the base run, or its folder")
     parser.add_argument("new", type=Path, help="report.json of the new run, or its folder")
+    parser.add_argument("--same-outputs", action="store_true",
+                        help="require matching C and closure-manifest SHA-256 for each case")
     args = parser.parse_args(argv)
-    text, status = compare(load(args.base), load(args.new))
+    try:
+        text, status = compare(load(args.base), load(args.new), args.same_outputs)
+    except (OSError, ValueError, KeyError) as error:
+        parser.exit(2, f"{parser.prog}: {error}\n")
     sys.stdout.write(text)
     return status
 

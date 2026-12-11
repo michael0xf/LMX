@@ -772,10 +772,11 @@ Lower:
                             @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer_kind\storage)
                             if: pointer_fields\family = Types\arena_to_ref_lmx\pointer(arena) && pointer_fields\target != 0
                                 @lmx: pointed (cast: (@lmx) \pointer_fields\target)
-                                @KernelTypeFields: pointed_fields (cast: (@KernelTypeFields) pointed\storage)
-                                if: pointed_fields\family = Types\arena_to_ref_lmx\characters(arena) && pointed_fields\target != 0
-                                    array_kind := pointed
-                                    array_pointer := 1
+                                if: pointed != 0
+                                    @KernelTypeFields: pointed_fields (cast: (@KernelTypeFields) pointed\storage)
+                                    if: pointed_fields\family = Types\arena_to_ref_lmx\characters(arena) && pointed_fields\target != 0
+                                        array_kind := pointed
+                                        array_pointer := 1
                 if: array_kind != 0
                     indexed_array := 1
                     @KernelTypeFields: array_fields (cast: (@KernelTypeFields) array_kind\storage)

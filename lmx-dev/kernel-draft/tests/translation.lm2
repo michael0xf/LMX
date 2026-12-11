@@ -23,6 +23,8 @@ TranslationCheck:
                 Memory\address\free(source)
             if: result = 0
                 result := TranslationCheck\arena_path_to_int\modules(arena root)
+            if: result = 0
+                result := TranslationMapCheck\run()
         Arena\arena\release(arena)
         return: result
     ---

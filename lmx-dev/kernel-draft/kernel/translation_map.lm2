@@ -1,0 +1,212 @@
+include: "<stddef.h>"
+
+TranslationMap:
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        owner:
+            if: arena = 0 || arena\root = 0 || arena\ready = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: roots = 0
+                return: 0
+            if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
+                return: 0
+            return: 1
+    ---
+    arena_roots:
+        @KernelArena: arena
+        @lmx: roots
+        return: @TranslationMapState
+        open:
+            if: roots = 0 || TranslationMap\arena_to_int\owner(arena) = 0
+                return: 0
+            @TranslationMapState: map (cast: (@TranslationMapState) Memory\count_size\allocate(1U sizeof(TranslationMapState)))
+            if: map = 0
+                return: 0
+            map\arena := arena,
+            map\roots := roots
+            map\root_token := ExecutionRoots\arena_value\retain(arena (cast: (@byte) roots))
+            if: map\root_token = 0
+                TranslationMap\map\close(map)
+                return: 0
+            map\scratch := Retention\arena_branch\arena_to_ref_KernelArena\open(arena)
+            if: map\scratch = 0
+                TranslationMap\map\close(map)
+                return: 0
+            map\admitted := Retention\scratch_owner_branch\collect(map\scratch arena roots)
+            if: map\admitted = 0
+                TranslationMap\map\close(map)
+                return: 0
+            return: map
+    ---
+    map:
+        @TranslationMapState: map
+        close:
+            if: map = 0
+                return
+            size_t: i 0U
+            while: i < map\node_count
+                if: map\nodes[i]\token != 0
+                    ExecutionRoots\arena_token\release(map\arena map\nodes[i]\token)
+                i += 1U
+            Memory\address\free(map\nodes)
+            Memory\address\free(map\occurrences)
+            if: map\scratch != 0
+                Ownership\arena\release(map\scratch)
+            if: map\root_token != 0
+                ExecutionRoots\arena_token\release(map\arena map\root_token)
+            Memory\address\free(map)
+    ---
+    map_original_representation:
+        @TranslationMapState: map
+        @lmx: original
+        @lmx: representation
+        return: size_t
+        intern:
+            if: map = 0
+                return: 0U
+            if: map\failed != 0 || map\sealed != 0
+                return: 0U
+            if: TranslationMap\arena_to_int\owner(map\arena) = 0
+                map\failed := 1
+                return: 0U
+            if: original = 0 || representation = 0 || Retention\records_value\contains(map\admitted (cast: (@byte) original)) = 0 || Retention\owner_value\read(map\arena (cast: (@byte) original)) != Types\arena_to_ref_lmx\structure(map\arena)
+                map\failed := 1
+                return: 0U
+            size_t: i 0U
+            while: i < map\node_count
+                if: map\nodes[i]\original = original
+                    if: map\nodes[i]\representation != representation
+                        map\failed := 1
+                        return: 0U
+                    return: i + 1U
+                if: map\nodes[i]\representation = representation
+                    map\failed := 1
+                    return: 0U
+                i += 1U
+            if: map\node_count = map\node_room
+                size_t: room 8U
+                if: map\node_room != 0U
+                    if: map\node_room > (cast: (size_t) -1) / 2U
+                        map\failed := 1
+                        return: 0U
+                    room := map\node_room * 2U
+                if: room > (cast: (size_t) -1) / sizeof(TranslationMapNode)
+                    map\failed := 1
+                    return: 0U
+                @TranslationMapNode: grown (cast: (@TranslationMapNode) Memory\count_size\allocate(room sizeof(TranslationMapNode)))
+                if: grown = 0
+                    map\failed := 1
+                    return: 0U
+                if: map\node_count != 0U
+                    Memory\destination_source_count\copy(grown map\nodes map\node_count * sizeof(TranslationMapNode))
+                Memory\address\free(map\nodes)
+                map\nodes := grown,
+                map\node_room := room
+            @lmx: token ExecutionRoots\arena_value\retain(map\arena (cast: (@byte) original))
+            if: token = 0
+                map\failed := 1
+                return: 0U
+            map\nodes[i]\original := original,
+            map\nodes[i]\representation := representation,
+            map\nodes[i]\token := token,
+            map\node_count += 1U
+            return: map\node_count
+    ---
+    map_node_index_to_size_t:
+        @TranslationMapState: map
+        size_t: node_id
+        size_t: index
+        return: size_t
+        observe:
+            if: map = 0
+                return: 0U
+            if: map\failed != 0 || map\sealed != 0
+                return: 0U
+            if: TranslationMap\arena_to_int\owner(map\arena) = 0
+                map\failed := 1
+                return: 0U
+            if: node_id = 0U || node_id > map\node_count
+                map\failed := 1
+                return: 0U
+            @lmx: item map\nodes[node_id - 1U]\original
+            if: index >= length(item) || item\storage = 0
+                map\failed := 1
+                return: 0U
+            if: map\occurrence_count = map\occurrence_room
+                size_t: room 8U
+                if: map\occurrence_room != 0U
+                    if: map\occurrence_room > (cast: (size_t) -1) / 2U
+                        map\failed := 1
+                        return: 0U
+                    room := map\occurrence_room * 2U
+                if: room > (cast: (size_t) -1) / sizeof(TranslationOccurrence)
+                    map\failed := 1
+                    return: 0U
+                @TranslationOccurrence: grown (cast: (@TranslationOccurrence) Memory\count_size\allocate(room sizeof(TranslationOccurrence)))
+                if: grown = 0
+                    map\failed := 1
+                    return: 0U
+                if: map\occurrence_count != 0U
+                    Memory\destination_source_count\copy(grown map\occurrences map\occurrence_count * sizeof(TranslationOccurrence))
+                Memory\address\free(map\occurrences)
+                map\occurrences := grown,
+                map\occurrence_room := room
+            @@: slots (cast: (@@) item\storage)
+            @TranslationOccurrence: observation map\occurrences + map\occurrence_count
+            observation\node_id := node_id,
+            observation\index := index,
+            observation\empty := (cast: (int) (slots[index] = 0)),
+            map\occurrence_count += 1U
+            return: map\occurrence_count
+    ---
+    map_context_to_int:
+        @TranslationMapState: map
+        @lmx: context
+        return: int
+        seal:
+            if: map = 0 || map\failed != 0
+                return: 1
+            if: TranslationMap\arena_to_int\owner(map\arena) = 0
+                map\failed := 1
+                return: 1
+            if: map\sealed != 0
+                return: 0
+            if: context = 0
+                map\failed := 1
+                return: 1
+            @TransferFields: fields (cast: (@TransferFields) context\storage)
+            if: fields = 0 || (cast: (@KernelArena) \fields\source) != map\arena || \fields\error != 0 || GraphTransfer\context_source\find(context (cast: (@byte) map\roots)) = 0 || GraphTransfer\context\pointers(context) != 0
+                map\failed := 1
+                return: 1
+            size_t: i 0U
+            while: i < map\node_count
+                if: GraphTransfer\context_source\find(context (cast: (@byte) map\nodes[i]\original)) != (cast: (@byte) map\nodes[i]\representation)
+                    map\failed := 1
+                    return: 1
+                i += 1U
+            map\sealed := 1
+            return: 0
+    ---
+    map_id_to_ref_lmx:
+        @TranslationMapState: map
+        size_t: id
+        return: @lmx
+        resolve:
+            if: map = 0 || map\failed != 0 || map\sealed = 0 || id = 0U || id > map\node_count
+                return: 0
+            if: TranslationMap\arena_to_int\owner(map\arena) = 0
+                return: 0
+            return: map\nodes[id - 1U]\original
+    ---
+    map_occurrence_to_ref:
+        @TranslationMapState: map
+        size_t: id
+        return: @TranslationOccurrence
+        describe:
+            if: map = 0 || map\failed != 0 || map\sealed = 0 || id = 0U || id > map\occurrence_count
+                return: 0
+            if: TranslationMap\arena_to_int\owner(map\arena) = 0
+                return: 0
+            return: map\occurrences + id - 1U

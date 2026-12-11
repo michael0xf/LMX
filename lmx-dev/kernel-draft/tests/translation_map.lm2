@@ -1,0 +1,185 @@
+include: "<stddef.h>"
+
+TranslationMapCheck:
+    return: int
+    run:
+        @KernelArena: source Message\chunk_size\open(4096U)
+        if: source = 0
+            return: 1
+        @KernelArena: destination Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(source) 4096U)
+        if: destination = 0
+            Ownership\arena\release(source)
+            return: 2
+        @KernelArena: scratch Retention\arena_branch\arena_to_ref_KernelArena\open(source)
+        if: scratch = 0
+            Ownership\arena\release(destination)
+            Ownership\arena\release(source)
+            return: 3
+        int: result TranslationMapCheck\source_destination_scratch_to_int\check(source destination scratch)
+        if: result = 0
+            result := TranslationMapCheck\source_destination_scratch_to_int\bad_child(source destination scratch)
+        if: Ownership\arena\release(scratch) != 0 || Ownership\arena\release(destination) != 0 || Ownership\arena\release(source) != 0
+            return: 3
+        return: result
+    ---
+    source_destination_scratch_to_int:
+        @KernelArena: source
+        @KernelArena: destination
+        @KernelArena: scratch
+        return: int
+        bad_child:
+            @lmx: root RuntimeRecords\arena_parent_count\create_shape(source 0 1U)
+            @lmx: foreign RuntimeRecords\arena_parent_count\create_shape(destination 0 0U)
+            @lmx: transfer GraphTransfer\scratch_source_destination_eternal_roots\create(scratch source destination 0)
+            if: root = 0 || foreign = 0 || transfer = 0
+                return: 43
+            @@: slots (cast: (@@) root\storage)
+            slots[0] := foreign
+            if: GraphTransfer\context_value\copy(transfer (cast: (@byte) root)) != 0
+                return: 44
+            @TransferFields: fields (cast: (@TransferFields) transfer\storage)
+            if: \fields\error = 0
+                return: 45
+            return: 0
+        check:
+            @lmx: root RuntimeRecords\arena_parent_count\create_shape(source 0 3U)
+            @lmx: child RuntimeRecords\arena_parent_count\create_shape(source root 1U)
+            @lmx: outsider RuntimeRecords\arena_parent_count\create_shape(source 0 0U)
+            if: root = 0 || child = 0 || outsider = 0
+                return: 10
+            @@: slots (cast: (@@) root\storage)
+            @@: child_slots (cast: (@@) child\storage)
+            slots[0] := child,
+            slots[1] := child,
+            slots[2] := 0,
+            child_slots[0] := root
+            if: Names\arena_slot_bytes_count\bind(source @slots[0] "same" 4U) != 0 || Names\arena_slot_bytes_count\bind(source @slots[1] "same" 4U) != 0
+                return: 11
+            @lmx: context GraphTransfer\scratch_source_destination_eternal_roots\create(scratch source destination 0)
+            if: context = 0
+                return: 121
+            @lmx: copied (cast: (@lmx) GraphTransfer\context_value\copy(context (cast: (@byte) root)))
+            if: copied = 0
+                @TransferFields: transfer_fields (cast: (@TransferFields) context\storage)
+                return: 130 + \transfer_fields\error
+            if: copied = root
+                return: 124
+            @lmx: copied_child (cast: (@lmx) GraphTransfer\context_source\find(context (cast: (@byte) child)))
+            if: copied_child = 0 || copied_child = child
+                return: 13
+            @TranslationMapState: mapping TranslationMap\arena_roots\open(source root)
+            if: mapping = 0
+                return: 15
+            size_t: root_id TranslationMap\map_original_representation\intern(mapping root copied)
+            size_t: child_id TranslationMap\map_original_representation\intern(mapping child copied_child)
+            if: root_id = 0U || child_id = 0U || root_id = child_id || TranslationMap\map_original_representation\intern(mapping child copied_child) != child_id
+                TranslationMap\map\close(mapping)
+                return: 16
+            size_t: first TranslationMap\map_node_index_to_size_t\observe(mapping root_id 0U)
+            size_t: second TranslationMap\map_node_index_to_size_t\observe(mapping root_id 1U)
+            size_t: empty TranslationMap\map_node_index_to_size_t\observe(mapping root_id 2U)
+            size_t: repeated TranslationMap\map_node_index_to_size_t\observe(mapping root_id 0U)
+            if: first = 0U || second = 0U || empty = 0U || first = second || first = empty || second = empty
+                TranslationMap\map\close(mapping)
+                return: 17
+            if: TranslationMap\map_id_to_ref_lmx\resolve(mapping root_id) != 0 || TranslationMap\map_occurrence_to_ref\describe(mapping first) != 0
+                TranslationMap\map\close(mapping)
+                return: 18
+            if: TranslationMap\map_context_to_int\seal(mapping context) != 0 || TranslationMap\map_id_to_ref_lmx\resolve(mapping root_id) != root || TranslationMap\map_id_to_ref_lmx\resolve(mapping child_id) != child
+                TranslationMap\map\close(mapping)
+                return: 19
+            @@: copies (cast: (@@) copied\storage)
+            @@: copied_child_slots (cast: (@@) copied_child\storage)
+            if: copies[0] != copied_child || copies[1] != copied_child || copies[2] != 0 || copied_child\parent != copied || copied_child_slots[0] != copied || child\parent != root
+                TranslationMap\map\close(mapping)
+                return: 14
+            @TranslationOccurrence: first_seen TranslationMap\map_occurrence_to_ref\describe(mapping first)
+            @TranslationOccurrence: second_seen TranslationMap\map_occurrence_to_ref\describe(mapping second)
+            @TranslationOccurrence: empty_seen TranslationMap\map_occurrence_to_ref\describe(mapping empty)
+            @TranslationOccurrence: repeated_seen TranslationMap\map_occurrence_to_ref\describe(mapping repeated)
+            if: first_seen = 0 || second_seen = 0 || empty_seen = 0 || repeated_seen = 0 || repeated = first
+                TranslationMap\map\close(mapping)
+                return: 20
+            if: repeated_seen\node_id != root_id || repeated_seen\index != 0U || repeated_seen\empty != 0
+                TranslationMap\map\close(mapping)
+                return: 34
+            if: first_seen\node_id != root_id || first_seen\index != 0U || first_seen\empty != 0 || second_seen\node_id != root_id || second_seen\index != 1U || second_seen\empty != 0 || empty_seen\node_id != root_id || empty_seen\index != 2U || empty_seen\empty = 0
+                TranslationMap\map\close(mapping)
+                return: 21
+            @lmx: rebuilt RuntimeRecords\arena_parent_count\create_shape(source 0 3U)
+            if: rebuilt = 0
+                TranslationMap\map\close(mapping)
+                return: 22
+            @@: replacement (cast: (@@) rebuilt\storage)
+            replacement[0] := 0,
+            replacement[1] := 0,
+            replacement[2] := root,
+            root\storage := rebuilt\storage
+            if: TranslationMap\map_id_to_ref_lmx\resolve(mapping child_id) != child
+                TranslationMap\map\close(mapping)
+                return: 33
+            first_seen := TranslationMap\map_occurrence_to_ref\describe(mapping first)
+            second_seen := TranslationMap\map_occurrence_to_ref\describe(mapping second)
+            empty_seen := TranslationMap\map_occurrence_to_ref\describe(mapping empty)
+            if: first_seen = 0 || second_seen = 0 || empty_seen = 0
+                TranslationMap\map\close(mapping)
+                return: 23
+            if: first_seen\index != 0U || first_seen\empty != 0 || second_seen\index != 1U || second_seen\empty != 0 || empty_seen\index != 2U || empty_seen\empty = 0
+                TranslationMap\map\close(mapping)
+                return: 24
+            if: Ownership\arena\releasable(source) = 0
+                TranslationMap\map\close(mapping)
+                return: 25
+            TranslationMap\map\close(mapping)
+            if: Ownership\arena\releasable(source) != 0
+                return: 26
+            @TranslationMapState: failed TranslationMap\arena_roots\open(source root)
+            if: failed = 0
+                return: 27
+            size_t: valid TranslationMap\map_original_representation\intern(failed root copied)
+            if: valid = 0U || TranslationMap\map_original_representation\intern(failed root copied_child) != 0U || TranslationMap\map_context_to_int\seal(failed 0) = 0 || TranslationMap\map_id_to_ref_lmx\resolve(failed valid) != 0
+                TranslationMap\map\close(failed)
+                return: 28
+            TranslationMap\map\close(failed)
+            if: Ownership\arena\releasable(source) != 0
+                return: 29
+            failed := TranslationMap\arena_roots\open(source root)
+            if: failed = 0
+                return: 30
+            if: TranslationMap\map_original_representation\intern(failed outsider copied_child) != 0U || TranslationMap\map_context_to_int\seal(failed 0) = 0
+                TranslationMap\map\close(failed)
+                return: 31
+            TranslationMap\map\close(failed)
+            if: Ownership\arena\releasable(source) != 0
+                return: 32
+            failed := TranslationMap\arena_roots\open(source root)
+            if: failed = 0
+                return: 35
+            valid := TranslationMap\map_original_representation\intern(failed root copied)
+            failed\occurrence_count := (cast: (size_t) -1),
+            failed\occurrence_room := (cast: (size_t) -1)
+            if: valid = 0U || TranslationMap\map_node_index_to_size_t\observe(failed valid 0U) != 0U || failed\failed = 0 || TranslationMap\map_context_to_int\seal(failed context) = 0
+                TranslationMap\map\close(failed)
+                return: 36
+            TranslationMap\map\close(failed)
+            if: Ownership\arena\releasable(source) != 0
+                return: 37
+            failed := TranslationMap\arena_roots\open(source root)
+            if: failed = 0
+                return: 38
+            valid := TranslationMap\map_original_representation\intern(failed root copied)
+            if: valid = 0U || TranslationMap\map_node_index_to_size_t\observe(failed valid 3U) != 0U || failed\failed = 0 || TranslationMap\map_context_to_int\seal(failed context) = 0
+                TranslationMap\map\close(failed)
+                return: 39
+            TranslationMap\map\close(failed)
+            failed := TranslationMap\arena_roots\open(source root)
+            if: failed = 0
+                return: 40
+            valid := TranslationMap\map_original_representation\intern(failed root copied)
+            if: valid = 0U || TranslationMap\map_context_to_int\seal(failed 0) = 0 || failed\failed = 0
+                TranslationMap\map\close(failed)
+                return: 41
+            TranslationMap\map\close(failed)
+            if: Ownership\arena\releasable(source) != 0
+                return: 42
+            return: 0

@@ -1,0 +1,199 @@
+include: "<stddef.h>"
+include: "<stdint.h>"
+
+# Private VALUE-only experiment, not the language call path. The call owner supplies a trusted native Array of live
+# ActualAttemptState pointers; arbitrary pointers from an LMX program must not enter this API. The cursor borrows each
+# attempt and its owner arena until close. Each attempt already retains its source. The caller keeps snapshot records,
+# graph and group storage stable for the cursor's life; no pointer from this cursor may outlive that period.
+# Opening or asking outer_count does not demand a value. count is an explicit demand and may run producers; attempts
+# retain a VALUE or refusal for that dynamic evaluation, so count and later traversal do not run them twice.
+ActualSequenceValue:
+    status:
+        int: item 0
+        int: end 1
+        int: invalid 2
+        int: refused 3
+        int: allocation 4
+    header:
+        size_t: arena 0U
+        size_t: count 1U
+        size_t: outer 2U
+        size_t: inner 3U
+        size_t: busy 4U
+        size_t: cells 5U
+    arena_attempts_count:
+        @KernelArena: arena
+        @@: attempts
+        size_t: count
+        return: @uintptr_t
+        open:
+            if: arena = 0 || arena\ready = 0 || arena\root = 0 || (count != 0U && attempts = 0) || sizeof(uintptr_t) < sizeof(size_t)
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
+                return: 0
+            if: count > (cast: (size_t) -1) / sizeof(uintptr_t) - header\cells
+                return: 0
+            size_t: i 0U
+            while: i < count
+                if: attempts[i] = 0
+                    return: 0
+                @ActualAttemptState: attempt (cast: (@ActualAttemptState) attempts[i])
+                if: attempt\owner != arena || attempt\root_token = 0
+                    return: 0
+                i += 1U
+            @uintptr_t: cursor (cast: (@uintptr_t) Memory\count_size\allocate(header\cells + count, sizeof(uintptr_t)))
+            if: cursor = 0
+                return: 0
+            cursor[header\arena] := (cast: (uintptr_t) arena),
+            cursor[header\count] := (cast: (uintptr_t) count)
+            i := 0U
+            while: i < count
+                cursor[header\cells + i] := (cast: (uintptr_t) attempts[i])
+                i += 1U
+            return: cursor
+        ---
+    cursor:
+        @uintptr_t: cursor
+        return: size_t
+        outer_count:
+            if: cursor = 0
+                return: 0U
+            return: (cast: (size_t) cursor[header\count])
+        ---
+    cursor_to_int:
+        @uintptr_t: cursor
+        return: int
+        close:
+            if: cursor != 0 && cursor[header\busy] != 0U
+                return: status\invalid
+            Memory\address\free(cursor)
+            return: status\item
+        ---
+    cursor_record_slot_outer_inner_group_error:
+        @uintptr_t: cursor
+        @@: record
+        @@@: slot
+        @size_t: outer
+        @size_t: inner
+        @int: group
+        @int: error
+        return: int
+        # A group slot is borrowed only during this cursor's stable-storage lifetime, not a persistent slot identity.
+        # Atomic source slots are historical provenance and are never returned as live places. An lmx element of a
+        # group is returned as one element, never recursively flattened. A zero field is an item with record=0.
+        next:
+            if: cursor = 0 || record = 0 || slot = 0 || outer = 0 || inner = 0 || group = 0 || error = 0
+                return: status\invalid
+            \record := 0,
+            \slot := 0,
+            \outer := 0U,
+            \inner := 0U,
+            \group := 0,
+            \error := 0
+            if: cursor[header\busy] != 0U
+                return: status\invalid
+            @KernelArena: arena (cast: (@KernelArena) cursor[header\arena])
+            if: arena = 0 || arena\root = 0
+                return: status\invalid
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: \roots\thread != 0 && (cast: (@lmx) \roots\thread) != Thread\ref_lmx\current()
+                return: status\invalid
+            size_t: count (cast: (size_t) cursor[header\count])
+            while: (cast: (size_t) cursor[header\outer]) < count
+                size_t: at (cast: (size_t) cursor[header\outer])
+                @ActualAttemptState: attempt (cast: (@ActualAttemptState) cursor[header\cells + at])
+                @: value 0
+                cursor[header\busy] := 1U
+                int: outcome ActualAttempt\attempt_output\value(attempt, @value)
+                cursor[header\busy] := 0U
+                if: outcome != 0
+                    \error := outcome
+                    return: status\refused
+                if: value = 0 || Arena\arena_address\held_value(arena, (cast: (@byte) value)) = 0
+                    return: status\invalid
+                @lmx: description Retention\owner_value\read(arena, (cast: (@byte) value))
+                if: description = 0
+                    return: status\invalid
+                if: description = Types\arena_to_ref_lmx\structure(arena)
+                    @lmx: made (cast: (@lmx) value)
+                    if: length(made) > (cast: (size_t) -1) / sizeof(@)
+                        return: status\invalid
+                    if: length(made) != 0U && Arena\arena_address_count\held(arena, (cast: (@byte) made\storage), length(made) * sizeof(@)) = 0
+                        return: status\invalid
+                    size_t: position (cast: (size_t) cursor[header\inner])
+                    if: position >= length(made)
+                        cursor[header\outer] := (cast: (uintptr_t) (at + 1U)),
+                        cursor[header\inner] := 0U
+                        continue
+                    @@: cells (cast: (@@) made\storage)
+                    @byte: element (cast: (@byte) cells[position])
+                    if: element != 0
+                        if: Arena\arena_address\held_value(arena, element) = 0 || Retention\owner_value\read(arena, element) = 0
+                            return: status\invalid
+                    \record := element,
+                    \slot := @cells[position],
+                    \outer := at,
+                    \inner := position,
+                    \group := 1,
+                    cursor[header\inner] := (cast: (uintptr_t) (position + 1U))
+                    return: status\item
+                \record := value,
+                \outer := at,
+                \group := 0,
+                cursor[header\outer] := (cast: (uintptr_t) (at + 1U)),
+                cursor[header\inner] := 0U
+                return: status\item
+            return: status\end
+        ---
+    cursor_result_error:
+        @uintptr_t: cursor
+        @size_t: result
+        @int: error
+        return: int
+        # Count on a private traversal without advancing cursor. This is an explicit demand of all occurrences.
+        count:
+            if: cursor = 0 || result = 0 || error = 0
+                return: status\invalid
+            \result := 0U,
+            \error := 0
+            if: cursor[header\busy] != 0U
+                return: status\invalid
+            cursor[header\busy] := 1U
+            size_t: outer_count (cast: (size_t) cursor[header\count])
+            if: outer_count > (cast: (size_t) -1) / sizeof(uintptr_t) - header\cells
+                cursor[header\busy] := 0U
+                return: status\invalid
+            size_t: cells header\cells + outer_count
+            @uintptr_t: trial (cast: (@uintptr_t) Memory\count_size\allocate(cells, sizeof(uintptr_t)))
+            if: trial = 0
+                cursor[header\busy] := 0U
+                return: status\allocation
+            Memory\destination_source_count\copy(trial, cursor, cells * sizeof(uintptr_t))
+            trial[header\outer] := 0U,
+            trial[header\inner] := 0U,
+            trial[header\busy] := 0U
+            size_t: total 0U
+            int: answer status\item
+            while: 1
+                @: value 0
+                @@: location 0
+                size_t: outer 0U
+                size_t: inner 0U
+                int: group 0
+                answer := ActualSequenceValue\cursor_record_slot_outer_inner_group_error\next(trial, @value, @location, @outer, @inner, @group, error)
+                if: answer = status\end
+                    answer := status\item
+                    break
+                if: answer != status\item
+                    break
+                if: total = (cast: (size_t) -1)
+                    answer := status\invalid
+                    break
+                total += 1U
+            Memory\address\free(trial)
+            cursor[header\busy] := 0U
+            if: answer = status\item
+                \result := total
+            return: answer
+        ---

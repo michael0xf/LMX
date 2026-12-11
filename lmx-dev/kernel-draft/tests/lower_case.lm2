@@ -125,45 +125,19 @@ LowerCaseCheck:
             @@: rules (cast: (@@) Memory\count_size\allocate(256U sizeof(@)))
             @size_t: counts (cast: (@size_t) Memory\count_size\allocate(256U sizeof(size_t)))
             size_t: rule_count 0U
-            size_t: lowered 0U
+            if: rules = 0 || counts = 0
+                return: 2
             size_t: refused 0U
             size_t: next 0U
             while: next < work\count
-                @lmx: method (cast: (@lmx) work\items[next])
-                next := next + 1U
-                @lmx: data method\parent
-                if: data = 0
-                    continue
-                refusal\rule := 0
-                refusal\slot := 0
-                @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(built_arena roots win)
-                if: context = 0
+                int: outcome Translation\arena_unit_work_cursor_refusal_to_int\calls(built_arena unit work @next refusal)
+                if: outcome = 2
                     return: 2
-                int: outcome Binding\walk_group_code_refusal_work_to_int\bind(context data method refusal work)
-                if: outcome = 0
-                    @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
-                    if: grouping = 0
-                        return: 2
-                    outcome := Expression\walk_words_to_int\priorities(grouping refusal)
-                    if: outcome = 0
-                        outcome := Expression\walk_refusal_to_int\group(grouping refusal)
-                    if: outcome = 0
-                        outcome := Typing\walk_to_int\analyse(grouping)
-                    if: outcome = 0
-                        outcome := Lower\unit_grouping_to_int\method(unit grouping)
-                        if: outcome = 2
-                            return: 2
-                    if: outcome != 0
-                        LowerDraftCheck\census_row\count(built_arena rules counts @rule_count refusal context method data modules roots)
-                    Expression\walk_to_int\release(grouping)
-                else:
-                    Platform\text\line("not bound:")
-                    LowerDraftCheck\census_row\count(built_arena rules counts @rule_count refusal context method data modules roots)
-                Binding\walk_to_int\release(context)
-                if: outcome = 0
-                    lowered := lowered + 1U
-                else:
+                if: outcome != 0
+                    @lmx: method (cast: (@lmx) work\items[next - 1U])
+                    LowerDraftCheck\census_row\count(built_arena rules counts @rule_count refusal method modules roots)
                     refused := refused + 1U
+            size_t: lowered next - refused
             Platform\text_code\line("milliseconds, lowered:" (cast: (int) (Clock\size_t\now() - began)))
             Platform\text_code\line("methods lowered:" (cast: (int) lowered))
             if: refused != 0U

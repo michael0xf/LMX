@@ -1,0 +1,101 @@
+include: "<stddef.h>"
+
+# Two entry addresses in the same clean graph. Only one reaches the duplicate declarations.
+TranslationCheck:
+    return: int
+    run:
+        @char: root Platform\name\environment("LMX_KERNEL_TEST_ROOT")
+        if: root = 0
+            return: 1
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 1
+        if: Types\arena_to_int\start(arena) = 0
+            size_t: count 0U
+            @char: source TestFile\root_path_out_count\read(root "lmx-dev/kernel-draft/tests/translation-entries.txt" @count)
+            if: source != 0
+                @P0Document: document Parser\arena_source_count\parse(arena source count)
+                if: document != 0
+                    if: document\code = 0 && Builder\arena_root\graph(arena document\root) = 0
+                        result := TranslationCheck\arena_root_to_int\entries(arena document\root)
+                    Parser\document\close(document)
+                Memory\address\free(source)
+        Arena\arena\release(arena)
+        return: result
+    ---
+    arena_root_to_int:
+        @KernelArena: arena
+        @lmx: root
+        return: int
+        entries:
+            @lmx: roots Graph\arena_parent_count\create(arena 0 1U)
+            if: roots = 0
+                return: 1
+            @@: held (cast: (@@) roots\storage)
+            held[0] := (cast: (@) root)
+            @lmx: group TranslationCheck\arena_owner_word\field(arena root "Case")
+            @lmx: leaf TranslationCheck\arena_owner_word\field(arena root "Leaf")
+            @lmx: bad TranslationCheck\arena_owner_word\field(arena root "Bad")
+            @lmx: keep TranslationCheck\arena_owner_word\field(arena group "keep")
+            @lmx: selected TranslationCheck\arena_owner_word\field(arena group "select")
+            @lmx: value TranslationCheck\arena_owner_word\field(arena leaf "value")
+            @lmx: read TranslationCheck\arena_owner_word\field(arena bad "read")
+            if: keep = 0 || selected = 0 || value = 0 || read = 0
+                return: 1
+            if: TranslationCheck\arena_roots_entry_callee_to_int\check(arena roots keep value 0) != 0
+                return: 1
+            return: TranslationCheck\arena_roots_entry_callee_to_int\check(arena roots selected read 1)
+    ---
+    arena_owner_word:
+        @KernelArena: arena
+        @lmx: owner
+        @char: word
+        return: @lmx
+        field:
+            if: owner = 0
+                return: 0
+            @lmx: name Names\arena_bytes_count\intern(arena word Memory\text\measure(word))
+            @@: slot Names\arena_structure_name_index\field(arena owner name 0U)
+            if: slot = 0
+                return: 0
+            return: (cast: (@lmx) \slot)
+    ---
+    arena_roots_entry_callee_to_int:
+        @KernelArena: arena
+        @lmx: roots
+        @lmx: entry
+        @lmx: callee
+        int: refusing
+        return: int
+        check:
+            @LowerUnit: unit LowerPlan\to_ref_unit\new(roots 0)
+            @BindingWork: work (cast: (@BindingWork) Memory\count_size\allocate(1U sizeof(BindingWork)))
+            @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
+            int: result 1
+            if: unit != 0 && work != 0 && refusal != 0 && Binding\work_method\add(work entry) = 1
+                size_t: next 0U
+                int: outcome Translation\arena_unit_work_cursor_refusal_to_int\calls(arena unit work @next refusal)
+                if: next = 2U && (cast: (@lmx) work\items[1]) = callee
+                    if: refusing = 0
+                        if: outcome = 0 && work\count = 2U && unit\method_count = 2U && LowerPlan\unit_arena_to_int\finish(unit arena) = 0 && unit\methods_text\used != 0U
+                            result := 0
+                    else:
+                        if: outcome = 1 && refusal\slot != 0 && refusal\rule != 0 && LowerCheck\text_bytes_expected_to_int\same(refusal\rule 2U "B4") != 0
+                            # A census can still inspect the method queued after the refusal.
+                            if: work\count = 3U && Translation\arena_unit_work_cursor_refusal_to_int\calls(arena unit work @next refusal) = 0 && next = 3U && unit\method_count = 2U && unit\methods_text\used = 0U
+                                result := 0
+                if: result != 0
+                    Platform\text_code\line("selected method outcome:" outcome)
+                    Platform\text_code\line("methods reached:" (cast: (int) work\count))
+                    if: refusal\rule != 0
+                        Platform\text\line(refusal\rule)
+            if: work != 0
+                Memory\address\free(work\items)
+            if: refusal != 0
+                Memory\address\free(refusal\path)
+            Memory\address\free(work)
+            Memory\address\free(refusal)
+            LowerPlan\unit_to_int\release(unit)
+            return: result
+    ---

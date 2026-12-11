@@ -88,29 +88,8 @@ LowerRunCheck:
                 if: outcome = 0
                     entry := (cast: (@lmx) work\items[0])
                 size_t: next 0U
-                while: outcome = 0 && next < work\count
-                    @lmx: item (cast: (@lmx) work\items[next])
-                    next := next + 1U
-                    refusal\rule := 0
-                    @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena roots 0)
-                    if: context = 0
-                        outcome := 2
-                        continue
-                    outcome := Binding\walk_group_code_refusal_work_to_int\bind(context item\parent item refusal work)
-                    if: outcome = 0
-                        @ExpressionWalk: grouping Expression\binding_to_ref_walk\make(context)
-                        if: grouping = 0
-                            outcome := 2
-                        else:
-                            outcome := Expression\walk_words_to_int\priorities(grouping refusal)
-                            if: outcome = 0
-                                outcome := Expression\walk_refusal_to_int\group(grouping refusal)
-                            if: outcome = 0
-                                outcome := Typing\walk_to_int\analyse(grouping)
-                            if: outcome = 0
-                                outcome := Lower\unit_grouping_to_int\method(unit grouping)
-                            Expression\walk_to_int\release(grouping)
-                    Binding\walk_to_int\release(context)
+                if: outcome = 0
+                    outcome := Translation\arena_unit_work_cursor_refusal_to_int\calls(arena unit work @next refusal)
                 if: outcome = 0
                     outcome := LowerPlan\unit_arena_to_int\finish(unit arena)
                 if: outcome = 0
@@ -124,7 +103,8 @@ LowerRunCheck:
             if: refusal != 0
                 Memory\address\free(refusal\path)
             Memory\address\free(refusal)
-            Memory\address\free(work\items)
+            if: work != 0
+                Memory\address\free(work\items)
             Memory\address\free(work)
             LowerPlan\unit_to_int\release(unit)
             Parser\document\close(document)

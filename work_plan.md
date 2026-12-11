@@ -64,7 +64,7 @@ SHA‑256 входов. Короткая и полная штатные сбор
 
 P6 внутренний вход, карта адресов, `l1/errors`, Thread сервиса и owner-side packet приняты.
 На принятом `cf65b4961` тест `a1430dafc` исполнялся в `lower`.
-Следующий срез — обычная передача массивов в DATA и её применение в публичных `sys\compile` и `sys\translate`.
+Следующий срез — передача массива в `sys\compile` и `sys\translate`.
 `parser_set` на `d0e7fb4da` прошёл на WSL тем же TinyCC. [Статус P6](#p6-request-20261211)
 [Квитанции TLS](lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
 [Полный повтор TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-repeat-20261211) ·
@@ -103,7 +103,7 @@ P6 внутренний вход, карта адресов, `l1/errors`, Thread
 Executor и два запроса; `mail` — общий почтовый контроль. В принятом
 `cf65b4961` также исполнены `a1430dafc` и owner-side packet. Полные данные
 и SHA находятся в [VERIFICATION](lmx-dev/kernel-draft/VERIFICATION.md).
-У `sys\compile` один аргумент-массив. Проверить `sys\compile([@A, @B])`, `sys\compile(@(@A, @B))` и передачу готовой переменной-массива с теми же двумя адресами. Для одной точки использовать `sys\compile([@A])`. У метода с тремя подходящими полями проверить `method(@(@A, @B) @(@A, @B) [@A, @B])`. Каждый аргумент должен заполнить своё поле и сохранить порядок адресов при копировании содержимого `storage`. Подключить к тому же пути `sys\translate`.
+У `sys\compile` один аргумент-массив. Проверить `sys\compile([@A, @B])`, `sys\compile(@(@A, @B))` и передачу готовой переменной-массива с теми же двумя адресами. Для одной точки использовать `sys\compile([@A])`. У метода с тремя подходящими полями проверить `method(@(@A, @B) @(@A, @B) [@A, @B])`. Проверить оба объявления DATA с одним исходным `myArray`. После замены его первого слота `lmx: entries` читает новый адрес, а `[]@: entries` сохраняет скопированный адрес в собственном `storage`. Подключить к тому же пути `sys\translate`.
 Lazy loading и multi-owner остаются открытыми. [Договор](design/stage-3-translator/DESIGN.md#selected-call-translation)
 
 <a id="c99-memory-and-targets"></a>

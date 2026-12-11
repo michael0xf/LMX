@@ -57,13 +57,13 @@
     },
     {
       "path": "ARRAY_STORAGE.en.md",
-      "bytes": 52794,
-      "sha256": "3a43c1e7386cd5c6a95f0c41a4d92405ada93d8a0bc01a127a3ea88d7897a808"
+      "bytes": 52948,
+      "sha256": "19e9f176474853620e1d337e4969bfce48349b2ed86c29c147c236ed9e6647fe"
     },
     {
       "path": "ARRAY_STORAGE.ru.md",
-      "bytes": 86612,
-      "sha256": "362fb872b67db485cbc70b8512cfb8960d6e50b698dede6a4bd0b9aeb6fd8f52"
+      "bytes": 86766,
+      "sha256": "9fe8509840a0ce5eec903efd9a8cdc55bd03161074a84dcc66f36f5473010091"
     },
     {
       "path": "ARROW_EXAMPLES.md",
@@ -107,8 +107,8 @@
     },
     {
       "path": "EXPRESSION_ALGORITHM.md",
-      "bytes": 35685,
-      "sha256": "934d8db586eab6ff044ac343e518634b9bd5b5ec21925fde755cfbdfa2ce1b74"
+      "bytes": 36756,
+      "sha256": "a350e0f74f8766fdc99b3da7b4e01dfe99f4d81955ad80f652719d37aad3d73b"
     },
     {
       "path": "EXPRESSION_GROUPING.md",
@@ -192,13 +192,13 @@
     },
     {
       "path": "LMX_semantics.en.md",
-      "bytes": 528682,
-      "sha256": "f9e88c9d96cb3e68e9a5ddb4f9c4bd53c24288deb2c27b78050f515d264c87bd"
+      "bytes": 529436,
+      "sha256": "259794679b3f31b91506558801d158c9cd214070a3366d9d9816410d528a57e7"
     },
     {
       "path": "LMX_semantics.ru.md",
-      "bytes": 896750,
-      "sha256": "afece7c566c7d046cd93126c36ab5dc15c85fec96cbc5e4387df3984d990d18b"
+      "bytes": 897660,
+      "sha256": "687a72376cb98ed3d95ca523b9a5a524fbfc3075c5e84b69d3f4f4ee3b504217"
     },
     {
       "path": "LMX_semantics_guide.en.md",

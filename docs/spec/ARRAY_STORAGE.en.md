@@ -2,7 +2,7 @@
 
 An array has a **shape**, the lengths of its axes, and **storage** for its elements. Two rows of three numbers occupy six cells. Finding a cell takes both the coordinates and the shape.
 
-A declaration creates a **descriptor**, a record describing one particular array. Even an empty array has a descriptor. Many arrays can share a type description (TYPE). Assignment copies elements and preserves the destination descriptor, parent, type, length and storage address.
+A declaration creates a **descriptor**, a record describing one particular array. Even an empty array has a descriptor. Many arrays can share a type description (TYPE). Array assignment `destination := source` copies elements from `source` storage to `destination` storage. It preserves the destination descriptor, parent, type, length, and storage address. C does not permit assigning one array to another with `=`.
 
 <a id="rank"></a>
 <a id="array-declaration"></a>
@@ -479,10 +479,8 @@ that Structure Array; it is neither a newly allocated pointer Array nor a copied
 `parent/length/storage` header. The conversion table admits `lmx` to `[]@` under
 the declared receiving/admission contract. Writing an existing `[]@` Array
 copies admitted pointer elements into its storage; it does not replace its descriptor.
-The reverse implicit conversion is not admitted. The narrower contract must
-validate the required graph addresses; a raw address is not promoted to a
-Structure merely because it fits in a pointer. This is one directed conversion
-rule, not a second assignment operation.
+`lmx: entries myArray` stores the address of `myArray` itself. Its elements
+keep their type. Reading a raw address as a Structure link requires checking the target.
 
 Names identify **storage-slot addresses**, not the record addresses currently
 stored in those slots. These two write contracts therefore remain distinct:
@@ -777,13 +775,13 @@ This addition supplies no new catchable shape-error family.
 <a id="array-assignment"></a>
 ## 5. Element assignment and explicit size operations
 
-`destination := source` is permitted for an Array. It copies elements into the
-already existing destination storage under the ordinary exact-shape/admission
-contract. Obtain and retain the needed RHS values before the first store, including
+`destination := source` copies elements from the storage of Array `source` into the
+existing storage of Array `destination` under the ordinary shape and element admission
+rules. Obtain and retain the needed RHS values before the first store, including
 when source and destination overlap. Preserve the destination descriptor, parent,
 TypeRef, length and storage pointer. This operation does not rebind a reference,
-resize the Array or transplant the source header. Passing an Array by reference
-uses pointers. Indexed and explicit slice writes use the same admitted element
+resize the Array or transplant the source header. A field declared `lmx: entries` receives a pointer to the Array itself.
+A field declared `[]@: entries` receives a copy of the elements in its own storage. Indexed and explicit slice writes use the same admitted element
 places; `.:` retains its separate selected-slice broadcasting contract.
 
 Fixed means fixed length, not immutable elements. Fixed and dynamic Arrays both

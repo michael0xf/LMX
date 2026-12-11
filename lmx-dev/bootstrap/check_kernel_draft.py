@@ -576,6 +576,62 @@ def case_environment(name: str, sanitizers: bool) -> dict:
     return variables
 
 
+def select_compiler(profile: str, cc: str, prefix_args: list[str], required_family: str | None,
+                    expected_sha: str | None) -> tuple[Compiler, str]:
+    """Resolve one driver and keep the caller's explicit wrapper arguments in its prefix."""
+    compiler = native_compiler(profile, cc)
+    compiler = compiler._replace(prefix=(*compiler.prefix, *prefix_args))
+    if required_family and compiler.family != required_family:
+        raise ValueError(f"Expected compiler family {required_family}, got {compiler.family}")
+    identity = sha(Path(compiler.driver))
+    if expected_sha is not None and identity.lower() != expected_sha.lower():
+        raise ValueError("Resolved compiler SHA-256 differs from --compiler-sha256")
+    return compiler, identity
+
+
+def verify_compiler_banner(required_family: str | None, version_text: str) -> None:
+    text = version_text.lower()
+    if required_family == "tcc" and not any(marker in text for marker in ("tcc version", "tiny c compiler")):
+        raise ValueError("The selected compiler did not identify itself as TinyCC")
+    if required_family == "gcc" and ("clang" in text or not any(
+            marker in text for marker in ("gcc", "free software foundation"))):
+        raise ValueError("The selected compiler did not identify itself as GCC")
+    if required_family == "clang" and "clang" not in text:
+        raise ValueError("The selected compiler did not identify itself as Clang")
+
+
+def wrap_compiler(compiler: Compiler, wrapper: str | None, wrapper_args: list[str]) -> Compiler:
+    """Keep a separately resolved compiler visible behind an explicitly selected wrapper."""
+    if wrapper is None:
+        if wrapper_args:
+            raise ValueError("--wrapper-arg requires --compiler-wrapper")
+        return compiler
+    resolved = shutil.which(wrapper)
+    if not resolved:
+        raise ValueError(f"Compiler wrapper not found: {wrapper}")
+    path = os.path.abspath(resolved)
+    return Compiler(path, compiler.family, (path, *wrapper_args, *compiler.prefix))
+
+
+def compiler_version_prefix(compiler: Compiler, prefix_args: list[str]) -> tuple[str, ...]:
+    """TinyCC refuses -v with compile-only options such as its private -B directory."""
+    return compiler.prefix[:-len(prefix_args)] if prefix_args else compiler.prefix
+
+
+def compiler_identity_error(compiler: Compiler | None, compiler_sha: str | None,
+                            underlying: Compiler | None, underlying_sha: str | None) -> str | None:
+    for label, selected, expected in (("Compiler driver", compiler, compiler_sha),
+                                      ("Underlying compiler", underlying, underlying_sha)):
+        if selected is None or expected is None:
+            continue
+        try:
+            if sha(Path(selected.driver)) != expected:
+                return f"{label} changed during the run"
+        except OSError as error:
+            return f"{label} unavailable after the run: {error}"
+    return None
+
+
 def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler, flags: list[str],
                  config: dict, shared: bool) -> None:
     """Compile one case and record the executable that will be checked before running it."""
@@ -585,7 +641,8 @@ def compile_case(work: dict, ctx: dict, cancel: Event, args, compiler: Compiler,
     executable = directory / ("program.exe" if os.name == "nt" else "program")
     print(name + ": C compilation", flush=True)
     compile_before = children_peak_rss_mb()
-    compilation = process([*compiler.prefix, *flags, artifacts["c"]["path"], "-o", str(executable)],
+    compilation = process([*compiler.prefix, *flags, artifacts["c"]["path"], "-o", str(executable),
+                           *getattr(args, "ldflag", [])],
                           directory, "compile", args.timeout, cancel,
                           memory_floor=config.get("memory_floor_mb", 0))
     compilation["memory"] = stage_memory(compile_before, children_peak_rss_mb(), shared)
@@ -836,15 +893,28 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
 
 
 def main(argv=None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     parser.add_argument("--case", choices=tuple(CASES), action="append", dest="cases",
                         help="Run a selected program in its own process; repeatable. Each chosen case is translated "
                              "on its own, one after another, through its own draft closure.")
     parser.add_argument("--lowered", choices=tuple(CASES), action="append", default=[],
                         help="Run lower_case, then have its verified translator lower NAME and compile and run the C "
                              "it writes with the same native checks. Repeatable.")
-    parser.add_argument("--cc", default=os.environ.get("CC", "cc"),
-                        help="C compiler executable or path (default: CC, then cc).")
+    parser.add_argument("--cc", help="C compiler executable or path (default: CC, then cc).")
+    parser.add_argument("--require-compiler-family", choices=("tcc", "gcc", "clang"),
+                        help="Require --cc and refuse a different compiler family; never fall back.")
+    parser.add_argument("--compiler-sha256", help="Require this SHA-256 of the resolved compiler driver.")
+    parser.add_argument("--compiler-wrapper", help="Explicit wrapper executable invoked before the compiler.")
+    parser.add_argument("--wrapper-sha256", help="Require this SHA-256 of the resolved compiler wrapper.")
+    parser.add_argument("--wrapper-arg", action="append", default=[], metavar="ARG",
+                        help="Append one wrapper argument before the compiler executable; repeatable.")
+    parser.add_argument("--compiler-arg", action="append", default=[], metavar="ARG",
+                        help="Append one compile prefix argument, for example --compiler-arg=-B/path. "
+                             "The version probe uses the resolved prefix without these arguments.")
+    parser.add_argument("--cflag", action="append", default=[], metavar="FLAG",
+                        help="Add one explicit compile argument before the C source; repeatable.")
+    parser.add_argument("--ldflag", action="append", default=[], metavar="FLAG",
+                        help="Add one explicit link argument after the C source and output; repeatable.")
     profiles = parser.add_mutually_exclusive_group()
     profiles.add_argument("--profile", choices=PROFILES, default="checked",
                           help="checked (default) uses ASan and UBSan. fast and small are unsanitized.")
@@ -872,6 +942,16 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
     profile = "fast" if args.no_sanitizers else args.profile
     args.no_sanitizers = profile != "checked"
+    if args.require_compiler_family and not args.cc:
+        parser.error("--require-compiler-family requires an explicit --cc")
+    if (args.wrapper_arg or args.wrapper_sha256 is not None) and not args.compiler_wrapper:
+        parser.error("--wrapper-arg and --wrapper-sha256 require --compiler-wrapper")
+    for option, digest in (("--compiler-sha256", args.compiler_sha256), ("--wrapper-sha256", args.wrapper_sha256)):
+        if digest is not None and (len(digest) != 64 or any(c not in "0123456789abcdefABCDEF" for c in digest)):
+            parser.error(f"{option} must be a 64-digit SHA-256")
+    if profile == "checked" and any(flag.startswith("-fno-sanitize=") for flag in
+                                    args.wrapper_arg + args.compiler_arg + args.cflag + args.ldflag):
+        parser.error("--profile checked cannot disable sanitizers")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         parser.error("--timeout must be a positive finite number")
     if args.jobs < 1:
@@ -930,13 +1010,23 @@ def main(argv=None) -> int:
         report["lowered"] = lowered
     ledger = Ledger(report, report_path)
     before_run = None
+    compiler = None
+    compiler_sha = None
+    underlying = None
+    underlying_sha = None
     try:
         first, _ = source_inventory(entries[0], runner, target)
         report["target"] = {"dataModel": first["data_model"], "targetOs": first["target_os"]}
         before_run = run_inventory(entries, runner, target)
         report.update(sourceManifest=first["manifest"], inputsBefore=before_run,
                       inputsBeforeSha256=inventory_hash(before_run))
-        compiler = native_compiler(profile, args.cc)
+        underlying, underlying_sha = select_compiler(profile, args.cc or os.environ.get("CC", "cc"),
+                                                     args.compiler_arg, args.require_compiler_family,
+                                                     args.compiler_sha256)
+        compiler = wrap_compiler(underlying, args.compiler_wrapper, args.wrapper_arg)
+        compiler_sha = sha(Path(compiler.driver)) if args.compiler_wrapper else underlying_sha
+        if args.wrapper_sha256 is not None and compiler_sha.lower() != args.wrapper_sha256.lower():
+            raise ValueError("Resolved wrapper SHA-256 differs from --wrapper-sha256")
         flags = native_flags(compiler, profile)
         if compiler.family == "tcc":
             flags += ["-Wall"]
@@ -947,14 +1037,22 @@ def main(argv=None) -> int:
                       "-Wno-unused-variable", "-Wno-unused-parameter", "-Wno-unused-but-set-variable"]
         if os.name != "nt":
             flags += ["-pthread"]
-        version = process([*compiler.prefix, "-v" if compiler.family == "tcc" else "--version"],
+        flags += args.cflag
+        version_prefix = compiler_version_prefix(compiler, args.compiler_arg)
+        version = process([*version_prefix, "-v" if compiler.family == "tcc" else "--version"],
                           output, "compiler-version", 20, cancel)
         if not passed(version):
             raise ValueError("The C compiler did not report its version")
         version_text = Path(version["log"]).read_text(encoding="utf-8", errors="replace")
-        report["compiler"] = {"path": compiler.driver, "sha256": sha(Path(compiler.driver)),
-                              "family": compiler.family, "prefix": compiler.prefix, "profile": profile,
-                              "flags": flags, "version": version_text, "versionProcess": version}
+        verify_compiler_banner(args.require_compiler_family, version_text)
+        report["compiler"] = {"path": compiler.driver, "sha256": compiler_sha,
+                              "family": compiler.family, "prefix": compiler.prefix, "versionPrefix": version_prefix,
+                              "underlying": {"path": underlying.driver, "sha256": underlying_sha,
+                                             "prefixIndex": 1 + len(args.wrapper_arg) if args.compiler_wrapper else 0},
+                              "profile": profile,
+                              "flags": flags, "compileFlags": flags, "linkFlags": args.ldflag,
+                              "identityScope": "wrapper and compiler files only; resources named by flags are not hashed",
+                              "version": version_text, "versionProcess": version}
         write_json(report_path, report)
         print("Report: " + str(report_path), flush=True)
         config = settings(runner)
@@ -973,6 +1071,9 @@ def main(argv=None) -> int:
                           stale=run_is_stale(before_run, after_run, report["cases"] + lowered))
         except Exception as error:
             report.update(stale=True, inputCheckError=str(error))
+        compiler_error = compiler_identity_error(compiler, compiler_sha, underlying, underlying_sha)
+        if compiler_error:
+            report.update(stale=True, compilerCheckError=compiler_error)
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())
         report["result"] = ("passed" if not report["stale"] and not cancel.is_set()
                             and all(case["result"] == "passed" for case in report["cases"] + lowered) else "failed")

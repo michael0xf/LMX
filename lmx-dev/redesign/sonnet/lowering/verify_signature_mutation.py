@@ -20,6 +20,27 @@ sys.path.insert(0, str(ROOT))
 from tools.lmx_dev import process
 from tools.lmx_dev.new_sources import settings
 from tools.lmx_dev.runner import Runner, machine_lock, sha
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from run_probes import report_compiler
+
+
+def mutation_compile_argv(report, case, source, executable):
+    """Rebuild the recorded command with only its C input and output changed."""
+    prefix, compile_flags, link_flags = report_compiler(report)
+    recorded = case["compilation"]["argv"]
+    original_source = case["artifacts"]["c"]["path"]
+    original_executable = case["executable"]["path"]
+    if not isinstance(recorded, list) or not all(isinstance(value, str) for value in recorded):
+        raise ValueError("Invalid recorded compilation argv")
+    suffix = [original_source, "-o", original_executable]
+    if compile_flags is None:
+        if len(recorded) < len(prefix) + len(suffix) or recorded[:len(prefix)] != prefix or recorded[-3:] != suffix:
+            raise ValueError("Legacy compilation argv does not match its compiler, C source and output")
+        return [*recorded[:-3], str(source), "-o", str(executable)]
+    expected = [*prefix, *compile_flags, *suffix, *link_flags]
+    if recorded != expected:
+        raise ValueError("Recorded compilation argv differs from the structured compiler arguments")
+    return [*prefix, *compile_flags, str(source), "-o", str(executable), *link_flags]
 
 
 def main():
@@ -36,7 +57,10 @@ def main():
 
     case = cases["lower"]
     compiler = report["compiler"]
-    compiler_prefix = compiler.get("prefix", [compiler["path"]])
+    try:
+        report_compiler(report)
+    except (ValueError, KeyError) as error:
+        sys.exit(str(error))
     config = settings(Runner(ROOT, args.config.resolve()))
     markers = [Path(path) for path in config.get("busy_markers", [])]
     temporary_root = Path(tempfile.gettempdir()).resolve()
@@ -85,8 +109,11 @@ def main():
         target.write_bytes(contents[:start] + method.replace(original, b"            return: 0") + contents[end:])
 
         probes = [sys.executable, "-I", "-B", str(Path(__file__).with_name("run_probes.py")),
-                  cases["lower_run"]["execution"]["log"], str(output / "normal"), *compiler_prefix]
-        if run_phase(probes, "normal-probes", environment):
+                  cases["lower_run"]["execution"]["log"], str(output / "normal"),
+                  "--compiler-report", str(args.report.resolve())]
+        probe_environment = ({**environment, **cases["lower_run"]["environment"]}
+                             if "compileFlags" in compiler else environment)
+        if run_phase(probes, "normal-probes", probe_environment):
             sys.exit("A normal emitted probe failed")
         generated_c = output / "lower.c"
         translate = [sys.executable, "-E", "-s", "-B", str(ROOT / "lmx-dev/bootstrap/bootstrap.py"),
@@ -96,11 +123,18 @@ def main():
         if run_phase(translate, "translate", environment):
             sys.exit("The mutation did not translate")
         executable = output / ("lower.exe" if os.name == "nt" else "lower")
-        command = case["compilation"]["argv"][:-3]
-        if run_phase([*command, str(generated_c), "-o", str(executable)], "compile", environment):
+        try:
+            command = mutation_compile_argv(report, case, generated_c, executable)
+        except (ValueError, KeyError) as error:
+            sys.exit(str(error))
+        if run_phase(command, "compile", environment):
             sys.exit("The mutation did not compile")
         mutant_environment = {**environment, **case["environment"], "LMX_KERNEL_TEST_ROOT": str(fixture_root)}
         exit_code = run_phase([str(executable)], "mutated-lower", mutant_environment)
+        try:
+            report_compiler(report)
+        except (ValueError, KeyError) as error:
+            sys.exit(str(error))
 
     log = (output / "mutated-lower.log").read_text(encoding="utf-8", errors="replace")
     failures = re.findall(r"^failed case:\n([^\n]+)", log, re.MULTILINE)

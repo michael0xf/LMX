@@ -34,6 +34,17 @@ ArraySnapshotCheck:
             @lmx: source RuntimeRecords\arena_parent_count\create_array(arena 0 8192U)
             if: source = 0 || length(source) * sizeof(@) <= 4096U
                 return: 42
+            @lmx: baseline_snapshot 0
+            @lmx: baseline_token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena source @baseline_snapshot @baseline_token) != 0 || baseline_snapshot = 0 || baseline_token = 0
+                return: 52
+            int: baseline_result 0
+            if: baseline_snapshot = source || baseline_snapshot\storage = source\storage || length(baseline_snapshot) != length(source) || Records\value\type_of((cast: (@byte) baseline_snapshot)) != Records\value\type_of((cast: (@byte) source))
+                baseline_result := 53
+            if: ArraySnapshot\arena_token_to_int\release(arena baseline_token) != 0
+                return: 54
+            if: baseline_result != 0
+                return: baseline_result
             @byte: space Arena\arena_count_alignment\allocate(arena 16384U sys\alignof(@))
             if: space = 0
                 return: 43

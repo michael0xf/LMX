@@ -1,0 +1,33 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+    int: first 0
+    int: second 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+M:
+    int: x 11
+    int: x 22
+end: M
+Probe: (run [1]M(pair) (:= (Observed \ first) ((pair [] 0) \ x)) (:= (Observed \ second) ((pair [] 0) \ x)) (:= ((pair [] 0) \ x) 33) (:= (Observed \ first) ((pair [] 0) \ x)) (:= (Observed \ second) ((pair [] 0) \ x)) (:= (data \ seen) (Observed \ second)))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+    int: first 0
+    int: second 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+M:
+    int: x 11
+    int: x 22
+end: M
+Probe: (run [1]M(pair) (:= (Observed \ first) ((pair [] 0) \ x)) (:= (Observed \ second) ((pair [] 0) \ x)) (:= ((pair [] 0) \ x) 33) (:= (Observed \ first) ((pair [] 0) \ x)) (:= (Observed \ second) ((pair [] 0) \ x)) (:= (data \ seen) (Observed \ second)))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

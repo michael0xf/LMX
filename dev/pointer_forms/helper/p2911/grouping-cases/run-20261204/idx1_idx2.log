@@ -1,0 +1,12 @@
+--- idx1 (call result as index base):
+    int: value 0
+Trial: (run (:= (Observed \ value) ((source) [] 1)))
+graph: run answered 3
+    int: value 0
+Trial: (run (:= (Observed \ value) ((source) [] 1)))
+--- idx2 (place base, unary minus over index):
+    int: value 0
+Trial: (run (:= (Observed \ value) (- (items [] 1))))
+    int: value -20
+Trial: (run (:= (Observed \ value) (- (items [] 1))))
+l2_eternal_driver: 42 checks, 0 roots

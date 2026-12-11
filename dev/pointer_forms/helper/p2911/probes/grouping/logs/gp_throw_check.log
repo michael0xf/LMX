@@ -1,0 +1,25 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+GRAPH-BEFORE-BEGIN
+@: Observed ((int seen 0))
+fn: Probe () int
+    int: total 0
+    catch: (throw (Stop)) (+= total 100)
+    +=: total 7
+    return: total
+end: Probe
+:=: (Observed \ seen) (Probe)
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+@: Observed ((int seen 0))
+fn: Probe () int
+    int: total 0
+    catch: (throw (Stop)) (+= total 100)
+    +=: total 7
+    return: total
+end: Probe
+:=: (Observed \ seen) (Probe)
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 2 failed of 41
+graph: run answered 3

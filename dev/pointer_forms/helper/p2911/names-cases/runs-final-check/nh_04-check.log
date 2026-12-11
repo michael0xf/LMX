@@ -1,0 +1,31 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+M:
+    int: a+b 7
+    int: a b 8
+    int: a`b 9
+    int: a\b 10
+end: M
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+M:
+    int: a+b 7
+    int: a b 8
+    int: a`b 9
+    int: a\b 10
+end: M
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

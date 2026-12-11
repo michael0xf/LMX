@@ -1,0 +1,12 @@
+structure fields=4
+  frame head="@" body=structure fields=2
+    atom "description"
+    structure fields=4
+      atom "int"
+      atom "->"
+      atom "int"
+      atom "int"
+  atom "f"
+  atom "::"
+  atom "description"
+l2_eternal_driver: 42 checks, 0 roots

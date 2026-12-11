@@ -1,0 +1,57 @@
+structure fields=4
+  frame head="Observed" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=1
+      frame head="data\seen" body=structure fields=1
+        atom "42"
+      Tail cutter trailer spelling="end" fields=1
+        atom "run"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Case"
+  frame head="M" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "11"
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "22"
+    Tail cutter trailer spelling="end" fields=1
+      atom "M"
+  frame head="Probe" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=2
+      frame head="[1]M" body=structure fields=1
+        atom "pair"
+      frame head="data\seen" body=structure fields=19
+        atom "pair"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "\"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "x"
+        atom "+"
+        atom "pair"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "\"
+        atom "["
+        atom "1"
+        atom "]"
+        atom "x"
+      Tail cutter trailer spelling="end" fields=1
+        atom "run"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Probe"
+l2_eternal_driver: 42 checks, 0 roots

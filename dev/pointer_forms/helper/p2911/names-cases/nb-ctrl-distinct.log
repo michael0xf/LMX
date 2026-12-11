@@ -1,0 +1,79 @@
+GRAPH-BEFORE-BEGIN
+---
+    Observed:
+        int: bare 0
+        int: exact 0
+        int: exact_after 0
+        int: bare_after 0
+    end: Observed
+---
+sub: main () (
+    S:
+        int: x 11
+        int: y 22
+    end: S
+    int: bare 0
+    int: exact 0
+    int: exact_after 0
+    int: bare_after 0
+)
+    :=: (data \ bare) (S \ x)
+    :=: (data \ exact) (S \ y)
+    :=: (S \ y) 33
+    :=: (data \ exact_after) (S \ y)
+    :=: (data \ bare_after) (S \ x)
+end: main
+main:
+int: bare ((main \ data) \ bare)
+int: exact ((main \ data) \ exact)
+int: exact_after ((main \ data) \ exact_after)
+int: bare_after ((main \ data) \ bare_after)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ bare) bare
+    :=: ((shared \ Observed) \ exact) exact
+    :=: ((shared \ Observed) \ exact_after) exact_after
+    :=: ((shared \ Observed) \ bare_after) bare_after
+end: observe
+observe:
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+---
+    Observed:
+        int: bare 11
+        int: exact 22
+        int: exact_after 33
+        int: bare_after 11
+    end: Observed
+---
+sub: main () (
+    S:
+        int: x 11
+        int: y 22
+    end: S
+    int: bare 0
+    int: exact 0
+    int: exact_after 0
+    int: bare_after 0
+)
+    :=: (data \ bare) (S \ x)
+    :=: (data \ exact) (S \ y)
+    :=: (S \ y) 33
+    :=: (data \ exact_after) (S \ y)
+    :=: (data \ bare_after) (S \ x)
+end: main
+main:
+int: bare ((main \ data) \ bare)
+int: exact ((main \ data) \ exact)
+int: exact_after ((main \ data) \ exact_after)
+int: bare_after ((main \ data) \ bare_after)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ bare) bare
+    :=: ((shared \ Observed) \ exact) exact
+    :=: ((shared \ Observed) \ exact_after) exact_after
+    :=: ((shared \ Observed) \ bare_after) bare_after
+end: observe
+observe:
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

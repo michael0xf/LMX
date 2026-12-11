@@ -1,0 +1,17 @@
+/opt/apps/LMX/build2/opus-lw/stage-linux-s5-12/opus-linux-s5-12-graph02/graph_trans-prod.exe 0 entry 0 -- run /mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/A1_capacity_zero.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    run: ([]int: a []) (:= (data \ seen) (sys\capacity(a) + 42))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 0
+    run: ([]int: a []) (:= (data \ seen) (sys\capacity(a) + 42))
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

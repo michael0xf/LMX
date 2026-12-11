@@ -1,0 +1,1 @@
+['/usr/bin/gcc', '-std=c99', '-I', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-12/headers', '-Werror=implicit-function-declaration', '-Dmain=l2_generated_main', '-Dlmx_root_launch_tapped=l2_driver_root_launch_tapped', '-c', 'image.c', '-o', 'image.o']

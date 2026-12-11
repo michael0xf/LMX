@@ -1,0 +1,36 @@
+structure fields=12
+  atom "FxKernelArrayInfoAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayReadAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "index"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayAdmitAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "target"
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayWriteAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "target"
+    frame head="int" body=structure fields=1
+      atom "index"
+    frame head="@" body=structure fields=1
+      atom "value"
+l2_eternal_driver: 42 checks, 0 roots

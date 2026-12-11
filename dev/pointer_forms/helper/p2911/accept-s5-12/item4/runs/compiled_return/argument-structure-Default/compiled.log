@@ -1,0 +1,64 @@
+['/home/mtk/bat12/item4/runs/compiled_return/argument-structure-Default/proof.exe', '0', 'entry', '0', '--']
+GRAPH-BEFORE-BEGIN
+size_t: before 0
+size_t: after 0
+int: edited 0
+Seen:
+    int: entries 0
+end: Seen
+D:
+    return: size_t
+    size_t: x 11
+    C:
+        :=: (Seen \ entries) ((Seen \ entries) + 1)
+        return: x
+    end: C
+end: D
+E:
+    int: other 9
+    size_t: x 23
+end: E
+Supply:
+    size_t: x 3000000000
+end: Supply
+Capsule:
+    @: packet ()
+end: Capsule
+Translate: (:= (Capsule \ packet) sys\translate((@ (D \ C))))
+Named: (:= (node \ before) D\C((:= x (Supply \ x)))) (:= (D [] 1) (E [] 0)) (:= (node \ edited) 1) (:= (node \ after) D\C((:= x (Supply \ x))))
+Explicit: (:= (node \ before) (call (@ Supply) (@ (D \ C)))) (:= (D [] 1) (E [] 0)) (:= (node \ edited) 1) (:= (node \ after) (call (@ Supply) (@ (D \ C))))
+Default: (:= (node \ before) D\C()) (:= (D [] 1) (E [] 1)) (:= (node \ edited) 1) (:= (node \ after) D\C())
+GRAPH-BEFORE-END
+ABI-ENTRY
+ABI-ENTRY
+GRAPH-AFTER-BEGIN
+size_t: before 11
+size_t: after 23
+int: edited 1
+Seen:
+    int: entries 2
+end: Seen
+D:
+    return: size_t
+    size_t: x 23
+    C:
+        :=: (Seen \ entries) ((Seen \ entries) + 1)
+        return: x
+    end: C
+end: D
+E:
+    int: other 9
+    size_t: x 23
+end: E
+Supply:
+    size_t: x 3000000000
+end: Supply
+Capsule:
+    @: packet ()
+end: Capsule
+Translate: (:= (Capsule \ packet) sys\translate((@ (D \ C))))
+Named: (:= (node \ before) D\C((:= x (Supply \ x)))) (:= (D [] 1) (E [] 0)) (:= (node \ edited) 1) (:= (node \ after) D\C((:= x (Supply \ x))))
+Explicit: (:= (node \ before) (call (@ Supply) (@ (D \ C)))) (:= (D [] 1) (E [] 0)) (:= (node \ edited) 1) (:= (node \ after) (call (@ Supply) (@ (D \ C))))
+Default: (:= (node \ before) D\C()) (:= (D [] 1) (E [] 1)) (:= (node \ edited) 1) (:= (node \ after) D\C())
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

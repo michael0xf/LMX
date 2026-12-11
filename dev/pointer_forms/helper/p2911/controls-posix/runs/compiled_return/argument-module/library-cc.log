@@ -1,0 +1,1 @@
+['/usr/bin/gcc', '-std=c99', '-I', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-10/headers', '-Werror=implicit-function-declaration', '-Dlm_graph_method0=fixture_result_method', '-Dlm_graph_signature0=fixture_result_signature', '-c', 'translated.c', '-o', '/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/controls-posix/runs/compiled_return/argument-module/translated.o']

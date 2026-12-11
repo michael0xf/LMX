@@ -1,0 +1,27 @@
+GRAPH-BEFORE-BEGIN
+Case:
+    keep:
+        int: marker 17
+        :=: (Observed \ called) 1
+    end: keep
+end: Case
+Observed:
+    @: issues ()
+    int: count 0
+end: Observed
+Trial: (run (:= (Observed \ issues) sys\check((@ (Case \ keep)))) (:= (Observed \ count) (length (Observed \ issues))))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    keep:
+        int: marker 17
+        :=: (Observed \ called) 1
+    end: keep
+end: Case
+Observed:
+    @: issues ()
+    int: count 0
+end: Observed
+Trial: (run (:= (Observed \ issues) sys\check((@ (Case \ keep)))) (:= (Observed \ count) (length (Observed \ issues))))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

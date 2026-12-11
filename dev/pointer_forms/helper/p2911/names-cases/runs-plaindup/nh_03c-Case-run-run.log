@@ -1,0 +1,30 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+M:
+    int: x 11
+    int: x 22
+end: M
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (M \ x))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+M:
+    int: x 11
+    int: x 22
+end: M
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (M \ x))
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

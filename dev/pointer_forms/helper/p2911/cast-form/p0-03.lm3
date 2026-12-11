@@ -1,0 +1,7 @@
+# A5-03: cast: (@) x -- the bare pointer type in brackets, plain value
+Case:
+    int: seen 0
+    run:
+        int: x 7
+        cast: (@) x
+        data\seen := 42

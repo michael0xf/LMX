@@ -1,0 +1,19 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (Observed \ seen) (2 + 3)) (:= (data \ seen) (Observed \ seen))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 5
+end: Observed
+Case:
+    int: seen 5
+    run: (:= (Observed \ seen) (2 + 3)) (:= (data \ seen) (Observed \ seen))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

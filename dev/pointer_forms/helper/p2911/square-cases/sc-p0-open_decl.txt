@@ -1,0 +1,15 @@
+structure fields=3
+  frame head="[]@" body=structure fields=1
+    atom "refs"
+  frame head="@" body=structure fields=2
+    atom "Observed"
+    structure fields=1
+      frame head="int" body=structure fields=2
+        atom "seen"
+        atom "0"
+  frame head="Observed\seen" body=structure fields=3
+    frame head="length" body=structure fields=1
+      atom "refs"
+    atom "+"
+    atom "42"
+l2_eternal_driver: 42 checks, 0 roots

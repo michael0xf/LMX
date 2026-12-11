@@ -1,0 +1,1334 @@
+structure fields=17
+  frame head="FxKeyShape" body=structure fields=5
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=2
+      atom "stride"
+      atom "1"
+    frame head="required" body=structure fields=1
+      atom "source"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="count" body=structure fields=6
+      frame head="throws" body=structure fields=3
+        atom "FxKernelFailure"
+        atom "FxShape"
+        atom "FxTypeToken"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "source"
+      frame head="if" body=structure fields=4
+        atom "stride"
+        atom "<"
+        atom "1"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="FxShape" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "size"
+        frame head="length" body=structure fields=1
+          atom "source"
+      frame head="if" body=structure fields=6
+        atom "size"
+        atom "%"
+        atom "stride"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="FxShape" body=structure fields=0
+      frame head="return" body=structure fields=1
+        atom "size"
+  frame head="FxKeyIndex" body=structure fields=8
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="@" body=structure fields=1
+      atom "key"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "stride"
+      atom "1"
+    frame head="int" body=structure fields=3
+      atom "field"
+      atom "-"
+      atom "1"
+    frame head="required" body=structure fields=2
+      atom "source"
+      atom "key"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="find" body=structure fields=11
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxShape"
+      frame head="@" body=structure fields=2
+        atom "heldSource"
+        atom "source"
+      frame head="int" body=structure fields=2
+        atom "heldStride"
+        atom "stride"
+      frame head="int" body=structure fields=2
+        atom "size"
+        frame head="FxKeyShape\count" body=structure fields=2
+          structure fields=1
+            atom "heldSource"
+          structure fields=1
+            atom "heldStride"
+      frame head="if" body=structure fields=4
+        atom "size"
+        atom "="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=2
+            atom "-"
+            atom "1"
+      frame head="@" body=structure fields=2
+        atom "heldKey"
+        atom "key"
+      frame head="@" body=structure fields=2
+        atom "heldSame"
+        atom "same"
+      frame head="int" body=structure fields=2
+        atom "heldField"
+        atom "field"
+      frame head="int" body=structure fields=2
+        atom "i"
+        atom "0"
+      frame head="while" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "size"
+        structure fields=7
+          frame head="@" body=structure fields=2
+            atom "candidate"
+            frame head="FxSeqRead\read" body=structure fields=2
+              structure fields=1
+                atom "heldSource"
+              structure fields=1
+                atom "i"
+          frame head="int" body=structure fields=2
+            atom "usable"
+            atom "1"
+          frame head="if" body=structure fields=4
+            atom "heldField"
+            atom ">="
+            atom "0"
+            structure fields=3
+              frame head="FxSeqInfo\get" body=structure fields=1
+                atom "candidate"
+              frame head="if" body=structure fields=4
+                frame head="length" body=structure fields=1
+                  atom "candidate"
+                atom "="
+                atom "0"
+                structure fields=1
+                  frame head="usable" body=structure fields=1
+                    atom "0"
+              frame head="else" body=structure fields=1
+                frame head="candidate" body=structure fields=1
+                  frame head="FxSeqRead\read" body=structure fields=2
+                    structure fields=1
+                      atom "candidate"
+                    structure fields=1
+                      atom "heldField"
+          frame head="if" body=structure fields=4
+            atom "usable"
+            atom "!="
+            atom "0"
+            structure fields=1
+              frame head="if" body=structure fields=4
+                frame head="FxValueSame\test" body=structure fields=3
+                  structure fields=1
+                    atom "heldKey"
+                  structure fields=1
+                    atom "candidate"
+                  structure fields=1
+                    atom "heldSame"
+                atom "!="
+                atom "0"
+                structure fields=1
+                  frame head="return" body=structure fields=1
+                    atom "i"
+          atom "i"
+          atom "+="
+          atom "heldStride"
+      frame head="return" body=structure fields=2
+        atom "-"
+        atom "1"
+  frame head="FxAssoc" body=structure fields=7
+    frame head="@" body=structure fields=1
+      atom "rows"
+    frame head="@" body=structure fields=1
+      atom "key"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "keyIndex"
+      atom "0"
+    frame head="required" body=structure fields=2
+      atom "rows"
+      atom "key"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="assoc" body=structure fields=5
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxShape"
+      frame head="if" body=structure fields=4
+        atom "keyIndex"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="ReceiverIndex" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "i"
+        frame head="FxKeyIndex\find" body=structure fields=4
+          structure fields=1
+            atom "rows"
+          structure fields=1
+            atom "key"
+          structure fields=1
+            atom "same"
+          structure fields=1
+            frame head="field" body=structure fields=1
+              atom "keyIndex"
+      frame head="if" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            frame head="FxNone\none" body=structure fields=0
+      frame head="return" body=structure fields=1
+        frame head="FxSome\some" body=structure fields=1
+          frame head="value" body=structure fields=1
+            frame head="FxSeqRead\read" body=structure fields=2
+              structure fields=1
+                atom "rows"
+              structure fields=1
+                atom "i"
+  frame head="FxPairlis" body=structure fields=6
+    frame head="@" body=structure fields=1
+      atom "keys"
+    frame head="@" body=structure fields=1
+      atom "values"
+    frame head="@" body=structure fields=2
+      atom "tail"
+      structure fields=0
+    frame head="required" body=structure fields=2
+      atom "keys"
+      atom "values"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="pairlis" body=structure fields=5
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "sequence"
+        atom "FxShape"
+      frame head="int" body=structure fields=2
+        atom "count"
+        frame head="FxKeyShape\count" body=structure fields=1
+          atom "keys"
+      frame head="if" body=structure fields=4
+        frame head="FxKeyShape\count" body=structure fields=1
+          atom "values"
+        atom "!="
+        atom "count"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="FxShape" body=structure fields=0
+      frame head="@" body=structure fields=2
+        atom "pairs"
+        frame head="FxZip\zip" body=structure fields=2
+          structure fields=1
+            atom "keys"
+          structure fields=1
+            atom "values"
+      frame head="return" body=structure fields=1
+        frame head="FxSeqConcat\concat" body=structure fields=1
+          frame head="parts" body=structure fields=1
+            structure fields=2
+              structure fields=1
+                atom "pairs"
+              structure fields=1
+                atom "tail"
+  frame head="FxGetProperty" body=structure fields=6
+    frame head="@" body=structure fields=1
+      atom "properties"
+    frame head="@" body=structure fields=1
+      atom "key"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="required" body=structure fields=2
+      atom "properties"
+      atom "key"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="getProperty" body=structure fields=4
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxShape"
+      frame head="int" body=structure fields=2
+        atom "i"
+        frame head="FxKeyIndex\find" body=structure fields=4
+          structure fields=1
+            atom "properties"
+          structure fields=1
+            atom "key"
+          structure fields=1
+            atom "same"
+          structure fields=1
+            frame head="stride" body=structure fields=1
+              atom "2"
+      frame head="if" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            frame head="FxNone\none" body=structure fields=0
+      frame head="return" body=structure fields=1
+        frame head="FxSome\some" body=structure fields=1
+          frame head="value" body=structure fields=1
+            frame head="FxSeqRead\read" body=structure fields=2
+              structure fields=1
+                atom "properties"
+              structure fields=3
+                atom "i"
+                atom "+"
+                atom "1"
+  frame head="FxSetProperty" body=structure fields=7
+    frame head="@" body=structure fields=1
+      atom "properties"
+    frame head="@" body=structure fields=1
+      atom "key"
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="required" body=structure fields=3
+      atom "properties"
+      atom "key"
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="setProperty" body=structure fields=4
+      frame head="throws" body=structure fields=4
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxShape"
+        atom "SequenceElement"
+        atom "SequenceSize"
+      frame head="int" body=structure fields=2
+        atom "i"
+        frame head="FxKeyIndex\find" body=structure fields=4
+          structure fields=1
+            atom "properties"
+          structure fields=1
+            atom "key"
+          structure fields=1
+            atom "same"
+          structure fields=1
+            frame head="stride" body=structure fields=1
+              atom "2"
+      frame head="if" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "0"
+        structure fields=2
+          frame head="int" body=structure fields=2
+            atom "end"
+            frame head="length" body=structure fields=1
+              atom "properties"
+          frame head="return" body=structure fields=1
+            frame head="FxSeqReplaceRange\replaceRange" body=structure fields=4
+              structure fields=1
+                atom "properties"
+              structure fields=1
+                atom "end"
+              structure fields=1
+                atom "end"
+              structure fields=1
+                frame head="FxTwo\make" body=structure fields=2
+                  structure fields=1
+                    atom "key"
+                  structure fields=1
+                    atom "value"
+      frame head="return" body=structure fields=1
+        frame head="FxSeqReplaceRange\replaceRange" body=structure fields=4
+          structure fields=1
+            atom "properties"
+          structure fields=3
+            atom "i"
+            atom "+"
+            atom "1"
+          structure fields=3
+            atom "i"
+            atom "+"
+            atom "2"
+          structure fields=1
+            frame head="FxOne\make" body=structure fields=1
+              atom "value"
+  frame head="FxRemoveProperty" body=structure fields=6
+    frame head="@" body=structure fields=1
+      atom "properties"
+    frame head="@" body=structure fields=1
+      atom "key"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="required" body=structure fields=2
+      atom "properties"
+      atom "key"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="removeProperty" body=structure fields=5
+      frame head="throws" body=structure fields=4
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxShape"
+        atom "SequenceElement"
+        atom "SequenceSize"
+      frame head="int" body=structure fields=2
+        atom "i"
+        frame head="FxKeyIndex\find" body=structure fields=4
+          structure fields=1
+            atom "properties"
+          structure fields=1
+            atom "key"
+          structure fields=1
+            atom "same"
+          structure fields=1
+            frame head="stride" body=structure fields=1
+              atom "2"
+      frame head="if" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "0"
+      frame head="FxSeqReplaceRange\replaceRange" body=structure fields=4
+        structure fields=1
+          atom "properties"
+        structure fields=1
+          atom "i"
+        structure fields=3
+          atom "i"
+          atom "+"
+          atom "2"
+        structure fields=1
+          structure fields=0
+      frame head="return" body=structure fields=1
+        atom "1"
+  frame head="FxPropertyMatch" body=structure fields=3
+    frame head="@" body=structure fields=2
+      atom "key"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "value"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "index"
+      atom "0"
+  frame head="FxGetProperties" body=structure fields=6
+    frame head="@" body=structure fields=1
+      atom "properties"
+    frame head="@" body=structure fields=1
+      atom "indicators"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="required" body=structure fields=2
+      atom "properties"
+      atom "indicators"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="getProperties" body=structure fields=6
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxShape"
+      frame head="int" body=structure fields=2
+        atom "size"
+        frame head="FxKeyShape\count" body=structure fields=2
+          structure fields=1
+            atom "properties"
+          structure fields=1
+            atom "2"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "indicators"
+      frame head="int" body=structure fields=2
+        atom "i"
+        atom "0"
+      frame head="while" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "size"
+        structure fields=5
+          frame head="@" body=structure fields=2
+            atom "key"
+            frame head="FxSeqRead\read" body=structure fields=2
+              structure fields=1
+                atom "properties"
+              structure fields=1
+                atom "i"
+          frame head="if" body=structure fields=4
+            frame head="FxKeyIndex\find" body=structure fields=3
+              structure fields=1
+                atom "indicators"
+              structure fields=1
+                atom "key"
+              structure fields=1
+                atom "same"
+            atom ">="
+            atom "0"
+            structure fields=5
+              frame head="@" body=structure fields=2
+                atom "match"
+                structure fields=3
+                  frame head="@" body=structure fields=2
+                    atom "key"
+                    atom "0"
+                  frame head="@" body=structure fields=2
+                    atom "value"
+                    atom "0"
+                  frame head="int" body=structure fields=2
+                    atom "index"
+                    atom "0"
+              frame head="match\key" body=structure fields=1
+                atom "key"
+              frame head="match\value" body=structure fields=1
+                frame head="FxSeqRead\read" body=structure fields=2
+                  structure fields=1
+                    atom "properties"
+                  structure fields=3
+                    atom "i"
+                    atom "+"
+                    atom "1"
+              frame head="match\index" body=structure fields=1
+                atom "i"
+              frame head="return" body=structure fields=1
+                frame head="FxSome\some" body=structure fields=1
+                  frame head="value" body=structure fields=1
+                    atom "match"
+          atom "i"
+          atom "+="
+          atom "2"
+      frame head="return" body=structure fields=1
+        frame head="FxNone\none" body=structure fields=0
+  frame head="FxSequenceDifference" body=structure fields=9
+    frame head="@" body=structure fields=1
+      atom "first"
+    frame head="@" body=structure fields=1
+      atom "second"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "firstStart"
+      atom "0"
+    frame head="int" body=structure fields=1
+      atom "count"
+    frame head="int" body=structure fields=2
+      atom "secondStart"
+      atom "0"
+    frame head="required" body=structure fields=3
+      atom "first"
+      atom "second"
+      atom "count"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="find" body=structure fields=16
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+      frame head="@" body=structure fields=2
+        atom "heldFirst"
+        atom "first"
+      frame head="@" body=structure fields=2
+        atom "heldSecond"
+        atom "second"
+      frame head="int" body=structure fields=2
+        atom "heldFirstStart"
+        atom "firstStart"
+      frame head="int" body=structure fields=2
+        atom "heldCount"
+        atom "count"
+      frame head="int" body=structure fields=2
+        atom "heldSecondStart"
+        atom "secondStart"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "heldFirst"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "heldSecond"
+      frame head="if" body=structure fields=12
+        atom "heldFirstStart"
+        atom "<"
+        atom "0"
+        atom "||"
+        atom "heldSecondStart"
+        atom "<"
+        atom "0"
+        atom "||"
+        atom "heldCount"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="ReceiverIndex" body=structure fields=0
+      frame head="if" body=structure fields=8
+        atom "heldFirstStart"
+        atom ">"
+        frame head="length" body=structure fields=1
+          atom "heldFirst"
+        atom "||"
+        atom "heldSecondStart"
+        atom ">"
+        frame head="length" body=structure fields=1
+          atom "heldSecond"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="ReceiverIndex" body=structure fields=0
+      frame head="if" body=structure fields=12
+        atom "heldCount"
+        atom ">"
+        frame head="length" body=structure fields=1
+          atom "heldFirst"
+        atom "-"
+        atom "heldFirstStart"
+        atom "||"
+        atom "heldCount"
+        atom ">"
+        frame head="length" body=structure fields=1
+          atom "heldSecond"
+        atom "-"
+        atom "heldSecondStart"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="ReceiverIndex" body=structure fields=0
+      frame head="if" body=structure fields=4
+        atom "heldCount"
+        atom "="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=2
+            atom "-"
+            atom "1"
+      frame head="@" body=structure fields=2
+        atom "heldSame"
+        atom "same"
+      frame head="int" body=structure fields=2
+        atom "i"
+        atom "0"
+      frame head="while" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "heldCount"
+        structure fields=4
+          frame head="if" body=structure fields=4
+            frame head="FxValueSame\test" body=structure fields=3
+              structure fields=1
+                frame head="FxSeqRead\read" body=structure fields=2
+                  structure fields=1
+                    atom "heldFirst"
+                  structure fields=3
+                    atom "heldFirstStart"
+                    atom "+"
+                    atom "i"
+              structure fields=1
+                frame head="FxSeqRead\read" body=structure fields=2
+                  structure fields=1
+                    atom "heldSecond"
+                  structure fields=3
+                    atom "heldSecondStart"
+                    atom "+"
+                    atom "i"
+              structure fields=1
+                atom "heldSame"
+            atom "="
+            atom "0"
+            structure fields=1
+              frame head="return" body=structure fields=1
+                atom "i"
+          atom "i"
+          atom "+="
+          atom "1"
+      frame head="return" body=structure fields=2
+        atom "-"
+        atom "1"
+  frame head="FxMismatch" body=structure fields=6
+    frame head="@" body=structure fields=1
+      atom "first"
+    frame head="@" body=structure fields=1
+      atom "second"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="required" body=structure fields=2
+      atom "first"
+      atom "second"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="mismatch" body=structure fields=9
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxRecordArity"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "first"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "second"
+      frame head="int" body=structure fields=2
+        atom "count"
+        frame head="length" body=structure fields=1
+          atom "first"
+      frame head="if" body=structure fields=4
+        frame head="length" body=structure fields=1
+          atom "second"
+        atom "<"
+        atom "count"
+        structure fields=1
+          frame head="count" body=structure fields=1
+            frame head="length" body=structure fields=1
+              atom "second"
+      frame head="int" body=structure fields=2
+        atom "i"
+        frame head="FxSequenceDifference\find" body=structure fields=5
+          structure fields=1
+            atom "first"
+          structure fields=1
+            atom "second"
+          structure fields=1
+            atom "same"
+          structure fields=1
+            atom "0"
+          structure fields=1
+            atom "count"
+      frame head="if" body=structure fields=8
+        atom "i"
+        atom "<"
+        atom "0"
+        atom "&&"
+        frame head="length" body=structure fields=1
+          atom "first"
+        atom "!="
+        frame head="length" body=structure fields=1
+          atom "second"
+        structure fields=1
+          frame head="i" body=structure fields=1
+            atom "count"
+      frame head="if" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            frame head="FxNone\none" body=structure fields=0
+      frame head="return" body=structure fields=1
+        frame head="FxSome\some" body=structure fields=1
+          frame head="value" body=structure fields=1
+            structure fields=4
+              atom "i"
+              atom "FxRecordOperands"
+              atom "\"
+              atom "record"
+  frame head="FxSearchSequence" body=structure fields=7
+    frame head="@" body=structure fields=1
+      atom "items"
+    frame head="@" body=structure fields=1
+      atom "pattern"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "start"
+      atom "0"
+    frame head="required" body=structure fields=2
+      atom "items"
+      atom "pattern"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="searchSequence" body=structure fields=7
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "FxRecordArity"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "items"
+      frame head="int" body=structure fields=2
+        atom "size"
+        frame head="length" body=structure fields=1
+          atom "items"
+      frame head="if" body=structure fields=8
+        atom "start"
+        atom "<"
+        atom "0"
+        atom "||"
+        atom "start"
+        atom ">"
+        atom "size"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="ReceiverIndex" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "i"
+        frame head="FxSequenceSearch\search" body=structure fields=5
+          structure fields=1
+            atom "items"
+          structure fields=1
+            atom "pattern"
+          structure fields=1
+            atom "start"
+          structure fields=1
+            atom "0"
+          structure fields=1
+            atom "same"
+      frame head="if" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            frame head="FxNone\none" body=structure fields=0
+      frame head="return" body=structure fields=1
+        frame head="FxSome\some" body=structure fields=1
+          frame head="value" body=structure fields=1
+            structure fields=4
+              atom "i"
+              atom "FxRecordOperands"
+              atom "\"
+              atom "record"
+  frame head="FxSubstitute" body=structure fields=7
+    frame head="@" body=structure fields=1
+      atom "items"
+    frame head="@" body=structure fields=1
+      atom "oldValue"
+    frame head="@" body=structure fields=1
+      atom "newValue"
+    frame head="@" body=structure fields=2
+      atom "same"
+      atom "0"
+    frame head="required" body=structure fields=3
+      atom "items"
+      atom "oldValue"
+      atom "newValue"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="substitute" body=structure fields=12
+      frame head="throws" body=structure fields=3
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "predicate"
+        atom "SequenceElement"
+        atom "SequenceSize"
+      frame head="@" body=structure fields=2
+        atom "heldItems"
+        atom "items"
+      frame head="@" body=structure fields=2
+        atom "info"
+        frame head="FxSeqInfo\get" body=structure fields=1
+          atom "heldItems"
+      frame head="int" body=structure fields=2
+        atom "count"
+        frame head="length" body=structure fields=1
+          atom "heldItems"
+      frame head="@" body=structure fields=2
+        atom "result"
+        frame head="FxSeqAllocate\make" body=structure fields=2
+          structure fields=3
+            atom "info"
+            atom "\"
+            atom "arrayType"
+          structure fields=1
+            atom "count"
+      frame head="if" body=structure fields=4
+        atom "count"
+        atom "="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "result"
+      frame head="@" body=structure fields=2
+        atom "heldOldValue"
+        atom "oldValue"
+      frame head="@" body=structure fields=2
+        atom "heldNewValue"
+        atom "newValue"
+      frame head="@" body=structure fields=2
+        atom "heldSame"
+        atom "same"
+      frame head="int" body=structure fields=2
+        atom "i"
+        atom "0"
+      frame head="while" body=structure fields=4
+        atom "i"
+        atom "<"
+        atom "count"
+        structure fields=6
+          frame head="@" body=structure fields=2
+            atom "value"
+            frame head="FxSeqRead\read" body=structure fields=2
+              structure fields=1
+                atom "heldItems"
+              structure fields=1
+                atom "i"
+          frame head="if" body=structure fields=2
+            frame head="FxValueSame\test" body=structure fields=3
+              structure fields=1
+                atom "heldOldValue"
+              structure fields=1
+                atom "value"
+              structure fields=1
+                atom "heldSame"
+            structure fields=1
+              frame head="value" body=structure fields=1
+                atom "heldNewValue"
+          frame head="FxSeqStore\write" body=structure fields=3
+            structure fields=1
+              atom "result"
+            structure fields=1
+              atom "i"
+            structure fields=1
+              atom "value"
+          atom "i"
+          atom "+="
+          atom "1"
+      frame head="return" body=structure fields=1
+        atom "result"
+  frame head="FxOperandInputTypes" body=structure fields=3
+    frame head="@" body=structure fields=1
+      atom "left"
+    frame head="int" body=structure fields=1
+      atom "depth"
+    frame head="@" body=structure fields=1
+      atom "right"
+  frame head="FxOperandState" body=structure fields=2
+    frame head="@" body=structure fields=2
+      atom "target"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "count"
+      atom "0"
+  frame head="FxOperandValueEngine" body=structure fields=5
+    frame head="@" body=structure fields=1
+      atom "state"
+    frame head="@" body=structure fields=1
+      atom "frame"
+    frame head="required" body=structure fields=2
+      atom "state"
+      atom "frame"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="run" body=structure fields=15
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "sequencefixture"
+      frame head="@" body=structure fields=2
+        atom "heldState"
+        atom "state"
+      frame head="@" body=structure fields=2
+        atom "heldFrame"
+        atom "frame"
+      frame head="int" body=structure fields=2
+        atom "depthIndex"
+        atom "0"
+      frame head="int" body=structure fields=2
+        atom "rightIndex"
+        atom "1"
+      frame head="if" body=structure fields=6
+        atom "heldState"
+        atom "\"
+        atom "count"
+        atom ">="
+        atom "2"
+        structure fields=2
+          frame head="depthIndex" body=structure fields=1
+            atom "1"
+          frame head="rightIndex" body=structure fields=1
+            atom "2"
+      frame head="@" body=structure fields=2
+        atom "right"
+        frame head="\FxFrameRead\read" body=structure fields=2
+          structure fields=1
+            atom "heldFrame"
+          structure fields=1
+            atom "rightIndex"
+      frame head="[]@" body=structure fields=2
+        atom "args"
+        Square structure fields=0
+      frame head="if" body=structure fields=6
+        atom "heldState"
+        atom "\"
+        atom "count"
+        atom "<"
+        atom "2"
+        structure fields=2
+          frame head="if" body=structure fields=6
+            atom "heldState"
+            atom "\"
+            atom "count"
+            atom "="
+            atom "0"
+            structure fields=1
+              frame head="if" body=structure fields=4
+                frame head="length" body=structure fields=2
+                  atom "\"
+                  atom "right"
+                atom "!="
+                atom "0"
+                structure fields=1
+                  frame head="throw" body=structure fields=1
+                    frame head="FxArity" body=structure fields=0
+          frame head="else" body=structure fields=2
+            frame head="sys\resize" body=structure fields=2
+              structure fields=1
+                atom "args"
+              structure fields=1
+                atom "1"
+            frame head="args[0]" body=structure fields=1
+              atom "right"
+      frame head="else" body=structure fields=3
+        frame head="@" body=structure fields=2
+          atom "left"
+          frame head="\FxFrameRead\read" body=structure fields=2
+            structure fields=1
+              atom "heldFrame"
+            structure fields=1
+              atom "0"
+        frame head="if" body=structure fields=6
+          atom "heldState"
+          atom "\"
+          atom "count"
+          atom "="
+          atom "2"
+          structure fields=2
+            frame head="sys\resize" body=structure fields=2
+              structure fields=1
+                atom "args"
+              structure fields=1
+                atom "2"
+            frame head="args" body=structure fields=1
+              frame head="RxLogicalArguments\collect" body=structure fields=2
+                frame head="left" body=structure fields=1
+                  atom "left"
+                frame head="right" body=structure fields=1
+                  atom "right"
+        frame head="else" body=structure fields=5
+          frame head="@" body=structure fields=3
+            atom "tail"
+            atom "\"
+            atom "right"
+          frame head="sys\resize" body=structure fields=2
+            structure fields=1
+              atom "args"
+            structure fields=3
+              frame head="length" body=structure fields=1
+                atom "tail"
+              atom "+"
+              atom "1"
+          frame head="args[0]" body=structure fields=1
+            atom "left"
+          frame head="int" body=structure fields=2
+            atom "i"
+            atom "0"
+          frame head="while" body=structure fields=4
+            atom "i"
+            atom "<"
+            frame head="length" body=structure fields=1
+              atom "tail"
+            structure fields=4
+              frame head="args[i + 1]" body=structure fields=4
+                atom "tail"
+                atom "["
+                atom "i"
+                atom "]"
+              atom "i"
+              atom "+="
+              atom "1"
+      frame head="@" body=structure fields=2
+        atom "depthSlot"
+        frame head="FxKernel\frameSlot" body=structure fields=3
+          structure fields=1
+            atom "heldFrame"
+          structure fields=1
+            atom "depthIndex"
+          structure fields=1
+            frame head="demand" body=structure fields=1
+              atom "0"
+      frame head="if" body=structure fields=6
+        atom "depthSlot"
+        atom "\"
+        atom "supplied"
+        atom "="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            frame head="FxApply\apply" body=structure fields=2
+              structure fields=3
+                atom "heldState"
+                atom "\"
+                atom "target"
+              structure fields=1
+                atom "args"
+      frame head="int" body=structure fields=2
+        atom "depth"
+        frame head="\FxFrameRead\read" body=structure fields=2
+          structure fields=1
+            atom "heldFrame"
+          structure fields=1
+            atom "depthIndex"
+      frame head="@" body=structure fields=2
+        atom "context"
+        frame head="FxKernel\operandDepthContext" body=structure fields=2
+          structure fields=1
+            atom "heldFrame"
+          structure fields=1
+            atom "args"
+      frame head="return" body=structure fields=1
+        frame head="FxArrayDepth\apply" body=structure fields=3
+          structure fields=1
+            atom "context"
+          structure fields=1
+            atom "depth"
+          structure fields=1
+            atom "args"
+  frame head="FxAsOperand" body=structure fields=5
+    frame head="@" body=structure fields=1
+      atom "operation"
+    frame head="int" body=structure fields=1
+      atom "priority"
+    frame head="required" body=structure fields=2
+      atom "operation"
+      atom "priority"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="asOperand" body=structure fields=23
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "selection"
+      frame head="@" body=structure fields=2
+        atom "source"
+        frame head="FxKernel\signature" body=structure fields=1
+          atom "operation"
+      frame head="int" body=structure fields=2
+        atom "count"
+        frame head="length" body=structure fields=3
+          atom "source"
+          atom "\"
+          atom "inputTypes"
+      frame head="[]@" body=structure fields=2
+        atom "inputTypes"
+        Square structure fields=2
+          frame head="FxKernel\normalizeType" body=structure fields=4
+            atom "FxOperandInputTypes"
+            atom "["
+            atom "1"
+            atom "]"
+          frame head="FxKernel\normalizeType" body=structure fields=4
+            atom "FxOperandInputTypes"
+            atom "["
+            atom "2"
+            atom "]"
+      frame head="@" body=structure fields=2
+        atom "labels"
+        structure fields=2
+          structure fields=1
+            atom ""depth""
+          structure fields=1
+            atom ""right""
+      frame head="@" body=structure fields=2
+        atom "infixLabels"
+        structure fields=3
+          structure fields=1
+            atom ""left""
+          structure fields=1
+            atom ""depth""
+          structure fields=1
+            atom ""right""
+      frame head="if" body=structure fields=4
+        atom "count"
+        atom ">="
+        atom "2"
+        structure fields=3
+          frame head="sys\resize" body=structure fields=2
+            structure fields=1
+              atom "inputTypes"
+            structure fields=1
+              atom "3"
+          frame head="inputTypes" body=structure fields=1
+            Square structure fields=3
+              frame head="FxKernel\normalizeType" body=structure fields=4
+                atom "FxOperandInputTypes"
+                atom "["
+                atom "0"
+                atom "]"
+              frame head="FxKernel\normalizeType" body=structure fields=4
+                atom "FxOperandInputTypes"
+                atom "["
+                atom "1"
+                atom "]"
+              frame head="FxKernel\normalizeType" body=structure fields=4
+                atom "FxOperandInputTypes"
+                atom "["
+                atom "2"
+                atom "]"
+          frame head="labels" body=structure fields=1
+            atom "infixLabels"
+      frame head="@" body=structure fields=2
+        atom "noResult"
+        frame head="FxKernel\normalizeType" body=structure fields=1
+          atom "void"
+      frame head="@" body=structure fields=2
+        atom "inputs"
+        frame head="FxKernel\signatureData" body=structure fields=3
+          structure fields=1
+            atom "inputTypes"
+          structure fields=1
+            atom "noResult"
+          structure fields=1
+            atom "labels"
+      frame head="@" body=structure fields=2
+        atom "output"
+        frame head="FxKernel\signatureData" body=structure fields=3
+          structure fields=1
+            structure fields=0
+          structure fields=3
+            atom "source"
+            atom "\"
+            atom "resultType"
+          structure fields=1
+            structure fields=0
+      frame head="[]char" body=structure fields=2
+        atom "bilateralRequired"
+        atom ""\nrequired: left right""
+      frame head="[]char" body=structure fields=2
+        atom "unilateralRequired"
+        atom ""\nrequired: right""
+      frame head="@[]char" body=structure fields=3
+        atom "requiredText"
+        atom "@"
+        atom "unilateralRequired"
+      frame head="if" body=structure fields=4
+        atom "count"
+        atom ">="
+        atom "2"
+        structure fields=1
+          frame head="requiredText" body=structure fields=2
+            atom "@"
+            atom "bilateralRequired"
+      frame head="[]char" body=structure fields=2
+        atom "properties"
+        frame head="FxConcat\concat" body=structure fields=2
+          structure fields=1
+            frame head="FxConcat\concat" body=structure fields=2
+              structure fields=1
+                atom ""const: int: PRIORITY ""
+              structure fields=1
+                frame head="FxFormat\format" body=structure fields=1
+                  atom "priority"
+          structure fields=2
+            atom "\"
+            atom "requiredText"
+      frame head="@" body=structure fields=2
+        atom "readyProperties"
+        frame head="sys\fromLmx" body=structure fields=1
+          atom "properties"
+      frame head="@" body=structure fields=2
+        atom "data"
+        structure fields=3
+          frame head="copy" body=structure fields=1
+            atom "inputs"
+          frame head="copy" body=structure fields=1
+            atom "output"
+          frame head="copy" body=structure fields=1
+            atom "readyProperties"
+      atom "Operand"
+      atom "::"
+      atom "data"
+      frame head="@" body=structure fields=2
+        atom "state"
+        structure fields=2
+          frame head="@" body=structure fields=2
+            atom "target"
+            atom "operation"
+          frame head="int" body=structure fields=2
+            atom "count"
+            atom "count"
+      frame head="@" body=structure fields=2
+        atom "policy"
+        frame head="merge" body=structure fields=2
+          structure fields=1
+            frame head="FxOwnPolicy\make" body=structure fields=2
+              atom "@"
+              atom "Operand"
+          structure fields=1
+            structure fields=1
+              frame head="@" body=structure fields=2
+                atom "operandDepthSource"
+                atom "operation"
+      frame head="return" body=structure fields=1
+        frame head="FxWrap\make" body=structure fields=5
+          structure fields=2
+            atom "@"
+            atom "Operand"
+          structure fields=4
+            atom "@"
+            atom "FxOperandValueEngine"
+            atom "\"
+            atom "run"
+          structure fields=1
+            atom "state"
+          structure fields=3
+            atom "source"
+            atom "\"
+            atom "throws"
+          structure fields=1
+            atom "policy"
+l2_eternal_driver: 42 checks, 0 roots

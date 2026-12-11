@@ -1,0 +1,44 @@
+structure fields=1
+  frame head="Case" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "z"
+      atom "0"
+    frame head="run" body=structure fields=26
+      atom "x"
+      atom "+"
+      atom "1"
+      atom "x"
+      atom "and"
+      atom "y"
+      atom "x"
+      atom "="
+      atom "y"
+      atom "x"
+      atom "->"
+      atom "y"
+      atom "x"
+      atom "::"
+      atom "y"
+      atom "x"
+      atom "+"
+      atom "y"
+      atom "*"
+      atom "z"
+      atom "x"
+      atom "-"
+      atom ">"
+      atom "y"
+      frame head="call" body=structure fields=1
+        frame head="@" body=structure fields=3
+          atom "Self"
+          atom "\"
+          atom "code"
+      frame head="data\x" body=structure fields=1
+        atom "42"
+l2_eternal_driver: 42 checks, 0 roots

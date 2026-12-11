@@ -1,0 +1,73 @@
+structure fields=35
+  atom "makeAdder"
+  atom "::"
+  atom "int"
+  atom "->"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "invoke"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "->"
+  structure fields=2
+    atom "int"
+    atom "int"
+  atom "compose"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "->"
+  structure fields=2
+    structure fields=3
+      atom "int"
+      atom "->"
+      atom "int"
+    structure fields=3
+      atom "int"
+      atom "->"
+      atom "int"
+  atom "transform"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "->"
+  structure fields=4
+    Square structure fields=0
+    atom "int"
+    Square structure fields=0
+    atom "int"
+  atom "thunkFactory"
+  atom "::"
+  atom "int"
+  atom "->"
+  structure fields=1
+    frame head="`->`" body=structure fields=1
+      atom "int"
+  atom "acceptThunk"
+  atom "::"
+  structure fields=1
+    frame head="`->`" body=structure fields=1
+      atom "int"
+  atom "->"
+  atom "int"
+  atom "curried3"
+  atom "::"
+  atom "int"
+  atom "->"
+  structure fields=3
+    atom "int"
+    atom "->"
+    structure fields=3
+      atom "int"
+      atom "->"
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

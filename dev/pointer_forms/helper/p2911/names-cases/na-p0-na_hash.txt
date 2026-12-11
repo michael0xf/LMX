@@ -1,0 +1,6 @@
+=== na_hash.lmx ===
+`a#b`$
+--- p0 nodes:
+structure fields=1
+  atom "`a#b`"
+l2_eternal_driver: 42 checks, 0 roots

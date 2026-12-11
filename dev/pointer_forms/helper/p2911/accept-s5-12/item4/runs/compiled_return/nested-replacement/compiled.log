@@ -1,0 +1,59 @@
+['/home/mtk/bat12/item4/runs/compiled_return/nested-replacement/proof.exe', '0', 'entry', '0', '--']
+GRAPH-BEFORE-BEGIN
+Seen:
+    size_t: warmed 0
+    size_t: result 0
+end: Seen
+Wide:
+    size_t: small 1
+    size_t: value 3000000000
+end: Wide
+fn: first () size_t
+    return: (Wide \ small)
+end: first
+fn: later (size_t: x) size_t
+    return: x
+end: later
+fn: replacement_later (size_t: x) size_t
+    return: x
+end: replacement_later
+fn: outer (size_t: a; size_t: b) size_t
+    return: b
+end: outer
+fn: replacement_outer (size_t: a; size_t: b) size_t
+    return: b
+end: replacement_outer
+Trial: (:= (Seen \ warmed) (replacement_outer (Wide \ small) (replacement_later (Wide \ value)))) (:= (Seen \ result) (outer (first) (later (Wide \ value))))
+GRAPH-BEFORE-END
+REPLACEMENT-LATER-ENTRY
+REPLACEMENT-OUTER-ENTRY
+VARIANTS-AFTER-SWEEP 1 1
+LATER-ENTRY
+OUTER-ENTRY
+GRAPH-AFTER-BEGIN
+Seen:
+    size_t: warmed 3000000000
+    size_t: result 3000000000
+end: Seen
+Wide:
+    size_t: small 1
+    size_t: value 3000000000
+end: Wide
+fn: first () size_t
+    return: (Wide \ small)
+end: first
+fn: later (size_t: x) size_t
+    return: x
+end: later
+fn: replacement_later (size_t: x) size_t
+    return: x
+end: replacement_later
+fn: outer (size_t: a; size_t: b) size_t
+    return: b
+end: outer
+fn: replacement_outer (size_t: a; size_t: b) size_t
+    return: b
+end: replacement_outer
+Trial: (:= (Seen \ warmed) (replacement_outer (Wide \ small) (replacement_later (Wide \ value)))) (:= (Seen \ result) (outer (first) (later (Wide \ value))))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

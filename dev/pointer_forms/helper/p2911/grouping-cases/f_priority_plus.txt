@@ -1,0 +1,21 @@
+=== f_priority_plus p0
+structure fields=1
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=1
+      frame head="data\seen" body=structure fields=1
+        frame head="sys\priority" body=structure fields=1
+          atom ""+""
+l2_eternal_driver: 42 checks, 0 roots
+=== f_priority_plus check
+    run: (:= (data \ seen) sys\priority("+"))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+=== f_priority_plus run
+    run: (:= (data \ seen) sys\priority("+"))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

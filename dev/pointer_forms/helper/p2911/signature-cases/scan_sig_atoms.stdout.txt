@@ -1,0 +1,151 @@
+scanning 4166 files ...
+  250/4166
+  500/4166
+  750/4166
+  1000/4166
+  1250/4166
+  1500/4166
+  1750/4166
+  2000/4166
+  2250/4166
+  2500/4166
+  2750/4166
+  3000/4166
+  3250/4166
+  3500/4166
+  3750/4166
+  4000/4166
+
+row	scanned	files_with_::	files_with_->	either	refused	refused_with_atoms	atom_::	atom_->
+s5-sonnet-src	21	0	0	0	0	0	0	0
+s5-sonnet-tests(extra)	63	0	0	0	0	0	0	0
+s5-helper-src	2	0	0	0	0	0	0	0
+s5-haiku-src	1	0	0	0	0	0	0	0
+astra-port-src-tools	10	0	0	0	0	0	0	0
+selfbuild-src	76	0	0	0	0	0	0	0
+selfbuild-tests-dyn	205	0	0	0	0	0	0	0
+selfbuild-tests-graph	820	0	0	0	2	0	0	0
+selfbuild-tests-other	60	0	0	0	0	0	0	0
+tests-lmx	916	23	0	23	160	0	42	0
+tests-lm3(extra)	1187	49	19	49	15	0	98	73
+tests-lm2(extra)	86	17	0	17	0	0	37	0
+l13-and-tree1c-tests	21	0	0	0	0	0	0	0
+probes-p2911	43	7	5	7	5	0	15	11
+docs-examples	184	2	0	2	4	0	2	0
+patterns-lmx	134	12	0	12	0	0	78	0
+patterns-lm3(extra)	337	3	1	3	4	0	30	32
+
+flagged files:
+tests-lmx	tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__shared_dependencies.v07.lmx	:: x3 atoms, 3 text lines, e.g. 335: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__shared_dependencies.v08.lmx	:: x3 atoms, 3 text lines, e.g. 338: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__julia_comparison__library_comparisons__shared_dependencies.v09.lmx	:: x3 atoms, 3 text lines, e.g. 343: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__shared_dependencies.v07.lmx	:: x3 atoms, 3 text lines, e.g. 399: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__shared_dependencies.v08.lmx	:: x3 atoms, 3 text lines, e.g. 398: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__perl_comparison__library_comparisons__shared_dependencies.v09.lmx	:: x3 atoms, 3 text lines, e.g. 403: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v06.lmx	:: x2 atoms, 2 text lines, e.g. 339: Captured :: (
+tests-lmx	tests/doc_examples/retired/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v07.lmx	:: x2 atoms, 2 text lines, e.g. 338: Captured :: (
+tests-lmx	tests/doc_examples/src/examples__julia_comparison__library_comparisons__shared_dependencies.v10.lmx	:: x3 atoms, 3 text lines, e.g. 344: Captured :: (
+tests-lmx	tests/doc_examples/src/examples__perl_comparison__library_comparisons__shared_dependencies.v10.lmx	:: x3 atoms, 3 text lines, e.g. 404: Captured :: (
+tests-lmx	tests/doc_examples/src/examples__SBCL_comparison__source__implementations__lmx__shared_dependencies.v08.lmx	:: x2 atoms, 2 text lines, e.g. 326: Captured :: (
+tests-lmx	tests/parser/current/assign_kept_double_colon_call.lmx	:: x1 atoms, 1 text lines, e.g. 1: (a b c) :: f()
+tests-lmx	tests/parser/current/assign_kept_head_double_colon.lmx	:: x1 atoms, 1 text lines, e.g. 1: (Model):: p
+tests-lmx	tests/parser/current/conditional_fields.lmx	:: x1 atoms, 1 text lines, e.g. 7: signature: a ? b::T : c
+tests-lmx	tests/parser/current/double_colon_assign_kept.lmx	:: x1 atoms, 1 text lines, e.g. 1: Name :: A
+tests-lmx	tests/parser/current/double_colon_compact.lmx	:: x1 atoms, 1 text lines, e.g. 1: Name::A
+tests-lmx	tests/parser/current/double_colon_data.lmx	:: x1 atoms, 1 text lines, e.g. 1: Name :: (int: a; int: b; return: int)
+tests-lmx	tests/parser/current/double_colon_one_group.lmx	:: x1 atoms, 1 text lines, e.g. 1: Name :: (A B)
+tests-lmx	tests/parser/current/double_colon_reference.lmx	:: x1 atoms, 1 text lines, e.g. 1: Name :: DataTemplate
+tests-lmx	tests/parser/current/double_colon_two_right.lmx	:: x1 atoms, 1 text lines, e.g. 1: Name :: A B
+tests-lmx	tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx	:: x1 atoms, 1 text lines, e.g. 10: MatrixReverseAxisAccessAPI :: (@: array; size_t: axis; return: @; throws: BridgeLowerError)
+tests-lmx	tests/parser/current/prefix_revision_2026-12-01/named_signature_reference.lmx	:: x1 atoms, 1 text lines, e.g. 1: PairSignature :: (int: left; int: right; return: int)
+tests-lmx	tests/parser/current/slice_fields.lmx	:: x1 atoms, 5 text lines, e.g. 1: omitted: values[::2]
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b02.lm3	:: x1 atoms, 1 text lines, e.g. 1: makeAdder :: int -> (int -> int) ; -> x2 atoms, 1 text lines, e.g. 1: makeAdder :: int -> (int -> int)
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b03.lm3	:: x1 atoms, 1 text lines, e.g. 1: invoke :: (int -> int) -> int int ; -> x2 atoms, 1 text lines, e.g. 1: invoke :: (int -> int) -> int int
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b04.lm3	:: x1 atoms, 1 text lines, e.g. 1: compose :: (int -> int) -> (int -> int) (int -> int) ; -> x4 atoms, 1 text lines, e.g. 1: compose :: (int -> int) -> (int -> int) (int -> int)
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b06.lm3	:: x1 atoms, 1 text lines, e.g. 1: thunkFactory :: int -> (`->`(int)) ; -> x1 atoms, 1 text lines, e.g. 1: thunkFactory :: int -> (`->`(int))
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b07.lm3	:: x1 atoms, 1 text lines, e.g. 1: acceptThunk :: (`->`(int)) -> int ; -> x1 atoms, 1 text lines, e.g. 1: acceptThunk :: (`->`(int)) -> int
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b08.lm3	:: x1 atoms, 1 text lines, e.g. 1: curried3 :: int -> (int -> (int -> int)) ; -> x3 atoms, 1 text lines, e.g. 1: curried3 :: int -> (int -> (int -> int))
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b09.lm3	:: x1 atoms, 1 text lines, e.g. 1: f :: int -> int int ; -> x1 atoms, 1 text lines, e.g. 1: f :: int -> int int
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b10.lm3	:: x1 atoms, 1 text lines, e.g. 1: f :: (int -> int int) ; -> x1 atoms, 1 text lines, e.g. 1: f :: (int -> int int)
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b12.lm3	:: x2 atoms, 2 text lines, e.g. 1: Binary :: int -> int int ; -> x1 atoms, 1 text lines, e.g. 1: Binary :: int -> int int
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b14.lm3	:: x1 atoms, 1 text lines, e.g. 1: NamedBinary :: (int: first; int: second; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b15.lm3	:: x1 atoms, 1 text lines, e.g. 1: transform :: (int -> int) -> []int []int ; -> x2 atoms, 1 text lines, e.g. 1: transform :: (int -> int) -> []int []int
+tests-lm3(extra)	tests/doc_examples/retired/src/ARROW_EXAMPLES.b16.lm3	:: x1 atoms, 1 text lines, e.g. 1: Binary :: int -> int int ; -> x1 atoms, 1 text lines, e.g. 1: Binary :: int -> int int
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_examples_and_analogies.ru.b11.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairOperation :: (int: a; int: b; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_examples_and_analogies.ru.b13.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairOperation :: (int: a; int: b; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_regression_examples.to_fable.en.b41.lm3	:: x1 atoms, 1 text lines, e.g. 1: OperandPair :: (@: first; @[]: rest; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_regression_examples.to_fable.en.b44.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairSignature :: (int: left; int: right; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_regression_examples.to_fable.en.b71.lm3	:: x1 atoms, 1 text lines, e.g. 1: ValueSignature :: (int: publicValue 1; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_regression_examples.to_fable.en.b79.lm3	:: x1 atoms, 1 text lines, e.g. 7: TransformSignature :: Inputs
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_regression_examples.to_fable.en.b81.lm3	:: x1 atoms, 1 text lines, e.g. 1: UnaryNumber :: (int: input; return: int)
+tests-lm3(extra)	tests/doc_examples/retired/src/LMX_regression_examples.to_fable.en.b88.lm3	:: x1 atoms, 1 text lines, e.g. 1: OperandPair :: (@: first; []@: rest; return: int)
+tests-lm3(extra)	tests/doc_examples/src/ARROW_EXAMPLES.b11.lm3	:: x1 atoms, 1 text lines, e.g. 1: f :: `->`(int; int; int)
+tests-lm3(extra)	tests/doc_examples/src/ARROW_EXAMPLES.b17.lm3	:: x7 atoms, 7 text lines, e.g. 1: makeAdder :: int -> (int -> int) ; -> x15 atoms, 7 text lines, e.g. 1: makeAdder :: int -> (int -> int)
+tests-lm3(extra)	tests/doc_examples/src/ARROW_EXAMPLES.b18.lm3	:: x1 atoms, 1 text lines, e.g. 1: f :: int -> (int int) ; -> x1 atoms, 1 text lines, e.g. 1: f :: int -> (int int)
+tests-lm3(extra)	tests/doc_examples/src/ARROW_EXAMPLES.b19.lm3	:: x1 atoms, 1 text lines, e.g. 1: f :: (int -> (int int)) ; -> x1 atoms, 1 text lines, e.g. 1: f :: (int -> (int int))
+tests-lm3(extra)	tests/doc_examples/src/ARROW_EXAMPLES.b20.lm3	:: x3 atoms, 3 text lines, e.g. 1: Binary :: (int: a; int: b; return: int)
+tests-lm3(extra)	tests/doc_examples/src/ARROW_EXAMPLES.b21.lm3	:: x1 atoms, 1 text lines, e.g. 1: Binary :: int -> (int int) ; -> x1 atoms, 1 text lines, e.g. 1: Binary :: int -> (int int)
+tests-lm3(extra)	tests/doc_examples/src/examples__signatures__arrow_signatures.v02.lm3	:: x28 atoms, 28 text lines, e.g. 5: readValue :: `->`(int) ; -> x32 atoms, 28 text lines, e.g. 5: readValue :: `->`(int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_examples_and_analogies.ru.b50.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairOperation :: (int: a; int: b; return: int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_examples_and_analogies.ru.b51.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairOperation :: (int: a; int: b; return: int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_Fn_Receivers__API.b03.lm3	:: x1 atoms, 1 text lines, e.g. 1: Name :: (int: x; double: y; return: double)
+tests-lm3(extra)	tests/doc_examples/src/LMX_Fn_Receivers__API.b04.lm3	:: x1 atoms, 1 text lines, e.g. 4: f :: int -> int int ; -> x2 atoms, 4 text lines, e.g. 1: @: unary `->`(int; int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_Fn_Receivers__API.b05.lm3	:: x2 atoms, 2 text lines, e.g. 1: Name :: A B       # right.length = 2: A, B
+tests-lm3(extra)	tests/doc_examples/src/LMX_Fn_Receivers__API.b08.lm3	:: x1 atoms, 1 text lines, e.g. 2: f :: description ; -> x1 atoms, 1 text lines, e.g. 1: @: description (int -> int int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_Fn_Receivers__SEQUENCES_IMPLEMENTATION.b01.lm3	:: x4 atoms, 4 text lines, e.g. 1: FxKernelArrayInfoAPI :: (@: source; return: @)
+tests-lm3(extra)	tests/doc_examples/src/LMX_regression_examples.to_fable.en.b129.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairSignature :: (int: left; int: right; return: int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_regression_examples.to_fable.en.b130.lm3	:: x1 atoms, 1 text lines, e.g. 1: ValueSignature :: (int: publicValue 1; return: int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_regression_examples.to_fable.en.b133.lm3	:: x1 atoms, 1 text lines, e.g. 1: UnaryNumber :: (int: input; return: int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_regression_examples.to_fable.en.b142.lm3	:: x4 atoms, 4 text lines, e.g. 1: OperandPair :: (@: first; @: second; return: int)
+tests-lm3(extra)	tests/doc_examples/src/LMX_regression_examples.to_fable.en.b163.lm3	:: x1 atoms, 1 text lines, e.g. 7: TransformSignature :: @Inputs
+tests-lm3(extra)	tests/doc_examples/src/LMX_regression_examples.to_fable.en.b78.lm3	:: x1 atoms, 1 text lines, e.g. 1: SelectionSignature :: (int: count; []char: text; return: int)
+tests-lm3(extra)	tests/lmx_link_revision/src/008_signature_variables.lm3	:: x2 atoms, 2 text lines, e.g. 8: WithInitializer :: (int: x Source\next(); Extra: 1 2; return: int)
+tests-lm3(extra)	tests/spec_revision_examples/retired/src/GENERIC_OPERATIONS.b07.lm3	:: x1 atoms, 1 text lines, e.g. 10: Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
+tests-lm3(extra)	tests/spec_revision_examples/retired/src/MONADIC_OPERATIONS.b02.lm3	:: x2 atoms, 2 text lines, e.g. 1: FxRecordConstructor :: (@: value; return: @)
+tests-lm3(extra)	tests/spec_revision_examples/retired/src/MONADIC_OPERATIONS.s0a94c799c70d7933.lm3	:: x2 atoms, 2 text lines, e.g. 1: FxRecordConstructor :: (@: value; return: @)
+tests-lm3(extra)	tests/spec_revision_examples/src/CORE.b01.lm3	:: x1 atoms, 1 text lines, e.g. 1: SumSignature :: (int: first; int: second; return: int)
+tests-lm3(extra)	tests/spec_revision_examples/src/GENERIC_OPERATIONS.s1c7ec56d8c277f23.lm3	:: x1 atoms, 1 text lines, e.g. 12: Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
+tests-lm3(extra)	tests/spec_revision_examples/src/GENERIC_OPERATIONS.se449381700094266.lm3	:: x3 atoms, 3 text lines, e.g. 1: f :: (int -> (int int)) ; -> x1 atoms, 1 text lines, e.g. 1: f :: (int -> (int int))
+tests-lm3(extra)	tests/spec_revision_examples/src/L2_L3_CODING_INSTRUCTION.b01.lm3	:: x1 atoms, 1 text lines, e.g. 1: SumSignature :: (int: left; int: right; return: int)
+tests-lm3(extra)	tests/spec_revision_examples/src/MONADIC_OPERATIONS.s804a54eabdf6d26c.lm3	:: x2 atoms, 2 text lines, e.g. 1: FxRecordConstructor :: (@: value; return: @)
+tests-lm2(extra)	tests/l2/current/native_pending/lib/lib_m.lm2	:: x1 atoms, 1 text lines, e.g. 16: unary :: (int: a; return: int)
+tests-lm2(extra)	tests/l2/current/native_pending/lib/lib_owner.lm2	:: x10 atoms, 10 text lines, e.g. 26: lib_a_next :: (return: int)
+tests-lm2(extra)	tests/l2/current/native_pending/lib/qualified_pointer_owner.lm2	:: x2 atoms, 2 text lines, e.g. 15: qualified_pointer_bump :: (Model: m; return: int)
+tests-lm2(extra)	tests/l2/current/os/os_callable_result.lm2	:: x1 atoms, 1 text lines, e.g. 8: UnaryInt :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/current/os/os_requirements.lm2	:: x1 atoms, 1 text lines, e.g. 10: UnaryInt :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/current/os_twins/callable_value_os.lm2	:: x1 atoms, 1 text lines, e.g. 9: UnaryInt :: (int: a; return: int)
+tests-lm2(extra)	tests/l2/current/os_twins/callable_value_unit.lm2	:: x1 atoms, 1 text lines, e.g. 9: UnaryInt :: (int: a; return: int)
+tests-lm2(extra)	tests/l2/current/os_twins/forward_header_os.lm2	:: x1 atoms, 1 text lines, e.g. 7: TwiceSignature :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/current/os_twins/forward_header_unit.lm2	:: x1 atoms, 1 text lines, e.g. 7: TwiceSignature :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/lib_owner.lm2	:: x10 atoms, 10 text lines, e.g. 26: lib_a_next :: (return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/native_pending/lib/qualified_pointer_owner.lm2	:: x2 atoms, 2 text lines, e.g. 15: qualified_pointer_bump :: (Model: m; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/os/os_callable_result.lm2	:: x1 atoms, 1 text lines, e.g. 8: UnaryInt :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/os/os_requirements.lm2	:: x1 atoms, 1 text lines, e.g. 10: UnaryInt :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_os.lm2	:: x1 atoms, 1 text lines, e.g. 9: UnaryInt :: (int: a; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/os_twins/callable_value_unit.lm2	:: x1 atoms, 1 text lines, e.g. 9: UnaryInt :: (int: a; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_os.lm2	:: x1 atoms, 1 text lines, e.g. 7: TwiceSignature :: (int: x; return: int)
+tests-lm2(extra)	tests/l2/history/array_link_revision_2026-12-02/src/os_twins/forward_header_unit.lm2	:: x1 atoms, 1 text lines, e.g. 7: TwiceSignature :: (int: x; return: int)
+probes-p2911	dev/pointer_forms/coder/p2911/probes/sig_tree.lm3	:: x5 atoms, 5 text lines, e.g. 5: SumSignature :: (int: a; int: b; return: int) ; -> x5 atoms, 4 text lines, e.g. 6: f :: int -> (int int)
+probes-p2911	dev/pointer_forms/coder/p2911/probes/sig_tree_b.lm3	:: x1 atoms, 2 text lines, e.g. 1: # sig_tree_b, 4 Dec 2026 (coder): how P0 holds an operator statement with a known operator next to `::` and `- ; -> x1 atoms, 2 text lines, e.g. 1: # sig_tree_b, 4 Dec 2026 (coder): how P0 holds an operator statement with a known operator next to `::` and `-
+probes-p2911	dev/pointer_forms/coder/p2911/probes/sig_tree_c.lm3	:: x5 atoms, 7 text lines, e.g. 1: # sig_tree_c, 4 Dec 2026 (coder): P0 boundaries of the compact spellings the grammar names for `::` and `->`. ; -> x3 atoms, 5 text lines, e.g. 1: # sig_tree_c, 4 Dec 2026 (coder): P0 boundaries of the compact spellings the grammar names for `::` and `->`.
+probes-p2911	dev/pointer_forms/helper/p2911/probes/gate-words/gw_sig_decl.lm3	:: x1 atoms, 5 text lines, e.g. 1: # sig_decl: a `::` signature requirement declared in CODE, the book's own table shape
+probes-p2911	dev/pointer_forms/helper/p2911/probes/signature/sig_arrow.lm3	:: x1 atoms, 4 text lines, e.g. 1: # sig_arrow: the arrow signature through `::`, the grammar priority pair ; -> x1 atoms, 3 text lines, e.g. 2: # Form: f :: int -> (int int)
+probes-p2911	dev/pointer_forms/helper/p2911/probes/signature/sig_arrow_struct.lm3	:: x1 atoms, 4 text lines, e.g. 1: # sig_arrow_struct: the pointer signature through `::`, the book wording ; -> x1 atoms, 3 text lines, e.g. 2: # Form: g :: @Struct -> @Struct
+probes-p2911	dev/pointer_forms/helper/p2911/probes/signature/sig_decl.lm3	:: x1 atoms, 5 text lines, e.g. 1: # sig_decl: a `::` signature requirement declared in CODE, the book's own table shape
+docs-examples	docs/spec/examples/array_expressions/doc_examples/src/array_expressions__008_matrix_bridge_models.lm3	:: x1 atoms, 1 text lines, e.g. 10: MatrixReverseAxisAccessAPI :: (@: array; size_t: axis; return: @; throws: BridgeLowerError)
+docs-examples	docs/spec/examples/array_expressions/matrix_bridge_models.lm3	:: x1 atoms, 1 text lines, e.g. 10: MatrixReverseAxisAccessAPI :: (@: array; size_t: axis; return: @; throws: BridgeLowerError)
+patterns-lmx	docs/spec/patterns/examples/julia_comparison/library_comparisons/shared_dependencies.lmx	:: x3 atoms, 3 text lines, e.g. 344: Captured :: (
+patterns-lmx	docs/spec/patterns/examples/perl_comparison/library_comparisons/shared_dependencies.lmx	:: x3 atoms, 3 text lines, e.g. 404: Captured :: (
+patterns-lmx	docs/spec/patterns/examples/SBCL_comparison/source/implementations/lmx/shared_dependencies.lmx	:: x2 atoms, 2 text lines, e.g. 326: Captured :: (
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/examples/fn_and_assignment.lmx	:: x1 atoms, 3 text lines, e.g. 5: # Именованное объявление полностью перенесено в Name :: Signature.
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/examples/fn_equivalence.lmx	:: x3 atoms, 5 text lines, e.g. 3: # Существующее отношение Name :: DATA с receiver call остаётся неизменным.
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/LMX_Receivers.lmx	:: x35 atoms, 42 text lines, e.g. 7: # Name :: DATA и -> строят одинаковый позиционный тип, кроме сохранённого отношения именованной сигнатуры с ca
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonExamples.lmx	:: x1 atoms, 1 text lines, e.g. 19: FxKernelAttemptAcceptedAPI :: (@: form; return: @)
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardLisp.lmx	:: x1 atoms, 1 text lines, e.g. 362: Operand :: data
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/src/generic_functions.lmx	:: x3 atoms, 5 text lines, e.g. 21: # throws. subject — callable либо описание Name :: DATA. resultType всегда имеет описание,
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/src/kernel_contracts.lmx	:: x19 atoms, 19 text lines, e.g. 6: FxKernelSignatureAPI :: (@: subject; return: @)
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/src/regex/support.lmx	:: x3 atoms, 3 text lines, e.g. 33: Pattern :: (@RxPreparedSource: source; int: position; @: captures; return: @)
+patterns-lmx	docs/spec/patterns/LMX_Fn_Receivers/tests/adapter_semantics.lmx	:: x4 atoms, 4 text lines, e.g. 105: FxAdapterNextSignature :: ([]char: text; return: double)
+patterns-lm3(extra)	docs/spec/patterns/examples/haskell_comparision/source/lmx/H02.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairOperation :: (int: a; int: b; return: int)
+patterns-lm3(extra)	docs/spec/patterns/examples/haskell_comparision/source/lmx/procedural/H02.lm3	:: x1 atoms, 1 text lines, e.g. 1: PairOperation :: (int: a; int: b; return: int)
+patterns-lm3(extra)	docs/spec/patterns/examples/signatures/arrow_signatures.lm3	:: x28 atoms, 28 text lines, e.g. 5: readValue :: `->`(int) ; -> x32 atoms, 28 text lines, e.g. 5: readValue :: `->`(int)

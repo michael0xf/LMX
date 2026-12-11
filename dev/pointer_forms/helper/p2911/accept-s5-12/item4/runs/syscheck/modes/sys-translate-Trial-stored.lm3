@@ -1,0 +1,112 @@
+Observed:
+    @: packet ()
+    int: effects 0
+    int: text_size 0
+    int: issue_count 99
+    int: issue_code 99
+    int: observed_result 0
+    int: later_check 99
+end: Observed
+
+fn: make_value () int
+    Observed\effects := Observed\effects + 1
+    return: 2
+end: make_value
+
+Outer:
+    int: base 40
+    return: int
+    Target:
+        int: initial make_value()
+        Observed\effects := Observed\effects + 1
+        return: base + initial
+    end: Target
+end: Outer
+
+Indexed:
+    return: int
+    body:
+        Observed\effects := Observed\effects + 1
+        return: 11
+    end: body
+    body:
+        Observed\effects := Observed\effects + 1
+        Observed\observed_result := 22
+        return: 22
+    end: body
+end: Indexed
+
+Broken:
+    int: duplicate 1
+    int: duplicate 2
+    Target:
+        Observed\effects := Observed\effects + 1
+    end: Target
+end: Broken
+
+Contextual:
+    Target:
+        int: value from_caller()
+    end: Target
+end: Contextual
+
+sub: measure ()
+    Observed\text_size := length(Observed\packet\l1)
+    Observed\issue_count := length(Observed\packet\errors)
+end: measure
+
+sub: measure_error ()
+    measure()
+    @: issues Observed\packet\errors
+    @: issue issues[0]
+    Observed\issue_code := issue\code
+end: measure_error
+
+Caller:
+    fn: from_caller () int
+        Observed\effects := Observed\effects + 1
+        return: 7
+    end: from_caller
+    bound:
+        Observed\packet := sys\translate(@Contextual\Target)
+        measure()
+    end: bound
+end: Caller
+
+Trial:
+    direct:
+        Observed\packet := sys\translate(@Outer\Target)
+        measure()
+    end: direct
+    stored:
+        @: p @Outer\Target
+        Observed\packet := sys\translate(p)
+        measure()
+    end: stored
+    first:
+        Observed\packet := sys\translate(@Indexed\[0]body)
+        measure()
+    end: first
+    second:
+        Observed\packet := sys\translate(@Indexed\[1]body)
+        measure()
+    end: second
+    rejected:
+        Observed\packet := sys\translate(@Broken\Target)
+        measure_error()
+    end: rejected
+    unbound:
+        Observed\packet := sys\translate(@Contextual\Target)
+        measure_error()
+    end: unbound
+    repeated:
+        @: first sys\translate(@Outer\Target)
+        @: second sys\translate(@Indexed\[1]body)
+        Observed\packet := first
+        measure()
+        Observed\later_check := length(sys\check(@Outer\Target))
+    end: repeated
+    run:
+        Observed\observed_result := Outer\Target()
+    end: run
+end: Trial

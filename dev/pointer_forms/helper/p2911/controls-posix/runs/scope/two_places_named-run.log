@@ -1,0 +1,35 @@
+GRAPH-BEFORE-BEGIN
+L2:
+    @: D ((return int) (int v 1) (int v 2) (Run (return v)))
+    int: a 0
+    :=: a D\Run((:= v 5))
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    @: D ((return int) (int v 1) (int v 2) (Run (return v)))
+    int: a 0
+    :=: a D\Run((:= v 5))
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: a second declaration of the variable 'v' on one level
+graph: run answered 2

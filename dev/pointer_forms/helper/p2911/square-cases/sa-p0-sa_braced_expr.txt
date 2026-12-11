@@ -1,0 +1,13 @@
+structure fields=3
+  frame head="int" body=structure fields=2
+    atom "a"
+    atom "1"
+  frame head="int" body=structure fields=2
+    atom "b"
+    atom "2"
+  frame head="@" body=structure fields=2
+    atom "t"
+    Square structure fields=2
+      atom "a"
+      atom "b"
+l2_eternal_driver: 42 checks, 0 roots

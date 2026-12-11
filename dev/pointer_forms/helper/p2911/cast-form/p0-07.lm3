@@ -1,0 +1,6 @@
+# A5-07: sizeof(int) -- the same Frame-head family as cast
+Case:
+    int: seen 0
+    run:
+        sizeof(int)
+        data\seen := 42

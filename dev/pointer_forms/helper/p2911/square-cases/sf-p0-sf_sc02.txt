@@ -1,0 +1,7 @@
+structure fields=1
+  frame head="f" body=structure fields=2
+    structure fields=1
+      atom "1"
+    structure fields=1
+      atom "2"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,21 @@
+structure fields=2
+  frame head="@" body=structure fields=2
+    atom "Observed"
+    structure fields=1
+      frame head="int" body=structure fields=2
+        atom "seen"
+        atom "0"
+  frame head="Observed\seen" body=structure fields=3
+    frame head="sys\descriptor" body=structure fields=4
+      Square structure fields=0
+      structure fields=1
+        atom "2"
+      atom "@"
+      structure fields=1
+        atom "3"
+    atom "="
+    frame head="sys\descriptor" body=structure fields=3
+      Square structure fields=0
+      Square structure fields=0
+      Postfix atom "@@@"
+l2_eternal_driver: 42 checks, 0 roots

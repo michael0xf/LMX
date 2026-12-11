@@ -1,0 +1,30 @@
+Observed:
+    int: count 99
+    int: called 0
+end: Observed
+
+Case:
+    int: a 1
+end: Case
+
+Make:
+    return: lmx
+    read:
+        Observed\called := Observed\called + 1
+        return: @Case
+    end: read
+end: Make
+
+fn: produce () lmx
+    Observed\called := Observed\called + 1
+    return: @Case
+end: produce
+
+Trial:
+    structural:
+        Observed\count := length(Make\read())
+    end: structural
+    named:
+        Observed\count := length(produce())
+    end: named
+end: Trial

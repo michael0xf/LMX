@@ -1,0 +1,1 @@
+str3c_fence4 interp exit 0

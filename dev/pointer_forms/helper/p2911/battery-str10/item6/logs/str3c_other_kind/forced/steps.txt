@@ -1,0 +1,5 @@
+emit-check exit 0
+l1trans exit 0
+gcc -c exit 0
+gcc link exit 0
+run exit 0

@@ -1,0 +1,203 @@
+structure fields=6
+  atom "MatrixReverseAxisAccessAPI"
+  atom "::"
+  structure fields=4
+    frame head="@" body=structure fields=1
+      atom "array"
+    frame head="size_t" body=structure fields=1
+      atom "axis"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="throws" body=structure fields=1
+      atom "BridgeLowerError"
+  frame head="ReverseMatrixView" body=structure fields=4
+    frame head="@MatrixReverseAxisAccessAPI" body=structure fields=1
+      atom "reverseAxisAccess"
+    frame head="required" body=structure fields=1
+      atom "reverseAxisAccess"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=6
+      frame head="throws" body=structure fields=1
+        atom "BridgeLowerError"
+      frame head="[2][3]double" body=structure fields=2
+        atom "values"
+        Square structure fields=2
+          structure fields=3
+            atom "1"
+            atom "2"
+            atom "3"
+          structure fields=3
+            atom "4"
+            atom "5"
+            atom "6"
+      frame head="@" body=structure fields=2
+        atom "view"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=4
+              atom "@"
+              atom "BridgeData"
+              atom "\"
+              atom "Tensor"
+            structure fields=1
+              structure fields=0
+      frame head="view\array" body=structure fields=2
+        atom "@"
+        atom "values"
+      frame head="view\access" body=structure fields=1
+        frame head="reverseAxisAccess" body=structure fields=2
+          frame head="array" body=structure fields=2
+            atom "@"
+            atom "values"
+          frame head="axis" body=structure fields=1
+            atom "1"
+      frame head="return" body=structure fields=1
+        atom "view"
+  frame head="PlanarComplexVector" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=10
+      frame head="[2][3]double" body=structure fields=2
+        atom "values"
+        Square structure fields=2
+          structure fields=3
+            atom "1"
+            atom "2"
+            atom "3"
+          structure fields=3
+            atom "10"
+            atom "20"
+            atom "30"
+      frame head="@" body=structure fields=2
+        atom "view"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=4
+              atom "@"
+              atom "BridgeData"
+              atom "\"
+              atom "Tensor"
+            structure fields=1
+              structure fields=0
+      frame head="view\array" body=structure fields=2
+        atom "@"
+        atom "values"
+      frame head="@" body=structure fields=2
+        atom "result"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=4
+              atom "@"
+              atom "BridgeData"
+              atom "\"
+              atom "ComplexBuffer"
+            structure fields=1
+              structure fields=0
+      frame head="result\components" body=structure fields=1
+        atom "view"
+      frame head="sys\resize" body=structure fields=2
+        structure fields=3
+          atom "result"
+          atom "\"
+          atom "layout"
+        structure fields=1
+          atom "6"
+      frame head="result\layout" body=structure fields=1
+        atom ""planar""
+      frame head="sys\resize" body=structure fields=2
+        structure fields=3
+          atom "result"
+          atom "\"
+          atom "profile"
+        structure fields=1
+          atom "6"
+      frame head="result\profile" body=structure fields=1
+        atom ""double""
+      frame head="return" body=structure fields=1
+        atom "result"
+  frame head="SparseMatrixData" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=14
+      frame head="[3]double" body=structure fields=2
+        atom "values"
+        Square structure fields=3
+          atom "10"
+          atom "20"
+          atom "30"
+      frame head="@" body=structure fields=2
+        atom "entries"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=4
+              atom "@"
+              atom "BridgeData"
+              atom "\"
+              atom "Buffer"
+            structure fields=1
+              structure fields=0
+      frame head="entries\array" body=structure fields=2
+        atom "@"
+        atom "values"
+      frame head="entries\count" body=structure fields=1
+        atom "3"
+      frame head="@" body=structure fields=2
+        atom "result"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=4
+              atom "@"
+              atom "BridgeData"
+              atom "\"
+              atom "SparseMatrix"
+            structure fields=1
+              structure fields=0
+      frame head="sys\resize" body=structure fields=2
+        structure fields=3
+          atom "result"
+          atom "\"
+          atom "format"
+        structure fields=1
+          atom "3"
+      frame head="result\format" body=structure fields=1
+        atom ""csr""
+      frame head="result\shape" body=structure fields=1
+        structure fields=1
+          frame head="[2]size_t" body=structure fields=1
+            Square structure fields=2
+              atom "2"
+              atom "3"
+      frame head="result\values" body=structure fields=1
+        atom "entries"
+      frame head="sys\resize" body=structure fields=2
+        structure fields=3
+          atom "result"
+          atom "\"
+          atom "indices"
+        structure fields=1
+          atom "3"
+      frame head="result\indices" body=structure fields=1
+        structure fields=1
+          frame head="[]size_t" body=structure fields=1
+            Square structure fields=3
+              atom "0"
+              atom "2"
+              atom "1"
+      frame head="sys\resize" body=structure fields=2
+        structure fields=3
+          atom "result"
+          atom "\"
+          atom "pointers"
+        structure fields=1
+          atom "3"
+      frame head="result\pointers" body=structure fields=1
+        structure fields=1
+          frame head="[]size_t" body=structure fields=1
+            Square structure fields=3
+              atom "0"
+              atom "2"
+              atom "3"
+      frame head="return" body=structure fields=1
+        atom "result"
+l2_eternal_driver: 42 checks, 0 roots

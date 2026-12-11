@@ -1,0 +1,29 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+    int: called 0
+end: Observed
+fn: x () int
+    :=: (Observed \ called) 1
+    return: 5
+end: x
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (length sys\name(x)))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+    int: called 0
+end: Observed
+fn: x () int
+    :=: (Observed \ called) 1
+    return: 5
+end: x
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (length sys\name(x)))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

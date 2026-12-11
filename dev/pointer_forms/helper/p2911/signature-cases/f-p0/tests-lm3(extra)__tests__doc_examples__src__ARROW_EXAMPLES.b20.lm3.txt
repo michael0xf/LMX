@@ -1,0 +1,34 @@
+structure fields=9
+  atom "Binary"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "a"
+    frame head="int" body=structure fields=1
+      atom "b"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "AlsoBinary"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=2
+      atom "first"
+      atom "7"
+    frame head="int" body=structure fields=2
+      atom "second"
+      frame head="makeDefault" body=structure fields=0
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "WithHelper"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=2
+      atom "item"
+      frame head="makeDefault" body=structure fields=0
+    frame head="Helper" body=structure fields=2
+      frame head="int" body=structure fields=2
+        atom "extra"
+        atom "3"
+      frame head="return" body=structure fields=1
+        atom "int"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,12 @@
+# A numeric receiving context refuses merge before its operands have effects.
+# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+int: calls 0
+fn: tap () int ()
+    node\calls := node\calls + 1
+    return: 0
+sub: main () (
+    A()
+    int: dest 0
+)
+    dest := merge(A, tap())
+main()

@@ -1,0 +1,38 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+GRAPH-BEFORE-BEGIN
+sys\descriptor([]@)
+sys\descriptor([5]@)
+sys\descriptor([][]@@@)
+sys\descriptor([][]@@@)
+([]@: openAddresses [])
+([5]@: fiveAddresses [0 0 0 0 0])
+([][]@@@: arr [])
+([][]@@@: repeated [])
+([2][3]int: semicolon [1 2 3 1 4 5])
+([2][3]int: nested [1 2 3 1 4 5])
+@: Observed ((int len1 0) (int len2 0) (int equal 0) (int upper 0) (int lower 0))
+:=: (Observed \ len1) (length semicolon)
+:=: (Observed \ len2) (length nested)
+:=: (Observed \ equal) (sys\descriptor([][]@@@) = sys\descriptor([][]@@@))
+:=: (Observed \ upper) (semicolon [] 2)
+:=: (Observed \ lower) (nested [] 5)
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+sys\descriptor([]@)
+sys\descriptor([5]@)
+sys\descriptor([][]@@@)
+sys\descriptor([][]@@@)
+([]@: openAddresses [])
+([5]@: fiveAddresses [0 0 0 0 0])
+([][]@@@: arr [])
+([][]@@@: repeated [])
+([2][3]int: semicolon [1 2 3 1 4 5])
+([2][3]int: nested [1 2 3 1 4 5])
+@: Observed ((int len1 6) (int len2 6) (int equal 1) (int upper 3) (int lower 5))
+:=: (Observed \ len1) (length semicolon)
+:=: (Observed \ len2) (length nested)
+:=: (Observed \ equal) (sys\descriptor([][]@@@) = sys\descriptor([][]@@@))
+:=: (Observed \ upper) (semicolon [] 2)
+:=: (Observed \ lower) (nested [] 5)
+GRAPH-AFTER-END
+l2_eternal_driver: 1 failed of 41

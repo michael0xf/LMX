@@ -1,3 +1,4 @@
+name	pin	answer=2	entered=	value=	FORM_DIFF	rc=1
 explicit_positional	0 1 0	answer=0	entered=1	value=	FORM_OK	rc=0
 explicit_named	0 1 0	answer=0	entered=1	value=	FORM_OK	rc=0
 explicit_expression	0 1 0	answer=0	entered=1	value=	FORM_OK	rc=0

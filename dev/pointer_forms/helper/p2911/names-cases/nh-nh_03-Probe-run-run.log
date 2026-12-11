@@ -1,0 +1,38 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+M:
+    int: x 11
+    int: x 22
+end: M
+Probe:
+    int: seen 0
+    run: [1]M(pair) (:= (data \ seen) (((pair [] 0) \ [0]x) + ((pair [] 0) \ [1]x)))
+end: Probe
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+M:
+    int: x 11
+    int: x 22
+end: M
+Probe:
+    int: seen 0
+    run: [1]M(pair) (:= (data \ seen) (((pair [] 0) \ [0]x) + ((pair [] 0) \ [1]x)))
+end: Probe
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

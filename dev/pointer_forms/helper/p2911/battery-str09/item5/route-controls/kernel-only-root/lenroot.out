@@ -1,0 +1,15 @@
+GRAPH-BEFORE-BEGIN
+L2:
+    int: n (length """x""")
+    int: m (length "a")
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    int: n (length """x""")
+    int: m (length "a")
+    return
+end: L2
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

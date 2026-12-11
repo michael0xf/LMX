@@ -1,0 +1,35 @@
+GRAPH-BEFORE-BEGIN
+Model:
+    char: missing
+end: Model
+Fixed:
+    int: x 0
+end: Fixed
+Value:
+    int: x 11
+end: Value
+Case:
+    int: seen 0
+    select: @Model(held; (@ Value)) (:= (held \ x) ((held \ x) + 1)) (:= (data \ seen) (held \ x))
+    repair: (:= (Model [] 0) (Fixed [] 0)) data\select()
+    keep: (:= (data \ seen) 42)
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Model:
+    int: x 0
+end: Model
+Fixed:
+    int: x 0
+end: Fixed
+Value:
+    int: x 12
+end: Value
+Case:
+    int: seen 12
+    select: @Model(held; (@ Value)) (:= (held \ x) ((held \ x) + 1)) (:= (data \ seen) (held \ x))
+    repair: (:= (Model [] 0) (Fixed [] 0)) data\select()
+    keep: (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

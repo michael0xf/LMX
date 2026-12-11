@@ -1,0 +1,35 @@
+Observed:
+    int: seen 0
+    int: called 0
+    int: entered 0
+end: Observed
+Case:
+    keep:
+        int: marker 17
+        :=: (Observed \ called) 1
+    end: keep
+    select:
+        int: marker 31
+        :=: (Observed \ called) 2
+    end: select
+end: Case
+Plain:
+    int: marker 23
+    :=: (Observed \ called) 3
+end: Plain
+fn: probe (@: target) int
+    :=: (Observed \ entered) 1
+    :=: (target \ marker) ((target \ marker) + 100)
+    return: (target \ marker)
+end: probe
+Probe: (run (:= (Observed \ seen) (probe (@ (Case \ keep)))))
+Trial:
+    int: after 0
+    run: sys\compile((@ (Case \ keep))) (:= (data \ after) 91)
+end: Trial
+PointerProbe: (run (@ p (@ (Case \ keep))) (:= (Observed \ seen) (probe p)))
+PointerTrial:
+    int: addressed 0
+    int: after 0
+    run: (@ p (@ (Case \ keep))) (:= (data \ addressed) (p \ marker)) sys\compile(p) (:= (data \ after) 91)
+end: PointerTrial

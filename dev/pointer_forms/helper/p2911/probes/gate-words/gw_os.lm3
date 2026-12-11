@@ -1,0 +1,7 @@
+# gw_os: head = the gate word `os` in a head position of a statement in CODE
+Case:
+    int: seen 0
+    run:
+        os: probe 7
+        int: probe2 8
+        data\seen := 42

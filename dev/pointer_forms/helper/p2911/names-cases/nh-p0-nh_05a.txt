@@ -1,0 +1,70 @@
+structure fields=2
+  frame head="Observed" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "n1"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "n2"
+      atom "0"
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=9
+      frame head="const" body=structure fields=2
+        structure fields=2
+          atom "@"
+          structure fields=2
+            atom "char"
+            atom "s1"
+        atom ""a+b""
+      frame head="const" body=structure fields=2
+        structure fields=2
+          atom "@"
+          structure fields=2
+            atom "char"
+            atom "s2"
+        atom ""a+b""
+      frame head="int" body=structure fields=2
+        atom "n"
+        atom "0"
+      frame head="while" body=structure fields=7
+        atom "s1"
+        atom "["
+        atom "n"
+        atom "]"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="n" body=structure fields=3
+            atom "n"
+            atom "+"
+            atom "1"
+      frame head="Observed\n1" body=structure fields=1
+        atom "n"
+      frame head="n" body=structure fields=1
+        atom "0"
+      frame head="while" body=structure fields=7
+        atom "s2"
+        atom "["
+        atom "n"
+        atom "]"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="n" body=structure fields=3
+            atom "n"
+            atom "+"
+            atom "1"
+      frame head="Observed\n2" body=structure fields=1
+        atom "n"
+      frame head="data\seen" body=structure fields=1
+        atom "n"
+      Tail cutter trailer spelling="end" fields=1
+        atom "run"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Case"
+l2_eternal_driver: 42 checks, 0 roots

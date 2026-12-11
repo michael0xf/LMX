@@ -1,0 +1,55 @@
+structure fields=3
+  frame head="Observed" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "tokens"
+      atom "0"
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=1
+      frame head="data\seen" body=structure fields=1
+        atom "42"
+      Tail cutter trailer spelling="end" fields=1
+        atom "run"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Case"
+  frame head="T" body=structure fields=11
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "11"
+    frame head="int" body=structure fields=2
+      atom "`x`"
+      atom "22"
+    frame head="int" body=structure fields=2
+      atom "`a``b`"
+      atom "33"
+    frame head="int" body=structure fields=2
+      atom "``"
+      atom "44"
+    frame head="int" body=structure fields=2
+      atom "`a b`"
+      atom "55"
+    frame head="int" body=structure fields=2
+      atom "`a
+b`"
+      atom "66"
+    frame head="int" body=structure fields=2
+      atom "`a#b`"
+      atom "77"
+    frame head="int" body=structure fields=2
+      atom "`a.b`"
+      atom "88"
+    frame head="int" body=structure fields=2
+      atom "`a(b)`"
+      atom "99"
+    frame head="int" body=structure fields=2
+      atom "`a\b`"
+      atom "111"
+    frame head="int" body=structure fields=2
+      atom "plain"
+      atom "222"
+l2_eternal_driver: 42 checks, 0 roots

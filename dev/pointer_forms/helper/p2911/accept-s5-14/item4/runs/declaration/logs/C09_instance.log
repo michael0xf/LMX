@@ -1,0 +1,20 @@
+/opt/apps/LMX/build2/opus-lw/stage-linux-s5-14/opus-linux-s5-14-graph02/graph_trans-prod.exe 0 entry 0 -- run /mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/C09_instance.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    Model:
+        int: x 1
+    end: Model
+    run: [2]Model(models) (:= (data \ seen) ((length models) + 40))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 42
+    Model:
+        int: x 1
+    end: Model
+    run: [2]Model(models) (:= (data \ seen) ((length models) + 40))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

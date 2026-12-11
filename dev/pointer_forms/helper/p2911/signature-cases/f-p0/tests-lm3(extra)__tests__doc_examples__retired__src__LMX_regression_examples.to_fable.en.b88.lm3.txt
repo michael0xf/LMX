@@ -1,0 +1,11 @@
+structure fields=3
+  atom "OperandPair"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "first"
+    frame head="[]@" body=structure fields=1
+      atom "rest"
+    frame head="return" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

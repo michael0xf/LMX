@@ -1,0 +1,24 @@
+structure fields=6
+  frame head="int" body=structure fields=2
+    atom "idx"
+    atom "1"
+  atom "struct"
+  atom "D"
+  structure fields=2
+    frame head="int" body=structure fields=2
+      atom "field"
+      atom "10"
+    frame head="int" body=structure fields=2
+      atom "field"
+      atom "20"
+  frame head="D" body=structure fields=1
+    atom "d"
+  frame head="@" body=structure fields=7
+    atom "g"
+    atom "d"
+    atom "\"
+    atom "["
+    atom "idx"
+    atom "]"
+    atom "field"
+l2_eternal_driver: 42 checks, 0 roots

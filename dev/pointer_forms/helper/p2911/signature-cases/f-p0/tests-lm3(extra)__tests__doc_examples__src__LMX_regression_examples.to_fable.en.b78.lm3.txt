@@ -1,0 +1,31 @@
+structure fields=5
+  atom "SelectionSignature"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "count"
+    frame head="[]char" body=structure fields=1
+      atom "text"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="Compatible" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "n"
+    frame head="[]char" body=structure fields=1
+      atom "s"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="choose" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "n"
+  frame head="Reordered" body=structure fields=4
+    frame head="[]char" body=structure fields=1
+      atom "text"
+    frame head="int" body=structure fields=1
+      atom "count"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="choose" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "count"
+l2_eternal_driver: 42 checks, 0 roots

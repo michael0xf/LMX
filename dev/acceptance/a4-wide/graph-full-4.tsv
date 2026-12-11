@@ -115,7 +115,7 @@ node_inner_write	graph	tests/graph/node_inner_write.lm3	0 1 0
 node_unexecuted	graph	tests/graph/node_unexecuted.lm3	0 1 0	
 open_data_missing	graph	tests/graph/open_data_missing.lm3	1 1 3	
 ordinary_nested_methods	graph	tests/graph/ordinary_nested_methods.lm3	0 1 0	
-p0_argument_structure	graph	tests/graph/p0_argument_structure.lm3	0 1 0	
+p0_argument_structure	graph	tests/graph/p0_argument_structure.lm3	1 1 4	
 path_context_alias_reassigned	graph	tests/graph/path_context_alias_reassigned.lm2	0 1 0	
 path_write_native_level2	graph	tests/graph/path_write_native_level2.lm2	0 1 0	
 physical_reference_structure_refused	graph	tests/graph/physical_reference_structure_refused.lm3	1 1 4	

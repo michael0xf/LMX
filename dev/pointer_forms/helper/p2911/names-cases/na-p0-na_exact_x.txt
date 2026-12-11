@@ -1,0 +1,6 @@
+=== na_exact_x.lmx ===
+`x`$
+--- p0 nodes:
+structure fields=1
+  atom "`x`"
+l2_eternal_driver: 42 checks, 0 roots

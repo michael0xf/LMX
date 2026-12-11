@@ -1,0 +1,108 @@
+predef: "l2src/lmx_arena_refs.h.lm1" "l2src/lmx_value_owned.h.lm1" "l2src/lmx.h.lm1" "l2src/lmx_message.h.lm1" "l2src/lmx_root.h.lm1" "l2src/lmx_call.h.lm1" "l2src/lmx_clock.h.lm1" "l2src/lmx_ids.h.lm1" "l2src/lmx_arena.h.lm1" "l2src/lmx_graph.h.lm1" "l2src/lmx_graph_run.h.lm1" "l2src/lmx_walk_values.h.lm1" "l2src/lmx_source_names.h.lm1"
+predef: "l2src/lmx_types.h.lm1" "l2src/lmx_array_owned.h.lm1"
+include: "<string.h>"
+include: "<stdio.h>" "<stdlib.h>"
+
+external:
+    fn: lm_graph_body0 (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue input; @: LmxWalkValue result) int
+        @: LmxGraph l2_g lmx_call_arena\graph_metadata
+        if: l2_g = 0 || result = 0
+            return: 1
+        if: lmx_graph_work_scope(l2_g, lmx_call_code, lmx_call_code, 1) != 0
+            return: 1
+        int: l2_k0 0
+        @: void l2_v1 lmx_graph_operand_name(l2_g, lmx_call_code, lmx_graph_word_text(l2_g, lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 0U)), 1U)), 0U)))
+        if: l2_v1 = 0
+            return: 1
+        size_t: l2_s1 0U
+        if: lmx_graph_step_place_in(l2_g, lmx_call_code, l2_v1, lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 0U)), 1U)), 2U), @ l2_v1, @ l2_s1) != 0
+            return: 1
+        l2_k0: lmx_graph_own_kind(l2_g, lmx_graph_get_in(l2_g, (cast: (@: Lmx) l2_v1), l2_s1))
+        if: l2_k0 != 1 && l2_k0 != 5 && l2_k0 != 6 && l2_k0 != 10
+            return: 1
+        if: l2_k0 = 10
+            goto: l2_label2
+        if: l2_k0 != 1
+            goto: l2_label3
+        int: l2_t5 0
+        if: lmx_graph_eval(l2_g, lmx_call_code, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 0U)), 2U, 3U, @ l2_t5) != 0
+            return: 1
+        if: lmx_graph_store_path_int(l2_g, (cast: (@: Lmx) l2_v1), l2_s1, l2_t5) != 0
+            return: 1
+        goto: l2_label4
+        l2_label2:
+        @: void l2_v6 0
+        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 0U)), 2U), @ l2_v6) != 0
+            return: 1
+        if: lmx_graph_store_path_scalar(l2_g, (cast: (@: Lmx) l2_v1), l2_s1, l2_v6) != 0
+            return: 1
+        goto: l2_label4
+        l2_label3:
+        @: void l2_v7 0
+        if: lmx_graph_eval_value(l2_g, lmx_call_code, lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 0U)), 2U), @ l2_v7) != 0
+            return: 1
+        if: lmx_graph_store_path_reference(l2_g, (cast: (@: Lmx) l2_v1), l2_s1, l2_v7) != 0
+            return: 1
+        l2_label4:
+        if: lmx_graph_work_scope(l2_g, lmx_call_code, lmx_call_code, 0) != 0
+            return: 1
+        if: lmx_graph_eval_assignment(l2_g, lmx_call_code, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 1U)), 0) != 0
+            return: 1
+        if: lmx_graph_work_scope(l2_g, lmx_call_code, lmx_call_code, 0) != 0
+            return: 1
+        @: void l2_v8 lmx_graph_get_in(l2_g, (cast: (@: Lmx) lmx_graph_get_in(l2_g, lmx_call_code, 2U)), 0U)
+        if: l2_v8 = 0
+            return: 1
+        if: lmx_graph_reference_kind(l2_g, l2_v8) != 0
+            l2_v8: lmx_graph_reference_value(l2_g, l2_v8)
+        if: l2_v8 = 0
+            return: 1
+        LmxWalkValue: l2_cv9
+        lmx_walk_value_clear(@ l2_cv9)
+        if: lmx_walk_value_cell(lmx_call_arena, l2_v8, @ l2_cv9) != 0
+            return: 1
+        if: lmx_graph_result_receive(l2_g, lmx_call_code, @ l2_cv9) != 0
+            return: 1
+        c.memcpy(result, @ l2_cv9, c.sizeof(LmxWalkValue))
+        return: 0
+        return: 0
+    end: lm_graph_body0
+end: external
+
+external:
+    fn: lm_graph_signature0 (@: LmxGraph l2_g) @: Lmx
+        @: Lmx l2_signature lmx_graph_compiled_signature(l2_g, lmx_graph_intern("int", 3U))
+        @: Lmx l2_arguments lmx_graph_compiled_arguments(l2_g, l2_signature, 0U)
+        if: l2_arguments = 0
+            return: 0
+        return: l2_signature
+    end: lm_graph_signature0
+end: external
+
+external:
+    fn: lm_graph_method0 (@: void owner; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxArena lmx_call_arena; @: Lmx lmx_call_code; @: LmxWalkValue input; @: LmxWalkValue result) int
+        @: LmxGraph l2_g lmx_call_arena\graph_metadata
+        LmxGraphFrame: l2_frame
+        LmxWalkValue: l2_frame_value
+        int: l2_status 0
+        if: l2_g = 0 || result = 0
+            return: 1
+        l2_status: lmx_graph_work_open_compiled(l2_g, lmx_call_code, (cast: (@: Lmx) owner), lmx_graph_intern("int", 3U), @ l2_frame)
+        if: l2_status != 0
+            return: 1
+        if: 1
+            l2_status: lm_graph_body0(owner, refs, nargs, dest, out, lmx_call_arena, lmx_call_code, input, result)
+        else:
+            lmx_walk_value_clear(@ l2_frame_value)
+            l2_status: lmx_graph_method_run_value(l2_g, lmx_call_code, @ l2_frame_value)
+            if: l2_status = 0
+                c.memcpy(result, @ l2_frame_value, c.sizeof(LmxWalkValue))
+            ---
+        ---
+        l2_status: lmx_graph_work_finish(l2_g, @ l2_frame, l2_status)
+        if: l2_status != 0
+            return: l2_status
+        return: lmx_call_result_value(lmx_call_arena, lmx_call_code, result, dest, out, result)
+    end: lm_graph_method0
+end: external
+

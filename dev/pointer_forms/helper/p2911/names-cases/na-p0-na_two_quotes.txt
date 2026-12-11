@@ -1,0 +1,6 @@
+=== na_two_quotes.lmx ===
+``$
+--- p0 nodes:
+structure fields=1
+  atom "``"
+l2_eternal_driver: 42 checks, 0 roots

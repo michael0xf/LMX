@@ -1,0 +1,11 @@
+structure fields=6
+  atom "invoke"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "->"
+  atom "int"
+  atom "int"
+l2_eternal_driver: 42 checks, 0 roots

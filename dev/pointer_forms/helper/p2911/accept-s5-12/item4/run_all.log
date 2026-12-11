@@ -1,0 +1,12 @@
+date: invalid date ‘x27+%H:%M:%Sx27’
+posix controls start  | graph 329a36cc4fd9
+declaration rc 1 | as expected 197 of 238
+scope rc 0 | 85/85 passed; Graph SHA-256 329a36cc4fd9367aed4721bd59872ce99e36253e3e0f81f3d9e253fffd7bb46e
+sources rc 0 | 52/52 passed; Graph SHA-256 329a36cc4fd9367aed4721bd59872ce99e36253e3e0f81f3d9e253fffd7bb46e
+chain rc 0 | 20/20 passed; Graph SHA-256 329a36cc4fd9367aed4721bd59872ce99e36253e3e0f81f3d9e253fffd7bb46e
+preflight rc 0 | 40/40 passed
+syscheck rc 0 | 69/69 passed
+admission rc 0 | 64/64 passed, /home/mtk/bat12/item4/runs/admission/results.tsv
+emit rc 0 | 6/6 passed, /home/mtk/bat12/item4/runs/emit/results.tsv
+date: invalid date ‘x27+%H:%M:%Sx27’
+posix controls end 

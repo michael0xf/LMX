@@ -1,0 +1,6 @@
+=== na_plain.lmx (p0 nodes — span @offset+length line:column) ===
+x$
+--- p0 nodes:
+structure fields=1 ## @0+2 0:0
+  atom "x" ## @0+1 1:1
+l2_eternal_driver: 42 checks, 0 roots

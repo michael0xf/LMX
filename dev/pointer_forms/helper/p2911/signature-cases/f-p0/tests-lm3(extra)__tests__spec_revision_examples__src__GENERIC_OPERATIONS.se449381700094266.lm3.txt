@@ -1,0 +1,27 @@
+structure fields=9
+  atom "f"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    structure fields=2
+      atom "int"
+      atom "int"
+  atom "g"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "first"
+    frame head="int" body=structure fields=1
+      atom "second"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "h"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=2
+      atom "x"
+      frame head="makeInitial" body=structure fields=0
+    frame head="return" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

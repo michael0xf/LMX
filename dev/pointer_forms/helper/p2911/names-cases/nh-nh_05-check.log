@@ -1,0 +1,45 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+    int: n1 0
+    int: n2 0
+end: Observed
+fn: take ((const (@ (char v)))) int
+    int: n 0
+    while: ((v [] n) != 0) ((:= n (n + 1)))
+    return: n
+end: take
+Case:
+    int: seen 0
+    run:
+        const: (@ (char s1)) "a+b"
+        const: (@ (char s2)) "a+b"
+        :=: (Observed \ n1) (take s1)
+        :=: (Observed \ n2) (take s2)
+        :=: (data \ seen) (Observed \ n2)
+    end: run
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+    int: n1 0
+    int: n2 0
+end: Observed
+fn: take ((const (@ (char v)))) int
+    int: n 0
+    while: ((v [] n) != 0) ((:= n (n + 1)))
+    return: n
+end: take
+Case:
+    int: seen 0
+    run:
+        const: (@ (char s1)) "a+b"
+        const: (@ (char s2)) "a+b"
+        :=: (Observed \ n1) (take s1)
+        :=: (Observed \ n2) (take s2)
+        :=: (data \ seen) (Observed \ n2)
+    end: run
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,1 @@
+['/usr/bin/gcc', 'image.o', '/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/controls-posix/runs/compiled_return/nested-replacement/replace.o', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-10/opus-linux-s5-10-rt02/driver.o', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-10/opus-linux-s5-10-feh01/l2_libc.o', '-o', 'proof.exe']

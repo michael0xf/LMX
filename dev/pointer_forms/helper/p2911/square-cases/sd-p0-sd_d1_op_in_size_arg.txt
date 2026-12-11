@@ -1,0 +1,8 @@
+=== sd_d1_op_in_size_arg.lmx ===
+[(1 [*1:0] 2)]int: a
+--- p0:
+structure fields=1
+  frame head="[(1 [*1:0] 2)]int" body=structure fields=1
+    atom "a"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

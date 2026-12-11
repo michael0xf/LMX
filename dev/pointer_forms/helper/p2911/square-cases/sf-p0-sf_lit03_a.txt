@@ -1,0 +1,4 @@
+structure fields=1
+  Square structure fields=1
+    atom "arr2"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,24 @@
+/opt/apps/LMX/build2/opus-lw/stage-linux-s5-14/opus-linux-s5-14-graph02/graph_trans-prod.exe 0 entry 0 -- run /mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/E5_order.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    run:
+        ([2][3]int: a [0 0 0 0 0 0])
+        ([3][2]int: b [0 0 0 0 0 0])
+        if: ((typeof a) = (typeof b)) ((:= (data \ seen) 1))
+        else: (:= (data \ seen) 42)
+    end: run
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 42
+    run:
+        ([2][3]int: a [0 0 0 0 0 0])
+        ([3][2]int: b [0 0 0 0 0 0])
+        if: ((typeof a) = (typeof b)) ((:= (data \ seen) 1))
+        else: (:= (data \ seen) 42)
+    end: run
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

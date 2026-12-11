@@ -1,0 +1,10 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+GRAPH-BEFORE-BEGIN
+@: Observed ((int seen 0))
+:=: (Observed \ seen) (- (2 ** 2))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+@: Observed ((int seen -4))
+:=: (Observed \ seen) (- (2 ** 2))
+GRAPH-AFTER-END
+l2_eternal_driver: 1 failed of 41

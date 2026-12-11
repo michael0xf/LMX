@@ -1,0 +1,7 @@
+=== se_recv_atom.lmx ===
+`[]`
+--- p0:
+structure fields=1
+  atom "`[]`"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

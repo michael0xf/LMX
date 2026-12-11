@@ -1,0 +1,27 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+M:
+    int: x 11
+    int: y 22
+end: M
+Case:
+    int: seen 0
+    run: (:= (data \ seen) ((M \ x) + (M \ y)))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+M:
+    int: x 11
+    int: y 22
+end: M
+Case:
+    int: seen 33
+    run: (:= (data \ seen) ((M \ x) + (M \ y)))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,11 @@
+=== sd_d2_space_op.lmx ===
+A [ *1:0] B
+--- p0:
+structure fields=3
+  atom "A"
+  Square structure fields=1
+    frame head="*1" body=structure fields=1
+      atom "0"
+  atom "B"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

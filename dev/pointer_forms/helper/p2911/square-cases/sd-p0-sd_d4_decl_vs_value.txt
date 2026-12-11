@@ -1,0 +1,10 @@
+=== sd_d4_decl_vs_value.lmx ===
+[]: [1 2]
+--- p0:
+structure fields=1
+  frame head="[]" body=structure fields=1
+    Square structure fields=2
+      atom "1"
+      atom "2"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

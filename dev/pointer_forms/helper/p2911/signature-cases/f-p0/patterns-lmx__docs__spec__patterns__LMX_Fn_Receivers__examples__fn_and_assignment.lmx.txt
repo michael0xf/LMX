@@ -1,0 +1,528 @@
+structure fields=15
+  frame head="FxFnReadySamples" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "number"
+      atom "7"
+    frame head="double" body=structure fields=2
+      atom "scale"
+      atom "1.5"
+    frame head="@" body=structure fields=2
+      atom "reference"
+      atom "0"
+  frame head="FxFnUninitSamples" body=structure fields=3
+    frame head="integral" body=structure fields=1
+      frame head="int" body=structure fields=1
+        atom "value"
+    frame head="real" body=structure fields=1
+      frame head="double" body=structure fields=1
+        atom "value"
+    frame head="reference" body=structure fields=1
+      frame head="@" body=structure fields=1
+        atom "value"
+  frame head="FxFnMixedTarget" body=structure fields=5
+    frame head="int" body=structure fields=1
+      atom "number"
+    frame head="double" body=structure fields=1
+      atom "scale"
+    frame head="@" body=structure fields=1
+      atom "reference"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=2
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "fixture"
+      frame head="return" body=structure fields=1
+        atom "number"
+  atom "FxFnExpectedMixed"
+  atom "::"
+  structure fields=4
+    frame head="int" body=structure fields=1
+      atom "p0"
+    frame head="double" body=structure fields=1
+      atom "p1"
+    frame head="@" body=structure fields=1
+      atom "p2"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="FxFnReadyCodesExample" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=10
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "fixture"
+      frame head="@" body=structure fields=2
+        atom "made"
+        structure fields=5
+          frame head="sys\typeof" body=structure fields=4
+            atom "FxFnReadySamples"
+            atom "["
+            atom "0"
+            atom "]"
+          atom "FxToOperand"
+          atom "\"
+          atom "`->`"
+          structure fields=3
+            frame head="sys\typeof" body=structure fields=4
+              atom "FxFnReadySamples"
+              atom "["
+              atom "1"
+              atom "]"
+            frame head="sys\typeof" body=structure fields=4
+              atom "FxFnReadySamples"
+              atom "["
+              atom "2"
+              atom "]"
+            frame head="sys\typeof" body=structure fields=4
+              atom "FxFnReadySamples"
+              atom "["
+              atom "0"
+              atom "]"
+      frame head="@" body=structure fields=2
+        atom "info"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=1
+            atom "made"
+      frame head="sys\assert" body=structure fields=3
+        frame head="length" body=structure fields=3
+          atom "info"
+          atom "\"
+          atom "inputTypes"
+        atom "="
+        atom "3"
+      frame head="sys\assert" body=structure fields=5
+        atom "info"
+        atom "\"
+        atom "hasResult"
+        atom "="
+        atom "1"
+      frame head="@made" body=structure fields=5
+        atom "selected"
+        atom "@"
+        atom "FxFnMixedTarget"
+        atom "\"
+        atom "run"
+      frame head="sys\assert" body=structure fields=3
+        frame head="selected" body=structure fields=3
+          frame head="p0" body=structure fields=1
+            atom "7"
+          frame head="p1" body=structure fields=1
+            atom "1.5"
+          frame head="p2" body=structure fields=2
+            atom "@"
+            atom "FxFnReadySamples"
+        atom "="
+        atom "7"
+      frame head="@FxFnExpectedMixed" body=structure fields=5
+        atom "oldStyle"
+        atom "@"
+        atom "FxFnMixedTarget"
+        atom "\"
+        atom "run"
+      frame head="sys\assert" body=structure fields=3
+        frame head="oldStyle" body=structure fields=3
+          frame head="p0" body=structure fields=1
+            atom "9"
+          frame head="p1" body=structure fields=1
+            atom "2.0"
+          frame head="p2" body=structure fields=2
+            atom "@"
+            atom "FxFnReadySamples"
+        atom "="
+        atom "9"
+      frame head="return" body=structure fields=1
+        atom "1"
+  frame head="FxFnUninitExample" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=19
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "capture"
+      frame head="@" body=structure fields=2
+        atom "integralTag"
+        frame head="sys\typeof" body=structure fields=6
+          atom "FxFnUninitSamples"
+          atom "\"
+          atom "integral"
+          atom "["
+          atom "0"
+          atom "]"
+      frame head="@" body=structure fields=2
+        atom "realTag"
+        frame head="sys\typeof" body=structure fields=6
+          atom "FxFnUninitSamples"
+          atom "\"
+          atom "real"
+          atom "["
+          atom "0"
+          atom "]"
+      frame head="@" body=structure fields=2
+        atom "referenceTag"
+        frame head="sys\typeof" body=structure fields=6
+          atom "FxFnUninitSamples"
+          atom "\"
+          atom "reference"
+          atom "["
+          atom "0"
+          atom "]"
+      frame head="[]@" body=structure fields=2
+        atom "tokens"
+        Square structure fields=0
+      frame head="sys\resize" body=structure fields=2
+        structure fields=1
+          atom "tokens"
+        structure fields=1
+          atom "3"
+      frame head="tokens[0]" body=structure fields=6
+        atom "FxFnUninitSamples"
+        atom "\"
+        atom "integral"
+        atom "["
+        atom "0"
+        atom "]"
+      frame head="tokens[1]" body=structure fields=6
+        atom "FxFnUninitSamples"
+        atom "\"
+        atom "real"
+        atom "["
+        atom "0"
+        atom "]"
+      frame head="tokens[2]" body=structure fields=6
+        atom "FxFnUninitSamples"
+        atom "\"
+        atom "reference"
+        atom "["
+        atom "0"
+        atom "]"
+      frame head="@" body=structure fields=2
+        atom "made"
+        frame head="FxToTypes\`->`" body=structure fields=2
+          frame head="inputs" body=structure fields=1
+            atom "tokens"
+          frame head="result" body=structure fields=6
+            atom "FxFnUninitSamples"
+            atom "\"
+            atom "integral"
+            atom "["
+            atom "0"
+            atom "]"
+      frame head="@" body=structure fields=2
+        atom "info"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=1
+            atom "made"
+      frame head="sys\assert" body=structure fields=3
+        frame head="length" body=structure fields=3
+          atom "info"
+          atom "\"
+          atom "inputTypes"
+        atom "="
+        atom "3"
+      frame head="sys\assert" body=structure fields=5
+        atom "info"
+        atom "\"
+        atom "hasResult"
+        atom "="
+        atom "1"
+      frame head="@made" body=structure fields=5
+        atom "selected"
+        atom "@"
+        atom "FxFnMixedTarget"
+        atom "\"
+        atom "run"
+      frame head="sys\assert" body=structure fields=3
+        frame head="selected" body=structure fields=3
+          frame head="p0" body=structure fields=1
+            atom "11"
+          frame head="p1" body=structure fields=1
+            atom "3.0"
+          frame head="p2" body=structure fields=2
+            atom "@"
+            atom "FxFnReadySamples"
+        atom "="
+        atom "11"
+      frame head="sys\assert" body=structure fields=3
+        frame head="sys\typeof" body=structure fields=6
+          atom "FxFnUninitSamples"
+          atom "\"
+          atom "integral"
+          atom "["
+          atom "0"
+          atom "]"
+        atom "="
+        atom "integralTag"
+      frame head="sys\assert" body=structure fields=3
+        frame head="sys\typeof" body=structure fields=6
+          atom "FxFnUninitSamples"
+          atom "\"
+          atom "real"
+          atom "["
+          atom "0"
+          atom "]"
+        atom "="
+        atom "realTag"
+      frame head="sys\assert" body=structure fields=3
+        frame head="sys\typeof" body=structure fields=6
+          atom "FxFnUninitSamples"
+          atom "\"
+          atom "reference"
+          atom "["
+          atom "0"
+          atom "]"
+        atom "="
+        atom "referenceTag"
+      frame head="return" body=structure fields=1
+        atom "1"
+  frame head="FxFnProcedureState" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "calls"
+      atom "0"
+  frame head="FxFnProcedureTarget" body=structure fields=1
+    frame head="run" body=structure fields=6
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "fixture"
+      atom "FxFnProcedureState"
+      atom "\"
+      atom "calls"
+      atom "+="
+      atom "1"
+  frame head="FxFnProcedureExample" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=14
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "capture"
+      frame head="FxFnProcedureState\calls" body=structure fields=1
+        atom "0"
+      frame head="@" body=structure fields=2
+        atom "original"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=4
+            atom "@"
+            atom "FxFnProcedureTarget"
+            atom "\"
+            atom "run"
+      frame head="sys\assert" body=structure fields=5
+        atom "original"
+        atom "\"
+        atom "hasResult"
+        atom "="
+        atom "0"
+      frame head="[]@" body=structure fields=2
+        atom "tokens"
+        Square structure fields=0
+      frame head="@" body=structure fields=2
+        atom "made"
+        frame head="FxToTypes\`->`" body=structure fields=2
+          frame head="inputs" body=structure fields=1
+            atom "tokens"
+          frame head="result" body=structure fields=3
+            atom "original"
+            atom "\"
+            atom "resultType"
+      frame head="@" body=structure fields=2
+        atom "info"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=1
+            atom "made"
+      frame head="sys\assert" body=structure fields=3
+        frame head="length" body=structure fields=3
+          atom "info"
+          atom "\"
+          atom "inputTypes"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=5
+        atom "info"
+        atom "\"
+        atom "hasResult"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxFnProcedureState"
+        atom "\"
+        atom "calls"
+        atom "="
+        atom "0"
+      frame head="@made" body=structure fields=5
+        atom "selected"
+        atom "@"
+        atom "FxFnProcedureTarget"
+        atom "\"
+        atom "run"
+      frame head="selected" body=structure fields=0
+      frame head="sys\assert" body=structure fields=5
+        atom "FxFnProcedureState"
+        atom "\"
+        atom "calls"
+        atom "="
+        atom "1"
+      frame head="return" body=structure fields=1
+        atom "1"
+  frame head="FxGroupRotateExample" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=11
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "fixture"
+      frame head="int" body=structure fields=2
+        atom "a"
+        atom "1"
+      frame head="int" body=structure fields=2
+        atom "b"
+        atom "2"
+      frame head="int" body=structure fields=2
+        atom "c"
+        atom "3"
+      structure fields=3
+        atom "a"
+        atom "b"
+        atom "c"
+      atom ":="
+      structure fields=3
+        atom "b"
+        atom "c"
+        atom "a"
+      frame head="sys\assert" body=structure fields=3
+        atom "a"
+        atom "="
+        atom "2"
+      frame head="sys\assert" body=structure fields=3
+        atom "b"
+        atom "="
+        atom "3"
+      frame head="sys\assert" body=structure fields=3
+        atom "c"
+        atom "="
+        atom "1"
+      frame head="return" body=structure fields=1
+        atom "1"
+  frame head="FxAssignmentSource" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "first"
+      atom "4"
+    frame head="int" body=structure fields=2
+      atom "second"
+      atom "5"
+    frame head="int" body=structure fields=2
+      atom "third"
+      atom "6"
+  frame head="FxGroupCopyExample" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=15
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "fixture"
+      frame head="int" body=structure fields=2
+        atom "a"
+        atom "0"
+      frame head="int" body=structure fields=2
+        atom "b"
+        atom "0"
+      frame head="int" body=structure fields=2
+        atom "c"
+        atom "0"
+      frame head="@" body=structure fields=3
+        atom "s"
+        atom "@"
+        atom "FxAssignmentSource"
+      structure fields=3
+        atom "a"
+        atom "b"
+        atom "c"
+      atom ":="
+      structure fields=1
+        frame head="copy" body=structure fields=1
+          atom "s"
+      frame head="sys\assert" body=structure fields=3
+        atom "a"
+        atom "="
+        atom "4"
+      frame head="sys\assert" body=structure fields=3
+        atom "b"
+        atom "="
+        atom "5"
+      frame head="sys\assert" body=structure fields=3
+        atom "c"
+        atom "="
+        atom "6"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAssignmentSource"
+        atom "\"
+        atom "first"
+        atom "="
+        atom "4"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAssignmentSource"
+        atom "\"
+        atom "second"
+        atom "="
+        atom "5"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAssignmentSource"
+        atom "\"
+        atom "third"
+        atom "="
+        atom "6"
+      frame head="return" body=structure fields=1
+        atom "1"
+  frame head="FxFnAndAssignmentExamples" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=7
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "capture"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxFnReadyCodesExample\run" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxFnUninitExample\run" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxFnProcedureExample\run" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxGroupRotateExample\run" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxGroupCopyExample\run" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="return" body=structure fields=1
+        atom "1"
+l2_eternal_driver: 42 checks, 0 roots

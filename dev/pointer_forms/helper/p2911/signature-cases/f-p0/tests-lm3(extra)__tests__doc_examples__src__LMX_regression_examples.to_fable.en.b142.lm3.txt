@@ -1,0 +1,35 @@
+structure fields=12
+  atom "OperandPair"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "first"
+    frame head="@" body=structure fields=1
+      atom "second"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "SamePair"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "a"
+    frame head="@" body=structure fields=1
+      atom "b"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "WithInitializer"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=2
+      atom "x"
+      frame head="source\next" body=structure fields=0
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "PlainInput"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "y"
+    frame head="return" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

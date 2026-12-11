@@ -1,0 +1,1 @@
+tests/parser/current/quotes_nul.lmx rc 0 exit-want 0 raw-len 119 NULs 1 cut-len 81 expected-len 81 STDOUT_MATCH True VERDICT_GREEN

@@ -1,0 +1,231 @@
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_arena_refs.lm1.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_arena.lm1.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stdint.h
+..... /usr/include/stdint.h
+...... /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+....... /usr/include/features.h
+........ /usr/include/features-time64.h
+......... /usr/include/x86_64-linux-gnu/bits/wordsize.h
+......... /usr/include/x86_64-linux-gnu/bits/timesize.h
+.......... /usr/include/x86_64-linux-gnu/bits/wordsize.h
+........ /usr/include/x86_64-linux-gnu/sys/cdefs.h
+......... /usr/include/x86_64-linux-gnu/bits/wordsize.h
+......... /usr/include/x86_64-linux-gnu/bits/long-double.h
+........ /usr/include/x86_64-linux-gnu/gnu/stubs.h
+......... /usr/include/x86_64-linux-gnu/gnu/stubs-64.h
+...... /usr/include/x86_64-linux-gnu/bits/types.h
+....... /usr/include/x86_64-linux-gnu/bits/wordsize.h
+....... /usr/include/x86_64-linux-gnu/bits/timesize.h
+........ /usr/include/x86_64-linux-gnu/bits/wordsize.h
+....... /usr/include/x86_64-linux-gnu/bits/typesizes.h
+....... /usr/include/x86_64-linux-gnu/bits/time64.h
+...... /usr/include/x86_64-linux-gnu/bits/wchar.h
+...... /usr/include/x86_64-linux-gnu/bits/wordsize.h
+...... /usr/include/x86_64-linux-gnu/bits/stdint-intn.h
+...... /usr/include/x86_64-linux-gnu/bits/stdint-uintn.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_arena_blocks.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_pool.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /usr/include/stdlib.h
+.... /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.... /usr/include/x86_64-linux-gnu/bits/waitflags.h
+.... /usr/include/x86_64-linux-gnu/bits/waitstatus.h
+.... /usr/include/x86_64-linux-gnu/bits/floatn.h
+..... /usr/include/x86_64-linux-gnu/bits/floatn-common.h
+...... /usr/include/x86_64-linux-gnu/bits/long-double.h
+.... /usr/include/x86_64-linux-gnu/sys/types.h
+..... /usr/include/x86_64-linux-gnu/bits/types/clock_t.h
+..... /usr/include/x86_64-linux-gnu/bits/types/clockid_t.h
+..... /usr/include/x86_64-linux-gnu/bits/types/time_t.h
+..... /usr/include/x86_64-linux-gnu/bits/types/timer_t.h
+..... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+..... /usr/include/endian.h
+...... /usr/include/x86_64-linux-gnu/bits/endian.h
+....... /usr/include/x86_64-linux-gnu/bits/endianness.h
+...... /usr/include/x86_64-linux-gnu/bits/byteswap.h
+...... /usr/include/x86_64-linux-gnu/bits/uintn-identity.h
+..... /usr/include/x86_64-linux-gnu/sys/select.h
+...... /usr/include/x86_64-linux-gnu/bits/select.h
+...... /usr/include/x86_64-linux-gnu/bits/types/sigset_t.h
+....... /usr/include/x86_64-linux-gnu/bits/types/__sigset_t.h
+...... /usr/include/x86_64-linux-gnu/bits/types/struct_timeval.h
+...... /usr/include/x86_64-linux-gnu/bits/types/struct_timespec.h
+..... /usr/include/x86_64-linux-gnu/bits/pthreadtypes.h
+...... /usr/include/x86_64-linux-gnu/bits/thread-shared-types.h
+....... /usr/include/x86_64-linux-gnu/bits/pthreadtypes-arch.h
+........ /usr/include/x86_64-linux-gnu/bits/wordsize.h
+....... /usr/include/x86_64-linux-gnu/bits/atomic_wide_counter.h
+....... /usr/include/x86_64-linux-gnu/bits/struct_mutex.h
+....... /usr/include/x86_64-linux-gnu/bits/struct_rwlock.h
+.... /usr/include/alloca.h
+..... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.... /usr/include/x86_64-linux-gnu/bits/stdlib-float.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h
+..... /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h
+...... /usr/include/limits.h
+....... /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+....... /usr/include/x86_64-linux-gnu/bits/posix1_lim.h
+........ /usr/include/x86_64-linux-gnu/bits/wordsize.h
+........ /usr/include/x86_64-linux-gnu/bits/local_lim.h
+......... /usr/include/linux/limits.h
+......... /usr/include/x86_64-linux-gnu/bits/pthread_stack_min-dynamic.h
+.......... /usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h
+....... /usr/include/x86_64-linux-gnu/bits/posix2_lim.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_implements.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_source_names.lm1.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_ids.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_walk.lm1.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_value.lm1.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_scratch.lm1.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_value_owned.lm1.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /usr/include/stdio.h
+... /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stdarg.h
+... /usr/include/x86_64-linux-gnu/bits/types/__fpos_t.h
+.... /usr/include/x86_64-linux-gnu/bits/types/__mbstate_t.h
+... /usr/include/x86_64-linux-gnu/bits/types/__fpos64_t.h
+... /usr/include/x86_64-linux-gnu/bits/types/__FILE.h
+... /usr/include/x86_64-linux-gnu/bits/types/FILE.h
+... /usr/include/x86_64-linux-gnu/bits/types/struct_FILE.h
+... /usr/include/x86_64-linux-gnu/bits/stdio_lim.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_message.lm1.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_root.lm1.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_call.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_primitive.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_service.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_thread.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_post.lm1.h
+..... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_schedule.lm1.h
+..... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_orphan.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_manager.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_clock.lm1.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_graph.lm1.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_array_owned.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_chars.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_types.lm1.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_checks.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_language_words.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /usr/include/string.h
+.... /usr/include/x86_64-linux-gnu/bits/libc-header-start.h
+.... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.... /usr/include/x86_64-linux-gnu/bits/types/locale_t.h
+..... /usr/include/x86_64-linux-gnu/bits/types/__locale_t.h
+.... /usr/include/strings.h
+..... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/float.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_graph_run.lm1.h
+.. /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_graph_copy_owned.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_implements_resolve.lm1.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_child.lm1.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_walk_values.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/limits.h
+.. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/l2_graph_emit.lm1.h
+... /usr/lib/gcc/x86_64-linux-gnu/11/include/stddef.h
+. /opt/apps/LMX/build2/opus-lw/stage-linux-str10/headers/l2src/lmx_turn.lm1.h
+p.c: In function ‘l2_program_qualified_at’:
+p.c:17:38: warning: unused parameter ‘index’ [-Wunused-parameter]
+   17 | Lmx * l2_program_qualified_at(size_t index)
+      |                               ~~~~~~~^~~~~
+p.c: In function ‘lm_graph_body0’:
+p.c:21:27: warning: unused parameter ‘owner’ [-Wunused-parameter]
+   21 | int lm_graph_body0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * input, LmxWalkValue * result)
+      |                    ~~~~~~~^~~~~
+p.c:21:42: warning: unused parameter ‘refs’ [-Wunused-parameter]
+   21 | int lm_graph_body0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * input, LmxWalkValue * result)
+      |                                  ~~~~~~~~^~~~
+p.c:21:55: warning: unused parameter ‘nargs’ [-Wunused-parameter]
+   21 | int lm_graph_body0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * input, LmxWalkValue * result)
+      |                                                ~~~~~~~^~~~~
+p.c:21:69: warning: unused parameter ‘dest’ [-Wunused-parameter]
+   21 | int lm_graph_body0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * input, LmxWalkValue * result)
+      |                                                              ~~~~~~~^~~~
+p.c:21:83: warning: unused parameter ‘out’ [-Wunused-parameter]
+   21 | int lm_graph_body0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * input, LmxWalkValue * result)
+      |                                                                           ~~~~~~~~^~~
+p.c:21:151: warning: unused parameter ‘input’ [-Wunused-parameter]
+   21 | int lm_graph_body0(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * input, LmxWalkValue * result)
+      |                                                                                                                                        ~~~~~~~~~~~~~~~^~~~~
+p.c: In function ‘lm_graph_root’:
+p.c:181:12: warning: unused variable ‘l2_c’ [-Wunused-variable]
+  181 |     void * l2_c = 0;
+      |            ^~~~
+p.c:178:26: warning: unused parameter ‘owner’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                   ~~~~~~~^~~~~
+p.c:178:41: warning: unused parameter ‘refs’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                 ~~~~~~~~^~~~
+p.c:178:54: warning: unused parameter ‘nargs’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                               ~~~~~~~^~~~~
+p.c:178:68: warning: unused parameter ‘dest’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                             ~~~~~~~^~~~
+p.c:178:82: warning: unused parameter ‘out’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                          ~~~~~~~~^~~
+p.c:178:150: warning: unused parameter ‘lmx_input_values’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                       ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~
+p.c:178:183: warning: unused parameter ‘lmx_result_context’ [-Wunused-parameter]
+  178 | int lm_graph_root(void * owner, void ** refs, size_t nargs, void * dest, void ** out, LmxArena * lmx_call_arena, Lmx * lmx_call_code, LmxWalkValue * lmx_input_values, LmxWalkValue * lmx_result_context)
+      |                                                                                                                                                                        ~~~~~~~~~~~~~~~^~~~~~~~~~~~~~~~~~
+p.c: In function ‘lm_graph_check_before’:
+p.c:328:52: warning: unused parameter ‘r0’ [-Wunused-parameter]
+  328 | int lm_graph_check_before(LmxRoot * root, LmxMsg * r0)
+      |                                           ~~~~~~~~~^~
+p.c: In function ‘l2_program_build’:
+p.c:339:11: warning: unused variable ‘l2_signature’ [-Wunused-variable]
+  339 |     Lmx * l2_signature = 0;
+      |           ^~~~~~~~~~~~
+p.c:336:12: warning: unused variable ‘l2_c’ [-Wunused-variable]
+  336 |     void * l2_c = 0;
+      |            ^~~~
+p.c:333:59: warning: unused parameter ‘settings’ [-Wunused-parameter]
+  333 | int l2_program_build(LmxArena * arena, Lmx * graph, Lmx * settings)
+      |                                                     ~~~~~~^~~~~~~~
+Multiple include guards may be useful for:
+/usr/include/features-time64.h
+/usr/include/limits.h
+/usr/include/x86_64-linux-gnu/bits/byteswap.h
+/usr/include/x86_64-linux-gnu/bits/local_lim.h
+/usr/include/x86_64-linux-gnu/bits/pthread_stack_min.h
+/usr/include/x86_64-linux-gnu/bits/select.h
+/usr/include/x86_64-linux-gnu/bits/stdlib-float.h
+/usr/include/x86_64-linux-gnu/bits/time64.h
+/usr/include/x86_64-linux-gnu/bits/typesizes.h
+/usr/include/x86_64-linux-gnu/bits/uintn-identity.h
+/usr/include/x86_64-linux-gnu/bits/waitflags.h
+/usr/include/x86_64-linux-gnu/bits/waitstatus.h
+/usr/include/x86_64-linux-gnu/gnu/stubs-64.h
+/usr/include/x86_64-linux-gnu/gnu/stubs.h
+/usr/lib/gcc/x86_64-linux-gnu/11/include/syslimits.h

@@ -1,0 +1,10 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+GRAPH-BEFORE-BEGIN
+@: Log ((int hits 0) (int seen 0))
+call: (:= code ((:= (Log \ hits) 7) (:= (Log \ seen) 11)))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+@: Log ((int hits 7) (int seen 11))
+call: (:= code ((:= (Log \ hits) 7) (:= (Log \ seen) 11)))
+GRAPH-AFTER-END
+l2_eternal_driver: 1 failed of 41

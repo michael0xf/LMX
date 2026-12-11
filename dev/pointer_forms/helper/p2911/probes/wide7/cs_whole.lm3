@@ -1,0 +1,9 @@
+# cs_whole: only the whole-structure call line
+int: effects 0
+fn: touch () int
+    nodeffects := nodeffects + 1
+    return: 1
+fn: take (int: value; int: other 2) int
+    return: value + other
+int: whole take((int: value 8; int: other 1))
+int: probe 1

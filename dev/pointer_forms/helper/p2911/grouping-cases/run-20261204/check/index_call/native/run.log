@@ -1,0 +1,20 @@
+GRAPH-BEFORE-BEGIN
+([]int: items [10 20 30])
+Observed:
+    int: value 0
+    int: calls 0
+end: Observed
+fn: source () () int ((:= (Observed \ calls) ((Observed \ calls) + 1)) (return items))
+Trial: (run (:= (Observed \ value) (- ((source) [] 1))))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+([]int: items [10 20 30])
+Observed:
+    int: value 0
+    int: calls 0
+end: Observed
+fn: source () () int ((:= (Observed \ calls) ((Observed \ calls) + 1)) (return items))
+Trial: (run (:= (Observed \ value) (- ((source) [] 1))))
+GRAPH-AFTER-END
+lmx: R0 was stopped: its turn failed
+l2_eternal_driver: 42 checks, 0 roots

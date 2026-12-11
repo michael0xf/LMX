@@ -1,0 +1,11 @@
+GRAPH-BEFORE-BEGIN
+([5]@: fiveAddresses [0 0 0 0 0])
+@: Observed ((int seen 0))
+:=: (Observed \ seen) ((length fiveAddresses) + 37)
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+([5]@: fiveAddresses [0 0 0 0 0])
+@: Observed ((int seen 42))
+:=: (Observed \ seen) ((length fiveAddresses) + 37)
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

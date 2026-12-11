@@ -1,0 +1,5 @@
+127:        l2_gv3: lmx_graph_word(l2_g, "\"\"\"a\000b\"\"\"", 9U)
+141:        l2_gv5: lmx_graph_word(l2_g, "\"|after\"", 8U)
+181:        l2_gv11: lmx_graph_word(l2_g, "\"\"", 2U)
+195:        l2_gv13: lmx_graph_word(l2_g, "\"\"", 2U)
+207:        l2_gv14: lmx_graph_word(l2_g, "return", 6U)

@@ -1,0 +1,61 @@
+selfbuild/tests/full-suite.tsv	4	1	comment	# links OWNER ENTRY MODES LIBS (LIBS: comma-separated PATH=NAME, each a library built `--library --construct NAME`,
+selfbuild/tests/full-suite.tsv	65	1	comment	# a mismatch is the implicit `convert` throw, caught by the caller.
+selfbuild/tests/full-suite.tsv	71	1	comment	# one admission -- a number where a pointer is declared and a pointer where an int is declared are the implicit `convert`,
+selfbuild/tests/full-suite.tsv	176	1	comment	# Slice 299: a number of another type whose conversion names a receiver the program does not define is received by an unavailable route -- the reached reception is the implicit `convert`, a branch that does not run raises nothing (NUMERIC-RECEPTION-MISSING-CON
+selfbuild/tests/full-suite.tsv	187	1	comment	# admitted against the selected callable's own entry reception, a value of another kind at a number or Structure formal the implicit `convert`
+selfbuild/tests/full-suite.tsv	215	1	comment	# `(int: a 5)` and the bare `int: a 5`: it writes the model slot of its name.
+selfbuild/tests/full-suite.tsv	220	1	comment	# := declares nothing -- `zz := int: 5` with no place zz is refused in a method, at the root, in a Structure and as a merge operand,
+selfbuild/tests/full-suite.tsv	235	1	comment	# translation does not build -- holds no value (the kernel leaves its slot empty; no zero is invented, an explicit zero `int: z 0` is a
+selfbuild/tests/full-suite.tsv	241	1	comment	# its own (lm_compiler_merge_lift_methods); before it `@: p int @ x` of a method was refused "a declaration takes one value"
+selfbuild/tests/full-suite.tsv	258	1	comment	# Plan M9, step 3 (the author, 2026-11-10; the book, receiver-args-only): a place is declared only by `receiver: arguments`; the
+selfbuild/tests/full-suite.tsv	259	1	comment	# composed form `name: receiver: ...` goes by the general rule of its head.  Under a head that names nothing it declares a Structure
+selfbuild/tests/full-suite.tsv	260	1	comment	# with its tail inside -- `holder: int: time` has the field holder\time, `timeout: ms: int: time 500` reads timeout\ms\time = 500 --
+selfbuild/tests/full-suite.tsv	261	1	comment	# whatever its names are outside; a receiver applied to a value inside it (`i: int: 5`, `ptr: @: 0`) is a Structure with a value
+selfbuild/tests/full-suite.tsv	263	1	comment	# as every form with a colon is (plan M7, step 4).  The merge operand field written name first, `(a: int: 5)`, is withdrawn with it.
+selfbuild/tests/full-suite.tsv	275	1	comment	# that value.  As a statement of a method or of the root -- `int: 5`, `int: bump()` -- the value is received by the receiver's type and
+selfbuild/tests/full-suite.tsv	276	1	comment	# nothing is kept; a literal the type cannot hold has the type that holds it and is the run-time `convert` `catch` accepts
+selfbuild/tests/full-suite.tsv	277	1	comment	# (`int: 54554878477838734`), not an error of the translation.  Limits: a literal no number type holds is refused where it stands; in
+selfbuild/tests/full-suite.tsv	355	1	comment	# Step 23.6c (step 21.26 (a)): the text of a head (the index of `p[...] := 5`) is read through the one entry of the translator, as the file of a program is
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	4	1	comment	# links OWNER ENTRY MODES LIBS (LIBS: comma-separated PATH=NAME, each a library built `--library --construct NAME`,
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	65	1	comment	# a mismatch is the implicit `convert` throw, caught by the caller.
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	71	1	comment	# one admission -- a number where a pointer is declared and a pointer where an int is declared are the implicit `convert`,
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	176	1	comment	# Slice 299: a number of another type whose conversion names a receiver the program does not define is received by an unavailable route -- the reached reception is the implicit `convert`, a branch that does not run raises nothing (NUMERIC-RECEPTION-MISSING-CON
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	187	1	comment	# admitted against the selected callable's own entry reception, a value of another kind at a number or Structure formal the implicit `convert`
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	215	1	comment	# `(int: a 5)` and the bare `int: a 5`: it writes the model slot of its name.
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	220	1	comment	# := declares nothing -- `zz := int: 5` with no place zz is refused in a method, at the root, in a Structure and as a merge operand,
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	235	1	comment	# translation does not build -- holds no value (the kernel leaves its slot empty; no zero is invented, an explicit zero `int: z 0` is a
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	241	1	comment	# its own (lm_compiler_merge_lift_methods); before it `@: p int @ x` of a method was refused "a declaration takes one value"
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	258	1	comment	# Plan M9, step 3 (the author, 2026-11-10; the book, receiver-args-only): a place is declared only by `receiver: arguments`; the
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	259	1	comment	# composed form `name: receiver: ...` goes by the general rule of its head.  Under a head that names nothing it declares a Structure
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	260	1	comment	# with its tail inside -- `holder: int: time` has the field holder\time, `timeout: ms: int: time 500` reads timeout\ms\time = 500 --
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	261	1	comment	# whatever its names are outside; a receiver applied to a value inside it (`i: int: 5`, `ptr: @: 0`) is a Structure with a value
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	263	1	comment	# as every form with a colon is (plan M7, step 4).  The merge operand field written name first, `(a: int: 5)`, is withdrawn with it.
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	275	1	comment	# that value.  As a statement of a method or of the root -- `int: 5`, `int: bump()` -- the value is received by the receiver's type and
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	276	1	comment	# nothing is kept; a literal the type cannot hold has the type that holds it and is the run-time `convert` `catch` accepts
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	277	1	comment	# (`int: 54554878477838734`), not an error of the translation.  Limits: a literal no number type holds is refused where it stands; in
+dev/pointer_forms/sonnet/s5/tests/full-suite.tsv	357	1	comment	# Step 23.6c (step 21.26 (a)): the text of a head (the index of `p[...] := 5`) is read through the one entry of the translator, as the file of a program is
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	4	1	comment	# links OWNER ENTRY MODES LIBS (LIBS: comma-separated PATH=NAME, each a library built `--library --construct NAME`,
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	65	1	comment	# a mismatch is the implicit `convert` throw, caught by the caller.
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	71	1	comment	# one admission -- a number where a pointer is declared and a pointer where an int is declared are the implicit `convert`,
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	176	1	comment	# Slice 299: a number of another type whose conversion names a receiver the program does not define is received by an unavailable route -- the reached reception is the implicit `convert`, a branch that does not run raises nothing (NUMERIC-RECEPTION-MISSING-CON
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	187	1	comment	# admitted against the selected callable's own entry reception, a value of another kind at a number or Structure formal the implicit `convert`
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	215	1	comment	# `(int: a 5)` and the bare `int: a 5`: it writes the model slot of its name.
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	220	1	comment	# := declares nothing -- `zz := int: 5` with no place zz is refused in a method, at the root, in a Structure and as a merge operand,
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	235	1	comment	# translation does not build -- holds no value (the kernel leaves its slot empty; no zero is invented, an explicit zero `int: z 0` is a
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	241	1	comment	# its own (lm_compiler_merge_lift_methods); before it `@: p int @ x` of a method was refused "a declaration takes one value"
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	258	1	comment	# Plan M9, step 3 (the author, 2026-11-10; the book, receiver-args-only): a place is declared only by `receiver: arguments`; the
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	259	1	comment	# composed form `name: receiver: ...` goes by the general rule of its head.  Under a head that names nothing it declares a Structure
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	260	1	comment	# with its tail inside -- `holder: int: time` has the field holder\time, `timeout: ms: int: time 500` reads timeout\ms\time = 500 --
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	261	1	comment	# whatever its names are outside; a receiver applied to a value inside it (`i: int: 5`, `ptr: @: 0`) is a Structure with a value
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	263	1	comment	# as every form with a colon is (plan M7, step 4).  The merge operand field written name first, `(a: int: 5)`, is withdrawn with it.
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	275	1	comment	# that value.  As a statement of a method or of the root -- `int: 5`, `int: bump()` -- the value is received by the receiver's type and
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	276	1	comment	# nothing is kept; a literal the type cannot hold has the type that holds it and is the run-time `convert` `catch` accepts
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	277	1	comment	# (`int: 54554878477838734`), not an error of the translation.  Limits: a literal no number type holds is refused where it stands; in
+dev/leaf_writer/opus/l1/tree1c/tests/full-suite.tsv	356	1	comment	# Step 23.6c (step 21.26 (a)): the text of a head (the index of `p[...] := 5`) is read through the one entry of the translator, as the file of a program is
+tests/parser/current/brace_in_protected_content.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom
+tests/parser/current/string_mark_not_in_char_or_exact.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom
+tests/parser/current/exact_name_value_return_closes_declaration.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom
+tests/parser/current/operand_depth_designators.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom
+tests/parser/current/slice_fields.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom
+tests/parser/current/prefix_type_exact_heads.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom
+tests/parser/current/depth_line_exact_with_spaces.lmx	ENTRY	0	exit=0	expected stdout_exact carries a backquoted atom

@@ -1,0 +1,21 @@
+=== b_dot_eq p0
+structure fields=1
+  frame head="Case" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=3
+      atom "a"
+      frame head="." body=structure fields=1
+        atom "5"
+      frame head="data\seen" body=structure fields=1
+        atom "a"
+l2_eternal_driver: 42 checks, 0 roots
+=== b_dot_eq check
+    run: a (:= . 5) (:= (data \ seen) a)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

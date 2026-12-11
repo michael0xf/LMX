@@ -1,0 +1,21 @@
+case	entry	operation	source_sha256	expected_phase	actual_phase	duplicate	expected_field	field_observed	has_L1	verdict
+bad	Use\bad	check	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 0	1	0	PASS
+bad	Use\bad	run	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	run-2	run-2	v	int: seen 0	1	0	PASS
+bad	Use\bad	native	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	emit-2	emit-2	v		0	0	PASS
+bad	Use\bad	forced	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	emit-2	emit-2	v		0	0	PASS
+good	Use\good	check	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 0	1	0	PASS
+good	Use\good	run	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 7	1	0	PASS
+good	Use\good	native	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+good	Use\good	forced	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+keep	Use\keep	check	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 0	1	0	PASS
+keep	Use\keep	run	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 42	1	0	PASS
+keep	Use\keep	native	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+keep	Use\keep	forced	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+replace_field	Use\replace_field	check	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 0	1	0	PASS
+replace_field	Use\replace_field	run	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 1	1	0	PASS
+replace_field	Use\replace_field	native	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+replace_field	Use\replace_field	forced	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+replace_method	Use\replace_method	check	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 0	1	0	PASS
+replace_method	Use\replace_method	run	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok		int: seen 7	1	0	PASS
+replace_method	Use\replace_method	native	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS
+replace_method	Use\replace_method	forced	7e0968c7fe2d3eefd8247eb6809201a6d80325e6acc4174333ac8db3a4f76759	ok	ok			0	1	PASS

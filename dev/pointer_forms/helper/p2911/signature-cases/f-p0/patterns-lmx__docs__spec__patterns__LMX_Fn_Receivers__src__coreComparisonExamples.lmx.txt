@@ -1,0 +1,111 @@
+structure fields=5
+  frame head="FxBetween" body=structure fields=4
+    frame head="copy" body=structure fields=1
+      atom "FxPreparedOperands"
+    frame head="const" body=structure fields=1
+      frame head="int" body=structure fields=2
+        atom "PRIORITY"
+        frame head="sys\priority" body=structure fields=1
+          atom ""<=""
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="between" body=structure fields=4
+      frame head="throws" body=structure fields=1
+        atom "RangeArity"
+      frame head="@" body=structure fields=3
+        atom "bounds"
+        atom "\"
+        atom "right"
+      frame head="if" body=structure fields=4
+        frame head="length" body=structure fields=1
+          atom "bounds"
+        atom "!="
+        atom "2"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="RangeArity" body=structure fields=0
+      frame head="return" body=structure fields=17
+        atom "\"
+        atom "bounds"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "<="
+        atom "\"
+        atom "left"
+        atom "&&"
+        atom "\"
+        atom "left"
+        atom "<="
+        atom "\"
+        atom "bounds"
+        atom "["
+        atom "1"
+        atom "]"
+  atom "FxKernelAttemptAcceptedAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "form"
+    frame head="return" body=structure fields=1
+      atom "@"
+  frame head="FxIterateUntilStop" body=structure fields=3
+    frame head="@" body=structure fields=1
+      atom "iteration"
+    frame head="@" body=structure fields=1
+      atom "body"
+    frame head="iterateUntilStop" body=structure fields=4
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "call"
+      frame head="@" body=structure fields=2
+        atom "heldIteration"
+        atom "iteration"
+      frame head="@" body=structure fields=2
+        atom "heldBody"
+        atom "body"
+      frame head="while" body=structure fields=2
+        atom "1"
+        structure fields=4
+          frame head="@" body=structure fields=2
+            atom "step"
+            frame head="FxKernel\attemptAccepted" body=structure fields=1
+              atom "heldIteration"
+          frame head="if" body=structure fields=6
+            atom "step"
+            atom "\"
+            atom "ok"
+            atom "="
+            atom "0"
+            structure fields=2
+              frame head="if" body=structure fields=2
+                frame head="FxEqualFields\equalFields" body=structure fields=2
+                  structure fields=3
+                    atom "step"
+                    atom "\"
+                    atom "failure"
+                  structure fields=1
+                    atom ""Stop""
+                structure fields=1
+                  atom "break"
+              frame head="throw" body=structure fields=1
+                frame head="FxCallFailure" body=structure fields=1
+                  atom "step"
+          frame head="@" body=structure fields=2
+            atom "result"
+            frame head="FxKernel\attemptAccepted" body=structure fields=1
+              atom "heldBody"
+          frame head="if" body=structure fields=6
+            atom "result"
+            atom "\"
+            atom "ok"
+            atom "="
+            atom "0"
+            structure fields=1
+              frame head="throw" body=structure fields=1
+                frame head="FxCallFailure" body=structure fields=1
+                  atom "result"
+l2_eternal_driver: 42 checks, 0 roots

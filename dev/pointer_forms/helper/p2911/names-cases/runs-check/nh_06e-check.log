@@ -1,0 +1,25 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+fn: foo (int: v) int
+    return: v
+end: foo
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (foo (v 7)))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+fn: foo (int: v) int
+    return: v
+end: foo
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (foo (v 7)))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

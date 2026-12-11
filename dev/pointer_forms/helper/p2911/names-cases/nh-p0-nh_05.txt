@@ -1,0 +1,65 @@
+structure fields=3
+  frame head="Observed" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "n1"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "n2"
+      atom "0"
+  frame head="fn" body=structure fields=4
+    atom "take"
+    structure fields=1
+      frame head="const" body=structure fields=1
+        frame head="@" body=structure fields=2
+          atom "char"
+          atom "v"
+    atom "int"
+    structure fields=3
+      frame head="int" body=structure fields=2
+        atom "n"
+        atom "0"
+      frame head="while" body=structure fields=7
+        atom "v"
+        atom "["
+        atom "n"
+        atom "]"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="n" body=structure fields=3
+            atom "n"
+            atom "+"
+            atom "1"
+      frame head="return" body=structure fields=1
+        atom "n"
+    Tail cutter trailer spelling="end" fields=1
+      atom "take"
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=5
+      frame head="const" body=structure fields=2
+        frame head="@" body=structure fields=2
+          atom "char"
+          atom "s1"
+        atom ""a+b""
+      frame head="const" body=structure fields=2
+        frame head="@" body=structure fields=2
+          atom "char"
+          atom "s2"
+        atom ""a+b""
+      frame head="Observed\n1" body=structure fields=1
+        frame head="take" body=structure fields=1
+          atom "s1"
+      frame head="Observed\n2" body=structure fields=1
+        frame head="take" body=structure fields=1
+          atom "s2"
+      frame head="data\seen" body=structure fields=3
+        atom "Observed"
+        atom "\"
+        atom "n2"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,65 @@
+source	sha256	entry	operation	expected_phase	actual_phase	expected_fields	fields_observed	has_L1	verdict
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1		check	ok	ok	(extra ()) | (fn good  | int: seen 0	1	0	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\keep	run	ok	ok	int: seen 42	1	0	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\keep	native	ok	ok		1	1	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\keep	forced	ok	ok		1	1	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\good	run	ok	ok	int: seen 7	1	0	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\good	native	ok	ok		1	1	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\good	forced	ok	ok		1	1	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\bad	run	run-5	run-5		1	0	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\bad	native	emit-5	emit-5		1	0	PASS
+selected_fn_admission	a299bc448970ce8d3cbfad290fc39203d8c2ccfd28672643a34d05d9e09d2bc1	Case\bad	forced	emit-5	emit-5		1	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f		check	ok	ok	(fn bad  | (fn good  | int: seen 0	1	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\keep	run	ok	ok	int: seen 42	1	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\keep	native	ok	ok		1	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\keep	forced	ok	ok		1	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\good	run	ok	ok	int: seen 7	1	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\good	native	ok	ok		1	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\good	forced	ok	ok		1	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\bad	run	ok	ok	int: seen 4	1	0	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\bad	native	ok	ok		1	1	PASS
+selected_fn_admission_valid	5277683918aa1bec5cf2e3e8cf92a859b706c3aafff210026e3d988e85cb617f	Case\bad	forced	ok	ok		1	1	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232		check	ok	ok	char: missing | (@ held Model Value) | int: seen 0	1	0	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\keep	run	ok	ok	int: seen 42	1	0	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\keep	native	ok	ok		1	1	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\keep	forced	ok	ok		1	1	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\select	run	run-4	run-4	int: seen 0	1	0	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\select	native	emit-4	emit-4		1	0	PASS
+selected_reference_admission	e8b6278b536d56f8415839533a1a04d90af746e87052e1f125b3b01e4dcbd232	Case\select	forced	emit-4	emit-4		1	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91		check	ok	ok	int: x | (@ held Model Value) | int: seen 0	1	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\keep	run	ok	ok	int: seen 42	1	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\keep	native	ok	ok		1	1	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\keep	forced	ok	ok		1	1	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\select	run	ok	ok	int: seen 7	1	0	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\select	native	ok	ok		1	1	PASS
+selected_reference_admission_valid	4ef7e03a0fa71c7f9f98befdb213c3e07c7868348b4d2b47f03c7c526b2b3a91	Case\select	forced	ok	ok		1	1	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268		check	ok	ok	char: missing | (@ held Model Value) | int: seen 0	1	0	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\keep	run	ok	ok	int: seen 42 | char: missing	1	0	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\keep	native	ok	ok		1	1	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\keep	forced	ok	ok		1	1	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\select	run	run-4	run-4	int: seen 0 | char: missing	1	0	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\select	native	emit-4	emit-4		1	0	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\select	forced	emit-4	emit-4		1	0	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\repair	run	ok	ok	int: seen 7 | Model:\nint: x 0\nend: Model	1	0	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\repair	native	ok	ok		1	1	PASS
+repaired_reference_admission	7d77f6334e16aadbd4bacb2d85425ab7703e897ed9d632bcdfdf9f2c15eb3268	Case\repair	forced	ok	ok		1	1	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33		check	ok	ok	char: missing | int: seen 0	1	0	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\keep	run	ok	ok	int: seen 42 | char: missing	1	0	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\keep	native	ok	ok		1	1	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\keep	forced	ok	ok		1	1	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\select	run	run-4	run-4	int: seen 0 | char: missing	1	0	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\select	native	emit-4	emit-4		1	0	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\select	forced	emit-4	emit-4		1	0	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\repair	run	ok	ok	int: seen 7 | Model:\nint: x 0\nend: Model	1	0	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\repair	native	ok	ok		1	1	PASS
+repaired_reference_admission_model_head	8a7d035f1ca756bf450fe228a2a1d1735df8ba419c4b83e5ef9160c5c2ac9f33	Case\repair	forced	ok	ok		1	1	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e		check	ok	ok	char: missing | int: seen 0	1	0	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\keep	run	ok	ok	int: seen 42 | char: missing	1	0	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\keep	native	ok	ok		1	1	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\keep	forced	ok	ok		1	1	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\select	run	run-4	run-4	int: seen 0 | char: missing	1	0	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\select	native	emit-4	emit-4		1	0	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\select	forced	emit-4	emit-4		1	0	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\repair	run	ok	ok	int: seen 12 | Model:\nint: x 0\nend: Model | Value:\nint: x 12\nend: Value	1	0	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\repair	native	ok	ok		1	1	PASS
+repaired_reference_admission_model_head_alias	a68c27bf010f03013ef8b7877fbaa296dc3245d97092d6a8f97f1a4732fd395e	Case\repair	forced	ok	ok		1	1	PASS

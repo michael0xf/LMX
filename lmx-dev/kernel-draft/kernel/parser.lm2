@@ -46,6 +46,24 @@ Parser:
                 return: 0
             Parser\document_to_int\parse_continue(document)
             return: document
+        # The caller owns the complete byte range until close. The graph lives in arena and can outlast the source.
+        parse_borrowed:
+            @P0Document: document 0
+            if: source = 0
+                if: source_count != 0U
+                    return: 0
+                document := Parser\arena_source_count\open(arena "" 0U)
+            else:
+                document := open()
+                ---
+            if: document = 0
+                return: 0
+            document\stream := Parser\document_to_ref_P0Stream\state_new(document)
+            if: document\stream = 0
+                Parser\document\close(document)
+                return: 0
+            Parser\document_to_int\parse_continue(document)
+            return: document
     ---
     document:
         @P0Document: document

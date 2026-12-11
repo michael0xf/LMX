@@ -1,0 +1,159 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: issue_count 99
+    int: issue_code 99
+    int: issue_fields 99
+    int: called 0
+    int: actuals 0
+    @: saved ()
+end: Observed
+fn: need ((required (int x))) int
+    return: x
+end: need
+Cases:
+    keep: (:= (Observed \ called) 42)
+    missing_statement: (need)
+    missing_initializer: (int local (need))
+    missing_rhs: (:= (Observed \ called) (need))
+    own:
+        fn: local ((required (int x))) int
+            return: x
+        end: local
+        body: (local)
+    end: own
+    repeated:
+        int: duplicate 1
+        int: duplicate 2
+        body: (:= (Observed \ called) 1)
+    end: repeated
+end: Cases
+Pick:
+    return: @
+    choose:
+        :=: (Observed \ actuals) ((Observed \ actuals) + 1)
+        return: (@ (Cases \ keep))
+    end: choose
+end: Pick
+Trial:
+    address: (:= (Observed \ issue_count) (length sys\check((@ (Cases \ keep)))))
+    direct: (@ issues sys\check((@ (Cases \ keep)))) (:= (Observed \ issue_count) (length issues))
+    stored:
+        @: address (@ (Cases \ keep))
+        @: issues sys\check(address)
+        :=: (Observed \ issue_count) (length issues)
+    end: stored
+    produced: (@ issues sys\check(Pick\choose())) (:= (Observed \ issue_count) (length issues))
+    missing_statement:
+        @: issues sys\check((@ (Cases \ missing_statement)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: missing_statement
+    missing_initializer:
+        @: issues sys\check((@ (Cases \ missing_initializer)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: missing_initializer
+    missing_rhs:
+        @: issues sys\check((@ (Cases \ missing_rhs)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: missing_rhs
+    own:
+        @: issues sys\check((@ ((Cases \ own) \ body)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: own
+    repeated:
+        @: issues sys\check((@ ((Cases \ repeated) \ body)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+        :=: (Observed \ issue_fields) (length issue)
+        :=: (Observed \ saved) issues
+    end: repeated
+end: Trial
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: issue_count 99
+    int: issue_code 99
+    int: issue_fields 99
+    int: called 0
+    int: actuals 0
+    @: saved ()
+end: Observed
+fn: need ((required (int x))) int
+    return: x
+end: need
+Cases:
+    keep: (:= (Observed \ called) 42)
+    missing_statement: (need)
+    missing_initializer: (int local (need))
+    missing_rhs: (:= (Observed \ called) (need))
+    own:
+        fn: local ((required (int x))) int
+            return: x
+        end: local
+        body: (local)
+    end: own
+    repeated:
+        int: duplicate 1
+        int: duplicate 2
+        body: (:= (Observed \ called) 1)
+    end: repeated
+end: Cases
+Pick:
+    return: @
+    choose:
+        :=: (Observed \ actuals) ((Observed \ actuals) + 1)
+        return: (@ (Cases \ keep))
+    end: choose
+end: Pick
+Trial:
+    address: (:= (Observed \ issue_count) (length sys\check((@ (Cases \ keep)))))
+    direct: (@ issues sys\check((@ (Cases \ keep)))) (:= (Observed \ issue_count) (length issues))
+    stored:
+        @: address (@ (Cases \ keep))
+        @: issues sys\check(address)
+        :=: (Observed \ issue_count) (length issues)
+    end: stored
+    produced: (@ issues sys\check(Pick\choose())) (:= (Observed \ issue_count) (length issues))
+    missing_statement:
+        @: issues sys\check((@ (Cases \ missing_statement)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: missing_statement
+    missing_initializer:
+        @: issues sys\check((@ (Cases \ missing_initializer)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: missing_initializer
+    missing_rhs:
+        @: issues sys\check((@ (Cases \ missing_rhs)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: missing_rhs
+    own:
+        @: issues sys\check((@ ((Cases \ own) \ body)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+    end: own
+    repeated:
+        @: issues sys\check((@ ((Cases \ repeated) \ body)))
+        :=: (Observed \ issue_count) (length issues)
+        @: issue (issues [] 0)
+        :=: (Observed \ issue_code) (issue \ code)
+        :=: (Observed \ issue_fields) (length issue)
+        :=: (Observed \ saved) issues
+    end: repeated
+end: Trial
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

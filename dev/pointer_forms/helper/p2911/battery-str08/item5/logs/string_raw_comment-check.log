@@ -1,0 +1,23 @@
+GRAPH-BEFORE-BEGIN
+L2:
+    Case:
+        int: seen 0
+        run:
+            @char: s """k"""
+            if: (((s [] 0) != 107) || ((s [] 1) != 0)) ((:= (data \ seen) 1))
+        end: run
+    end: Case
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    Case:
+        int: seen 0
+        run:
+            @char: s """k"""
+            if: (((s [] 0) != 107) || ((s [] 1) != 0)) ((:= (data \ seen) 1))
+        end: run
+    end: Case
+end: L2
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

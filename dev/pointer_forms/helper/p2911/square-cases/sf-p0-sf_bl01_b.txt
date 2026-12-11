@@ -1,0 +1,16 @@
+structure fields=8
+  atom "x"
+  atom "["
+  structure fields=3
+    atom "a"
+    atom ":"
+    atom "b"
+  atom "]"
+  atom "y"
+  atom "["
+  structure fields=3
+    atom "c"
+    atom ":"
+    atom "d"
+  atom "]"
+l2_eternal_driver: 42 checks, 0 roots

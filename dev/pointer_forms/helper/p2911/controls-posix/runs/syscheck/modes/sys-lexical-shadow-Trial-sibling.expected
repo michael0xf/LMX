@@ -1,0 +1,25 @@
+Observed:
+    int: before 91
+    int: after 91
+    int: local_structure 91
+    int: enclosing_structure 91
+    int: sibling 0
+    int: called 0
+end: Observed
+Case: (keep (:= (Observed \ called) 1))
+Own:
+    sys: (fn check ((@ target)) int ((return 77)))
+    run: (:= (Observed \ local_structure) sys\check((@ (Case \ keep))))
+    fn: ask () int
+        return: sys\check((@ (Case \ keep)))
+    end: ask
+end: Own
+Trial:
+    local_variable:
+        :=: (Observed \ before) (length sys\check((@ (Case \ keep))))
+        int: sys 5
+        :=: (Observed \ after) sys
+    end: local_variable
+    through_method: (:= (Observed \ enclosing_structure) Own\ask())
+    sibling: (:= (Observed \ sibling) (length sys\check((@ (Case \ keep)))))
+end: Trial

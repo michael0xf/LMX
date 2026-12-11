@@ -1,0 +1,65 @@
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- run /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in 57ce8ae4624abe9f08a20ecae16d77be1b3fb03c057083a0690d7c80b4ce3b0e /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2
+  kind 0 exit 1 log /tmp/hellochk/interp.log
+  log 291b3883cebf61f35cab9ed57a0a8ba632f5cd286c3abeb3d57ba1c95651cfbf /tmp/hellochk/interp.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- emit-check /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2 /tmp/hellochk/native/p.lm1 native 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in 57ce8ae4624abe9f08a20ecae16d77be1b3fb03c057083a0690d7c80b4ce3b0e /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2
+  kind 0 exit 0 log /tmp/hellochk/native/emit.log
+  out 6ec3d5d3ab1220d99c85a932830d58cb2fb2e0890ec35929d4dc918740010b65 /tmp/hellochk/native/p.lm1
+  log 6437bd28c8264d4399f59f097b229ee92bc9a6b75f28f49c446156d43274f426 /tmp/hellochk/native/emit.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l1trans.exe /tmp/hellochk/native/p.lm1 /tmp/hellochk/native/p.c
+  exe 8e0f1ffc46e029504ade0c72121ac048d9f18fbbacbeb539acdad247f6766b57
+  in 6ec3d5d3ab1220d99c85a932830d58cb2fb2e0890ec35929d4dc918740010b65 /tmp/hellochk/native/p.lm1
+  kind 0 exit 0 log /tmp/hellochk/native/L1.log
+  out 8fca5d380b90720b22355648c82ddc915a5a9c560872a63c481ac8ce27bf34a5 /tmp/hellochk/native/p.c
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/hellochk/native/L1.log
+$ /usr/bin/gcc -pipe -std=c99 -H -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread -O0 -DLMX_OBSERVE_WALK=0 -Wall -Wextra -Werror=implicit-function-declaration -Werror=implicit-int -Werror=incompatible-pointer-types -Werror=discarded-qualifiers -I /opt/apps/LMX/build2/opus-lw/stage-linux-str09/headers --param ggc-min-heapsize=16384 --param ggc-min-expand=20 -Dmain=l2_generated_main -Dlmx_root_launch=l2_driver_root_launch -Dlmx_root_launch_tapped=l2_driver_root_launch_tapped -Dlmx_merge_owned=l2_driver_merge_owned -Dlmx_merge_profiles_owned=l2_driver_merge_profiles_owned -Dlmx_merge_used_owned=l2_driver_merge_used_owned -Dlmx_service_post=l2_driver_service_post -c /tmp/hellochk/native/p.c -o /tmp/hellochk/native/p.o
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in 8fca5d380b90720b22355648c82ddc915a5a9c560872a63c481ac8ce27bf34a5 /tmp/hellochk/native/p.c
+  kind 0 exit 0 log /tmp/hellochk/native/CC.log
+  out e36400ef86fa2ecac0d0651ebc31bf398d076512408ed892edeae480894a0f40 /tmp/hellochk/native/p.o
+  log c8d268f05ee567f9b22393be40aaa9425ee73c54e8b3fea63fe8444d7d505418 /tmp/hellochk/native/CC.log
+$ /usr/bin/gcc /tmp/hellochk/native/p.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o -pthread -Wl,--strip-debug -o /tmp/hellochk/native/p-prod.exe
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in e36400ef86fa2ecac0d0651ebc31bf398d076512408ed892edeae480894a0f40 /tmp/hellochk/native/p.o
+  in 108136b3ed4c88cee157b0d49cbdbb44655aab2d6fc91bed50e63089cb70a77e /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o
+  in 6d3ac83bde54ad234bc983855b44f0c04865782361a89763b9116264ee52c504 /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o
+  kind 0 exit 0 log /tmp/hellochk/native/LD.log
+  out 8f12381b5f0de6e5737ea676da2a76dcb017db6971b6c72b0dd7b362bcd9c874 /tmp/hellochk/native/p-prod.exe
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/hellochk/native/LD.log
+$ /tmp/hellochk/native/p-prod.exe 0 entry 0
+  exe 8f12381b5f0de6e5737ea676da2a76dcb017db6971b6c72b0dd7b362bcd9c874
+  kind 0 exit 1 log /tmp/hellochk/native/run.log
+  log c62bc53aa26d89381f03d305cf7105cea70627635bedcf767214e4189ba43100 /tmp/hellochk/native/run.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- emit-check /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2 /tmp/hellochk/forced/p.lm1 forced 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in 57ce8ae4624abe9f08a20ecae16d77be1b3fb03c057083a0690d7c80b4ce3b0e /mnt/c/Nyasha_Planet/LMX/dev/l2src_sandbox/tests/entry_puts_hello.lm2
+  kind 0 exit 0 log /tmp/hellochk/forced/emit.log
+  out 60298ac9a294736a820a6e5b239b8002035e3d52e9f2146c3dc398114c36117b /tmp/hellochk/forced/p.lm1
+  log 6437bd28c8264d4399f59f097b229ee92bc9a6b75f28f49c446156d43274f426 /tmp/hellochk/forced/emit.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l1trans.exe /tmp/hellochk/forced/p.lm1 /tmp/hellochk/forced/p.c
+  exe 8e0f1ffc46e029504ade0c72121ac048d9f18fbbacbeb539acdad247f6766b57
+  in 60298ac9a294736a820a6e5b239b8002035e3d52e9f2146c3dc398114c36117b /tmp/hellochk/forced/p.lm1
+  kind 0 exit 0 log /tmp/hellochk/forced/L1.log
+  out f365de880169e847a6e73583578f6d24c02feb7b2789ba78b83d819dea8b8e85 /tmp/hellochk/forced/p.c
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/hellochk/forced/L1.log
+$ /usr/bin/gcc -pipe -std=c99 -H -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread -O0 -DLMX_OBSERVE_WALK=0 -Wall -Wextra -Werror=implicit-function-declaration -Werror=implicit-int -Werror=incompatible-pointer-types -Werror=discarded-qualifiers -I /opt/apps/LMX/build2/opus-lw/stage-linux-str09/headers --param ggc-min-heapsize=16384 --param ggc-min-expand=20 -Dmain=l2_generated_main -Dlmx_root_launch=l2_driver_root_launch -Dlmx_root_launch_tapped=l2_driver_root_launch_tapped -Dlmx_merge_owned=l2_driver_merge_owned -Dlmx_merge_profiles_owned=l2_driver_merge_profiles_owned -Dlmx_merge_used_owned=l2_driver_merge_used_owned -Dlmx_service_post=l2_driver_service_post -c /tmp/hellochk/forced/p.c -o /tmp/hellochk/forced/p.o
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in f365de880169e847a6e73583578f6d24c02feb7b2789ba78b83d819dea8b8e85 /tmp/hellochk/forced/p.c
+  kind 0 exit 0 log /tmp/hellochk/forced/CC.log
+  out c6c2d0aa4ef4605f077491ccfb9a94e61f379a4e5bddcf9f1a260ce2cdf45bd7 /tmp/hellochk/forced/p.o
+  log 521313f6a2940f1ff63955d02b2eecd6aca2b438ce1160538eace52d91cd49c6 /tmp/hellochk/forced/CC.log
+$ /usr/bin/gcc /tmp/hellochk/forced/p.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o -pthread -Wl,--strip-debug -o /tmp/hellochk/forced/p-prod.exe
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in c6c2d0aa4ef4605f077491ccfb9a94e61f379a4e5bddcf9f1a260ce2cdf45bd7 /tmp/hellochk/forced/p.o
+  in 108136b3ed4c88cee157b0d49cbdbb44655aab2d6fc91bed50e63089cb70a77e /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o
+  in 6d3ac83bde54ad234bc983855b44f0c04865782361a89763b9116264ee52c504 /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o
+  kind 0 exit 0 log /tmp/hellochk/forced/LD.log
+  out 3e3a298eab034e065757cad114452ecd32129577285c36873a5744f878597d57 /tmp/hellochk/forced/p-prod.exe
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/hellochk/forced/LD.log
+$ /tmp/hellochk/forced/p-prod.exe 0 entry 0
+  exe 3e3a298eab034e065757cad114452ecd32129577285c36873a5744f878597d57
+  kind 0 exit 1 log /tmp/hellochk/forced/run.log
+  log c62bc53aa26d89381f03d305cf7105cea70627635bedcf767214e4189ba43100 /tmp/hellochk/forced/run.log

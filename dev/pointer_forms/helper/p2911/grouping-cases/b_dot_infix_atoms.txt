@@ -1,0 +1,24 @@
+=== b_dot_infix_atoms p0
+structure fields=1
+  frame head="Case" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "1"
+    frame head="int" body=structure fields=2
+      atom "b"
+      atom "2"
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=4
+      atom "a"
+      atom ".:"
+      atom "b"
+      frame head="data\seen" body=structure fields=1
+        atom "a"
+l2_eternal_driver: 42 checks, 0 roots
+=== b_dot_infix_atoms check
+    run: a .: b (:= (data \ seen) a)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

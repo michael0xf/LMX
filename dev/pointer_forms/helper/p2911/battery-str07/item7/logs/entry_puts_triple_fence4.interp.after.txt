@@ -1,0 +1,6 @@
+GRAPH-AFTER-BEGIN
+L2:
+    c.puts: """"hello""""
+    return: 0
+end: L2
+GRAPH-AFTER-END

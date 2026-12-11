@@ -1,0 +1,133 @@
+structure fields=13
+  frame head="include" body=structure fields=1
+    atom ""<stdio.h>""
+  frame head="predef" body=structure fields=1
+    atom ""l2src/lmx_call.h.lm1""
+  frame head="predef" body=structure fields=1
+    atom ""l2src/lmx_arena.h.lm1""
+  frame head="Point" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "pad"
+      atom "9"
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "2"
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "1"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Point"
+  frame head="Model" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "0"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Model"
+  frame head="LibPointer" body=structure fields=3
+    atom "qualified_pointer_bump"
+    atom "::"
+    structure fields=2
+      frame head="Model" body=structure fields=1
+        atom "m"
+      frame head="return" body=structure fields=1
+        atom "int"
+    Tail cutter trailer spelling="end" fields=1
+      atom "LibPointer"
+  atom "qualified_pointer_new"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "LibPointer"
+  frame head="run" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=11
+      frame head="@LibPointer" body=structure fields=2
+        atom "library"
+        frame head="qualified_pointer_new" body=structure fields=0
+      frame head="p" body=structure fields=1
+        frame head="independent" body=structure fields=1
+          frame head="const" body=structure fields=1
+            frame head="immutable" body=structure fields=1
+              frame head="merge" body=structure fields=1
+                atom "Point"
+      frame head="@int" body=structure fields=5
+        atom "selected_cell"
+        atom "@"
+        atom "p"
+        atom "\"
+        atom "y"
+      frame head="@c.Lmx" body=structure fields=2
+        atom "sealed_marker"
+        structure fields=1
+          frame head="cast" body=structure fields=2
+            structure fields=2
+              atom "@"
+              atom "c.Lmx"
+            frame head="c.lmx_range_sealed_profile" body=structure fields=2
+              structure fields=1
+                frame head="cast" body=structure fields=2
+                  structure fields=2
+                    atom "@"
+                    atom "c.LmxArena"
+                  atom "c.l2_call_arena"
+              structure fields=1
+                frame head="cast" body=structure fields=2
+                  structure fields=1
+                    atom "@"
+                  atom "selected_cell"
+      frame head="c.printf" body=structure fields=11
+        atom ""QUALIFIED-POINTER before=%d sealed=%d pad=%d x=%d\n""
+        atom "p"
+        atom "\"
+        atom "y"
+        structure fields=1
+          frame head="cast" body=structure fields=2
+            structure fields=1
+              atom "int"
+            structure fields=3
+              atom "sealed_marker"
+              atom "!="
+              atom "0"
+        atom "p"
+        atom "\"
+        atom "pad"
+        atom "p"
+        atom "\"
+        atom "x"
+      frame head="c.fflush" body=structure fields=1
+        atom "0"
+      frame head="if" body=structure fields=4
+        atom "sealed_marker"
+        atom "="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "90"
+      frame head="int" body=structure fields=2
+        atom "result"
+        frame head="library\qualified_pointer_bump" body=structure fields=1
+          atom "p"
+      frame head="c.printf" body=structure fields=5
+        atom ""QUALIFIED-POINTER after=%d result=%d\n""
+        atom "p"
+        atom "\"
+        atom "y"
+        atom "result"
+      frame head="c.fflush" body=structure fields=1
+        atom "0"
+      frame head="return" body=structure fields=1
+        atom "93"
+  frame head="int" body=structure fields=2
+    atom "status"
+    frame head="run\run" body=structure fields=0
+  frame head="sendMessage" body=structure fields=1
+    frame head="exit" body=structure fields=3
+      frame head="exit_code" body=structure fields=1
+        atom "status"
+      frame head="stdout" body=structure fields=1
+        atom """"
+      frame head="stderr" body=structure fields=1
+        atom """"
+  atom "return"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,8 @@
+=== se_recv_decl.lmx ===
+`[]`: v
+--- p0:
+structure fields=1
+  frame head="`[]`" body=structure fields=1
+    atom "v"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

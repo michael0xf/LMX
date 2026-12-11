@@ -1,0 +1,35 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+    int: touched 0
+end: Observed
+fn: g () int
+    :=: (Observed \ touched) 1
+    return: 9
+end: g
+fn: h ((private (int x))) int
+    return: x
+end: h
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (g)) (:= (data \ seen) (h))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+    int: touched 0
+end: Observed
+fn: g () int
+    :=: (Observed \ touched) 1
+    return: 9
+end: g
+fn: h ((private (int x))) int
+    return: x
+end: h
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (g)) (:= (data \ seen) (h))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

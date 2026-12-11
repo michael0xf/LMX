@@ -1,0 +1,25 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+M:
+    int: x 11
+end: M
+Case:
+    int: seen 0
+    run: [1]M(pair) (:= (data \ seen) (length sys\toLmx((pair [] 0))))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+M:
+    int: x 11
+end: M
+Case:
+    int: seen 0
+    run: [1]M(pair) (:= (data \ seen) (length sys\toLmx((pair [] 0))))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

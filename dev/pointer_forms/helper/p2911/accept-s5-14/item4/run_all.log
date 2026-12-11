@@ -1,0 +1,10 @@
+posix controls start 01:33:25 | graph f66f5e455c3a
+declaration rc 1 | as expected 197 of 238
+scope rc 0 | 85/85 passed; Graph SHA-256 f66f5e455c3a00ea3b142d0b5b0641e776e0376bbdc16301d77d83ce5888a543
+sources rc 0 | 52/52 passed; Graph SHA-256 f66f5e455c3a00ea3b142d0b5b0641e776e0376bbdc16301d77d83ce5888a543
+chain rc 0 | 20/20 passed; Graph SHA-256 f66f5e455c3a00ea3b142d0b5b0641e776e0376bbdc16301d77d83ce5888a543
+preflight rc 0 | 40/40 passed
+syscheck rc 0 | 69/69 passed
+admission rc 0 | 64/64 passed, /mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/accept-s5-14/item4/runs/admission/result
+emit rc 0 | 6/6 passed, /mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/accept-s5-14/item4/runs/emit/results.tsv
+posix controls end 01:33:37

@@ -1,0 +1,572 @@
+structure fields=37
+  frame head="include" body=structure fields=1
+    atom ""<stdio.h>""
+  frame head="LibA" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "count"
+      atom "0"
+    atom "lib_a_next"
+    atom "::"
+    structure fields=1
+      frame head="return" body=structure fields=1
+        atom "int"
+    Tail cutter trailer spelling="end" fields=1
+      atom "LibA"
+  frame head="LibB" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "count"
+      atom "0"
+    atom "lib_b_next"
+    atom "::"
+    structure fields=1
+      frame head="return" body=structure fields=1
+        atom "int"
+    Tail cutter trailer spelling="end" fields=1
+      atom "LibB"
+  frame head="LibC" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "count"
+      atom "0"
+    atom "lib_c_next"
+    atom "::"
+    structure fields=1
+      frame head="return" body=structure fields=1
+        atom "int"
+    Tail cutter trailer spelling="end" fields=1
+      atom "LibC"
+  frame head="Leaf" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "v"
+      atom "6"
+    frame head="int" body=structure fields=2
+      atom "pad"
+      atom "3"
+    frame head="int" body=structure fields=2
+      atom "w"
+      atom "4"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Leaf"
+  frame head="Point" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "pad"
+      atom "9"
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "2"
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "1"
+    frame head="@Leaf" body=structure fields=2
+      atom "next"
+      atom "0"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Point"
+  frame head="Thin" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "pad"
+      atom "5"
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "6"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Thin"
+  frame head="Bare" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "v"
+      atom "8"
+    frame head="int" body=structure fields=2
+      atom "pad"
+      atom "2"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Bare"
+  frame head="Far" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "pad"
+      atom "7"
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "2"
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "1"
+    frame head="@Bare" body=structure fields=2
+      atom "next"
+      atom "0"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Far"
+  frame head="Model" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "0"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Model"
+  atom "nullary"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="LibM" body=structure fields=7
+    frame head="int" body=structure fields=2
+      atom "count"
+      atom "0"
+    atom "lib_m_bump"
+    atom "::"
+    structure fields=2
+      frame head="Model" body=structure fields=1
+        atom "m"
+      frame head="return" body=structure fields=1
+        atom "int"
+    atom "lib_m_take"
+    atom "::"
+    structure fields=2
+      frame head="nullary" body=structure fields=1
+        atom "f"
+      frame head="return" body=structure fields=1
+        atom "int"
+    Tail cutter trailer spelling="end" fields=1
+      atom "LibM"
+  atom "lib_a_new"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "LibA"
+  atom "lib_b_new"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "LibB"
+  atom "lib_c_new"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "LibC"
+  atom "lib_m_new"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "LibM"
+  frame head="seven" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "7"
+  frame head="plus1" body=structure fields=3
+    frame head="nullary" body=structure fields=1
+      atom "f"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=1
+      frame head="return" body=structure fields=3
+        frame head="f" body=structure fields=0
+        atom "+"
+        atom "1"
+  frame head="try_c" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=5
+      frame head="int" body=structure fields=2
+        atom "r"
+        atom "0"
+      frame head="@LibC" body=structure fields=2
+        atom "c1"
+        frame head="lib_c_new" body=structure fields=0
+      frame head="r" body=structure fields=1
+        frame head="c1\lib_c_next" body=structure fields=0
+      frame head="catch" body=structure fields=1
+        frame head="satisfies" body=structure fields=1
+          frame head="r" body=structure fields=1
+            atom "30"
+      frame head="return" body=structure fields=1
+        atom "r"
+  frame head="try_m" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=6
+      frame head="@LibM" body=structure fields=2
+        atom "m1"
+        frame head="lib_m_new" body=structure fields=0
+      frame head="p" body=structure fields=1
+        frame head="merge" body=structure fields=1
+          atom "Point"
+      frame head="q" body=structure fields=1
+        frame head="merge" body=structure fields=1
+          atom "Leaf"
+      frame head="p\next" body=structure fields=1
+        atom "q"
+      frame head="int" body=structure fields=2
+        atom "r"
+        frame head="m1\lib_m_bump" body=structure fields=1
+          atom "p"
+      frame head="return" body=structure fields=7
+        structure fields=19
+          atom "r"
+          atom "*"
+          atom "10000"
+          atom "+"
+          atom "p"
+          atom "\"
+          atom "y"
+          atom "*"
+          atom "100"
+          atom "+"
+          atom "p"
+          atom "\"
+          atom "x"
+          atom "*"
+          atom "10"
+          atom "+"
+          atom "p"
+          atom "\"
+          atom "pad"
+        atom "*"
+        atom "100"
+        atom "+"
+        atom "q"
+        atom "\"
+        atom "w"
+  frame head="try_n" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=6
+      frame head="int" body=structure fields=2
+        atom "r"
+        atom "0"
+      frame head="@LibM" body=structure fields=2
+        atom "m2"
+        frame head="lib_m_new" body=structure fields=0
+      frame head="q" body=structure fields=1
+        frame head="merge" body=structure fields=1
+          atom "Thin"
+      frame head="r" body=structure fields=1
+        frame head="m2\lib_m_bump" body=structure fields=1
+          atom "q"
+      frame head="catch" body=structure fields=1
+        frame head="satisfies" body=structure fields=1
+          frame head="r" body=structure fields=1
+            atom "33"
+      frame head="return" body=structure fields=1
+        atom "r"
+  frame head="try_k" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=8
+      frame head="int" body=structure fields=2
+        atom "r"
+        atom "0"
+      frame head="@LibM" body=structure fields=2
+        atom "m4"
+        frame head="lib_m_new" body=structure fields=0
+      frame head="f" body=structure fields=1
+        frame head="merge" body=structure fields=1
+          atom "Far"
+      frame head="g" body=structure fields=1
+        frame head="merge" body=structure fields=1
+          atom "Bare"
+      frame head="f\next" body=structure fields=1
+        atom "g"
+      frame head="r" body=structure fields=1
+        frame head="m4\lib_m_bump" body=structure fields=1
+          atom "f"
+      frame head="catch" body=structure fields=1
+        frame head="satisfies" body=structure fields=1
+          frame head="r" body=structure fields=1
+            atom "34"
+      frame head="return" body=structure fields=7
+        atom "r"
+        atom "*"
+        atom "100"
+        atom "+"
+        atom "f"
+        atom "\"
+        atom "y"
+  frame head="try_f" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=5
+      frame head="int" body=structure fields=2
+        atom "r"
+        atom "0"
+      frame head="@LibM" body=structure fields=2
+        atom "m3"
+        frame head="lib_m_new" body=structure fields=0
+      frame head="r" body=structure fields=5
+        frame head="m3\lib_m_take" body=structure fields=3
+          atom "seven"
+          atom "\"
+          atom "run"
+        atom "*"
+        atom "10"
+        atom "+"
+        frame head="plus1\run" body=structure fields=3
+          atom "seven"
+          atom "\"
+          atom "run"
+      frame head="catch" body=structure fields=1
+        frame head="satisfies" body=structure fields=1
+          frame head="r" body=structure fields=1
+            atom "25"
+      frame head="return" body=structure fields=1
+        atom "r"
+  frame head="run" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=44
+      frame head="@LibA" body=structure fields=2
+        atom "a1"
+        frame head="lib_a_new" body=structure fields=0
+      frame head="@LibA" body=structure fields=2
+        atom "a2"
+        frame head="lib_a_new" body=structure fields=0
+      frame head="@LibB" body=structure fields=2
+        atom "b1"
+        frame head="lib_b_new" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v1"
+        frame head="a1\lib_a_next" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v2"
+        frame head="a2\lib_a_next" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v3"
+        frame head="b1\lib_b_next" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v4"
+        frame head="a1\lib_a_next" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v5"
+        frame head="b1\lib_b_next" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v6"
+        frame head="a2\lib_a_next" body=structure fields=0
+      frame head="int" body=structure fields=4
+        atom "c1"
+        atom "a1"
+        atom "\"
+        atom "count"
+      frame head="int" body=structure fields=4
+        atom "c2"
+        atom "a2"
+        atom "\"
+        atom "count"
+      frame head="int" body=structure fields=4
+        atom "c3"
+        atom "b1"
+        atom "\"
+        atom "count"
+      frame head="c.printf" body=structure fields=7
+        atom ""S81 calls A1=%d A2=%d B1=%d A1=%d B1=%d A2=%d\n""
+        atom "v1"
+        atom "v2"
+        atom "v3"
+        atom "v4"
+        atom "v5"
+        atom "v6"
+      frame head="c.printf" body=structure fields=4
+        atom ""S81 counts A1=%d A2=%d B1=%d\n""
+        atom "c1"
+        atom "c2"
+        atom "c3"
+      frame head="if" body=structure fields=4
+        atom "v1"
+        atom "!="
+        atom "41"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "11"
+      frame head="if" body=structure fields=4
+        atom "v2"
+        atom "!="
+        atom "41"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "12"
+      frame head="if" body=structure fields=4
+        atom "v3"
+        atom "!="
+        atom "42"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "13"
+      frame head="if" body=structure fields=4
+        atom "v4"
+        atom "!="
+        atom "42"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "14"
+      frame head="if" body=structure fields=4
+        atom "v5"
+        atom "!="
+        atom "43"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "15"
+      frame head="if" body=structure fields=4
+        atom "v6"
+        atom "!="
+        atom "42"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "16"
+      frame head="if" body=structure fields=12
+        atom "c1"
+        atom "!="
+        atom "42"
+        atom "||"
+        atom "c2"
+        atom "!="
+        atom "42"
+        atom "||"
+        atom "c3"
+        atom "!="
+        atom "43"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "17"
+      frame head="if" body=structure fields=4
+        atom "a1"
+        atom "="
+        atom "a2"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "18"
+      frame head="a1\count" body=structure fields=1
+        atom "100"
+      frame head="int" body=structure fields=2
+        atom "v7"
+        frame head="a1\lib_a_next" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "v8"
+        frame head="a2\lib_a_next" body=structure fields=0
+      frame head="c.printf" body=structure fields=3
+        atom ""S81 after A1 count 100: A1=%d A2=%d\n""
+        atom "v7"
+        atom "v8"
+      frame head="if" body=structure fields=4
+        atom "v7"
+        atom "!="
+        atom "101"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "19"
+      frame head="if" body=structure fields=4
+        atom "v8"
+        atom "!="
+        atom "43"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "20"
+      frame head="int" body=structure fields=2
+        atom "vc"
+        frame head="try_c\run" body=structure fields=0
+      frame head="c.printf" body=structure fields=2
+        atom ""S81 C refused at its binding: %d\n""
+        atom "vc"
+      frame head="if" body=structure fields=4
+        atom "vc"
+        atom "!="
+        atom "30"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "21"
+      frame head="int" body=structure fields=2
+        atom "vm"
+        frame head="try_m\run" body=structure fields=0
+      frame head="c.printf" body=structure fields=16
+        atom ""S81 runtime candidate r=%d p.y=%d p.x=%d p.pad=%d q.w=%d\n""
+        atom "vm"
+        atom "/"
+        atom "1000000"
+        structure fields=3
+          atom "vm"
+          atom "/"
+          atom "10000"
+        atom "%"
+        atom "100"
+        structure fields=3
+          atom "vm"
+          atom "/"
+          atom "1000"
+        atom "%"
+        atom "10"
+        structure fields=3
+          atom "vm"
+          atom "/"
+          atom "100"
+        atom "%"
+        atom "10"
+        atom "vm"
+        atom "%"
+        atom "100"
+      frame head="if" body=structure fields=4
+        atom "vm"
+        atom "!="
+        atom "142421910"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "22"
+      frame head="int" body=structure fields=2
+        atom "vn"
+        frame head="try_n\run" body=structure fields=0
+      frame head="c.printf" body=structure fields=2
+        atom ""S81 a Thin without x refused where M receives it: %d\n""
+        atom "vn"
+      frame head="if" body=structure fields=4
+        atom "vn"
+        atom "!="
+        atom "33"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "23"
+      frame head="int" body=structure fields=2
+        atom "vk"
+        frame head="try_k\run" body=structure fields=0
+      frame head="c.printf" body=structure fields=7
+        atom ""S81 a Far whose Bare has no w refused before M's body: %d y=%d\n""
+        atom "vk"
+        atom "/"
+        atom "100"
+        atom "vk"
+        atom "%"
+        atom "100"
+      frame head="if" body=structure fields=4
+        atom "vk"
+        atom "!="
+        atom "3402"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "24"
+      frame head="int" body=structure fields=2
+        atom "vf"
+        frame head="try_f\run" body=structure fields=0
+      frame head="c.printf" body=structure fields=7
+        atom ""S81 seven taken by a formal M's body does not call: %d, called by plus1: %d\n""
+        atom "vf"
+        atom "/"
+        atom "10"
+        atom "vf"
+        atom "%"
+        atom "10"
+      frame head="if" body=structure fields=4
+        atom "vf"
+        atom "!="
+        atom "38"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "25"
+      frame head="return" body=structure fields=1
+        atom "7"
+  frame head="int" body=structure fields=2
+    atom "ok"
+    frame head="run\run" body=structure fields=0
+  frame head="sendMessage" body=structure fields=1
+    frame head="exit" body=structure fields=3
+      frame head="exit_code" body=structure fields=1
+        atom "ok"
+      frame head="stdout" body=structure fields=1
+        atom """"
+      frame head="stderr" body=structure fields=1
+        atom """"
+  atom "return"
+l2_eternal_driver: 42 checks, 0 roots

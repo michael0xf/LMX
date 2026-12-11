@@ -1,0 +1,15 @@
+37:    void * l2_v1 = lmx_graph_operand_name(l2_g, lmx_call_code, lmx_graph_word_text(l2_g, lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, lmx_graph_method_code(l2_g, lmx_call_code), 1U))), 1U))), 0U))), 0U)));
+64:    void * l2_v5 = lmx_graph_operand_name(l2_g, lmx_call_code, lmx_graph_word_text(l2_g, lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, lmx_graph_method_code(l2_g, lmx_call_code), 1U))), 2U))), 0U)));
+77:    void * l2_v7 = lmx_graph_operand_name(l2_g, lmx_call_code, lmx_graph_word_text(l2_g, lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, lmx_graph_method_code(l2_g, lmx_call_code), 1U))), 2U))), 0U)));
+94:    void * l2_v10 = lmx_graph_operand_name(l2_g, lmx_call_code, lmx_graph_word_text(l2_g, lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, (((Lmx *)lmx_graph_get_in(l2_g, lmx_graph_method_code(l2_g, lmx_call_code), 1U))), 2U))), 0U)));
+353:    l2_gv6 = lmx_graph_word(l2_g, "main", 4U);
+392:    l2_gv12 = lmx_graph_word(l2_g, "shared", 6U);
+405:    l2_gv14 = lmx_graph_word(l2_g, "node", 4U);
+413:    l2_gv15 = lmx_graph_word(l2_g, "[]", 2U);
+440:    l2_gv18 = lmx_graph_word(l2_g, ":=", 2U);
+458:    l2_gv21 = lmx_graph_word(l2_g, "shared", 6U);
+466:    l2_gv22 = lmx_graph_word(l2_g, "\\", 1U);
+474:    l2_gv23 = lmx_graph_word(l2_g, "Observed", 8U);
+485:    l2_gv24 = lmx_graph_word(l2_g, "\\", 1U);
+493:    l2_gv25 = lmx_graph_word(l2_g, "len_raw", 7U);
+512:    l2_gv27 = lmx_graph_word(l2_g, "\"\"\"xyz\"\"\"", 11U);

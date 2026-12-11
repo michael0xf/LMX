@@ -1,0 +1,23 @@
+structure fields=3
+  frame head="int" body=structure fields=2
+    atom "flag"
+    atom "1"
+  frame head="[]int" body=structure fields=2
+    atom "v"
+    Square structure fields=4
+      atom "0"
+      atom "1"
+      atom "2"
+      atom "3"
+  frame head="@" body=structure fields=5
+    atom "g"
+    atom "v"
+    atom "["
+    structure fields=5
+      atom "flag"
+      atom "?"
+      atom "1"
+      atom ":"
+      atom "2"
+    atom "]"
+l2_eternal_driver: 42 checks, 0 roots

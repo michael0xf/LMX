@@ -1,0 +1,5 @@
+# control: the wrapper alone, no cast record
+Case:
+    int: seen 0
+    run:
+        data\seen := 42

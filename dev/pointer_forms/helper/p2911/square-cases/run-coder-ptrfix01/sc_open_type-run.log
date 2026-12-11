@@ -1,0 +1,9 @@
+GRAPH-BEFORE-BEGIN
+@: Observed ((int seen 0))
+:=: (Observed \ seen) (sys\descriptor([]@) = sys\descriptor([]@))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+@: Observed ((int seen 1))
+:=: (Observed \ seen) (sys\descriptor([]@) = sys\descriptor([]@))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

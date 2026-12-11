@@ -1,0 +1,11 @@
+GRAPH-BEFORE-BEGIN
+([]@: refs [])
+@: Observed ((int seen 0))
+:=: (Observed \ seen) ((length refs) + 42)
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+([]@: refs [])
+@: Observed ((int seen 42))
+:=: (Observed \ seen) ((length refs) + 42)
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,27 @@
+GRAPH-BEFORE-BEGIN
+Case:
+    Model:
+        char: missing
+    end: Model
+    Value:
+        int: x 11
+    end: Value
+    int: seen 0
+    select: (@ held Model Value) (:= (data \ seen) 7)
+    keep: (:= (data \ seen) 42)
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    Model:
+        char: missing
+    end: Model
+    Value:
+        int: x 11
+    end: Value
+    int: seen 0
+    select: (@ held Model Value) (:= (data \ seen) 7)
+    keep: (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

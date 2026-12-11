@@ -1,0 +1,28 @@
+cases run: 447
+totals: rows 549 nested 101 empty 51 multiline 105 mix 114
+failed cases: 21
+stdout byte-identical to str08 records: 447 of 447 (records missing: 0 )
+byte-differing: 0
+failing names:
+  FAIL 351 tests/parser/current/parts_unclosed_paren.lmx rc 1 faillines 1
+  FAIL 352 tests/parser/current/parts_unclosed_paren.lmx rc 1 faillines 1
+  FAIL 353 tests/parser/current/parts_split_dotted_prefix.lmx rc 1 faillines 1
+  FAIL 354 tests/parser/current/parts_split_dotted_prefix.lmx rc 1 faillines 1
+  FAIL 355 tests/parser/current/parts_newline_in_string.lmx rc 1 faillines 1
+  FAIL 356 tests/parser/current/parts_newline_in_string.lmx rc 1 faillines 1
+  FAIL 357 tests/parser/current/parts_unterminated_fence.lmx rc 1 faillines 1
+  FAIL 358 tests/parser/current/parts_unterminated_disabled.lmx rc 1 faillines 1
+  FAIL 359 tests/parser/current/parts_unterminated_disabled.lmx rc 1 faillines 1
+  FAIL 363 tests/parser/current/parts_unclosed_paren.lmx rc 1 faillines 1
+  FAIL 364 tests/parser/current/parts_split_dotted_prefix.lmx rc 1 faillines 1
+  FAIL 365 tests/parser/current/parts_newline_in_string.lmx rc 1 faillines 1
+  FAIL 371 tests/parser/current/foreign_empty_eof_py.lmx rc 1 faillines 1
+  FAIL 372 tests/parser/current/foreign_empty_eof_py.lmx rc 1 faillines 1
+  FAIL 373 tests/parser/current/foreign_empty_paren_py.lmx rc 1 faillines 1
+  FAIL 374 tests/parser/current/foreign_empty_head_py.lmx rc 1 faillines 1
+  FAIL 375 tests/parser/current/foreign_empty_index_c.lmx rc 1 faillines 1
+  FAIL 376 tests/parser/current/foreign_empty_group_py.lmx rc 1 faillines 1
+  FAIL 377 tests/parser/current/foreign_empty_space_dot_py.lmx rc 1 faillines 1
+  FAIL 419 tests/parser/current/graph_refused_unclosed.lmx rc 1 faillines 1
+  FAIL 420 tests/parser/current/graph_refused_unclosed.lmx rc 1 faillines 1
+rc=0 secs=2

@@ -1,0 +1,6 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 2 failed of 41
+graph_trans: usage: check FILE | run SOURCES [COUNT] [ENTRY] | emit|emit-check SOURCES OUT.lm1 native|forced [COUNT] [ENTRY] | p0 FILE [lower-types] [flags|nodes|boundaries|bounds] | retype --dry|--write ROOT LIST [REPORT] | groups ROOT LIST NEW_OUT | intern
+exit=1

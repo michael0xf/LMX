@@ -1,0 +1,11 @@
+structure fields=3
+  atom "NamedBinary"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "first"
+    frame head="int" body=structure fields=1
+      atom "second"
+    frame head="return" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,23 @@
+=== nc_node_code.lm3 === probe source:
+# nc_node_code: the exact head `node` on a STATEMENT in CODE (the bare node statement is gw_node).
+Case:
+    int: seen 0
+    run:
+        `node`: probe 7
+        int: probe2 8
+        data\seen := 42
+
+--- tool: build2/opus-lw/stage-coder-ptrfix01/opus-coder-ptrfix01-graph02/graph_trans-prod.exe (CODER-HELPER-S2-NAMES-KEYS-20261204-S2) ---
+>>> route: entry none (dir out-c)
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: build answered 2
+
+>>> route: entry Case\run
+un (dir out-c2)
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: build answered 2
+

@@ -1,0 +1,7 @@
+entry	operation	phase	seen	expected_methods	installed_methods	stored_both	verdict
+Case\keep	run	ok	int: seen 42				PASS
+Case\keep	native	ok				True	PASS
+Case\keep	forced	ok				True	PASS
+Case\take	run	ok	int: seen 7				PASS
+Case\take	native	ok		used	used	True	PASS
+Case\take	forced	ok				True	PASS

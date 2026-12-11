@@ -1,0 +1,65 @@
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- run /tmp/d96/fence4_plain_return.lm2 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in f1d162808d670504fbee56308757e55e584aae414233b0d9c83fde28457cc9d5 /tmp/d96/fence4_plain_return.lm2
+  kind 0 exit 1 log /tmp/d96/fence4_plain_return/interp.log
+  log d99a569af08e1399391a8538dfc5e295b8072d5711fa14d286c2f2f973b4d9e8 /tmp/d96/fence4_plain_return/interp.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- emit-check /tmp/d96/fence4_plain_return.lm2 /tmp/d96/fence4_plain_return/native/p.lm1 native 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in f1d162808d670504fbee56308757e55e584aae414233b0d9c83fde28457cc9d5 /tmp/d96/fence4_plain_return.lm2
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/native/emit.log
+  out 31aef76dbf3aaaf36097ee0138938ce7aa39fb7a14f4e47ff00c1d692971c308 /tmp/d96/fence4_plain_return/native/p.lm1
+  log 6437bd28c8264d4399f59f097b229ee92bc9a6b75f28f49c446156d43274f426 /tmp/d96/fence4_plain_return/native/emit.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l1trans.exe /tmp/d96/fence4_plain_return/native/p.lm1 /tmp/d96/fence4_plain_return/native/p.c
+  exe 8e0f1ffc46e029504ade0c72121ac048d9f18fbbacbeb539acdad247f6766b57
+  in 31aef76dbf3aaaf36097ee0138938ce7aa39fb7a14f4e47ff00c1d692971c308 /tmp/d96/fence4_plain_return/native/p.lm1
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/native/L1.log
+  out 6d226afbbf78a5119acf34b8068a3463416a17a2985cf2b62f60307084230ad6 /tmp/d96/fence4_plain_return/native/p.c
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/d96/fence4_plain_return/native/L1.log
+$ /usr/bin/gcc -pipe -std=c99 -H -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread -O0 -DLMX_OBSERVE_WALK=0 -Wall -Wextra -Werror=implicit-function-declaration -Werror=implicit-int -Werror=incompatible-pointer-types -Werror=discarded-qualifiers -I /opt/apps/LMX/build2/opus-lw/stage-linux-str09/headers --param ggc-min-heapsize=16384 --param ggc-min-expand=20 -Dmain=l2_generated_main -Dlmx_root_launch=l2_driver_root_launch -Dlmx_root_launch_tapped=l2_driver_root_launch_tapped -Dlmx_merge_owned=l2_driver_merge_owned -Dlmx_merge_profiles_owned=l2_driver_merge_profiles_owned -Dlmx_merge_used_owned=l2_driver_merge_used_owned -Dlmx_service_post=l2_driver_service_post -c /tmp/d96/fence4_plain_return/native/p.c -o /tmp/d96/fence4_plain_return/native/p.o
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in 6d226afbbf78a5119acf34b8068a3463416a17a2985cf2b62f60307084230ad6 /tmp/d96/fence4_plain_return/native/p.c
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/native/CC.log
+  out c57b35f9be7773bdc9ae9ddcd1c5c5721f108e5014c19ff927f664d6bb287bb9 /tmp/d96/fence4_plain_return/native/p.o
+  log 4c0e8abf1e2aae57e11b4355784106b3b0d9087b8a434888944b865a06fd53b4 /tmp/d96/fence4_plain_return/native/CC.log
+$ /usr/bin/gcc /tmp/d96/fence4_plain_return/native/p.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o -pthread -Wl,--strip-debug -o /tmp/d96/fence4_plain_return/native/p-prod.exe
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in c57b35f9be7773bdc9ae9ddcd1c5c5721f108e5014c19ff927f664d6bb287bb9 /tmp/d96/fence4_plain_return/native/p.o
+  in 108136b3ed4c88cee157b0d49cbdbb44655aab2d6fc91bed50e63089cb70a77e /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o
+  in 6d3ac83bde54ad234bc983855b44f0c04865782361a89763b9116264ee52c504 /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/native/LD.log
+  out bb185301d0c0136b6bcecc34b3bcc3decfc652309a3d494090eec52b0703ba4c /tmp/d96/fence4_plain_return/native/p-prod.exe
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/d96/fence4_plain_return/native/LD.log
+$ /tmp/d96/fence4_plain_return/native/p-prod.exe 0 entry 0
+  exe bb185301d0c0136b6bcecc34b3bcc3decfc652309a3d494090eec52b0703ba4c
+  kind 0 exit 1 log /tmp/d96/fence4_plain_return/native/run.log
+  log f51bfe0ba9072f825a9c79e04c3530d8eb8d9e26d98efe2991be2b657762efaf /tmp/d96/fence4_plain_return/native/run.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- emit-check /tmp/d96/fence4_plain_return.lm2 /tmp/d96/fence4_plain_return/forced/p.lm1 forced 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in f1d162808d670504fbee56308757e55e584aae414233b0d9c83fde28457cc9d5 /tmp/d96/fence4_plain_return.lm2
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/forced/emit.log
+  out 3285c0e4c53440ab12d9f4225764292f466dea972505862e45fd303fda3220fc /tmp/d96/fence4_plain_return/forced/p.lm1
+  log 6437bd28c8264d4399f59f097b229ee92bc9a6b75f28f49c446156d43274f426 /tmp/d96/fence4_plain_return/forced/emit.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l1trans.exe /tmp/d96/fence4_plain_return/forced/p.lm1 /tmp/d96/fence4_plain_return/forced/p.c
+  exe 8e0f1ffc46e029504ade0c72121ac048d9f18fbbacbeb539acdad247f6766b57
+  in 3285c0e4c53440ab12d9f4225764292f466dea972505862e45fd303fda3220fc /tmp/d96/fence4_plain_return/forced/p.lm1
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/forced/L1.log
+  out f03e4ee1fcbe4547dc93abb8d401bd78d0cc535e6729e21d1a1e68ef9b715297 /tmp/d96/fence4_plain_return/forced/p.c
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/d96/fence4_plain_return/forced/L1.log
+$ /usr/bin/gcc -pipe -std=c99 -H -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread -O0 -DLMX_OBSERVE_WALK=0 -Wall -Wextra -Werror=implicit-function-declaration -Werror=implicit-int -Werror=incompatible-pointer-types -Werror=discarded-qualifiers -I /opt/apps/LMX/build2/opus-lw/stage-linux-str09/headers --param ggc-min-heapsize=16384 --param ggc-min-expand=20 -Dmain=l2_generated_main -Dlmx_root_launch=l2_driver_root_launch -Dlmx_root_launch_tapped=l2_driver_root_launch_tapped -Dlmx_merge_owned=l2_driver_merge_owned -Dlmx_merge_profiles_owned=l2_driver_merge_profiles_owned -Dlmx_merge_used_owned=l2_driver_merge_used_owned -Dlmx_service_post=l2_driver_service_post -c /tmp/d96/fence4_plain_return/forced/p.c -o /tmp/d96/fence4_plain_return/forced/p.o
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in f03e4ee1fcbe4547dc93abb8d401bd78d0cc535e6729e21d1a1e68ef9b715297 /tmp/d96/fence4_plain_return/forced/p.c
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/forced/CC.log
+  out fb9d3629529553ba3450882284aaab047e37e1eaea75fd26f1d6d0a8c3b0ce86 /tmp/d96/fence4_plain_return/forced/p.o
+  log 3f1c3910c3104af3f6473a731e0ca7d75eaa181db3c95e86a3269764f5d7f740 /tmp/d96/fence4_plain_return/forced/CC.log
+$ /usr/bin/gcc /tmp/d96/fence4_plain_return/forced/p.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o -pthread -Wl,--strip-debug -o /tmp/d96/fence4_plain_return/forced/p-prod.exe
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in fb9d3629529553ba3450882284aaab047e37e1eaea75fd26f1d6d0a8c3b0ce86 /tmp/d96/fence4_plain_return/forced/p.o
+  in 108136b3ed4c88cee157b0d49cbdbb44655aab2d6fc91bed50e63089cb70a77e /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o
+  in 6d3ac83bde54ad234bc983855b44f0c04865782361a89763b9116264ee52c504 /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o
+  kind 0 exit 0 log /tmp/d96/fence4_plain_return/forced/LD.log
+  out 278e74a854bc5479a0710ddfa130d7a61b2fb18c2d9bf62114b0a4a57c59e3d6 /tmp/d96/fence4_plain_return/forced/p-prod.exe
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/d96/fence4_plain_return/forced/LD.log
+$ /tmp/d96/fence4_plain_return/forced/p-prod.exe 0 entry 0
+  exe 278e74a854bc5479a0710ddfa130d7a61b2fb18c2d9bf62114b0a4a57c59e3d6
+  kind 0 exit 1 log /tmp/d96/fence4_plain_return/forced/run.log
+  log f51bfe0ba9072f825a9c79e04c3530d8eb8d9e26d98efe2991be2b657762efaf /tmp/d96/fence4_plain_return/forced/run.log

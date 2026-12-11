@@ -1,0 +1,8 @@
+structure fields=4
+  atom "x"
+  atom "["
+  MIX structure fields=1
+    frame head="k" body=structure fields=1
+      atom "1"
+  atom "]"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,766 @@
+structure fields=32
+  frame head="FxAdapterJournal" body=structure fields=6
+    frame head="int" body=structure fields=2
+      atom "defaults"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "bodies"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "events"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "stages"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "terminal"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "actuals"
+      atom "0"
+  frame head="FxAdapterEffects" body=structure fields=3
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="defaultValue" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "defaults"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "19"
+    frame head="actualValue" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "actuals"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "0"
+  frame head="FxAdapterOwnDefault" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "7"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "bodies"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "x"
+  frame head="FxAdapterUnused" body=structure fields=5
+    frame head="int" body=structure fields=2
+      atom "x"
+      frame head="FxAdapterEffects\defaultValue" body=structure fields=0
+    frame head="int" body=structure fields=1
+      atom "unused"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="skip" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "bodies"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "9"
+    frame head="use" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "bodies"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "x"
+  frame head="FxAdapterDependent" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "x"
+    frame head="int" body=structure fields=4
+      atom "y"
+      atom "x"
+      atom "+"
+      atom "1"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="value" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "y"
+  frame head="FxAdapterAutofill" body=structure fields=3
+    frame head="dynamic" body=structure fields=1
+      frame head="int" body=structure fields=1
+        atom "x"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "bodies"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "x"
+  frame head="FxAdapterLexical" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "7"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="value" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "x"
+  frame head="FxAdapterShared" body=structure fields=1
+    frame head="@" body=structure fields=2
+      atom "operation"
+      atom "0"
+  frame head="FxAdapterCallerA" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=2
+      frame head="int" body=structure fields=2
+        atom "x"
+        atom "11"
+      frame head="return" body=structure fields=1
+        frame head="FxAdapterShared\operation" body=structure fields=0
+  frame head="FxAdapterCallerB" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=2
+      frame head="int" body=structure fields=2
+        atom "x"
+        atom "22"
+      frame head="return" body=structure fields=1
+        frame head="FxAdapterShared\operation" body=structure fields=0
+  frame head="FxAdapterGuarded" body=structure fields=4
+    frame head="int" body=structure fields=2
+      atom "first"
+      atom "1"
+    frame head="int" body=structure fields=2
+      atom "untouched"
+      frame head="FxAdapterEffects\defaultValue" body=structure fields=0
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "bodies"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "first"
+  frame head="FxAdapterPrecondition" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "first"
+    frame head="int" body=structure fields=1
+      atom "untouched"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="accepts" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "first"
+        atom ">"
+        atom "0"
+  frame head="FxAdapterPassiveSink" body=structure fields=2
+    frame head="@" body=structure fields=1
+      atom "event"
+    frame head="receive" body=structure fields=8
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "events"
+      atom "+="
+      atom "1"
+      frame head="@" body=structure fields=7
+        atom "observation"
+        atom "event"
+        atom "\"
+        atom "args"
+        atom "["
+        atom "1"
+        atom "]"
+      frame head="sys\assert" body=structure fields=5
+        atom "observation"
+        atom "\"
+        atom "supplied"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=5
+        atom "observation"
+        atom "\"
+        atom "ready"
+        atom "="
+        atom "0"
+  frame head="FxAdapterEqualKeys" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "first"
+    frame head="@" body=structure fields=1
+      atom "second"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="same" body=structure fields=1
+      frame head="return" body=structure fields=11
+        atom "\"
+        atom "first"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "="
+        atom "\"
+        atom "second"
+        atom "["
+        atom "0"
+        atom "]"
+  atom "FxAdapterNextSignature"
+  atom "::"
+  structure fields=2
+    frame head="[]char" body=structure fields=1
+      atom "text"
+    frame head="return" body=structure fields=1
+      atom "double"
+  frame head="FxAdapterNextA" body=structure fields=3
+    frame head="[]char" body=structure fields=2
+      atom "text"
+      atom ""default""
+    frame head="return" body=structure fields=1
+      atom "double"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "stages"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "2.5"
+  frame head="FxAdapterNextB" body=structure fields=3
+    frame head="[]char" body=structure fields=1
+      atom "otherText"
+    frame head="return" body=structure fields=1
+      atom "double"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "stages"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "3.5"
+  frame head="FxAdapterExactChain" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "select"
+      atom "0"
+    frame head="return" body=structure fields=2
+      atom "@"
+      atom "FxAdapterNextSignature"
+    frame head="next" body=structure fields=7
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "stages"
+      atom "+="
+      atom "1"
+      frame head="if" body=structure fields=4
+        atom "select"
+        atom "="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=3
+            atom "FxAdapterNextA"
+            atom "\"
+            atom "value"
+      frame head="return" body=structure fields=3
+        atom "FxAdapterNextB"
+        atom "\"
+        atom "value"
+  atom "FxAdapterFlatSignature"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "select"
+    frame head="[]char" body=structure fields=1
+      atom "text"
+    frame head="return" body=structure fields=1
+      atom "double"
+  atom "FxAdapterFinalSignature"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="FxAdapterFinal" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "terminal"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=1
+        atom "42"
+  frame head="FxAdapterCallableResult" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "ignored"
+    frame head="return" body=structure fields=2
+      atom "@"
+      atom "FxAdapterFinalSignature"
+    frame head="value" body=structure fields=6
+      atom "FxAdapterJournal"
+      atom "\"
+      atom "stages"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=3
+        atom "FxAdapterFinal"
+        atom "\"
+        atom "value"
+  atom "FxAdapterCallableFlat"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "ignored"
+    frame head="return" body=structure fields=2
+      atom "@"
+      atom "FxAdapterFinalSignature"
+  frame head="FxAdapterExamples" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=74
+      frame head="throws" body=structure fields=11
+        atom "FxArity"
+        atom "FxCallFailure"
+        atom "FxIndex"
+        atom "FxKernelFailure"
+        atom "FxLazyCycle"
+        atom "FxPredicate"
+        atom "FxRecordArity"
+        atom "FxTypeToken"
+        atom "ReceiverIndex"
+        atom "ReceiverPermutation"
+        atom "SequenceSize"
+      frame head="FxAdapterJournal\defaults" body=structure fields=1
+        atom "0"
+      frame head="FxAdapterJournal\bodies" body=structure fields=1
+        atom "0"
+      frame head="FxAdapterJournal\events" body=structure fields=1
+        atom "0"
+      frame head="FxAdapterJournal\stages" body=structure fields=1
+        atom "0"
+      frame head="FxAdapterJournal\terminal" body=structure fields=1
+        atom "0"
+      frame head="FxAdapterJournal\actuals" body=structure fields=1
+        atom "0"
+      frame head="int" body=structure fields=2
+        atom "x"
+        atom "50"
+      frame head="@" body=structure fields=2
+        atom "same"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterOwnDefault"
+            atom "\"
+            atom "value"
+          structure fields=1
+            structure fields=0
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxAdapterOwnDefault\value" body=structure fields=0
+        atom "="
+        atom "7"
+      frame head="sys\assert" body=structure fields=3
+        frame head="same" body=structure fields=0
+        atom "="
+        atom "7"
+      frame head="sys\assert" body=structure fields=3
+        frame head="same" body=structure fields=1
+          frame head="p0" body=structure fields=1
+            atom "0"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=3
+        frame head="same" body=structure fields=0
+        atom "="
+        atom "7"
+      frame head="@" body=structure fields=2
+        atom "unused"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterUnused"
+            atom "\"
+            atom "skip"
+          structure fields=1
+            structure fields=0
+      frame head="@" body=structure fields=2
+        atom "description"
+        frame head="RxSignature\signature" body=structure fields=1
+          atom "unused"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=3
+        frame head="unused" body=structure fields=0
+        atom "="
+        atom "9"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "0"
+      frame head="@" body=structure fields=2
+        atom "demanded"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterUnused"
+            atom "\"
+            atom "use"
+          structure fields=1
+            structure fields=0
+      frame head="sys\assert" body=structure fields=3
+        frame head="demanded" body=structure fields=0
+        atom "="
+        atom "19"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="demanded" body=structure fields=1
+          frame head="p0" body=structure fields=1
+            atom "0"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="demanded" body=structure fields=0
+        atom "="
+        atom "19"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "2"
+      frame head="FxAdapterShared\operation" body=structure fields=1
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterAutofill"
+            atom "\"
+            atom "value"
+          structure fields=1
+            structure fields=0
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxAdapterCallerA\run" body=structure fields=0
+        atom "="
+        atom "11"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxAdapterCallerB\run" body=structure fields=0
+        atom "="
+        atom "22"
+      frame head="@" body=structure fields=2
+        atom "lexicalInput"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterLexical"
+            atom "\"
+            atom "value"
+          structure fields=1
+            structure fields=0
+      frame head="sys\assert" body=structure fields=3
+        frame head="lexicalInput" body=structure fields=0
+        atom "="
+        atom "7"
+      frame head="sys\assert" body=structure fields=3
+        frame head="lexicalInput" body=structure fields=1
+          frame head="p0" body=structure fields=1
+            atom "0"
+        atom "="
+        atom "0"
+      frame head="@" body=structure fields=2
+        atom "dependent"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterDependent"
+            atom "\"
+            atom "value"
+          structure fields=1
+            structure fields=1
+              atom "5"
+      frame head="sys\assert" body=structure fields=3
+        frame head="dependent" body=structure fields=0
+        atom "="
+        atom "6"
+      frame head="sys\assert" body=structure fields=3
+        frame head="dependent" body=structure fields=1
+          frame head="p0" body=structure fields=1
+            atom "10"
+        atom "="
+        atom "10"
+      frame head="FxAdapterJournal\defaults" body=structure fields=1
+        atom "0"
+      frame head="int" body=structure fields=4
+        atom "before"
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "bodies"
+      frame head="@" body=structure fields=2
+        atom "onceValue"
+        frame head="FxOnce\once" body=structure fields=4
+          atom "@"
+          atom "FxAdapterUnused"
+          atom "\"
+          atom "skip"
+      frame head="sys\assert" body=structure fields=3
+        frame head="onceValue" body=structure fields=0
+        atom "="
+        atom "9"
+      frame head="sys\assert" body=structure fields=3
+        frame head="onceValue" body=structure fields=1
+          frame head="p0" body=structure fields=1
+            frame head="FxAdapterEffects\actualValue" body=structure fields=0
+        atom "="
+        atom "9"
+      frame head="sys\assert" body=structure fields=3
+        frame head="onceValue" body=structure fields=0
+        atom "="
+        atom "9"
+      frame head="sys\assert" body=structure fields=7
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "bodies"
+        atom "="
+        atom "before"
+        atom "+"
+        atom "1"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "actuals"
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "0"
+      frame head="@" body=structure fields=2
+        atom "guarded"
+        frame head="FxGuard\guard" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterGuarded"
+            atom "\"
+            atom "value"
+          structure fields=4
+            atom "@"
+            atom "FxAdapterPrecondition"
+            atom "\"
+            atom "accepts"
+      frame head="sys\assert" body=structure fields=3
+        frame head="guarded" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "0"
+      frame head="@" body=structure fields=2
+        atom "traced"
+        frame head="FxTrace\trace" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterGuarded"
+            atom "\"
+            atom "value"
+          structure fields=4
+            atom "@"
+            atom "FxAdapterPassiveSink"
+            atom "\"
+            atom "receive"
+      frame head="sys\assert" body=structure fields=3
+        frame head="traced" body=structure fields=0
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "events"
+        atom "="
+        atom "2"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "defaults"
+        atom "="
+        atom "0"
+      frame head="FxAdapterShared\operation" body=structure fields=1
+        frame head="FxMemo\memo" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxAdapterAutofill"
+            atom "\"
+            atom "value"
+          structure fields=4
+            atom "@"
+            atom "FxAdapterEqualKeys"
+            atom "\"
+            atom "same"
+      frame head="before" body=structure fields=3
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "bodies"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxAdapterCallerA\run" body=structure fields=0
+        atom "="
+        atom "11"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxAdapterCallerB\run" body=structure fields=0
+        atom "="
+        atom "22"
+      frame head="sys\assert" body=structure fields=3
+        frame head="FxAdapterCallerA\run" body=structure fields=0
+        atom "="
+        atom "11"
+      frame head="sys\assert" body=structure fields=7
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "bodies"
+        atom "="
+        atom "before"
+        atom "+"
+        atom "2"
+      frame head="@" body=structure fields=2
+        atom "flattened"
+        frame head="FxUncurry\uncurry" body=structure fields=3
+          structure fields=4
+            atom "@"
+            atom "FxAdapterExactChain"
+            atom "\"
+            atom "next"
+          structure fields=1
+            atom "FxAdapterFlatSignature"
+          structure fields=1
+            structure fields=0
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "stages"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=3
+        frame head="flattened" body=structure fields=2
+          structure fields=1
+            atom "0"
+          structure fields=1
+            atom ""a""
+        atom "="
+        atom "2.5"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "stages"
+        atom "="
+        atom "2"
+      frame head="sys\assert" body=structure fields=3
+        frame head="flattened" body=structure fields=2
+          structure fields=1
+            atom "1"
+          structure fields=1
+            atom ""b""
+        atom "="
+        atom "3.5"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "stages"
+        atom "="
+        atom "4"
+      frame head="sys\assert" body=structure fields=3
+        frame head="flattened" body=structure fields=0
+        atom "="
+        atom "2.5"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "stages"
+        atom "="
+        atom "6"
+      frame head="@" body=structure fields=2
+        atom "nullary"
+        frame head="FxUncurry\uncurry" body=structure fields=3
+          structure fields=4
+            atom "@"
+            atom "FxAdapterFinal"
+            atom "\"
+            atom "value"
+          structure fields=1
+            atom "FxAdapterFinalSignature"
+          structure fields=1
+            structure fields=0
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "terminal"
+        atom "="
+        atom "0"
+      frame head="sys\assert" body=structure fields=3
+        frame head="nullary" body=structure fields=0
+        atom "="
+        atom "42"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "terminal"
+        atom "="
+        atom "1"
+      frame head="@" body=structure fields=2
+        atom "stopAtCallable"
+        frame head="FxUncurry\uncurry" body=structure fields=3
+          structure fields=4
+            atom "@"
+            atom "FxAdapterCallableResult"
+            atom "\"
+            atom "value"
+          structure fields=1
+            atom "FxAdapterCallableFlat"
+          structure fields=1
+            structure fields=0
+      frame head="@" body=structure fields=2
+        atom "finalValue"
+        frame head="stopAtCallable" body=structure fields=1
+          atom "0"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "terminal"
+        atom "="
+        atom "1"
+      frame head="sys\assert" body=structure fields=3
+        frame head="finalValue" body=structure fields=0
+        atom "="
+        atom "42"
+      frame head="sys\assert" body=structure fields=5
+        atom "FxAdapterJournal"
+        atom "\"
+        atom "terminal"
+        atom "="
+        atom "2"
+      frame head="return" body=structure fields=1
+        atom "1"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,14 @@
+=== sd_d1_op_in_expr.lmx ===
+int: a (1 [*1:0] 2)
+--- p0:
+structure fields=1
+  frame head="int" body=structure fields=2
+    atom "a"
+    structure fields=3
+      atom "1"
+      Square structure fields=1
+        frame head="*1" body=structure fields=1
+          atom "0"
+      atom "2"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

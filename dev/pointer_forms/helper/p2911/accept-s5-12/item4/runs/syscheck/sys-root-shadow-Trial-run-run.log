@@ -1,0 +1,15 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: root_shadow 91
+end: Observed
+sys: (fn check () int ((return 33)))
+Trial: (run (:= (Observed \ root_shadow) sys\check()))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: root_shadow 33
+end: Observed
+sys: (fn check () int ((return 33)))
+Trial: (run (:= (Observed \ root_shadow) sys\check()))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

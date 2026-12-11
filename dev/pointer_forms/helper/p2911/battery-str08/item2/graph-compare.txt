@@ -1,0 +1,8 @@
+str07-graph per-fixture bounds rerun vs str08 graph, 447 exit=0 cases each, identical flag rule
+str07: failed 21
+str08: failed 21
+set difference: none
+files (rows on both graphs):
+  parts_unclosed_paren 3, parts_split_dotted_prefix 3, parts_newline_in_string 3, parts_unterminated_fence 1, parts_unterminated_disabled 2
+  foreign_empty_eof_py 2, foreign_empty_paren_py 1, foreign_empty_head_py 1, foreign_empty_index_c 1, foreign_empty_group_py 1, foreign_empty_space_dot_py 1
+  graph_refused_unclosed 2

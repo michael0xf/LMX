@@ -1,0 +1,27 @@
+structure fields=5
+  atom "struct"
+  atom "D"
+  structure fields=4
+    frame head="int" body=structure fields=2
+      atom "field"
+      atom "10"
+    frame head="int" body=structure fields=2
+      atom "a"
+      atom "100"
+    frame head="int" body=structure fields=2
+      atom "field"
+      atom "20"
+    frame head="int" body=structure fields=2
+      atom "field"
+      atom "30"
+  frame head="D" body=structure fields=1
+    atom "d"
+  frame head="@" body=structure fields=7
+    atom "pick"
+    atom "d"
+    atom "\"
+    atom "["
+    atom "2"
+    atom "]"
+    atom "field"
+l2_eternal_driver: 42 checks, 0 roots

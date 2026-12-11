@@ -1,0 +1,2 @@
+WHOLE exit=1
+--- offsets:3,4,80 exit=1 stderr=b'graph_trans: p0 parts: the offsets must grow and lie inside the file\n'

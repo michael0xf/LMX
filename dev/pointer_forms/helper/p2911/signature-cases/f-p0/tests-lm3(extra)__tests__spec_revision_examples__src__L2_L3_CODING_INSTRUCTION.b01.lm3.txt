@@ -1,0 +1,11 @@
+structure fields=3
+  atom "SumSignature"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "left"
+    frame head="int" body=structure fields=1
+      atom "right"
+    frame head="return" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

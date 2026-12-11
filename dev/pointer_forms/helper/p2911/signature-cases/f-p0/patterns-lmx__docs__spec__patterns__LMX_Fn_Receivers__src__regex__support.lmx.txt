@@ -1,0 +1,537 @@
+structure fields=34
+  frame head="TextView" body=structure fields=3
+    frame head="@" body=structure fields=5
+      atom "prepare"
+      atom "@"
+      atom "RxTextPrepareSource"
+      atom "\"
+      atom "make"
+    frame head="int" body=structure fields=2
+      atom "profile"
+      atom "0"
+    frame head="[]char" body=structure fields=2
+      atom "source"
+      atom """"
+  frame head="RxPreparedText" body=structure fields=5
+    frame head="@TextView" body=structure fields=2
+      atom "view"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "profile"
+      atom "0"
+    frame head="[]char" body=structure fields=2
+      atom "source"
+      atom """"
+    frame head="[]int" body=structure fields=2
+      atom "units"
+      Square structure fields=0
+    frame head="[]int" body=structure fields=2
+      atom "byteOffsets"
+      Square structure fields=0
+  frame head="Span" body=structure fields=4
+    frame head="@" body=structure fields=2
+      atom "source"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "begin"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "end"
+      atom "0"
+    frame head="@RxPreparedSource" body=structure fields=2
+      atom "prepared"
+      atom "0"
+  frame head="Match" body=structure fields=5
+    frame head="@" body=structure fields=2
+      atom "source"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "begin"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "end"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "captures"
+      atom "0"
+    frame head="@RxPreparedSource" body=structure fields=2
+      atom "prepared"
+      atom "0"
+  atom "Pattern"
+  atom "::"
+  structure fields=4
+    frame head="@RxPreparedSource" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "position"
+    frame head="@" body=structure fields=1
+      atom "captures"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "RxPredicate"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "unit"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "RxReplacementArgument"
+  atom "::"
+  structure fields=1
+    frame head="@Match" body=structure fields=1
+      atom "matched"
+  frame head="PatternArgument" body=structure fields=0
+  frame head="PatternEncoding" body=structure fields=0
+  frame head="PatternPosition" body=structure fields=0
+  frame head="RxUnbounded" body=structure fields=1
+    frame head="const" body=structure fields=1
+      frame head="int" body=structure fields=2
+        atom "upperBoundAbsent"
+        atom "1"
+  frame head="const" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "extendFirst"
+      atom "0"
+  frame head="const" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "stopFirst"
+      atom "1"
+  frame head="const" body=structure fields=1
+    frame head="@" body=structure fields=3
+      atom "unbounded"
+      atom "@"
+      atom "RxUnbounded"
+  frame head="RxCandidate" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "position"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "captures"
+      atom "0"
+  frame head="RxCandidateMake" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "position"
+    frame head="@" body=structure fields=1
+      atom "captures"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=4
+      frame head="@" body=structure fields=2
+        atom "out"
+        structure fields=2
+          frame head="int" body=structure fields=2
+            atom "position"
+            atom "0"
+          frame head="@" body=structure fields=2
+            atom "captures"
+            atom "0"
+      frame head="out\position" body=structure fields=1
+        atom "position"
+      frame head="out\captures" body=structure fields=1
+        atom "captures"
+      frame head="return" body=structure fields=1
+        atom "out"
+  frame head="RxCaptureEntry" body=structure fields=4
+    frame head="@" body=structure fields=2
+      atom "previous"
+      atom "0"
+    frame head="[]char" body=structure fields=2
+      atom "name"
+      atom """"
+    frame head="int" body=structure fields=2
+      atom "begin"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "end"
+      atom "0"
+  frame head="RxCaptureAdd" body=structure fields=6
+    frame head="@" body=structure fields=1
+      atom "previous"
+    frame head="[]char" body=structure fields=1
+      atom "name"
+    frame head="int" body=structure fields=1
+      atom "begin"
+    frame head="int" body=structure fields=1
+      atom "end"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="add" body=structure fields=7
+      frame head="@" body=structure fields=2
+        atom "out"
+        structure fields=4
+          frame head="@" body=structure fields=2
+            atom "previous"
+            atom "0"
+          frame head="[]char" body=structure fields=2
+            atom "name"
+            atom """"
+          frame head="int" body=structure fields=2
+            atom "begin"
+            atom "0"
+          frame head="int" body=structure fields=2
+            atom "end"
+            atom "0"
+      frame head="out\previous" body=structure fields=1
+        atom "previous"
+      frame head="sys\resize" body=structure fields=2
+        structure fields=3
+          atom "out"
+          atom "\"
+          atom "name"
+        structure fields=1
+          frame head="length" body=structure fields=1
+            atom "name"
+      frame head="out\name" body=structure fields=1
+        atom "name"
+      frame head="out\begin" body=structure fields=1
+        atom "begin"
+      frame head="out\end" body=structure fields=1
+        atom "end"
+      frame head="return" body=structure fields=1
+        atom "out"
+  frame head="RxCaptureLatest" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "captures"
+    frame head="[]char" body=structure fields=1
+      atom "name"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="find" body=structure fields=3
+      frame head="@" body=structure fields=2
+        atom "cursor"
+        atom "captures"
+      frame head="while" body=structure fields=4
+        atom "cursor"
+        atom "!="
+        atom "0"
+        structure fields=2
+          frame head="if" body=structure fields=4
+            frame head="FxEqualFields\equalFields" body=structure fields=2
+              structure fields=3
+                atom "cursor"
+                atom "\"
+                atom "name"
+              structure fields=1
+                atom "name"
+            atom "!="
+            atom "0"
+            structure fields=1
+              frame head="return" body=structure fields=1
+                frame head="FxSome\some" body=structure fields=1
+                  frame head="value" body=structure fields=1
+                    atom "cursor"
+          frame head="cursor" body=structure fields=3
+            atom "cursor"
+            atom "\"
+            atom "previous"
+      frame head="return" body=structure fields=1
+        frame head="FxNone\none" body=structure fields=0
+  frame head="RxPatternOwner" body=structure fields=3
+    frame head="@" body=structure fields=2
+      atom "engine"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "config"
+      atom "0"
+    frame head="Call" body=structure fields=6
+      frame head="@RxPreparedSource" body=structure fields=1
+        atom "source"
+      frame head="int" body=structure fields=1
+        atom "position"
+      frame head="@" body=structure fields=1
+        atom "captures"
+      frame head="required" body=structure fields=3
+        atom "source"
+        atom "position"
+        atom "captures"
+      frame head="return" body=structure fields=1
+        atom "@"
+      frame head="open" body=structure fields=3
+        frame head="@" body=structure fields=2
+          atom "owner"
+          frame head="parent" body=structure fields=0
+        frame head="@" body=structure fields=4
+          atom "engine"
+          atom "owner"
+          atom "\"
+          atom "engine"
+        frame head="return" body=structure fields=1
+          frame head="engine" body=structure fields=4
+            frame head="config" body=structure fields=3
+              atom "owner"
+              atom "\"
+              atom "config"
+            frame head="source" body=structure fields=1
+              atom "source"
+            frame head="position" body=structure fields=1
+              atom "position"
+            frame head="captures" body=structure fields=1
+              atom "captures"
+  frame head="RxPatternFactory" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "engine"
+    frame head="@" body=structure fields=1
+      atom "config"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=5
+      frame head="@" body=structure fields=2
+        atom "owner"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=2
+              atom "@"
+              atom "RxPatternOwner"
+            structure fields=1
+              structure fields=0
+      frame head="owner" body=structure fields=1
+        frame head="parent" body=structure fields=1
+          frame head="parent" body=structure fields=6
+            atom "@"
+            atom "owner"
+            atom "\"
+            atom "Call"
+            atom "\"
+            atom "open"
+      frame head="owner\engine" body=structure fields=1
+        atom "engine"
+      frame head="owner\config" body=structure fields=1
+        atom "config"
+      frame head="return" body=structure fields=6
+        atom "@"
+        atom "owner"
+        atom "\"
+        atom "Call"
+        atom "\"
+        atom "open"
+  frame head="RxCursorOwner" body=structure fields=3
+    frame head="@" body=structure fields=2
+      atom "engine"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "state"
+      atom "0"
+    frame head="Next" body=structure fields=2
+      frame head="return" body=structure fields=1
+        atom "@"
+      frame head="next" body=structure fields=3
+        frame head="@" body=structure fields=2
+          atom "owner"
+          frame head="parent" body=structure fields=0
+        frame head="@" body=structure fields=4
+          atom "engine"
+          atom "owner"
+          atom "\"
+          atom "engine"
+        frame head="return" body=structure fields=1
+          frame head="engine" body=structure fields=1
+            frame head="state" body=structure fields=3
+              atom "owner"
+              atom "\"
+              atom "state"
+  frame head="RxCursorFactory" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "engine"
+    frame head="@" body=structure fields=1
+      atom "state"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=5
+      frame head="@" body=structure fields=2
+        atom "owner"
+        structure fields=1
+          frame head="merge" body=structure fields=2
+            structure fields=2
+              atom "@"
+              atom "RxCursorOwner"
+            structure fields=1
+              structure fields=0
+      frame head="owner" body=structure fields=1
+        frame head="parent" body=structure fields=1
+          frame head="parent" body=structure fields=6
+            atom "@"
+            atom "owner"
+            atom "\"
+            atom "Next"
+            atom "\"
+            atom "next"
+      frame head="owner\engine" body=structure fields=1
+        atom "engine"
+      frame head="owner\state" body=structure fields=1
+        atom "state"
+      frame head="return" body=structure fields=6
+        atom "@"
+        atom "owner"
+        atom "\"
+        atom "Next"
+        atom "\"
+        atom "next"
+  frame head="RxIsPattern" body=structure fields=3
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="test" body=structure fields=2
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="return" body=structure fields=1
+        frame head="FxKernel\acceptsRequirement" body=structure fields=2
+          frame head="candidate" body=structure fields=1
+            atom "value"
+          frame head="requirement" body=structure fields=1
+            atom "Pattern"
+  frame head="RxNormalize" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="required" body=structure fields=1
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=3
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="if" body=structure fields=4
+        frame head="RxIsPattern\test" body=structure fields=1
+          frame head="value" body=structure fields=1
+            atom "value"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "value"
+      frame head="return" body=structure fields=1
+        frame head="RxLiteral\literal" body=structure fields=1
+          frame head="value" body=structure fields=1
+            atom "value"
+  frame head="RxOpen" body=structure fields=6
+    frame head="@Pattern" body=structure fields=1
+      atom "pattern"
+    frame head="@RxPreparedSource" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "position"
+    frame head="@" body=structure fields=1
+      atom "captures"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="open" body=structure fields=3
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="if" body=structure fields=8
+        atom "position"
+        atom "<"
+        atom "0"
+        atom "||"
+        atom "position"
+        atom ">"
+        frame head="length" body=structure fields=3
+          atom "source"
+          atom "\"
+          atom "units"
+        structure fields=1
+          frame head="throw" body=structure fields=1
+            frame head="PatternPosition" body=structure fields=0
+      frame head="return" body=structure fields=1
+        frame head="pattern" body=structure fields=3
+          frame head="source" body=structure fields=1
+            atom "source"
+          frame head="position" body=structure fields=1
+            atom "position"
+          frame head="captures" body=structure fields=1
+            atom "captures"
+  frame head="RxSpanMake" body=structure fields=5
+    frame head="@RxPreparedSource" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "begin"
+    frame head="int" body=structure fields=1
+      atom "end"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=6
+      frame head="@" body=structure fields=2
+        atom "out"
+        structure fields=4
+          frame head="@" body=structure fields=2
+            atom "source"
+            atom "0"
+          frame head="int" body=structure fields=2
+            atom "begin"
+            atom "0"
+          frame head="int" body=structure fields=2
+            atom "end"
+            atom "0"
+          frame head="@RxPreparedSource" body=structure fields=2
+            atom "prepared"
+            atom "0"
+      frame head="out\source" body=structure fields=3
+        atom "source"
+        atom "\"
+        atom "view"
+      frame head="out\prepared" body=structure fields=1
+        atom "source"
+      frame head="out\begin" body=structure fields=1
+        atom "begin"
+      frame head="out\end" body=structure fields=1
+        atom "end"
+      frame head="return" body=structure fields=1
+        atom "out"
+  frame head="RxMatchMake" body=structure fields=5
+    frame head="@RxPreparedSource" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "begin"
+    frame head="@" body=structure fields=1
+      atom "candidate"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=7
+      frame head="@" body=structure fields=2
+        atom "out"
+        structure fields=5
+          frame head="@" body=structure fields=2
+            atom "source"
+            atom "0"
+          frame head="int" body=structure fields=2
+            atom "begin"
+            atom "0"
+          frame head="int" body=structure fields=2
+            atom "end"
+            atom "0"
+          frame head="@" body=structure fields=2
+            atom "captures"
+            atom "0"
+          frame head="@RxPreparedSource" body=structure fields=2
+            atom "prepared"
+            atom "0"
+      frame head="out\source" body=structure fields=3
+        atom "source"
+        atom "\"
+        atom "view"
+      frame head="out\prepared" body=structure fields=1
+        atom "source"
+      frame head="out\begin" body=structure fields=1
+        atom "begin"
+      frame head="out\end" body=structure fields=3
+        atom "candidate"
+        atom "\"
+        atom "position"
+      frame head="out\captures" body=structure fields=3
+        atom "candidate"
+        atom "\"
+        atom "captures"
+      frame head="return" body=structure fields=1
+        atom "out"
+l2_eternal_driver: 42 checks, 0 roots

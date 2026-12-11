@@ -1,0 +1,5 @@
+346:    l2_gv4 = lmx_graph_word(l2_g, "===\nline one\n==\n====\n=====\n===", 30U);
+365:    l2_gv6 = lmx_graph_word(l2_g, "s", 1U);
+419:    l2_gv12 = lmx_graph_word(l2_g, "\"\"", 2U);
+438:    l2_gv14 = lmx_graph_word(l2_g, "\"\"", 2U);
+455:    l2_gv15 = lmx_graph_word(l2_g, "return", 6U);

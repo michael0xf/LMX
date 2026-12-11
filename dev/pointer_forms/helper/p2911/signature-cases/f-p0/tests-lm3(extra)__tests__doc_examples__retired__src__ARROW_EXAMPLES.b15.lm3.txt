@@ -1,0 +1,13 @@
+structure fields=8
+  atom "transform"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "->"
+  Square structure fields=0
+  atom "int"
+  Square structure fields=0
+  atom "int"
+l2_eternal_driver: 42 checks, 0 roots

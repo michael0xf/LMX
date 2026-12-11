@@ -1,0 +1,79 @@
+GRAPH-BEFORE-BEGIN
+---
+    Observed:
+        int: first 0
+        int: second 0
+        int: second_after 0
+        int: first_after 0
+    end: Observed
+---
+sub: main () (
+    S:
+        int: x 11
+        int: x 22
+    end: S
+    int: first 0
+    int: second 0
+    int: second_after 0
+    int: first_after 0
+)
+    :=: (data \ first) (S \ [0]x)
+    :=: (data \ second) (S \ [1]x)
+    :=: (S \ [1]x) 33
+    :=: (data \ second_after) (S \ [1]x)
+    :=: (data \ first_after) (S \ [0]x)
+end: main
+main:
+int: first ((main \ data) \ first)
+int: second ((main \ data) \ second)
+int: second_after ((main \ data) \ second_after)
+int: first_after ((main \ data) \ first_after)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ first) first
+    :=: ((shared \ Observed) \ second) second
+    :=: ((shared \ Observed) \ second_after) second_after
+    :=: ((shared \ Observed) \ first_after) first_after
+end: observe
+observe:
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+---
+    Observed:
+        int: first 11
+        int: second 22
+        int: second_after 33
+        int: first_after 11
+    end: Observed
+---
+sub: main () (
+    S:
+        int: x 11
+        int: x 22
+    end: S
+    int: first 0
+    int: second 0
+    int: second_after 0
+    int: first_after 0
+)
+    :=: (data \ first) (S \ [0]x)
+    :=: (data \ second) (S \ [1]x)
+    :=: (S \ [1]x) 33
+    :=: (data \ second_after) (S \ [1]x)
+    :=: (data \ first_after) (S \ [0]x)
+end: main
+main:
+int: first ((main \ data) \ first)
+int: second ((main \ data) \ second)
+int: second_after ((main \ data) \ second_after)
+int: first_after ((main \ data) \ first_after)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ first) first
+    :=: ((shared \ Observed) \ second) second
+    :=: ((shared \ Observed) \ second_after) second_after
+    :=: ((shared \ Observed) \ first_after) first_after
+end: observe
+observe:
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

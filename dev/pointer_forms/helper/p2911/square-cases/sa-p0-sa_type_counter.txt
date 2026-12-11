@@ -1,0 +1,7 @@
+structure fields=2
+  frame head="int" body=structure fields=2
+    atom "n"
+    atom "2"
+  frame head="[](n)int" body=structure fields=1
+    atom "m"
+l2_eternal_driver: 42 checks, 0 roots

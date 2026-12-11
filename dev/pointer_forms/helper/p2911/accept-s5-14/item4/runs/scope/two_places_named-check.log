@@ -1,0 +1,31 @@
+GRAPH-BEFORE-BEGIN
+L2:
+    @: D ((return int) (int v 1) (int v 2) (Run (return v)))
+    int: a 0
+    :=: a D\Run((:= v 5))
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    @: D ((return int) (int v 1) (int v 2) (Run (return v)))
+    int: a 0
+    :=: a D\Run((:= v 5))
+    send:
+        exit:
+            exit_code: a
+            stdout: ""
+            stderr: ""
+        end: exit
+    end: send
+    return
+end: L2
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

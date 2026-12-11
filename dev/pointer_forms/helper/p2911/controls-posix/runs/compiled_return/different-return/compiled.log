@@ -1,0 +1,50 @@
+['/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/controls-posix/runs/compiled_return/different-return/proof.exe', '0', 'entry', '0', '--']
+GRAPH-BEFORE-BEGIN
+size_t: before 0
+size_t: after 0
+D:
+    size_t: n 3000000000
+    int: marker 77
+    return: size_t
+    C:
+        return: (node \ n)
+    end: C
+end: D
+E:
+    int: marker 19
+    return: int
+    int: replacement 19
+end: E
+Capsule:
+    @: packet ()
+end: Capsule
+Translate: (:= (Capsule \ packet) sys\translate((@ (D \ C))))
+Trial: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 1)) (:= (node \ after) D\C())
+NoReturn: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 2)) (:= (node \ after) D\C())
+GRAPH-BEFORE-END
+ABI-ENTRY
+ABI-ENTRY
+GRAPH-AFTER-BEGIN
+size_t: before 3000000000
+size_t: after 3000000000
+D:
+    size_t: n 3000000000
+    int: marker 77
+    return: int
+    C:
+        return: (node \ n)
+    end: C
+end: D
+E:
+    int: marker 19
+    return: int
+    int: replacement 19
+end: E
+Capsule:
+    @: packet ()
+end: Capsule
+Translate: (:= (Capsule \ packet) sys\translate((@ (D \ C))))
+Trial: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 1)) (:= (node \ after) D\C())
+NoReturn: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 2)) (:= (node \ after) D\C())
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

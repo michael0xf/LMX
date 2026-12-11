@@ -1,0 +1,47 @@
+GRAPH-BEFORE-BEGIN
+---
+    Observed:
+        int: done 0
+    end: Observed
+---
+sub: main () (
+    T:
+        int:  44
+        int: a`b 5
+        int: x 1
+    end: T
+    int: done 0
+)
+    :=: (data \ done) 1
+end: main
+main:
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ done) ((main \ data) \ done)
+end: observe
+observe:
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+---
+    Observed:
+        int: done 1
+    end: Observed
+---
+sub: main () (
+    T:
+        int:  44
+        int: a`b 5
+        int: x 1
+    end: T
+    int: done 0
+)
+    :=: (data \ done) 1
+end: main
+main:
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ done) ((main \ data) \ done)
+end: observe
+observe:
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

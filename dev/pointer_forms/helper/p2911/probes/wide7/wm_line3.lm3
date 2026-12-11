@@ -1,0 +1,7 @@
+# wm_line3: only int: d0 defaults()
+fn: defaults (int: c 3) int
+    return: c
+int: d0 defaults()
+sub: main ()
+    @: shared node[0]
+    shared\Observed := d0

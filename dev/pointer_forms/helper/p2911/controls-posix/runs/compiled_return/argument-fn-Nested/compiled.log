@@ -1,0 +1,77 @@
+['/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/controls-posix/runs/compiled_return/argument-fn-Nested/proof.exe', '0', 'entry', '0', '--']
+GRAPH-BEFORE-BEGIN
+Seen:
+    size_t: before 0
+    size_t: after 0
+    int: entries 0
+    int: edited 0
+    int: ticks 0
+end: Seen
+Wide:
+    size_t: value 3000000000
+    size_t: next 23
+end: Wide
+fn: choose (size_t: x 11) size_t
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: x
+end: choose
+fn: changed (int: y 9) int
+    return: y
+end: changed
+fn: default_value () size_t
+    :=: (Seen \ ticks) ((Seen \ ticks) + 1)
+    return: (Wide \ next)
+end: default_value
+fn: defaults (size_t: x) size_t
+    return: x
+end: defaults
+Named: (:= (Seen \ before) (choose (:= x (Wide \ value)))) (:= (choose [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (:= x (Wide \ value))))
+fn: drive () int
+    :=: (choose [] 0) (changed [] 0)
+    :=: (Seen \ edited) 1
+    :=: (Seen \ after) (choose (Wide \ value))
+    return: 0
+end: drive
+Nested: (:= (Seen \ before) (choose (Wide \ value))) (drive)
+Default: (:= (Seen \ before) (choose)) (:= (choose [] 0) (defaults [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose))
+GRAPH-BEFORE-END
+FN-ENTRY
+FN-CALLER
+FN-ENTRY
+GRAPH-AFTER-BEGIN
+Seen:
+    size_t: before 3000000000
+    size_t: after 3000000000
+    int: entries 2
+    int: edited 1
+    int: ticks 0
+end: Seen
+Wide:
+    size_t: value 3000000000
+    size_t: next 23
+end: Wide
+fn: choose (size_t: x 11) size_t
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: x
+end: choose
+fn: changed (int: y 9) int
+    return: y
+end: changed
+fn: default_value () size_t
+    :=: (Seen \ ticks) ((Seen \ ticks) + 1)
+    return: (Wide \ next)
+end: default_value
+fn: defaults (size_t: x) size_t
+    return: x
+end: defaults
+Named: (:= (Seen \ before) (choose (:= x (Wide \ value)))) (:= (choose [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (:= x (Wide \ value))))
+fn: drive () int
+    :=: (choose [] 0) (changed [] 0)
+    :=: (Seen \ edited) 1
+    :=: (Seen \ after) (choose (Wide \ value))
+    return: 0
+end: drive
+Nested: (:= (Seen \ before) (choose (Wide \ value))) (drive)
+Default: (:= (Seen \ before) (choose)) (:= (choose [] 0) (defaults [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

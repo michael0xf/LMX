@@ -1,0 +1,55 @@
+GRAPH-BEFORE-BEGIN
+Owner:
+    int: x 11
+    int: x 22
+end: Owner
+D:
+    return: size_t
+    size_t: v 0
+    size_t: v 1
+    Run:
+        return: v
+    end: Run
+end: D
+Good:
+    return: size_t
+    size_t: ordinal 1
+    Run:
+        return: (data \ ordinal)
+    end: Run
+end: Good
+Use:
+    int: seen 0
+    direct: (:= (data \ seen) (Owner \ [D\Run()]x))
+    good: (:= (data \ seen) (Owner \ [Good\Run()]x))
+    plain: (:= (data \ seen) 22)
+end: Use
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Owner:
+    int: x 11
+    int: x 22
+end: Owner
+D:
+    return: size_t
+    size_t: v 0
+    size_t: v 1
+    Run:
+        return: v
+    end: Run
+end: D
+Good:
+    return: size_t
+    size_t: ordinal 1
+    Run:
+        return: (data \ ordinal)
+    end: Run
+end: Good
+Use:
+    int: seen 0
+    direct: (:= (data \ seen) (Owner \ [D\Run()]x))
+    good: (:= (data \ seen) (Owner \ [Good\Run()]x))
+    plain: (:= (data \ seen) 22)
+end: Use
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

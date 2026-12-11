@@ -1,0 +1,19 @@
+structure fields=1
+  frame head="D" body=structure fields=1
+    structure fields=4
+      frame head="Point" body=structure fields=1
+        frame head="int" body=structure fields=2
+          atom "x"
+          atom "4"
+      frame head="Mid" body=structure fields=1
+        frame head="int" body=structure fields=2
+          atom "m"
+          atom "1"
+      frame head="Tail" body=structure fields=1
+        frame head="int" body=structure fields=2
+          atom "t"
+          atom "9"
+      frame head="int" body=structure fields=2
+        atom "y"
+        atom "2"
+l2_eternal_driver: 42 checks, 0 roots

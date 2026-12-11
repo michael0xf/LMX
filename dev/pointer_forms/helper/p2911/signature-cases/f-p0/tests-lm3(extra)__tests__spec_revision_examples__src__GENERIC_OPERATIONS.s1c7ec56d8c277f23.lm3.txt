@@ -1,0 +1,277 @@
+structure fields=15
+  frame head="RxSourceDomain" body=structure fields=3
+    frame head="@" body=structure fields=2
+      atom "literalUnits"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "rangeUnit"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "slice"
+      atom "0"
+  frame head="RxPreparedSource" body=structure fields=4
+    frame head="@" body=structure fields=2
+      atom "view"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "units"
+      atom "0"
+    frame head="@RxSourceDomain" body=structure fields=2
+      atom "domain"
+      atom "0"
+    frame head="@" body=structure fields=2
+      atom "profile"
+      atom "0"
+  atom "Pattern"
+  atom "::"
+  structure fields=4
+    frame head="@RxPreparedSource" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "position"
+    frame head="@" body=structure fields=1
+      atom "captures"
+    frame head="return" body=structure fields=1
+      atom "@"
+  frame head="ArrayView" body=structure fields=2
+    frame head="@" body=structure fields=2
+      atom "items"
+      atom "0"
+    frame head="@" body=structure fields=5
+      atom "prepare"
+      atom "@"
+      atom "RxArrayPrepare"
+      atom "\"
+      atom "make"
+  frame head="RxArrayProfile" body=structure fields=0
+  frame head="RxArrayView" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "items"
+    frame head="required" body=structure fields=1
+      atom "items"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="arrayView" body=structure fields=5
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "items"
+      frame head="@" body=structure fields=2
+        atom "view"
+        structure fields=2
+          frame head="@" body=structure fields=2
+            atom "items"
+            atom "0"
+          frame head="@" body=structure fields=5
+            atom "prepare"
+            atom "@"
+            atom "RxArrayPrepare"
+            atom "\"
+            atom "make"
+      frame head="view\items" body=structure fields=1
+        atom "items"
+      frame head="return" body=structure fields=1
+        atom "view"
+  frame head="RxSourceMake" body=structure fields=7
+    frame head="@" body=structure fields=1
+      atom "view"
+    frame head="@" body=structure fields=1
+      atom "units"
+    frame head="@RxSourceDomain" body=structure fields=1
+      atom "domain"
+    frame head="@" body=structure fields=1
+      atom "profile"
+    frame head="required" body=structure fields=4
+      atom "view"
+      atom "units"
+      atom "domain"
+      atom "profile"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=6
+      frame head="@" body=structure fields=2
+        atom "source"
+        structure fields=4
+          frame head="@" body=structure fields=2
+            atom "view"
+            atom "0"
+          frame head="@" body=structure fields=2
+            atom "units"
+            atom "0"
+          frame head="@RxSourceDomain" body=structure fields=2
+            atom "domain"
+            atom "0"
+          frame head="@" body=structure fields=2
+            atom "profile"
+            atom "0"
+      frame head="source\view" body=structure fields=1
+        atom "view"
+      frame head="source\units" body=structure fields=1
+        atom "units"
+      frame head="source\domain" body=structure fields=1
+        atom "domain"
+      frame head="source\profile" body=structure fields=1
+        atom "profile"
+      frame head="return" body=structure fields=1
+        atom "source"
+  frame head="RxArrayLiteralUnits" body=structure fields=5
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="@" body=structure fields=1
+      atom "profile"
+    frame head="required" body=structure fields=2
+      atom "value"
+      atom "profile"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=3
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="FxSeqInfo\get" body=structure fields=1
+        atom "value"
+      frame head="return" body=structure fields=1
+        atom "value"
+  frame head="RxTextLiteralUnits" body=structure fields=5
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="@RxPreparedText" body=structure fields=1
+      atom "profile"
+    frame head="required" body=structure fields=2
+      atom "value"
+      atom "profile"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=4
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="[]char" body=structure fields=3
+        atom "text"
+        atom "\"
+        atom "value"
+      frame head="@" body=structure fields=2
+        atom "prepared"
+        frame head="RxTextBuild\make" body=structure fields=2
+          structure fields=1
+            atom "text"
+          structure fields=3
+            atom "profile"
+            atom "\"
+            atom "profile"
+      frame head="return" body=structure fields=3
+        atom "prepared"
+        atom "\"
+        atom "units"
+  frame head="RxArrayDomain" body=structure fields=3
+    frame head="@" body=structure fields=5
+      atom "literalUnits"
+      atom "@"
+      atom "RxArrayLiteralUnits"
+      atom "\"
+      atom "make"
+    frame head="@" body=structure fields=5
+      atom "rangeUnit"
+      atom "@"
+      atom "RxArrayRangeUnit"
+      atom "\"
+      atom "get"
+    frame head="@" body=structure fields=5
+      atom "slice"
+      atom "@"
+      atom "RxArraySourceSlice"
+      atom "\"
+      atom "copyValue"
+  frame head="RxTextDomain" body=structure fields=3
+    frame head="@" body=structure fields=5
+      atom "literalUnits"
+      atom "@"
+      atom "RxTextLiteralUnits"
+      atom "\"
+      atom "make"
+    frame head="@" body=structure fields=5
+      atom "rangeUnit"
+      atom "@"
+      atom "RxTextRangeUnit"
+      atom "\"
+      atom "get"
+    frame head="@" body=structure fields=5
+      atom "slice"
+      atom "@"
+      atom "RxTextSourceSlice"
+      atom "\"
+      atom "copyValue"
+  frame head="RxArrayPrepare" body=structure fields=4
+    frame head="@ArrayView" body=structure fields=1
+      atom "source"
+    frame head="required" body=structure fields=1
+      atom "source"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=3
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="FxSeqInfo\get" body=structure fields=3
+        atom "source"
+        atom "\"
+        atom "items"
+      frame head="return" body=structure fields=1
+        frame head="RxSourceMake\make" body=structure fields=4
+          structure fields=1
+            atom "source"
+          structure fields=3
+            atom "source"
+            atom "\"
+            atom "items"
+          structure fields=2
+            atom "@"
+            atom "RxArrayDomain"
+          structure fields=2
+            atom "@"
+            atom "RxArrayProfile"
+  frame head="RxTextPrepareSource" body=structure fields=4
+    frame head="@TextView" body=structure fields=1
+      atom "source"
+    frame head="required" body=structure fields=1
+      atom "source"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=3
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "pattern"
+      frame head="@" body=structure fields=2
+        atom "text"
+        frame head="RxPrepare\make" body=structure fields=1
+          atom "source"
+      frame head="return" body=structure fields=1
+        frame head="RxSourceMake\make" body=structure fields=4
+          structure fields=1
+            atom "source"
+          structure fields=3
+            atom "text"
+            atom "\"
+            atom "units"
+          structure fields=2
+            atom "@"
+            atom "RxTextDomain"
+          structure fields=1
+            atom "text"
+l2_eternal_driver: 42 checks, 0 roots

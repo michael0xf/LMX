@@ -1,0 +1,6 @@
+# A5-05: cast: c.Lmx p -- the C-side Structure type, no brackets
+Case:
+    int: seen 0
+    run:
+        cast: c.Lmx p
+        data\seen := 42

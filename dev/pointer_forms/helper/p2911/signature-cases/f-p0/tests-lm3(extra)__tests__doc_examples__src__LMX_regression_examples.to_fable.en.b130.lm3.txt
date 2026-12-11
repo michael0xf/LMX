@@ -1,0 +1,43 @@
+structure fields=5
+  atom "ValueSignature"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=2
+      atom "publicValue"
+      atom "1"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="Backend" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "actualValue"
+      atom "8"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="read" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "actualValue"
+  frame head="Checks" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="demo" body=structure fields=4
+      frame head="@ValueSignature" body=structure fields=5
+        atom "chosen"
+        atom "@"
+        atom "Backend"
+        atom "\"
+        atom "read"
+      frame head="int" body=structure fields=2
+        atom "a"
+        frame head="chosen" body=structure fields=0
+      frame head="int" body=structure fields=2
+        atom "b"
+        frame head="chosen" body=structure fields=1
+          frame head="publicValue" body=structure fields=1
+            atom "0"
+      frame head="return" body=structure fields=5
+        atom "a"
+        atom "*"
+        atom "10"
+        atom "+"
+        atom "b"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,6 @@
+# dm_full: the original witness shape verbatim (minus the seen plumbing)
+FactModel(char: missing)
+FactValue(int: x 11)
+@: held FactModel FactValue
+int: done 1
+int: probe 1

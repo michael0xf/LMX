@@ -1,0 +1,18 @@
+=== entry_puts_triple
+graph-check exit 1
+=== entry_puts_triple_fence4
+graph-check exit 1
+=== entry_puts_triple_lead
+graph-check exit 1
+=== entry_puts_triple_lead_sq
+graph-check exit 1
+=== entry_puts_triple_long
+graph-check exit 1
+=== entry_puts_triple_runs
+graph-check exit 1
+=== entry_puts_triple_seven
+graph-check exit 1
+=== entry_puts_triple_seven_sq
+graph-check exit 1
+=== entry_puts_triple_single
+graph-check exit 1

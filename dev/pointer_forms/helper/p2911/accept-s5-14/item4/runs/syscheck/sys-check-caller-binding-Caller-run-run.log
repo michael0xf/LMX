@@ -1,0 +1,31 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: diagnostics 99
+    int: effects 0
+end: Observed
+Cases: (chosen (int value (outside)))
+Caller:
+    fn: outside () int
+        :=: (Observed \ effects) ((Observed \ effects) + 1)
+        return: 7
+    end: outside
+    check: (:= (Observed \ diagnostics) (length sys\check((@ (Cases \ chosen)))))
+    run: Cases\chosen()
+end: Caller
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: diagnostics 99
+    int: effects 1
+end: Observed
+Cases: (chosen (int value (outside)))
+Caller:
+    fn: outside () int
+        :=: (Observed \ effects) ((Observed \ effects) + 1)
+        return: 7
+    end: outside
+    check: (:= (Observed \ diagnostics) (length sys\check((@ (Cases \ chosen)))))
+    run: Cases\chosen()
+end: Caller
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

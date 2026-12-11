@@ -1,0 +1,32 @@
+structure fields=8
+  atom "Binary"
+  atom "::"
+  atom "int"
+  atom "->"
+  structure fields=2
+    atom "int"
+    atom "int"
+  frame head="Addition" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "first"
+    frame head="int" body=structure fields=1
+      atom "second"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="apply" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "first"
+        atom "+"
+        atom "second"
+  frame head="@Binary" body=structure fields=5
+    atom "add"
+    atom "@"
+    atom "Addition"
+    atom "\"
+    atom "apply"
+  frame head="int" body=structure fields=2
+    atom "answer"
+    frame head="add" body=structure fields=2
+      atom "2"
+      atom "3"
+l2_eternal_driver: 42 checks, 0 roots

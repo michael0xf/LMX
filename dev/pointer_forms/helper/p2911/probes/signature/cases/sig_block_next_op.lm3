@@ -1,0 +1,16 @@
+# S2/a control (coder, 4 Dec, the description boundary rule 801abff82): `S ::` and the NEXT line at
+# the SAME column holds another written operator. The record stays [S, ::] two cells; the executor
+# answers 2; the next operator is NOT swallowed into the description.
+(
+    Observed:
+        int: seen 0
+)
+int: seen 0
+S ::
+x := 5
+int: done 1
+
+sub: main ()
+    @: shared node[0]
+    shared\Observed\seen := done
+main()

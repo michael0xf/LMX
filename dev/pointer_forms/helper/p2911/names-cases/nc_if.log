@@ -1,0 +1,52 @@
+=== nc_if.lm3 === probe source:
+# nc_if: the exact head `if` as a written record; if is a control word, so a bare head would be a call;
+# the norm: `if` is another key (check 6).
+Case:
+    int: seen 0
+    `if`:
+        int: probe 7
+    run:
+        data\seen := `if`\probe
+
+--- tool: build2/opus-lw/stage-coder-ptrfix01/opus-coder-ptrfix01-graph02/graph_trans-prod.exe (CODER-HELPER-S2-NAMES-KEYS-20261204-S2) ---
+>>> route: entry none (dir out-c)
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    if: (int probe 7)
+    run: (:= (data \ seen) (if \ probe))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 0
+    if: (int probe 7)
+    run: (:= (data \ seen) (if \ probe))
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3
+
+>>> route: entry Case\run
+un (dir out-c2)
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    if: (int probe 7)
+    run: (:= (data \ seen) (if \ probe))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 0
+    if: (int probe 7)
+    run: (:= (data \ seen) (if \ probe))
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3
+

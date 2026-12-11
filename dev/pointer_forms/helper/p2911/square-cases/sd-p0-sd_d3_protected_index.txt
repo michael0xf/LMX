@@ -1,0 +1,10 @@
+=== sd_d3_protected_index.lmx ===
+a[`x]y`]
+--- p0:
+structure fields=4
+  atom "a"
+  atom "["
+  atom "`x]y`"
+  atom "]"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

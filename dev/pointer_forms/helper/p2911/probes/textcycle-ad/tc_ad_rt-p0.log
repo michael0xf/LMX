@@ -1,0 +1,5 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 2 failed of 41
+P0 parse error 6 at 4:3: unexpected character in field list

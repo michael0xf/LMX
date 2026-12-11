@@ -1,0 +1,7 @@
+# wm_line1: only int: z0 zero()
+fn: zero () int
+    return: 7
+int: z0 zero()
+sub: main ()
+    @: shared node[0]
+    shared\Observed := z0

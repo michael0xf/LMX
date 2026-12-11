@@ -1,0 +1,54 @@
+structure fields=5
+  atom "PairOperation"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "a"
+    frame head="int" body=structure fields=1
+      atom "b"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="Candidate" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "b"
+    frame head="int" body=structure fields=1
+      atom "a"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="encode" body=structure fields=1
+      frame head="return" body=structure fields=5
+        atom "b"
+        atom "*"
+        atom "10"
+        atom "+"
+        atom "a"
+  frame head="SignatureProbe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=4
+      frame head="@PairOperation" body=structure fields=4
+        atom "selected"
+        atom "Candidate"
+        atom "\"
+        atom "encode"
+      frame head="int" body=structure fields=2
+        atom "first"
+        frame head="selected" body=structure fields=2
+          frame head="a" body=structure fields=1
+            atom "2"
+          frame head="b" body=structure fields=1
+            atom "7"
+      frame head="int" body=structure fields=2
+        atom "second"
+        frame head="Candidate\encode" body=structure fields=2
+          frame head="a" body=structure fields=1
+            atom "2"
+          frame head="b" body=structure fields=1
+            atom "7"
+      frame head="return" body=structure fields=5
+        atom "first"
+        atom "*"
+        atom "100"
+        atom "+"
+        atom "second"
+l2_eternal_driver: 42 checks, 0 roots

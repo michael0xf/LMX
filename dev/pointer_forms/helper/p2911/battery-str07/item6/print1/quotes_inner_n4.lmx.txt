@@ -1,0 +1,20 @@
+structure fields=9
+  frame head="a" body=structure fields=1
+    atom """""x"""y"""""
+  frame head="b" body=structure fields=1
+    atom """""x"""""
+  frame head="cont" body=structure fields=1
+    atom "1"
+  frame head="d" body=structure fields=1
+    atom """""x"""""y"""""
+  frame head="e" body=structure fields=1
+    atom """""x""""""y"""""
+  frame head="f" body=structure fields=1
+    atom "''''x'''y''''"
+  frame head="g" body=structure fields=1
+    atom "''''x''''"
+  frame head="h" body=structure fields=1
+    atom "''''x'''''y''''"
+  frame head="i" body=structure fields=1
+    atom "''''x''''''y''''"
+l2_eternal_driver: 42 checks, 0 roots

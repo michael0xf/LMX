@@ -1,0 +1,14 @@
+structure fields=2
+  frame head="[]int" body=structure fields=2
+    atom "v"
+    Square structure fields=3
+      atom "0"
+      atom "1"
+      atom "2"
+  frame head="@" body=structure fields=5
+    atom "g"
+    atom "v"
+    atom "["
+    atom "1"
+    atom "]"
+l2_eternal_driver: 42 checks, 0 roots

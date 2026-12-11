@@ -1,0 +1,64 @@
+scanning 4414 files ...
+  250/4414
+  500/4414
+  750/4414
+  1000/4414
+  1250/4414
+  1500/4414
+  1750/4414
+  2000/4414
+  2250/4414
+  2500/4414
+  2750/4414
+  3000/4414
+  3250/4414
+  3500/4414
+  3750/4414
+  4000/4414
+  4250/4414
+
+row	scanned	files_with_names	refused	refused_with_names	atom_occ	head_occ
+s5-sonnet-src	21	0	0	0	0	0
+s5-sonnet-tools	1	0	0	0	0	0
+s5-sonnet-tests	63	1	0	0	1	0
+s5-helper-src	2	0	0	0	0	0
+s5-haiku-src	1	0	0	0	0	0
+astra-port-src-tools	10	0	0	0	0	0
+l13-sonnet-src-tools	7	0	0	0	0	0
+l13-sonnet-tests	2	0	0	0	0	0
+l13-helper-src	3	0	0	0	0	0
+l13-haiku-src-tests	15	0	0	0	0	0
+tree1c-src	19	0	0	0	0	0
+tree1c-tests	6	0	0	0	0	0
+selfbuild-src	76	2	0	0	4	0
+selfbuild-tests-dyn	205	4	0	0	1	4
+selfbuild-tests-graph	820	19	2	0	48	19
+selfbuild-tests-other	60	0	0	0	0	0
+tests-lmx	916	42	160	0	104	8
+tests-lm3(extra)	1187	21	15	0	25	18
+tests-lm2(extra)	86	1	0	0	16	0
+probes-p2911	258	28	10	0	41	8
+docs-examples	184	72	4	0	120	4
+patterns-lmx	134	7	0	0	24	22
+patterns-lm3(extra)	337	7	4	0	10	6
+patterns-lm2(extra)	1	0	0	0	0	0
+
+distinct names: 94 (OPERATOR 18, KEY/WORD 76); total occurrences 483
+top 15 by occurrences:
+     58  OPERATOR `->`
+     51  OPERATOR `:=`
+     50  OPERATOR `+`
+     29  OPERATOR `*`
+     19  KEY/WORD `x`
+     18  KEY/WORD `a\b`
+     11  OPERATOR `.:`
+     10  KEY/WORD `[0]x`
+      8  OPERATOR `[**]`
+      8  KEY/WORD `a``b`
+      7  OPERATOR `=`
+      7  KEY/WORD `a b`
+      6  OPERATOR `?:`
+      6  KEY/WORD `R\Q`
+      6  KEY/WORD `a.b`
+active lists: 61 tsv/json lines with a backquote; expectations.json 7/556 entries with an expected-output atom, 181 authority-only
+section I written to dev\pointer_forms\helper\p2911\NAMES-KEYS-I.md

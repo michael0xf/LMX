@@ -1,0 +1,14 @@
+/opt/apps/LMX/build2/opus-lw/stage-linux-s5-14/opus-linux-s5-14-graph02/graph_trans-prod.exe 0 entry 0 -- run /mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/sonnet/controls/programs/S4_addr_fixed.lm3 1 Case\run
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    run: ([3]int: s [1 2 3]) (@[3]int p (@ s)) (:= (data \ seen) 42)
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 42
+    run: ([3]int: s [1 2 3]) (@[3]int p (@ s)) (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

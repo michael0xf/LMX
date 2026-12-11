@@ -1,0 +1,7 @@
+=== na_after_close.lmx (p0 nodes — span @offset+length line:column) ===
+`x` y$
+--- p0 nodes:
+structure fields=2 ## @0+6 0:0
+  atom "`x`" ## @0+3 1:1
+  atom "y" ## @4+1 1:5
+l2_eternal_driver: 42 checks, 0 roots

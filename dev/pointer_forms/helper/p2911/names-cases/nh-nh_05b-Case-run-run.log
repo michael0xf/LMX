@@ -1,0 +1,28 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+fn: take ((const (@ (char v)))) int
+    return: 1
+end: take
+Case:
+    int: seen 0
+    run: (const ((@ (char s1))) "a+b") (:= (data \ seen) (take s1))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+end: Observed
+fn: take ((const (@ (char v)))) int
+    return: 1
+end: take
+Case:
+    int: seen 0
+    run: (const ((@ (char s1))) "a+b") (:= (data \ seen) (take s1))
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

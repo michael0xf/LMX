@@ -1,0 +1,1 @@
+str3c_empty_body interp exit 1

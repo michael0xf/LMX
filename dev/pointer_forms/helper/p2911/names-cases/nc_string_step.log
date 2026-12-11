@@ -1,0 +1,27 @@
+=== nc_string_step.lm3 === probe source:
+# nc_string_step: a string-keyed path step written as Owner:\"x" -- the most natural spelling.
+# The norm gives no written form for a string-keyed path step (norm is silent, grammar #identifiers :129
+# leaves the key to the consumer's contract); this records what P0/build answers for the attempt.
+Owner:
+    int: x 11
+Case:
+    int: seen 0
+    run:
+        data\seen := Owner:\"x"
+
+--- tool: build2/opus-lw/stage-coder-ptrfix01/opus-coder-ptrfix01-graph02/graph_trans-prod.exe (CODER-HELPER-S2-NAMES-KEYS-20261204-S2) ---
+>>> route: entry none (dir out-e)
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: C:/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/probes/names/cases/nc_string_step.lm3:9:29: missing separator before quoted token
+graph: build answered 2
+
+>>> route: entry Case\run
+un (dir out-e2)
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: C:/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/probes/names/cases/nc_string_step.lm3:9:29: missing separator before quoted token
+graph: build answered 2
+

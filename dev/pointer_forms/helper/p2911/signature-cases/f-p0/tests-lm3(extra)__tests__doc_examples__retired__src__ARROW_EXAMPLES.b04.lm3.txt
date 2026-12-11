@@ -1,0 +1,17 @@
+structure fields=6
+  atom "compose"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  atom "->"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+  structure fields=3
+    atom "int"
+    atom "->"
+    atom "int"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,8 @@
+=== sd_d2_third_separator.lmx ===
+a[1:2:3:4]
+--- p0:
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+P0 parse error 6 at 1:8: a third slice separator in an index
+[exit=1]

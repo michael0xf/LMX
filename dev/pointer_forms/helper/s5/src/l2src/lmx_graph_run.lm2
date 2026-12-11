@@ -9340,7 +9340,8 @@ fn: lmx_graph_read_formal_value (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; c.
 end: lmx_graph_read_formal_value
 
 # D-113: the refusal of a written declaration at a value formal -- ONE place for every call route (the structural receiver,
-# a call of a declared callable, the selection of declarations, a named write). A declaration written in the call in its
+# a call of a declared callable, the selection of declarations, a named write, and the reader of the actuals the emitted code
+# of a native call runs). A declaration written in the call in its
 # RECORD spelling -- a record with a declared place name, directly or in the one-field wrapper of the parenthesized actual
 # `(int: member 1)` -- is judged by the one admission of its formal as one Structure (R157): a value formal refuses it (R158),
 # as the reader's leaf branch refuses the leaf spelling. The reader's record branch reads a record's value where a formal's
@@ -9374,6 +9375,12 @@ end: lmx_graph_read_actual_value
 
 fn: lmx_graph_read_actual_value_variant (c.LmxGraph@: g; c.Lmx@: scope; c.Lmx@: code; size_t: index; @: raw; c.LmxWalkValue@: out; c.Lmx@: variant) int
     c.Lmx@: args lmx_graph_variant_arguments(g, code, variant)
+    int: status lmx_graph_call_actual_refused(g, c.lmx_graph_method_data(g, code), args, index, raw)
+    # D-113: the emitted code of a call of a declared callable reads each actual here (lm_graph_emit_call_selected) -- the
+    # fifth call route; the refusal of a written declaration at a value formal is asked first, as the interpreter asks it.
+    if: status != 0
+        return: status
+    ---
     return: lmx_graph_read_formal_value_in(g, scope, code, c.lmx_graph_method_data(g, code), args, index, raw, out, 1)
 end: lmx_graph_read_actual_value_variant
 

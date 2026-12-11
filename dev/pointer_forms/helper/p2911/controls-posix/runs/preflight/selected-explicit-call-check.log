@@ -1,0 +1,155 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: entered 0
+    int: after 0
+end: Observed
+@: Args ()
+Bad:
+    int: v 1
+    int: v 2
+    Run: (:= (Observed \ entered) v)
+end: Bad
+Good:
+    int: v 7
+    Run: (:= (Observed \ entered) v)
+end: Good
+Fix:
+    int: w 99
+end: Fix
+Producer:
+    return: @
+    make:
+        :=: (Bad [] 1) (Fix [] 0)
+        return: Args
+    end: make
+end: Producer
+Relay: (through Bad\Run())
+Use:
+    bad_comma:
+        call: Args (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: bad_comma
+    bad_semicolon:
+        call: (Args) ((@ (Bad \ Run)))
+        :=: (Observed \ after) 91
+    end: bad_semicolon
+    bad_one:
+        call: (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: bad_one
+    bad_named:
+        call: (:= code (@ (Bad \ Run))) (:= args Args)
+        :=: (Observed \ after) 91
+    end: bad_named
+    bad_stored:
+        @: Code (@ (Bad \ Run))
+        call: (Args) (Code)
+        :=: (Observed \ after) 91
+    end: bad_stored
+    address_cell:
+        @: Code (@ (Bad \ Run))
+        call: (Args) ((@ Code))
+        :=: (Observed \ after) 91
+    end: address_cell
+    bad_chain:
+        call: Args (@ (Relay \ through))
+        :=: (Observed \ after) 91
+    end: bad_chain
+    good_comma:
+        call: Args (@ (Good \ Run))
+        :=: (Observed \ after) 91
+    end: good_comma
+    replaced:
+        :=: (Bad [] 1) (Fix [] 0)
+        call: Args (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: replaced
+    effectful_args:
+        call: Producer\make() (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: effectful_args
+    effectful_later:
+        call: (:= code (@ (Bad \ Run))) (:= args Producer\make())
+        :=: (Observed \ after) 91
+    end: effectful_later
+    unused: (:= (Observed \ after) 42)
+end: Use
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: entered 0
+    int: after 0
+end: Observed
+@: Args ()
+Bad:
+    int: v 1
+    int: v 2
+    Run: (:= (Observed \ entered) v)
+end: Bad
+Good:
+    int: v 7
+    Run: (:= (Observed \ entered) v)
+end: Good
+Fix:
+    int: w 99
+end: Fix
+Producer:
+    return: @
+    make:
+        :=: (Bad [] 1) (Fix [] 0)
+        return: Args
+    end: make
+end: Producer
+Relay: (through Bad\Run())
+Use:
+    bad_comma:
+        call: Args (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: bad_comma
+    bad_semicolon:
+        call: (Args) ((@ (Bad \ Run)))
+        :=: (Observed \ after) 91
+    end: bad_semicolon
+    bad_one:
+        call: (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: bad_one
+    bad_named:
+        call: (:= code (@ (Bad \ Run))) (:= args Args)
+        :=: (Observed \ after) 91
+    end: bad_named
+    bad_stored:
+        @: Code (@ (Bad \ Run))
+        call: (Args) (Code)
+        :=: (Observed \ after) 91
+    end: bad_stored
+    address_cell:
+        @: Code (@ (Bad \ Run))
+        call: (Args) ((@ Code))
+        :=: (Observed \ after) 91
+    end: address_cell
+    bad_chain:
+        call: Args (@ (Relay \ through))
+        :=: (Observed \ after) 91
+    end: bad_chain
+    good_comma:
+        call: Args (@ (Good \ Run))
+        :=: (Observed \ after) 91
+    end: good_comma
+    replaced:
+        :=: (Bad [] 1) (Fix [] 0)
+        call: Args (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: replaced
+    effectful_args:
+        call: Producer\make() (@ (Bad \ Run))
+        :=: (Observed \ after) 91
+    end: effectful_args
+    effectful_later:
+        call: (:= code (@ (Bad \ Run))) (:= args Producer\make())
+        :=: (Observed \ after) 91
+    end: effectful_later
+    unused: (:= (Observed \ after) 42)
+end: Use
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

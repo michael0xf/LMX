@@ -1,0 +1,86 @@
+program	entry	operation	expected	phase	duplicate	seen	has_L1	verdict	source_sha256
+declaration_site_overlap		check	ok	ok			0	PASS	59f251b4710ecd2b6425fce7609c1dc2d243edb971f662450d4ee89721f3baa4
+declaration_site_overlap		run	run-2 x	run-2	x		0	PASS	59f251b4710ecd2b6425fce7609c1dc2d243edb971f662450d4ee89721f3baa4
+declaration_site_overlap		native	emit-2 x	emit-2	x		0	PASS	59f251b4710ecd2b6425fce7609c1dc2d243edb971f662450d4ee89721f3baa4
+declaration_site_overlap		forced	emit-2 x	emit-2	x		0	PASS	59f251b4710ecd2b6425fce7609c1dc2d243edb971f662450d4ee89721f3baa4
+005_duplicate_variable_rejected		check	ok	ok			0	PASS	ab7ccdb18c8c5e7e5db2dafd200734f7001c589261ec9234fffa7f212424b4e3
+A8_nil_refused		check	ok	ok		int: seen 0	0	PASS	55acb3cd55779fb878ee1dbe59cde460a55cba6c6ee23d12788f29a0b760d73f
+A8_nil_refused	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	55acb3cd55779fb878ee1dbe59cde460a55cba6c6ee23d12788f29a0b760d73f
+A8_nil_refused	Case\run	native	ok	ok			1	PASS	55acb3cd55779fb878ee1dbe59cde460a55cba6c6ee23d12788f29a0b760d73f
+A8_nil_refused	Case\run	forced	ok	ok			1	PASS	55acb3cd55779fb878ee1dbe59cde460a55cba6c6ee23d12788f29a0b760d73f
+A8_nil_called		check	ok	ok		int: seen 0	0	PASS	3d543e74cf17d84c6a24936abafdb1f5a7cf1c39387ded4cd9908a2eceb5be8e
+A8_nil_called	Case\run	run	run refusal	run-3		int: seen 0	0	PASS	3d543e74cf17d84c6a24936abafdb1f5a7cf1c39387ded4cd9908a2eceb5be8e
+R1_root_two		check	ok	ok		int: seen 0	0	PASS	1ccf2fa09b2f9a6b0019d1734e3719b46708e3650f41ad2e081d687c90c8a5d5
+R1_root_two	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	1ccf2fa09b2f9a6b0019d1734e3719b46708e3650f41ad2e081d687c90c8a5d5
+R1_root_two	Case\run	native	ok	ok			1	PASS	1ccf2fa09b2f9a6b0019d1734e3719b46708e3650f41ad2e081d687c90c8a5d5
+R1_root_two	Case\run	forced	ok	ok			1	PASS	1ccf2fa09b2f9a6b0019d1734e3719b46708e3650f41ad2e081d687c90c8a5d5
+R1_root_one		check	ok	ok		int: seen 0	0	PASS	cf172330c085acd81f8228a631b3977bc2124d18dae64455e590545b7b6686af
+R1_root_one	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	cf172330c085acd81f8228a631b3977bc2124d18dae64455e590545b7b6686af
+R1_root_one	Case\run	native	ok	ok			1	PASS	cf172330c085acd81f8228a631b3977bc2124d18dae64455e590545b7b6686af
+R1_root_one	Case\run	forced	ok	ok			1	PASS	cf172330c085acd81f8228a631b3977bc2124d18dae64455e590545b7b6686af
+R2_data_two		check	ok	ok		int: seen 0	0	PASS	41e6bf20493506aed2b2bb17dbff71527c9b7368fa8e362165acd239b941b267
+R2_data_two	Case\run	run	run-2 x	run-2	x	int: seen 0	0	PASS	41e6bf20493506aed2b2bb17dbff71527c9b7368fa8e362165acd239b941b267
+R2_data_two	Case\run	native	emit-2 x	emit-2	x		0	PASS	41e6bf20493506aed2b2bb17dbff71527c9b7368fa8e362165acd239b941b267
+R2_data_two	Case\run	forced	emit-2 x	emit-2	x		0	PASS	41e6bf20493506aed2b2bb17dbff71527c9b7368fa8e362165acd239b941b267
+R2_data_type_differs		check	ok	ok		int: seen 0	0	PASS	ef0551a90612604ecc963623153026e54fd0b8867da2e2f6b1bb2703c4c4d79e
+R2_data_type_differs	Case\run	run	run-2 x	run-2	x	int: seen 0	0	PASS	ef0551a90612604ecc963623153026e54fd0b8867da2e2f6b1bb2703c4c4d79e
+R2_data_type_differs	Case\run	native	emit-2 x	emit-2	x		0	PASS	ef0551a90612604ecc963623153026e54fd0b8867da2e2f6b1bb2703c4c4d79e
+R2_data_type_differs	Case\run	forced	emit-2 x	emit-2	x		0	PASS	ef0551a90612604ecc963623153026e54fd0b8867da2e2f6b1bb2703c4c4d79e
+R2_data_no_value		check	ok	ok		int: seen 0	0	PASS	8f6ff17cd93ac701b986f7687145294963aa1066ea4d0e8f9db4c714bcb083fe
+R2_data_no_value	Case\run	run	run-2 x	run-2	x	int: seen 0	0	PASS	8f6ff17cd93ac701b986f7687145294963aa1066ea4d0e8f9db4c714bcb083fe
+R2_data_no_value	Case\run	native	emit-2 x	emit-2	x		0	PASS	8f6ff17cd93ac701b986f7687145294963aa1066ea4d0e8f9db4c714bcb083fe
+R2_data_no_value	Case\run	forced	emit-2 x	emit-2	x		0	PASS	8f6ff17cd93ac701b986f7687145294963aa1066ea4d0e8f9db4c714bcb083fe
+R3_code_two		check	ok	ok		int: seen 0	0	PASS	28fc9b5c7337a36228eef77b3ec175fec30c67dfd130ccb4c6cc22a18035a2e9
+R3_code_two	Case\run	run	run-2 y	run-2	y	int: seen 0	0	PASS	28fc9b5c7337a36228eef77b3ec175fec30c67dfd130ccb4c6cc22a18035a2e9
+R3_code_two	Case\run	native	emit-2 y	emit-2	y		0	PASS	28fc9b5c7337a36228eef77b3ec175fec30c67dfd130ccb4c6cc22a18035a2e9
+R3_code_two	Case\run	forced	emit-2 y	emit-2	y		0	PASS	28fc9b5c7337a36228eef77b3ec175fec30c67dfd130ccb4c6cc22a18035a2e9
+R3_code_computed		check	ok	ok		int: seen 0	0	PASS	cf8702a9547e11516bca071005ab970fe4e95eb4f5c8a8e3653ad71e51b3a331
+R3_code_computed	Case\run	run	run-2 y	run-2	y	int: seen 0	0	PASS	cf8702a9547e11516bca071005ab970fe4e95eb4f5c8a8e3653ad71e51b3a331
+R3_code_computed	Case\run	native	emit-2 y	emit-2	y		0	PASS	cf8702a9547e11516bca071005ab970fe4e95eb4f5c8a8e3653ad71e51b3a331
+R3_code_computed	Case\run	forced	emit-2 y	emit-2	y		0	PASS	cf8702a9547e11516bca071005ab970fe4e95eb4f5c8a8e3653ad71e51b3a331
+R4_block_two		check	ok	ok		int: seen 0	0	PASS	72d24ac38ab319b92486f3108b84911813d6212082e93eca40f4979613cfa01a
+R4_block_two	Case\run	run	run-2 z	run-2	z	int: seen 0	0	PASS	72d24ac38ab319b92486f3108b84911813d6212082e93eca40f4979613cfa01a
+R4_block_two	Case\run	native	emit-2 z	emit-2	z		0	PASS	72d24ac38ab319b92486f3108b84911813d6212082e93eca40f4979613cfa01a
+R4_block_two	Case\run	forced	emit-2 z	emit-2	z		0	PASS	72d24ac38ab319b92486f3108b84911813d6212082e93eca40f4979613cfa01a
+R5_shadow_data		check	ok	ok		int: seen 0	0	PASS	82ebab5d18ee5dfa9ebc370163a7698922876de0587d6dfc53d218baaa7a04a3
+R5_shadow_data	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	82ebab5d18ee5dfa9ebc370163a7698922876de0587d6dfc53d218baaa7a04a3
+R5_shadow_data	Case\run	native	ok	ok			1	PASS	82ebab5d18ee5dfa9ebc370163a7698922876de0587d6dfc53d218baaa7a04a3
+R5_shadow_data	Case\run	forced	ok	ok			1	PASS	82ebab5d18ee5dfa9ebc370163a7698922876de0587d6dfc53d218baaa7a04a3
+R5_shadow_block		check	ok	ok		int: seen 0	0	PASS	1afcdd6d6e166d4726e402bf7847ae692e823bd3b22fc7d58eca9ac2dd921277
+R5_shadow_block	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	1afcdd6d6e166d4726e402bf7847ae692e823bd3b22fc7d58eca9ac2dd921277
+R5_shadow_block	Case\run	native	ok	ok			1	PASS	1afcdd6d6e166d4726e402bf7847ae692e823bd3b22fc7d58eca9ac2dd921277
+R5_shadow_block	Case\run	forced	ok	ok			1	PASS	1afcdd6d6e166d4726e402bf7847ae692e823bd3b22fc7d58eca9ac2dd921277
+R6_loop_once		check	ok	ok		int: seen 0	0	PASS	a3a1e4cd9bda2e115038b553e4559e920966f6ff31758b765023811105eb9350
+R6_loop_once	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	a3a1e4cd9bda2e115038b553e4559e920966f6ff31758b765023811105eb9350
+R6_loop_once	Case\run	native	ok	ok			1	PASS	a3a1e4cd9bda2e115038b553e4559e920966f6ff31758b765023811105eb9350
+R6_loop_once	Case\run	forced	ok	ok			1	PASS	a3a1e4cd9bda2e115038b553e4559e920966f6ff31758b765023811105eb9350
+R7_two_structures		check	ok	ok		int: seen 0	0	PASS	66c4e0b65aaf143de9b31229863782d5d720a7302b2a78e0744dbd5b6906b6e2
+R7_two_structures	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	66c4e0b65aaf143de9b31229863782d5d720a7302b2a78e0744dbd5b6906b6e2
+R7_two_structures	Case\run	native	ok	ok			1	PASS	66c4e0b65aaf143de9b31229863782d5d720a7302b2a78e0744dbd5b6906b6e2
+R7_two_structures	Case\run	forced	ok	ok			1	PASS	66c4e0b65aaf143de9b31229863782d5d720a7302b2a78e0744dbd5b6906b6e2
+R8_author_005_owner		check	ok	ok		int: seen 0	0	PASS	c3034eac48db23f3443a748a57714dfba4a903f94e890d2a50f9142d6cb9334e
+R8_author_005_owner	Case\run	run	int: seen 42	ok		int: seen 42	0	PASS	c3034eac48db23f3443a748a57714dfba4a903f94e890d2a50f9142d6cb9334e
+R8_author_005_owner	Case\run	native	ok	ok			1	PASS	c3034eac48db23f3443a748a57714dfba4a903f94e890d2a50f9142d6cb9334e
+R8_author_005_owner	Case\run	forced	ok	ok			1	PASS	c3034eac48db23f3443a748a57714dfba4a903f94e890d2a50f9142d6cb9334e
+R9_indexed_occurrence		check	ok	ok		int: seen 0	0	PASS	85975b4bb2054ccfa722706fcafa9dbb5cb7d5cba7c28500d4c63d14926b26fc
+R9_indexed_occurrence	Case\run	run	int: seen 2	ok		int: seen 2	0	PASS	85975b4bb2054ccfa722706fcafa9dbb5cb7d5cba7c28500d4c63d14926b26fc
+R9_indexed_occurrence	Case\run	native	ok	ok			1	PASS	85975b4bb2054ccfa722706fcafa9dbb5cb7d5cba7c28500d4c63d14926b26fc
+R9_indexed_occurrence	Case\run	forced	ok	ok			1	PASS	85975b4bb2054ccfa722706fcafa9dbb5cb7d5cba7c28500d4c63d14926b26fc
+two_places		check	ok	ok			0	PASS	25f72f2bfb2ea238cd2ffc56391729efbbf59792e2dc9a970294b6dcc7197751
+two_places		run	run-2 v	run-2	v		0	PASS	25f72f2bfb2ea238cd2ffc56391729efbbf59792e2dc9a970294b6dcc7197751
+two_places		native	emit-2 v	emit-2	v		0	PASS	25f72f2bfb2ea238cd2ffc56391729efbbf59792e2dc9a970294b6dcc7197751
+two_places		forced	emit-2 v	emit-2	v		0	PASS	25f72f2bfb2ea238cd2ffc56391729efbbf59792e2dc9a970294b6dcc7197751
+two_places_named		check	ok	ok			0	PASS	13c995f11a0a52724e1fe9213a3c231313a3ed8e6c51d01ac54c507bfb095250
+two_places_named		run	run-2 v	run-2	v		0	PASS	13c995f11a0a52724e1fe9213a3c231313a3ed8e6c51d01ac54c507bfb095250
+two_places_named		native	emit-2 v	emit-2	v		0	PASS	13c995f11a0a52724e1fe9213a3c231313a3ed8e6c51d01ac54c507bfb095250
+two_places_named		forced	emit-2 v	emit-2	v		0	PASS	13c995f11a0a52724e1fe9213a3c231313a3ed8e6c51d01ac54c507bfb095250
+selected_sibling		check	ok	ok		int: seen 0	0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\plain	run	run-2 v	run-2	v	int: seen 0	0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\plain	native	emit-2 v	emit-2	v		0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\plain	forced	emit-2 v	emit-2	v		0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\named	run	run-2 v	run-2	v	int: seen 0	0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\named	native	emit-2 v	emit-2	v		0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\named	forced	emit-2 v	emit-2	v		0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\keep	run	int: seen 42	ok		int: seen 42	0	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\keep	native	ok	ok			1	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d
+selected_sibling	Use\keep	forced	ok	ok			1	PASS	8d6eb6538666e046a8cf546fc73bdd93c43fa7812c3f3d34a3eeb14d49fbc31d

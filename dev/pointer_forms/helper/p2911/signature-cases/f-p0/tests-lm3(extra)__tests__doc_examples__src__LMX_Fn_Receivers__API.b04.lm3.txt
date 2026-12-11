@@ -1,0 +1,29 @@
+structure fields=9
+  frame head="@" body=structure fields=2
+    atom "unary"
+    frame head="`->`" body=structure fields=2
+      structure fields=1
+        atom "int"
+      structure fields=1
+        atom "int"
+  frame head="@" body=structure fields=2
+    atom "binary"
+    structure fields=4
+      atom "int"
+      atom "->"
+      atom "int"
+      atom "int"
+  frame head="@" body=structure fields=2
+    atom "procedure"
+    frame head="`->`" body=structure fields=2
+      structure fields=1
+        atom "int"
+      structure fields=1
+        atom "void"
+  atom "f"
+  atom "::"
+  atom "int"
+  atom "->"
+  atom "int"
+  atom "int"
+l2_eternal_driver: 42 checks, 0 roots

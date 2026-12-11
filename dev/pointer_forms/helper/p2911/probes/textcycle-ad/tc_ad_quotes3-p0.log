@@ -1,0 +1,80 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+structure fields=1
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=5
+      frame head="const" body=structure fields=2
+        frame head="@" body=structure fields=2
+          atom "char"
+          atom "s"
+        atom """"a""""b""""
+      frame head="int" body=structure fields=2
+        atom "n"
+        atom "0"
+      frame head="while" body=structure fields=7
+        atom "s"
+        atom "["
+        atom "n"
+        atom "]"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="n" body=structure fields=3
+            atom "n"
+            atom "+"
+            atom "1"
+      frame head="if" body=structure fields=4
+        atom "n"
+        atom "!="
+        atom "5"
+        structure fields=1
+          frame head="data\seen" body=structure fields=1
+            atom "1"
+      frame head="if" body=structure fields=42
+        atom "s"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "!="
+        atom "97"
+        atom "||"
+        atom "s"
+        atom "["
+        atom "1"
+        atom "]"
+        atom "!="
+        atom "34"
+        atom "||"
+        atom "s"
+        atom "["
+        atom "2"
+        atom "]"
+        atom "!="
+        atom "34"
+        atom "||"
+        atom "s"
+        atom "["
+        atom "3"
+        atom "]"
+        atom "!="
+        atom "34"
+        atom "||"
+        atom "s"
+        atom "["
+        atom "4"
+        atom "]"
+        atom "!="
+        atom "98"
+        atom "||"
+        atom "s"
+        atom "["
+        atom "5"
+        atom "]"
+        atom "!="
+        atom "0"
+        structure fields=1
+          frame head="data\seen" body=structure fields=1
+            atom "2"
+l2_eternal_driver: 1 failed of 41

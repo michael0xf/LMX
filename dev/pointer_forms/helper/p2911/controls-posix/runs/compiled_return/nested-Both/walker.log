@@ -1,0 +1,71 @@
+['/opt/apps/LMX/build2/opus-lw/stage-linux-s5-10/opus-linux-s5-10-graph02/graph_trans-prod.exe', '0', 'entry', '4', '--', 'run', '/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/codex/p2911/compiled-nested-call-contract.lm3', '1', 'Both']
+GRAPH-BEFORE-BEGIN
+Seen:
+    size_t: before 0
+    size_t: after 0
+    int: bodies 0
+    int: producers 0
+    int: edited 0
+end: Seen
+Wide:
+    size_t: value 3000000000
+end: Wide
+fn: choose (size_t: x) size_t
+    :=: (Seen \ bodies) ((Seen \ bodies) + 1)
+    return: x
+end: choose
+fn: effect () size_t
+    :=: (Seen \ producers) ((Seen \ producers) + 1)
+    return: (Wide \ value)
+end: effect
+fn: changed (int: x) int
+    return: x
+end: changed
+fn: toggle () size_t
+    :=: (Seen \ producers) ((Seen \ producers) + 1)
+    :=: (choose [] 0) (changed [] 0)
+    :=: (Seen \ edited) 1
+    return: (Wide \ value)
+end: toggle
+Trial: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (effect)))
+Both: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (effect [] 1) (changed [] 1)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (effect)))
+During: (:= (Seen \ before) (choose (effect))) (:= (Seen \ after) (choose (toggle)))
+Grouped: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (((effect)))))
+Removed: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (effect [] 1) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (effect)))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Seen:
+    size_t: before 3000000000
+    size_t: after 0
+    int: bodies 1
+    int: producers 2
+    int: edited 1
+end: Seen
+Wide:
+    size_t: value 3000000000
+end: Wide
+fn: choose (size_t: x) size_t
+    :=: (Seen \ bodies) ((Seen \ bodies) + 1)
+    return: x
+end: choose
+fn: effect () size_t
+    :=: (Seen \ producers) ((Seen \ producers) + 1)
+    return: (Wide \ value)
+end: effect
+fn: changed (int: x) int
+    return: x
+end: changed
+fn: toggle () size_t
+    :=: (Seen \ producers) ((Seen \ producers) + 1)
+    :=: (choose [] 0) (changed [] 0)
+    :=: (Seen \ edited) 1
+    return: (Wide \ value)
+end: toggle
+Trial: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (effect)))
+Both: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (effect [] 1) (changed [] 1)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (effect)))
+During: (:= (Seen \ before) (choose (effect))) (:= (Seen \ after) (choose (toggle)))
+Grouped: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (((effect)))))
+Removed: (:= (Seen \ before) (choose (effect))) (:= (choose [] 0) (changed [] 0)) (:= (effect [] 1) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (choose (effect)))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+graph: run answered 4

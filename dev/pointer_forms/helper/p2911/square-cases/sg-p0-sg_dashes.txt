@@ -1,0 +1,20 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+structure fields=2
+  frame head="fn" body=structure fields=2
+    atom "f"
+    structure fields=2
+      frame head="[3]int" body=structure fields=2
+        atom "v"
+        Square structure fields=3
+          atom "1"
+          atom "2"
+          atom "3"
+      frame head="x" body=structure fields=4
+        atom "v"
+        atom "["
+        atom "1"
+        atom "]"
+  frame head="int" body=structure fields=2
+    atom "y"
+    atom "2"
+l2_eternal_driver: 1 failed of 41

@@ -1,0 +1,8 @@
+=== na_linebreak.lmx (p0 nodes — span @offset+length line:column) ===
+`a$
+b`$
+--- p0 nodes:
+structure fields=1 ## @0+6 0:0
+  atom "`a
+b`" ## @0+5 1:1
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,27 @@
+FAIL [R0's program] producer count is the translation-known number of qualified roots
+structure fields=4 ##
+  frame head="int" body=structure fields=2 ## {COLON INLINE}
+    atom "a" ##
+    atom "2" ##
+  MIX structure fields=1 ## [MIX]
+    frame head="color" body=structure fields=1 ## [DOCUMENT] {COLON INLINE}
+      atom "red" ##
+  frame head="int" body=structure fields=2 ## {COLON INLINE}
+    atom "b" ##
+    atom "3" ##
+  frame head="Case" body=structure fields=3 ## {COLON}
+    frame head="int" body=structure fields=2 ## {COLON INLINE}
+      atom "s" ##
+      atom "0" ##
+    frame head="s" body=structure fields=3 ## {INLINE ASSIGN}
+      atom "a" ##
+      atom "+" ##
+      atom "b" ##
+    frame head="f" body=structure fields=2 ## {COMPACT}
+      structure fields=1 ## [SEMICOLON]
+        atom "1" ## [SEP]
+      structure fields=1 ##
+        atom "2" ##
+    Tail cutter trailer spelling="end" fields=1 ## {CUTTER COLON}
+      atom "Case" ##
+l2_eternal_driver: 1 failed of 41

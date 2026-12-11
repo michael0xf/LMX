@@ -1,0 +1,49 @@
+=== b_matrix_dot_row p0
+structure fields=1
+  frame head="Case" body=structure fields=4
+    frame head="[2][3]int" body=structure fields=2
+      atom "matrix"
+      Square structure fields=2
+        structure fields=3
+          atom "0"
+          atom "0"
+          atom "0"
+        structure fields=3
+          atom "0"
+          atom "0"
+          atom "0"
+    frame head="[3]int" body=structure fields=2
+      atom "row"
+      Square structure fields=3
+        atom "10"
+        atom "20"
+        atom "30"
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=10
+      atom "matrix"
+      atom "["
+      structure fields=1
+        atom ":"
+      atom "]"
+      atom "["
+      structure fields=1
+        atom ":"
+      atom "]"
+      atom ".:"
+      atom "row"
+      frame head="data\seen" body=structure fields=7
+        atom "matrix"
+        atom "["
+        atom "0"
+        atom "]"
+        atom "["
+        atom "0"
+        atom "]"
+l2_eternal_driver: 42 checks, 0 roots
+=== b_matrix_dot_row check
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: 7:16: slice requires its expression projection
+graph: build answered 2

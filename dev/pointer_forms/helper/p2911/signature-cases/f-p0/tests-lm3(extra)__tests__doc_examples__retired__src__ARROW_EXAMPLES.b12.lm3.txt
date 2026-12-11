@@ -1,0 +1,11 @@
+structure fields=9
+  atom "Binary"
+  atom "::"
+  atom "int"
+  atom "->"
+  atom "int"
+  atom "int"
+  atom "AnotherBinary"
+  atom "::"
+  atom "Binary"
+l2_eternal_driver: 42 checks, 0 roots

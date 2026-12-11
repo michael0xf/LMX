@@ -1,0 +1,10 @@
+=== b_dot_colon p0
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+P0 parse error 6 at 6:11: unexpected dot before a designator; write .(expression)op for depth
+=== b_dot_colon check
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: dev/pointer_forms/helper/p2911/probes/grouping/cases/b_dot_colon.lmx:6:11: unexpected dot before a designator; write .(expression)op for depth
+graph: build answered 2

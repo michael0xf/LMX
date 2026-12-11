@@ -1,0 +1,6 @@
+case	class	rc1	rc2	src_eq_print1	print1_eq_print2	nodes_eq	rc_nodes	sha	err1	err2
+call_line_bracket_in_string.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	24a2ec08b1eb		P0 parse error 18 at 2:14: missing separator before quoted token
+call_line_string_with_paren.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	0399fdf972d6		P0 parse error 18 at 2:14: missing separator before quoted token
+empty_vertical_body.lmx	REPARSE_REFUSED	0	1	0	0	0	0/1	391b9b390159		P0 parse error 18 at 2:14: missing separator before quoted token
+group_two_level_drop_refused.lmx	REFUSED	1							P0 parse error 13 at 5:5: source level decrease must be one step unless a tail cutter is used	
+parenthesis_fence_trailing_text_refused.lmx	REFUSED	1							P0 parse error 26 at 4:5: dash delimiter line must contain only the dash fence, whitespace, or a line comment	

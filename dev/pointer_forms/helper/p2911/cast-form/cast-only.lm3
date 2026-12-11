@@ -1,0 +1,5 @@
+# record 2 alone: cast: int x, no trailing write
+Case:
+    int: seen 0
+    run:
+        cast: int x

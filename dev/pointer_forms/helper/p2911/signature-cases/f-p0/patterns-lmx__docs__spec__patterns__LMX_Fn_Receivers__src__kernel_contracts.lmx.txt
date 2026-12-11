@@ -1,0 +1,174 @@
+structure fields=57
+  atom "FxKernelSignatureAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "subject"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelNormalizeTypeAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "token"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelSignatureDataAPI"
+  atom "::"
+  structure fields=4
+    frame head="@" body=structure fields=1
+      atom "inputs"
+    frame head="@" body=structure fields=1
+      atom "result"
+    frame head="@" body=structure fields=1
+      atom "labels"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelCallableAPI"
+  atom "::"
+  structure fields=7
+    frame head="@" body=structure fields=1
+      atom "contract"
+    frame head="@" body=structure fields=1
+      atom "labels"
+    frame head="@" body=structure fields=1
+      atom "bodyGraph"
+    frame head="@" body=structure fields=1
+      atom "state"
+    frame head="@" body=structure fields=1
+      atom "failures"
+    frame head="@" body=structure fields=1
+      atom "policy"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelAttemptAPI"
+  atom "::"
+  structure fields=4
+    frame head="@" body=structure fields=1
+      atom "operation"
+    frame head="@" body=structure fields=1
+      atom "args"
+    frame head="@" body=structure fields=1
+      atom "failures"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelRaiseAPI"
+  atom "::"
+  structure fields=2
+    frame head="[]char" body=structure fields=1
+      atom "name"
+    frame head="@" body=structure fields=1
+      atom "payload"
+  atom "FxKernelFieldNamesAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelRenameFieldsAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "target"
+    frame head="@" body=structure fields=1
+      atom "indices"
+    frame head="@" body=structure fields=1
+      atom "labels"
+  atom "FxKernelAcceptsRequirementAPI"
+  atom "::"
+  structure fields=4
+    frame head="@" body=structure fields=1
+      atom "candidate"
+    frame head="@" body=structure fields=1
+      atom "requirement"
+    frame head="@" body=structure fields=2
+      atom "consumer"
+      atom "0"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "FxKernelCurrentCallAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "owner"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelFrameSlotAPI"
+  atom "::"
+  structure fields=4
+    frame head="@" body=structure fields=1
+      atom "frame"
+    frame head="int" body=structure fields=1
+      atom "index"
+    frame head="int" body=structure fields=1
+      atom "demand"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelPrepareAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "operation"
+    frame head="@" body=structure fields=1
+      atom "entries"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelEnterAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "frame"
+    frame head="@" body=structure fields=1
+      atom "failures"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelReleaseCallAPI"
+  atom "::"
+  structure fields=1
+    frame head="@" body=structure fields=1
+      atom "frame"
+  atom "FxKernelOperandDepthContextAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "frame"
+    frame head="@" body=structure fields=1
+      atom "arguments"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayInfoAPI"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayReadAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "source"
+    frame head="int" body=structure fields=1
+      atom "index"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayAdmitAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "target"
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "@"
+  atom "FxKernelArrayWriteAPI"
+  atom "::"
+  structure fields=3
+    frame head="@" body=structure fields=1
+      atom "target"
+    frame head="int" body=structure fields=1
+      atom "index"
+    frame head="@" body=structure fields=1
+      atom "value"
+l2_eternal_driver: 42 checks, 0 roots

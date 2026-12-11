@@ -1,0 +1,51 @@
+GRAPH-BEFORE-BEGIN
+---
+    Observed:
+        int: done 0
+        int: taken 0
+    end: Observed
+---
+sub: main () (
+    ([3]int: v [7 8 9])
+    int: done 0
+    int: taken 0
+)
+    :=: (data \ taken) (v [] 1)
+    :=: (data \ done) 1
+end: main
+main:
+int: done ((main \ data) \ done)
+int: taken ((main \ data) \ taken)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ done) done
+    :=: ((shared \ Observed) \ taken) taken
+end: observe
+observe:
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+---
+    Observed:
+        int: done 1
+        int: taken 8
+    end: Observed
+---
+sub: main () (
+    ([3]int: v [7 8 9])
+    int: done 0
+    int: taken 0
+)
+    :=: (data \ taken) (v [] 1)
+    :=: (data \ done) 1
+end: main
+main:
+int: done ((main \ data) \ done)
+int: taken ((main \ data) \ taken)
+sub: observe ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ done) done
+    :=: ((shared \ Observed) \ taken) taken
+end: observe
+observe:
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

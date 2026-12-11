@@ -1,0 +1,64 @@
+=== nc_occurrence.lm3 === probe source:
+# nc_occurrence: two same-named fields and the occurrence index S\[n]field (semantics #fields; check 3).
+# Expected: \[1]x reads 22, the write to \[0]x leaves it, seen = 22*100 + 33 = 2233.
+Owner:
+    int: x 11
+    int: x 22
+Case:
+    int: seen 0
+    run:
+        data\seen := Owner\[1]x
+        Owner\[0]x := 33
+        data\seen := data\seen * 100 + Owner\[0]x
+
+--- tool: build2/opus-lw/stage-coder-ptrfix01/opus-coder-ptrfix01-graph02/graph_trans-prod.exe (CODER-HELPER-S2-NAMES-KEYS-20261204-S2) ---
+>>> route: entry none (dir out-e)
+GRAPH-BEFORE-BEGIN
+Owner:
+    int: x 11
+    int: x 22
+end: Owner
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (Owner \ [1]x)) (:= (Owner \ [0]x) 33) (:= (data \ seen) (((data \ seen) * 100) + (Owner \ [0]x)))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Owner:
+    int: x 11
+    int: x 22
+end: Owner
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (Owner \ [1]x)) (:= (Owner \ [0]x) 33) (:= (data \ seen) (((data \ seen) * 100) + (Owner \ [0]x)))
+end: Case
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3
+
+>>> route: entry Case\run
+un (dir out-e2)
+GRAPH-BEFORE-BEGIN
+Owner:
+    int: x 11
+    int: x 22
+end: Owner
+Case:
+    int: seen 0
+    run: (:= (data \ seen) (Owner \ [1]x)) (:= (Owner \ [0]x) 33) (:= (data \ seen) (((data \ seen) * 100) + (Owner \ [0]x)))
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Owner:
+    int: x 33
+    int: x 22
+end: Owner
+Case:
+    int: seen 2233
+    run: (:= (data \ seen) (Owner \ [1]x)) (:= (Owner \ [0]x) 33) (:= (data \ seen) (((data \ seen) * 100) + (Owner \ [0]x)))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+

@@ -1,0 +1,16 @@
+# #callable-observations C11: a supply impossible by names contains an actual with an effect: the form check refuses before
+# that effect (book #declaration-selection).
+# Migration (K4, coder 4 Dec 2026): the values are unchanged by the norm; the print of the comma-separated actuals is regenerated (the plan, the separator ";").
+(
+    Observed:
+        int: seen 0
+)
+fn: tick () int
+    @: shared node[0]
+    shared\Observed\seen := shared\Observed\seen + 1
+    return: 3
+fn: f (int: a) int
+    return: a
+sub: main ()
+    f(tick(), z := 3)
+main()

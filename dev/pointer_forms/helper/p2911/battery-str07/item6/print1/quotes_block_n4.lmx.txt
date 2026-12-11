@@ -1,0 +1,9 @@
+structure fields=1
+  frame head="doc" body=structure fields=1
+    atom "line one
+===
+=====
+======"
+    Tail cutter trailer spelling="end" fields=1
+      atom "doc"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,9 @@
+structure fields=5
+  atom "thunkFactory"
+  atom "::"
+  atom "int"
+  atom "->"
+  structure fields=1
+    frame head="`->`" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

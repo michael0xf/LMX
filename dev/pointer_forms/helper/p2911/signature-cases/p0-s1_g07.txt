@@ -1,0 +1,21 @@
+structure fields=1
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=7
+      atom "S"
+      atom "::"
+      structure fields=3
+        frame head="int" body=structure fields=1
+          atom "a"
+        frame head="int" body=structure fields=1
+          atom "b"
+        frame head="return" body=structure fields=1
+          atom "int"
+      atom "F"
+      atom "::"
+      atom "S"
+      frame head="data\seen" body=structure fields=1
+        atom "42"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,143 @@
+structure fields=1
+  frame head="OsCase" body=structure fields=7
+    frame head="return" body=structure fields=1
+      atom "int"
+    atom "UnaryInt"
+    atom "::"
+    structure fields=2
+      frame head="int" body=structure fields=1
+        atom "x"
+      frame head="return" body=structure fields=1
+        atom "int"
+    frame head="AdderProduct" body=structure fields=2
+      frame head="int" body=structure fields=2
+        atom "offset"
+        atom "0"
+      frame head="Apply" body=structure fields=3
+        frame head="int" body=structure fields=1
+          atom "x"
+        frame head="return" body=structure fields=1
+          atom "int"
+        frame head="run" body=structure fields=1
+          frame head="return" body=structure fields=3
+            atom "offset"
+            atom "+"
+            atom "x"
+          Tail cutter trailer spelling="end" fields=1
+            atom "run"
+        Tail cutter trailer spelling="end" fields=1
+          atom "Apply"
+      Tail cutter trailer spelling="end" fields=1
+        atom "AdderProduct"
+    frame head="os" body=structure fields=2
+      frame head="win" body=structure fields=1
+        frame head="Make" body=structure fields=3
+          frame head="int" body=structure fields=1
+            atom "n"
+          frame head="return" body=structure fields=2
+            atom "@"
+            atom "UnaryInt"
+          frame head="run" body=structure fields=4
+            frame head="@" body=structure fields=2
+              atom "product"
+              structure fields=1
+                frame head="merge" body=structure fields=2
+                  structure fields=2
+                    atom "@"
+                    atom "AdderProduct"
+                  structure fields=1
+                    structure fields=0
+            frame head="@" body=structure fields=2
+              atom "owner"
+              frame head="parent" body=structure fields=4
+                atom "@"
+                atom "product"
+                atom "\"
+                atom "Apply"
+            frame head="owner\offset" body=structure fields=1
+              atom "n"
+            frame head="return" body=structure fields=6
+              atom "@"
+              atom "product"
+              atom "\"
+              atom "Apply"
+              atom "\"
+              atom "run"
+            Tail cutter trailer spelling="end" fields=1
+              atom "run"
+          Tail cutter trailer spelling="end" fields=1
+            atom "Make"
+        Tail cutter trailer spelling="end" fields=1
+          atom "win"
+      frame head="default" body=structure fields=1
+        frame head="Make" body=structure fields=3
+          frame head="int" body=structure fields=1
+            atom "n"
+          frame head="return" body=structure fields=2
+            atom "@"
+            atom "UnaryInt"
+          frame head="run" body=structure fields=4
+            frame head="@" body=structure fields=2
+              atom "product"
+              structure fields=1
+                frame head="merge" body=structure fields=2
+                  structure fields=2
+                    atom "@"
+                    atom "AdderProduct"
+                  structure fields=1
+                    structure fields=0
+            frame head="@" body=structure fields=2
+              atom "owner"
+              frame head="parent" body=structure fields=4
+                atom "@"
+                atom "product"
+                atom "\"
+                atom "Apply"
+            frame head="owner\offset" body=structure fields=1
+              atom "n"
+            frame head="return" body=structure fields=6
+              atom "@"
+              atom "product"
+              atom "\"
+              atom "Apply"
+              atom "\"
+              atom "run"
+            Tail cutter trailer spelling="end" fields=1
+              atom "run"
+          Tail cutter trailer spelling="end" fields=1
+            atom "Make"
+        Tail cutter trailer spelling="end" fields=1
+          atom "default"
+      Tail cutter trailer spelling="end" fields=1
+        atom "os"
+    frame head="run" body=structure fields=5
+      frame head="@UnaryInt" body=structure fields=2
+        atom "add5"
+        frame head="Make\run" body=structure fields=1
+          atom "5"
+      frame head="@UnaryInt" body=structure fields=2
+        atom "add9"
+        frame head="Make\run" body=structure fields=1
+          atom "9"
+      frame head="if" body=structure fields=4
+        frame head="add5" body=structure fields=1
+          atom "2"
+        atom "!="
+        atom "7"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "81"
+      frame head="if" body=structure fields=4
+        frame head="add9" body=structure fields=1
+          atom "2"
+        atom "!="
+        atom "11"
+        structure fields=1
+          frame head="return" body=structure fields=1
+            atom "82"
+      frame head="return" body=structure fields=1
+        frame head="add5" body=structure fields=1
+          atom "2"
+    Tail cutter trailer spelling="end" fields=1
+      atom "OsCase"
+l2_eternal_driver: 42 checks, 0 roots

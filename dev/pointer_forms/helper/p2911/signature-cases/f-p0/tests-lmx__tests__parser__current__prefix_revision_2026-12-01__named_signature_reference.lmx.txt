@@ -1,0 +1,40 @@
+structure fields=5
+  atom "PairSignature"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=1
+      atom "left"
+    frame head="int" body=structure fields=1
+      atom "right"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="Backend" body=structure fields=4
+    frame head="int" body=structure fields=1
+      atom "right"
+    frame head="int" body=structure fields=1
+      atom "left"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="encode" body=structure fields=1
+      frame head="return" body=structure fields=5
+        atom "right"
+        atom "*"
+        atom "10"
+        atom "+"
+        atom "left"
+  frame head="Checks" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="demo" body=structure fields=2
+      frame head="@PairSignature" body=structure fields=4
+        atom "chosen"
+        atom "Backend"
+        atom "\"
+        atom "encode"
+      frame head="return" body=structure fields=1
+        frame head="chosen" body=structure fields=2
+          frame head="left" body=structure fields=1
+            atom "2"
+          frame head="right" body=structure fields=1
+            atom "7"
+l2_eternal_driver: 42 checks, 0 roots

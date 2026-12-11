@@ -1,0 +1,239 @@
+T01_accept | exit 0 int: seen 42 | as expected
+T01_absent | run 4 int: seen 0 | DIFFERS
+T01_assign | run 4 int: seen 0 | DIFFERS
+T02_accept | exit 0 int: seen 42 | as expected
+T02_absent | run 5 int: seen 0 | DIFFERS
+T02_assign | exit 0 int: seen 42 | as expected
+T03_accept | exit 0 int: seen 42 | as expected
+T03_instance | exit 0 int: seen 42 | as expected
+T04_accept | exit 0 int: seen 42 | as expected
+T04_instance | exit 0 int: seen 42 | as expected
+T05_accept | run 4 int: seen 0 | DIFFERS
+T05_identity | run 4 int: seen 0 | DIFFERS
+T06_accept | run 3 int: seen 0 | DIFFERS
+T07_accept | exit 0 int: seen 42 | as expected
+T07_values | exit 0 int: seen 133 | as expected
+T08_accept | exit 0 int: seen 42 | as expected
+S1_empty | run 4 int: seen 0 | DIFFERS
+S1_null | run 4 int: seen 0 | DIFFERS
+C01_accept | exit 0 int: seen 42 | as expected
+C01_absent | run 5 int: seen 0 | DIFFERS
+C02_accept | exit 0 int: seen 42 | as expected
+C02_absent | run 5 int: seen 0 | DIFFERS
+C03_accept | exit 0 int: seen 42 | as expected
+C03_instance | exit 0 int: seen 42 | as expected
+C04_accept | exit 0 int: seen 42 | as expected
+C04_absent | run 5 int: seen 0 | DIFFERS
+C04_address | run 4 int: seen 0 | DIFFERS
+C05_accept | exit 0 int: seen 42 | as expected
+C05_instance | exit 0 int: seen 42 | as expected
+C06_accept | exit 0 int: seen 42 | as expected
+C06_instance | exit 0 int: seen 42 | as expected
+C07_accept | exit 0 int: seen 42 | as expected
+C07_instance | exit 0 int: seen 42 | as expected
+C08_accept | exit 0 int: seen 42 | as expected
+C08_instance | exit 0 int: seen 42 | as expected
+C09_accept | exit 0 int: seen 42 | as expected
+C09_instance | exit 0 int: seen 42 | as expected
+C10_accept | exit 0 int: seen 42 | as expected
+C10_instance | exit 0 int: seen 42 | as expected
+C11_accept | exit 0 int: seen 42 | as expected
+C11_instance | exit 0 int: seen 42 | as expected
+C12_accept | exit 0 int: seen 42 | as expected
+C12_absent | run 5 int: seen 0 | DIFFERS
+C13_accept | exit 0 int: seen 42 | as expected
+C13_instance | exit 0 int: seen 42 | as expected
+C14_accept | exit 0 int: seen 42 | as expected
+C14_absent | run 4 int: seen 0 | DIFFERS
+C_order | exit 0 int: seen 42 | as expected
+C15_accept | exit 0 int: seen 42 | as expected
+C15_read | exit 0 int: seen 42 | as expected
+C15_write | exit 0 int: seen 42 | as expected
+D01_accept | exit 0 int: seen 42 | as expected
+D02_accept | exit 0 int: seen 42 | as expected
+D02_same_type | exit 0 int: seen 42 | as expected
+D03_accept | exit 0 int: seen 42 | as expected
+D03_same_type | exit 0 int: seen 42 | as expected
+D04_accept | exit 0 int: seen 42 | as expected
+D04_same_type | exit 0 int: seen 0 | DIFFERS
+D05_accept | exit 0 int: seen 42 | as expected
+D05_same_type | exit 0 int: seen 42 | as expected
+D06_accept | exit 0 int: seen 42 | as expected
+D06_same_type | exit 0 int: seen 42 | as expected
+D07_accept | exit 0 int: seen 42 | as expected
+D07_same_type | exit 0 int: seen 42 | as expected
+D08_accept | exit 0 int: seen 42 | as expected
+D08_instance | exit 0 int: seen 42 | as expected
+D09_accept | exit 0 int: seen 42 | as expected
+D09_same_type | exit 0 int: seen 42 | as expected
+L08_accept | exit 0 int: seen 42 | as expected
+L08_absent | run 5 int: seen 0 | DIFFERS
+L08_later | exit 0 int: seen 42 | as expected
+L01_null | run 4 int: seen 0 | DIFFERS
+L02_target | exit 0 int: seen 42 | as expected
+L03_null | run 4 int: seen 0 | DIFFERS
+L04_target | run 2 int: seen 0 | DIFFERS
+L04_refusal | run 2 int: seen 0 | as expected
+L09_method | exit 0 int: seen 42 | as expected
+L10_address | exit 0 int: seen 42 | as expected
+L05_accept | exit 0 int: seen 42 | as expected
+L05_absent | run 5 int: seen 0 | DIFFERS
+L06_accept | exit 0 int: seen 42 | as expected
+L06_absent | run 5 int: seen 0 | DIFFERS
+L07_null | run 4 int: seen 0 | DIFFERS
+Q01_accept | run 3 int: seen 0 | DIFFERS
+Q01_instance | run 3 int: seen 0 | DIFFERS
+Q01_same_type | run 3 int: seen 0 | DIFFERS
+Q02_accept | run 3 int: seen 0 | DIFFERS
+Q02_absent | run 3 int: seen 0 | DIFFERS
+Q02_same_type | run 3 int: seen 0 | DIFFERS
+Q_order | run 3 int: seen 0 | DIFFERS
+Z01_accept | exit 0 int: seen 42 | as expected
+Z01_instance | exit 0 int: seen 42 | as expected
+Z01_same_type | exit 0 int: seen 42 | as expected
+Z01_open | exit 0 int: seen 42 | as expected
+Z02_empty | run 4 int: seen 0 | DIFFERS
+Z03_empty | run 4 int: seen 0 | DIFFERS
+Z04_empty | run 4 int: seen 0 | DIFFERS
+E1_same_type | exit 0 int: seen 42 | as expected
+E2_same_type | exit 0 int: seen 42 | as expected
+E3_same_type | run 1 int: seen 0 | DIFFERS
+E4_same_type | exit 0 int: seen 42 | as expected
+E5_order | exit 0 int: seen 42 | as expected
+G1_length_refused | run 4 int: seen 0 | as expected
+G1_same_length | exit 0 int: seen 42 | as expected
+G1_keeps | exit 0 int: seen 42 | as expected
+G2_refused | run 4 int: seen 0 | as expected
+G3_length_refused | run 4 int: seen 0 | as expected
+G3_same_length | exit 0 int: seen 42 | as expected
+G4_refused | run 4 int: seen 0 | as expected
+G5_refused | run 4 int: seen 0 | as expected
+G10_admits | exit 0 int: seen 42 | as expected
+G11_refused | run 4 int: seen 0 | as expected
+G6_length_refused | run 4 int: seen 0 | as expected
+G6_same_length | exit 0 int: seen 42 | as expected
+G7_refused | run 4 int: seen 0 | as expected
+G8_admits | exit 0 int: seen 42 | as expected
+G9_refused | run 4 int: seen 0 | as expected
+P1_published | run 5 int: seen 0 | DIFFERS
+P2_published_absent | run 2 int: seen 0 | DIFFERS
+V1_accept | exit 0 int: seen 42 | as expected
+V2_same_type | exit 0 int: seen 42 | as expected
+V3_same_type | build answered 2  | as expected
+V3p_same_type | exit 0 int: seen 42 | as expected
+V4_length_refused | run 4 int: seen 0 | as expected
+V4_empty_source | exit 0 int: seen 42 | as expected
+V5_refused | run 4 int: seen 0 | as expected
+V6_differs | exit 0 int: seen 42 | as expected
+V7_refused | run 4 int: seen 0 | as expected
+V8_double | exit 0 int: seen 42 | as expected
+V8b_length | exit 0 int: seen 42 | as expected
+V8c_read | run 1 int: seen 0 | DIFFERS
+V8d_write | run 1 int: seen 0 | DIFFERS
+V8e_neighbour | run 1 int: seen 0 | DIFFERS
+V8f_write_print | exit 0 int: seen 42 | as expected
+V8g_int_write | exit 0 int: seen 42 | as expected
+V8h_int_write_var | exit 0 int: seen 42 | as expected
+V9_length_refused | run 4 int: seen 0 | as expected
+V10_refused | run 4 int: seen 0 | as expected
+S3_copy_local | exit 0 int: seen 42 | as expected
+S3_source_independent | exit 0 int: seen 42 | as expected
+S3_self | exit 0 int: seen 42 | as expected
+S3_double_row | exit 0 int: seen 42 | as expected
+S3_copy_data_path | exit 0 int: seen 42 | as expected
+S3_copy_structure_path | exit 0 int: seen 42 | as expected
+S3_mismatch_no_write | run 4 int: seen 0 | as expected
+S3_element_pair | exit 0 int: seen 42 | as expected
+S3_element_refused_no_write | run 11 int: seen 0 | as expected
+S3_retained_actual | exit 0 int: seen 42 | as expected
+A1_dynamic_empty | exit 0 int: seen 42 | as expected
+A1_capacity_zero | run 3 int: seen 0 | DIFFERS
+A1_required | exit 0 int: seen 42 | as expected
+A1_typeof | exit 0 int: seen 42 | as expected
+A2_fixed_write_read | exit 0 int: seen 42 | as expected
+A2_fixed_length | exit 0 int: seen 42 | as expected
+A3_zero_fixed | exit 0 int: seen 42 | as expected
+A4_dynamic_reserve | run 3 int: seen 0 | DIFFERS
+A5_computed_fixed | exit 0 int: seen 42 | as expected
+A6_axes_without_lengths | exit 0 int: seen 42 | as expected
+A7_pointer_absent | run 5 int: seen 0 | DIFFERS
+A8_nil_refused | exit 0 int: seen 42 | as expected
+A8_nil_called | run 3 int: seen 0 | as expected
+A9_void_fixed_refused | build answered 2  | as expected
+A10_void_zero_fixed | exit 0 int: seen 42 | as expected
+A11_void_dynamic_empty | exit 0 int: seen 42 | as expected
+R1_root_two | exit 0 int: seen 42 | as expected
+R1_root_one | exit 0 int: seen 42 | as expected
+R2_data_two | run 2 int: seen 0 | as expected
+R2_data_type_differs | run 2 int: seen 0 | as expected
+R2_data_no_value | run 2 int: seen 0 | as expected
+R3_code_two | run 2 int: seen 0 | as expected
+R3_code_computed | run 2 int: seen 0 | as expected
+R4_block_two | run 2 int: seen 0 | as expected
+R5_shadow_data | exit 0 int: seen 42 | as expected
+R5_shadow_block | exit 0 int: seen 42 | as expected
+R6_loop_once | exit 0 int: seen 42 | as expected
+R7_two_structures | exit 0 int: seen 42 | as expected
+R8_author_005_owner | exit 0 int: seen 42 | as expected
+R9_indexed_occurrence | exit 0 int: seen 2 | as expected
+S4_addr_array | exit 0 int: seen 42 | as expected
+S4_addr_fixed | exit 0 int: seen 42 | as expected
+S4_addr_element | exit 0 int: seen 42 | as expected
+S4_addr_pointer | exit 0 int: seen 42 | as expected
+S4_addr_double_array | exit 0 int: seen 42 | as expected
+S4_addr_model_array | exit 0 int: seen 42 | as expected
+S4_ptr_rebind | exit 0 int: seen 42 | as expected
+S4_bare_into_typed_refused | run 4 int: seen 0 | as expected
+S4_typed_into_bare | exit 0 int: seen 42 | as expected
+S4_num_refused | run 4 int: seen 0 | as expected
+S4_num_variable_refused | run 4 int: seen 0 | as expected
+S4_num_negative_refused | run 4 int: seen 0 | as expected
+S4_num_double_refused | run 4 int: seen 0 | as expected
+S4_num_bare_accepts | exit 0 int: seen 42 | as expected
+S4_zero_typed | exit 0 int: seen 42 | as expected
+S4_zero_array_ptr | exit 0 int: seen 42 | as expected
+S4_zero_bare | exit 0 int: seen 42 | as expected
+S4_array_rhs_copy | exit 0 int: seen 42 | as expected
+S4_array_rhs_stays | exit 0 int: seen 42 | as expected
+S4_array_rhs_no_target | run 4 int: seen 0 | as expected
+S4_array_rhs_null | run 4 int: seen 0 | as expected
+S4_array_rhs_not_array_target | run 4 int: seen 0 | as expected
+S4_array_rhs_shape_refused | run 4 int: seen 0 | as expected
+S4_path_first_write | exit 0 int: seen 42 | as expected
+S4_path_array_address | exit 0 int: seen 42 | as expected
+S4_path_array_rhs | exit 0 int: seen 42 | as expected
+S4_path_array_rhs_by_path | exit 0 int: seen 42 | as expected
+S4_path_first_write_frame_target | exit 1 int: seen 42 | as expected
+S4_first_write_in_place | exit 0 int: seen 42 | as expected
+S4_path_first_write_in_place | exit 0 int: seen 42 | as expected
+S4_num_u8_bare_accepts | exit 0 int: seen 42 | as expected
+S4_num_u16_typed_refused | run 4 int: seen 0 | as expected
+S4_num_u8_zero | exit 0 int: seen 42 | as expected
+S4_num_i8_no_pair_refused | run 4 int: seen 0 | as expected
+S4_num_i8_negative_refused | run 4 int: seen 0 | as expected
+S4_num_double_no_pair_refused | run 4 int: seen 0 | as expected
+S4_num_double_fraction_refused | run 4 int: seen 0 | as expected
+S4C_read_int_stays | exit 0 int: seen 42 | as expected
+S4C_read_u8_target | exit 0 int: seen 42 | as expected
+S4C_read_u8_into_int_refused | run 11 int: seen 0 | as expected
+S4C_read_double_target | exit 0 int: seen 42 | as expected
+S4C_read_pointer_target | exit 0 int: seen 42 | as expected
+S4C_read_double_deref | exit 0 int: seen 42 | as expected
+S4C_read_null_refused | run 2 int: seen 0 | as expected
+S4C_read_valueless_refused | run 5 int: seen 0 | as expected
+S4C_read_char_in_int_expression | exit 0 int: seen 42 | as expected
+S4C_read_u8_in_int_expression_refused | run 11 int: seen 0 | as expected
+S4C_read_short_in_int_expression | exit 0 int: seen 42 | as expected
+S4C_read_short_into_int_local | exit 0 int: seen 42 | as expected
+S4C_char_pointer_declared | exit 0 int: seen 0 | as expected
+S4D_path_read_declared_pointer | exit 0 int: seen 42 | as expected
+S4D_path_read_pointer_to_pointer | exit 0 int: seen 42 | as expected
+S4_path_first_write_in_place_by_path | exit 0 int: seen 42 | as expected
+S4D_holder_nested_group | exit 0 int: seen 42 | as expected
+S4D_holder_nested_path | exit 0 int: seen 42 | as expected
+S4D_path_read_computed_refused | run 1 int: seen 0 | as expected
+S4E_frame_row_declared_pointer | exit 0 int: seen 42 | as expected
+S4E_path_head_holder_record | exit 0 int: seen 42 | as expected
+S5_merge_literal_pointer_int | exit 0 int: seen 42 | as expected
+S5_merge_literal_pointer_char | exit 0 int: seen 42 | as expected
+as expected 197 of 238

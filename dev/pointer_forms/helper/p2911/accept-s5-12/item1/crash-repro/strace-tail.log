@@ -1,0 +1,20 @@
+892   newfstatat(7, "", {st_mode=S_IFREG|0644, st_size=0, ...}, AT_EMPTY_PATH) = 0
+892   lseek(7, 0, SEEK_SET)             = 0
+892   read(7, "", 61440)                = 0
+892   close(7)                          = 0
+892   unlink("l2_driver_launch.err")    = 0
+892   write(1, "structure fields=1\n  frame head="..., 128) = 128
+892   exit_group(0)                     = ?
+892   +++ exited with 0 +++
+891   <... clock_nanosleep resumed>NULL) = ? ERESTART_RESTARTBLOCK (Interrupted by signal)
+891   --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=892, si_uid=1000, si_status=0, si_utime=0, si_stime=0} ---
+891   restart_syscall(<... resuming interrupted clock_nanosleep ...>) = 0
+891   wait4(892, [{WIFEXITED(s) && WEXITSTATUS(s) == 0}], WNOHANG, NULL) = 892
+891   close(6)                          = 0
+891   openat(AT_FDCWD, "/home/mtk/bat12/tmp/out_s/0/stdout", O_RDONLY) = 6
+891   newfstatat(6, "", {st_mode=S_IFREG|0644, st_size=128, ...}, AT_EMPTY_PATH) = 0
+891   read(6, "structure fields=1\n  frame head="..., 4096) = 128
+891   read(6, "", 4096)                 = 0
+891   close(6)                          = 0
+891   --- SIGSEGV {si_signo=SIGSEGV, si_code=SEGV_MAPERR, si_addr=0x20} ---
+891   +++ killed by SIGSEGV (core dumped) +++

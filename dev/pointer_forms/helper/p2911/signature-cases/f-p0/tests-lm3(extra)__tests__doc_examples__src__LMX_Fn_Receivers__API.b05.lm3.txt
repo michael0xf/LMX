@@ -1,0 +1,11 @@
+structure fields=7
+  atom "Name"
+  atom "::"
+  atom "A"
+  atom "B"
+  atom "Name"
+  atom "::"
+  structure fields=2
+    atom "A"
+    atom "B"
+l2_eternal_driver: 42 checks, 0 roots

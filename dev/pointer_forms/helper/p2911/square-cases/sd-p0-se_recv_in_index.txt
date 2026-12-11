@@ -1,0 +1,10 @@
+=== se_recv_in_index.lmx ===
+v[`[]`]
+--- p0:
+structure fields=4
+  atom "v"
+  atom "["
+  atom "`[]`"
+  atom "]"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

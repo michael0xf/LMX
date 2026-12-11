@@ -1,0 +1,143 @@
+structure fields=13
+  frame head="omitted" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=3
+      atom ":"
+      atom ":"
+      atom "2"
+    atom "]"
+  frame head="negative" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=6
+      atom "5"
+      atom ":"
+      atom "1"
+      atom ":"
+      atom "-"
+      atom "1"
+    atom "]"
+  frame head="emptyGroups" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=3
+      structure fields=0
+      atom ":"
+      structure fields=0
+    atom "]"
+  frame head="bound" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=7
+      atom "flag"
+      atom "?"
+      atom "1"
+      atom ":"
+      atom "2"
+      atom ":"
+      atom "6"
+    atom "]"
+  frame head="grouped" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=3
+      structure fields=5
+        atom "flag"
+        atom "?"
+        atom "1"
+        atom ":"
+        atom "2"
+      atom ":"
+      atom "6"
+    atom "]"
+  frame head="stop" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=7
+      atom "1"
+      atom ":"
+      atom "flag"
+      atom "?"
+      atom "5"
+      atom ":"
+      atom "6"
+    atom "]"
+  frame head="nested" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=6
+      atom "a"
+      atom "["
+      structure fields=3
+        atom ":"
+        atom ":"
+        atom "2"
+      atom "]"
+      atom ":"
+      atom "6"
+    atom "]"
+  frame head="signature" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=2
+      structure fields=3
+        atom "a"
+        atom "::"
+        atom "T"
+      atom ":"
+    atom "]"
+  frame head="outer" body=structure fields=11
+    atom "flag"
+    atom "?"
+    atom "values"
+    atom "["
+    structure fields=3
+      atom "1"
+      atom ":"
+      atom "3"
+    atom "]"
+    atom ":"
+    atom "values"
+    atom "["
+    structure fields=3
+      atom "2"
+      atom ":"
+      atom "6"
+    atom "]"
+  frame head="calls" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=5
+      frame head="f" body=structure fields=1
+        atom "x"
+      atom ":"
+      frame head="g" body=structure fields=1
+        atom "y"
+      atom ":"
+      frame head="step" body=structure fields=1
+        atom "z"
+    atom "]"
+  frame head="protected" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=3
+      atom "`a::b`"
+      atom ":"
+      atom ""c:d""
+    atom "]"
+  frame head="index" body=structure fields=5
+    atom "values"
+    atom "["
+    atom "-"
+    atom "1"
+    atom "]"
+  frame head="zeroStep" body=structure fields=4
+    atom "values"
+    atom "["
+    structure fields=3
+      atom ":"
+      atom ":"
+      atom "0"
+    atom "]"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,28 @@
+structure fields=3
+  frame head="Observed" body=structure fields=1
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+  frame head="M" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "11"
+    frame head="int" body=structure fields=2
+      atom "`x`"
+      atom "22"
+    Tail cutter trailer spelling="end" fields=1
+      atom "M"
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=1
+      frame head="data\seen" body=structure fields=3
+        atom "M"
+        atom "\"
+        atom "x"
+      Tail cutter trailer spelling="end" fields=1
+        atom "run"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Case"
+l2_eternal_driver: 42 checks, 0 roots

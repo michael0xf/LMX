@@ -1,0 +1,7 @@
+# ctrl_g: a plain operator statement in CODE + marker (sig_tree_b's own first lines)
+Case:
+    int: seen 0
+    int: x 5
+    run:
+        x + 1
+        data\seen := 42

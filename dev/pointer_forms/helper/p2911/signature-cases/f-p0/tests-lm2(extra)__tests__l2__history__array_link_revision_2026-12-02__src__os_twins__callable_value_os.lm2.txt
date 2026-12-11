@@ -1,0 +1,117 @@
+structure fields=1
+  frame head="OsTwin" body=structure fields=9
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="State" body=structure fields=1
+      frame head="int" body=structure fields=2
+        atom "trace"
+        atom "0"
+    atom "UnaryInt"
+    atom "::"
+    structure fields=2
+      frame head="int" body=structure fields=1
+        atom "a"
+      frame head="return" body=structure fields=1
+        atom "int"
+    frame head="os" body=structure fields=2
+      frame head="win" body=structure fields=1
+        frame head="Note" body=structure fields=3
+          frame head="int" body=structure fields=1
+            atom "a"
+          frame head="return" body=structure fields=1
+            atom "int"
+          frame head="run" body=structure fields=2
+            frame head="State\trace" body=structure fields=7
+              atom "State"
+              atom "\"
+              atom "trace"
+              atom "*"
+              atom "10"
+              atom "+"
+              atom "a"
+            frame head="return" body=structure fields=1
+              atom "a"
+            Tail cutter trailer spelling="end" fields=1
+              atom "run"
+          Tail cutter trailer spelling="end" fields=1
+            atom "Note"
+        Tail cutter trailer spelling="end" fields=1
+          atom "win"
+      frame head="default" body=structure fields=1
+        frame head="Note" body=structure fields=3
+          frame head="int" body=structure fields=1
+            atom "a"
+          frame head="return" body=structure fields=1
+            atom "int"
+          frame head="run" body=structure fields=2
+            frame head="State\trace" body=structure fields=9
+              atom "State"
+              atom "\"
+              atom "trace"
+              atom "*"
+              atom "10"
+              atom "+"
+              atom "a"
+              atom "+"
+              atom "1"
+            frame head="return" body=structure fields=1
+              atom "a"
+            Tail cutter trailer spelling="end" fields=1
+              atom "run"
+          Tail cutter trailer spelling="end" fields=1
+            atom "Note"
+        Tail cutter trailer spelling="end" fields=1
+          atom "default"
+      Tail cutter trailer spelling="end" fields=1
+        atom "os"
+    frame head="Placed" body=structure fields=4
+      frame head="@UnaryInt" body=structure fields=1
+        atom "q"
+      frame head="int" body=structure fields=1
+        atom "x"
+      frame head="return" body=structure fields=1
+        atom "int"
+      frame head="run" body=structure fields=3
+        frame head="int" body=structure fields=2
+          atom "r"
+          atom "0"
+        frame head="r" body=structure fields=1
+          frame head="q" body=structure fields=1
+            atom "x"
+        frame head="return" body=structure fields=1
+          atom "r"
+        Tail cutter trailer spelling="end" fields=1
+          atom "run"
+      Tail cutter trailer spelling="end" fields=1
+        atom "Placed"
+    frame head="Seen" body=structure fields=2
+      frame head="return" body=structure fields=1
+        atom "int"
+      frame head="run" body=structure fields=1
+        frame head="return" body=structure fields=3
+          atom "State"
+          atom "\"
+          atom "trace"
+        Tail cutter trailer spelling="end" fields=1
+          atom "run"
+      Tail cutter trailer spelling="end" fields=1
+        atom "Seen"
+    frame head="run" body=structure fields=3
+      frame head="State\trace" body=structure fields=1
+        atom "0"
+      frame head="int" body=structure fields=2
+        atom "r1"
+        frame head="Placed\run" body=structure fields=2
+          structure fields=3
+            atom "Note"
+            atom "\"
+            atom "run"
+          structure fields=1
+            atom "3"
+      frame head="return" body=structure fields=5
+        atom "r1"
+        atom "+"
+        frame head="Seen\run" body=structure fields=0
+        atom "+"
+        atom "1"
+l2_eternal_driver: 42 checks, 0 roots

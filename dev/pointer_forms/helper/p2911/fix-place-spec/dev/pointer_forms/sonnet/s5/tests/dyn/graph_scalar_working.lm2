@@ -1,0 +1,609 @@
+# The assertion owner uses the C ABI. The Code bodies below are parsed and
+# executed as ordinary Structures over supplied typed DATA, without a fake fn.
+# The nested launch over the same data goes through the structural link (step 21.7 K2, S3: no form of call supplies
+# a data): the owner builds Touch as a child of the data object it creates, in its slot 4, and both bodies choose it
+# by `call(code := data\Touch)`, over parent(Touch) = that data; the former records `call: data Touch` are no form.
+predef: "l2src/l2_graph_build.lm1"
+predef: "l2src/lmx_graph.h.lm1"
+predef: "l2src/lmx_graph_run.h.lm1"
+predef: "l2src/lmx_walk_values.h.lm1"
+predef: "l2src/lmx_value_owned.h.lm1"
+predef: "l2src/lmx_gc.h.lm1"
+predef: "l2src/lmx_call.h.lm1"
+predef: "l2src/lmx_pool.h.lm1"
+include: "<stdio.h>" "<stdlib.h>" "<string.h>" "<float.h>"
+
+fn: gs_binding (@: name char; @@: source void) const: @: c.LmxScalarABI
+    return: c.lmx_graph_scalar_binding(c.lmx_graph_intern(name, c.strlen(name)), source)
+
+fn: gs_cell (@: g c.LmxGraph; @: name char; const: (@: abi c.LmxScalarABI); @: source void; @: model c.Lmx; @: physical c.Lmx; @: bytes void) @: void
+    c.LmxWalkValue: context
+    c.LmxWalkValue: value
+    @: context_p c.LmxWalkValue @ context
+    @: value_p c.LmxWalkValue @ value
+    @: cell void 0
+    c.lmx_walk_value_clear(context_p)
+    context_p\source_type := source
+    context_p\model := model
+    if: bytes = 0
+        cell := c.lmx_arena_scalar_cells_profiled(g\arena, c.LMX_TYPE_FOREIGN, physical, abi, 1U)
+        context_p := c.lmx_value_cell_context(g\arena, cell)
+        if: context_p = 0
+            return: 0
+        context_p\source_type := source
+        context_p\model := model
+    else:
+        if: c.lmx_walk_value_foreign_capture(g\arena, bytes, c.LMX_TYPE_FOREIGN, abi, physical, context_p, value_p) != c.LMX_WALK_OK
+            return: 0
+        cell := value_p\ref
+    ---
+    if: cell = 0
+        return: 0
+    if: c.lmx_graph_name(g, cell, name, c.strlen(name)) != 0
+        c.fprintf(c.stderr, "scalar name failed: wanted=%s cell=%p previous=%s\n", name, cell, (cast: (@: char) c.lmx_graph_name_of(g, cell)))
+        return: 0
+    return: cell
+
+fn: gs_write (@: arena c.LmxArena; @: cell void; @: bytes void; @: model c.Lmx) int
+    @: context c.LmxWalkValue c.lmx_value_cell_context(arena, cell)
+    c.LmxWalkPlace: place
+    c.LmxWalkValue: value
+    if: context = 0 || c.lmx_walk_cell_place(arena, cell, 0, @ place) != c.LMX_WALK_OK
+        return: 1
+    c.LmxWalkValue: producer
+    @: producer_p c.LmxWalkValue @ producer
+    c.memcpy((cast: (@: void) producer_p), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
+    producer_p\model := model
+    if: c.lmx_walk_value_foreign_capture(arena, bytes, c.LMX_TYPE_FOREIGN, (cast: (const: @: c.LmxScalarABI) context\scalar_abi), (cast: (@: c.Lmx) context\physical_profile), producer_p, @ value) != c.LMX_WALK_OK
+        return: 1
+    return: c.lmx_walk_value_store(arena, @ place, @ value)
+
+fn: gs_expect (@: arena c.LmxArena; @: cell void; const: (@: abi c.LmxScalarABI); @: source void; @: model c.Lmx; @: physical c.Lmx; @: bytes void) int
+    @: pool c.LmxPool c.lmx_range_cell_pool(arena, cell)
+    @: context c.LmxWalkValue c.lmx_value_cell_context(arena, cell)
+    if: pool = 0 || pool\type != c.LMX_TYPE_FOREIGN || pool\scalar_abi != abi || pool\profile != physical || context = 0 || context\present = 0 || context\ref != cell || context\scalar_abi != abi || context\source_type != source || context\model != model || context\physical_profile != physical
+        return: 1
+    return: c.memcmp(cell, bytes, abi\size)
+
+# A real callable enters over supplied DATA through the public frame entry.
+# Its first local row must retain ABI/context even for a present0 input.
+fn: gs_model_entry (@: g c.LmxGraph; @: code c.Lmx; @: data c.Lmx; @: model c.Lmx; const: (@: absent_abi c.LmxScalarABI); @: source void; @: receiving_model c.Lmx) int
+    c.LmxActivation: activation
+    c.LmxGraphFrame: frame
+    @: frame_p c.LmxGraphFrame @ frame
+    @: row c.LmxGraphWork 0
+    @: current c.LmxWalkValue 0
+    int: status c.lmx_activation_push(g\arena, @ activation, 2, code, 0, 0, 0U, 0)
+    if: status != 0
+        return: 98
+    if: c.lmx_graph_method_data(g, code) != model
+        c.lmx_activation_pop(g\arena, @ activation)
+        return: 98
+    status := c.lmx_graph_work_open_data(g, code, data, frame_p)
+    if: status = 0
+        row := frame_p\rows
+        current := (cast: (@: c.LmxWalkValue) (@ row\value))
+        if: absent_abi != 0 && (frame_p\count = 0U || current\present != 0 || current\kind != c.LMX_WALK_VALUE_FOREIGN || current\scalar_abi != absent_abi || current\source_type != source || current\model != receiving_model)
+            status := 98
+        status := c.lmx_graph_work_finish(g, frame_p, status)
+    ---
+    c.lmx_activation_pop(g\arena, @ activation)
+    return: status
+
+# Entry keeps a ready immutable value's identity. An absent immutable local
+# owns initialized storage without loading the source's poisoned payload.
+fn: gs_immutable_entry (@: g c.LmxGraph; @: code c.Lmx; @: data c.Lmx; @: raw void; @: bytes void; int: present) int
+    c.LmxActivation: activation
+    c.LmxGraphFrame: frame
+    c.LmxWalkValue: expected
+    @: expected_p c.LmxWalkValue @ expected
+    @: frame_p c.LmxGraphFrame @ frame
+    @: row c.LmxGraphWork 0
+    @: current c.LmxWalkValue 0
+    @: context c.LmxWalkValue c.lmx_value_cell_context(g\arena, raw)
+    @: pool c.LmxPool 0
+    @: name char 0
+    int: status 0
+    if: context = 0
+        return: 129
+    status := c.lmx_activation_push(g\arena, @ activation, 2, code, 0, 0, 0U, 0)
+    if: status != 0
+        return: 129
+    status := c.lmx_graph_work_open_data(g, code, data, frame_p)
+    if: status = 0
+        if: frame_p\count = 0U
+            status := 129
+        else:
+            row := frame_p\rows
+            current := (cast: (@: c.LmxWalkValue) (@ row\value))
+            pool := c.lmx_range_cell_pool(g\arena, (cast: (@: void) row\cell))
+            c.memcpy((cast: (@: void) expected_p), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
+            expected_p\ref := row\cell
+            if: pool = 0 || pool\type != 0 - c.LMX_TYPE_FOREIGN || pool\profile != context\physical_profile || pool\scalar_abi != context\scalar_abi || current\present != present || c.memcmp((cast: (const: @: void) current), (cast: (const: @: void) expected_p), c.sizeof(c.LmxWalkValue)) != 0 || c.memcmp((cast: (const: @: void) row\cell), bytes, pool\scalar_abi\size) != 0
+                status := 129
+            if: present != 0
+                name := c.lmx_graph_name_of(g, raw)
+                if: row\cell != raw || name = 0 || c.lmx_graph_operand_name(g, code, name) != raw
+                    status := 129
+                ---
+            else:
+                if: row\cell = raw
+                    status := 129
+            ---
+        ---
+        status := c.lmx_graph_work_finish(g, frame_p, status)
+    ---
+    c.lmx_activation_pop(g\arena, @ activation)
+    return: status
+
+# Both physical copies lose Model A; only the outer working Values retain it.
+fn: gs_touch (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
+    @: g c.LmxGraph arena\graph_metadata
+    @: data c.Lmx (cast: (@: c.Lmx) owner)
+    @: replacement void c.lmx_graph_get(data, 2U)
+    c.LmxWalkValue: value
+    c.LmxWalkPlace: place
+    @: original c.LmxWalkValue c.lmx_value_cell_context(arena, c.lmx_graph_get(data, 1U))
+    @: model_a c.Lmx 0
+    @: pool c.LmxPool c.lmx_range_cell_pool(arena, replacement)
+    @: chunk c.LmxChunk 0
+    @: contexts c.LmxWalkValue 0
+    size_t: i 0U
+    size_t: cleared 0U
+    int: nested_space 0
+    int: gc_status 0
+    if: data = code || nargs != 0U || c.lmx_walk_value_cell(arena, replacement, @ value) != c.LMX_WALK_OK
+        return: 91
+    if: original = 0 || pool = 0
+        return: 95
+    model_a := original\model
+    while: i < 2U
+        if: c.lmx_walk_cell_place(arena, c.lmx_graph_get(data, i), 0, @ place) != c.LMX_WALK_OK || c.lmx_walk_value_store(arena, @ place, @ value) != c.LMX_WALK_OK
+            return: 92
+        i := i + 1U
+    ---
+    # Chunk GC follows every physical companion, including obsolete snapshots.
+    # Remove those physical edges; the independent current row Values keep A.
+    chunk := c.lmx_pool_chunk_head(pool)
+    while: chunk != 0
+        contexts := (cast: (@: c.LmxWalkValue) chunk\value_contexts)
+        i := 0U
+        while: contexts != 0 && i < c.lmx_chunk_cells(chunk, (cast: (size_t) pool\stride))
+            original := contexts + i
+            if: original\model = model_a
+                original\model := 0
+                cleared := cleared + 1U
+            i := i + 1U
+        ---
+        chunk := (cast: (@: c.LmxChunk) chunk\next)
+    ---
+    if: model_a = 0 || cleared = 0U
+        return: 95
+    # Construction can suspend the calling traversal's namespace. Its
+    # receiver catalogs must remain live through that existing prior link.
+    nested_space := c.lmx_graph_space_push_fresh(g, data)
+    if: nested_space != 1
+        return: 99
+    gc_status := c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena))
+    c.lmx_graph_space_pop(g, nested_space)
+    if: gc_status != c.LMX_GC_OK
+        return: 93
+    if: out != 0
+        out[0] := 0
+    if: result != 0
+        c.lmx_walk_value_clear(result)
+    return: 0
+
+# L1.3 (read of a place: lmx_graph_int_value): the number of the place, or -1000 when the read is refused.
+fn: gs_read (@: g c.LmxGraph; @: address) int
+    int: number -1000
+    if: c.lmx_graph_int_value(g, address, @ number) != 0
+        return: -1000
+    return: number
+end: gs_read
+
+# 1 when pool holds the pointer-to-int leaves (s5: a leaf pool is keyed by its description -- LMX_TYPE_LEAF and the TypeRef --,
+# there is no graph reference code of a pool).
+fn: gs_int_ref_pool (@: g c.LmxGraph; @: pool c.LmxPool) int
+    @: arena c.LmxArena (cast: (@: c.LmxArena) g\arena)
+    @: int_row c.Lmx c.lmx_graph_row_description(g, c.lmx_graph_intern("int", 3U))
+    if: pool = 0 || int_row = 0 || pool\type != c.LMX_TYPE_LEAF
+        return: 0
+    return: (cast: (int) (pool\type_ref = c.lmx_types_pointer_of(arena, int_row, 1U)))
+
+# The property of the row (Opus, 1 Dec: not WHERE the pending actual lives): while Collect() runs, a real collection sweeps the arena
+# and the actual `@number`, received by Pending's pointer formal but not yet bound to its frame, survives it -- its value is intact
+# after the call (the answer below) and the roots of the call are gone once it returns. The port asserted a location (the first cell of
+# a second chunk of the old reference pool, freed by the sweep); that was an artifact of the old chunk layout, and a pointer leaf
+# shares its pool chunk with other leaves, so no chunk is isolated here. The collection of garbage is the GC's own tests'
+# (arena_hot_subsequence), not this row's.
+# Complete pending-Value metadata lifetime is covered by graph_call_values.
+fn: gs_pending_collect (@: owner void; @@: refs void; size_t: nargs; @: dest void; @@: out void; @: arena c.LmxArena; @: code c.Lmx; @: inputs c.LmxWalkValue; @: result c.LmxWalkValue) int
+    @: counter void c.lmx_graph_get((cast: (@: c.Lmx) owner), 0U)
+    @: g c.LmxGraph arena\graph_metadata
+    int: counter_value 0
+    @: source void 0
+    const: (@: abi c.LmxScalarABI gs_binding("int", @ source))
+    c.LmxWalkValue: value
+    int: number 7
+    if: nargs != 0U || counter = 0 || abi = 0
+        return: 120
+    if: c.lmx_gc_sweep(arena, c.lmx_arena_generation_next(arena)) != c.LMX_GC_OK
+        return: 122
+    if: c.lmx_graph_int_value(g, counter, @ counter_value) != 0 || c.lmx_graph_leaf_store_int(g, c.lmx_graph_binding_leaf(g, counter), counter_value + 1) != 0 || c.lmx_walk_value_foreign_capture(arena, @ number, c.LMX_TYPE_FOREIGN, abi, 0, 0, @ value) != c.LMX_WALK_OK
+        return: 123
+    return: c.lmx_call_result_value(arena, code, @ value, dest, out, result)
+
+fn: gs_pending_actuals () int
+    c.LmxArena: arena
+    @: g c.LmxGraph 0
+    @: root c.Lmx 0
+    @: collect c.Lmx 0
+    @: data c.Lmx 0
+    @: counter void 0
+    @: answer void 0
+    c.Lmx@: held 0
+    @: held_target void 0
+    @: target void 0
+    @: anchor void 0
+    @: pending c.Lmx 0
+    @: file c.FILE 0
+    c.LmxExecutionRoots: anchor_roots
+    @: roots_before c.LmxExecutionRoots 0
+    unsigned: gen 0U
+    int: opened 0
+    int: status 0
+    int: number 0
+    int: span_ok 0
+    c.memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 124
+    g := c.lmx_graph_open(@ arena)
+    file := c.fopen("graph_pending_actuals.lm3", "wb")
+    if: g = 0 || file = 0
+        return: 124
+    if: c.fputs("fn: Pending (@int: first; int: second) int\n    return: \\first + second\nend: Pending\n\nfn: Collect () int (int: count 0)\n    return: 7\nend: Collect\n\nint: number 73\nint: answer 0\nanswer := Pending(@number, Collect())\nanswer := Pending(@number, Collect())\nsub: publish ()\n    node\\answer := answer\npublish()\n", file) < 0 || c.fclose(file) != 0
+        return: 124
+    status := c.lm_graph_build_file(g, "graph_pending_actuals.lm3", @ root)
+    c.remove("graph_pending_actuals.lm3")
+    if: status != 0 || root = 0 || c.lmx_graph_space_open(g, root, @ opened) != 0
+        c.fprintf(c.stderr, "pending setup build/space status=%d root=%p opened=%d\n", status, (cast: (@: void) root), opened)
+        return: 125
+    collect := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("Collect", 7U)))
+    data := c.lmx_graph_method_data(g, collect)
+    counter := c.lmx_graph_get(data, 0U)
+    if: collect = 0 || counter = 0
+        c.fprintf(c.stderr, "pending setup Collect=%p data=%p counter=%p\n", (cast: (@: void) collect), (cast: (@: void) data), counter)
+        return: 125
+    pending := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("Pending", 7U)))
+    target := c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("number", 6U)))
+    anchor := c.lmx_graph_ref_int(g, target)
+    # The anchor is a pointer leaf: the check reads its description (a pointer to a primitive is reference kind 5), never the
+    # pool's type code (s5: a leaf pool answers its role, not a graph reference code).
+    if: pending = 0 || anchor = 0 || c.lmx_graph_reference_kind(g, anchor) != 5 || c.lmx_graph_kind(g, target) != 10
+        c.fprintf(c.stderr, "pending setup Pending=%p target=%p kind=%d anchor=%p\n", (cast: (@: void) pending), target, c.lmx_graph_kind(g, target), anchor)
+        return: 125
+    if: c.lmx_native_install(@arena, collect, (cast: (c.LmxPrimitiveEntry) c.gs_pending_collect), 0, 0, 0, 0, 0) != 0
+        return: 1
+    roots_before := c.lmx_execution_roots_mark(@ arena)
+    c.lmx_execution_roots_push(@ arena, @ anchor_roots, 0, 0U, (cast: (@@: void) (@ anchor)), 1U, 0, 0)
+    status := c.lmx_graph_call(g, root)
+    span_ok := (cast: (int) (arena\execution_roots = @ anchor_roots))
+    c.lmx_execution_roots_restore(@ arena, roots_before)
+    answer := c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("answer", 6U)))
+    if: status != 0 || c.lmx_graph_int_value(g, answer, @ number) != 0 || number != 80 || gs_read(g, counter) != 2 || arena\activation != 0 || span_ok = 0 || arena\execution_roots != 0
+        c.fprintf(c.stderr, "pending actuals status=%d answer=%d counter=%d\n", status, number, gs_read(g, counter))
+        return: 126
+    # The retained declaration namespace is closed first. The explicit anchor, rooted by the caller alone, survives a collection that
+    # follows the call and still points at the leaf it was made for (the property, not the chunk it lives in).
+    c.lmx_graph_space_close(g, opened)
+    opened := 0
+    gen := c.lmx_arena_generation_next(@ arena)
+    if: c.lmx_gc_mark_value(@ arena, anchor, gen, 0) != c.LMX_GC_OK || c.lmx_gc_sweep(@ arena, gen) != c.LMX_GC_OK
+        return: 127
+    if: c.lmx_range_cell_pool(@ arena, anchor) = 0 || c.lmx_graph_pointer_read(g, anchor, @ held, @ held_target) != 0 || held_target != target
+        return: 128
+    c.lmx_graph_space_close(g, opened)
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(@ arena)
+    return: 0
+
+fn: gs_working_check () int
+    int: pending_status gs_pending_actuals()
+    if: pending_status != 0
+        return: pending_status
+    c.LmxArena: arena
+    c.memset((cast: (@: void) (@ arena)), 0, c.sizeof(c.LmxArena))
+    if: c.lmx_arena_open(@ arena) != 0
+        return: 80
+    @: g c.LmxGraph c.lmx_graph_open(@ arena)
+    @: root c.Lmx 0
+    @: file c.FILE c.fopen("graph_scalar_working_code.lm3", "wb")
+    @: source void 0
+    @: alias_source void 0
+    @: float_source void 0
+    const: (@: abi c.LmxScalarABI gs_binding("double", @ source))
+    const: (@: alias_abi c.LmxScalarABI gs_binding("f64", @ alias_source))
+    const: (@: narrow_abi c.LmxScalarABI gs_binding("float", @ float_source))
+    double: zero (cast: (double) 0)
+    double: precise (cast: (double) 1) + c.DBL_EPSILON
+    double: replacement c.strtod("3.5", 0)
+    double: empty_bytes zero
+    double: immutable_bytes zero
+    float: narrow (cast: (float) 1) + c.FLT_EPSILON
+    @: physical c.Lmx c.lmx_node_new_owned(@ arena)
+    @: profile_a c.Lmx c.lmx_node_new_owned(@ arena)
+    @: profile_b c.Lmx c.lmx_node_new_owned(@ arena)
+    @: model_a c.Lmx c.lmx_node_new_profiled(@ arena, profile_a)
+    @: model_b c.Lmx c.lmx_node_new_profiled(@ arena, profile_b)
+    @: data c.Lmx c.lmx_graph_lmx(g, 0, 5U)
+    @: x void gs_cell(g, "x", abi, source, model_b, physical, @ zero)
+    @: y void gs_cell(g, "y", abi, alias_source, model_a, physical, @ precise)
+    @: z void gs_cell(g, "z", abi, source, model_b, physical, @ replacement)
+    @: saved void gs_cell(g, "saved", abi, source, model_b, physical, @ zero)
+    @: empty void gs_cell(g, "empty", abi, source, model_b, physical, 0)
+    @: copy_code c.Lmx 0
+    @: fill_code c.Lmx 0
+    @: protected_code c.Lmx 0
+    @: snapshot_code c.Lmx 0
+    @: touch_code c.Lmx 0
+    @: read_code c.Lmx 0
+    @: rejected c.Lmx 0
+    @: empty_data c.Lmx 0
+    @: immutable_data c.Lmx 0
+    @: immutable_empty_data c.Lmx 0
+    @: immutable_x void 0
+    @: immutable_empty void 0
+    @: returned_pool c.LmxPool 0
+    @: wrong void 0
+    @: scalar_model c.Lmx 0
+    @: scalar_actual c.Lmx 0
+    @: wrong_x void 0
+    @: absent_x void 0
+    @: hold_code c.Lmx 0
+    @: replace_code c.Lmx 0
+    @: int_code c.Lmx 0
+    @: forward_code c.Lmx 0
+    @: forward_hold_code c.Lmx 0
+    @: int_data c.Lmx 0
+    @: int_cell void 0
+    @: int_source void 0
+    const: (@: int_abi c.LmxScalarABI gs_binding("c.int", @ int_source))
+    @: address_a void 0
+    @: address_b void 0
+    @: delivery_cell void 0
+    @: delivery_out void 0
+    @: rejected_delivery void 0
+    float: rejected_bytes (cast: (float) 0)
+    size_t: data_slot 0U
+    int: integer 73
+    int: integer_read 0
+    int: hold_shape 0
+    int: hold_entry 0
+    c.LmxWalkValue: returned
+    c.LmxWalkValue: boxed
+    c.LmxExecutionRoots: code_roots
+    @: roots_before c.LmxExecutionRoots 0
+    @@: held_codes void c.calloc(5U, sizeof(@: void))
+    @: context c.LmxWalkValue 0
+    c.LmxWalkValue: before
+    c.LmxWalkValue: absent
+    int: status 0
+    int: opened 0
+    if: g = 0 || file = 0 || abi = 0 || alias_abi != abi || alias_source = source || narrow_abi = 0 || physical = 0 || profile_a = 0 || profile_b = 0 || model_a = 0 || model_b = 0 || data = 0 || x = 0 || y = 0 || z = 0 || saved = 0 || empty = 0
+        return: 81
+    if: c.fputs("Copy:\n    x := y\n    y := z\n    saved := x\n    return: saved\nend: Copy\n\nFill:\n    empty := y\n    return: empty\nend: Fill\n\nsub: Read ()\n    saved := x\nend: Read\n\nSnapshot:\n    x := y\n    call(code := data\\Touch)\n    saved := x\n    return: saved\nend: Snapshot\n", file) < 0
+        return: 82
+    if: c.fputs("\nProtected:\n    data\\x := data\\y\nend: Protected\n", file) < 0
+        return: 82
+    if: c.fputs("\nfn: GSHold () double\n    finally:\n        call(code := data\\Touch)\n    end: finally\n    return: data\\y\nend: GSHold\n\nfn: GSReplace () f64\n    finally:\n        return: data\\z\n    end: finally\n    return: data\\y\nend: GSReplace\n\nfn: GSCInt () int\n    return: data\\number\nend: GSCInt\n\nfn: GSForward () int\n    return: GSCInt()\nend: GSForward\n\nfn: GSForwardHold () double\n    return: GSHold()\nend: GSForwardHold\n", file) < 0 || c.fclose(file) != 0
+        return: 82
+    status := c.lm_graph_build_file(g, "graph_scalar_working_code.lm3", @ root)
+    c.remove("graph_scalar_working_code.lm3")
+    if: status != 0 || root = 0
+        return: 83
+    if: c.lmx_graph_space_open(g, root, @ opened) != 0
+        return: 83
+    copy_code := (cast: (@: c.Lmx) c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("Copy", 4U))))
+    fill_code := (cast: (@: c.Lmx) c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("Fill", 4U))))
+    protected_code := (cast: (@: c.Lmx) c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("Protected", 9U))))
+    snapshot_code := (cast: (@: c.Lmx) c.lmx_graph_get(root, c.lmx_graph_named(g, root, c.lmx_graph_intern("Snapshot", 8U))))
+    # Touch is a child of the data object: its parent is the data the nested launch runs over.
+    touch_code := (cast: (@: c.Lmx) c.lmx_graph_lmx(g, data, 0U))
+    # The name of a slot is the name of the cell it holds (as a named Structure carries its own).
+    if: touch_code = 0 || c.lmx_graph_put(data, 4U, (cast: (@: void) touch_code)) != 0 || c.lmx_graph_name(g, (cast: (@: void) touch_code), "Touch", 5U) != 0
+        return: 84
+    read_code := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("Read", 4U)))
+    if: copy_code = 0 || fill_code = 0 || protected_code = 0 || snapshot_code = 0 || touch_code = 0 || c.lmx_graph_put(data, 0U, x) != 0 || c.lmx_graph_put(data, 1U, y) != 0 || c.lmx_graph_put(data, 2U, z) != 0 || c.lmx_graph_put(data, 3U, saved) != 0
+        return: 84
+    if: c.lmx_graph_launch_value(g, 0, data, c.lmx_graph_intern("double", 6U), copy_code, @ returned) != 0 || returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0 || gs_expect(@ arena, x, abi, source, model_b, physical, @ zero) != 0 || gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0 || gs_expect(@ arena, y, abi, alias_source, model_a, physical, @ precise) != 0
+        return: 85
+    if: c.lmx_graph_get(data, 0U) != x || c.lmx_graph_get(data, 1U) != y || c.lmx_graph_get(data, 2U) != z || c.lmx_graph_get(data, 3U) != saved
+        return: 86
+    immutable_data := c.lmx_graph_lmx(g, 0, 4U)
+    context := c.lmx_value_cell_context(@ arena, x)
+    if: immutable_data = 0 || c.lmx_walk_value_foreign_capture(@ arena, x, 0 - c.LMX_TYPE_FOREIGN, abi, physical, context, @ boxed) != c.LMX_WALK_OK
+        return: 130
+    immutable_x := boxed\ref
+    context := c.lmx_value_cell_context(@ arena, immutable_x)
+    if: immutable_x = 0 || context = 0 || c.lmx_graph_name(g, immutable_x, "x", 1U) != 0 || c.lmx_range_type_of(@ arena, immutable_x) != 0 - c.LMX_TYPE_FOREIGN || c.lmx_range_write_exact_blocked(@ arena, immutable_x, 0, 0, 0U) = 0 || c.lmx_graph_put(immutable_data, 0U, immutable_x) != 0 || c.lmx_graph_put(immutable_data, 1U, y) != 0 || c.lmx_graph_put(immutable_data, 2U, z) != 0 || c.lmx_graph_put(immutable_data, 3U, saved) != 0
+        return: 130
+    c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
+    if: gs_immutable_entry(g, copy_code, immutable_data, immutable_x, @ zero, 1) != 0 || c.lmx_graph_launch_value(g, 0, immutable_data, c.lmx_graph_intern("double", 6U), copy_code, @ returned) != 0 || returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\type != c.LMX_TYPE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0
+        return: 131
+    # A write into the clean graph checks no modifier (the second physical-write design, 2.2): a fresh cell of x's type,
+    # immutable mark included, takes y's value; immutable_x, its bytes and its context stay.
+    if: c.lmx_graph_launch_value(g, 0, immutable_data, 0, protected_code, @ returned) != 0 || c.memcmp(immutable_x, @ zero, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_data, 0U) = immutable_x || c.lmx_range_type_of(@ arena, c.lmx_graph_get(immutable_data, 0U)) != 0 - c.LMX_TYPE_FOREIGN || c.memcmp(c.lmx_graph_get(immutable_data, 0U), @ precise, abi\size) != 0 || gs_expect(@ arena, y, abi, alias_source, model_a, physical, @ precise) != 0 || gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0
+        return: 132
+    rejected := c.lmx_graph_lmx(g, 0, 4U)
+    wrong := gs_cell(g, "y", narrow_abi, float_source, 0, physical, @ narrow)
+    context := c.lmx_value_cell_context(@ arena, x)
+    c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
+    if: rejected = 0 || wrong = 0 || c.lmx_graph_put(rejected, 0U, x) != 0 || c.lmx_graph_put(rejected, 1U, wrong) != 0 || c.lmx_graph_put(rejected, 2U, z) != 0 || c.lmx_graph_put(rejected, 3U, saved) != 0 || c.lmx_graph_launch_value(g, 0, rejected, c.lmx_graph_intern("double", 6U), copy_code, @ returned) != 4 || gs_expect(@ arena, x, abi, source, model_b, physical, @ zero) != 0 || c.memcmp((cast: (const: @: void) (@ before)), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(rejected, 0U) != x
+        return: 87
+    empty_data := c.lmx_graph_lmx(g, 0, 2U)
+    c.memset(empty, 165, abi\size)
+    c.memcpy(@ empty_bytes, empty, abi\size)
+    c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) c.lmx_value_cell_context(@ arena, empty)), c.sizeof(c.LmxWalkValue))
+    if: empty_data = 0 || c.lmx_walk_value_cell(@ arena, empty, @ absent) != c.LMX_WALK_OK || absent\present != 0 || c.lmx_graph_put(empty_data, 0U, empty) != 0 || c.lmx_graph_put(empty_data, 1U, y) != 0 || c.lmx_graph_launch_value(g, 0, empty_data, c.lmx_graph_intern("double", 6U), fill_code, @ returned) != 0 || returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0 || c.memcmp(empty, @ empty_bytes, abi\size) != 0 || c.memcmp((cast: (const: @: void) c.lmx_value_cell_context(@ arena, empty)), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(empty_data, 0U) != empty
+        return: 88
+    immutable_empty_data := c.lmx_graph_lmx(g, 0, 2U)
+    immutable_empty := c.lmx_arena_scalar_cells_profiled(@ arena, 0 - c.LMX_TYPE_FOREIGN, physical, abi, 1U)
+    context := c.lmx_value_cell_context(@ arena, immutable_empty)
+    if: immutable_empty_data = 0 || immutable_empty = 0 || context = 0 || c.lmx_graph_name(g, immutable_empty, "empty", 5U) != 0 || c.lmx_graph_put(immutable_empty_data, 0U, immutable_empty) != 0 || c.lmx_graph_put(immutable_empty_data, 1U, y) != 0
+        return: 133
+    context\source_type := source
+    context\model := model_b
+    c.memset(immutable_empty, 165, abi\size)
+    c.memcpy(@ immutable_bytes, immutable_empty, abi\size)
+    c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) context), c.sizeof(c.LmxWalkValue))
+    if: gs_immutable_entry(g, fill_code, immutable_empty_data, immutable_empty, @ zero, 0) != 0 || c.lmx_graph_launch_value(g, 0, immutable_empty_data, c.lmx_graph_intern("double", 6U), fill_code, @ returned) != 0
+        return: 134
+    returned_pool := c.lmx_range_cell_pool(@ arena, (cast: (@: void) returned\ref))
+    if: returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\type != c.LMX_TYPE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != 0 || returned_pool = 0 || returned_pool\type != c.LMX_TYPE_FOREIGN || returned_pool\profile != 0 || returned_pool\scalar_abi != abi || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0 || c.memcmp(immutable_empty, @ immutable_bytes, abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.lmx_graph_get(immutable_empty_data, 0U) != immutable_empty
+        return: 135
+    scalar_model := c.lmx_graph_lmx(g, 0, 1U)
+    scalar_actual := c.lmx_graph_lmx(g, 0, 2U)
+    wrong_x := gs_cell(g, "x", narrow_abi, float_source, 0, physical, @ narrow)
+    absent_x := gs_cell(g, "x", abi, alias_source, model_b, physical, 0)
+    if: scalar_model = 0 || scalar_actual = 0 || wrong_x = 0 || absent_x = 0 || read_code = 0 || c.lmx_graph_method(g, read_code) = 0 || c.lmx_graph_name(g, (cast: (@: void) scalar_model), "data", 4U) != 0 || c.lmx_graph_put(read_code, c.lmx_graph_named(g, read_code, c.lmx_graph_intern("data", 4U)), scalar_model) != 0 || c.lmx_graph_put(scalar_model, 0U, x) != 0 || c.lmx_graph_put(scalar_actual, 0U, wrong_x) != 0 || c.lmx_graph_put(scalar_actual, 1U, saved) != 0
+        return: 97
+    # Supplied DATA owns its declarations. Opening does not receive an unused
+    # float into the callable's separate former model; the reached store still refuses.
+    if: gs_model_entry(g, read_code, scalar_actual, scalar_model, 0, 0, 0) != 0 || c.lmx_graph_launch_value(g, 0, scalar_actual, 0, c.lmx_graph_method_code(g, read_code), @ returned) != 4 || gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0 || gs_expect(@ arena, wrong_x, narrow_abi, float_source, 0, physical, @ narrow) != 0
+        return: 97
+    if: c.lmx_graph_put(scalar_actual, 0U, absent_x) != 0 || gs_model_entry(g, read_code, scalar_actual, scalar_model, abi, alias_source, model_b) != 0
+        return: 98
+    if: gs_write(@ arena, x, @ zero, model_b) != 0 || gs_write(@ arena, y, @ precise, model_a) != 0 || gs_write(@ arena, saved, @ zero, model_b) != 0
+        return: 89
+    # These callables are held by the C assertion owner across an explicit
+    # collector invocation. Retain those real API references, without relying
+    # on their sharing an allocation chunk with the currently running code.
+    hold_code := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("GSHold", 6U)))
+    replace_code := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("GSReplace", 9U)))
+    int_code := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("GSCInt", 6U)))
+    forward_code := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("GSForward", 9U)))
+    forward_hold_code := (cast: (@: c.Lmx) c.lmx_graph_resolve(g, root, c.lmx_graph_intern("GSForwardHold", 13U)))
+    if: held_codes = 0 || hold_code = 0 || replace_code = 0 || int_code = 0 || forward_code = 0 || forward_hold_code = 0
+        return: 100
+    held_codes[0] := (cast: (@: void) hold_code)
+    held_codes[1] := (cast: (@: void) replace_code)
+    held_codes[2] := (cast: (@: void) int_code)
+    held_codes[3] := (cast: (@: void) forward_code)
+    held_codes[4] := (cast: (@: void) forward_hold_code)
+    roots_before := c.lmx_execution_roots_mark(@ arena)
+    c.lmx_execution_roots_push(@ arena, @ code_roots, 0, 0U, held_codes, 5U, (cast: (@: void) root), 0)
+    if: c.lmx_native_install(@arena, touch_code, (cast: (c.LmxPrimitiveEntry) c.gs_touch), 0, 0, 0, 0, 0) != 0
+        return: 1
+    status := c.lmx_graph_launch_value(g, 0, data, c.lmx_graph_intern("double", 6U), snapshot_code, @ returned)
+    if: status != 0
+        c.fprintf(c.stderr, "graph scalar Snapshot status %d\n", status)
+        return: 90
+    if: c.lmx_range_cell_pool(@ arena, (cast: (@: void) model_a)) = 0
+        return: 96
+    if: returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0 || gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero) != 0 || gs_expect(@ arena, x, abi, source, model_b, physical, @ replacement) != 0 || gs_expect(@ arena, y, abi, alias_source, model_b, physical, @ replacement) != 0
+        c.fprintf(c.stderr, "graph scalar Snapshot checks saved=%d x=%d y=%d model=%p\n", gs_expect(@ arena, saved, abi, source, model_b, physical, @ zero), gs_expect(@ arena, x, abi, source, model_b, physical, @ replacement), gs_expect(@ arena, y, abi, alias_source, model_b, physical, @ replacement), (cast: (@: void) returned\model))
+        return: 90
+    if: arena\activation != 0 || arena\execution_roots != @ code_roots || c.lmx_graph_get(data, 0U) != x || c.lmx_graph_get(data, 3U) != saved
+        return: 94
+    if: hold_code = 0 || replace_code = 0 || int_code = 0 || forward_code = 0 || forward_hold_code = 0 || int_abi = 0 || c.lmx_graph_scalar_type(int_abi) != c.LMX_TYPE_INT || c.lmx_graph_scalar_type(abi) != c.LMX_TYPE_FOREIGN
+        c.fprintf(c.stderr, "graph scalar return setup hold=%p replace=%p int=%p forward=%p forwardHold=%p\n", (cast: (@: void) hold_code), (cast: (@: void) replace_code), (cast: (@: void) int_code), (cast: (@: void) forward_code), (cast: (@: void) forward_hold_code))
+        return: 100
+    if: c.lmx_graph_name(g, (cast: (@: void) data), "data", 4U) != 0
+        c.fprintf(c.stderr, "graph scalar return DATA naming failed\n")
+        return: 100
+    data_slot := c.lmx_graph_named(g, hold_code, c.lmx_graph_intern("data", 4U))
+    if: data_slot >= c.lmx_graph_count(hold_code) || c.lmx_graph_put_in(g, hold_code, data_slot, (cast: (@: void) data)) != 0
+        c.fprintf(c.stderr, "graph scalar GSHold DATA slot %zu\n", data_slot)
+        return: 100
+    data_slot := c.lmx_graph_named(g, replace_code, c.lmx_graph_intern("data", 4U))
+    if: data_slot >= c.lmx_graph_count(replace_code) || c.lmx_graph_put_in(g, replace_code, data_slot, (cast: (@: void) data)) != 0
+        c.fprintf(c.stderr, "graph scalar GSReplace DATA slot %zu\n", data_slot)
+        return: 100
+    if: gs_write(@ arena, y, @ precise, model_a) != 0
+        return: 101
+    c.lmx_walk_value_clear(@ returned)
+    status := c.lmx_graph_invoke_value(g, hold_code, 0, 0U, @ returned)
+    if: status != 0
+        c.fprintf(c.stderr, "graph scalar GSHold status %d\n", status)
+        hold_shape := c.lmx_graph_call_shape(g, hold_code, 0U)
+        hold_entry := gs_model_entry(g, hold_code, data, data, 0, 0, 0)
+        c.fprintf(c.stderr, "graph scalar GSHold shape=%d entry=%d\n", hold_shape, hold_entry)
+        return: 102
+    if: returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\scalar_abi != abi || returned\source_type != alias_source || returned\model != model_a || returned\physical_profile != physical || returned\ref = y || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0 || c.lmx_range_cell_pool(@ arena, (cast: (@: void) model_a)) = 0
+        c.fprintf(c.stderr, "graph scalar GSHold record present=%d kind=%d ABI=%p source=%p model=%p physical=%p ref=%p\n", (cast: (int) returned\present), (cast: (int) returned\kind), (cast: (@: void) returned\scalar_abi), (cast: (@: void) returned\source_type), (cast: (@: void) returned\model), (cast: (@: void) returned\physical_profile), (cast: (@: void) returned\ref))
+        return: 102
+    if: gs_expect(@ arena, y, abi, alias_source, model_b, physical, @ replacement) != 0
+        return: 102
+    if: c.lmx_graph_result_cell(g, @ returned, @ address_a) != 0 || c.lmx_graph_result_cell(g, @ returned, @ address_b) != 0 || address_a != returned\ref || address_b != address_a || c.memcmp(address_a, @ precise, abi\size) != 0 || returned\source_type != alias_source || returned\model != model_a
+        return: 103
+    if: gs_write(@ arena, y, @ precise, model_a) != 0 || c.lmx_graph_invoke_value(g, forward_hold_code, 0, 0U, @ returned) != 0
+        return: 109
+    if: returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\scalar_abi != abi || returned\source_type != alias_source || returned\model != model_a || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ precise, abi\size) != 0
+        return: 109
+    if: gs_write(@ arena, y, @ precise, model_a) != 0
+        return: 104
+    c.lmx_walk_value_clear(@ returned)
+    if: c.lmx_graph_invoke_value(g, replace_code, 0, 0U, @ returned) != 0
+        return: 104
+    if: returned\present = 0 || returned\kind != c.LMX_WALK_VALUE_FOREIGN || returned\scalar_abi != abi || returned\source_type != source || returned\model != model_b || returned\physical_profile != physical || c.memcmp((cast: (const: @: void) returned\ref), @ replacement, abi\size) != 0
+        return: 104
+    # A proven C int keeps the complete context when an application needs a
+    # physical result cell, then a second return receives that cell again.
+    int_data := c.lmx_graph_lmx(g, 0, 1U)
+    int_cell := gs_cell(g, "number", int_abi, int_source, model_a, physical, @ integer)
+    if: int_data = 0 || int_cell = 0 || c.lmx_graph_name(g, (cast: (@: void) int_data), "data", 4U) != 0 || c.lmx_graph_put(int_data, 0U, int_cell) != 0
+        c.fprintf(c.stderr, "int result setup data=%p cell=%p previous=%s\n", (cast: (@: void) int_data), int_cell, (cast: (@: char) c.lmx_graph_name_of(g, (cast: (@: void) int_data))))
+        return: 105
+    data_slot := c.lmx_graph_named(g, int_code, c.lmx_graph_intern("data", 4U))
+    if: data_slot >= c.lmx_graph_count(int_code) || c.lmx_graph_put_in(g, int_code, data_slot, (cast: (@: void) int_data)) != 0
+        c.fprintf(c.stderr, "int result part setup code=%p slot=%zu\n", (cast: (@: void) int_code), data_slot)
+        return: 105
+    if: c.lmx_graph_invoke_value(g, forward_code, 0, 0U, @ returned) != 0 || returned\kind != c.LMX_WALK_VALUE_NUMBER || returned\number != integer || returned\scalar_abi != int_abi || returned\source_type != int_source || returned\model != model_a || returned\physical_profile != physical
+        return: 106
+    # Delivery must accept a proven numeric ABI without requiring an earlier
+    # address request. The result context stays NUMBER; only the write is boxed.
+    c.memcpy((cast: (@: void) (@ before)), (cast: (const: @: void) (@ returned)), c.sizeof(c.LmxWalkValue))
+    delivery_cell := c.lmx_walk_result_storage(@ arena, c.LMX_TYPE_FOREIGN, int_abi, physical, int_source, @ absent)
+    context := c.lmx_value_cell_context(@ arena, delivery_cell)
+    if: delivery_cell = 0 || context = 0
+        return: 110
+    c.lmx_walk_value_clear(@ boxed)
+    status := c.lmx_call_result_value(@ arena, int_code, @ returned, delivery_cell, @ delivery_out, @ boxed)
+    if: status != 0 || delivery_out != delivery_cell || c.lmx_int_value_known(delivery_cell) != integer || c.memcmp((cast: (const: @: void) (@ boxed)), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0 || c.memcmp((cast: (const: @: void) (@ returned)), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
+        return: 110
+    if: context\present = 0 || context\kind != c.LMX_WALK_VALUE_FOREIGN || context\type != c.LMX_TYPE_FOREIGN || context\ref != delivery_cell || context\scalar_abi != int_abi || context\source_type != int_source || context\model != model_a || context\references != returned\references || context\physical_profile != physical
+        return: 110
+    rejected_delivery := c.lmx_walk_result_storage(@ arena, c.LMX_TYPE_FOREIGN, narrow_abi, physical, float_source, @ absent)
+    context := c.lmx_value_cell_context(@ arena, rejected_delivery)
+    if: rejected_delivery = 0 || context = 0
+        return: 111
+    c.memcpy((cast: (@: void) (@ rejected_bytes)), rejected_delivery, narrow_abi\size)
+    c.memcpy((cast: (@: void) (@ boxed)), (cast: (const: @: void) (@ absent)), c.sizeof(c.LmxWalkValue))
+    delivery_out := delivery_cell
+    status := c.lmx_call_result_value(@ arena, int_code, @ returned, rejected_delivery, @ delivery_out, @ boxed)
+    if: status != 3 || delivery_out != delivery_cell || c.memcmp(rejected_delivery, (cast: (const: @: void) (@ rejected_bytes)), narrow_abi\size) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ absent)), c.sizeof(c.LmxWalkValue)) != 0 || c.memcmp((cast: (const: @: void) (@ boxed)), (cast: (const: @: void) (@ absent)), c.sizeof(c.LmxWalkValue)) != 0 || c.memcmp((cast: (const: @: void) (@ returned)), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
+        return: 111
+    rejected_delivery := c.lmx_walk_result_storage(@ arena, c.lmx_type_immutable(c.LMX_TYPE_FOREIGN), int_abi, physical, int_source, @ absent)
+    context := c.lmx_value_cell_context(@ arena, rejected_delivery)
+    if: rejected_delivery = 0 || context = 0
+        return: 112
+    c.memcpy((cast: (@: void) (@ boxed)), (cast: (const: @: void) (@ absent)), c.sizeof(c.LmxWalkValue))
+    delivery_out := delivery_cell
+    status := c.lmx_call_result_value(@ arena, int_code, @ returned, rejected_delivery, @ delivery_out, @ boxed)
+    if: status != 4 || delivery_out != delivery_cell || c.lmx_int_value_known(rejected_delivery) != 0 || c.memcmp((cast: (const: @: void) context), (cast: (const: @: void) (@ absent)), c.sizeof(c.LmxWalkValue)) != 0 || c.memcmp((cast: (const: @: void) (@ boxed)), (cast: (const: @: void) (@ absent)), c.sizeof(c.LmxWalkValue)) != 0 || c.memcmp((cast: (const: @: void) (@ returned)), (cast: (const: @: void) (@ before)), c.sizeof(c.LmxWalkValue)) != 0
+        return: 112
+    if: gs_expect(@ arena, int_cell, int_abi, int_source, model_a, physical, @ integer) != 0
+        return: 112
+    if: c.lmx_graph_result_cell(g, @ returned, @ address_a) != 0 || c.lmx_graph_result_cell(g, @ returned, @ address_b) != 0 || address_a != address_b || c.lmx_walk_value_cell(@ arena, address_a, @ boxed) != c.LMX_WALK_OK || boxed\kind != c.LMX_WALK_VALUE_FOREIGN || boxed\source_type != int_source || boxed\model != model_a || boxed\physical_profile != physical || c.lmx_graph_value_int(g, address_a, @ integer_read) != 0 || integer_read != integer || c.lmx_graph_result_int(g, @ returned, @ integer_read) != 0 || integer_read != integer
+        return: 107
+    if: arena\activation != 0 || arena\execution_roots != @ code_roots
+        return: 108
+    c.lmx_execution_roots_restore(@ arena, roots_before)
+    if: arena\execution_roots != roots_before
+        return: 108
+    c.free(held_codes)
+    c.lmx_graph_space_close(g, opened)
+    c.lmx_graph_close(g)
+    c.lmx_arena_release(@ arena)
+    return: 7

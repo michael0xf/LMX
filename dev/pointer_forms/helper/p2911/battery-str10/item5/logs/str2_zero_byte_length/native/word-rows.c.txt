@@ -1,0 +1,7 @@
+291:    l2_gv5 = lmx_graph_word(l2_g, "n", 1U);
+307:    l2_gv7 = lmx_graph_word(l2_g, "\"\"\"a\000b\"\"\"", 9U);
+329:    l2_gv9 = lmx_graph_word(l2_g, "\"%d\\n\"", 6U);
+340:    l2_gv10 = lmx_graph_word(l2_g, "n", 1U);
+394:    l2_gv16 = lmx_graph_word(l2_g, "\"\"", 2U);
+413:    l2_gv18 = lmx_graph_word(l2_g, "\"\"", 2U);
+430:    l2_gv19 = lmx_graph_word(l2_g, "return", 6U);

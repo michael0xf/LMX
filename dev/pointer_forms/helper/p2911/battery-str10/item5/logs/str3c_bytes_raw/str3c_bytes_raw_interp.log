@@ -1,0 +1,25 @@
+GRAPH-BEFORE-BEGIN
+---
+    Observed:
+        int: len_raw 0
+    end: Observed
+---
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ len_raw) (length """xyz""")
+end: main
+main:
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+---
+    Observed:
+        int: len_raw 5
+    end: Observed
+---
+sub: main ()
+    @: shared (node [] 0)
+    :=: ((shared \ Observed) \ len_raw) (length """xyz""")
+end: main
+main:
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

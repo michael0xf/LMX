@@ -1,0 +1,41 @@
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- run /tmp/d96/fence4_valued_return.lm2 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in 5e6a0ab902bd675d801470d9cae7fc5058d4cd9efcecf86f131d42850122e334 /tmp/d96/fence4_valued_return.lm2
+  kind 0 exit 1 log /tmp/d96/fence4_valued_return/interp.log
+  log b78f0bce04336694fc1c7fe813dd41634d8a9f6d5ec6737c205718cf89cbf740 /tmp/d96/fence4_valued_return/interp.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- emit-check /tmp/d96/fence4_valued_return.lm2 /tmp/d96/fence4_valued_return/native/p.lm1 native 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in 5e6a0ab902bd675d801470d9cae7fc5058d4cd9efcecf86f131d42850122e334 /tmp/d96/fence4_valued_return.lm2
+  kind 0 exit 1 log /tmp/d96/fence4_valued_return/native/emit.log
+  out 94e2e3d60b22509ec1ad7cc5c29495e102bd3ede35db2730af9aa651809eb7e6 /tmp/d96/fence4_valued_return/native/p.lm1
+  log bce9c994805e85d643b664fea678414de879bccc3962ad989f351c5f539faf5b /tmp/d96/fence4_valued_return/native/emit.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-graph02/graph_trans-prod.exe 0 entry 0 -- emit-check /tmp/d96/fence4_valued_return.lm2 /tmp/d96/fence4_valued_return/forced/p.lm1 forced 1
+  exe 37dc1b5f352a3f5d35ccbe92a6bd59d30c46e0d2c6f27d669776b92ed8acc830
+  in 5e6a0ab902bd675d801470d9cae7fc5058d4cd9efcecf86f131d42850122e334 /tmp/d96/fence4_valued_return.lm2
+  kind 0 exit 0 log /tmp/d96/fence4_valued_return/forced/emit.log
+  out afc91b4ef577508701f9548fdc3ce91662837003aac66fa60291b8cce5bfd06b /tmp/d96/fence4_valued_return/forced/p.lm1
+  log 6437bd28c8264d4399f59f097b229ee92bc9a6b75f28f49c446156d43274f426 /tmp/d96/fence4_valued_return/forced/emit.log
+$ /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l1trans.exe /tmp/d96/fence4_valued_return/forced/p.lm1 /tmp/d96/fence4_valued_return/forced/p.c
+  exe 8e0f1ffc46e029504ade0c72121ac048d9f18fbbacbeb539acdad247f6766b57
+  in afc91b4ef577508701f9548fdc3ce91662837003aac66fa60291b8cce5bfd06b /tmp/d96/fence4_valued_return/forced/p.lm1
+  kind 0 exit 0 log /tmp/d96/fence4_valued_return/forced/L1.log
+  out c649453c5b3ce0f83f7ad6bdf841ab4f1f739aba11b61fec12a8ae457bd36b3f /tmp/d96/fence4_valued_return/forced/p.c
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/d96/fence4_valued_return/forced/L1.log
+$ /usr/bin/gcc -pipe -std=c99 -H -D_POSIX_C_SOURCE=200809L -D_DEFAULT_SOURCE -pthread -O0 -DLMX_OBSERVE_WALK=0 -Wall -Wextra -Werror=implicit-function-declaration -Werror=implicit-int -Werror=incompatible-pointer-types -Werror=discarded-qualifiers -I /opt/apps/LMX/build2/opus-lw/stage-linux-str09/headers --param ggc-min-heapsize=16384 --param ggc-min-expand=20 -Dmain=l2_generated_main -Dlmx_root_launch=l2_driver_root_launch -Dlmx_root_launch_tapped=l2_driver_root_launch_tapped -Dlmx_merge_owned=l2_driver_merge_owned -Dlmx_merge_profiles_owned=l2_driver_merge_profiles_owned -Dlmx_merge_used_owned=l2_driver_merge_used_owned -Dlmx_service_post=l2_driver_service_post -c /tmp/d96/fence4_valued_return/forced/p.c -o /tmp/d96/fence4_valued_return/forced/p.o
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in c649453c5b3ce0f83f7ad6bdf841ab4f1f739aba11b61fec12a8ae457bd36b3f /tmp/d96/fence4_valued_return/forced/p.c
+  kind 0 exit 0 log /tmp/d96/fence4_valued_return/forced/CC.log
+  out ce0f357365bb0d1f314b2553e9eae87462c7f0a1f037715c40aff296640659ab /tmp/d96/fence4_valued_return/forced/p.o
+  log 6825113856124b21e59028201544fcca28ec520bdcf44e56157dfd6723127b65 /tmp/d96/fence4_valued_return/forced/CC.log
+$ /usr/bin/gcc /tmp/d96/fence4_valued_return/forced/p.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o -pthread -Wl,--strip-debug -o /tmp/d96/fence4_valued_return/forced/p-prod.exe
+  exe 821af3c74506283c179ca413bb33e6b528805a4dd8a5c09df125e5ad560a9e89
+  in ce0f357365bb0d1f314b2553e9eae87462c7f0a1f037715c40aff296640659ab /tmp/d96/fence4_valued_return/forced/p.o
+  in 108136b3ed4c88cee157b0d49cbdbb44655aab2d6fc91bed50e63089cb70a77e /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-rt02/driver.o
+  in 6d3ac83bde54ad234bc983855b44f0c04865782361a89763b9116264ee52c504 /opt/apps/LMX/build2/opus-lw/stage-linux-str09/opus-linux-str09-feh01/l2_libc.o
+  kind 0 exit 0 log /tmp/d96/fence4_valued_return/forced/LD.log
+  out e7d481677307218bb73167f8ef1d0fd9cb263992ea2f617d111d0e1dac4cff6f /tmp/d96/fence4_valued_return/forced/p-prod.exe
+  log e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 /tmp/d96/fence4_valued_return/forced/LD.log
+$ /tmp/d96/fence4_valued_return/forced/p-prod.exe 0 entry 0
+  exe e7d481677307218bb73167f8ef1d0fd9cb263992ea2f617d111d0e1dac4cff6f
+  kind 0 exit 1 log /tmp/d96/fence4_valued_return/forced/run.log
+  log 72135f74841bf5d15f5fd6cffff2861ea7b671af771379ddff0f33c7c3489385 /tmp/d96/fence4_valued_return/forced/run.log

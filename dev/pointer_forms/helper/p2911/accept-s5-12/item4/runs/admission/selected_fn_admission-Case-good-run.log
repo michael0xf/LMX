@@ -1,0 +1,19 @@
+GRAPH-BEFORE-BEGIN
+@: Scope ((fn bad ((args ()) (return int) (code ((return 4))) (extra ()))) (fn good ((args ()) (return int) (code ((return 7))))))
+Case:
+    int: seen 0
+    good: (:= (data \ seen) Scope\good())
+    bad: (:= (data \ seen) Scope\bad())
+    keep: (:= (data \ seen) 42)
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+@: Scope ((fn bad ((args ()) (return int) (code ((return 4))) (extra ()))) (fn good ((args ()) (return int) (code ((return 7))))))
+Case:
+    int: seen 7
+    good: (:= (data \ seen) Scope\good())
+    bad: (:= (data \ seen) Scope\bad())
+    keep: (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

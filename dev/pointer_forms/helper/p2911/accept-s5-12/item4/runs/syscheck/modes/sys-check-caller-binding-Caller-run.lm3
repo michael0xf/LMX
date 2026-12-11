@@ -1,0 +1,23 @@
+Observed:
+    int: diagnostics 99
+    int: effects 0
+end: Observed
+
+Cases:
+    chosen:
+        int: value outside()
+    end: chosen
+end: Cases
+
+Caller:
+    fn: outside () int
+        Observed\effects := Observed\effects + 1
+        return: 7
+    end: outside
+    check:
+        Observed\diagnostics := length(sys\check(@Cases\chosen))
+    end: check
+    run:
+        Cases\chosen()
+    end: run
+end: Caller

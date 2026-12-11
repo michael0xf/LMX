@@ -1,0 +1,1 @@
+str3_elem_raw interp exit 1

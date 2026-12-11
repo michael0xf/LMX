@@ -1,0 +1,36 @@
+structure fields=7
+  frame head="Source" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "calls"
+      atom "0"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="next" body=structure fields=6
+      atom "node"
+      atom "\"
+      atom "calls"
+      atom "+="
+      atom "1"
+      frame head="return" body=structure fields=3
+        atom "node"
+        atom "\"
+        atom "calls"
+  atom "WithInitializer"
+  atom "::"
+  structure fields=3
+    frame head="int" body=structure fields=2
+      atom "x"
+      frame head="Source\next" body=structure fields=0
+    frame head="Extra" body=structure fields=2
+      atom "1"
+      atom "2"
+    frame head="return" body=structure fields=1
+      atom "int"
+  atom "Plain"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "y"
+    frame head="return" body=structure fields=1
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

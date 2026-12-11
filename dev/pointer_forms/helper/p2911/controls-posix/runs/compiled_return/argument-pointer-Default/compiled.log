@@ -1,0 +1,106 @@
+['/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/controls-posix/runs/compiled_return/argument-pointer-Default/proof.exe', '0', 'entry', '0', '--']
+GRAPH-BEFORE-BEGIN
+Seen:
+    int: before 0
+    int: after 0
+    int: entries 0
+    int: edited 0
+end: Seen
+Inputs:
+    int: first 7
+    int: second 13
+end: Inputs
+Box:
+    int: item 9
+end: Box
+fn: take (@int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: (\ p)
+end: take
+fn: changed (int: y) int
+    return: y
+end: changed
+fn: defaults (@int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: (\ p)
+end: defaults
+fn: next_default (@int: p) int
+    return: (\ p)
+end: next_default
+fn: inspect (@int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: 7
+end: inspect
+fn: any_pointer (@: p) int
+    return: 0
+end: any_pointer
+fn: combine (@int: p; int: increment) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: ((\ p) + increment)
+end: combine
+fn: index_at (@[2]int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: (p [] 1)
+end: index_at
+Storage: ([2]int: a [1 7]) ([2]int: b [2 13])
+Trial: (:= (Seen \ before) (take (@ (Inputs \ first)))) (:= (take [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (take (@ (Inputs \ second))))
+Named: (:= (Seen \ before) (take (:= p (@ (Inputs \ first))))) (:= (take [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (take (:= p (@ (Inputs \ second)))))
+Default: (:= (Seen \ before) (defaults)) (:= (defaults [] 0) (next_default [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (defaults))
+Incompatible: (:= (Seen \ before) (inspect (@ (Inputs \ first)))) (:= (inspect [] 0) (any_pointer [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (inspect (@ Box)))
+Mixed: (:= (Seen \ before) (combine (@ (Inputs \ first)) 0)) (:= (combine [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (combine (@ (Inputs \ second)) 4))
+Shape: (:= (Seen \ before) (index_at (@ (Storage \ a)))) (:= (index_at [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (index_at (@ (Storage \ b))))
+GRAPH-BEFORE-END
+POINTER-ENTRY
+POINTER-ENTRY
+GRAPH-AFTER-BEGIN
+Seen:
+    int: before 7
+    int: after 13
+    int: entries 2
+    int: edited 1
+end: Seen
+Inputs:
+    int: first 7
+    int: second 13
+end: Inputs
+Box:
+    int: item 9
+end: Box
+fn: take (@int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: (\ p)
+end: take
+fn: changed (int: y) int
+    return: y
+end: changed
+fn: defaults (@int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: (\ p)
+end: defaults
+fn: next_default (@int: p) int
+    return: (\ p)
+end: next_default
+fn: inspect (@int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: 7
+end: inspect
+fn: any_pointer (@: p) int
+    return: 0
+end: any_pointer
+fn: combine (@int: p; int: increment) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: ((\ p) + increment)
+end: combine
+fn: index_at (@[2]int: p) int
+    :=: (Seen \ entries) ((Seen \ entries) + 1)
+    return: (p [] 1)
+end: index_at
+Storage: ([2]int: a [1 7]) ([2]int: b [2 13])
+Trial: (:= (Seen \ before) (take (@ (Inputs \ first)))) (:= (take [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (take (@ (Inputs \ second))))
+Named: (:= (Seen \ before) (take (:= p (@ (Inputs \ first))))) (:= (take [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (take (:= p (@ (Inputs \ second)))))
+Default: (:= (Seen \ before) (defaults)) (:= (defaults [] 0) (next_default [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (defaults))
+Incompatible: (:= (Seen \ before) (inspect (@ (Inputs \ first)))) (:= (inspect [] 0) (any_pointer [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (inspect (@ Box)))
+Mixed: (:= (Seen \ before) (combine (@ (Inputs \ first)) 0)) (:= (combine [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (combine (@ (Inputs \ second)) 4))
+Shape: (:= (Seen \ before) (index_at (@ (Storage \ a)))) (:= (index_at [] 0) (changed [] 0)) (:= (Seen \ edited) 1) (:= (Seen \ after) (index_at (@ (Storage \ b))))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

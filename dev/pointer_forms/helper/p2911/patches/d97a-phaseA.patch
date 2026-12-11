@@ -1,16 +1,19 @@
 diff --git a/a/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2 b/b/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2
-index 78dc081fd..6d6a9a2e7 100644
+index 78dc081fd..f93050f5d 100644
 --- a/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2
 +++ b/dev/pointer_forms/sonnet/src/l2src/l2_frontend_resolve.lm2
-@@ -4638,9 +4638,29 @@ fn: lm_compiler_primary_cast_value (c.L2ValueSpan@: value; int@: type; c.L2Tx@:
-     c.LmP0Frame@: frame value\node\as\frame
-     int: n
-     c.L2ValueSpan@: values c.lm_compiler_primary_values(value, @ n)
+@@ -4635,12 +4635,32 @@ end: lm_compiler_node_role
+ 
+ # Original: l2src/l2trans.lm1:38075
+ fn: lm_compiler_primary_cast_value (c.L2ValueSpan@: value; int@: type; c.L2Tx@: text; c.L2ValueSpan@: operand) int
 +    c.L2TypeContract@: contract 0
 +    @c.LmP0Field: after 0
 +    c.LmP0Field@: f 0
 +    int: at 0
 +    int: ty 0
+     c.LmP0Frame@: frame value\node\as\frame
+     int: n
+     c.L2ValueSpan@: values c.lm_compiler_primary_values(value, @ n)
      if: frame\body = 0 || frame\trailer != 0 || frame\body\trailer != 0 || n < 2 || values = 0 || values\count != 1
          return: (cast: (int) (1))
 -    if: c.lm_compiler_cast_resolve(c.lm_compiler_span_node(values, 0), type, text) != 0 || c.lm_compiler_primary_slice(value, 1, -1, operand) != 0

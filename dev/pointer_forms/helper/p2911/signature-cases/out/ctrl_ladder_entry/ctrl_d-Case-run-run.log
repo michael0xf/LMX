@@ -1,0 +1,37 @@
+GRAPH-BEFORE-BEGIN
+Case:
+    int: seen 0
+    int: ticks 0
+    tick:
+        return: int
+        run:
+            node
+            \
+            ticks
+            +=
+            int: 1
+            return: 1
+        end: run
+    end: tick
+    run: ((tick)) (:= (data \ seen) 42)
+end: Case
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Case:
+    int: seen 42
+    int: ticks 0
+    tick:
+        return: int
+        run:
+            node
+            \
+            ticks
+            +=
+            int: 1
+            return: 1
+        end: run
+    end: tick
+    run: ((tick)) (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

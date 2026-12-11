@@ -1,0 +1,37 @@
+GRAPH-BEFORE-BEGIN
+D:
+    return: int
+    int: v 1
+    int: v 2
+    Run:
+        return: v
+    end: Run
+end: D
+Use:
+    int: seen 0
+    plain: (:= (data \ seen) D\Run())
+    named: (:= (data \ seen) D\Run((:= v 5)))
+    keep: (:= (data \ seen) 42)
+end: Use
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+D:
+    return: int
+    int: v 1
+    int: v 2
+    Run:
+        return: v
+    end: Run
+end: D
+Use:
+    int: seen 0
+    plain: (:= (data \ seen) D\Run())
+    named: (:= (data \ seen) D\Run((:= v 5)))
+    keep: (:= (data \ seen) 42)
+end: Use
+GRAPH-AFTER-END
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 2, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: a second declaration of the variable 'v' on one level
+graph: run answered 2

@@ -1,0 +1,22 @@
+Observed:
+    int: count 1
+    int: called 1
+end: Observed
+Case:
+    int: a 1
+end: Case
+Make:
+    return: lmx
+    read:
+        :=: (Observed \ called) ((Observed \ called) + 1)
+        return: (@ Case)
+    end: read
+end: Make
+fn: produce () lmx
+    :=: (Observed \ called) ((Observed \ called) + 1)
+    return: (@ Case)
+end: produce
+Trial:
+    structural: (:= (Observed \ count) (length Make\read()))
+    named: (:= (Observed \ count) (length (produce)))
+end: Trial

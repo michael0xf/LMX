@@ -1,0 +1,18 @@
+structure fields=4
+  frame head="[](2)@(3)" body=structure fields=1
+    atom "arr"
+  frame head="[][]@@@" body=structure fields=1
+    atom "other"
+  frame head="@" body=structure fields=2
+    atom "Observed"
+    structure fields=1
+      frame head="int" body=structure fields=2
+        atom "seen"
+        atom "0"
+  frame head="Observed\seen" body=structure fields=3
+    frame head="typeof" body=structure fields=1
+      atom "arr"
+    atom "="
+    frame head="typeof" body=structure fields=1
+      atom "other"
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,25 @@
+GRAPH-BEFORE-BEGIN
+fn: ()system () int
+    return: 31
+end: ()system
+Observed:
+    int: user 99
+    int: issues 99
+    int: called 0
+end: Observed
+Case: (keep (:= (Observed \ called) 1))
+Trial: (run (@ errors sys\check((@ (Case \ keep)))) (:= (Observed \ issues) (length errors)) (:= (Observed \ user) (()system)))
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+fn: ()system () int
+    return: 31
+end: ()system
+Observed:
+    int: user 31
+    int: issues 0
+    int: called 0
+end: Observed
+Case: (keep (:= (Observed \ called) 1))
+Trial: (run (@ errors sys\check((@ (Case \ keep)))) (:= (Observed \ issues) (length errors)) (:= (Observed \ user) (()system)))
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

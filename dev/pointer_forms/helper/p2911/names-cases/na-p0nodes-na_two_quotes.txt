@@ -1,0 +1,6 @@
+=== na_two_quotes.lmx (p0 nodes — span @offset+length line:column) ===
+``$
+--- p0 nodes:
+structure fields=1 ## @0+3 0:0
+  atom "``" ## @0+2 1:1
+l2_eternal_driver: 42 checks, 0 roots

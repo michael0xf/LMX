@@ -1,0 +1,10 @@
+=== sd_d1_unary_prefix_op.lmx ===
+[+ 1:] A
+--- p0:
+structure fields=2
+  Square structure fields=2
+    atom "+"
+    frame head="1" body=structure fields=0
+  atom "A"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

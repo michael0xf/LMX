@@ -1,0 +1,95 @@
+structure fields=8
+  frame head="Node" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "v"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "w"
+      atom "0"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Node"
+  frame head="Model" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "x"
+      atom "0"
+    frame head="int" body=structure fields=2
+      atom "y"
+      atom "0"
+    frame head="@Node" body=structure fields=2
+      atom "next"
+      atom "0"
+    Tail cutter trailer spelling="end" fields=1
+      atom "Model"
+  frame head="int" body=structure fields=2
+    atom "count"
+    atom "0"
+  atom "unary"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "a"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="lib_m_bump" body=structure fields=3
+    frame head="Model" body=structure fields=1
+      atom "m"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=7
+      frame head="m\y" body=structure fields=5
+        atom "m"
+        atom "\"
+        atom "y"
+        atom "+"
+        atom "30"
+      frame head="@int" body=structure fields=5
+        atom "py"
+        atom "@"
+        atom "m"
+        atom "\"
+        atom "y"
+      frame head="\py" body=structure fields=4
+        atom "\"
+        atom "py"
+        atom "+"
+        atom "10"
+      frame head="m\next\w" body=structure fields=7
+        atom "m"
+        atom "\"
+        atom "next"
+        atom "\"
+        atom "w"
+        atom "+"
+        atom "5"
+      frame head="@int" body=structure fields=7
+        atom "pw"
+        atom "@"
+        atom "m"
+        atom "\"
+        atom "next"
+        atom "\"
+        atom "w"
+      frame head="\pw" body=structure fields=4
+        atom "\"
+        atom "pw"
+        atom "+"
+        atom "1"
+      frame head="return" body=structure fields=9
+        atom "m"
+        atom "\"
+        atom "x"
+        atom "*"
+        atom "100"
+        atom "+"
+        atom "m"
+        atom "\"
+        atom "y"
+  frame head="lib_m_take" body=structure fields=3
+    frame head="unary" body=structure fields=1
+      atom "f"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=1
+      frame head="return" body=structure fields=1
+        atom "3"
+l2_eternal_driver: 42 checks, 0 roots

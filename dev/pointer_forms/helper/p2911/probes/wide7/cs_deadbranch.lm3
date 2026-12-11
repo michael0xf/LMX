@@ -1,0 +1,11 @@
+# cs_deadbranch: the if-0 body with deferred and opaque
+int: effects 0
+fn: touch () int
+    nodeffects := nodeffects + 1
+    return: 1
+fn: deferred (int: value touch()) int (return: value)
+fn: opaque () c.FILE (return: 0)
+if: 0
+    deferred()
+    opaque()
+int: probe 1

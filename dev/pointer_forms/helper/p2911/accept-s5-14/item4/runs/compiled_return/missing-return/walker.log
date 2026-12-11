@@ -1,0 +1,49 @@
+['/opt/apps/LMX/build2/opus-lw/stage-linux-s5-14/opus-linux-s5-14-graph02/graph_trans-prod.exe', '0', 'entry', '5', '--', 'run', '/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/helper/p2911/controls-posix/../../../codex/p2911/compiled-return-contract.lm3', '1', 'NoReturn']
+GRAPH-BEFORE-BEGIN
+size_t: before 0
+size_t: after 0
+D:
+    size_t: n 3000000000
+    int: marker 77
+    return: size_t
+    C:
+        return: (node \ n)
+    end: C
+end: D
+E:
+    int: marker 19
+    return: int
+    int: replacement 19
+end: E
+Capsule:
+    @: packet ()
+end: Capsule
+Translate: (:= (Capsule \ packet) sys\translate((@ (D \ C))))
+Trial: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 1)) (:= (node \ after) D\C())
+NoReturn: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 2)) (:= (node \ after) D\C())
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+size_t: before 3000000000
+size_t: after 0
+D:
+    size_t: n 3000000000
+    int: marker 77
+    int: replacement 19
+    C:
+        return: (node \ n)
+    end: C
+end: D
+E:
+    int: marker 19
+    return: int
+    int: replacement 19
+end: E
+Capsule:
+    @: packet ()
+end: Capsule
+Translate: (:= (Capsule \ packet) sys\translate((@ (D \ C))))
+Trial: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 1)) (:= (node \ after) D\C())
+NoReturn: (:= (node \ before) D\C()) (:= (D [] 2) (E [] 2)) (:= (node \ after) D\C())
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+graph: run answered 5

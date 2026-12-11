@@ -1,0 +1,120 @@
+=== quotes_block_n3 native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== quotes_block_n3 forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== quotes_block_n4 native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== quotes_block_n4 forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_cr_breaks native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_cr_breaks forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_crlf_bare_ends native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_crlf_bare_ends forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_crlf_first_empty native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_crlf_first_empty forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_empty_body native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_empty_body forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_midline_run native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_midline_run forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_reduction native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_reduction forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_value native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_block_value forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_fence_tail_layout native
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1
+=== str2_fence_tail_layout forced
+  emit-check exit 0
+  l1trans exit 0
+  gcc -c exit 0
+  gcc link exit 0
+  run exit 1

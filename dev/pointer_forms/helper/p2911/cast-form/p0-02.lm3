@@ -1,0 +1,6 @@
+# A5-02: cast: int x -- the bare two-argument form, no brackets
+Case:
+    int: seen 0
+    run:
+        cast: int x
+        data\seen := 42

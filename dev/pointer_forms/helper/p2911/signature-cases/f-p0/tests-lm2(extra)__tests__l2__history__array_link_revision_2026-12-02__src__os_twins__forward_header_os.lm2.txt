@@ -1,0 +1,75 @@
+structure fields=1
+  frame head="OsTwin" body=structure fields=7
+    frame head="return" body=structure fields=1
+      atom "int"
+    atom "TwiceSignature"
+    atom "::"
+    structure fields=2
+      frame head="int" body=structure fields=1
+        atom "x"
+      frame head="return" body=structure fields=1
+        atom "int"
+    frame head="Early" body=structure fields=3
+      frame head="int" body=structure fields=1
+        atom "v"
+      frame head="return" body=structure fields=1
+        atom "int"
+      frame head="run" body=structure fields=2
+        frame head="@TwiceSignature" body=structure fields=4
+          atom "action"
+          atom "Twice"
+          atom "\"
+          atom "run"
+        frame head="return" body=structure fields=3
+          frame head="action" body=structure fields=1
+            atom "v"
+          atom "+"
+          atom "1"
+        Tail cutter trailer spelling="end" fields=1
+          atom "run"
+      Tail cutter trailer spelling="end" fields=1
+        atom "Early"
+    frame head="os" body=structure fields=2
+      frame head="win" body=structure fields=1
+        frame head="Twice" body=structure fields=3
+          frame head="int" body=structure fields=1
+            atom "x"
+          frame head="return" body=structure fields=1
+            atom "int"
+          frame head="run" body=structure fields=1
+            frame head="return" body=structure fields=3
+              atom "x"
+              atom "+"
+              atom "x"
+            Tail cutter trailer spelling="end" fields=1
+              atom "run"
+          Tail cutter trailer spelling="end" fields=1
+            atom "Twice"
+        Tail cutter trailer spelling="end" fields=1
+          atom "win"
+      frame head="default" body=structure fields=1
+        frame head="Twice" body=structure fields=3
+          frame head="int" body=structure fields=1
+            atom "x"
+          frame head="return" body=structure fields=1
+            atom "int"
+          frame head="run" body=structure fields=1
+            frame head="return" body=structure fields=5
+              atom "x"
+              atom "+"
+              atom "x"
+              atom "+"
+              atom "1"
+            Tail cutter trailer spelling="end" fields=1
+              atom "run"
+          Tail cutter trailer spelling="end" fields=1
+            atom "Twice"
+        Tail cutter trailer spelling="end" fields=1
+          atom "default"
+      Tail cutter trailer spelling="end" fields=1
+        atom "os"
+    frame head="run" body=structure fields=1
+      frame head="return" body=structure fields=1
+        frame head="Early\run" body=structure fields=1
+          atom "3"
+l2_eternal_driver: 42 checks, 0 roots

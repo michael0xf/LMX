@@ -1,0 +1,13 @@
+=== sd_d4_chain.lmx ===
+v[i][j]
+--- p0:
+structure fields=7
+  atom "v"
+  atom "["
+  atom "i"
+  atom "]"
+  atom "["
+  atom "j"
+  atom "]"
+l2_eternal_driver: 42 checks, 0 roots
+[exit=0]

@@ -1,0 +1,53 @@
+['/opt/apps/LMX/build2/opus-lw/stage-linux-s5-10/opus-linux-s5-10-graph02/graph_trans-prod.exe', '0', 'entry', '4', '--', 'run', '/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/codex/p2911/compiled-fn-return-contract.lm3', '1', 'Nested']
+GRAPH-BEFORE-BEGIN
+Seen:
+    size_t: before 0
+    size_t: after 0
+    int: edited 0
+end: Seen
+Wide:
+    size_t: n 3000000000
+end: Wide
+fn: physical () size_t
+    return: (Wide \ n)
+end: physical
+fn: narrow () int
+    return: 1
+end: narrow
+Trial: (:= (Seen \ before) (physical)) (:= (physical [] 1) (narrow [] 1)) (:= (Seen \ edited) 1) (:= (Seen \ after) (physical))
+fn: drive () int
+    :=: (Seen \ before) (physical)
+    :=: (physical [] 1) (narrow [] 1)
+    :=: (Seen \ edited) 1
+    :=: (Seen \ after) (physical)
+    return: 0
+end: drive
+Nested: (drive)
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Seen:
+    size_t: before 3000000000
+    size_t: after 0
+    int: edited 1
+end: Seen
+Wide:
+    size_t: n 3000000000
+end: Wide
+fn: physical () size_t
+    return: (Wide \ n)
+end: physical
+fn: narrow () int
+    return: 1
+end: narrow
+Trial: (:= (Seen \ before) (physical)) (:= (physical [] 1) (narrow [] 1)) (:= (Seen \ edited) 1) (:= (Seen \ after) (physical))
+fn: drive () int
+    :=: (Seen \ before) (physical)
+    :=: (physical [] 1) (narrow [] 1)
+    :=: (Seen \ edited) 1
+    :=: (Seen \ after) (physical)
+    return: 0
+end: drive
+Nested: (drive)
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+graph: run answered 4

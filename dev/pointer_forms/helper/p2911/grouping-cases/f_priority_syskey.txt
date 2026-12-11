@@ -1,0 +1,32 @@
+=== f_priority_syskey p0
+structure fields=1
+  frame head="Case" body=structure fields=3
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="myOp" body=structure fields=4
+      frame head="left" body=structure fields=2
+        atom "@"
+        atom "int"
+      frame head="depth" body=structure fields=1
+        atom "int"
+      frame head="right" body=structure fields=2
+        atom "@"
+        atom "int"
+      frame head="PRIORITY" body=structure fields=1
+        frame head="sys\priority" body=structure fields=1
+          atom ""*""
+    frame head="run" body=structure fields=1
+      frame head="data\seen" body=structure fields=1
+        atom "42"
+l2_eternal_driver: 42 checks, 0 roots
+=== f_priority_syskey check
+    run: (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+=== f_priority_syskey run
+    run: (:= (data \ seen) 42)
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

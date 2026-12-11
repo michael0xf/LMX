@@ -1,0 +1,23 @@
+GRAPH-BEFORE-BEGIN
+L2:
+    @: Good ((return int) (int v 7) (Run (return v)))
+    @: Bad ((return int) (int v 1) (int v 2) (Run (return v)))
+    @: D ((return int) (int v 8) (Run (return v)))
+    @: Observed ((int seen 0))
+    :=: D Bad
+    :=: (Observed \ seen) D\Run((:= v 5))
+    return
+end: L2
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+L2:
+    @: Good ((return int) (int v 7) (Run (return v)))
+    @: Bad ((return int) (int v 1) (int v 2) (Run (return v)))
+    @: D ((return int) (int v 8) (Run (return v)))
+    @: Observed ((int seen 0))
+    :=: D Bad
+    :=: (Observed \ seen) D\Run((:= v 5))
+    return
+end: L2
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

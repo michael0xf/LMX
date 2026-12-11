@@ -1,5 +1,5 @@
 diff --git a/a/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2 b/b/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2
-index b93360c0c..8e25444d2 100644
+index b93360c0c..a132657c4 100644
 --- a/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2
 +++ b/dev/leaf_writer/opus/l1/tree1c/src/l2src/l1_backend_emit.lm2
 @@ -496,6 +496,8 @@ end: l1_emit_expr_range
@@ -29,7 +29,7 @@ index b93360c0c..8e25444d2 100644
 +        if: type_field = 0 || type_field\value = 0 || type_field\value\kind != c.LM_P0_NODE_ATOM
 +            return: (cast: (int) (c.l1_error(path, (cast: (const: c.LmP0Node@) (field\value)), "cast missing type")))
 +        ---
-+        if: c.l1_write_type_spelling(out, (cast: (const: c.LmP0Text@) (type_field\value\as\atom)), path, (cast: (const: c.LmP0Node@) (type_field\value))) != 0
++        if: c.l1_emit_type_token(out, (cast: (const: c.LmP0Node@) (type_field\value)), path) != 0
 +            return: (cast: (int) (1))
 +        while: depth > 0
 +            if: c.l1_write_cstr(out, " *") != 0

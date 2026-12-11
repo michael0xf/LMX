@@ -1,0 +1,21 @@
+DIFFERENT quotes_81_double_refused.lmx plain 1 1
+DIFFERENT quotes_81_double_refused.lmx ('flags',) 1 1
+DIFFERENT quotes_81_double_refused.lmx ('nodes',) 1 1
+DIFFERENT quotes_81_single_refused.lmx plain 1 1
+DIFFERENT quotes_81_single_refused.lmx ('flags',) 1 1
+DIFFERENT quotes_81_single_refused.lmx ('nodes',) 1 1
+DIFFERENT quotes_inner_n4.lmx plain 1 0
+DIFFERENT quotes_inner_n4.lmx ('flags',) 1 0
+DIFFERENT quotes_inner_n4.lmx ('nodes',) 1 0
+DIFFERENT quotes_inner_n80.lmx plain 1 0
+DIFFERENT quotes_inner_n80.lmx ('flags',) 1 0
+DIFFERENT quotes_inner_n80.lmx ('nodes',) 1 0
+DIFFERENT quotes_n4.lmx plain 1 0
+DIFFERENT quotes_n4.lmx ('flags',) 1 0
+DIFFERENT quotes_n4.lmx ('nodes',) 1 0
+DIFFERENT quotes_n80.lmx plain 1 0
+DIFFERENT quotes_n80.lmx ('flags',) 1 0
+DIFFERENT quotes_n80.lmx ('nodes',) 1 0
+DIFFERENT quotes_nul.lmx plain 0 0
+SAME 1460, DIFFERENT 19
+rc=1 secs=15

@@ -1,0 +1,70 @@
+structure fields=7
+  atom "UnaryNumber"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "input"
+    frame head="return" body=structure fields=1
+      atom "int"
+  frame head="Increment" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="apply" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "value"
+        atom "+"
+        atom "1"
+  frame head="Decrement" body=structure fields=3
+    frame head="int" body=structure fields=1
+      atom "argument"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="apply" body=structure fields=1
+      frame head="return" body=structure fields=3
+        atom "argument"
+        atom "-"
+        atom "1"
+  frame head="Checker" body=structure fields=3
+    frame head="@" body=structure fields=1
+      atom "candidate"
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="at_zero" body=structure fields=1
+      frame head="return" body=structure fields=3
+        frame head="candidate" body=structure fields=1
+          atom "0"
+        atom "="
+        atom "1"
+  frame head="BehaviorProbe" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=5
+      frame head="@UnaryNumber" body=structure fields=4
+        atom "first"
+        atom "Increment"
+        atom "\"
+        atom "apply"
+      frame head="@UnaryNumber" body=structure fields=4
+        atom "second"
+        atom "Decrement"
+        atom "\"
+        atom "apply"
+      frame head="int" body=structure fields=2
+        atom "good"
+        frame head="Checker\at_zero" body=structure fields=1
+          frame head="candidate" body=structure fields=1
+            atom "first"
+      frame head="int" body=structure fields=2
+        atom "bad"
+        frame head="Checker\at_zero" body=structure fields=1
+          frame head="candidate" body=structure fields=1
+            atom "second"
+      frame head="return" body=structure fields=5
+        atom "good"
+        atom "*"
+        atom "10"
+        atom "+"
+        atom "bad"
+l2_eternal_driver: 42 checks, 0 roots

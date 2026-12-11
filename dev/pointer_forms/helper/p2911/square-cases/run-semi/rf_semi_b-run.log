@@ -1,0 +1,21 @@
+GRAPH-BEFORE-BEGIN
+int: calls 0
+int: r 0
+fn: f (int: a; int: b) int
+    :=: (node \ calls) ((node \ calls) + 1)
+    :=: (node \ r) ((a * 10) + b)
+    return: a
+end: f
+int: q (f 1 2)
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+int: calls 1
+int: r 12
+fn: f (int: a; int: b) int
+    :=: (node \ calls) ((node \ calls) + 1)
+    :=: (node \ r) ((a * 10) + b)
+    return: a
+end: f
+int: q (f 1 2)
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

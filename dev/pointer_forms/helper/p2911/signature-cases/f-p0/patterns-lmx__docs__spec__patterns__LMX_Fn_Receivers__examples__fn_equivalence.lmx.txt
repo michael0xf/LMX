@@ -1,0 +1,246 @@
+structure fields=10
+  atom "FxLegacyMixedContract"
+  atom "::"
+  structure fields=4
+    frame head="int" body=structure fields=1
+      atom "amount"
+    frame head="double" body=structure fields=1
+      atom "factor"
+    frame head="[]char" body=structure fields=1
+      atom "suffix"
+    frame head="return" body=structure fields=1
+      atom "double"
+  atom "FxLegacyProcedureContract"
+  atom "::"
+  structure fields=2
+    frame head="int" body=structure fields=1
+      atom "amount"
+    frame head="[]char" body=structure fields=1
+      atom "suffix"
+  atom "FxLegacyNullaryContract"
+  atom "::"
+  structure fields=1
+    frame head="return" body=structure fields=1
+      atom "double"
+  frame head="FxFnEquivalenceExamples" body=structure fields=2
+    frame head="return" body=structure fields=1
+      atom "int"
+    frame head="run" body=structure fields=32
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "capture"
+      frame head="@" body=structure fields=2
+        atom "empty"
+        structure fields=1
+          frame head="copy" body=structure fields=1
+            structure fields=0
+      frame head="@" body=structure fields=2
+        atom "originalInfo"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=4
+            atom "@"
+            atom "FxMixedTarget"
+            atom "\"
+            atom "evaluate"
+      frame head="@" body=structure fields=2
+        atom "tokenContract"
+        frame head="FxToTypes\`->`" body=structure fields=2
+          frame head="inputs" body=structure fields=3
+            atom "originalInfo"
+            atom "\"
+            atom "inputTypes"
+          frame head="result" body=structure fields=3
+            atom "originalInfo"
+            atom "\"
+            atom "resultType"
+      frame head="@tokenContract" body=structure fields=4
+        atom "acceptsNamed"
+        atom "FxMixedTarget"
+        atom "\"
+        atom "evaluate"
+      frame head="sys\assert" body=structure fields=3
+        frame head="acceptsNamed" body=structure fields=3
+          frame head="p0" body=structure fields=1
+            atom "2"
+          frame head="p1" body=structure fields=1
+            atom "1.5"
+          frame head="p2" body=structure fields=1
+            atom ""abc""
+        atom "="
+        atom "6.0"
+      frame head="@" body=structure fields=2
+        atom "generated"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxMixedTarget"
+            atom "\"
+            atom "evaluate"
+          structure fields=1
+            frame head="prefix" body=structure fields=1
+              atom "empty"
+      frame head="@FxLegacyMixedContract" body=structure fields=2
+        atom "acceptsGenerated"
+        atom "generated"
+      frame head="sys\assert" body=structure fields=3
+        frame head="acceptsGenerated" body=structure fields=3
+          frame head="amount" body=structure fields=1
+            atom "2"
+          frame head="factor" body=structure fields=1
+            atom "1.5"
+          frame head="suffix" body=structure fields=1
+            atom ""abc""
+        atom "="
+        atom "6.0"
+      frame head="@" body=structure fields=2
+        atom "legacyInfo"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=1
+            atom "FxLegacyMixedContract"
+      frame head="@" body=structure fields=2
+        atom "tokenInfo"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=1
+            atom "tokenContract"
+      frame head="sys\assert" body=structure fields=3
+        frame head="length" body=structure fields=3
+          atom "legacyInfo"
+          atom "\"
+          atom "inputTypes"
+        atom "="
+        frame head="length" body=structure fields=3
+          atom "tokenInfo"
+          atom "\"
+          atom "inputTypes"
+      frame head="sys\assert" body=structure fields=7
+        atom "legacyInfo"
+        atom "\"
+        atom "hasResult"
+        atom "="
+        atom "tokenInfo"
+        atom "\"
+        atom "hasResult"
+      frame head="@tokenContract" body=structure fields=2
+        atom "generatedForToken"
+        atom "generated"
+      frame head="sys\assert" body=structure fields=3
+        frame head="generatedForToken" body=structure fields=3
+          frame head="p0" body=structure fields=1
+            atom "1"
+          frame head="p1" body=structure fields=1
+            atom "2.0"
+          frame head="p2" body=structure fields=1
+            atom ""x""
+        atom "="
+        atom "3.0"
+      frame head="@" body=structure fields=2
+        atom "procedureInfo"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=4
+            atom "@"
+            atom "FxProcedureTarget"
+            atom "\"
+            atom "run"
+      frame head="@" body=structure fields=2
+        atom "procedureType"
+        frame head="FxToTypes\`->`" body=structure fields=2
+          frame head="inputs" body=structure fields=3
+            atom "procedureInfo"
+            atom "\"
+            atom "inputTypes"
+          frame head="result" body=structure fields=3
+            atom "procedureInfo"
+            atom "\"
+            atom "resultType"
+      frame head="@procedureType" body=structure fields=4
+        atom "newAcceptsOldProcedure"
+        atom "FxProcedureTarget"
+        atom "\"
+        atom "run"
+      frame head="@" body=structure fields=2
+        atom "generatedProcedure"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxProcedureTarget"
+            atom "\"
+            atom "run"
+          structure fields=1
+            frame head="prefix" body=structure fields=1
+              atom "empty"
+      frame head="@FxLegacyProcedureContract" body=structure fields=2
+        atom "oldAcceptsNewProcedure"
+        atom "generatedProcedure"
+      frame head="int" body=structure fields=4
+        atom "before"
+        atom "FxGenericCounter"
+        atom "\"
+        atom "calls"
+      frame head="newAcceptsOldProcedure" body=structure fields=2
+        frame head="p0" body=structure fields=1
+          atom "2"
+        frame head="p1" body=structure fields=1
+          atom ""x""
+      frame head="oldAcceptsNewProcedure" body=structure fields=2
+        frame head="amount" body=structure fields=1
+          atom "3"
+        frame head="suffix" body=structure fields=1
+          atom ""xy""
+      frame head="sys\assert" body=structure fields=7
+        atom "FxGenericCounter"
+        atom "\"
+        atom "calls"
+        atom "="
+        atom "before"
+        atom "+"
+        atom "8"
+      frame head="@" body=structure fields=2
+        atom "nullaryInfo"
+        frame head="FxKernel\signature" body=structure fields=1
+          frame head="subject" body=structure fields=4
+            atom "@"
+            atom "FxNullaryTarget"
+            atom "\"
+            atom "value"
+      frame head="@" body=structure fields=2
+        atom "nullaryType"
+        frame head="FxToTypes\`->`" body=structure fields=2
+          frame head="inputs" body=structure fields=1
+            atom "empty"
+          frame head="result" body=structure fields=3
+            atom "nullaryInfo"
+            atom "\"
+            atom "resultType"
+      frame head="@nullaryType" body=structure fields=4
+        atom "typedNullary"
+        atom "FxNullaryTarget"
+        atom "\"
+        atom "value"
+      frame head="@" body=structure fields=2
+        atom "generatedNullary"
+        frame head="FxPartial\partial" body=structure fields=2
+          structure fields=4
+            atom "@"
+            atom "FxNullaryTarget"
+            atom "\"
+            atom "value"
+          structure fields=1
+            frame head="prefix" body=structure fields=1
+              atom "empty"
+      frame head="@FxLegacyNullaryContract" body=structure fields=2
+        atom "legacyNullary"
+        atom "generatedNullary"
+      frame head="sys\assert" body=structure fields=3
+        frame head="typedNullary" body=structure fields=0
+        atom "="
+        atom "2.5"
+      frame head="sys\assert" body=structure fields=3
+        frame head="legacyNullary" body=structure fields=0
+        atom "="
+        atom "2.5"
+      frame head="return" body=structure fields=1
+        atom "1"
+l2_eternal_driver: 42 checks, 0 roots

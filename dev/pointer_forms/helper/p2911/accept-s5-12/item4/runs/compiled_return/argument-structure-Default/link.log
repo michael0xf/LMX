@@ -1,0 +1,1 @@
+['/usr/bin/gcc', 'image.o', '/home/mtk/bat12/item4/runs/compiled_return/argument-module/translated.o', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-12/opus-linux-s5-12-rt02/driver.o', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-12/opus-linux-s5-12-feh01/l2_libc.o', '-o', 'proof.exe']

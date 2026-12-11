@@ -1,0 +1,159 @@
+structure fields=6
+  atom "FxRecordConstructor"
+  atom "::"
+  structure fields=2
+    frame head="@" body=structure fields=1
+      atom "value"
+    frame head="return" body=structure fields=1
+      atom "@"
+  frame head="FxRecordAdapterState" body=structure fields=2
+    frame head="@" body=structure fields=2
+      atom "record"
+      atom "0"
+    frame head="@FxRecordConstructor" body=structure fields=2
+      atom "constructor"
+      atom "0"
+  frame head="FxRecordAdapter" body=structure fields=5
+    frame head="@" body=structure fields=1
+      atom "typeToken"
+    frame head="@FxRecordConstructor" body=structure fields=2
+      atom "constructor"
+      atom "0"
+    frame head="required" body=structure fields=1
+      atom "typeToken"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="make" body=structure fields=16
+      frame head="throws" body=structure fields=1
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "selection"
+      frame head="@" body=structure fields=2
+        atom "inputType"
+        frame head="FxKernel\normalizeType" body=structure fields=1
+          atom "typeToken"
+      frame head="@" body=structure fields=2
+        atom "noResult"
+        frame head="FxKernel\normalizeType" body=structure fields=1
+          atom "void"
+      frame head="@" body=structure fields=2
+        atom "inputs"
+        frame head="FxKernel\signatureData" body=structure fields=3
+          structure fields=1
+            frame head="FxOne\make" body=structure fields=1
+              atom "inputType"
+          structure fields=1
+            atom "noResult"
+          structure fields=1
+            frame head="FxLabels\labels" body=structure fields=1
+              atom "1"
+      frame head="@" body=structure fields=2
+        atom "state"
+        structure fields=2
+          frame head="@" body=structure fields=2
+            atom "record"
+            atom "0"
+          frame head="@FxRecordConstructor" body=structure fields=2
+            atom "constructor"
+            atom "0"
+      frame head="state\record" body=structure fields=3
+        atom "FxRecordOperands"
+        atom "\"
+        atom "record"
+      frame head="@" body=structure fields=2
+        atom "resultType"
+        frame head="FxKernel\normalizeType" body=structure fields=6
+          atom "FxTypeTokens"
+          atom "\"
+          atom "reference"
+          atom "["
+          atom "0"
+          atom "]"
+      frame head="@" body=structure fields=2
+        atom "failures"
+        frame head="FxCaptureFailures\names" body=structure fields=0
+      frame head="[]char" body=structure fields=1
+        atom "body"
+      frame head="if" body=structure fields=4
+        atom "constructor"
+        atom "!="
+        atom "0"
+        structure fields=5
+          frame head="state\constructor" body=structure fields=1
+            atom "constructor"
+          frame head="@" body=structure fields=2
+            atom "shape"
+            frame head="FxKernel\signature" body=structure fields=1
+              atom "constructor"
+          frame head="resultType" body=structure fields=3
+            atom "shape"
+            atom "\"
+            atom "resultType"
+          frame head="failures" body=structure fields=1
+            frame head="FxFailures\union" body=structure fields=2
+              structure fields=1
+                atom "failures"
+              structure fields=3
+                atom "shape"
+                atom "\"
+                atom "throws"
+          frame head="body" body=structure fields=1
+            atom ""return: node\\state\\constructor((p0 node\\state\\record))\n""
+      frame head="else" body=structure fields=1
+        frame head="body" body=structure fields=1
+          atom ""return: (p0 node\\state\\record)\n""
+      frame head="@" body=structure fields=2
+        atom "outputs"
+        frame head="FxKernel\signatureData" body=structure fields=3
+          structure fields=1
+            structure fields=0
+          structure fields=1
+            atom "resultType"
+          structure fields=1
+            structure fields=0
+      atom "Captured"
+      atom "::"
+      structure fields=3
+        frame head="copy" body=structure fields=1
+          atom "inputs"
+        frame head="required" body=structure fields=1
+          atom "p0"
+        frame head="copy" body=structure fields=1
+          atom "outputs"
+      frame head="return" body=structure fields=1
+        frame head="FxBuild\make" body=structure fields=4
+          structure fields=1
+            atom "Captured"
+          structure fields=1
+            atom "body"
+          structure fields=1
+            atom "state"
+          structure fields=1
+            atom "failures"
+  frame head="FxCaptureOne" body=structure fields=4
+    frame head="@" body=structure fields=1
+      atom "requirement"
+    frame head="@" body=structure fields=1
+      atom "sourceRecord"
+    frame head="return" body=structure fields=1
+      atom "@"
+    frame head="capture" body=structure fields=3
+      frame head="throws" body=structure fields=2
+        frame head="copy" body=structure fields=4
+          atom "@"
+          atom "FxThrows"
+          atom "\"
+          atom "selection"
+        atom "FxRecordArity"
+      frame head="@" body=structure fields=2
+        atom "receiver"
+        frame head="FxRecordAdapter\make" body=structure fields=1
+          atom "requirement"
+      frame head="return" body=structure fields=1
+        frame head="receiver" body=structure fields=1
+          frame head="p0" body=structure fields=2
+            atom "\"
+            atom "sourceRecord"
+l2_eternal_driver: 42 checks, 0 roots

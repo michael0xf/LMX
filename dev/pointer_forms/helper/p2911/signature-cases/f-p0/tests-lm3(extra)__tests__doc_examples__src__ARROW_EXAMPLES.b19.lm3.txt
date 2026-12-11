@@ -1,0 +1,10 @@
+structure fields=3
+  atom "f"
+  atom "::"
+  structure fields=3
+    atom "int"
+    atom "->"
+    structure fields=2
+      atom "int"
+      atom "int"
+l2_eternal_driver: 42 checks, 0 roots

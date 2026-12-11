@@ -1,0 +1,49 @@
+GRAPH-BEFORE-BEGIN
+Observed:
+    int: seen 0
+    int: tokens 0
+end: Observed
+Case:
+    int: seen 0
+    run: (:= (data \ seen) 42)
+end: Case
+T:
+    int: x 11
+    int: x 22
+    int: a`b 33
+    int:  44
+    int: a b 55
+    int: a
+b 66
+    int: a#b 77
+    int: a.b 88
+    int: a(b) 99
+    int: a\b 111
+    int: plain 222
+end: T
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+Observed:
+    int: seen 0
+    int: tokens 0
+end: Observed
+Case:
+    int: seen 42
+    run: (:= (data \ seen) 42)
+end: Case
+T:
+    int: x 11
+    int: x 22
+    int: a`b 33
+    int:  44
+    int: a b 55
+    int: a
+b 66
+    int: a#b 77
+    int: a.b 88
+    int: a(b) 99
+    int: a\b 111
+    int: plain 222
+end: T
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

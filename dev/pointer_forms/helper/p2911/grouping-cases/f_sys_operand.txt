@@ -1,0 +1,21 @@
+=== f_sys_operand p0
+structure fields=1
+  frame head="Case" body=structure fields=2
+    frame head="int" body=structure fields=2
+      atom "seen"
+      atom "0"
+    frame head="run" body=structure fields=1
+      frame head="data\seen" body=structure fields=1
+        frame head="sys\operand" body=structure fields=1
+          atom "myOp"
+l2_eternal_driver: 42 checks, 0 roots
+=== f_sys_operand check
+    run: (:= (data \ seen) sys\operand(myOp))
+end: Case
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots
+=== f_sys_operand run
+FAIL [exit] the launch's exit code is the expected one: R0's exit letter, or its success
+l2_eternal_driver: exit 3, expected 0
+l2_eternal_driver: 1 failed of 42
+graph: run answered 3

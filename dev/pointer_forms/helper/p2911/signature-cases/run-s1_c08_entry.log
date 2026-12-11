@@ -1,0 +1,1 @@
+s1_c08.lm3                   run    ok       L1=0 int: seen 42 | run: ((tick)) (:= (data \ seen) 42)

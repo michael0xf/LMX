@@ -1,0 +1,25 @@
+GRAPH-BEFORE-BEGIN
+S: (2 + 3)
+Observed:
+    int: value 0
+    int: calls 0
+end: Observed
+Trial: (run (:= (Observed \ value) (10 * S)))
+fn: f (int: a) int
+    :=: (Observed \ calls) ((Observed \ calls) + 1)
+    return: a
+end: f
+GRAPH-BEFORE-END
+GRAPH-AFTER-BEGIN
+S: (2 + 3)
+Observed:
+    int: value 50
+    int: calls 0
+end: Observed
+Trial: (run (:= (Observed \ value) (10 * S)))
+fn: f (int: a) int
+    :=: (Observed \ calls) ((Observed \ calls) + 1)
+    return: a
+end: f
+GRAPH-AFTER-END
+l2_eternal_driver: 42 checks, 0 roots

@@ -1,0 +1,1 @@
+['/usr/bin/gcc', '-std=c99', '-I', '/opt/apps/LMX/build2/opus-lw/stage-linux-s5-12/headers', '-Werror=implicit-function-declaration', '-c', '/mnt/c/Nyasha_Planet/LMX/dev/pointer_forms/codex/p2911/compiled-nested-call-gc.c', '-o', '/home/mtk/bat12/item4/runs/compiled_return/nested-replacement/replace.o']

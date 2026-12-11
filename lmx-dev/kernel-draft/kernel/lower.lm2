@@ -758,11 +758,26 @@ Lower:
                 # a language Array is a graph Structure on Lmx whose storage holds its elements dense, as the TYPE of its elements says: the element i is read and written
                 # as the deref of the storage cast to a pointer to that TYPE, moved on by i, \((cast: (@T) names\storage) + (i)), whatever the TYPE (section 7.2)
                 int: indexed_array 0
-                if: indexed != 0 && indexed\target != 0 && LowerSynth\arena_slot_to_int\array(arena indexed\target) != 0
+                int: array_pointer 0
+                @lmx: array_kind 0
+                if: indexed != 0 && indexed\target != 0
+                    if: LowerSynth\arena_slot_to_int\array(arena indexed\target) != 0
+                        array_kind := Lower\arena_slot_to_lmx\recorded(arena indexed\target)
+                        if: array_kind = 0
+                            return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
+                    else:
+                        # Only a typed pointer whose target is an Array is used as an Array here.
+                        @lmx: pointer_kind Lower\arena_slot_to_lmx\recorded(arena indexed\target)
+                        if: pointer_kind != 0
+                            @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer_kind\storage)
+                            if: pointer_fields\family = Types\arena_to_ref_lmx\pointer(arena) && pointer_fields\target != 0
+                                @lmx: pointed (cast: (@lmx) \pointer_fields\target)
+                                @KernelTypeFields: pointed_fields (cast: (@KernelTypeFields) pointed\storage)
+                                if: pointed_fields\family = Types\arena_to_ref_lmx\characters(arena) && pointed_fields\target != 0
+                                    array_kind := pointed
+                                    array_pointer := 1
+                if: array_kind != 0
                     indexed_array := 1
-                    @lmx: array_kind Lower\arena_slot_to_lmx\recorded(arena indexed\target)
-                    if: array_kind = 0
-                        return: Lower\job_slot_rule_to_int\refuse(job slot "array_form")
                     @KernelTypeFields: array_fields (cast: (@KernelTypeFields) array_kind\storage)
                     @lmx: array_element (cast: (@lmx) \array_fields\target)
                     if: array_element = 0
@@ -775,6 +790,8 @@ Lower:
                     if: array_spelled != 0
                         return: Lower\job_slot_rule_to_int\refuse(job slot "array_element_type")
                     if: LowerOut\text_word_to_int\add(out ") ") != 0
+                        return: 2
+                    if: array_pointer != 0 && LowerOut\text_word_to_int\add(out "(\\ (") != 0
                         return: 2
                 if: indexed != 0
                     if: indexed\place = Binding\stands\input
@@ -794,6 +811,8 @@ Lower:
                 if: LowerOut\text_bytes_count_to_int\add(out (cast: (@char) glued\storage) length(glued) - 1U) != 0
                     return: 2
                 if: indexed_array != 0
+                    if: array_pointer != 0 && LowerOut\text_word_to_int\add(out "))") != 0
+                        return: 2
                     if: LowerOut\text_word_to_int\add(out "\\storage) + (") != 0
                         return: 2
                     if: Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0 || Lower\job_item_to_int\push(job Lower\stacked\byte + (cast: (size_t) ')')) != 0 || Lower\job_item_to_int\push(job Expression\walk_index_number_to_size_t\root(grouping opened_square - 1U 0U)) != 0

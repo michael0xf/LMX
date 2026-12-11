@@ -4,77 +4,135 @@ predef: "l2src/lmx_implements.h.lm1"
 predef: "l2src/lmx_range.lm1"
 predef: "l2src/lmx_arena_refs.lm1"
 predef: "l2src/lmx_value_owned.lm1"
-predef: "l2src/lmx_array_owned.h.lm1"
 predef: "l2src/lmx_chars.lm1"
-predef: "l2src/lmx_walk_values.lm1"
 predef: "l2src/lmx_scratch.lm1"
+predef: "l2src/lmx_plan.lm1"
 predef: "l2src/lmx_primitive.h.lm1"
-predef: "l2src/lmx_source_names.h.lm1"
 predef: "l1src/libc_abi.lm1"
-include: "<stdio.h>" "<string.h>" "<limits.h>"
+include: "<string.h>"
 
 prototype:
-    fn: lmx_walk_call0_dispatch (@: LmxArena arena; @: Lmx callable; @: int value) int
-    fn: lmx_walk_call_prim_dispatch (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
+    fn: lmx_walk_arg_arity_node (@: LmxWalkFrame f; @: void node; @: size_t need) int
+    fn: lmx_walk_arg_arity (@: LmxWalkFrame f; @: Lmx node) size_t
+    fn: lmx_walk_call0_dispatch (@: LmxArena arena; @: Lmx callable) int
     fn: lmx_walk_callable_addr (@: LmxArena arena; @: Lmx node) LmxEntry
-    fn: lmx_walk_empty (@: LmxWalkFrame f; @: Lmx code; @: LmxWalkValue out) int
-    fn: lmx_walk_data_holder (@: LmxWalkFrame f; @: void holder) @: void
-    fn: lmx_walk_body (@: LmxWalkFrame f; @: Lmx body; size_t: first) int
-    fn: lmx_walk_admit_against (@: LmxArena arena; @: Lmx value; @: Lmx model; @@: void out) int
-    fn: lmx_walk_admit_op (@: LmxWalkFrame f; @: Lmx code; @: LmxWalkValue out) int
-    fn: lmx_walk_admit_in (@: LmxWalkFrame f; @: Lmx receiver; @: Lmx code; @: LmxWalkValue out) int
-    fn: lmx_walk_source_of (@: LmxWalkFrame f; @: Lmx code) int
-    fn: lmx_walk_model_operand (@: LmxWalkFrame f; @: void operand; @@: Lmx out) int
-    fn: lmx_walk_admit_resolve (@: LmxArena arena; @: void raw; @@: void out_value) int
-    fn: lmx_walk_immutable (@: LmxWalkFrame f; @: void p) int
-    fn: lmx_walk_array_from (@: LmxWalkFrame f; @: void node; int: write; @@: LmxArray out) int
-    fn: lmx_walk_array_elem_meta (int: type; @: int elem; @: size_t stride) int
-    fn: lmx_walk_index (@: LmxWalkFrame f; @: void node; @: size_t out) int
-    fn: lmx_walk_fault (@: LmxWalkFrame f) int
 end: prototype
 
-# k.4 (author, next_core_tasks.md §3 item 8): dispatch is the word alone, non-null ->
-# native, null -> walk; there is no separate "is this callable" question any more.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# Same question as lmx_call_ready, asked here so this unit does not link against call.o
+# (call0 walks through walk.h; a call->walk->call object cycle would duplicate symbols).
+fn: lmx_walk_is_callable (@: LmxArena arena; @: Lmx node) int
+    @: void target
+    if: arena = 0 || node = 0
+        return: 0
+    if: lmx_domain_kind(arena, (cast: (@: void) node)) != c.LMX_KIND_STRUCT
+        return: 0
+    if: node\len < 1
+        return: 0
+    ---
+    target: lmx_arena_ref_value(node, 0U)
+    if: target = 0
+        return: 0
+    if: lmx_domain_kind(arena, target) != c.LMX_DOMAIN_KIND_CALLABLE
+        return: 0
+    ---
+return: 1
+
+# METHOD.addr of a callable occurrence, or 0.  Used by call/prepare: addr != 0 means
+# the callee is a native trampoline (prim ABI); arity comes from the trampoline, not ARG nodes.
+fn: lmx_walk_callable_addr (@: LmxArena arena; @: Lmx node) LmxEntry
+    @: void target 0
+    @: LmxCallable info 0
+    if: lmx_walk_is_callable(arena, node) = 0
+        return: 0
+    ---
+    target: lmx_arena_ref_value(node, 0U)
+    info: (cast: (@: LmxCallable) target)
+    if: info = 0 || info\method = 0
+        return: 0
+    ---
+return: info\method\addr
 
 # lmx_walk.lm1 - one activation of the graph interpreter.  The contract, its sources and
 # the limits of this slice are in lmx_walk.h.lm1.
 
 # ---- construction of body nodes --------------------------------------------------------
 
-# Plain nodes and the builder role vocabulary come from generated L2 values.
+fn: lmx_walk_plain (@: LmxArena arena; @: Lmx parent; size_t: children) @: Lmx
+    @: Lmx s 0
+    if: arena = 0 || parent = 0
+        return: 0
+    s: lmx_struct_new_owned(parent, arena)
+    if: s = 0
+        return: 0
+    if: children != 0U && lmx_arena_refs_open_owned(arena, s, children) != 0
+        return: 0
+return: s
 
-# Program roles supply the operation vocabulary while bodies are built. A copied
-# body's typed OP records carry their own codes; dispatch does not compare their
-# addresses with this table. Bind the vocabulary once per program for builders.
+# One record per role, made once: child k of the result is THE record of role k, and it
+# is the address of that record that a frame node carries.
+fn: lmx_walk_roles_open (@: LmxArena arena) @: Lmx
+    @: Lmx roles 0
+    @: LmxOp role 0
+    int: k 1
+    if: arena = 0
+        return: 0
+    roles: lmx_node_new_owned(arena)
+    if: roles = 0 || lmx_arena_refs_open_owned(arena, roles, (cast: (size_t) c.LMX_WALK_OP_COUNT)) != 0
+        return: 0
+    while: k < c.LMX_WALK_OP_COUNT
+        role: lmx_op_new_owned(arena, k)
+        if: role = 0 || lmx_arena_ref_store(roles, (cast: (size_t) k), (cast: (@: void) role)) != 0
+            return: 0
+        k: k + 1
+    ---
+    lmx_call_install_walk((cast: (LmxCallWalkFn) lmx_walk_call0_dispatch))
+return: roles
+
+# Program-stable roles for descriptor dispatch (call0 / thread): address identity
+# of role records must match the body and the published plan. Bind once per
+# program (selftest, L3 bind) before building bodies; call0 reads these.
 @: Lmx lmx_walk_program_roles_g 0
-@@: Lmx lmx_walk_program_roots_g 0
-size_t: lmx_walk_program_root_count_g 0U
+@: Lmx lmx_walk_program_plan_roles_g 0
 
-fn: lmx_walk_program_bind (@: Lmx roles) void
+fn: lmx_walk_program_bind (@: Lmx roles; @: Lmx plan_roles) void
     lmx_walk_program_roles_g: roles
-    lmx_walk_program_roots_g: 0
-    lmx_walk_program_root_count_g: 0U
+    lmx_walk_program_plan_roles_g: plan_roles
+    lmx_call_install_walk((cast: (LmxCallWalkFn) lmx_walk_call0_dispatch))
 
 fn: lmx_walk_program_roles () @: Lmx
 return: lmx_walk_program_roles_g
 
-fn: lmx_walk_program_qualify (@@: Lmx roots; size_t: count) void
-    lmx_walk_program_roots_g: roots
-    lmx_walk_program_root_count_g: count
+fn: lmx_walk_program_plan_roles () @: Lmx
+return: lmx_walk_program_plan_roles_g
 
-# Nullary host transport: status return and an explicit activation-int output.
-# Scratch remains activation-local; no installed hook or last-failure cell.
-fn: lmx_walk_call0_dispatch (@: LmxArena arena; @: Lmx callable; @: int value) int
+
+# Descriptor-dispatch body for lmx_call0 (addr=0): ephemeral scratch, program-bound
+# roles, prepare + run; return last expression as int (LmxWalkValue.number / int cell).
+fn: lmx_walk_call0_dispatch (@: LmxArena arena; @: Lmx callable) int
     LmxArena: sa
     LmxPool: cells
     LmxScratch: scratch
     LmxWalkContext: ctx
     LmxWalkValue: wv
+    @: Lmx roles 0
+    @: Lmx plan_roles 0
+    @: LmxCallable info 0
+    @: LmxArena home 0
+    @: void value 0
     int: st
-    if: arena = 0 || callable = 0 || value = 0
+    if: arena = 0 || callable = 0
         return: c.LMX_CALL_NOT_CALLABLE
-    \value: 0
+    lmx_call_clear_walk_fail()
+    roles: lmx_walk_program_roles()
+    plan_roles: lmx_walk_program_plan_roles()
+    if: roles = 0
+        roles: lmx_walk_roles_open(arena)
+    ---
+    if: plan_roles = 0
+        plan_roles: lmx_plan_roles_open(arena)
+    ---
+    if: roles = 0 || plan_roles = 0
+        return: c.LMX_CALL_NOT_CALLABLE
     memset((cast: (@: void) (@ sa)), 0, c.sizeof(c.LmxArena))
     memset((cast: (@: void) (@ cells)), 0, c.sizeof(c.LmxPool))
     memset((cast: (@: void) (@ scratch)), 0, c.sizeof(c.LmxScratch))
@@ -88,417 +146,1550 @@ fn: lmx_walk_call0_dispatch (@: LmxArena arena; @: Lmx callable; @: int value) i
     ---
     ctx.arena: arena
     ctx.scratch: @ scratch
-    ctx.immutable_roots: lmx_walk_program_roots_g
-    ctx.immutable_root_count: lmx_walk_program_root_count_g
+    ctx.roles: roles
+    ctx.plan_roles: plan_roles
+    # Descriptor from child[0] (same shape as lmx_call_callable).
+    if: lmx_walk_is_callable(arena, callable) = 0
+        lmx_scratch_close(@ scratch)
+        lmx_arena_release(@ sa)
+        return: c.LMX_CALL_NOT_CALLABLE
+    ---
+    info: (cast: (@: LmxCallable) lmx_arena_ref_value(callable, 0U))
+    home: lmx_plan_home(arena, (cast: (@: void) info))
+    if: home = 0
+        lmx_scratch_close(@ scratch)
+        lmx_arena_release(@ sa)
+        return: c.LMX_CALL_NOT_CALLABLE
+    ---
+    st: lmx_walk_prepare(@ ctx, home, plan_roles, callable)
+    if: st != c.LMX_WALK_OK
+        lmx_scratch_close(@ scratch)
+        lmx_arena_release(@ sa)
+        # D-37/D-44: walker prepare errors (incl. NO_GRAPH) are X1, not a turn number.
+        lmx_call_note_walk_fail(st)
+        return: c.LMX_CALL_NOT_CALLABLE
+    ---
     st: lmx_walk_run(@ ctx, callable, 0, 0U, @ wv)
     lmx_scratch_close(@ scratch)
     lmx_arena_release(@ sa)
     if: st != c.LMX_WALK_OK
-        # Errors abort; a throw is returned as the selected callee's ordinal.
-        if: st >= c.LMX_WALK_THROWN
-            st: lmx_walk_boundary_status(arena, 0, callable, st)
-        return: lmx_call_note_walk_fail(st)
+        # G2/D-37: note_walk_fail X1s walker errors; throws decode to k on the turn channel.
+        lmx_call_note_walk_fail(st)
+        return: lmx_call_walk_fail_status()
     ---
     if: wv.present = 0
         return: 0
     ---
-    if: wv.kind = c.LMX_WALK_VALUE_NUMBER && wv.type = c.LMX_TYPE_INT
-        \value: wv.number
+    value: wv.ref
+    if: value = (cast: (@: void) (@ wv.number))
+        return: wv.number
     ---
-
+    if: value != 0 && lmx_domain_kind(arena, value) = c.LMX_KIND_PRIMITIVE && lmx_domain_type(arena, value) = c.LMX_TYPE_INT
+        return: lmx_int_value_known(value)
+    ---
 return: 0
 
 # Thin (arena, occurrence) entry for descriptor dispatch: ephemeral scratch,
-# no builder role table at execution.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# program-bound roles (or freshly opened when unbound), prepare + run.
+fn: lmx_walk_frame (@: LmxArena arena; @: Lmx roles; @: Lmx parent; int: code; size_t: children) @: Lmx
+    @: Lmx s 0
+    @: void role 0
+    if: roles = 0 || code <= c.LMX_WALK_OP_NONE || code >= c.LMX_WALK_OP_COUNT || children = 0U
+        return: 0
+    role: lmx_arena_ref_value(roles, (cast: (size_t) code))
+    s: lmx_walk_plain(arena, parent, children)
+    if: s = 0 || role = 0
+        return: 0
+    if: lmx_arena_ref_store(s, 0U, role) != 0
+        return: 0
+return: s
 
-# A body's OP belongs to that body and its destination arena. The builder's
-# optional role table is not a graph edge, even when it happens to be local:
-# an address-membership test alone cannot distinguish a released table from
-# later storage reusing the same address.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_store_size (@: LmxArena arena; @: Lmx code; size_t: slot; size_t: value) int
+    @: void cell lmx_size_new_owned(arena)
+    if: cell = 0
+        return: c.LMX_WALK_NOMEM
+    if: lmx_size_store_known(cell, value) != 0 || lmx_arena_ref_store(code, slot, cell) != 0
+        return: c.LMX_WALK_INVALID
+return: c.LMX_WALK_OK
 
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_store_int (@: LmxArena arena; @: Lmx code; size_t: slot; int: value) int
+    @: void cell lmx_int_new_owned(arena)
+    if: cell = 0
+        return: c.LMX_WALK_NOMEM
+    if: lmx_int_store_known(cell, value) != 0 || lmx_arena_ref_store(code, slot, cell) != 0
+        return: c.LMX_WALK_INVALID
+return: c.LMX_WALK_OK
 
-# Preserve a declaration's source role on its existing operation. Its operands,
-# physical destination and execution opcode do not change. Replace only that
-# operation's typed code record, in the operation's arena and physical profile;
-# materialized value cells gain no wrapper.
-# Value, typed-role classification and throws-boundary operations are maintained
-# by the generated L2 lmx_walk_values module above. Explicit contexts stay here.
 
-# N4 THE DATA PLACES OF A SPLIT CALL (lmx_walk.h, PLACE and CALL_DATA).  The two CHAR_PTR cells at `at` and
-# `at + 1` of a PLACE or CALL_DATA frame: the module's layout tokens and the procedure's static place table.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_store_char (@: LmxArena arena; @: Lmx code; size_t: slot; int: value) int
+    @: void cell 0
+    if: arena = 0 || code = 0
+        return: c.LMX_WALK_INVALID
+    if: lmx_chars_init(arena) != 0 && lmx_arena_find(arena, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR) = 0
+        return: c.LMX_WALK_NOMEM
+    ---
+    cell: lmx_char_cell(arena, value)
+    if: cell = 0 || lmx_arena_ref_store(code, slot, cell) != 0
+        return: c.LMX_WALK_INVALID
+return: c.LMX_WALK_OK
 
-# At the activation's entry (lmx_walk_entry_node), before any body statement and outside every nested call's scratch
-# mark: the row of the PLACE's table for this activation's data, its slots taken from the activation's scratch.  One
-# table per activation.  A second table, a row that is not YES -- the call's admission refuses such data first, with
-# the implicit `call` -- or a table with no names is the translator's broken promise: INVALID (X1).
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_store_unsigned (@: LmxArena arena; @: Lmx code; size_t: slot; unsigned: value) int
+    @: void cell lmx_unsigned_new_owned(arena)
+    if: cell = 0
+        return: c.LMX_WALK_NOMEM
+    if: lmx_unsigned_store_known(cell, value) != 0 || lmx_arena_ref_store(code, slot, cell) != 0
+        return: c.LMX_WALK_INVALID
+return: c.LMX_WALK_OK
 
-# The data slot of name r of a PLACE: the row its activation resolved at entry.  A PLACE of another table, or one
-# the entry did not resolve, or r past the row: INVALID (X1).  Nothing is resolved here.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_store_ulong (@: LmxArena arena; @: Lmx code; size_t: slot; ulong: value) int
+    @: void cell lmx_ulong_new_owned(arena)
+    if: cell = 0
+        return: c.LMX_WALK_NOMEM
+    if: lmx_ulong_store_known(cell, value) != 0 || lmx_arena_ref_store(code, slot, cell) != 0
+        return: c.LMX_WALK_INVALID
+return: c.LMX_WALK_OK
 
-# 1 when p is the Structure root or a Structure whose parent chain reaches it.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# A value's C type is its CELL's, asked of the arena -- never a tag on the value (-167 A).
+# Returns the LMX_TYPE_* for a numeric primitive cell, or 0 when the address is not one
+# (pointer cell, Structure, unknown). Destination-passing temps (KIND_NONE) are not cells.
+fn: lmx_walk_numeric_type (@: LmxArena arena; @: void cell) int
+    int: kind
+    int: ty
+    if: arena = 0 || cell = 0
+        return: 0
+    kind: lmx_domain_kind(arena, cell)
+    if: kind != c.LMX_KIND_PRIMITIVE
+        return: 0
+    ty: lmx_domain_type(arena, cell)
+    if: ty = c.LMX_TYPE_INT || ty = c.LMX_TYPE_CHAR || ty = c.LMX_TYPE_SIZE_T || ty = c.LMX_TYPE_UNSIGNED || ty = c.LMX_TYPE_ULONG || ty = c.LMX_TYPE_UNSIGNED_CHAR
+        return: ty
+return: 0
+
+# Load a numeric arena cell into the widest working width. INVALID when not numeric.
+fn: lmx_walk_load_numeric (@: LmxArena arena; @: void cell; @: ulong out) int
+    int: ty
+    if: out = 0
+        return: c.LMX_WALK_INVALID
+    ty: lmx_walk_numeric_type(arena, cell)
+    if: ty = 0
+        return: c.LMX_WALK_INVALID
+    if: ty = c.LMX_TYPE_INT
+        \out: (cast: (ulong) lmx_int_value_known(cell))
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_CHAR
+        \out: (cast: (ulong) lmx_char_value_known(cell))
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_UNSIGNED_CHAR
+        \out: (cast: (ulong) lmx_uchar_value_known(cell))
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_SIZE_T
+        \out: (cast: (ulong) lmx_size_value_known(cell))
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_UNSIGNED
+        \out: (cast: (ulong) lmx_unsigned_value_known(cell))
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_ULONG
+        \out: lmx_ulong_value_known(cell)
+        return: c.LMX_WALK_OK
+return: c.LMX_WALK_INVALID
+
+# Value operand of PUT/SET: an arena numeric cell, or a destination-passing temp
+# (unclassified address -- today's computed int in the caller's dest / spare).
+fn: lmx_walk_load_operand (@: LmxArena arena; @: void cell; @: ulong out; @: int out_ty) int
+    int: kind
+    if: out = 0 || out_ty = 0
+        return: c.LMX_WALK_INVALID
+    if: arena = 0 || cell = 0
+        return: c.LMX_WALK_INVALID
+    kind: lmx_domain_kind(arena, cell)
+    if: kind = c.LMX_KIND_NONE
+        \out: (cast: (ulong) lmx_int_value_known(cell))
+        \out_ty: c.LMX_TYPE_INT
+        return: c.LMX_WALK_OK
+    ---
+    if: lmx_walk_load_numeric(arena, cell, out) != c.LMX_WALK_OK
+        return: c.LMX_WALK_INVALID
+    \out_ty: lmx_walk_numeric_type(arena, cell)
+return: c.LMX_WALK_OK
+
+# Mutate an existing mutable numeric cell by its arena type. Interned CHAR is not mutable.
+fn: lmx_walk_store_numeric_into (@: LmxArena arena; @: void cell; ulong: value) int
+    int: ty lmx_walk_numeric_type(arena, cell)
+    if: ty = 0
+        return: c.LMX_WALK_INVALID
+    if: ty = c.LMX_TYPE_CHAR
+        return: c.LMX_WALK_INVALID
+    if: ty = c.LMX_TYPE_INT
+        if: lmx_int_store_known(cell, (cast: (int) value)) != 0
+            return: c.LMX_WALK_INVALID
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_SIZE_T
+        if: lmx_size_store_known(cell, (cast: (size_t) value)) != 0
+            return: c.LMX_WALK_INVALID
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_UNSIGNED
+        if: lmx_unsigned_store_known(cell, (cast: (unsigned) value)) != 0
+            return: c.LMX_WALK_INVALID
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_ULONG
+        if: lmx_ulong_store_known(cell, value) != 0
+            return: c.LMX_WALK_INVALID
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_UNSIGNED_CHAR
+        if: lmx_uchar_store_known(cell, (cast: (unsigned) value)) != 0
+            return: c.LMX_WALK_INVALID
+        return: c.LMX_WALK_OK
+return: c.LMX_WALK_INVALID
+
+# Publish a working numeric into a Structure slot. CHAR replaces the interned reference;
+# other numerics mutate the cell. Pointer / Structure / unknown -> INVALID (X1 at call).
+fn: lmx_walk_publish_slot (@: LmxArena arena; @@: void slot; ulong: value) int
+    @: void cell 0
+    int: ty
+    if: arena = 0 || slot = 0 || slot[0] = 0
+        return: c.LMX_WALK_INVALID
+    cell: slot[0]
+    ty: lmx_walk_numeric_type(arena, cell)
+    if: ty = 0
+        return: c.LMX_WALK_INVALID
+    if: ty = c.LMX_TYPE_CHAR
+        if: lmx_chars_init(arena) != 0 && lmx_arena_find(arena, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR) = 0
+            return: c.LMX_WALK_NOMEM
+        ---
+        cell: lmx_char_cell(arena, (cast: (int) (value & (cast: (ulong) 255))))
+        if: cell = 0
+            return: c.LMX_WALK_INVALID
+        slot[0]: cell
+        return: c.LMX_WALK_OK
+return: lmx_walk_store_numeric_into(arena, cell, value)
+
+
+# Publish an ADD/SUB result: int temps stay destination-passing; wider numerics get a
+# fresh arena cell of the operand type (LT/EQ stay int and do not call this).
+fn: lmx_walk_arith_out (@: LmxWalkFrame f; @: void dest; int: ty; ulong: value; @@: void out) int
+    @: void cell 0
+    if: f = 0 || dest = 0 || out = 0
+        return: c.LMX_WALK_INVALID
+    if: ty = c.LMX_TYPE_INT
+        lmx_int_store_known(dest, (cast: (int) value))
+        \out: dest
+        return: c.LMX_WALK_OK
+    if: lmx_walk_numeric_type(f\arena, dest) = ty
+        if: lmx_walk_store_numeric_into(f\arena, dest, value) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        \out: dest
+        return: c.LMX_WALK_OK
+    ---
+    if: ty = c.LMX_TYPE_SIZE_T
+        cell: lmx_size_new_owned(f\arena)
+        if: cell = 0 || lmx_size_store_known(cell, (cast: (size_t) value)) != 0
+            return: c.LMX_WALK_NOMEM
+        \out: cell
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_UNSIGNED
+        cell: lmx_unsigned_new_owned(f\arena)
+        if: cell = 0 || lmx_unsigned_store_known(cell, (cast: (unsigned) value)) != 0
+            return: c.LMX_WALK_NOMEM
+        \out: cell
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_ULONG
+        cell: lmx_ulong_new_owned(f\arena)
+        if: cell = 0 || lmx_ulong_store_known(cell, value) != 0
+            return: c.LMX_WALK_NOMEM
+        \out: cell
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_CHAR
+        if: lmx_chars_init(f\arena) != 0 && lmx_arena_find(f\arena, c.LMX_KIND_PRIMITIVE, c.LMX_TYPE_CHAR) = 0
+            return: c.LMX_WALK_NOMEM
+        ---
+        cell: lmx_char_cell(f\arena, (cast: (int) (value & (cast: (ulong) 255))))
+        if: cell = 0
+            return: c.LMX_WALK_INVALID
+        \out: cell
+        return: c.LMX_WALK_OK
+    if: ty = c.LMX_TYPE_UNSIGNED_CHAR
+        cell: lmx_uchar_new_owned(f\arena)
+        if: cell = 0 || lmx_uchar_store_known(cell, (cast: (unsigned) value)) != 0
+            return: c.LMX_WALK_NOMEM
+        \out: cell
+        return: c.LMX_WALK_OK
+return: c.LMX_WALK_INVALID
+
+# ---- recognition and field references --------------------------------------------------
+
+# The one door through which this unit asks the arena's index what an address is.  The
+# count lets a test state exactly how many questions an entry costs (acceptance test H).
+fn: lmx_walk_kind (@: LmxWalkFrame f; @: void p) int
+    f\context\classified: f\context\classified + 1U
+return: lmx_range_classify(f\arena, p)
+
+# Which of the program's roles `head` IS: the address compared with the role records, in
+# the order of the discriminators.  Nothing is dereferenced and nothing is classified.
+fn: lmx_walk_role (@: LmxWalkFrame f; @: void head) int
+    @@: void records 0
+    int: k 1
+    if: f = 0 || head = 0 || f\roles = 0 || f\roles\data = 0
+        return: c.LMX_WALK_OP_NONE
+    records: (cast: (@@: void) f\roles\data)
+    while: k < c.LMX_WALK_OP_COUNT && k < f\roles\len
+        if: records[k] = head
+            return: k
+        k: k + 1
+    ---
+return: c.LMX_WALK_OP_NONE
+
+# The role of an OPERAND: a node at a position its parent's role fixes.  It is read as a
+# node without asking the arena (see the header).  UNKNOWN when its child[0] is an op
+# record of a role this program does not have; NONE when it is no frame node at all.
+fn: lmx_walk_head (@: LmxWalkFrame f; @: Lmx s) int
+    @: void head lmx_arena_ref_value(s, 0U)
+    int: k
+    k: lmx_walk_role(f, head)
+    if: k != c.LMX_WALK_OP_NONE
+        return: k
+    if: head != 0 && lmx_walk_kind(f, head) = c.LMX_DOMAIN_KIND_OP
+        return: c.LMX_WALK_OP_UNKNOWN
+return: c.LMX_WALK_OP_NONE
+
+fn: lmx_walk_node (@: LmxWalkFrame f; @: void node) int
+    int: k
+    if: f = 0 || node = 0
+        return: c.LMX_WALK_OP_NONE
+    k: lmx_walk_role(f, node)
+    if: k != c.LMX_WALK_OP_NONE
+        return: k
+return: lmx_walk_head(f, (cast: (@: Lmx) node))
+
+# The role of a FIELD OF A BODY, where own cells and frame nodes stand mixed: NONE for
+# anything that is not a frame node (an own cell, a plain Structure, a nested callable's
+# M); UNKNOWN for a step of a role this program does not have -- refused, never skipped.
+# This is the one place the arena's index is asked, once, whether the field is a
+# Structure; a bare role record is recognised before that, by its address.
+fn: lmx_walk_op (@: LmxWalkFrame f; @: void code) int
+    int: kind
+    int: k
+    if: f = 0 || code = 0
+        return: c.LMX_WALK_OP_NONE
+    k: lmx_walk_role(f, code)
+    if: k != c.LMX_WALK_OP_NONE
+        return: k
+    kind: lmx_walk_kind(f, code)
+    if: kind = c.LMX_KIND_STRUCT
+        return: lmx_walk_head(f, (cast: (@: Lmx) code))
+    if: kind = c.LMX_DOMAIN_KIND_OP
+        return: c.LMX_WALK_OP_UNKNOWN
+return: c.LMX_WALK_OP_NONE
+
+# Whether `node` is a bare role record rather than a Structure with a role in child[0].
+fn: lmx_walk_bare (@: LmxWalkFrame f; @: void node) int
+return: (cast: (int) (lmx_walk_role(f, node) != c.LMX_WALK_OP_NONE))
 
 # The slot a node names by its two operands at `first`: the Structure that holds the
-# field, by reference, and the number of the slot inside it.  k.4 (no cached plan, no
-# membership set -- next_core_tasks.md §3 item 9): the holder must classify as a Structure
-# and the index must be within its own `array.size`, asked here, every time, unconditionally --
-# there is no separate counting/prepare pass left to have asked it once.  A translator
-# mistake that names an arbitrary operator node or literal fails this same check.
-# A compact OWN/AT operand is itself a Structure whose child1 stores the output;
-# both implicit and explicit coordinates resolve that same physical place.
-# `write` refuses a holder in the exact qualified
-# immutable profile (lmx_walk_immutable); a read (`write = 0`) never does.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# field, by reference, and the number of the slot inside it.  That the holder IS a
+# Structure is asked of the arena once, by the counting pass of entry, not here.
+fn: lmx_walk_slot (@: LmxWalkFrame f; @: Lmx code; size_t: first) @@: void
+    @: void holder 0
+    if: f = 0 || code = 0
+        return: 0
+    holder: lmx_arena_ref_value(code, first)
+    if: holder = 0
+        return: 0
+    if: f\counting != 0 && lmx_walk_kind(f, holder) != c.LMX_KIND_STRUCT
+        return: 0
+return: lmx_arena_ref_cell((cast: (@: Lmx) holder), lmx_size_value_known(lmx_arena_ref_value(code, first + 1U)))
 
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_own_in (@: LmxWalkOwn set; size_t: count; @@: void from) @: LmxWalkOwn
+    @: LmxWalkOwn o 0
+    size_t: i 0U
+    if: set = 0 || from = 0
+        return: 0
+    while: i < count
+        o: set + i
+        if: o\from = from
+            return: o
+        i: i + 1U
+    ---
+return: 0
 
-# Replay only the accessed owned edge chain in the existing unequal-occurrence
-# ABI. Foreign/ancestor holders stay themselves. A missing corresponding edge
-# is not permission to write the original occurrence. This creates no graph
-# or mapping registry; ordinary execution already has code == node.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# ---- entry: load the own fields this body uses (21.5) ----------------------------------
 
-# A zero holder names the selected occurrence. Fixed holders inside the
-# original executing body follow its actual child edges in the selected
-# occurrence; evaluated OF/OWN_OF references do not use this projection.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# Exact physical receiver-profile test used only while a body is prepared.  Ownership and
+# sealing are deliberately irrelevant: an owner-local address in this profile is immutable,
+# while a foreign or sealed address of any other profile is not made immutable by accident.
+fn: lmx_walk_immutable (@: LmxWalkFrame f; @: void p) int
+    if: p = 0
+        return: 0
+    if: f\context\immutable_profile = 0
+        return: 0
+    f\context\classified: f\context\classified + 1U
+return: (cast: (int) (lmx_range_profile(f\arena, p) = f\context\immutable_profile))
 
-# §7b: the slot an own-field node names, with its holder and index.  OWN [own, holder, slot] names its holder by
-# reference, under lmx_walk_slot's rules (a Structure, never an op node; `write` refuses the exact immutable
-# profile).  OWN_OF [own_of, holder-expr, slot] and SET_OF [set_of, holder-expr, slot, value] evaluate theirs -- a
-# nested body's Structure -- under the same rules.  Any other node is INVALID.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_scan_node (@: LmxWalkFrame f; @: void node) int
+    @: LmxWalkOwn o 0
+    @: Lmx code 0
+    @: void target 0
+    @: void child 0
+    @: LmxPrimitive prim 0
+    @@: void from 0
+    int: op
+    int: status c.LMX_WALK_OK
+    size_t: i
+    # The counting pass is the one that checks a hand-built graph: there an operand is
+    # asked of the arena like any field.  The load pass comes after it and trusts it.
+    if: f\counting != 0
+        op: lmx_walk_op(f, node)
+    else:
+        op: lmx_walk_node(f, node)
+    ---
+    if: op = c.LMX_WALK_OP_UNKNOWN
+        return: c.LMX_WALK_UNSUPPORTED
+    if: op = c.LMX_WALK_OP_NONE
+        return: c.LMX_WALK_INVALID
+    # A bare role record has no operands, so it names no own field.
+    if: lmx_walk_bare(f, node) != 0
+        return: c.LMX_WALK_OK
+    code: (cast: (@: Lmx) node)
+    if: f\counting != 0 && (op = c.LMX_WALK_OP_OWN || op = c.LMX_WALK_OP_AT || op = c.LMX_WALK_OP_PUT)
+        if: lmx_walk_slot(f, code, 1U) = 0
+            return: c.LMX_WALK_INVALID
+    ---
+    # A write into the exact immutable profile is refused when
+    # the body is prepared, so such a body is never published and never runs.  Two roles
+    # write: `put` into the holder it names, and `set` into the own field its first operand
+    # names -- which is a field in that profile when the occurrence itself is qualified, and
+    # would be written by the next checkpoint.  Reading either is not refused.
+    if: f\counting != 0 && op = c.LMX_WALK_OP_PUT && lmx_walk_immutable(f, lmx_arena_ref_value(code, 1U)) != 0
+        return: c.LMX_WALK_INVALID
+    if: f\counting != 0 && op = c.LMX_WALK_OP_SET
+        target: lmx_arena_ref_value(code, 1U)
+        if: lmx_walk_op(f, target) = c.LMX_WALK_OP_OWN && lmx_walk_bare(f, target) = 0
+            if: lmx_walk_immutable(f, lmx_arena_ref_value((cast: (@: Lmx) target), 1U)) != 0
+                return: c.LMX_WALK_INVALID
+            ---
+        ---
+    ---
+    # THE PRIMITIVE (lmx_primitive.h.lm1).  Two questions, and both belong to THIS pass:
+    #   * the record must BE a primitive record -- asked of the arena, because the counting pass
+    #     is the one that checks a hand-built graph, and a record of another kind is an impostor
+    #     whatever its shape; a record with no fn is not a primitive either;
+    #   * its OWNER must not have the exact immutable profile.  That is the same refusal the PUT
+    #     above makes, extended to the one other way a body could write immutable data -- a
+    #     primitive acts through its owner.  It stays in the counting pass: lmx_walk_immutable's
+    #     own contract is
+    #     "asked only while a body is prepared, never by an activation", and this is a body
+    #     being prepared.
+    if: f\counting != 0 && op = c.LMX_WALK_OP_PRIM
+        target: lmx_arena_ref_value(code, 1U)
+        if: target = 0 || lmx_walk_kind(f, target) != c.LMX_DOMAIN_KIND_PRIMITIVE
+            return: c.LMX_WALK_INVALID
+        ---
+        prim: (cast: (@: LmxPrimitive) target)
+        if: prim\fn = 0
+            return: c.LMX_WALK_INVALID
+        ---
+        if: lmx_walk_immutable(f, prim\owner) != 0
+            return: c.LMX_WALK_INVALID
+        ---
+    ---
+    if: op = c.LMX_WALK_OP_OWN
+        if: f\counting != 0
+            f\cap: f\cap + 1U
+            return: c.LMX_WALK_OK
+        from: lmx_walk_slot(f, code, 1U)
+        if: from = 0 || from[0] = 0
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_own_in(f\found, f\nfound, from) != 0
+            return: c.LMX_WALK_OK
+        if: f\nfound >= f\cap
+            return: c.LMX_WALK_INVALID
+        o: f\found + f\nfound
+        o\from: from
+        o\value: 0U
+        if: lmx_walk_load_numeric(f\arena, from[0], @ o\value) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        ---
+        o\dirty: 0
+        f\nfound: f\nfound + 1U
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_LIT || op = c.LMX_WALK_OP_ARG || op = c.LMX_WALK_OP_AT || op = c.LMX_WALK_OP_EXPECT_INT
+        return: c.LMX_WALK_OK
+    # of [of, value, slot]: one node, then a slot number.
+    if: op = c.LMX_WALK_OP_OF
+        return: lmx_walk_scan_node(f, lmx_arena_ref_value(code, 1U))
+    if: op = c.LMX_WALK_OP_IF || op = c.LMX_WALK_OP_WHILE
+        status: lmx_walk_scan_node(f, lmx_arena_ref_value(code, 1U))
+        i: 2U
+        while: status = c.LMX_WALK_OK && i < (cast: (size_t) code\len)
+            status: lmx_walk_scan(f, lmx_arena_ref_struct(code, i), 0U)
+            i: i + 1U
+        ---
+        return: status
+    # The operands that are nodes: put [put, holder, slot, value] from 3, call
+    # [call, M, arg ...] from 2, everything else from 1.
+    # A call's children from 2 are its arguments, one each (-133): P0 normalizes the
+    # sole anonymous argument container (-127, bc22881/e446835) and the translator no
+    # longer unwraps one (6ca54c9), so a plain Structure among them is a Structure
+    # argument -- data passed by reference, not a node to scan.
+    i: 1U
+    if: op = c.LMX_WALK_OP_CALL
+        # D-04: argument count vs callee at prepare, same rule as lmx_walk_call entry.
+        # Native trampoline (METHOD.addr != 0): no ARG body nodes; trampoline checks nargs (X1).
+        target: lmx_arena_ref_value(code, 1U)
+        if: target = 0 || lmx_walk_kind(f, target) != c.LMX_KIND_STRUCT
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_callable_addr(f\arena, (cast: (@: Lmx) target)) = 0
+            if: (cast: (size_t) code\len) - 2U != lmx_walk_arg_arity(f, (cast: (@: Lmx) target))
+                return: c.LMX_WALK_INVALID
+            ---
+        ---
+        i: 2U
+        while: status = c.LMX_WALK_OK && i < (cast: (size_t) code\len)
+            child: lmx_arena_ref_value(code, i)
+            if: child = 0 || lmx_walk_op(f, child) != c.LMX_WALK_OP_NONE
+                status: lmx_walk_scan_node(f, child)
+            ---
+            i: i + 1U
+        ---
+        return: status
+    ---
+    # prim [prim, record, arg ...]: the record at 1 is the primitive itself, by reference, and
+    # is not a body node to scan; its arguments from 2 are.
+    if: op = c.LMX_WALK_OP_PRIM
+        i: 2U
+    if: op = c.LMX_WALK_OP_PUT
+        i: 3U
+    while: status = c.LMX_WALK_OK && i < (cast: (size_t) code\len)
+        status: lmx_walk_scan_node(f, lmx_arena_ref_value(code, i))
+        i: i + 1U
+    ---
+return: status
 
-# §7b: the working table's row of `slot`, or 0.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# The children of a body from `first` on: frame nodes are scanned, everything else is data.
+fn: lmx_walk_scan (@: LmxWalkFrame f; @: Lmx code; size_t: first) int
+    @: void child 0
+    int: status c.LMX_WALK_OK
+    size_t: i first
+    if: code = 0
+        return: c.LMX_WALK_INVALID
+    while: status = c.LMX_WALK_OK && i < (cast: (size_t) code\len)
+        child: lmx_arena_ref_value(code, i)
+        if: lmx_walk_op(f, child) != c.LMX_WALK_OP_NONE
+            status: lmx_walk_scan_node(f, child)
+        i: i + 1U
+    ---
+return: status
 
-# §7b: one row of the working table, loaded now from `slot` (holder's child `index`) and clean, linked after the last
-# row; a slot that already has one keeps it.  A number is kind 1 (its value and type), a pointer cell kind 2 (the
-# reference it holds), a Structure slot kind 3 (the Structure, or 0 while empty).  The row is taken from the scratch
-# store after the activation's mark and is gone with its rewind.
-# THE PROMISED CELL (2026-10-14): OWN/OWN_OF of a reference binding are four wide, SET_OF is five wide; the
-# last child carries the typed cell its construction promised at the slot -- the translator's witness
-# (l2_rw_ownnode/l2_rw_write), a pointer cell, as ARG
-# carries its type witness at child 3.  Such a slot must hold a pointer cell of the witness's exact storage type
-# (lmx_walk_pointer_cells_alike: one pool type, stride and accessors; an imported sealed cell of that type seen
-# through the range index is as good as a local one) -- the test the native entry load makes with its static type
-# (lmx_pointer_value_promised, lmx_value_owned.lm1) -- so the row is kind 2 and the nothing it holds is the valid
-# nothing, the implicit `interpreter` throw at the reader.  The slot emptied, holding something that is not a pointer
-# cell, or holding a pointer cell of another type, is the construction's broken promise: INVALID (X1) here, before
-# any read -- never a kind-3 row that reads as an empty Structure slot, takes the binding's SET and publishes its
-# value into the slot as a Structure reference (lmx_walk_publish, kind 3), and never a type read off whatever the
-# slot holds.  A witness with a noncanonical ABI, or a widened node whose witness is absent, is damaged: INVALID.
-# A four-wide OWN whose child 3 is not a pointer cell is itself damaged: INVALID, not a node without a
-# witness.  Measured 2026-10-14 before the witness: the driver's null-path and swap-root-fields mutants of
-# unit_at_pointer_cell_catch walked to exit 7; before the exact type, the erased witness child of that program and
-# the swap of two present cells of different pointer types (unit_at_pointer_cell_typed) walked to exit 7.  A node
-# without the witness -- a number's or a direct Structure slot's OWN, OWN_OF, SET_OF -- is classified by the slot's
-# content, as before.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# Put the loaded records into the lexical order of the fields: walk the tree of `s` in
+# order -- a child belongs to that tree when `s` is its immediate structural parent, which is what
+# keeps the walk from following a reference back up or out of M -- and move each record
+# whose slot is met from `found` to `owns`.
+fn: lmx_walk_order (@: LmxWalkFrame f; @: Lmx s; size_t: depth) int
+    @: LmxWalkOwn o 0
+    @: LmxWalkOwn to 0
+    @: void child 0
+    @: void room 0
+    @: Lmx inner 0
+    @: size_t copy 0
+    int: status c.LMX_WALK_OK
+    size_t: i 0U
+    size_t: j
+    if: f = 0 || s = 0
+        return: c.LMX_WALK_INVALID
+    if: f\path != 0 && depth >= f\depth
+        return: c.LMX_WALK_INVALID
+    while: status = c.LMX_WALK_OK && i < (cast: (size_t) s\len)
+        if: f\path != 0
+            f\path[depth]: i
+        o: lmx_walk_own_in(f\found, f\nfound, lmx_arena_ref_cell(s, i))
+        if: o != 0 && lmx_walk_own_in(f\owns, f\nowns, o\from) = 0
+            # Preparation also writes down WHERE the field stands: the indexes from M down
+            # to this slot are its position in every occurrence of this callable.
+            if: f\path != 0
+                if: lmx_scratch_take(f\context\scratch, (depth + 1U) * c.sizeof(size_t), @ room) != c.LMX_SCRATCH_OK
+                    return: c.LMX_WALK_NOMEM
+                copy: (cast: (@: size_t) room)
+                j: 0U
+                while: j <= depth
+                    copy[j]: f\path[j]
+                    j: j + 1U
+                ---
+                f\paths[f\nowns]: copy
+                f\lens[f\nowns]: depth + 1U
+            ---
+            to: f\owns + f\nowns
+            to\from: o\from
+            to\value: o\value
+            to\dirty: 0
+            f\nowns: f\nowns + 1U
+        ---
+        child: lmx_arena_ref_value(s, i)
+        if: child != 0 && lmx_walk_kind(f, child) = c.LMX_KIND_STRUCT
+            inner: (cast: (@: Lmx) child)
+            if: inner\parent = s
+                status: lmx_walk_order(f, inner, depth + 1U)
+            ---
+        ---
+        i: i + 1U
+    ---
+return: status
 
-# §7b: whether `holder` belongs to this activation -- its data, its code, or a body lexically inside them (up the
-# parent links).  Another occurrence's Structure does not: an own node naming it gets no row.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# How deep the tree of `s` goes: 1 for a Structure with no Structure lexically inside it.
+fn: lmx_walk_depth (@: LmxWalkFrame f; @: Lmx s) size_t
+    @: void child 0
+    @: Lmx inner 0
+    size_t: deepest 0U
+    size_t: below
+    size_t: i 0U
+    if: f = 0 || s = 0
+        return: 0U
+    while: i < (cast: (size_t) s\len)
+        child: lmx_arena_ref_value(s, i)
+        if: child != 0 && lmx_walk_kind(f, child) = c.LMX_KIND_STRUCT
+            inner: (cast: (@: Lmx) child)
+            if: inner\parent = s
+                below: lmx_walk_depth(f, inner)
+                if: below > deepest
+                    deepest: below
+                ---
+            ---
+        ---
+        i: i + 1U
+    ---
+return: deepest + 1U
 
-# §7b: THE ENTRY LOAD (Lingvamyxa spec 21.5). The same executable-body
-# traversal that snapshots hidden inputs visits the OWN applications whose
-# values this activation uses. A nested callable declaration is not executed
-# by its enclosing activation and supplies no working row here.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# ---- checkpoint (21.6): dirty only, in the lexical order of the fields; a failed -------
+# ---- store is a failure, never a silent success ----------------------------------------
 
-# §7b: a copied occurrence has copied applications and lexical parents; bare
-# role records remain shared. Field cells are not entered by the body traversal.
-# Passive body observation and load_body are maintained in L2 values.
-# The ordinary build recipe selects a foreign constant0/1 before C compilation;
-# no late ifdef, stub observer, new callback context or ABI is introduced.
-
-# One executable-body traversal serves both entry preparations: mode 0 collects
-# consumed hidden inputs, mode 1 loads own fields. A body executes only OP
-# fields; a nested callable definition is a plain Structure, not its step.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-
-# Within an OP, visit its physically owned expression OPs and its explicitly
-# executable body operands. Other plain Structure operands are data or other
-# callables; scanning their bodies would borrow another activation's inputs.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# §7b: THE PUBLICATION (book §12, §14; Lingvamyxa spec 21.6) -- every dirty row, in row order (the order the entry
-# load made them), written into its slot: a number by its cell's type, a pointer into its pointer cell, a Structure as
-# the slot's reference; then unmarked.  A clean row is never written.  A failed store is INVALID (X1); the rows after
-# it stay dirty.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# SET_ARG changes only this activation's input value; caller storage and lexical
-# fallback cells remain unchanged. All input places are activation-owned and stable.
-# Allocate input places at activation entry, outside every nested-call scratch
-# mark. Their values may be loaded lazily from the per-ARG declared witness.
-
-
-# The per-input address remains stable through calls, rebinding and address-of.
-
-# Load after resolution, preserving the explicit cell owner's context even
-# when the destination aliases that owner. No address-to-Model lookup occurs.
-
-
-
-# A recoverable fault of a valid operation -- a zero divisor, an index past the
-# descriptor, a null reference or Array -- is the ordinary implicit throw
-# `interpreter`: no payload, and no landing chosen here.  The bodies above find
-# the pad by lexical parentage (lmx_walk_body).  Nothing on the node says this.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# One physical-place resolution for reads, explicit stores and ADDRESS.
-# ELEM selects backing storage here, before any char value or pointer is loaded.
-
-# Item 4 of the interpreter-throw closure (steps/interpreter-throw-20261010.md): THE MINIMAL WIDTH OF AN EXECUTED
-# OPERATION -- its role cell and the children it reads unconditionally -- checked before any operand of it is
-# evaluated (lmx_walk_eval, lmx_walk_place), so a malformed frame never runs part of itself and its refusal never
-# depends on an operand's value: INVALID, a graph-invariant diagnostic, not a throw.  Read from the operations
-# themselves: RET [ret (value)]; CALL [call callee ...] (its long form checks its own five); EXEC five; LIT two; OWN
-# two (the one-cell form) and OWN_OF three; AT two (the one-cell form), OF/DEREF/ELEM three; ARG four (index, fallback,
-# witness); SET_ARG four; PUT three, PUT_OF/ELEMPUT/PUT_REF four; SET three, SET_OF four; the two-operand operators
-# three; NEG/POS two (exact, their own check); IF three (the else arm is a fourth); WHILE/UNTIL three, FOR four;
-# AND/OR three; ADDRESS three; GUARD three (exact, its own check); GUARDED, SELF, NODE, EMPTY, BREAK, CONTINUE one;
-# PRIM/PRIM_PUB three (their own check); THROW three (its own check); LENGTH two; NAMED three.  A PAD is one: a pad
-# without a key takes nothing but is no operand; ADMIT_AS and EXPECT_INT read their own shapes; retained source frames
-# are inert.  Fixed-width operations keep their exact checks after this minimum.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# QUALIFIED IMMUTABILITY at the point of every write (k.4: OWN/SET target via lmx_walk_slot, PUT_REF/PUT_OF at
-# their own sites, PRIM through its owner) -- there is no separate prepare pass any more.  Read first from the range
-# index (RR2b, steps/qualifier-receivers-20261010.md): a cell whose array carries a sealed nonzero profile belongs to a
-# qualified branch, static or made at run time (lmx_range_sealed_profile), whatever lists the frame's context carries
-# -- a value qualified at run time is in no list.  Then the exact profile the context names and the program's qualified
-# roots, as before.  Ownership is irrelevant, and so is the sealing of an UNPROFILED array (the MSG pool sealed for
-# import): a foreign or sealed address of another profile is not made immutable by accident.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_checkpoint (@: LmxWalkFrame f) int
+    @: LmxWalkOwn o 0
+    size_t: i 0U
+    if: f = 0
+        return: c.LMX_WALK_INVALID
+    while: i < f\nowns
+        o: f\owns + i
+        if: o\dirty != 0
+            if: o\from = 0 || lmx_walk_publish_slot(f\arena, o\from, o\value) != c.LMX_WALK_OK
+                return: c.LMX_WALK_CHECKPOINT
+            o\dirty: 0
+        ---
+        i: i + 1U
+    ---
+return: c.LMX_WALK_OK
 
 # ---- execution -------------------------------------------------------------------------
 
-# The external callable ABI carries declared-width value storage for arguments.
-# A typed evaluation result is converted once here: scalar into the supplied
-# destination, held reference through out, and absent/void through out = 0.
-fn: lmx_walk_call_prim_dispatch (@: LmxArena arena; @: Lmx code; @: Lmx data; @@: void refs; size_t: nargs; @: void dest; @@: void out; @: LmxWalkValue lmx_input_values; @: LmxWalkValue lmx_result_context) int
-    LmxArena: sa
-    LmxPool: cells
-    LmxScratch: scratch
-    LmxWalkContext: ctx
-    LmxWalkValue: result
-    int: st
-    int: rty 0
-    size_t: wv 0U
-    if: out = 0
-        return: c.LMX_CALL_NOT_CALLABLE
-    \out: 0
-    if: arena = 0 || code = 0 || data = 0
-        return: c.LMX_CALL_NOT_CALLABLE
-    memset((cast: (@: void) (@ sa)), 0, c.sizeof(c.LmxArena))
-    memset((cast: (@: void) (@ cells)), 0, c.sizeof(c.LmxPool))
-    memset((cast: (@: void) (@ scratch)), 0, c.sizeof(c.LmxScratch))
-    memset((cast: (@: void) (@ ctx)), 0, c.sizeof(c.LmxWalkContext))
-    if: lmx_arena_open(@ sa) != 0
-        return: c.LMX_CALL_NOT_CALLABLE
-    if: lmx_scratch_open(@ scratch, @ sa, @ cells, 64U) != c.LMX_SCRATCH_OK
-        lmx_arena_release(@ sa)
-        return: c.LMX_CALL_NOT_CALLABLE
+# A question to an arena that is not the Message's -- the scratch store's -- through the
+# same counted door.
+fn: lmx_walk_kind_in (@: LmxWalkFrame f; @: LmxArena arena; @: void p) int
+    f\context\classified: f\context\classified + 1U
+return: lmx_range_classify(arena, p)
+
+# A value that LEAVES the activation through `ret`.  Whatever lives in the scratch store
+# dies with some frame's rewind, this one's or one below it on the way up, so such a
+# reference does not leave: the integer it points at is copied into the caller's
+# destination and THAT is the value.  A reference into the graph leaves as it is --
+# nothing of the graph is copied.  Only `arg` and `call` can hand this activation a
+# reference it did not make itself, so only then is the store asked.
+fn: lmx_walk_leaving (@: LmxWalkFrame f; int: producer; @: void value) @: void
+    if: value = 0 || value = f\dest
+        return: value
+    if: producer != c.LMX_WALK_OP_ARG && producer != c.LMX_WALK_OP_CALL
+        return: value
+    if: lmx_walk_kind_in(f, f\context\scratch\arena, value) != c.LMX_DOMAIN_KIND_SCRATCH
+        return: value
+    lmx_int_store_known(f\dest, lmx_int_value_known(value))
+return: f\dest
+
+# How many declared inputs the body of M names: max ARG index + 1, or 0 if none (D-04).
+# Recurses into operand frame nodes the same way the prepare scan does.
+fn: lmx_walk_arg_arity_node (@: LmxWalkFrame f; @: void node; @: size_t need) int
+    @: Lmx code 0
+    @: void child 0
+    size_t: i
+    size_t: index
+    int: op
+    if: f = 0 || node = 0
+        return: c.LMX_WALK_OK
+    op: lmx_walk_op(f, node)
+    if: op = c.LMX_WALK_OP_NONE || op = c.LMX_WALK_OP_UNKNOWN
+        return: c.LMX_WALK_OK
+    if: lmx_walk_bare(f, node) != 0
+        return: c.LMX_WALK_OK
+    code: (cast: (@: Lmx) node)
+    if: op = c.LMX_WALK_OP_ARG
+        index: lmx_size_value_known(lmx_arena_ref_value(code, 1U))
+        if: index + 1U > \need
+            \need: index + 1U
+        return: c.LMX_WALK_OK
     ---
-    ctx.arena: arena
-    ctx.scratch: @ scratch
-    ctx.immutable_roots: lmx_walk_program_roots_g
-    ctx.immutable_root_count: lmx_walk_program_root_count_g
-    # The call site has already selected its data. Pointer identity does not
-    # distinguish a unary call from explicit `call: code code`.
-    st: lmx_walk_activate_values(@ ctx, code, data, refs, nargs, lmx_input_values, @ result)
-    lmx_scratch_close(@ scratch)
-    lmx_arena_release(@ sa)
-    if: st = c.LMX_WALK_STOPPED
-        return: 0
-    if: st != c.LMX_WALK_OK
-        # Errors abort; a throw is returned as the selected callee's ordinal.
-        if: st >= c.LMX_WALK_THROWN
-            \out: result.ref
-            st: lmx_walk_boundary_status(arena, 0, code, st)
+    i: 1U
+    if: op = c.LMX_WALK_OP_CALL || op = c.LMX_WALK_OP_PRIM
+        i: 2U
+    if: op = c.LMX_WALK_OP_PUT
+        i: 3U
+    while: i < (cast: (size_t) code\len)
+        child: lmx_arena_ref_value(code, i)
+        if: child != 0 && lmx_walk_op(f, child) != c.LMX_WALK_OP_NONE
+            lmx_walk_arg_arity_node(f, child, need)
         ---
-        return: lmx_call_note_walk_fail(st)
+        i: i + 1U
     ---
-    if: result.present = 0
+return: c.LMX_WALK_OK
+
+fn: lmx_walk_arg_arity (@: LmxWalkFrame f; @: Lmx node) size_t
+    @: void child 0
+    size_t: need 0U
+    size_t: i 1U
+    if: f = 0 || node = 0
+        return: 0U
+    while: i < (cast: (size_t) node\len)
+        child: lmx_arena_ref_value(node, i)
+        if: child != 0 && lmx_walk_op(f, child) != c.LMX_WALK_OP_NONE
+            lmx_walk_arg_arity_node(f, child, @ need)
+        ---
+        i: i + 1U
+    ---
+return: need
+# [call, M, arg ...].  The callee's inputs are REFERENCES, kept with the cells that hold
+# the integers among them in one scratch slice of this activation; the slice is gone
+# with the rewind below, after the callee has returned.  The callee's destination is
+# this node's own destination, so an integer result lands where this node's consumer
+# expects it and needs no copy on the way.
+fn: lmx_walk_call (@: LmxWalkFrame f; @: Lmx code; @: void dest; @@: void out) int
+    LmxScratchMark: mark
+    @: LmxScratchMark pm 0
+    @: Lmx callee 0
+    @: Lmx child 0
+    @: void room 0
+    @@: void refs 0
+    @@: void cells 0
+    LmxEntry: addr 0
+    LmxPrimitiveEntry: entry 0
+    size_t: n
+    size_t: i 0U
+    int: present 0
+    int: status c.LMX_WALK_OK
+    int: said 0
+    \out: 0
+    if: code\len < 2
+        return: c.LMX_WALK_INVALID
+    # The callee is the occurrence M itself, by reference -- an operand, read as the
+    # builder's proof; its own entry is what asks the arena whether it is a callable.
+    callee: lmx_arena_ref_struct(code, 1U)
+    if: callee = 0
+        return: c.LMX_WALK_INVALID
+    # The arguments are the children from 2, one each, whatever they hold (-133): the
+    # sole anonymous argument container is P0's to normalize, one level, for every
+    # head (-127), and a Structure among the children is a Structure argument.
+    n: (cast: (size_t) code\len) - 2U
+    # Native trampoline (METHOD.addr != 0): prim ABI; arity is the trampoline's nargs
+    # check (X1 on mismatch), never ARG-body counting. addr == 0: today's walk + D-04.
+    addr: lmx_walk_callable_addr(f\arena, callee)
+    if: addr = 0
+        # D-04: refuse a wrong count at entry (native does). Extra Structure to a nullary
+        # callee must not be ignored because the body never reads ARG.
+        if: n != lmx_walk_arg_arity(f, callee)
+            return: c.LMX_WALK_INVALID
+        ---
+    ---
+    pm: @ mark
+    if: lmx_scratch_mark(f\context\scratch, pm) != c.LMX_SCRATCH_OK
+        return: c.LMX_WALK_INVALID
+    if: n != 0U
+        if: lmx_scratch_take(f\context\scratch, (n * 2U) * c.sizeof(@: void), @ room) != c.LMX_SCRATCH_OK
+            status: c.LMX_WALK_NOMEM
+        refs: (cast: (@@: void) room)
+        cells: refs + n
+    ---
+    i: 0U
+    while: status = c.LMX_WALK_OK && i < n
+        refs[i]: 0
+        cells[i]: 0
+        child: (cast: (@: Lmx) lmx_arena_ref_value(code, i + 2U))
+        # An argument that is plain data (no frame role) -- a Structure, a cell -- is
+        # passed by reference; a frame node is evaluated (LIT/ARG/OWN/...).
+        if: child != 0 && lmx_walk_op(f, (cast: (@: void) child)) = c.LMX_WALK_OP_NONE
+            refs[i]: (cast: (@: void) child)
+        else:
+            status: lmx_walk_eval(f, (cast: (@: void) child), (cast: (@: void) (cells + i)), refs + i)
+        ---
+        i: i + 1U
+    ---
+    # 21.6: dirty values are published before every outbound call, and nothing is
+    # reloaded after it.
+    if: status = c.LMX_WALK_OK
+        status: lmx_walk_checkpoint(f)
+    ---
+    if: status = c.LMX_WALK_OK
+        if: addr != 0
+            # G1: call through prim ABI. owner = occurrence; trampoline passes l2_msg = 0.
+            # Status: LmxCallable METHOD trampoline nonzero k is that method's S1.1 throw
+            # number and must reach the walk caller as k -- distinct from LMX_WALK_PRIMITIVE
+            # (LmxPrimitive record path in lmx_walk_prim). Told apart by the descriptor
+            # record: LmxCallable here vs LmxPrimitive there (domain kind CALLABLE vs PRIMITIVE).
+            entry: (cast: (LmxPrimitiveEntry) addr)
+            said: entry((cast: (@: void) callee), refs, n, dest, out)
+            if: said != 0
+                # D-37: throw k is LMX_WALK_THROWN + k, never a walker error code.
+                status: c.LMX_WALK_THROWN + said
+            ---
+        else:
+            status: lmx_walk_activate(f\context, callee, refs, n, dest, out, @ present)
+            # Descriptor-only callee: call_ready but no walkable plan/body. Prefer
+            # NOT_CALLABLE over a bare NO_GRAPH when that distinction holds.
+            if: (status = c.LMX_WALK_NO_GRAPH || status = c.LMX_WALK_NOT_CALLABLE) && lmx_walk_is_callable(f\arena, callee) != 0
+                status: c.LMX_WALK_NOT_CALLABLE
+            ---
+        ---
+    ---
+    if: lmx_scratch_rewind(f\context\scratch, pm) != c.LMX_SCRATCH_OK && status = c.LMX_WALK_OK
+        status: c.LMX_WALK_INVALID
+    ---
+return: status
+
+fn: lmx_walk_prim (@: LmxWalkFrame f; @: Lmx code; @: void dest; @@: void out) int
+    LmxScratchMark: mark
+    @: LmxScratchMark pm 0
+    @: LmxPrimitive record 0
+    @: void room 0
+    @@: void refs 0
+    @@: void cells 0
+    size_t: n
+    size_t: i 0U
+    int: status c.LMX_WALK_OK
+    int: said 0
+    \out: 0
+    if: code\len < 2
+        return: c.LMX_WALK_INVALID
+    record: (cast: (@: LmxPrimitive) lmx_arena_ref_value(code, 1U))
+    if: record = 0 || record\fn = 0
+        return: c.LMX_WALK_INVALID
+    ---
+    n: (cast: (size_t) code\len) - 2U
+    pm: @ mark
+    if: lmx_scratch_mark(f\context\scratch, pm) != c.LMX_SCRATCH_OK
+        return: c.LMX_WALK_INVALID
+    ---
+    if: n != 0U
+        if: lmx_scratch_take(f\context\scratch, (n * 2U) * c.sizeof(@: void), @ room) != c.LMX_SCRATCH_OK
+            status: c.LMX_WALK_NOMEM
+        ---
+        refs: (cast: (@@: void) room)
+        cells: refs + n
+    ---
+    while: status = c.LMX_WALK_OK && i < n
+        refs[i]: 0
+        cells[i]: 0
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, i + 2U), (cast: (@: void) (cells + i)), refs + i)
+        i: i + 1U
+    ---
+    # 21.6: dirty values are published before every outbound call, and this is one.
+    if: status = c.LMX_WALK_OK
+        status: lmx_walk_checkpoint(f)
+    ---
+    if: status = c.LMX_WALK_OK
+        said: record\fn(record\owner, refs, n, dest, out)
+        if: said != c.LMX_PRIMITIVE_OK
+            status: c.LMX_WALK_PRIMITIVE
+        ---
+    ---
+    if: lmx_scratch_rewind(f\context\scratch, pm) != c.LMX_SCRATCH_OK && status = c.LMX_WALK_OK
+        status: c.LMX_WALK_INVALID
+    ---
+return: status
+
+# The value of one node.  `dest` is the cell of whoever consumes it; `out` receives the
+# reference that IS the value: `dest` for an integer computed here, a reference into the
+# graph, or 0 for no value.
+fn: lmx_walk_eval (@: LmxWalkFrame f; @: void node; @: void dest; @@: void out) int
+    @: LmxWalkOwn o 0
+    int: present 0
+    @: Lmx code 0
+    @@: void slot 0
+    @: void value 0
+    @: void other 0
+    @: void expect_leaf 0
+    size_t: index 0U
+    int: op
+    int: a 0
+    int: b 0
+    ulong: wv 0U
+    ulong: ua 0U
+    ulong: ub 0U
+    int: going 1
+    int: status c.LMX_WALK_OK
+    if: f = 0 || node = 0 || dest = 0 || out = 0
+        return: c.LMX_WALK_INVALID
+    \out: 0
+    op: lmx_walk_node(f, node)
+    if: op = c.LMX_WALK_OP_UNKNOWN
+        return: c.LMX_WALK_UNSUPPORTED
+    if: op = c.LMX_WALK_OP_NONE
+        return: c.LMX_WALK_INVALID
+    if: lmx_walk_bare(f, node) != 0
+        # A bare role record: only a void return has no operands.
+        if: op != c.LMX_WALK_OP_RET
+            return: c.LMX_WALK_INVALID
+        status: lmx_walk_checkpoint(f)
+        if: status = c.LMX_WALK_OK
+            f\returned: 1
+        return: status
+    code: (cast: (@: Lmx) node)
+    if: op = c.LMX_WALK_OP_LIT
+        # The literal's own cell, by reference: reading it copies nothing.
+        value: lmx_arena_ref_value(code, 1U)
+        if: value = 0
+            return: c.LMX_WALK_INVALID
+        \out: value
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_OWN
+        # The working value of this activation, not the graph's (21.5) -- and copied, because
+        # the field may be assigned again before this value is used.
+        o: lmx_walk_own_in(f\owns, f\nowns, lmx_walk_slot(f, code, 1U))
+        if: o = 0
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_numeric_type(f\arena, dest) != 0
+            if: lmx_walk_store_numeric_into(f\arena, dest, o\value) != c.LMX_WALK_OK
+                return: c.LMX_WALK_INVALID
+            ---
+        else:
+            # Destination-passing temp (untyped C int / WalkValue.number).
+            lmx_int_store_known(dest, (cast: (int) o\value))
+        ---
+        \out: dest
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_ARG
+        # The reference the caller passed, as it is; an absent input is no value.
+        index: lmx_size_value_known(lmx_arena_ref_value(code, 1U))
+        if: index >= f\nargs || f\args = 0
+            return: c.LMX_WALK_INVALID
+        \out: f\args[index]
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_AT
+        # What the field holds, by reference.
+        slot: lmx_walk_slot(f, code, 1U)
+        if: slot = 0 || slot[0] = 0
+            return: c.LMX_WALK_INVALID
+        \out: slot[0]
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_OF
+        # A field of a reference value.  Here the kind HAS to be established: reading a
+        # cell as a Structure would read past it, so the arena is asked once.
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, 1U), (cast: (@: void) (@ a)), @ value)
+        if: status != c.LMX_WALK_OK
+            return: status
+        if: value = 0 || lmx_walk_kind(f, value) != c.LMX_KIND_STRUCT
+            return: c.LMX_WALK_INVALID
+        slot: lmx_arena_ref_cell((cast: (@: Lmx) value), lmx_size_value_known(lmx_arena_ref_value(code, 2U)))
+        if: slot = 0
+            return: c.LMX_WALK_INVALID
+        \out: slot[0]
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_PUT
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, 3U), (cast: (@: void) (@ a)), @ value)
+        if: status != c.LMX_WALK_OK
+            return: status
+        slot: lmx_walk_slot(f, code, 1U)
+        if: value = 0 || slot = 0 || slot[0] = 0
+            return: c.LMX_WALK_INVALID
+        # Target type from the CELL the slot holds. Pointer / Structure -> INVALID (X1).
+        b: lmx_walk_numeric_type(f\arena, slot[0])
+        if: b = 0
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_load_operand(f\arena, value, @ wv, @ a) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        if: a != b
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_publish_slot(f\arena, slot, wv) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        \out: slot[0]
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_SET
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, 2U), (cast: (@: void) (@ a)), @ value)
+        if: status != c.LMX_WALK_OK
+            return: status
+        if: value = 0 || lmx_walk_node(f, lmx_arena_ref_value(code, 1U)) != c.LMX_WALK_OP_OWN
+            return: c.LMX_WALK_INVALID
+        o: lmx_walk_own_in(f\owns, f\nowns, lmx_walk_slot(f, lmx_arena_ref_struct(code, 1U), 1U))
+        if: o = 0 || o\from = 0 || o\from[0] = 0
+            return: c.LMX_WALK_INVALID
+        # An executed assignment, and the only thing that sets dirty (21.6).
+        b: lmx_walk_numeric_type(f\arena, o\from[0])
+        if: b = 0
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_load_operand(f\arena, value, @ wv, @ a) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        if: a != b
+            return: c.LMX_WALK_INVALID
+        o\value: wv
+        o\dirty: 1
+        if: lmx_walk_numeric_type(f\arena, dest) != 0
+            if: lmx_walk_store_numeric_into(f\arena, dest, o\value) != c.LMX_WALK_OK
+                return: c.LMX_WALK_INVALID
+            ---
+        else:
+            lmx_int_store_known(dest, (cast: (int) o\value))
+        ---
+        \out: dest
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_ADD || op = c.LMX_WALK_OP_SUB || op = c.LMX_WALK_OP_LT || op = c.LMX_WALK_OP_EQ
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, 1U), (cast: (@: void) (@ a)), @ value)
+        if: status != c.LMX_WALK_OK
+            return: status
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, 2U), (cast: (@: void) (@ b)), @ other)
+        if: status != c.LMX_WALK_OK
+            return: status
+        if: value = 0 || other = 0
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_load_operand(f\arena, value, @ ua, @ a) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_load_operand(f\arena, other, @ ub, @ b) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        if: a != b
+            return: c.LMX_WALK_INVALID
+        if: op = c.LMX_WALK_OP_LT
+            # D-50: INT (and int temps) compare signed; char/size_t/unsigned/ulong stay unsigned.
+            if: a = c.LMX_TYPE_INT
+                lmx_int_store_known(dest, (cast: (int) ((cast: (int) ua) < (cast: (int) ub))))
+            else:
+                lmx_int_store_known(dest, (cast: (int) (ua < ub)))
+            ---
+            \out: dest
+            return: c.LMX_WALK_OK
+        if: op = c.LMX_WALK_OP_EQ
+            lmx_int_store_known(dest, (cast: (int) (ua = ub)))
+            \out: dest
+            return: c.LMX_WALK_OK
+        if: op = c.LMX_WALK_OP_ADD
+            wv: ua + ub
+        else:
+            wv: ua - ub
+        ---
+        return: lmx_walk_arith_out(f, dest, a, wv, out)
+    if: op = c.LMX_WALK_OP_IF
+        status: lmx_walk_eval(f, lmx_arena_ref_value(code, 1U), (cast: (@: void) (@ a)), @ value)
+        if: status != c.LMX_WALK_OK
+            return: status
+        if: value = 0
+            return: c.LMX_WALK_INVALID
+        if: lmx_walk_load_operand(f\arena, value, @ wv, @ a) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        if: wv != 0U
+            return: lmx_walk_body(f, lmx_arena_ref_struct(code, 2U), 0U)
+        if: code\len > 3
+            return: lmx_walk_body(f, lmx_arena_ref_struct(code, 3U), 0U)
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_WHILE
+        while: going != 0
+            wv: 0U
+            status: lmx_walk_eval(f, lmx_arena_ref_value(code, 1U), (cast: (@: void) (@ a)), @ value)
+            if: status = c.LMX_WALK_OK && value = 0
+                status: c.LMX_WALK_INVALID
+            if: status = c.LMX_WALK_OK
+                if: lmx_walk_load_operand(f\arena, value, @ wv, @ a) != c.LMX_WALK_OK
+                    status: c.LMX_WALK_INVALID
+                ---
+            ---
+            if: status != c.LMX_WALK_OK || wv = 0U
+                going: 0
+            if: going != 0
+                status: lmx_walk_body(f, lmx_arena_ref_struct(code, 2U), 0U)
+                if: status != c.LMX_WALK_OK || f\returned != 0
+                    going: 0
+                ---
+            ---
+        ---
+        return: status
+    if: op = c.LMX_WALK_OP_RET
+        # One exit order: evaluate the argument -> dirty-only checkpoint -> return.  The
+        # argument is computed straight into the CALLER's destination.  If that value is a
+        # callable occurrence (lmx_call_ready OK), nullary-activate it into f\dest instead
+        # of returning the raw reference. Nested if/else/while/for stay ordinary child
+        # Structures — not nested callables.
+        if: code\len > 1
+            status: lmx_walk_eval(f, lmx_arena_ref_value(code, 1U), f\dest, @ value)
+            if: status != c.LMX_WALK_OK
+                return: status
+            value: lmx_walk_leaving(f, lmx_walk_node(f, lmx_arena_ref_value(code, 1U)), value)
+            if: value != 0 && lmx_walk_is_callable(f\arena, (cast: (@: Lmx) value)) != 0
+                status: lmx_walk_checkpoint(f)
+                if: status != c.LMX_WALK_OK
+                    return: status
+                status: lmx_walk_activate(f\context, (cast: (@: Lmx) value), 0, 0U, f\dest, @ value, @ present)
+                if: status = c.LMX_WALK_NO_GRAPH || status = c.LMX_WALK_NOT_CALLABLE
+                    return: c.LMX_WALK_NOT_CALLABLE
+                if: status != c.LMX_WALK_OK
+                    return: status
+                f\result: value
+                if: present != 0
+                    f\valued: 1
+                ---
+                f\returned: 1
+                \out: value
+                return: c.LMX_WALK_OK
+            ---
+            f\result: value
+            if: value != 0
+                f\valued: 1
+            ---
+        else:
+            # Bare `return`: keep the last evaluated expression of the body
+            # (`1` + bare return -> 1). Mutant: clearing valued here drops it to 0.
+            if: f\valued != 0
+                value: f\result
+            ---
+        ---
+        status: lmx_walk_checkpoint(f)
+        if: status != c.LMX_WALK_OK
+            return: status
+        f\returned: 1
+        \out: value
+        return: c.LMX_WALK_OK
+    if: op = c.LMX_WALK_OP_PRIM
+        return: lmx_walk_prim(f, code, dest, out)
+    if: op = c.LMX_WALK_OP_CALL
+        return: lmx_walk_call(f, code, dest, out)
+    if: op = c.LMX_WALK_OP_EXPECT_INT
+        # [expect_int, path, want]: check subject's int at path equals want.
+        # Subject is args[0]; path is child[1] (Structure of int indices); want is child[2].
+        # No R9.5 dep (uses args[0], not f\self).  No R8.2 dep (path traversal only,
+        # no own-field write).  Result in dest: 1 = match, 0 = mismatch.
+        if: f\args = 0 || f\nargs < 1U || f\args[0] = 0 || code\len < 3
+            lmx_int_store_known(dest, 0)
+            \out: dest
+            return: c.LMX_WALK_OK
+        slot: lmx_arena_ref_cell(code, 1U)
+        other: lmx_arena_ref_value(code, 2U)
+        if: slot = 0 || slot[0] = 0 || other = 0
+            lmx_int_store_known(dest, 0)
+            \out: dest
+            return: c.LMX_WALK_OK
+        if: lmx_domain_kind(f\arena, slot[0]) != c.LMX_KIND_STRUCT
+            return: c.LMX_WALK_INVALID
+        value: f\args[0]
+        index: 0U
+        while: index < (cast: (size_t) (cast: (@: Lmx) slot[0])\len)
+            a: lmx_int_value_known(lmx_arena_ref_value((cast: (@: Lmx) slot[0]), index))
+            if: a < 0 || (cast: (size_t) a) >= (cast: (size_t) (cast: (@: Lmx) value)\len)
+                return: c.LMX_WALK_INVALID
+            expect_leaf: lmx_arena_ref_value(value, (cast: (size_t) a))
+            if: expect_leaf = 0
+                return: c.LMX_WALK_INVALID
+            if: lmx_domain_kind(f\arena, expect_leaf) = c.LMX_KIND_STRUCT
+                value: (cast: (@: Lmx) expect_leaf)
+            ---
+            index: index + 1U
+        ---
+        if: expect_leaf = 0 || lmx_domain_kind(f\arena, expect_leaf) != c.LMX_KIND_PRIMITIVE || lmx_domain_type(f\arena, expect_leaf) != c.LMX_TYPE_INT
+            lmx_int_store_known(dest, 0)
+            \out: dest
+            return: c.LMX_WALK_OK
+        ---
+        if: lmx_int_value_known((cast: (@: LmxPrimitive) expect_leaf)) = lmx_int_value_known(other)
+            lmx_int_store_known(dest, 1)
+        else:
+            lmx_int_store_known(dest, 0)
+        \out: dest
+        return: c.LMX_WALK_OK
+    ---
+return: c.LMX_WALK_INVALID
+
+# The children of a body from `first` on, in order.  Own cells and anything that is not
+# a frame node are data, not steps.  An executed return ends the walk of every enclosing
+# body of this activation.  The value of a step is dropped; its destination is a C int of
+# this very frame.
+# N7 / D-03: a bare callable occurrence (no frame role) is activated nullarily -- the same
+# path a CALL takes with no argument children.  A plain Structure or primitive statement is
+# explicit UNSUPPORTED until discard is implemented; never skipped as silent OK.
+fn: lmx_walk_body (@: LmxWalkFrame f; @: Lmx body; size_t: first) int
+    @: void child 0
+    @: void dropped 0
+    @: void step_dest 0
+    @: Lmx inner 0
+    int: spare 0
+    int: present 0
+    int: kind
+    int: step_op
+    int: status c.LMX_WALK_OK
+    size_t: i first
+    if: f = 0 || body = 0
+        return: c.LMX_WALK_INVALID
+    while: status = c.LMX_WALK_OK && f\returned = 0 && i < (cast: (size_t) body\len)
+        child: lmx_arena_ref_value(body, i)
+        # Activation value is the last evaluated expression (final temp). Evaluate
+        # each step into the activation destination when the caller lent one, so a
+        # bare fall-off and a bare RET still hand back that last value.
+        step_dest: (cast: (@: void) (@ spare))
+        if: f\dest != 0
+            step_dest: f\dest
+        ---
+        step_op: lmx_walk_op(f, child)
+        if: step_op != c.LMX_WALK_OP_NONE
+            status: lmx_walk_eval(f, child, step_dest, @ dropped)
+            # Activation value = last evaluated expression. SET/PUT/IF/WHILE are
+            # statements (void fall-off). LIT/arith/CALL/OWN/... count. RET sets valued itself.
+            if: status = c.LMX_WALK_OK && dropped != 0 && step_op != c.LMX_WALK_OP_SET && step_op != c.LMX_WALK_OP_PUT && step_op != c.LMX_WALK_OP_IF && step_op != c.LMX_WALK_OP_WHILE
+                f\result: dropped
+                f\valued: 1
+            ---
+        else:
+            if: child != 0 && lmx_range_classify(f\arena, child) != c.LMX_KIND_PRIMITIVE
+                # Direct primitive children of M are own-field cells (plan or not); skip
+                # without going through lmx_walk_kind (that door counts classified).
+                kind: lmx_walk_kind(f, child)
+                if: kind = c.LMX_KIND_STRUCT
+                    inner: (cast: (@: Lmx) child)
+                    # G3: a child whose structural parent is the body is a DECLARATION
+                    # (cell already skipped above; Structure / callable occurrence) --
+                    # never activated by walk. Parent test lives in lmx_walk_order.
+                    # D-45 (F3): parent = 0 is also a declaration (eternal / independent
+                    # root, host settings ref) -- skip like parent = body; otherwise
+                    # UNSUPPORTED (5) aborts every Opus 2b program that carries one.
+                    if: inner\parent != body && inner\parent != 0
+                        if: lmx_walk_is_callable(f\arena, inner) != 0
+                            # D-03: bare callable statement (occurrence held elsewhere)
+                            status: lmx_walk_checkpoint(f)
+                            if: status = c.LMX_WALK_OK
+                                status: lmx_walk_activate(f\context, inner, 0, 0U, step_dest, @ dropped, @ present)
+                            ---
+                            if: status = c.LMX_WALK_OK && present != 0
+                                f\result: dropped
+                                f\valued: 1
+                            ---
+                        else:
+                            status: c.LMX_WALK_UNSUPPORTED
+                        ---
+                    ---
+                else:
+                    if: kind = c.LMX_DOMAIN_KIND_CALLABLE
+                        status: c.LMX_WALK_UNSUPPORTED
+                    ---
+                ---
+            ---
+        ---
+        i: i + 1U
+    ---
+return: status
+
+# The descriptor of an occurrence, asking the arena EXACTLY TWICE: is M a Structure, is
+# its child[0] an LmxCallable.  0 with `status` set otherwise; an old-style occurrence
+# with a bare METHOD in child[0] has nothing to walk and no header to hold a plan.
+fn: lmx_walk_descriptor (@: LmxWalkFrame f; @: Lmx node; @: int status) @: LmxCallable
+    @: void target 0
+    int: kind
+    \status: c.LMX_WALK_INVALID
+    if: lmx_walk_kind(f, (cast: (@: void) node)) != c.LMX_KIND_STRUCT
         return: 0
-    if: result.kind = c.LMX_WALK_VALUE_REFERENCE
-        if: lmx_result_context != 0
-            lmx_value_context_copy(lmx_result_context, @ result)
-        \out: result.ref
+    target: lmx_arena_ref_value(node, 0U)
+    if: target = 0
         return: 0
-    # A statement-position call may discard a numeric body-last value. The
-    # typed value is already detached from activation scratch; no int box is
-    # fabricated for a caller that supplied no result destination.
-    if: dest = 0
+    kind: lmx_walk_kind(f, target)
+    if: kind = c.LMX_KIND_METHOD
+        \status: c.LMX_WALK_NO_GRAPH
         return: 0
-    if: lmx_walk_value_number(@ result, @ wv, @ rty) != c.LMX_WALK_OK
-        return: c.LMX_CALL_NOT_CALLABLE
-    if: lmx_walk_store_numeric_raw(dest, rty, wv) != c.LMX_WALK_OK
-        return: c.LMX_CALL_NOT_CALLABLE
-    \out: dest
-return: 0
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-# Bind pad parameters from f\payload, then walk the handler body (the pad's last child).
-# The pad is [pad, name-key, param cells..., handler] (lmx_walk.h, PAD).
-# A numeric parameter is a typed store; a type mismatch is an invariant (the translator
-# already knows both types). A Structure parameter is a pointer cell: store the argument
-# reference and nothing else. Admission is not this function. The translator emits PRIM
-# admit as the handler's own first statement, with that site's catch table, so a NO is
-# THROWN+k_out of that site rather than a constant in the kernel.
-# Landing is cleared before the handler so a throw inside it can name an outer pad.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+    if: kind != c.LMX_DOMAIN_KIND_CALLABLE
+        return: 0
+    \status: c.LMX_WALK_OK
+return: (cast: (@: LmxCallable) target)
 
-# Evaluate actuals once into typed temporaries, then expose their declared-width
-# value storage. Missing operands remain absent; present null references have boxes.
-# receiver is the code occurrence a CALL or EXEC selected, or 0 (a primitive's operands): a RECEIVING admission among
-# the operands reads its requirement in that occurrence's space (lmx_walk_admit_in), and only there -- under
-# `call: code data` too, where the data is another Structure.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# How many fields of M after child[0] are steps.
+fn: lmx_walk_steps (@: LmxWalkFrame f; @: Lmx node) int
+    int: steps 0
+    size_t: i 1U
+    while: i < (cast: (size_t) node\len)
+        if: lmx_walk_op(f, lmx_arena_ref_value(node, i)) != c.LMX_WALK_OP_NONE
+            steps: steps + 1
+        i: i + 1U
+    ---
+return: steps
 
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+sub: lmx_walk_frame_open (@: LmxWalkFrame f; @: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs)
+    memset((cast: (@: void) f), 0, c.sizeof(c.LmxWalkFrame))
+    f\context: context
+    f\arena: context\arena
+    f\roles: context\roles
+    f\node: node
+    f\args: args
+    f\nargs: nargs
+end: lmx_walk_frame_open
 
-# This is the only raw native result boundary. The declared result witness
-# distinguishes void from present null without looking at a returned pointee.
+# ENTRY.  With a plan in the descriptor the body is not looked at: two questions to the
+# arena, then one record per entry of the plan, in the plan's order -- which is the
+# lexical order of the fields and hence the order of every checkpoint.  Without a plan a
+# body is refused, never handed to a native entry and never analysed here: that is what
+# lmx_walk_prepare is for.  The CALLER has marked the store and rewinds it.
+fn: lmx_walk_enter (@: LmxWalkFrame f; @: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs) int
+    @: LmxCallable info 0
+    @: LmxWalkOwn o 0
+    @: Lmx plan 0
+    @: void room 0
+    @@: void from 0
+    size_t: n
+    size_t: i 0U
+    int: status c.LMX_WALK_OK
+    if: f = 0
+        return: c.LMX_WALK_INVALID
+    if: context = 0 || context\arena = 0 || context\scratch = 0 || context\roles = 0 || node = 0
+        memset((cast: (@: void) f), 0, c.sizeof(c.LmxWalkFrame))
+        return: c.LMX_WALK_INVALID
+    lmx_walk_frame_open(f, context, node, args, nargs)
+    info: lmx_walk_descriptor(f, node, @ status)
+    if: info = 0 && status != c.LMX_WALK_NO_GRAPH
+        return: status
+    plan: 0
+    if: info != 0
+        plan: info\header
+    if: plan = 0
+        # Cold.  No body steps: callable descriptor present => native addr=0
+        # NOT_CALLABLE (ready, nothing to walk); else NO_GRAPH.  Steps without a
+        # plan: unprepared.
+        if: lmx_walk_steps(f, node) = 0
+            if: info != 0
+                return: c.LMX_WALK_NOT_CALLABLE
+            return: c.LMX_WALK_NO_GRAPH
+        return: c.LMX_WALK_UNSUPPORTED
+    # One comparison of addresses, not a question to the arena: the header is a plan of
+    # THIS program's plan namespace.
+    if: context\plan_roles = 0 || lmx_arena_ref_value(plan, 0U) != lmx_arena_ref_value(context\plan_roles, (cast: (size_t) c.LMX_PLAN_ROLE_ROOT))
+        return: c.LMX_WALK_INVALID
+    n: lmx_plan_entry_count(plan)
+    f\cap: n
+    if: n != 0U
+        if: lmx_scratch_take(context\scratch, n * c.sizeof(c.LmxWalkOwn), @ room) != c.LMX_SCRATCH_OK
+            return: c.LMX_WALK_NOMEM
+        f\owns: (cast: (@: LmxWalkOwn) room)
+    ---
+    while: i < n
+        from: lmx_plan_slot_known(node, plan, i)
+        if: from = 0 || from[0] = 0
+            return: c.LMX_WALK_INVALID
+        o: f\owns + i
+        o\from: from
+        o\value: 0U
+        if: lmx_walk_load_numeric(f\arena, from[0], @ o\value) != c.LMX_WALK_OK
+            return: c.LMX_WALK_INVALID
+        ---
+        o\dirty: 0
+        i: i + 1U
+    ---
+    f\nowns: n
+return: c.LMX_WALK_OK
 
+# What preparation and the receiver's check share: the body of M looked at once, the way
+# entry used to look at it on EVERY activation -- refuse what is unsupported or malformed
+# anywhere in M, find the distinct own fields the body names, put them into the lexical
+# order of the fields, and (with_paths) write down where each stands.  The caller has
+# marked the store.
+fn: lmx_walk_survey (@: LmxWalkFrame f; @: LmxWalkContext context; @: Lmx node; int: with_paths) int
+    @: void room 0
+    size_t: bytes
+    int: status
+    lmx_walk_frame_open(f, context, node, 0, 0U)
+    if: lmx_walk_steps(f, node) = 0
+        return: c.LMX_WALK_NO_GRAPH
+    f\counting: 1
+    status: lmx_walk_scan(f, node, 1U)
+    if: status != c.LMX_WALK_OK
+        return: status
+    if: f\cap != 0U
+        bytes: f\cap * c.sizeof(c.LmxWalkOwn)
+        if: lmx_scratch_take(context\scratch, bytes, @ room) != c.LMX_SCRATCH_OK
+            return: c.LMX_WALK_NOMEM
+        f\found: (cast: (@: LmxWalkOwn) room)
+        if: lmx_scratch_take(context\scratch, bytes, @ room) != c.LMX_SCRATCH_OK
+            return: c.LMX_WALK_NOMEM
+        f\owns: (cast: (@: LmxWalkOwn) room)
+        memset((cast: (@: void) f\found), 0, bytes)
+        memset((cast: (@: void) f\owns), 0, bytes)
+    ---
+    if: with_paths != 0 && f\cap != 0U
+        f\depth: lmx_walk_depth(f, node)
+        if: lmx_scratch_take(context\scratch, f\depth * c.sizeof(size_t), @ room) != c.LMX_SCRATCH_OK
+            return: c.LMX_WALK_NOMEM
+        f\path: (cast: (@: size_t) room)
+        if: lmx_scratch_take(context\scratch, f\cap * c.sizeof(@: void), @ room) != c.LMX_SCRATCH_OK
+            return: c.LMX_WALK_NOMEM
+        f\paths: (cast: (@@: size_t) room)
+        if: lmx_scratch_take(context\scratch, f\cap * c.sizeof(size_t), @ room) != c.LMX_SCRATCH_OK
+            return: c.LMX_WALK_NOMEM
+        f\lens: (cast: (@: size_t) room)
+    ---
+    f\counting: 0
+    status: lmx_walk_scan(f, node, 1U)
+    if: status = c.LMX_WALK_OK
+        status: lmx_walk_order(f, node, 0U)
+    # An own field is a field of M or of a body lexically inside M; one that the walk of
+    # the tree of M did not meet is somebody else's and belongs under `at` / `put`.
+    if: status = c.LMX_WALK_OK && f\nowns != f\nfound
+        status: c.LMX_WALK_INVALID
+    ---
+return: status
 
+fn: lmx_walk_plan_status (int: status) int
+    if: status = c.LMX_PLAN_OK
+        return: c.LMX_WALK_OK
+    if: status = c.LMX_PLAN_NOMEM
+        return: c.LMX_WALK_NOMEM
+    if: status = c.LMX_PLAN_UNSUPPORTED
+        return: c.LMX_WALK_UNSUPPORTED
+return: c.LMX_WALK_INVALID
 
-# N4 (sem:400; next_core_tasks_v3.md N4): the data operand of `call: code data`, EXEC's slot 1, evaluated once after
-# the code selected `callee`. A RECEIVING admission there reads its requirement in the callee's space
-# (lmx_walk_admit_in), as a receiving input of the same EXEC does; any other operand is the caller's expression. The
-# value must be a present reference to a Structure: a held null is the implicit `interpreter` throw, anything else
-# INVALID.  A CALL_DATA hands its data operand on the same terms and its place table out (tokens, table), for the
-# call's admission; any other slot 1 has none.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# PREPARATION, once per callable, before its descriptor is shared.  The plan is built in
+# `descriptor_arena` -- the true owner arena of the LmxCallable -- and published through
+# the context's local/imported range index, which refuses a plan
+# whose home is not the descriptor's.  A descriptor that already has a plan is left alone:
+# for an isomorphic copy the published plan is already right, and publishing again would
+# only strand the old one.
+fn: lmx_walk_prepare (@: LmxWalkContext context; @: LmxArena descriptor_arena; @: Lmx plan_roles; @: Lmx node) int
+    LmxWalkFrame: frame
+    LmxScratchMark: mark
+    @: LmxWalkFrame f 0
+    @: LmxScratchMark pm 0
+    @: LmxCallable info 0
+    @: Lmx plan 0
+    int: status c.LMX_WALK_OK
+    if: context = 0 || context\arena = 0 || context\scratch = 0 || context\roles = 0
+        return: c.LMX_WALK_INVALID
+    if: descriptor_arena = 0 || plan_roles = 0 || node = 0
+        return: c.LMX_WALK_INVALID
+    f: @ frame
+    pm: @ mark
+    lmx_walk_frame_open(f, context, node, 0, 0U)
+    info: lmx_walk_descriptor(f, node, @ status)
+    if: info = 0
+        # A bare METHOD in child[0] has no header: it cannot be prepared.
+        if: status = c.LMX_WALK_NO_GRAPH
+            return: c.LMX_WALK_INVALID
+        return: status
+    if: info\header != 0
+        return: c.LMX_WALK_OK
+    # The arena named for the plan must be the descriptor's true owner.  Asked BEFORE anything
+    # is built, so a refusal strands nothing.
+    if: lmx_plan_home(context\arena, (cast: (@: void) info)) != descriptor_arena
+        return: c.LMX_WALK_INVALID
+    if: lmx_scratch_mark(context\scratch, pm) != c.LMX_SCRATCH_OK
+        return: c.LMX_WALK_INVALID
+    status: lmx_walk_survey(f, context, node, 1)
+    if: status = c.LMX_WALK_OK
+        status: lmx_walk_plan_status(lmx_plan_build_from_paths(descriptor_arena, plan_roles, f\paths, f\lens, f\nowns, @ plan))
+    if: status = c.LMX_WALK_OK
+        # Built where the descriptor lives; published through the CONTEXT's local/imported
+        # address index, which classifies both occurrence and descriptor by physical range.
+        status: lmx_walk_plan_status(lmx_plan_publish(context\arena, plan_roles, node, plan))
+    if: lmx_scratch_rewind(context\scratch, pm) != c.LMX_SCRATCH_OK && status = c.LMX_WALK_OK
+        status: c.LMX_WALK_INVALID
+    ---
+return: status
 
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# The receiver's check, for preparation and tests, never for an activation: does the
+# published plan say what the body says?  The generic unit cannot know this -- it does not
+# know what a body is.  A field the body uses and the plan omits, an entry no `own` node
+# names, and an order that is not the lexical one are all INVALID.
+fn: lmx_walk_plan_check (@: LmxWalkContext context; @: Lmx node) int
+    LmxWalkFrame: frame
+    LmxScratchMark: mark
+    @: LmxWalkFrame f 0
+    @: LmxScratchMark pm 0
+    @: LmxCallable info 0
+    @: LmxWalkOwn o 0
+    size_t: i 0U
+    int: status c.LMX_WALK_OK
+    if: context = 0 || context\arena = 0 || context\scratch = 0 || context\roles = 0 || node = 0
+        return: c.LMX_WALK_INVALID
+    f: @ frame
+    pm: @ mark
+    lmx_walk_frame_open(f, context, node, 0, 0U)
+    info: lmx_walk_descriptor(f, node, @ status)
+    if: info = 0
+        return: status
+    if: info\header = 0
+        return: c.LMX_WALK_UNSUPPORTED
+    if: lmx_scratch_mark(context\scratch, pm) != c.LMX_SCRATCH_OK
+        return: c.LMX_WALK_INVALID
+    status: lmx_walk_survey(f, context, node, 0)
+    if: status = c.LMX_WALK_OK && f\nowns != lmx_plan_entry_count(info\header)
+        status: c.LMX_WALK_INVALID
+    while: status = c.LMX_WALK_OK && i < f\nowns
+        o: f\owns + i
+        if: o\from != lmx_plan_slot_known(node, info\header, i)
+            status: c.LMX_WALK_INVALID
+        i: i + 1U
+    ---
+    if: lmx_scratch_rewind(context\scratch, pm) != c.LMX_SCRATCH_OK && status = c.LMX_WALK_OK
+        status: c.LMX_WALK_INVALID
+    ---
+return: status
 
-# An explicit source throw uses the same status and payload as a native method.
-# Its key cell is the thrown name's identity, written when the source graph is
-# built (lmx_walk.h, LMX_WALK_NAME_*); the interpreter never resolves the saved
-# spelling. Evaluate every actual before constructing the payload, so a throw
-# from an actual remains that throw.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+fn: lmx_walk_activate (@: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs; @: void dest; @@: void result; @: int present) int
+    LmxWalkFrame: frame
+    LmxScratchMark: mark
+    @: LmxWalkFrame f 0
+    @: LmxScratchMark pm 0
+    int: status
+    if: result != 0
+        \result: 0
+    if: present != 0
+        \present: 0
+    if: context = 0 || context\scratch = 0 || dest = 0
+        return: c.LMX_WALK_INVALID
+    f: @ frame
+    pm: @ mark
+    # Everything this activation takes from the scratch arena is taken after this mark and is
+    # gone with the rewind below, whichever way the activation ends.
+    if: lmx_scratch_mark(context\scratch, pm) != c.LMX_SCRATCH_OK
+        return: c.LMX_WALK_INVALID
+    status: lmx_walk_enter(f, context, node, args, nargs)
+    if: status = c.LMX_WALK_OK
+        f\dest: dest
+        status: lmx_walk_body(f, node, 1U)
+    # Falling off the end is an exit too: dirty values are published (21.6).
+    if: status = c.LMX_WALK_OK && f\returned = 0
+        status: lmx_walk_checkpoint(f)
+    if: status = c.LMX_WALK_OK && f\valued != 0
+        if: result != 0
+            \result: f\result
+        if: present != 0
+            \present: 1
+        ---
+    ---
+    if: lmx_scratch_rewind(context\scratch, pm) != c.LMX_SCRATCH_OK && status = c.LMX_WALK_OK
+        status: c.LMX_WALK_INVALID
+    ---
+return: status
 
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-# One output boundary for the SAME evaluator. An output Value may be its
-# operand's already owned storage: do not clear that source before evaluation.
-# Recursive evaluation still follows the one implementation above.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# The pad of a thrown key in `body`, or 0: a PAD child of this very body whose key
-# cell holds `key`, other than `exclude` -- the pad whose own handler threw, which
-# does not catch itself (the same name inside its handler goes to the enclosing
-# context). Nested bodies are scanned first; sibling blocks are never consulted.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# THE ENTRY RECEPTION (lmx_walk.h, LMX_WALK_SOURCE_RECEPTION): every step of the selected body whose source role is
-# RECEPTION is a formal's receiving act. It runs here, once and in body order, after the inputs are open and before the
-# entry load and the body, outside every pad of the body: a refusal is THROWN + IMPLEMENTS out of this activation, the
-# call's `implements`, and no step of the body has run.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# ENTRY (k.4, next_core_tasks.md §3 item 9: no descriptor, no cached plan -- nothing
-# beyond the two graph values themselves). `code` and `data` each have the
-# common Lmx header, including Array; that is the structural eligibility check. The activation
-# also prepares its input values, which can fail on an invalid argument graph.
-# There is no "callable" test and no refusal for a
-# code Structure with zero body steps -- "no operator" is not "invalid", it is a body
-# that runs zero steps and falls off the end, the same as any other (author, §3 item 8:
-# "отдельного признака callable нет... отказ — дело транслятора").
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# The selected Structure keeps the activation's identity and native word. Its
-# executable body may be that same Structure or an explicitly owned body part;
-# neither choice creates a second graph. The selected data is independent of
-# the code/body choice, so OWN/SET still address its original physical slots.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# N4 (2026-10-17): the unary data of a call. A four-part fn occurrence runs
-# over its own var part; every other callee runs over itself. The selection
-# is structural, at each site that knows the call form; an explicitly passed
-# data Structure -- an alias `call: F F` included -- reaches its activation
-# unchanged, equal pointer or not. The fn receiver's result is allocated in
-# its own typed Structure pool. Native calls inspect that pool, never names.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Public value-storage boundary. ARG witnesses provide declared types; a held
-# reference is checked only where its consuming operation requires a category.
-# A direct/root caller executes one complete Structure over itself.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# A MODEL operand -- ADMIT_AS's child 4, OF's child 3, PUT_OF's child 4: the model Structure itself, or (K02c) a
-# frame standing in its place, evaluated here to the model's reference -- a merge result's own Structure, which
-# does not exist when the frames are built.  Told apart by role, as every operand is (lmx_walk_node): a Structure
-# is no frame.  0 stays 0 (no model).  Writes the model to out; a status other than OK is the evaluation's.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# The source band encoded in the operation's typed code word, over OP_COUNT;
-# LMX_WALK_SOURCE_ORDINARY for a node with no valid OP record.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# ADMIT_AS evaluates one candidate and selects its receiving model. Its
-# ordinary current receiving-record operand is consumed by the common kernel;
-# no layout/default/identity selection is repeated in this evaluator.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# The admission with receiver 0, or -- a RECEIVING admission standing as an input of the CALL or EXEC that selected
-# receiver (lmx_walk_actuals) -- its requirement read in that occurrence's space: the targetModel operand alone is
-# evaluated in a copy of the caller's frame whose data is the occurrence, with no inputs, no working state and no
-# guard of the caller's, so a [node] there is the occurrence's node.  The value, its catches and every other operand
-# are the caller's own; the caller's frame is not written.  A RECEIVING admission outside a call's operands is no
-# expression the walker runs.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# A primitive capture cell is copied by value. This is not graph copying:
-# a Structure or reference is returned unchanged here, and callers copying
-# a method or merge graph must use the one-map graph copier. 0 on no room.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
-
-# Item 738 (Q38/Q42/Q44, the author: a capture is a copy of the fields the model reads; steps/capture-
-# 738.md): a Structure in req's own layout -- req's width, each field fields[0..n) names a fresh cell at req's
-# own slot holding src's value now in an independent typed cell, every
-# other slot empty.  It is recorded in the arena's `implements` table as req's own layout with holes (D-105; Codex,
-# 2026-09-28): the model reads the fields at req's slots, and an empty slot is not carried -- a read of it is
-# refused, never read as present.  No correspondence Structure is made.  The copy hangs under `parent` (no slot
-# of it).  0 when a field is not a value cell, or on no room.  The translator names value fields only
-# (l2_cap_add), so its host's abort on 0 is a guard and an out-of-memory stop.
-# Body moved to the ordinary machine module lmx_walk_values.lm2.
+# The public boundary.  What comes in from outside is asked about once: a reference the
+# context's local/imported address index cannot classify is foreign, and nothing runs.
+fn: lmx_walk_run (@: LmxWalkContext context; @: Lmx node; @@: void args; size_t: nargs; @: LmxWalkValue out) int
+    @: void dest 0
+    @: void value 0
+    int: spare 0
+    int: present 0
+    int: status
+    size_t: i 0U
+    if: out != 0
+        out\ref: 0
+        out\number: 0
+        out\present: 0
+    ---
+    if: context = 0 || context\arena = 0
+        return: c.LMX_WALK_INVALID
+    if: nargs != 0U && args = 0
+        return: c.LMX_WALK_INVALID
+    while: i < nargs
+        if: args[i] != 0
+            context\classified: context\classified + 1U
+            if: lmx_range_classify(context\arena, args[i]) = c.LMX_KIND_NONE
+                return: c.LMX_WALK_INVALID
+            ---
+        ---
+        i: i + 1U
+    ---
+    dest: (cast: (@: void) (@ spare))
+    if: out != 0
+        dest: (cast: (@: void) (@ out\number))
+    status: lmx_walk_activate(context, node, args, nargs, dest, @ value, @ present)
+    if: status = c.LMX_WALK_OK && out != 0
+        out\ref: value
+        out\present: present
+    ---
+return: status

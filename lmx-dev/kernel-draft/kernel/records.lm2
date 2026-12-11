@@ -12,9 +12,13 @@ Records:
         write:
             if: arena = 0 || alignment = 0U || (alignment & (alignment - 1U)) != 0U
                 return: 0
+            size_t: held bytes
             if: arena\ready != 0
                 @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
                 if: bytes != \fields\bytes || alignment != \fields\alignment
+                    return: 0
+                held := Types\arena_item_to_size_t\held(arena description)
+                if: held > bytes
                     return: 0
                 ---
             size_t: pointer_size sizeof(@)
@@ -33,33 +37,42 @@ Records:
             @byte: value base + prefix_span
             @@: prefix (cast: (@@) (value - pointer_size))
             \prefix := description
-            if: bytes != 0U && source != 0
-                if: arena\ready != 0
-                    Records\arena_description_place_source_count\put(arena description value source 1U)
-                else:
-                    Memory\destination_source_count\copy(value source bytes)
-                ---
+            if: held != 0U && source != 0
+                Memory\destination_source_count\move(value source held)
             return: value
         ---
-    # The values of description from source into place with only defined bytes: those that hold each value, and zeroes
-    # where its size holds none, which a copy of a C variable would fill with anything.
     arena_description_place_source_count:
         @KernelArena: arena
         @lmx: description
         @byte: place
         @: source
         size_t: count
+        return: int
         put:
             size_t: bytes Types\item\bytes(description)
             size_t: held Types\arena_item_to_size_t\held(arena description)
+            return: place_source_count_bytes_held\put(place source count bytes held)
+        ---
+    # Copy the defined bytes of each value and clear its padding after validating the layout.
+    place_source_count_bytes_held:
+        @byte: place
+        @: source
+        size_t: count
+        size_t: bytes
+        size_t: held
+        return: int
+        put:
+            if: held > bytes
+                return: 1
             if: held = bytes
                 Memory\destination_source_count\move(place source count * bytes)
-                return
+                return: 0
             size_t: i 0U
             while: i < count
                 Memory\destination_source_count\move(place + i * bytes, (cast: (@byte) source) + i * bytes, held)
                 Memory\destination_value_count\fill(place + i * bytes + held, 0, bytes - held)
                 i := i + 1U
+            return: 0
         ---
     arena_item:
         @KernelArena: arena
@@ -122,6 +135,8 @@ Records:
                 @lmx: target (cast: (@lmx) \fields\target)
                 element_size := Types\item\bytes(target)
                 element_alignment := Types\item\alignment(target)
+                if: Types\arena_item_to_size_t\held(arena target) > element_size
+                    return: 0
             else:
                 if: fields\family != Types\arena_to_ref_lmx\structure(arena) && fields\family != Types\arena_to_ref_lmx\meta(arena)
                     return: 0
@@ -212,8 +227,7 @@ Records:
             @KernelTypeFields: fields (cast: (@KernelTypeFields) description\storage)
             if: fields\family != Types\arena_to_ref_lmx\pointer(arena) && Types\arena_type_to_int\scalar(arena description) = 0
                 return: 1
-            Records\arena_description_place_source_count\put(arena description value source 1U)
-            return: 0
+            return: Records\arena_description_place_source_count\put(arena description value source 1U)
     ---
     value_destination_capacity:
         @byte: value

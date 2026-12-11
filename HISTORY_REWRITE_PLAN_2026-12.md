@@ -183,3 +183,30 @@ git reset --hard origin/main
 5. **Публикация и измерение.** До публикации записать точный исходный SHA и согласованный набор изменяемых refs, остановить записи в них и проверить текущий remote непосредственно перед push. Для `main` использовать lease с явно указанным ожидаемым старым SHA. Проверить идентичность `HEAD^{tree}`, соответствие оставленных refs, результаты тестов, восстановление backup и размер свежего клона или очищенной изолированной копии. Проверку GitHub size после публикации проводить с учётом задержки серверной очистки; локальный `size-pack` не доказывает размер на сервере. Миграцию остальных клонов, PR и зеркал выполнять по отдельному согласованному перечню.
 
 Эти замечания не разрешают force-push, удаление резервных ссылок или перезапись локальных работ. Текущие проверки P6 и активные разработчики должны завершить работу или явно войти в согласованное окно freeze до переключения refs.
+
+---
+
+## 10. Безопасное предложение
+
+Что делать **безопасно** — в этом порядке. Не пропускать шаги. §4 даёт детали исполнения; здесь — жёсткий безопасный порядок после approve.
+
+1. **Hard gate: backup tag + bare mirror first.**  
+   Сначала backup tag на текущий GitHub `main` и полный bare mirror вне целевого репо (см. §4.1). Без проверенного mirror — **нет** rewrite и **нет** force-push.
+
+2. **Prefer filter-repo date cutoff over orphan initially.**  
+   Первый метод — вариант A: `git filter-repo` с cutoff **2026-12-01 00:00:00 America/Montevideo** (не UTC midnight). Orphan (вариант B) — не стартовая точка.
+
+3. **Dry-run in a throwaway clone.**  
+   Rewrite только в одноразовой копии. Замерить `size-pack` / `git count-objects -vH`. Проверить, что `HEAD^{tree}` **идентичен** исходному HEAD tree. На GitHub/зеркала пока не трогать.
+
+4. **Only then force-push with `--force-with-lease`.**  
+   После успешного dry-run: `git push --force-with-lease origin main` (ожидаемый старый SHA явный). Backup tag и bare mirror **оставить** до подтверждения, что remirror прошёл нормально.
+
+5. **Remirror BB/GitLab; developers reset / reclone.**  
+   После успеха на GitHub — полная пересинхронизация Bitbucket и GitLab (§4.5). Разработчикам: `git fetch` + `git reset --hard origin/main` **или** свежий clone (§4.6); перед `reset --hard` сохранить локальные незакоммиченные правки (замечание Terra §9.2).
+
+6. **Escalation only if still >1 GB after date cutoff.**  
+   Если после date-cutoff pack всё ещё **>1 GB** — тогда binary-history strip или orphan как **эскалация**, не как первый шаг. Orphan — только после отдельного явного решения владельца (§9.4).
+
+7. **Do not delete backup or old SHA refs until smoke passes.**  
+   Не удалять backup tag, bare mirror и старые SHA refs, пока не пройдут smoke (сайт / CI / Pages) и не подтверждено, что зеркала и клоны живы.

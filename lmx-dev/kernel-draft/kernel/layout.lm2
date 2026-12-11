@@ -388,7 +388,9 @@ layout:
         @@: arena
         @@: thread
         @@: root_token
+        @@: watchdog
         @size_t: close_limit
+        @int: close_outcome
         @int: state
     ReservationFields:
         @@: result
@@ -557,6 +559,8 @@ layout:
     CallbackFields:
         @@: entry
         @@: argument
+        @@: owner
+        @@: root_token
         @int: status
     RetentionVisitFields:
         @@: value
@@ -622,10 +626,6 @@ layout:
         size_t: at
         size_t: column
         @char: text
-    # the C facilities requested by the bodies emitted for a unit
-    L1CUses:
-        int: tls
-        int: atomics
     # a job of the expression printer (L1EmitExpr): a stream, group, square, call, actual or cast body open in the walk, with
     # its list, the next cell of it, its operands and operators written so far, and whether a dereference stands before it
     L1ExprJob:
@@ -888,43 +888,6 @@ layout:
     ExpressionActual:
         size_t: place
         @@: label
-    # Isolated runtime experiment: one source occurrence and one dynamic demand attempt. These are not ExpressionActual.
-    ActualSource:
-        @KernelArena: owner
-        @lmx: retained
-        @@: slot
-        @lmx: region
-        @lmx: label
-        size_t: root
-        int: group
-        @: context
-        @: producer
-        @: resolver
-        @: reader
-        int: place_expression
-        @: body
-    ActualAttemptState:
-        @KernelArena: owner
-        @lmx: retained
-        @lmx: root_token
-        @@: slot
-        @lmx: region
-        @lmx: label
-        size_t: root
-        int: group
-        @: context
-        @: producer
-        @: resolver
-        @: reader
-        int: place_expression
-        @: body
-        @: value
-        @: place
-        int: value_state
-        int: value_status
-        int: place_state
-        int: place_status
-        int: read_active
     # an input of the call being matched: its name, and whether an actual filled it
     ExpressionFormal:
         @lmx: name
@@ -1017,41 +980,6 @@ layout:
         @LowerText: synthetic
         int: natives
         int: callback_release
-    TranslationJob:
-        @KernelArena: arena
-        @LowerUnit: unit
-        @BindingWork: work
-        @BindingRefusal: refusal
-        size_t: cursor
-        int: failed
-        int: finished
-    TranslationMapNode:
-        @lmx: original
-        @lmx: representation
-        @lmx: token
-    TranslationOccurrence:
-        size_t: node_id
-        size_t: index
-        int: empty
-    TranslationMapState:
-        @KernelArena: arena
-        @KernelArena: scratch
-        @lmx: roots
-        @lmx: root_token
-        @lmx: admitted
-        @TranslationMapNode: nodes
-        size_t: node_count
-        size_t: node_room
-        @TranslationOccurrence: occurrences
-        size_t: occurrence_count
-        size_t: occurrence_room
-        int: failed
-        int: sealed
-    TranslationPacketState:
-        @TranslationMapState: map
-        @KernelArena: donor
-        @lmx: payload
-        @lmx: letter
     # one lowering of a method (P5, kernel/lower.lm2, lower_call.lm2): the unit it is part of, the grouping it reads, the text of its lines
     # and the text of what stands at the top of its function, the stack of what is left to write of the expression being written, the
     # stack of the blocks of statements that are open, the frames whose local records the function declares (and how many), the frames of

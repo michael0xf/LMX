@@ -5,6 +5,7 @@ Executor:
         int: closed 2
         int: closing 3
         int: awaiting_watchdog 4
+        int: awaiting_release 5
     status:
         int: ok 0
         int: invalid 1
@@ -186,6 +187,25 @@ Executor:
                 return: status\invalid
             return: status\ok
         ---
+    fields:
+        @ExecutorFields: fields
+        return: int
+        releasable:
+            @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
+            @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
+            if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
+                return: 0
+            # R0's executor token may remain until the final release.
+            @KernelArena: arena (cast: (@KernelArena) \fields\arena)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            @lmx: held (cast: (@lmx) \roots\execution_roots)
+            if: held != (cast: (@lmx) \fields\root_token)
+                return: 0
+            if: held = 0
+                return: 1
+            @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
+            return: \link\next = 0
+        ---
     item_to_int:
         @lmx: item
         return: int
@@ -227,27 +247,18 @@ Executor:
         ---
         close:
             @ExecutorFields: fields item_to_ref_ExecutorFields\fields(item)
-            if: fields = 0 || (\fields\state != state\opened && \fields\state != state\awaiting_watchdog)
+            if: fields = 0
+                return: 1
+            int: stage \fields\state
+            if: stage != state\opened && stage != state\awaiting_watchdog && stage != state\awaiting_release
                 return: 1
             @KernelArena: arena (cast: (@KernelArena) \fields\arena)
-            @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
-            @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
-            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
-            if: \fields\state = state\opened
+            if: stage = state\opened
+                if: Executor\fields\releasable(fields) = 0
+                    return: 1
                 size_t: deadline Clock\size_t\now() + (cast: (size_t) \fields\close_limit)
                 if: deadline = 0U
                     deadline := 1U
-                # The final releases require R0's executor token to be the only execution root in this arena.
-                if: Ownership\arena\releasable(parent_arena) != 0 || Ownership\arena\releasable(canonical) != 0
-                    return: 1
-                @lmx: held (cast: (@lmx) \roots\execution_roots)
-                if: held != (cast: (@lmx) \fields\root_token)
-                    return: 1
-                if: held != 0
-                    @KernelLinkFields: link (cast: (@KernelLinkFields) held\storage)
-                    if: \link\next != 0
-                        return: 1
-                    ---
                 @lmx: watchdog ProcessDeadline\arena_deadline\arm(arena deadline)
                 if: watchdog = 0
                     return: 1
@@ -256,18 +267,27 @@ Executor:
                 \fields\close_outcome := item_deadline\finish(item deadline),
                 \fields\state := state\awaiting_watchdog
                 ---
-            # A refused join leaves the close stage, the original watchdog and its deadline available for retry.
-            if: ProcessDeadline\item\disarm((cast: (@lmx) \fields\watchdog)) != 0
-                return: 1
-            \fields\watchdog := 0
-            if: \fields\close_outcome != 0
-                \fields\state := state\opened
+            if: \fields\state = state\awaiting_watchdog
+                # A refused join leaves the original watchdog and its deadline available for retry.
+                if: ProcessDeadline\item\disarm((cast: (@lmx) \fields\watchdog)) != 0
+                    return: 1
+                \fields\watchdog := 0
+                if: \fields\close_outcome != 0
+                    \fields\state := state\opened
+                    return: 1
+                \fields\state := state\awaiting_release
+                ---
+            # A caller can retain an arena value between close attempts, even after the watchdog has joined.
+            if: Executor\fields\releasable(fields) = 0
                 return: 1
             \fields\state := state\closed
             @lmx: token (cast: (@lmx) \fields\root_token)
             if: token != 0
                 ExecutionRoots\arena_token\release(arena token)
             \fields\root_token := 0
+            @KernelArena: parent_arena (cast: (@KernelArena) \fields\parent_arena)
+            @KernelArena: canonical (cast: (@KernelArena) \fields\canonical)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
             @KernelRootFields: parent_roots (cast: (@KernelRootFields) parent_arena\root\storage)
             @KernelRootFields: context_roots (cast: (@KernelRootFields) canonical\root\storage)
             \roots\opened := 0,

@@ -8,7 +8,8 @@ ArraySnapshot:
         @@lmx: token
         return: int
         capture:
-            # The caller keeps the source live and supplies distinct output cells.
+            # The caller keeps the source live and supplies distinct local output
+            # cells that do not alias the source or its storage.
             @KernelArena: owner arena
             @lmx: original source
             @@lmx: snapshot_out snapshot

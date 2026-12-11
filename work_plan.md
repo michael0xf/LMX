@@ -56,12 +56,13 @@ UBSan приняла `lower_case` и его C для `base` и `c_call_one_actua
 и `lower_case` дали 0/0/0. Выданный P5 C прошёл с 0/0/0 для `base`
 и 0/0/7 для `c_call_one_actual`. Первый полный запуск на том же SHA собрал
 53/53 обычных программ, прошли 49 и обе программы P5. Наблюдаемый пик дерева
-составил 820 460 544 байта. На исправленном `fbf732ee5` целевые
-`lexer`, `forms` и `binding_draft` прошли на том же TinyCC.
-Следующий шаг — полный повтор TinyCC на исправленном снимке, затем контроль
-GCC `checked` на тех же входах.
+составил 820 460 544 байта. Полный повтор на исправленном `fbf732ee5`
+прошёл 53 из 53 обычных случаев и обе программы из P5 на том же TinyCC.
+Наблюдаемый пик PSS дерева — 820 212 736 байт. Следующий шаг — завершить
+запущенный контроль GCC `checked` на тех же входах и сверить отчёты.
 [Квитанции TLS](lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
-[Первый полный запуск TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-first-20261211)
+[Первый полный запуск TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-first-20261211) ·
+[Полный повтор TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-full-repeat-20261211)
 
 <a id="coordination-20261211"></a>
 ## Параллельная работа с 11 декабря 2026 года

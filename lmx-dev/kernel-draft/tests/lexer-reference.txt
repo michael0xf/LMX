@@ -245,10 +245,10 @@ b6fdd487 5d37ba11 tests/parser/current/dynamic_binding/001_typed_own.lmx
 63079604 c579c13d tests/parser/current/dynamic_binding/006_unmarked_missing.lmx
 5291ccab 90ed5a83 tests/parser/current/dynamic_binding/007_source_write_permission.lmx
 e471d1c3 0d81ef8a tests/parser/current/dynamic_binding/008_frame_value_binding.lmx
-ea03a635 cef2ae37 tests/parser/current/dynamic_binding/008_fused_update.lmx
+708c2e90 bf019dc0 tests/parser/current/dynamic_binding/008_fused_update.lmx
 1a63577e 17f75168 tests/parser/current/dynamic_binding/009_fused_assignment.lmx
 e9f0bc04 6f82119e tests/parser/current/dynamic_binding/009_uninit_graph_write_rejected.lmx
-8170e175 16c63736 tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx
+dfd10f8a 44dbab0e tests/parser/current/dynamic_binding/010_matrix_bridge_models.lmx
 88600efb 28d6ddc6 tests/parser/current/empty_colon_then_statement.lmx
 cb185fdc 932b67a7 tests/parser/current/empty_compact_f.lmx
 9e7721dd 306e4f3d tests/parser/current/empty_compact_mystruct.lmx

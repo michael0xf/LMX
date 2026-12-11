@@ -55,6 +55,19 @@ test('Markdown indexes visible prose, link labels, code and actual anchors',asyn
   assert.equal((await searchDocument(collision,'actual repeat')).anchor,'repeat');
 });
 
+test('Disclosure captions and hidden content are searchable without their HTML delimiters',async()=>{
+  const text='<a id="method-tess"></a>\n## tessTesselate\n\n<details>\n<summary>Подробности из документации библиотеки</summary>\n\n`tessTesselate()` — контуры. `tess` — pointer на object тесселятора.\n\n</details>\n';
+  const doc=markdownDocument('docs/tess.ru.md',text);
+  assert(doc.text.includes('Подробности из документации библиотеки'));
+  assert(doc.text.includes('tess — pointer на object тесселятора.'));
+  assert(!doc.text.includes('<details>'));
+  assert(!doc.text.includes('<summary>'));
+  assert(!doc.text.includes('</details>'));
+  assert.equal((await searchDocument(doc,'pointer на object')).anchor,'method-tess');
+  const literal=markdownDocument('docs/literal.md','```html\n<details><summary>Literal example</summary></details>\n```\n');
+  assert(literal.text.includes('<details><summary>Literal example</summary></details>'));
+});
+
 test('Indexed real miniaudio tables follow the reader token rule; fenced pipe rows stay literal',async()=>{
   const require=createRequire(import.meta.url);
   const MarkdownIt=require('../../html/vendor/markdown-it.min.js');

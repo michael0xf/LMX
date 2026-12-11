@@ -13,6 +13,8 @@ import re
 import sys
 
 from native_type_table import read_table
+from implementation_help import source_viewer_url
+from type_source_links import TypeSourceResolver
 
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -20,6 +22,10 @@ TABLE = ROOT / 'docs/core_catalog/types/type_table.lmx'
 BEGIN = '<!-- BEGIN SHARED TYPE TABLE -->'
 END = '<!-- END SHARED TYPE TABLE -->'
 GITHUB = 'https://github.com/michael0xf/LMX/blob/main/'
+CATALOGUE_PAGES = tuple(Path(pattern.format(lang=lang))
+                        for lang in ('en', 'ru')
+                        for pattern in ('html/operators/types.{lang}.md',
+                                        'docs/core_catalog/types/README.{lang}.md'))
 
 
 def code(value):
@@ -28,6 +34,22 @@ def code(value):
 
 def source_link(path, label=None):
     return '[' + (label or Path(path).name) + '](' + GITHUB + path + ')'
+
+
+def viewer_link(location, lang, output, label=None):
+    labels = {
+        'description': ('LMX description', 'Описание LMX'),
+        'adapter': ('LMX adapter', 'Адаптер LMX'),
+        'profile': ('LMX profile', 'Профиль LMX'),
+        'declaration': ('C declaration', 'Объявление C'),
+        'implementation': ('C implementation', 'Реализация C'),
+        'use': ('C use', 'Применение C'),
+        'typedef': ('C typedef', 'C typedef'),
+    }
+    label = label or text(lang, *labels[location.role]) + ': ' + Path(location.path).name
+    document = output.relative_to(ROOT).as_posix()
+    url = source_viewer_url(location.path, location.line, document, lang, revision='main')
+    return '[' + label + '](' + url + ')'
 
 
 def relative_link(target, output):
@@ -115,40 +137,51 @@ GROUPS = (
 )
 
 
-def binding_cell(row, lang):
+def binding_cell(name, row, lang, output, sources):
     parts = []
-    binding = row['binding']
-    if binding == 'bootstrap_scalar':
-        parts.append(text(lang, 'C type', 'Тип C'))
-    elif binding == 'native_alias':
-        parts.append(text(lang, 'Native binding settings', 'Настройка нативной привязки'))
-    elif binding == 'numeric_provider':
+    evidence = sources.resolve(name)
+    if evidence.kind == 'builtin':
+        parts.append(text(lang, 'Built-in counterpart of a C type', 'Встроенный аналог типа C'))
+    elif evidence.kind == 'language':
+        parts.append(text(lang, 'Ordinary LMX value', 'Обычное значение LMX'))
+    elif evidence.kind == 'system_header':
+        parts.append(text(lang, 'System header outside the repository: ', 'Системный заголовок вне репозитория: ') + code('<' + row['header'] + '>'))
+    for location in evidence.native:
+        parts.append(viewer_link(location, lang, output))
+    if evidence.adapter:
+        parts.append(viewer_link(evidence.adapter, lang, output))
+    if evidence.profile:
+        parts.append(viewer_link(evidence.profile, lang, output))
+    parts.append(viewer_link(evidence.description, lang, output))
+    if evidence.kind == 'numeric':
         parts.extend((code(row['component']), code(row['target'])))
     else:
-        parts.append(text(lang, 'Language contract', 'Договор языка'))
-    parts.append(source_link(row['source']))
-    if row['header']:
-        parts.append(', '.join(code(h) for h in row['header'].split('|')))
-    if binding != 'numeric_provider':
+        if row['header'] and evidence.kind != 'system_header':
+            parts.append(text(lang, 'Header: ', 'Заголовок: ') + ', '.join(code('<' + h + '>') for h in row['header'].split('|')))
         parts.append(code(row['availability']))
-    if row.get('contractSources'):
-        parts.append(text(lang, 'Role evidence: ', 'Основание для роли: ') +
-                     ', '.join(source_link(path) for path in row['contractSources'].split('|')))
     return '; '.join(parts)
 
 
-def render_catalog(table, lang, output):
+def render_catalog(table, lang, output, sources=None):
+    sources = sources or TypeSourceResolver(ROOT, table)
     setting = relative_link('docs/core_catalog/types/type_table.lmx', output)
     type_refs = relative_link('docs/spec/TYPE_REFERENCES.md', output)
     l2 = relative_link(f'docs/spec/L2_spec_{lang}.md', output) + '#c-argument-types'
     numeric_guide = relative_link('docs/core_catalog/new_primitives/README.ru.md', output)
     abi = relative_link('docs/core_catalog/types/abi_types.lmx', output)
     rows = table.rows
+    ssh = ' · '.join(viewer_link(location, lang, output) for location in sources.library_example(
+        'LIBSSH2_SESSION', 'third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h'))
+    sdl = ' · '.join(viewer_link(location, lang, output) for location in sources.library_example(
+        'SDL_CompareCallback', 'third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h'))
     lines = [BEGIN, '<a id="type-registry"></a>', '',
              text(lang, '## Shared type catalogue', '## Каталог общих типов'), '',
              text(lang,
-                  f'A method declaration tells you which LMX type to pass. Look up that name to find the corresponding C declaration, what the value represents and the code behind it. The [shared table]({setting}) supplies all {len(rows)} entries to both the adapters and this reference.',
-                  f'В объявлении метода найдите тип аргумента LMX. По его имени в таблице можно узнать, что означает значение, как оно объявлено в C и где реализованы операции над ним. Все {len(rows)} имён адаптеры и справочник берут из [общей таблицы]({setting}).'), '',
+                  f'A method declaration tells you which LMX type to pass. Look up that name to find its exact C representation and LMX description. When the type occurs in retained C code, the same row links to that declaration or use and its LMX adapter, where one exists. The [shared table]({setting}) supplies all {len(rows)} entries to both the adapters and this reference.',
+                  f'В объявлении метода найдите тип аргумента LMX. По его имени в таблице можно узнать точное представление C и открыть описание LMX. Если тип применяется в сохранённом C-коде, рядом приведены ссылки на это объявление или применение и на соответствующий адаптер LMX, когда он есть. Все {len(rows)} имён адаптеры и справочник берут из [общей таблицы]({setting}).'), '',
+             text(lang,
+                  'A scalar such as `int` is a built-in counterpart of a C type; it has no separate C source file. Standard and platform types such as `FILE` and `socklen_t` come from the headers of the selected C toolchain. A link to a library declaration shows how that type is used, not a replacement definition of the system type. C and LMX source links open at the indicated line in the source viewer.',
+                  'Скаляр вроде `int` — встроенный аналог типа C; отдельного C-файла у него нет. Стандартные и платформенные типы, например `FILE` и `socklen_t`, задаются заголовками выбранных средств сборки C. Ссылка на библиотечное объявление показывает применение такого типа, а не подменяет его системное определение. Ссылки на C и LMX открывают нужную строку в просмотрщике исходников.'), '',
              text(lang,
                   f'A [TypeRef]({type_refs}) points to the full description of a type. Two values can occupy the same number of bytes and still have different types. At the [C boundary]({l2}), check the pointer depth, qualifiers and array dimensions. The target platform determines size, alignment and calling convention.',
                   f'[TypeRef]({type_refs}) — ссылка на полное описание типа. Два значения могут занимать одинаковое число байтов и иметь разные типы. При [обращении к C]({l2}) учитываются число уровней указателя, уточнения вроде `const` и размеры массива. Размер, выравнивание и способ передачи аргументов зависят от платформы.'), '',
@@ -165,11 +198,11 @@ def render_catalog(table, lang, output):
                   '| Numeric family | One common `bigint`, `decimal` or `real` description with a concrete provider, build target and operations. A library payload with a similar name requires its own admitted conversion. |',
                   '| Числовое семейство | Одно общее описание `bigint`, `decimal` или `real` с конкретной библиотекой, целью сборки и операциями. Похожее имя хранимого библиотечного значения требует собственного допущенного преобразования. |'), '',
              text(lang,
-                  'For example, `@LIBSSH2_SESSION` addresses the opaque session described by ' + source_link('third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h', 'libssh2.h') +
-                  '. `SDL_CompareCallback` already contains a function pointer and retains SDL\'s `SDLCALL` convention from ' + source_link('third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h', 'SDL_stdinc.h') +
+                  'For example, `@LIBSSH2_SESSION` addresses the opaque session (' + ssh +
+                  '). `SDL_CompareCallback` already contains a function pointer and retains SDL\'s `SDLCALL` convention (' + sdl + ')' +
                   '; an extra `@` would address a callback-pointer cell. An annotation such as `SDL_OUT_Z_CAP(maxlen)` supplies bounds information rather than another type.',
-                  'Например, `@LIBSSH2_SESSION` адресует непрозрачную сессию, описанную в ' + source_link('third_party/lmx_c99_compact/vendor/libssh2/include/libssh2.h', 'libssh2.h') +
-                  '. Тип `SDL_CompareCallback` уже содержит указатель на функцию и сохраняет SDL-соглашение `SDLCALL` из ' + source_link('third_party/lmx_c99_compact/vendor/sdl3/include/SDL3/SDL_stdinc.h', 'SDL_stdinc.h') +
+                  'Например, `@LIBSSH2_SESSION` адресует непрозрачную сессию (' + ssh +
+                  '). Тип `SDL_CompareCallback` уже содержит указатель на функцию и сохраняет SDL-соглашение `SDLCALL` (' + sdl + ')' +
                   '; дополнительный `@` адресовал бы ячейку указателя на функцию. Аннотация вроде `SDL_OUT_Z_CAP(maxlen)` задаёт сведения о границах, а не ещё один тип.'), '',
              text(lang, '**Sections:** ', '**Разделы:** ') + ' · '.join(
                  '[' + text(lang, en, ru) + '](#' + anchor + ')' for anchor, en, ru in GROUPS), '']
@@ -197,13 +230,13 @@ def render_catalog(table, lang, output):
                 f'Choose `bigint` for large integers, `decimal` for decimal fractions or `real` for binary arithmetic with selectable precision. The [numeric guide]({numeric_guide}) explains how to choose precision and rounding and who owns the result.',
                 f'Для больших целых выберите `bigint`, для десятичных дробей — `decimal`, для двоичной арифметики с заданной точностью — `real`. В [разделе о числах]({numeric_guide}) разобраны выбор точности, округление и владение результатом.'), '']
         lines += [text(lang,
-            '| LMX type | Exact native representation | Meaning and contract | Implementation and availability |',
-            '| Тип LMX | Точное нативное представление | Смысл и договор | Реализация и доступность |'),
+            '| LMX type | Exact native representation | Meaning and contract | C and LMX declarations |',
+            '| Тип LMX | Точное нативное представление | Смысл и договор | Объявления C и LMX |'),
             '| --- | --- | --- | --- |']
         for name, row in selected:
             value = code(row['cType']) if row['cType'] else text(lang, 'Ordinary LMX value', 'Обычное значение LMX')
             description = (row['descriptionEn'] if lang == 'en' else russian_description(row['descriptionRu'])).replace('|', r'\|')
-            lines.append(f'| <a id="type-{name}"></a>{code(row["lmxType"])} | {value} | {description} | {binding_cell(row, lang)} |')
+            lines.append(f'| <a id="type-{name}"></a>{code(row["lmxType"])} | {value} | {description} | {binding_cell(name, row, lang, output, sources)} |')
         lines.append('')
         if anchor == 'numeric-types':
             for _, row in selected:
@@ -233,12 +266,13 @@ def render_varargs(lang, output):
     ])
 
 
-def public_page(table, lang, output):
-    title = text(lang, '# Types and implementations', '# Типы и реализации')
+def public_page(table, lang, output, sources=None):
+    title = text(lang, '# Types and declarations', '# Типы и объявления')
+    previous_title_anchor = text(lang, 'types-and-implementations', 'типы-и-реализации')
     nav = text(lang,
         f'[Basic operators](basic.{lang}.md) · [All operator groups](../operators.{lang}.md) · [Project documents LMX](../introduction.html?lang={lang})',
         f'[Базовые операторы](basic.{lang}.md) · [Все группы операторов](../operators.{lang}.md) · [Документы проекта LMX](../introduction.html?lang={lang})')
-    return title + '\n\n' + nav + '\n\n' + render_catalog(table, lang, output) + '\n' + render_varargs(lang, output)
+    return '<a id="' + previous_title_anchor + '"></a>\n\n' + title + '\n\n' + nav + '\n\n' + render_catalog(table, lang, output, sources) + '\n' + render_varargs(lang, output)
 
 
 def update_guide(existing, block):
@@ -251,13 +285,44 @@ def update_guide(existing, block):
     return existing[:start] + block + '\n' + existing[end:]
 
 
+def expected_catalogue_sections(root=ROOT):
+    """Provide checked C/LMX blocks to the site's adapter-link validation.
+
+    An isolated method catalogue may omit the shared types subsystem. Once
+    its settings or any of its pages exists, all four sections are required.
+    """
+    root = Path(root)
+    table_path = root / 'docs/core_catalog/types/type_table.lmx'
+    if not table_path.is_file():
+        if any((root / page).exists() for page in CATALOGUE_PAGES):
+            raise ValueError('Type catalogue pages require ' + str(table_path))
+        return {}
+    table = read_table(table_path)
+    sources = TypeSourceResolver(root, table)
+    return {page: render_catalog(table, page.name.split('.')[-2], root / page, sources).rstrip()
+            for page in CATALOGUE_PAGES}
+
+
+def validated_catalogue_span(content, expected, page):
+    """Authorize only the exact generated block, never filename-based labels."""
+    if content.count(BEGIN) != 1 or content.count(END) != 1:
+        raise ValueError(f'{page}: shared type catalogue needs one BEGIN/END marker pair')
+    start = content.index(BEGIN)
+    end = content.index(END) + len(END)
+    if end < start or content[start:end] != expected:
+        raise ValueError(f'{page}: stale generated type catalogue; run '
+                         'python docs/core_catalog/tools/render_type_table.py --generate')
+    return start, end
+
+
 def expected_files(root=ROOT):
     table = read_table(root / 'docs/core_catalog/types/type_table.lmx')
+    sources = TypeSourceResolver(root, table)
     for lang in ('en', 'ru'):
         public = root / f'html/operators/types.{lang}.md'
-        yield public, public_page(table, lang, public)
+        yield public, public_page(table, lang, public, sources)
         guide = root / f'docs/core_catalog/types/README.{lang}.md'
-        yield guide, update_guide(guide.read_text(), render_catalog(table, lang, guide))
+        yield guide, update_guide(guide.read_text(), render_catalog(table, lang, guide, sources))
 
 
 def main(argv=None):

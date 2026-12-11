@@ -8,6 +8,7 @@ import {resolve, join, relative, dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {SEARCH_FORMAT, NORMALIZATION, normalizeText, trigrams} from '../html/site-search-core.mjs';
 import {isRepositoryTextPath} from '../html/source-links.mjs';
+import {installDetailsBlocks} from '../html/markdown-details.mjs';
 
 const require = createRequire(import.meta.url);
 const MarkdownIt = require('../html/vendor/markdown-it.min.js');
@@ -17,7 +18,7 @@ const GENERATED = /^(?:shard|routing)-[0-9a-f]{64}\.json\.gz$/;
 // Publication policy is checked as a control input. Its actual path/byte changes
 // invalidate the affected buckets; only text-transforming code invalidates all.
 export const PRODUCERS = ['tools/build_site_search.mjs',
-  'html/site-search-core.mjs', 'html/vendor/markdown-it.min.js'];
+  'html/site-search-core.mjs', 'html/markdown-details.mjs', 'html/vendor/markdown-it.min.js'];
 const CONTROLS = ['html/source-links.mjs'];
 
 function checkReaderPaths(paths) {
@@ -27,6 +28,7 @@ function checkReaderPaths(paths) {
 
 function markdownParser() {
   const parser = new MarkdownIt({html: false});
+  installDetailsBlocks(parser);
   // Keep this token-aware rule in parity with reader.installBorderedTables.
   // Fenced pipe literals and standalone separator-like prose are not tables.
   parser.core.ruler.after('block', 'lmx_bordered_tables', state => {

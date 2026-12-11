@@ -231,3 +231,47 @@ test('Missing click labels wait for the loaded title; malformed arrival descript
     assert.equal(new URL(move(bad,'https://example.test/LMX/html/introduction.html','Fallback')).pathname,'/LMX/html/introduction.html');
   }
 });
+
+test('A shared legacy route becomes readable without changing captions, editions or saved positions',()=>{
+  const tuples = [
+    ['html/introduction.html?lang=ru','page-2-line-26','Документы проекта LMX'],
+    ['html/operators.html?lang=ru','page-3-line-50','Операторы языка'],
+    ['html/read.html?doc=html%2Foperators%2Fgeo-tessellation.ru.md&lang=ru','page-2-line-23','Разбиение геометрических фигур'],
+    ['html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Ftext_hash_extra_libtess2.ru.md&lang=ru','page-1-line-16','Полная справка'],
+  ];
+  const old = new URL(payload('https://example.test/LMX/html/read.html?doc=docs%2Fcore_catalog%2Ftypes%2FREADME.ru.md&lang=ru',tuples));
+  old.searchParams.set('arrival',encode(['Типы аргументов и код их реализации','type-registry']));
+  old.hash = 'page-1-line-11';
+  const compact = initializeCurrentArrival(old,{...options,title:'Loaded heading',initialHash:'#ignored'});
+  assert(compact.length < old.href.length * 0.6, `${compact.length} vs ${old.href.length}`);
+  assert.match(new URL(compact).searchParams.get('trail'),/^v2:/);
+  assert.match(new URL(compact).searchParams.get('arrival'),/^v2:/);
+  assert.match(compact,/geo-tessellation/);
+  assert.match(compact,/libtess2/);
+  assert(!compact.includes('%3B') && !compact.includes('%7C'),'Tuple separators remain readable');
+  assert.deepEqual(readNavigationTrail(compact,options),readNavigationTrail(old,options));
+  assert.deepEqual(ancestorLinks(compact,options),ancestorLinks(old,options));
+  assert.deepEqual(currentPageLink(compact,options),currentPageLink(old,options));
+  assert.equal(projectDocumentsLink(compact,options),projectDocumentsLink(old,options));
+  assert.equal(new URL(compact).hash,old.hash);
+  assert.equal(initializeCurrentArrival(compact,{...options,title:'Another heading'}),compact);
+  assert.equal(currentPageLink(compact,options).title,'Типы аргументов и код их реализации');
+  assert.equal(new URL(currentPageLink(compact,options).href).hash,'#type-registry');
+});
+
+test('Compact links keep literal captions and query punctuation separate from routing syntax',()=>{
+  const label = 'Ссылка ; | ~ @ = / & # %2F < > + 😀';
+  const query = 'one&two#three%four=+five';
+  const target = new URL(B);target.searchParams.set('find',query);target.hash='p3l50';
+  const linked = move(A,target.href,'Операторы языка','#page-2-line-30',{destinationTitle:label});
+  assert.equal(new URL(linked).searchParams.get('find'),query);
+  assert.equal(new URL(linked).searchParams.getAll('arrival').length,1);
+  const loaded = initializeCurrentArrival(linked,{...options,title:'Ignored'});
+  const current = currentPageLink(loaded,options);
+  assert.equal(current.title,label);
+  assert.equal(new URL(current.href).hash,'#p3l50');
+  assert.equal(new URL(current.href).searchParams.get('find'),query);
+  const deeper = move(loaded,C,'Ignored','#line-57',{destinationTitle:'C source'});
+  assert.equal(readNavigationTrail(deeper,options).at(-1).title,label);
+  assert.equal(readNavigationTrail(deeper,options).at(-1).position,'line-57');
+});

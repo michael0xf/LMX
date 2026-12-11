@@ -106,6 +106,23 @@ function startNavigation(root) {
   };
 
   const rawSourceRows = new WeakMap();
+  const closedDetailsForNode = (node) => {
+    const element = node?.closest ? node : node?.parentElement;
+    let hidden = null;
+    for (let details = element?.closest("details"); details; details = details.parentElement?.closest("details")) {
+      const summary = Array.from(details.children).find(child => child.tagName === "SUMMARY");
+      // A closed disclosure still displays its own summary. The outermost
+      // closed ancestor supplies the visible position for a hidden match.
+      if (!details.open && !summary?.contains(element)) hidden = details;
+    }
+    return hidden;
+  };
+
+  const revealDetailsForNode = (node) => {
+    let details;
+    while ((details = closedDetailsForNode(node))) details.open = true;
+  };
+
   const lineRowsForPage = (page) => {
     if (!page) return [];
     if (page.dataset.rawSource === "true") {
@@ -165,7 +182,7 @@ function startNavigation(root) {
 
   const textLines = () => {
     const lines = [];
-    const boundaries = ".line-content,.line-number,br,hr,div,p,li,ul,ol,blockquote,pre,table,tr,td,th,caption,h1,h2,h3,h4,h5,h6";
+    const boundaries = ".line-content,.line-number,br,hr,div,p,li,ul,ol,blockquote,pre,table,tr,td,th,caption,details,summary,h1,h2,h3,h4,h5,h6";
     let content = null;
     let block = null;
     let nodes = [];
@@ -262,6 +279,8 @@ function startNavigation(root) {
   };
 
   const selectRange = (range, target = range) => {
+    revealDetailsForNode(range.startContainer);
+    revealDetailsForNode(range.endContainer);
     const selection = window.getSelection();
     selection.removeAllRanges();
     selection.addRange(range);
@@ -308,7 +327,10 @@ function startNavigation(root) {
   };
 
   const rangeTop = (match) => {
-    return makeRange(match).getBoundingClientRect().top;
+    const range = makeRange(match);
+    const details = closedDetailsForNode(range.startContainer);
+    const summary = details && Array.from(details.children).find(child => child.tagName === "SUMMARY");
+    return (summary || details || range).getBoundingClientRect().top;
   };
 
   const findFromViewport = (query, direction) => {
@@ -423,9 +445,11 @@ function startNavigation(root) {
       }
       return Number(rows[Math.max(0, low - 1)].dataset.line);
     }
-    let currentRow = rows[0];
+    let currentRow = null;
 
     for (const row of rows) {
+      if (closedDetailsForNode(row)) continue;
+      if (!currentRow) currentRow = row;
       const rowTop = window.scrollY + row.getBoundingClientRect().top;
       if (rowTop <= marker) {
         currentRow = row;
@@ -433,7 +457,7 @@ function startNavigation(root) {
         break;
       }
     }
-    return Number(currentRow.dataset.line);
+    return currentRow ? Number(currentRow.dataset.line) : null;
   };
 
   const syncHashToCurrentPage = () => {
@@ -461,6 +485,7 @@ function startNavigation(root) {
       ? closestLineRow(page, requestedLine)
       : null;
     const destination = lineRow || page;
+    revealDetailsForNode(destination);
     const actualLine = lineRow
       ? Number(lineRow.dataset.line)
       : Number(closestLineRow(page, null)?.dataset.line) || null;
@@ -503,10 +528,16 @@ function startNavigation(root) {
   halfPageDownButton.addEventListener("click", () => scrollByScreenStep(1));
   nextPageButton.addEventListener("click", () => scrollByPageStep(1));
 
-  window.addEventListener("scroll", () => {
+  const scheduleHashSync = () => {
     window.clearTimeout(scrollHashTimer);
     scrollHashTimer = window.setTimeout(syncHashToCurrentPage, 120);
-  });
+  };
+  window.addEventListener("scroll", scheduleHashSync);
+  // toggle does not bubble. Capture it so copying the address after a manual
+  // close records a visible row even when that close causes no scroll event.
+  root.addEventListener("toggle", event => {
+    if (event.target?.tagName === "DETAILS") scheduleHashSync();
+  }, true);
 
   const scrollToHashTarget = () => {
     const target = locationFromHash();
@@ -514,7 +545,10 @@ function startNavigation(root) {
       let id;
       try { id = decodeURIComponent(location.hash.slice(1)); } catch { return; }
       const anchor = document.getElementById("md-" + id) || document.getElementById(id);
-      if (anchor) scrollToTop(pageTop(anchor), "auto");
+      if (anchor) {
+        revealDetailsForNode(anchor);
+        scrollToTop(pageTop(anchor), "auto");
+      }
       return;
     }
     if (target.lineNumber) {

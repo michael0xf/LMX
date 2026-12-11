@@ -30,7 +30,7 @@ if (output) await mkdir(output, { recursive: true });
 const miniaudioPath = "docs/core_catalog/bindings/help/media_miniaudio.ru.md";
 const iteratorPath = "docs/spec/patterns/01_iterator_comparison.en.md";
 const inputs = ["html/reader.js", "html/navigation.js", "html/viewer.css", "html/c-highlight.mjs",
-  "html/fractal.js", "html/source-links.mjs", "html/navigation-trail.mjs", "html/code-languages.mjs",
+  "html/fractal.js", "html/source-links.mjs", "html/navigation-trail.mjs", "html/navigation-context-codec.mjs", "html/markdown-details.mjs", "html/code-languages.mjs",
   "html/vendor/prism-1.30.0/prism-languages.mjs", "lmx-dev/js-parser/highlight.mjs", "lmx-dev/js-parser/lexer.mjs",
   miniaudioPath, iteratorPath];
 const sha = bytes => createHash("sha256").update(bytes).digest("hex");
@@ -125,7 +125,7 @@ function visiblePanels(state, label) {
   assert.equal(state.current.lastDocument, true, label + ": current follows every ancestor and precedes Git/version");
   assert.equal(parseFloat(state.bottomPadding), 0, label + ": no bottom-panel padding remains");
   assert.equal(state.footerReservation.trim(), "", label + ": no footer height is reserved");
-  assert.equal(state.version.text, "v49");
+  assert.equal(state.version.text, "v50");
   assert.equal(state.version.last, true, label + ": the version is last in the shared inline links");
   assert.ok(Math.abs(state.header.top) <= 1, label + ": header stays at viewport top");
   assert.ok(Math.abs(state.headerReservation - state.header.height) <= 1, label + ": measured header height follows the actual layout");

@@ -45,7 +45,7 @@ const fixture = "# Actual comparative language blocks\n" + cases.map(item =>
 const fixturePath = "html/languages-browser-actual-blocks.md";
 const assets = ["html/read.html", "html/reader.js", "html/navigation.js", "html/viewer.css",
   "html/c-highlight.mjs", "html/code-languages.mjs", "html/source-links.mjs",
-  "html/fractal.js", "html/navigation-trail.mjs",
+  "html/fractal.js", "html/navigation-trail.mjs", "html/navigation-context-codec.mjs", "html/markdown-details.mjs",
   "lmx-dev/js-parser/highlight.mjs", "lmx-dev/js-parser/lexer.mjs",
   "html/vendor/prism-1.30.0/prism-languages.mjs", "html/vendor/markdown-it.min.js",
   "tests/viewer/language_cases.mjs", "tests/viewer/languages_browser.mjs"];

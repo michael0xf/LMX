@@ -39,6 +39,7 @@ BINDING_SUFFIXES = {".md", ".txt"} | LMX_SUFFIXES | IMAGE_SUFFIXES | DOWNLOAD_SU
 BOOKS = {"grammar": "grammar", "semantics": "semantics", "guide": "semantics_guide"}
 READER_MODULES = tuple(Path("lmx-dev/js-parser") / name
                        for name in ("highlight.mjs", "lexer.mjs", "model.mjs"))
+MARKDOWN_READER_ASSETS = (Path("html/markdown-details.mjs"),)
 C_READER_ASSETS = tuple(Path("html") / name for name in (
     "c-highlight.mjs", "code-languages.mjs", "vendor/prism-1.30.0/prism-c.mjs",
     "vendor/prism-1.30.0/prism-languages.mjs", "vendor/prism-1.30.0/LANGUAGES.json", "vendor/prism-1.30.0/LICENSE",
@@ -46,7 +47,7 @@ C_READER_ASSETS = tuple(Path("html") / name for name in (
 SEARCH_ASSETS = tuple(Path("html") / name for name in (
     "site-search.mjs", "site-search-core.mjs", "site-search-worker.mjs"))
 SOURCE_LINK_ASSETS = (Path("html/source-links.mjs"), Path("html/source-files.json"))
-NAVIGATION_TRAIL_ASSETS = (Path("html/navigation-trail.mjs"),)
+NAVIGATION_TRAIL_ASSETS = (Path("html/navigation-trail.mjs"), Path("html/navigation-context-codec.mjs"))
 SOURCE_FILES_MANIFEST = Path("html/source-files.json")
 SEARCH_INDEX = Path("html/search-index")
 METHOD_HELP_DIR = Path("docs/core_catalog/bindings/help")
@@ -219,7 +220,7 @@ def check_reader_modules():
     """Check the reader's canonical JS dependencies outside html/."""
     filters = jekyll_filters()
     errors = {}
-    for relative in (*READER_MODULES, *C_READER_ASSETS, *SEARCH_ASSETS, *SOURCE_LINK_ASSETS, *NAVIGATION_TRAIL_ASSETS):
+    for relative in (*READER_MODULES, *MARKDOWN_READER_ASSETS, *C_READER_ASSETS, *SEARCH_ASSETS, *SOURCE_LINK_ASSETS, *NAVIGATION_TRAIL_ASSETS):
         if not (ROOT / relative).is_file():
             errors[relative] = "module does not exist"
         elif blocked := jekyll_blocked_at(relative, filters):
@@ -227,7 +228,7 @@ def check_reader_modules():
     if errors:
         details = "\n".join(f"  {name}: {reason}" for name, reason in sorted(errors.items()))
         raise ValueError("GitHub Pages cannot publish the reader modules:\n" + details)
-    return len(READER_MODULES) + len(C_READER_ASSETS) + len(SEARCH_ASSETS) + len(SOURCE_LINK_ASSETS) + len(NAVIGATION_TRAIL_ASSETS)
+    return len(READER_MODULES) + len(MARKDOWN_READER_ASSETS) + len(C_READER_ASSETS) + len(SEARCH_ASSETS) + len(SOURCE_LINK_ASSETS) + len(NAVIGATION_TRAIL_ASSETS)
 
 
 def published_git_files(root=None, filters=None, candidates=None):
@@ -675,6 +676,11 @@ def adapter_source_links(base, refresh=False):
     catalogue = ROOT / "docs/core_catalog"
     index = json.loads(gzip.decompress((catalogue / "bindings/index.json.gz").read_bytes()))
     index = reader_bindings(catalogue, index)
+    from render_type_table import expected_catalogue_sections, validated_catalogue_span
+    type_catalogues = expected_catalogue_sections(ROOT)
+    for page in type_catalogues:
+        if not (ROOT / page).is_file():
+            raise ValueError("Missing generated type catalogue: " + str(page))
     records, routes = adapter_index_routes(index)
     migrated_ids = {canonical_method_id(index, eid) for eid in index.get("legacy_ids", {})}
     named, libraries, source_only_libraries, sources, help_sources = {}, defaultdict(dict), {}, {}, {}
@@ -713,16 +719,28 @@ def adapter_source_links(base, refresh=False):
 
     link = re.compile(r"\[([^\]\n]+)\]\(([^\s)]+)#((?:L|line-)[0-9]+|method-capi_[A-Za-z0-9_]+)\)")
     component_link = re.compile(r"(?:catalog|adapter_plans|source/plans)/([A-Za-z0-9_]+)\.lmx|([A-Za-z0-9_]+)\.help\.(?:lmx|lm2)")
-    result = {"method_links": 0, "source_only_links": 0, "library_links": 0, "updated_links": 0, "changed_pages": 0}
+    result = {"method_links": 0, "source_only_links": 0, "library_links": 0,
+              "type_catalogue_sections": 0, "type_catalogue_source_links": 0,
+              "updated_links": 0, "changed_pages": 0}
     errors, outputs = [], {}
     pages = sorted(path for directory in ("html", "docs") for path in (ROOT / directory).rglob("*")
                    if path.is_file() and path.suffix in (".md", ".html"))
     for path in pages:
         text = path.read_bytes().decode("utf-8")
         relative_page, replacements = path.relative_to(ROOT), []
+        type_span = None
+        if relative_page in type_catalogues:
+            # The renderer validates native declarations and matching LMX
+            # bodies. Compare its entire block before accepting reader labels
+            # such as "LMX adapter: seq.lm2", which are not method paths.
+            type_span = validated_catalogue_span(text, type_catalogues[relative_page], relative_page)
+            result["type_catalogue_sections"] += 1
         language = "ru" if path.name.endswith(".ru.md") else "en"
         group = re.search(r"(?m)^(?:Группа|Group): `([^`]+)`", text)
         for match in link.finditer(prose_without_fences(text)):
+            if type_span and type_span[0] <= match.start() and match.end() <= type_span[1]:
+                result["type_catalogue_source_links"] += 1
+                continue
             label, href, old_anchor = match.groups()
             source = local_document(href, relative_page, base, reader=True)
             label = label.strip("` ")

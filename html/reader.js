@@ -52,7 +52,7 @@
 
   const introductionUrl = entryUrl("introduction", lang);
   const title = known ? t(entries[key][2], entries[key][3]) : t("Document reader", "Просмотр документа");
-  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v49</span></span>`;
+  const navigationLinks = `<span class="site-footer-links"><a class="back-link">${t("Back", "Назад")}</a><span class="separator">·</span><a class="project-documents-link">${t("Project documents LMX", "Документы проекта LMX")}</a><span class="navigation-ancestors"></span><span class="github-source-row" hidden><span class="separator">·</span><a class="github-source-link">Git</a></span><span class="viewer-version">v50</span></span>`;
   document.title = title + " · LMX";
   document.body.insertAdjacentHTML("beforeend", `
     <canvas class="fractal-background" data-fractal-background aria-hidden="true"></canvas>
@@ -148,7 +148,7 @@
   }
 
   function loadNavigationTrail() {
-    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=49-intro31", htmlDir).href)
+    if (!navigationTrailRequest) navigationTrailRequest = import(new URL("navigation-trail.mjs?v=50-short-context", htmlDir).href)
       .then(module => {
         navigationTrail = module;
         renderNavigationAncestors();
@@ -524,6 +524,13 @@
     return sourceLinksRequest;
   }
 
+  let markdownDetailsRequest;
+  function loadMarkdownDetails() {
+    if (!markdownDetailsRequest) markdownDetailsRequest = import(new URL("markdown-details.mjs?v=50", htmlDir).href)
+      .then(module => module.installDetailsBlocks(md));
+    return markdownDetailsRequest;
+  }
+
   let highlighting;
   function loadHighlighting() {
     if (!highlighting) {
@@ -655,7 +662,7 @@
       el.append(num, body);
       return el;
     }
-    const blocks = section.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table,caption,tr");
+    const blocks = section.querySelectorAll("h1,h2,h3,h4,h5,h6,p,li,pre,table,caption,tr,summary");
     for (const el of blocks) {
       if (el.tagName === "PRE") {
         const language = codeLanguage(el);
@@ -718,6 +725,14 @@
         wrap.className = "table-scroll";
         el.replaceWith(wrap);
         wrap.append(el);
+      } else if (el.tagName === "SUMMARY") {
+        // Keep the browser's native disclosure control and marker. Number its
+        // caption without moving the containing details into an inline row.
+        const num = number(el);
+        const content = document.createElement("span");
+        content.className = "line-content";
+        content.append(...el.childNodes);
+        el.append(num, content);
       } else if (el.tagName === "CAPTION") {
         const num = number(el);
         const content = document.createElement("div");
@@ -740,7 +755,7 @@
         if (el.closest("td,th,caption")) continue;
         // Tight list items have inline content and may also contain nested block lists.
         const nodes = [...el.childNodes].filter(node =>
-          node.nodeType === Node.TEXT_NODE || !/^(UL|OL|P|PRE|BLOCKQUOTE|TABLE|DIV|H[1-6])$/.test(node.tagName));
+          node.nodeType === Node.TEXT_NODE || !/^(UL|OL|P|PRE|BLOCKQUOTE|TABLE|DIV|DETAILS|SUMMARY|H[1-6])$/.test(node.tagName));
         if (nodes.some(node => node.textContent.trim() || node.nodeName === "IMG")) {
           const first = nodes[0];
           const marker = document.createComment("");
@@ -765,7 +780,7 @@
     const linkedSource = !markdown && /^(c|h|c99|inc|inl|cc|cpp|c\+\+|cxx|hh|hpp|h\+\+|hxx|lmx|lm1|lm2|lm3)$/.test(language);
     setGithubSource(linkedSource ? githubSourceUrl : null);
     if (markdown) {
-      await loadSourceLinks();
+      await Promise.all([loadSourceLinks(), loadMarkdownDetails()]);
       section.innerHTML = md.render(text);
       for (const link of section.querySelectorAll("a[href]")) link.href = linkUrl(link.getAttribute("href"), source);
       for (const image of section.querySelectorAll("img")) image.src = new URL(image.getAttribute("src"), source);

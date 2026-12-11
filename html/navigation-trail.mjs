@@ -1,6 +1,8 @@
 /*! LMX | (c) 2026 Mikhail Kravchenko | https://michael0xf.github.io/LMX/ | MIT License */
 /** Explicit ancestor links carried by each URL. No browser-history or storage inference. */
 import {parseRepositorySource} from './source-links.mjs';
+import {COMPACT_CONTEXT_PREFIX, encodeTrailTuples, decodeTrailTuples,
+  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs';
 
 export const NAVIGATION_TRAIL_PARAM = 'trail';
 export const CURRENT_ARRIVAL_PARAM = 'arrival';
@@ -169,13 +171,29 @@ function decode(value) {
   } catch { throw new NavigationTrailError(); }
 }
 
+function contextTuple(value, arrival = false) {
+  if (value.startsWith(COMPACT_CONTEXT_PREFIX)) {
+    try { return arrival ? decodeArrivalTuple(value) : decodeTrailTuples(value); }
+    catch (error) { throw new NavigationTrailError(error instanceof RangeError ? error.message : undefined); }
+  }
+  if (!/^[A-Za-z0-9_-]+$/.test(value)) throw new NavigationTrailError();
+  return decode(value);
+}
+
+/** Keep the compact context readable without exposing query or hash delimiters. */
+function navigationHref(url) {
+  return url.href.replace(/([?&](?:trail|arrival)=)([^&]*)/g, (match, prefix, value) =>
+    prefix + value.replace(/%(?:3A|3B|7C|2F|40|7E|3D|21)/gi, token => decodeURIComponent(token)))
+    .replace(/([?&](?:doc|ref)=)([^&]*)/g, (match, prefix, value) => prefix + value.replace(/%2F/gi, '/'));
+}
+
 function readArrival(url) {
   const values = url.searchParams.getAll(CURRENT_ARRIVAL_PARAM);
   if (!values.length) return null;
   const value = values[0];
-  if (values.length !== 1 || !value || value.length > MAX_ARRIVAL_LENGTH || !/^[A-Za-z0-9_-]+$/.test(value))
+  if (values.length !== 1 || !value || value.length > MAX_ARRIVAL_LENGTH)
     throw new NavigationTrailError();
-  const tuple = decode(value);
+  const tuple = contextTuple(value, true);
   if (!Array.isArray(tuple) || tuple.length !== 2 || tuple.some(item => typeof item !== 'string')
       || !tuple[0] || [...tuple[0]].length > MAX_TITLE_LENGTH || /[\u0000-\u001f\u007f]/.test(tuple[0])
       || tuple[1].startsWith('#')) throw new NavigationTrailError();
@@ -184,7 +202,7 @@ function readArrival(url) {
 
 function putArrival(url, arrival) {
   if (arrival) url.searchParams.set(CURRENT_ARRIVAL_PARAM,
-    base64url(new TextEncoder().encode(JSON.stringify([arrival.title, arrival.position]))));
+    encodeArrivalTuple([arrival.title, arrival.position]));
   else url.searchParams.delete(CURRENT_ARRIVAL_PARAM);
   return url;
 }
@@ -195,7 +213,9 @@ function destinationArrival(destination, options) {
 }
 
 function encode(entries) {
-  const value = base64url(new TextEncoder().encode(JSON.stringify(entries.map(entry => [entry.ref, entry.position, entry.title]))));
+  let value;
+  try { value = encodeTrailTuples(entries.map(entry => [entry.ref, entry.position, entry.title])); }
+  catch (error) { throw new NavigationTrailError(error instanceof RangeError ? error.message : undefined); }
   if (value.length > MAX_TRAIL_LENGTH) throw new NavigationTrailError('Navigation context is too long for a URL');
   return value;
 }
@@ -216,9 +236,9 @@ export function readNavigationTrail(currentUrl, options = {}) {
   const values = current.searchParams.getAll(NAVIGATION_TRAIL_PARAM);
   if (!values.length) return [];
   const value = values[0];
-  if (values.length !== 1 || !value || value.length > MAX_TRAIL_LENGTH || !/^[A-Za-z0-9_-]+$/.test(value))
+  if (values.length !== 1 || !value || value.length > MAX_TRAIL_LENGTH)
     throw new NavigationTrailError(value?.length > MAX_TRAIL_LENGTH ? 'Navigation context is too long for a URL' : undefined);
-  const tuples = decode(value);
+  const tuples = contextTuple(value);
   if (!Array.isArray(tuples)) throw new NavigationTrailError();
   const entries = [], identities = new Set();
   for (const tuple of tuples) {
@@ -255,7 +275,7 @@ export function withNavigationTrail(href, options = {}) {
       if (!['doc', 'lang', 'ref', NAVIGATION_TRAIL_PARAM, CURRENT_ARRIVAL_PARAM, 'operators-return'].includes(key)) landing.searchParams.append(key, value);
     landing.hash = destination.hash;
     const arrival = from?.identity === target.identity ? readArrival(current) : destinationArrival(destination, options);
-    return putArrival(landing, arrival).href;
+    return navigationHref(putArrival(landing, arrival));
   }
   if (!current) return original;
   const currentArrival = readArrival(current);
@@ -265,7 +285,7 @@ export function withNavigationTrail(href, options = {}) {
   else if (from && from.identity !== target.identity && options.addressableCurrent !== false)
     trail.push({...from, position:position(options.positionHash ?? current.hash), title:currentArrival?.title || title(options.title, from.ref)});
   const arrival = from?.identity === target.identity ? currentArrival : destinationArrival(destination, options);
-  return putArrival(putTrail(destination, trail), arrival).href;
+  return navigationHref(putArrival(putTrail(destination, trail), arrival));
 }
 
 /** Each ancestor link contains precisely the prefix before that ancestor. */
@@ -276,7 +296,7 @@ export function ancestorLinks(currentUrl, options = {}) {
     const destination = putTrail(new URL(entry.ref, config.site), trail.slice(0, index));
     destination.hash = entry.position;
     putArrival(destination, entry);
-    return [{title:entry.title, href:destination.href}];
+    return [{title:entry.title, href:navigationHref(destination)}];
   });
 }
 
@@ -287,7 +307,8 @@ export function initializeCurrentArrival(currentUrl, options = {}) {
   if (!from || options.addressableCurrent === false) return String(currentUrl);
   const arrival = readArrival(current) || {title:title(options.title, from.ref),
     position:position(options.initialHash ?? current.hash)};
-  return putArrival(current, arrival).href;
+  // Old shared links remain readable and become compact after the document loads.
+  return navigationHref(putArrival(putTrail(current, readNavigationTrail(current, options)), arrival));
 }
 
 /** The final document link stays at its original arrival, even after scrolling. */
@@ -303,7 +324,7 @@ export function currentPageLink(currentUrl, options = {}) {
   if (current.searchParams.has('find')) destination.searchParams.set('find', current.searchParams.get('find'));
   destination.hash = arrival.position;
   putArrival(destination, arrival);
-  return {title:arrival.title, href:destination.href, current:true};
+  return {title:arrival.title, href:navigationHref(destination), current:true};
 }
 
 /** Jump to paragraph 31 on introduction; elsewhere restore its saved departure. */

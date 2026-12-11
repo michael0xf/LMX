@@ -69,6 +69,12 @@ include:
   - '[t]ypes'
   - '[n]ew_primitives'
   - '[n]ative_adapters'
+  # Native declarations opened by the shared type catalogue.
+  - '[b]undles_extra'
+  - '[n]nablart'
+  - '[h]3api.h.in'
+  - '[n]etcdf_dispatch.h.in'
+  - '[p]netcdf.h.in'
   - '[a]rray_descriptors'
   - '[b]ridge'
   - '[m]atrix'

@@ -101,9 +101,30 @@ pre { margin: 0; font: inherit; tab-size: 4; }
 .language-switch a[aria-current] { font-weight: bold; text-decoration: none; }
 a:focus-visible { outline: 2px solid cyan; outline-offset: 2px; }
 .doc-page { --line-gutter-width: 6ch; --line-gutter-gap: 0.5ch; }
-.doc-page :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote,pre,table) { margin: 0 0 1.42em; }
+.doc-page :is(h1,h2,h3,h4,h5,h6,p,ul,ol,blockquote,pre,table,details) { margin: 0 0 1.42em; }
 .doc-page :is(h1,h2,h3,h4,h5,h6) { font: inherit; font-weight: bold; }
 .doc-page h1 .line-content { text-align: center; }
+.doc-page summary { cursor: pointer; }
+/* Keep the native disclosure marker and keyboard control beside the caption;
+   the numbered gutter must not turn summary into a grid or enter copied text. */
+.doc-page summary.line-row {
+  display: list-item;
+  list-style-position: inside;
+  position: relative;
+  margin-inline-start: calc(var(--line-gutter-width) + var(--line-gutter-gap));
+}
+.doc-page summary.line-row > .line-number {
+  position: absolute;
+  top: 0;
+  inset-inline-end: calc(100% + var(--line-gutter-gap));
+  width: var(--line-gutter-width);
+  font-size: inherit;
+  font-weight: normal;
+  box-sizing: border-box;
+}
+.doc-page summary.line-row > .line-number::before { font-size: 0.78em; }
+.doc-page summary.line-row > .line-content { display: inline; }
+.doc-page details[open] > summary { margin-bottom: 0.71em; }
 .doc-page p:has(> span[id^="md-"]:only-child) { margin: 0; }
 .doc-page :is(code,kbd) { font: inherit; }
 /* Keep source-file line breaks available to both the screen and copy-paste. */

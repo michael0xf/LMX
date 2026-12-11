@@ -22,7 +22,7 @@ const require=createRequire(import.meta.url);
 let playwright;
 try{playwright=require('playwright');}catch{playwright=require(join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'));}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const inputs=['html/reader.js','html/navigation.js','html/navigation-trail.mjs','html/viewer.css',
+const inputs=['html/reader.js','html/navigation.js','html/navigation-trail.mjs','html/navigation-context-codec.mjs', 'html/markdown-details.mjs','html/viewer.css',
   'html/site-search.mjs','html/site-search-core.mjs','html/site-search-worker.mjs','html/source-links.mjs',
   'html/introduction.html','html/introduction.en.md','html/introduction.ru.md'];
 const inputHashes=Object.fromEntries(await Promise.all(inputs.map(async path=>[path,sha(await readFile(join(sourceRoot,path)))])));
@@ -80,6 +80,30 @@ try{
   page.on('pageerror',error=>errors.push(error.message));
   let savedIndexHash=null,searchPosition=null,searchReturn=null,introductionPosition=null;
   if(!paginationOnly){
+  const legacyTrail=[
+    ['html/introduction.html?lang=ru','page-2-line-26','Документы проекта LMX'],
+    ['html/operators.html?lang=ru','page-3-line-50','Операторы языка'],
+    ['html/read.html?doc=html%2Foperators%2Fgeo-tessellation.ru.md&lang=ru','page-2-line-23','Разбиение геометрических фигур'],
+    ['html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhelp%2Ftext_hash_extra_libtess2.ru.md&lang=ru','page-1-line-16','Полная справка'],
+  ];
+  const shared=new URL(origin+'/LMX/html/read.html?doc=docs%2Fcore_catalog%2Ftypes%2FREADME.ru.md&lang=ru#page-1-line-11');
+  shared.searchParams.set('trail',Buffer.from(JSON.stringify(legacyTrail)).toString('base64url'));
+  shared.searchParams.set('arrival',Buffer.from(JSON.stringify(['Типы аргументов и код их реализации','type-registry'])).toString('base64url'));
+  await page.goto(shared.href);await ready(page);
+  const compact=page.url();
+  assert.match(new URL(compact).searchParams.get('trail'),/^v2:/);
+  assert.match(new URL(compact).searchParams.get('arrival'),/^v2:/);
+  assert(compact.length<shared.href.length*0.6,'Loading an old shared URL must compact its context');
+  assert.deepEqual(await ancestors(page).allTextContents(),legacyTrail.slice(1).map(row=>row[2]));
+  assert.equal(await linkTitle(currentLink(page)),'Типы аргументов и код их реализации');
+  assert.equal(new URL(await currentLink(page).getAttribute('href')).hash,'#type-registry');
+  const separate=await browser.newContext({viewport:{width:1100,height:420}});
+  const sharedPage=await separate.newPage();await sharedPage.goto(compact);await ready(sharedPage);
+  assert.deepEqual(await ancestors(sharedPage).allTextContents(),legacyTrail.slice(1).map(row=>row[2]));
+  assert.equal(await linkTitle(currentLink(sharedPage)),'Типы аргументов и код их реализации');
+  assert.equal(new URL(await ancestors(sharedPage).last().getAttribute('href')).hash,'#page-1-line-16');
+  await separate.close();
+  checks.push('Legacy shared context becomes a shorter readable URL and preserves every clicked caption and position in an empty browser context');
   for(const language of ['en','ru']){
     await page.goto(origin+'/LMX/html/introduction.html?lang='+language);await ready(page);
     const arrival=new URL(page.url()).searchParams.get('arrival');

@@ -298,11 +298,70 @@ def git_state() -> dict:
     return result
 
 
-def source_inventory(entry: str, runner: Runner, target: dict | None = None) -> tuple[dict, dict]:
-    """Closure request and watched-file digests for one entry point (a case program or the acceptance entry)."""
+FIXTURES = {
+    r"BindingCheck\run": ("binding-reference.txt",),
+    r"ExpressionCheck\run": ("expression-reference.txt",),
+    r"FormsCheck\run": ("forms-reference.txt",),
+    r"TypingCheck\run": ("typing-reference.txt",),
+    r"StaticCheck\run": ("static-reference.txt",),
+    r"LexerCheck\run": ("lexer-reference.txt",),
+    r"ParserSetCheck\run": ("parser-set-reference.txt",),
+    r"PrinterCheck\run": ("parser-set-reference.txt", "parser-stream-reference.txt", "printer-sources.txt"),
+    r"ParserStreamCheck\run": ("parser-stream-reference.txt", "parser-stream-long.txt"),
+    r"ParserOutputCheck\run": ("parser-output-reference.txt",),
+    r"LowerCheck\run": ("lower-reference.txt", "translation-entries.txt"),
+    r"LowerRunCheck\run": ("lower-run-reference.txt",),
+    r"L1EmitHeaderCheck\run": ("header-p0-input.txt", "header-p0-expected.txt"),
+    r"TranslationCheck\run": ("translation-entries.txt",),
+}
+PARSER_SET_HEADER = re.compile(rb"== (?:[0-9]+ )([0-9]+) ([0-9]+)(?: [0-9]+){6}\n")
+
+
+def lexer_fixture_paths(data: bytes) -> set[str]:
+    """The lexer list stores two eight-digit hashes and a root-relative path per line."""
+    paths = set()
+    for line in data.splitlines(keepends=True):
+        if not line.endswith(b"\n") or len(line) < 20 or line[8:9] != b" " or line[17:18] != b" ":
+            raise ValueError("Malformed lexer-reference.txt")
+        paths.add(line[18:-1].decode("utf-8"))
+    return paths
+
+
+def parser_set_fixture_paths(data: bytes) -> set[str]:
+    """Decode the byte-counted path/expected pairs exactly as ParserSetCheck reads them."""
+    at, paths = 0, set()
+    while at < len(data):
+        match = PARSER_SET_HEADER.match(data, at)
+        if match is None:
+            raise ValueError("Malformed parser-set-reference.txt header")
+        path_bytes, expected_bytes = int(match[1]), int(match[2])
+        begin = match.end()
+        end = begin + path_bytes + expected_bytes
+        if not path_bytes or end > len(data):
+            raise ValueError("Malformed parser-set-reference.txt record length")
+        paths.add(data[begin:begin + path_bytes].decode("utf-8"))
+        at = end
+    return paths
+
+
+def fixture_path(path: Path) -> Path:
+    """Follow a fixture's actual path and reject links that leave the checkout."""
+    resolved = path.resolve()
+    if not resolved.is_relative_to(ROOT):
+        raise ValueError(f"Fixture resolves outside the project: {path}")
+    return resolved
+
+
+def inventory(entries: list[str], runner: Runner, target: dict | None = None,
+              cwd: Path | None = None) -> tuple[dict, dict]:
+    """Take one independent snapshot: enumerate the shared closure and hash each input once."""
+    if not entries:
+        raise ValueError("A draft inventory needs at least one entry")
     draft = ROOT / "lmx-dev/kernel-draft"
     source = draft / "tests/acceptance.lm2"
-    request = source_set(ROOT, source, entry, target)
+    # The manifest and its source closure do not depend on entry. The entry changes
+    # only the request's selected method and the runtime fixtures below.
+    request = source_set(ROOT, source, entries[0], target)
     if request["manifest"] != str(draft / "bootstrap-check.json"):
         raise ValueError("The draft check must use its explicit bootstrap-check.json closure")
     sources = [Path(name) for name in request["sources"]]
@@ -310,26 +369,67 @@ def source_inventory(entry: str, runner: Runner, target: dict | None = None) -> 
         raise ValueError("The draft verification closure must stay inside lmx-dev/kernel-draft")
     producers = sorted((ROOT / "lmx-dev/bootstrap").glob("*.py"))
     producers += sorted((ROOT / "tools/lmx_dev").glob("*.py"))
-    watched = [*sources, *producers, Path(request["manifest"])]
+    watched = {*sources, *producers, Path(request["manifest"])}
     if runner.config.exists():
-        watched.append(runner.config)
-    inventory = {str(path.relative_to(ROOT)): sha(path) for path in sorted(set(watched))}
-    return request, inventory
-
-
-def run_inventory(entries: list[str], runner: Runner, target: dict | None = None) -> dict:
-    """Digests of every file watched by any of the given entries; one path must have one digest."""
-    merged: dict = {}
+        watched.add(runner.config)
+    fixture_dir = draft / "tests"
     for entry in entries:
-        _, part = source_inventory(entry, runner, target)
-        for path, digest in part.items():
-            if merged.setdefault(path, digest) != digest:
-                raise ValueError(f"{path} has two different digests across the cases")
-    return merged
+        watched.update(fixture_path(fixture_dir / name) for name in FIXTURES.get(entry, ()))
+    if r"ParserStreamCheck\run" in entries:
+        watched.add(fixture_path(ROOT / "tests/parser/current/standalone_fence.lmx"))
+        if cwd is not None:
+            watched.add(fixture_path(cwd / "parser-stream-absent.lm2"))
+
+    # The two lists are inputs themselves. Reuse their bytes for their own digest
+    # and for path discovery, rather than reading them once per case.
+    lists = {}
+    for name, readers, parse in (
+        ("lexer-reference.txt", {r"LexerCheck\run"}, lexer_fixture_paths),
+        ("parser-set-reference.txt", {r"ParserSetCheck\run", r"PrinterCheck\run"}, parser_set_fixture_paths),
+    ):
+        if readers.intersection(entries):
+            path = fixture_path(fixture_dir / name)
+            if path.is_file():
+                data = path.read_bytes()
+                lists[path] = data
+                for relative in parse(data):
+                    rel = Path(relative)
+                    if rel.is_absolute() or ".." in rel.parts:
+                        raise ValueError(f"Fixture list path is not root-relative: {relative}")
+                    watched.add(fixture_path(ROOT / rel))
+    digests = {}
+    for path in sorted(watched):
+        relative = str(path.relative_to(ROOT))
+        if path in lists:
+            digests[relative] = hashlib.sha256(lists[path]).hexdigest()
+        elif path.is_file():
+            digests[relative] = sha(path)
+        else:
+            # The stream test deliberately opens an absent cwd-relative path.
+            # Tracking absence also makes creation/removal visible to stale checks.
+            digests[relative] = None
+    return request, digests
+
+
+def source_inventory(entry: str, runner: Runner, target: dict | None = None,
+                     cwd: Path | None = None) -> tuple[dict, dict]:
+    """Closure request and watched-file digests for one entry point."""
+    return inventory([entry], runner, target, cwd)
+
+
+def run_inventory(entries: list[str], runner: Runner, target: dict | None = None,
+                  cwd: Path | None = None) -> dict:
+    """One digest per unique source, producer or fixture at this snapshot."""
+    return inventory(entries, runner, target, cwd)[1]
 
 
 def inventory_hash(inventory: dict) -> str:
     return hashlib.sha256(json.dumps(inventory, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
+
+
+def run_is_stale(before: dict | None, after: dict, cases: list[dict]) -> bool:
+    """Preserve a case's detected change even if run-level inputs later return to their prior bytes."""
+    return before is None or before != after or any(case.get("stale") is True for case in cases)
 
 
 def process(argv: list[str], directory: Path, name: str, timeout: float, cancel: Event,
@@ -428,7 +528,7 @@ def translate_case(work: dict, runner: Runner, target: dict | None, cancel: Even
     """
     entry = work["entry"]
     directory = Path(work["directory"])
-    case_request, before_case = source_inventory(entry, runner, target)
+    case_request, before_case = source_inventory(entry, runner, target, cwd=directory)
     work["sourceManifest"] = case_request["manifest"]
     work["sourceFiles"] = case_request["sources"]
     work["inputsBeforeSha256"] = inventory_hash(before_case)
@@ -507,8 +607,13 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
     binary = work["executable"]
     executable = Path(binary["path"])
     try:
-        _, current = source_inventory(entry, runner, target)
+        try:
+            _, current = source_inventory(entry, runner, target, cwd=directory)
+        except Exception:
+            work["stale"] = True
+            raise
         if current != before_case or sha(executable) != binary["sha256"]:
+            work["stale"] = True
             raise ValueError("Source/producer bytes or this case's executable changed before its execution")
         native_argv = [str(executable)]
         expected_exit = EXPECTED_EXIT.get(name, {}).get(target_os, 0)
@@ -529,6 +634,14 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
         work["execution"] = process(native_argv, directory, "execute", native_timeout, cancel,
                                     env={**os.environ, **variables}, memory_floor=config.get("memory_floor_mb", 0))
         work["execution"]["memory"] = stage_memory(execute_before, children_peak_rss_mb(), shared)
+        # Always take the after-snapshot after a returned process, even if its
+        # exit code or diagnostic is wrong. Preserve the primary execution error.
+        try:
+            _, after_case = source_inventory(entry, runner, target, cwd=directory)
+            work["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
+        except Exception as error:
+            work["stale"] = True
+            work["inputCheckError"] = str(error)
         if (work["execution"].get("execution") != "completed"
                 or work["execution"].get("exitCode") != expected_exit):
             raise ValueError(f"Native test did not complete with its expected exit {expected_exit}")
@@ -537,8 +650,6 @@ def execute_case(work: dict, ctx: dict, runner: Runner, target: dict | None, can
             if DEADLINE_DIAGNOSTIC not in output_text:
                 raise ValueError("Deadline probe aborted without the expected watchdog diagnostic")
             work["deadlineDiagnostic"] = DEADLINE_DIAGNOSTIC
-        _, after_case = source_inventory(entry, runner, target)
-        work["stale"] = after_case != before_case or sha(executable) != binary["sha256"]
         if work["stale"]:
             raise ValueError("Source/producer bytes or this case's executable changed during this case")
         work["result"] = "passed"
@@ -682,7 +793,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
             if inventory_hash(translator_inputs) != translator["inputsBeforeSha256"] or sha(executable) != binary["sha256"]:
                 work["stale"] = True
                 raise ValueError("The verified translator or its sources changed before lowering")
-            request, case_inputs = source_inventory(entry, runner, target)
+            request, case_inputs = source_inventory(entry, runner, target, cwd=directory)
             before = {**translator_inputs, **case_inputs}
             work.update(sourceManifest=request["manifest"], sourceFiles=request["sources"],
                         inputsBeforeSha256=inventory_hash(before), translator=binary,
@@ -712,7 +823,7 @@ def run_lowered(ledger: Ledger, runner: Runner, target: dict | None, args, confi
         finally:
             if before is not None:
                 try:
-                    after = run_inventory(lowering_entries, runner, target)
+                    after = run_inventory(lowering_entries, runner, target, cwd=directory)
                     work.update(inputsAfterSha256=inventory_hash(after), stale=bool(work["stale"]) or before != after)
                     if work["stale"] and work["result"] == "passed":
                         work.update(result="failed", message="Sources or producers changed during the lowered case")
@@ -853,7 +964,7 @@ def main(argv=None) -> int:
         try:
             after_run = run_inventory(entries, runner, target)
             report.update(inputsAfter=after_run, inputsAfterSha256=inventory_hash(after_run),
-                          stale=before_run is None or before_run != after_run)
+                          stale=run_is_stale(before_run, after_run, report["cases"] + lowered))
         except Exception as error:
             report.update(stale=True, inputCheckError=str(error))
         report.update(finishedUtc=utc_now(), gitAfter=git_state(), cancelled=cancel.is_set())

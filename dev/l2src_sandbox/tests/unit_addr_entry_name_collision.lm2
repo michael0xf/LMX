@@ -16,12 +16,13 @@ fn: nop () int
     return: 0
 end: nop
 
-fresh: merge: Model
-int: unit 1
-int: leaf 2
-int: rec 3
-int: callable 4
-int: slot 5
-c.printf: "%d %d %d %d %d\n" unit leaf rec callable slot
-sendMessage: exit(exit_code: 0; stdout: ""; stderr: "")
-return
+fn: main () int
+    Model: fresh
+    int: unit 1
+    int: leaf 2
+    int: rec 3
+    int: callable 4
+    int: slot 5
+    c.printf: "%d %d %d %d %d\n" unit leaf rec callable slot
+    return: 0
+end: main

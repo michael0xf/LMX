@@ -1099,6 +1099,64 @@ def sitemap_document(base):
     return ET.tostring(tree, encoding="utf-8", xml_declaration=True) + b"\n", docs
 
 
+def stage_site(target, docs, search_inputs):
+    """Copy the site-only tree (docs/ + html/ + reader modules) for public Pages."""
+    target = Path(target)
+    if target.exists():
+        shutil.rmtree(target)
+    target.mkdir(parents=True, exist_ok=True)
+    # Keep the normal site tree. Other project trees stay outside.
+    # Native third_party bodies stay on the full GitHub/GitLab/bb project trees;
+    # sync verify rejects non-site top-level paths under public lmx/.
+    site_roots = {"docs", "html"}
+    sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
+                    if line.startswith("Sitemap: ")]
+    base = urljoin(sitemap_url, "./")
+    seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
+    filters = jekyll_filters()
+    published = set()
+    for name in linked_documents(seeds, base, filters):
+        if name.parts[0] not in site_roots:
+            continue
+        published.add(name)
+        dest = target / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, dest)
+    bindings = ROOT / "docs/core_catalog/bindings"
+    if bindings.is_dir():
+        for path in bindings.rglob("*"):
+            if not path.is_file() or path.suffix.lower() not in BINDING_SUFFIXES:
+                continue
+            name = path.relative_to(ROOT)
+            if name in published or jekyll_blocked_at(name, filters) is not None:
+                continue
+            dest = target / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(path, dest)
+            published.add(name)
+    for name in READER_MODULES:
+        dest = target / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, dest)
+    # Match the staged Pages text surface only (docs/ + html/).
+    # Project trees indexed for local search (seed/, src/, third_party/, …)
+    # stay out of the public site; html/ is copied wholesale below.
+    for value in search_inputs["paths"]:
+        name = Path(value)
+        if name.parts[0] not in site_roots or name.parts[0] == "html" or name in published:
+            continue
+        dest = target / name
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / name, dest)
+    for name in ("index.html", "404.html", "robots.txt"):
+        shutil.copy2(ROOT / name, target / name)
+    shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
+    # Actions Pages deploys the artifact as static files; keep Jekyll off.
+    (target / ".nojekyll").write_text("", encoding="utf-8")
+    files = [path for path in target.rglob("*") if path.is_file()]
+    return {"files": len(files), "bytes": sum(path.stat().st_size for path in files)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
@@ -1116,11 +1174,24 @@ def main():
     mode.add_argument("--check-search-index", action="store_true", help="verify search input/output hashes without reparsing documents")
     mode.add_argument("--refresh-sitemap", action="store_true", help="regenerate only the canonical bilingual sitemap")
     mode.add_argument("--check-sitemap", action="store_true", help="check canonical sitemap bytes without changing files")
+    parser.add_argument("--publish-committed", action="store_true",
+                        help="with --publish-to, stage committed docs/html without regenerating search or source indexes")
     parser.add_argument("--search-report", type=Path)
     parser.add_argument("--source-files-report", type=Path)
     parser.add_argument("--implementation-report", type=Path,
                         help="write source coverage, physical-line and publication checks as JSON")
     args = parser.parse_args()
+    if args.publish_committed and not args.publish_to:
+        raise ValueError("--publish-committed requires --publish-to")
+    if args.publish_committed:
+        sitemap_url, = [line.split(None, 1)[1] for line in (ROOT / "robots.txt").read_text().splitlines()
+                        if line.startswith("Sitemap: ")]
+        base = urljoin(sitemap_url, "./")
+        sitemap_content, docs = sitemap_document(base)
+        report = stage_site(args.publish_to, docs, search_publication_inputs())
+        (args.publish_to / "sitemap.xml").write_bytes(sitemap_content)
+        print(json.dumps({"result": "PASS", **report}, ensure_ascii=False))
+        return
     if args.refresh_source_files or args.check_source_files:
         report = refresh_source_files(check=args.check_source_files)
         if args.source_files_report:
@@ -1202,51 +1273,7 @@ def main():
     search_inputs = search_publication_inputs()
     run_site_search(report=args.search_report, inputs=search_inputs)
     if output:
-        # Keep the normal site tree and explicitly add recorded native source
-        # bodies with their license notices. Other project trees stay outside.
-        site_roots = {"docs", "html"}
-        seeds = [*docs, *(p.relative_to(ROOT) for p in (ROOT / "html").rglob("*.md"))]
-        filters = jekyll_filters()
-        published = set()
-        for name in linked_documents(seeds, base, filters):
-            if name.parts[0] not in site_roots:
-                continue
-            published.add(name)
-            dest = target / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / name, dest)
-        bindings = ROOT / "docs/core_catalog/bindings"
-        if bindings.is_dir():
-            for path in bindings.rglob("*"):
-                if not path.is_file() or path.suffix.lower() not in BINDING_SUFFIXES:
-                    continue
-                name = path.relative_to(ROOT)
-                if name in published or jekyll_blocked_at(name, filters) is not None:
-                    continue
-                dest = target / name
-                dest.parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy2(path, dest)
-                published.add(name)
-        for name in READER_MODULES:
-            dest = target / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / name, dest)
-        # Bitbucket staged Pages is site-only (docs/ + html/ + reader modules).
-        # Native third_party bodies stay on the full GitHub/GitLab/bb project trees;
-        # sync verify rejects non-site top-level paths under public lmx/.
-        # Match the staged Pages text surface only (docs/ + html/).
-        # Project trees indexed for local search (seed/, src/, third_party/, …)
-        # stay out of the public site; html/ is copied wholesale below.
-        for value in search_inputs["paths"]:
-            name = Path(value)
-            if name.parts[0] not in site_roots or name.parts[0] == "html" or name in published:
-                continue
-            dest = target / name
-            dest.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(ROOT / name, dest)
-        for name in ("index.html", "404.html", "robots.txt"):
-            shutil.copy2(ROOT / name, target / name)
-        shutil.copytree(ROOT / "html", target / "html", dirs_exist_ok=True, ignore=shutil.ignore_patterns(".DS_Store"))
+        stage_site(target, docs, search_inputs)
     (target / "sitemap.xml").write_bytes(sitemap_content)
 
 

@@ -1,0 +1,242 @@
+include: "<stddef.h>"
+
+# Runtime controls for an isolated dynamic attempt. These do not claim the public Expression/sys path.
+ActualAttemptCheck:
+    return: int
+    run:
+        @KernelArena: arena Message\chunk_size\open(4096U)
+        if: arena = 0
+            return: 1
+        int: result ActualAttemptCheck\arena_to_int\check(arena)
+        if: Ownership\arena\releasable(arena) != 0
+            result := 2
+        if: Ownership\arena\release(arena) != 0
+            return: 2
+        if: result = 0
+            Platform\text\line("actual attempt effects: PASS")
+        return: result
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        check:
+            if: ActualAttemptCheck\arena_to_int\computed(arena) != 0
+                return: 3
+            if: ActualAttemptCheck\arena_to_int\refused(arena) != 0
+                return: 4
+            if: ActualAttemptCheck\arena_first_to_int\place(arena, 0) != 0
+                return: 5
+            if: ActualAttemptCheck\arena_first_to_int\place(arena, 1) != 0
+                return: 6
+            if: ActualAttemptCheck\arena_to_int\body(arena) != 0
+                return: 7
+            return: 0
+        computed:
+            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
+            if: retained = 0
+                return: 1
+            int: calls 0
+            int: refusal 0
+            []@: context [arena @calls @refusal 0 0 0 0 0 0]
+            @ActualAttemptState: first ActualAttemptCheck\arena_retained_context_place_body\open(arena, retained, (cast: (@) @context[0]), 0, 0)
+            @ActualAttemptState: second ActualAttemptCheck\arena_retained_context_place_body\open(arena, retained, (cast: (@) @context[0]), 0, 0)
+            if: first = 0 || second = 0
+                ActualAttempt\attempt\close(first)
+                ActualAttempt\attempt\close(second)
+                return: 1
+            int: result 0
+            @: first_value 0
+            @: repeated 0
+            @: next_value 0
+            if: ActualAttempt\attempt_output\value(first, @first_value) != 0 || ActualAttempt\attempt_output\value(first, @repeated) != 0 || first_value = 0 || first_value != repeated || calls != 1
+                result := 1
+            if: ActualAttempt\attempt_output\value(second, @next_value) != 0 || next_value = 0 || next_value = first_value || calls != 2
+                result := 1
+            if: first_value != 0 && (Retention\owner_value\read(arena, (cast: (@byte) first_value)) != Types\arena_to_ref_lmx\integer(arena) || \(cast: (@int) first_value) != 7)
+                result := 1
+            int: first_closed ActualAttempt\attempt\close(first)
+            int: second_closed ActualAttempt\attempt\close(second)
+            if: first_closed != 0 || second_closed != 0
+                return: 1
+            return: result
+        refused:
+            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
+            if: retained = 0
+                return: 1
+            int: calls 0
+            int: refusal 17
+            []@: context [arena @calls @refusal 0 0 0 0 0 0]
+            @ActualAttemptState: attempt ActualAttemptCheck\arena_retained_context_place_body\open(arena, retained, (cast: (@) @context[0]), 0, 0)
+            if: attempt = 0
+                return: 1
+            @: first 0
+            @: second 0
+            int: one ActualAttempt\attempt_output\value(attempt, @first)
+            int: two ActualAttempt\attempt_output\value(attempt, @second)
+            int: closed ActualAttempt\attempt\close(attempt)
+            return: (cast: (int) (one != 17 || two != 17 || first != 0 || second != 0 || calls != 1 || closed != 0))
+        body:
+            @lmx: parent Graph\arena_parent_count\create(arena, 0, 1U)
+            @lmx: recipe Graph\arena_parent_count\create(arena, parent, 0U)
+            @int: counter RuntimeRecords\arena_value_to_ref_int\make(arena, 0)
+            if: parent = 0 || recipe = 0 || counter = 0
+                return: 1
+            @@: fields (cast: (@@) parent\storage)
+            fields[0] := counter
+            if: Calls\arena_graph_body\put(arena, recipe, @ActualAttemptCheck\arena_lexical_result\execute) != 0
+                return: 1
+            int: calls 0
+            int: refusal 0
+            []@: context [arena @calls @refusal 0 0 0 0 0 0]
+            @ActualAttemptState: first ActualAttemptCheck\arena_retained_context_place_body\open(arena, recipe, (cast: (@) @context[0]), 0, 1)
+            @ActualAttemptState: second ActualAttemptCheck\arena_retained_context_place_body\open(arena, recipe, (cast: (@) @context[0]), 0, 1)
+            if: first = 0 || second = 0
+                ActualAttempt\attempt\close(first)
+                ActualAttempt\attempt\close(second)
+                return: 1
+            int: result 0
+            @lmx: obtained (cast: (@lmx) ActualAttempt\attempt_to_ref\body(first))
+            if: obtained != recipe || \counter != 0 || ActualAttempt\attempt_to_ref\body(second) != (cast: (@) recipe)
+                result := 1
+            int: answer 0
+            if: Calls\arena_graph_result\invoke(arena, obtained, @answer) != 0 || Calls\arena_graph_result\invoke(arena, obtained, @answer) != 0 || \counter != 2
+                result := 1
+            if: ActualAttempt\attempt_to_ref\body(second) != (cast: (@) recipe) || \counter != 2
+                result := 1
+            int: first_closed ActualAttempt\attempt\close(first)
+            int: second_closed ActualAttempt\attempt\close(second)
+            if: first_closed != 0 || second_closed != 0
+                return: 1
+            return: result
+        ---
+    arena_first_to_int:
+        @KernelArena: arena
+        int: first
+        return: int
+        place:
+            @lmx: retained Graph\arena_parent_count\create(arena, 0, 0U)
+            if: retained = 0
+                return: 1
+            []int: cells [3]
+            int: calls 0
+            int: refusal 0
+            int: resolves 0
+            int: reads 0
+            int: guard 1
+            int: reentries 0
+            []@: context [arena @calls @refusal @cells[0] @resolves @reads 0 @guard @reentries]
+            @ActualAttemptState: attempt ActualAttemptCheck\arena_retained_context_place_body\open(arena, retained, (cast: (@) @context[0]), 1, 0)
+            if: attempt = 0
+                return: 1
+            context[6] := attempt
+            int: result 0
+            @: before 0
+            @: place 0
+            if: first != 0
+                if: ActualAttempt\attempt_output\place(attempt, @place) != 0 || place != (cast: (@) @cells[0]) || resolves != 1
+                    result := 1
+            if: ActualAttempt\attempt_output\value(attempt, @before) != 0 || before = 0 || resolves != 1 || reads != 1
+                result := 1
+            if: ActualAttempt\attempt_output\place(attempt, @place) != 0 || place != (cast: (@) @cells[0]) || resolves != 1
+                result := 1
+            cells[0] := 9
+            @: after 0
+            if: ActualAttempt\attempt_output_to_int\read(attempt, @after) != 0 || after = 0 || resolves != 1 || reads != 2
+                result := 1
+            if: before != 0 && after != 0
+                if: Retention\owner_value\read(arena, (cast: (@byte) before)) != Types\arena_to_ref_lmx\integer(arena) || Retention\owner_value\read(arena, (cast: (@byte) after)) != Types\arena_to_ref_lmx\integer(arena) || \(cast: (@int) before) != 3 || \(cast: (@int) after) != 9
+                    result := 1
+            @: repeated 0
+            if: ActualAttempt\attempt_output\value(attempt, @repeated) != 0 || repeated != before || reads != 2 || reentries != 2
+                result := 1
+            if: ActualAttempt\attempt\close(attempt) != 0
+                return: 1
+            return: result
+        ---
+    arena_retained_context_place_body:
+        @KernelArena: arena
+        @lmx: retained
+        @: context
+        int: place
+        int: body
+        return: @ActualAttemptState
+        open:
+            @ActualSource: source (cast: (@ActualSource) Memory\count_size\allocate(1U, sizeof(ActualSource)))
+            if: source = 0
+                return: 0
+            source\owner := arena,
+            source\retained := retained,
+            source\context := context,
+            source\producer := (cast: (@) @ActualAttemptCheck\context_output\produce),
+            source\resolver := (cast: (@) @ActualAttemptCheck\context_output\resolve),
+            source\reader := (cast: (@) @ActualAttemptCheck\context_place_output\read),
+            source\place_expression := place
+            if: body != 0
+                source\body := retained
+            @ActualAttemptState: attempt ActualAttempt\source\open(source)
+            Memory\address\free(source)
+            return: attempt
+        ---
+    context_output:
+        @: context
+        @@: output
+        return: int
+        produce:
+            @@: fields (cast: (@@) context)
+            @KernelArena: arena (cast: (@KernelArena) fields[0])
+            @int: calls (cast: (@int) fields[1])
+            @int: refusal (cast: (@int) fields[2])
+            \calls += 1
+            if: \refusal != 0
+                return: \refusal
+            \output := RuntimeRecords\arena_value_to_ref_int\make(arena, 7)
+            return: (cast: (int) (\output = 0))
+        resolve:
+            @@: fields (cast: (@@) context)
+            @int: resolves (cast: (@int) fields[4])
+            @int: cells (cast: (@int) fields[3])
+            size_t: index ActualAttemptCheck\counter_to_size_t\nextIndex(resolves)
+            \output := cells + index
+            return: 0
+        ---
+    counter_to_size_t:
+        @int: counter
+        return: size_t
+        nextIndex:
+            \counter += 1
+            return: 0U
+        ---
+    context_place_output:
+        @: context
+        @: place
+        @@: output
+        return: int
+        read:
+            @@: fields (cast: (@@) context)
+            @KernelArena: arena (cast: (@KernelArena) fields[0])
+            @int: reads (cast: (@int) fields[5])
+            @int: guard (cast: (@int) fields[7])
+            @int: reentries (cast: (@int) fields[8])
+            \reads += 1
+            if: \guard != 0
+                @ActualAttemptState: attempt (cast: (@ActualAttemptState) fields[6])
+                @: nested 0
+                if: ActualAttempt\attempt\close(attempt) != ActualAttempt\status\reentrant || ActualAttempt\attempt_output\value(attempt, @nested) != ActualAttempt\status\reentrant || ActualAttempt\attempt_output\place(attempt, @nested) != ActualAttempt\status\reentrant || ActualAttempt\attempt_output_to_int\read(attempt, @nested) != ActualAttempt\status\reentrant
+                    return: 91
+                \reentries += 1
+            @int: current (cast: (@int) place)
+            \output := RuntimeRecords\arena_value_to_ref_int\make(arena, \current)
+            return: (cast: (int) (\output = 0))
+        ---
+    arena_lexical_result:
+        @KernelArena: arena
+        @lmx: lexical
+        @int: result
+        return: int
+        execute:
+            @@: fields (cast: (@@) lexical\storage)
+            @int: counter (cast: (@int) fields[0])
+            \counter += 1,
+            \result := \counter
+            return: 0
+        ---

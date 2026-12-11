@@ -153,6 +153,36 @@ ArraySnapshotCheck:
             source\length := 2U
             if: invalid_length = 0 || snapshot != 0 || token != 0
                 return: 33
+            []int: fixed_values [1 2 3 4 5 6]
+            @lmx: fixed_shape ArrayCheck\arena_first_known_first_second_known_second\pair(arena 1 2U 1 3U)
+            @lmx: fixed_type Types\arena_element_axes\intern(arena Types\arena_to_ref_lmx\integer(arena) fixed_shape)
+            @lmx: fixed_array Arrays\arena_description_parent_count_source\create(arena fixed_type parent 6U @fixed_values[0])
+            if: fixed_shape = 0 || fixed_type = 0 || fixed_array = 0
+                return: 55
+            @: fixed_backing fixed_array\storage
+            @lmx: fixed_snapshot 0
+            @lmx: fixed_token 0
+            if: ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena fixed_array @fixed_snapshot @fixed_token) != 0 || fixed_snapshot = 0 || fixed_token = 0
+                return: 56
+            int: fixed_control 0
+            if: length(fixed_snapshot) != 6U || Records\value\type_of((cast: (@byte) fixed_snapshot)) != fixed_type
+                fixed_control := 57
+            if: ArraySnapshot\arena_token_to_int\release(arena fixed_token) != 0
+                return: 58
+            if: fixed_control != 0
+                return: fixed_control
+            fixed_array\length := 5U,
+            fixed_snapshot := fixed_array,
+            fixed_token := fixed_array
+            int: shape_refusal ArraySnapshot\arena_source_snapshot_token_to_int\capture(arena fixed_array @fixed_snapshot @fixed_token)
+            fixed_array\length := 6U
+            if: shape_refusal = 0 && fixed_token != 0
+                ArraySnapshot\arena_token_to_int\release(arena fixed_token)
+            if: shape_refusal = 0 || fixed_snapshot != 0 || fixed_token != 0
+                return: 59
+            @int: fixed_after (cast: (@int) fixed_array\storage)
+            if: length(fixed_array) != 6U || fixed_array\storage != fixed_backing || fixed_array\parent != parent || Records\value\type_of((cast: (@byte) fixed_array)) != fixed_type || fixed_after[0] != 1 || fixed_after[5] != 6
+                return: 60
             if: length(source) != 2U || source\storage != (cast: (@) slots) || slots[0] != first || slots[1] != second || Ownership\arena\releasable(arena) != 0
                 return: 18
             @lmx: empty RuntimeRecords\arena_parent_count\create_array(arena 0 0U)

@@ -42,6 +42,16 @@ python dev/acceptance_speed/astra/limit_image.py --bytes 1000000 --expect 0 buil
 покрытием и исходом запуска. Системная память из `/proc/meminfo` записывается
 отдельно.
 
+На одинаковом корпусе сравните отчёты профилей `checked` и `fast`:
+
+```sh
+python dev/acceptance_speed/haiku/compare_reports.py --toolchain-control CHECKED_REPORT TINYCC_REPORT
+```
+
+Сравнение сверяет снимок входов, охват обычных и P5-случаев, завершение
+стадий и коды выхода. Опция `--same-outputs` дополнительно сравнивает хеши
+C и манифестов обычных замыканий. [Инструмент сравнения](../../dev/acceptance_speed/haiku/compare_reports.py)
+
 | Измерение | Результат |
 | --- | --- |
 | Windows LLP64, 139 входов `LowerCheck\run` | 83 модуля ядра и 56 проверок, 2 622 491 байт исходников. `sizeof(lmx)` равен 24 байтам. После построения графа в арене занято 32 574 771 байт, выделено 32 986 032 байта в 445 блоках с заголовками. До построения занято 2 520 байт. |

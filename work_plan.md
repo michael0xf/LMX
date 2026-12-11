@@ -51,12 +51,14 @@ C99-проба POSIX TLS на Jammy TinyCC прошла с `-pthread` и `-lpthr
 Оба генератора печатают POSIX-профиль. На `340548ac` проверка GCC с ASan и
 UBSan приняла `lower_case` и его C для `base` и `c_call_one_actual`.
 Первый свежий `base` на TinyCC остановился на `__ATOMIC_ACQUIRE`.
-Типизированный адаптер опубликован в `51329c66`. Jammy TinyCC прошёл отдельную
-проверку совместимой `libatomic` с публикацией указателя и конкурентным
-обменом. Ближайший шаг — закрепить библиотеку по пути, SHA‑256 и фактическому
-разрешению загрузчика, затем повторить штатный `base` тем же TinyCC.
+После включения типизированного адаптера и закрепления `libatomic`
+короткий штатный запуск на `62c2d4ad` прошёл в Linux LP64. Обычные `base`
+и `lower_case` дали 0/0/0. Выданный P5 C прошёл с 0/0/0 для `base`
+и 0/0/7 для `c_call_one_actual`. Идёт полный штатный прогон с измерением
+дерева процессов. После него сверяются результаты с GCC `checked` на
+том же корпусе.
 [Квитанции TLS](lmx-dev/kernel-draft/VERIFICATION.md#p2-posix-tls-wsl-20261211) ·
-[Проверка ABI библиотеки](dev/wsl_acceptance/terra/TINYCC_ATOMIC_RECEIPT.md)
+[Короткий запуск TinyCC](lmx-dev/kernel-draft/VERIFICATION.md#wsl-tinycc-short-20261211)
 
 <a id="coordination-20261211"></a>
 ## Параллельная работа с 11 декабря 2026 года

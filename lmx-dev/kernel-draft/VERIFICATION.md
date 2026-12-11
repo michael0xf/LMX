@@ -111,7 +111,6 @@ ASan и UBSan прошли `lower_case`, `--lowered c_call_one_actual` с код
 
 На WSL пакет Ubuntu Jammy TinyCC `0.9.27+git20200814.62c30a4a-1` отказал при компиляции сохранённого `base` от `708878ccf`. На объявлении с `__thread` получено `';' expected (got "void")`, запуск не состоялся. Журнал `/opt/apps/LMX/build/lmx_dev/terra-tcc-fast.log`.
 
-<a id="tinycc-bootstrap-windows"></a>
 <a id="p2-posix-tls-wsl-20261211"></a>
 ### POSIX TLS в P2 на WSL
 
@@ -134,6 +133,35 @@ ASan и UBSan завершилась `passed` при `stale=false`. Хостов
 `/opt/apps/LMX/build/kernel-draft/verification-20261211-125749-9da8b7021ec8/report.json`.
 [Точечная проверка TinyCC и libatomic](../../dev/wsl_acceptance/terra/TINYCC_ATOMIC_RECEIPT.md)
 
+<a id="wsl-tinycc-short-20261211"></a>
+### Штатный короткий запуск TinyCC на WSL
+
+На `62c2d4adac75edb5272bc7173fa30777c58979fa` штатная команда с
+`--case base --lowered base --lowered c_call_one_actual --jobs 1 --run-jobs 1`
+прошла за 158 секунд при `stale=false`. Цель Linux LP64, профиль `fast`.
+Машинная настройка выбрала Jammy TinyCC 0.9.27 с SHA‑256
+`fb07d3c3d5d2ee7fbc5821dbe870c7651aea8f41dc38c089c5dcbb266f62ba89`.
+
+| Случай | Перевод / сборка / запуск | Байты C |
+| --- | --- | ---: |
+| Хостовый `lower_case` | 0 / 0 / 0 | 19 583 203 |
+| Обычный `base` | 0 / 0 / 0 | 7 732 590 |
+| P5 `base` | 0 / 0 / 0 | 381 496 |
+| P5 `c_call_one_actual` | 0 / 0 / 7 | 22 800 |
+
+Хост и оба `base` использовали абсолютный путь к закреплённой `libatomic`.
+Загрузчик до и после запуска выбрал один и тот же файл с SHA‑256
+`d4a3c900a38ad280bb34003fbf8326fff53229d4bc4fc368bd48783b74680a36`.
+В P5 `c_call_one_actual` отсутствуют опции `libatomic`, а `DT_NEEDED`
+содержит только `libc.so.6`.
+
+За 313 срезов с шагом 0,5 с не было пропусков чтения PSS. Наблюдаемый
+пик дерева составил 666 043 392 байта, поддерева компилятора —
+30 402 560 байт. Отчёт
+`/opt/apps/LMX/build/kernel-draft/verification-20261211-133055-f9a186cd9925/report.json`.
+Сводка памяти `/opt/apps/LMX/build/lmx_dev/terra-launcher-short-memory-summary.json`.
+
+<a id="tinycc-bootstrap-windows"></a>
 ### Атомарные операции, TLS и ABI Windows-затравки TinyCC
 
 Проверен TinyCC `0.9.28rc master@e89d00a` из пакета UCRT64

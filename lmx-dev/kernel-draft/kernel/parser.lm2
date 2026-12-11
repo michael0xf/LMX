@@ -464,7 +464,12 @@ Parser:
                 int: branch type_fields\family = Types\arena_to_ref_lmx\structure(arena)
                 if: branch != 0 || type_fields\family = Types\arena_to_ref_lmx\characters(arena)
                     sys\changeParent((cast: (@lmx) entry\value) made)
-                if: entry\name != 0 && Names\arena_slot_record\bind(arena @slots[i] entry\name) != 0
+                @lmx: slot_name entry\name
+                if: (entry\flags & Fields\flag\joinleft) != 0
+                    slot_name := Names\arena_base_to_ref_lmx\joinleft(arena slot_name)
+                    if: slot_name = 0
+                        return: 0
+                if: slot_name != 0 && Names\arena_slot_record\bind(arena @slots[i] slot_name) != 0
                     return: 0
                 i := i + 1U
             return: made

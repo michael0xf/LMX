@@ -306,7 +306,7 @@ GraphTransfer:
                             \fields\error := 1
                             return: 0
                         into[index] := child
-                        @lmx: named Names\arena_slot\lookup(owner @from[index])
+                        @lmx: named Names\arena_slot\raw(owner @from[index])
                         if: named != 0
                             @lmx: carried context_named\carry(session named)
                             if: carried = 0 || Names\arena_slot_record\bind(destination, @into[index], carried) != 0

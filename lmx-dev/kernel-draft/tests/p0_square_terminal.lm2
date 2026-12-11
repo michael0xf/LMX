@@ -1,0 +1,642 @@
+include: "<stddef.h>"
+
+# TYPE-head regression: inspect actual P0, then run Builder on the same graph.
+# Source graph is held unchanged while SquareParts' physical slots are read.
+P0SquareTerminalCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            result := P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[3]int: v\n" "[3]int" 0)
+            int: dynamic P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n+size()][m]int: v\n" "[n+size()][m]int" 1)
+            int: empty P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]int: v\n" "[]int" 2)
+            int: pointer P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[]@int: v\n" "[]@int" 3)
+            int: matrix P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[2][3]int: v\n" "[2][3]int" 4)
+            int: dynamic_pointer P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n]@int: v\n" "[n]@int" 5)
+            int: bare_pointer P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[5]@: v\n" "[5]@" 6)
+            int: counted P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n]@(N)T: v\n" "[n]@(N)T" 7)
+            int: indexed P0SquareTerminalCheck\arena_source_label_mode_to_int\test(arena "[n]@[m]T: v\n" "[n]@[m]T" 8)
+            int: statuses P0SquareTerminalCheck\arena_to_int\statuses(arena)
+            int: named_square P0SquareTerminalCheck\arena_to_int_named_square\test(arena)
+            int: nested_pointer P0SquareTerminalCheck\arena_to_int_nested_pointer\test(arena)
+            int: spaced_counted P0SquareTerminalCheck\arena_left_right_to_int\spaced(arena "[n]@(N)T\n" "[n] @(N)T\n")
+            int: spaced_indexed P0SquareTerminalCheck\arena_left_right_to_int\spaced(arena "[n]@[m]T\n" "[n] @[m]T\n")
+            if: result = 0 && dynamic != 0
+                result := dynamic
+            if: result = 0 && empty != 0
+                result := empty
+            if: result = 0 && pointer != 0
+                result := pointer
+            if: result = 0 && matrix != 0
+                result := matrix
+            if: result = 0 && dynamic_pointer != 0
+                result := dynamic_pointer
+            if: result = 0 && bare_pointer != 0
+                result := bare_pointer
+            if: result = 0 && counted != 0
+                result := counted
+            if: result = 0 && indexed != 0
+                result := indexed
+            if: result = 0 && statuses != 0
+                result := statuses
+            if: result = 0 && named_square != 0
+                result := named_square
+            if: result = 0 && nested_pointer != 0
+                result := nested_pointer
+            if: result = 0 && spaced_counted != 0
+                result := spaced_counted
+            if: result = 0 && spaced_indexed != 0
+                result := spaced_indexed
+        Arena\arena\release(arena)
+        if: result = 0
+            Platform\text\line("P0 square TYPE heads: PASS")
+        return: result
+    ---
+    arena_source_label_mode_to_int:
+        @KernelArena: arena
+        @char: source
+        @char: label
+        int: mode
+        return: int
+        test:
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                Platform\text\line(label)
+                Platform\text\line("P0 allocation failed")
+                return: 3
+            int: result 4
+            if: document\code = 0 && document\root != 0
+                @lmx: graph document\root
+                if: mode >= 7
+                    result := P0SquareTerminalCheck\arena_graph_mode_to_int_prefix\prefix(arena graph mode)
+                    if: result = 0
+                        result := P0SquareTerminalCheck\arena_graph_label_mode_to_int\mutate_trip(arena graph label mode)
+                else:
+                    result := P0SquareTerminalCheck\arena_graph_mode_to_int\p0(arena graph mode)
+                if: result = 0 && mode < 5
+                    @@: slots (cast: (@@) graph\storage)
+                    @: old_value slots[0]
+                    @lmx: old_head Names\arena_slot\lookup(arena @slots[0])
+                    if: mode = 1 && Builder\arena_head\type(arena old_head) != 0
+                        result := 5
+                    if: result = 0 && Builder\arena_root\graph(arena graph) != 0
+                        result := 6
+                    if: result = 0
+                        result := P0SquareTerminalCheck\arena_graph_mode_old_head_value_to_int\built(arena graph mode old_head old_value)
+                if: result != 0
+                    Platform\text\line(label)
+                    Platform\text_code\line("P0/Builder TYPE-head mismatch" result)
+                    @char: dump GraphDump\arena_structure\print(arena graph)
+                    if: dump != 0
+                        Platform\text\line(dump)
+                        Memory\address\free(dump)
+            else:
+                Platform\text\line(label)
+                Platform\text_code\line("P0 parser refusal" (cast: (int) document\code))
+            Parser\document\close(document)
+            return: result
+    ---
+    arena_graph_mode_to_int:
+        @KernelArena: arena
+        @lmx: graph
+        int: mode
+        return: int
+        p0:
+            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || parent(graph) != 0 || length(graph) != 1U || graph\storage = 0
+                return: 7
+            @@: slots (cast: (@@) graph\storage)
+            if: slots[0] = 0 || Printer\arena_place\field(arena @slots[0]) != Printer\field\frame || Records\value\type_of((cast: (@byte) slots[0])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 8
+            @lmx: body (cast: (@lmx) slots[0])
+            @lmx: head Names\arena_slot\lookup(arena @slots[0])
+            if: parent(body) != graph || length(body) != 1U || body\storage = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) body\storage), "v") = 0
+                return: 9
+            # The head should contain the original square occurrences. If its
+            # P0 location differs, refuse and print the graph instead of
+            # pretending an unobserved representation was checked.
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) = 0U || head\storage = 0
+                return: 10
+            size_t: rank 1U
+            if: mode = 1 || mode = 4
+                rank := 2U
+            size_t: head_count rank
+            if: length(head) != head_count
+                return: 11
+            @@: parts (cast: (@@) head\storage)
+            size_t: i 0U
+            while: i < rank
+                if: parts[i] = 0 || Records\value\type_of((cast: (@byte) parts[i])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[i]) "[") = 0
+                    return: 12
+                @lmx: square (cast: (@lmx) parts[i])
+                if: parent(square) != head
+                    return: 13
+                int: result P0SquareTerminalCheck\arena_square_mode_axis_to_int\p0_square(arena square mode i)
+                if: result != 0
+                    return: result
+                i := i + 1U
+            return: 0
+    ---
+    arena_square_mode_axis_to_int:
+        @KernelArena: arena
+        @lmx: square
+        int: mode
+        size_t: axis
+        return: int
+        p0_square:
+            size_t: count length(square)
+            @@: slots (cast: (@@) square\storage)
+            @lmx: old_parent parent(square)
+            @@: values (cast: (@@) Memory\count_size\allocate(count + 1U sizeof(@)))
+            @@lmx: names (cast: (@@lmx) Memory\count_size\allocate(count + 1U sizeof(@)))
+            if: values = 0 || names = 0
+                Memory\address\free(values)
+                Memory\address\free(names)
+                return: 15
+            size_t: i 0U
+            while: i < count
+                values[i] := slots[i],
+                names[i] := Names\arena_slot\raw(arena @slots[i])
+                i := i + 1U
+            @@: terminal SquareParts\arena_square_to_ref_slot\terminal(arena square)
+            size_t: indexes SquareParts\arena_square_to_size_t\index_count(arena square)
+            int: result P0SquareTerminalCheck\arena_square_terminal_mode_axis_count_to_int\contents(arena square terminal mode axis indexes)
+            if: square\storage != (cast: (@) slots) || length(square) != count || parent(square) != old_parent
+                result := 16
+            i := 0U
+            while: i < count
+                if: slots[i] != values[i] || Names\arena_slot\raw(arena @slots[i]) != names[i]
+                    result := 17
+                i := i + 1U
+            Memory\address\free(values)
+            Memory\address\free(names)
+            return: result
+    ---
+    arena_square_terminal_mode_axis_count_to_int:
+        @KernelArena: arena
+        @lmx: square
+        @@: terminal
+        int: mode
+        size_t: axis
+        size_t: count
+        return: int
+        contents:
+            @@: slots (cast: (@@) square\storage)
+            int: has_tail (cast: (int) (mode != 1 && mode != 4 || axis = 1U))
+            if: has_tail != 0
+                @char: written "]int"
+                @char: base "int"
+                if: mode = 3 || mode = 5
+                    written := "]@int",
+                    base := "@int"
+                if: mode = 6
+                    written := "]@",
+                    base := "@"
+                if: terminal = 0 || terminal != slots + (length(square) - 1U) || count + 1U != length(square) || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena terminal written) = 0 || Printer\arena_name_word\equals(arena SquareParts\arena_square_to_ref_lmx\base(arena square) base) = 0
+                    return: 18
+            else:
+                if: terminal != 0 || count != length(square)
+                    return: 19
+            if: mode = 0 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "3") = 0)
+                return: 20
+            if: mode = 5 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "n") = 0)
+                return: 20
+            if: mode = 6 && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "5") = 0)
+                return: 20
+            if: mode = 2 || mode = 3
+                if: count != 0U
+                    return: 21
+            if: mode = 4
+                if: count != 1U
+                    return: 22
+                if: axis = 0U && P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "2") = 0
+                    return: 23
+                if: axis = 1U && P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @slots[0] "3") = 0
+                    return: 24
+            if: mode = 1 && axis = 0U
+                if: count != 3U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "n") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[1] "+") = 0 || Printer\arena_place\field(arena @slots[2]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[2]) "size") = 0
+                    return: 25
+                @lmx: body (cast: (@lmx) slots[2])
+                if: length(body) != 0U || parent(body) != square
+                    return: 26
+            if: mode = 1 && axis = 1U && (count != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "m") = 0)
+                return: 27
+            return: 0
+    ---
+    arena_graph_mode_old_head_value_to_int:
+        @KernelArena: arena
+        @lmx: graph
+        int: mode
+        @lmx: old_head
+        @: old_value
+        return: int
+        built:
+            if: length(graph) != 1U || graph\storage = 0
+                return: 28
+            @@: slots (cast: (@@) graph\storage)
+            if: mode = 1
+                # Unknown dynamic axes remain the original declaration graph;
+                # the builder cannot invent a static TYPE or run size().
+                if: slots[0] != old_value || Names\arena_slot\lookup(arena @slots[0]) != old_head || Builder\arena_head\type(arena old_head) != 0 || parent((cast: (@lmx) slots[0])) != graph
+                    return: 29
+                return: 0
+            if: slots[0] = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "v") = 0
+                return: 30
+            @lmx: description Records\value\type_of((cast: (@byte) slots[0]))
+            @lmx: element Arrays\arena_description\dense(arena description)
+            @lmx: expected Types\arena_to_ref_lmx\integer(arena)
+            if: mode = 3
+                expected := Types\arena_item\pointer(arena expected)
+            if: element = 0 || element != expected
+                return: 31
+            @KernelTypeFields: type_fields (cast: (@KernelTypeFields) description\storage)
+            @lmx: axes (cast: (@lmx) \type_fields\axes)
+            size_t: rank 1U
+            if: mode = 4
+                rank := 2U
+            if: axes = 0 || length(axes) != rank || axes\storage = 0
+                return: 32
+            @@: extents (cast: (@@) axes\storage)
+            size_t: i 0U
+            while: i < rank
+                @lmx: axis_type Records\value\type_of((cast: (@byte) extents[i]))
+                if: mode = 2 || mode = 3
+                    if: axis_type != Types\arena_to_ref_lmx\absent_size(arena)
+                        return: 33
+                else:
+                    if: axis_type != Types\arena_to_ref_lmx\size(arena)
+                        return: 34
+                    size_t: expected_axis 3U
+                    if: mode = 4 && i = 0U
+                        expected_axis := 2U
+                    if: \(cast: (@size_t) extents[i]) != expected_axis
+                        return: 35
+                i := i + 1U
+            @lmx: value (cast: (@lmx) slots[0])
+            if: parent(value) != graph
+                return: 36
+            if: mode = 0 && length(value) != 3U || mode = 4 && length(value) != 6U || (mode = 2 || mode = 3) && length(value) != 0U
+                return: 37
+            return: 0
+    ---
+    arena_slot_text_to_int:
+        @KernelArena: arena
+        @@: slot
+        @char: text
+        return: int
+        atom:
+            return: \slot != 0 && Records\value\type_of((cast: (@byte) \slot)) = Types\arena_to_ref_lmx\name(arena) && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) text) != 0
+        literal:
+            if: \slot = 0 || Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\literal_spelling(arena)
+                return: 0
+            @@: held (cast: (@@) \slot)
+            @lmx: spelling (cast: (@lmx) \held)
+            return: spelling != 0 && length(spelling) = Memory\text\measure(text) && Memory\left_right_count\compare(spelling\storage text length(spelling)) = 0
+    ---
+    arena_graph_mode_to_ref_slot:
+        @KernelArena: arena
+        @lmx: graph
+        int: mode
+        @char: wanted
+        return: @@
+        # Return the physical N/m occurrence, with the graph held unchanged.
+        # A different representation is a diagnostic refusal, not success.
+        prefix_target:
+            if: graph = 0 || length(graph) != 1U || graph\storage = 0
+                return: 0
+            @@: outer (cast: (@@) graph\storage)
+            @lmx: head Names\arena_slot\lookup(arena @outer[0])
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) = 0U || head\storage = 0
+                return: 0
+            @@: parts (cast: (@@) head\storage)
+            if: parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "[") = 0
+                return: 0
+            @lmx: first (cast: (@lmx) parts[0])
+            if: parent(first) != head || SquareParts\arena_square_to_ref_slot\terminal(arena first) != 0 || SquareParts\arena_square_to_size_t\index_count(arena first) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) first\storage), "n") = 0
+                return: 0
+            if: mode = 7
+                if: length(head) != 4U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @parts[1] "@") = 0 || parts[2] = 0 || Records\value\type_of((cast: (@byte) parts[2])) != Types\arena_to_ref_lmx\structure(arena) || Names\arena_slot\lookup(arena @parts[2]) != 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @parts[3] "T") = 0
+                    return: 0
+                @lmx: group (cast: (@lmx) parts[2])
+                if: parent(group) != head || length(group) != 1U || group\storage = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) group\storage), wanted) = 0
+                    return: 0
+                return: (cast: (@@) group\storage)
+            if: mode != 8 || length(head) != 2U || parts[1] = 0 || Records\value\type_of((cast: (@byte) parts[1])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[1]) "@[") = 0
+                return: 0
+            @lmx: next (cast: (@lmx) parts[1])
+            if: parent(next) != head || next\storage = 0 || SquareParts\arena_square_to_size_t\index_count(arena next) != 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena, (cast: (@@) next\storage), wanted) = 0
+                return: 0
+            @@: terminal SquareParts\arena_square_to_ref_slot\terminal(arena next)
+            if: terminal = 0 || terminal != (cast: (@@) next\storage) + 1U || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena terminal "]T") = 0
+                return: 0
+            return: (cast: (@@) next\storage)
+    ---
+    arena_graph_mode_to_int_prefix:
+        @KernelArena: arena
+        @lmx: graph
+        int: mode
+        return: int
+        prefix:
+            @char: expected "N"
+            if: mode = 8
+                expected := "m"
+            return: P0SquareTerminalCheck\arena_graph_mode_to_ref_slot\prefix_target(arena graph mode expected) = 0
+    ---
+    arena_graph_label_mode_to_int:
+        @KernelArena: arena
+        @lmx: graph
+        @char: label
+        int: mode
+        return: int
+        mutate_trip:
+            @char: before "N"
+            @char: after "M"
+            if: mode = 8
+                before := "m",
+                after := "q"
+            @@: slot P0SquareTerminalCheck\arena_graph_mode_to_ref_slot\prefix_target(arena graph mode before)
+            @lmx: replacement Names\arena_bytes_count\intern(arena after 1U)
+            if: slot = 0 || replacement = 0 || Names\arena_slot_record\rename(arena slot replacement) != 0
+                return: 38
+            @lmx: text Printer\arena_structure\text(arena graph)
+            if: text = 0
+                return: 39
+            P0SquareTerminalCheck\text_label\printed(text label)
+            @P0Document: reread Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+            if: reread = 0
+                return: 40
+            int: result 41
+            if: reread\code = 0 && reread\root != 0
+                if: P0SquareTerminalCheck\arena_graph_mode_to_ref_slot\prefix_target(arena reread\root mode after) != 0 && PrinterCheck\arena_left_right\equal(arena graph reread\root) != 0
+                    result := 0
+                else:
+                    @char: dump GraphDump\arena_structure\print(arena reread\root)
+                    if: dump != 0
+                        Platform\text\line("mutation: reparsed graph")
+                        Platform\text\line(dump)
+                        Memory\address\free(dump)
+            else:
+                Platform\text_code\line("mutation: reparse refusal" (cast: (int) reread\code))
+            Parser\document\close(reread)
+            return: result
+    ---
+    arena_left_right_to_int:
+        @KernelArena: arena
+        @char: left
+        @char: right
+        return: int
+        # Compare actual glued/spaced graph output without deciding here what
+        # the language must admit or requiring them to be equal/unequal.
+        spaced:
+            @P0Document: first Parser\arena_source_count\parse(arena left Memory\text\measure(left))
+            @P0Document: second Parser\arena_source_count\parse(arena right Memory\text\measure(right))
+            int: result 42
+            if: first != 0 && second != 0
+                if: first\code = 0 && second\code = 0 && first\root != 0 && second\root != 0
+                    Platform\text\line(left)
+                    Platform\text\line(right)
+                    Platform\text_code\line("glued/spaced graphs equal" PrinterCheck\arena_left_right\equal(arena first\root second\root))
+                    @char: a GraphDump\arena_structure\print(arena first\root)
+                    @char: b GraphDump\arena_structure\print(arena second\root)
+                    if: a != 0 && b != 0
+                        Platform\text\line(a)
+                        Platform\text\line(b)
+                        result := 0
+                    Memory\address\free(a)
+                    Memory\address\free(b)
+                else:
+                    Platform\text_code\line("glued parse code" (cast: (int) first\code))
+                    Platform\text_code\line("spaced parse code" (cast: (int) second\code))
+            if: first != 0
+                Parser\document\close(first)
+            if: second != 0
+                Parser\document\close(second)
+            return: result
+    ---
+    text_label:
+        @lmx: text
+        @char: label
+        printed:
+            @char: copy (cast: (@char) Memory\count_size\allocate(length(text) + 1U 1U))
+            if: copy != 0
+                Memory\destination_source_count\copy(copy text\storage length(text))
+                Platform\text\line(label)
+                Platform\text\line(copy)
+                Memory\address\free(copy)
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        # Physical allocation refusal (status 3) needs actual injection and is
+        # deliberately not claimed by this source-level fixture.
+        statuses:
+            @lmx: empty Graph\arena_parent_count\create(arena 0 0U)
+            @lmx: ordinary Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: malformed Graph\arena_parent_count\create(arena 0 1U)
+            @lmx: present Graph\arena_parent_count\create(arena 0 2U)
+            @lmx: sentinel Names\arena_bytes_count\intern(arena "sentinel" 8U)
+            @byte: atom Records\arena_description\intern(arena Types\arena_to_ref_lmx\name(arena))
+            if: empty = 0 || ordinary = 0 || malformed = 0 || present = 0 || sentinel = 0 || atom = 0
+                return: 43
+            @@: one (cast: (@@) ordinary\storage)
+            @@: bad (cast: (@@) malformed\storage)
+            @@: valid (cast: (@@) present\storage)
+            one[0] := atom,
+            bad[0] := atom,
+            valid[0] := atom,
+            valid[1] := atom
+            if: Names\arena_slot_bytes_count\bind(arena @one[0] "i" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @bad[0] "]" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @valid[0] "i" 1U) != 0 || Names\arena_slot_bytes_count\bind(arena @valid[1] "]field" 6U) != 0
+                return: 44
+            @lmx: ordinary_raw Names\arena_slot\raw(arena @one[0])
+            @lmx: malformed_raw Names\arena_slot\raw(arena @bad[0])
+            @lmx: first_raw Names\arena_slot\raw(arena @valid[0])
+            @lmx: tail_raw Names\arena_slot\raw(arena @valid[1])
+            size_t: end 88U
+            @lmx: output sentinel
+            if: SquareParts\arena_square_end_to_int\view(arena empty @end) != SquareParts\status\absent || end != 0U || SquareParts\arena_square_output_to_int\base(arena empty @output) != 1 || output != 0
+                return: 45
+            # For a nonempty square without a tail, absent still returns the
+            # full physical end, not zero; it is a successful prefix view.
+            end := 88U,
+            output := sentinel
+            if: SquareParts\arena_square_end_to_int\view(arena ordinary @end) != SquareParts\status\absent || end != 1U || SquareParts\arena_square_output_to_int\base(arena ordinary @output) != 1 || output != 0
+                return: 46
+            end := 88U,
+            output := sentinel
+            if: SquareParts\arena_square_end_to_int\view(arena malformed @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena malformed @output) != SquareParts\status\invalid || output != 0
+                return: 47
+            end := 88U,
+            output := sentinel
+            if: SquareParts\arena_square_end_to_int\view(arena present @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_output_to_int\base(arena present @output) != 0 || output = 0 || Printer\arena_name_word\equals(arena output "field") = 0
+                return: 48
+            end := 88U,
+            output := sentinel
+            if: SquareParts\arena_square_end_to_int\view(arena 0 @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(arena 0 @output) != SquareParts\status\invalid || output != 0
+                return: 49
+            end := 88U,
+            output := sentinel
+            if: SquareParts\arena_square_end_to_int\view(0 present @end) != SquareParts\status\invalid || end != 0U || SquareParts\arena_square_output_to_int\base(0 present @output) != SquareParts\status\invalid || output != 0
+                return: 50
+            if: SquareParts\arena_square_end_to_int\view(arena present 0) != SquareParts\status\invalid || SquareParts\arena_square_output_to_int\base(arena present 0) != SquareParts\status\invalid
+                return: 51
+            if: length(empty) != 0U || length(ordinary) != 1U || length(malformed) != 1U || length(present) != 2U || ordinary\storage != (cast: (@) one) || malformed\storage != (cast: (@) bad) || present\storage != (cast: (@) valid) || parent(empty) != 0 || parent(ordinary) != 0 || parent(malformed) != 0 || parent(present) != 0
+                return: 52
+            if: one[0] != atom || bad[0] != atom || valid[0] != atom || valid[1] != atom || Names\arena_slot\raw(arena @one[0]) != ordinary_raw || Names\arena_slot\raw(arena @bad[0]) != malformed_raw || Names\arena_slot\raw(arena @valid[0]) != first_raw || Names\arena_slot\raw(arena @valid[1]) != tail_raw
+                return: 53
+            Platform\text\line("SquareParts statuses: PASS")
+            return: 0
+    ---
+    arena_to_int_named_square:
+        @KernelArena: arena
+        return: int
+        test:
+            @char: source "struct[ii]field\n"
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                Platform\text\line("struct[ii]field: P0 allocation failed")
+                return: 54
+            int: result 55
+            if: document\code = 0 && document\root != 0
+                result := P0SquareTerminalCheck\arena_graph_to_int_named_square\inspect(arena document\root)
+                if: result != 0
+                    Platform\text_code\line("struct[ii]field: graph mismatch" result)
+                    @char: dump GraphDump\arena_structure\print(arena document\root)
+                    if: dump != 0
+                        Platform\text\line(dump)
+                        Memory\address\free(dump)
+            else:
+                Platform\text_code\line("struct[ii]field: P0 refusal" (cast: (int) document\code))
+            Parser\document\close(document)
+            return: result
+    ---
+    arena_graph_to_int_named_square:
+        @KernelArena: arena
+        @lmx: graph
+        return: int
+        inspect:
+            if: Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || parent(graph) != 0 || length(graph) != 1U || graph\storage = 0
+                return: 56
+            @@: outer (cast: (@@) graph\storage)
+            if: outer[0] = 0 || Records\value\type_of((cast: (@byte) outer[0])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @outer[0]) "struct[") = 0
+                return: 57
+            @lmx: square (cast: (@lmx) outer[0])
+            if: parent(square) != graph || length(square) != 2U || square\storage = 0
+                return: 58
+            @@: slots (cast: (@@) square\storage)
+            @: first slots[0]
+            @: last slots[1]
+            @lmx: first_name Names\arena_slot\raw(arena @slots[0])
+            @lmx: last_name Names\arena_slot\raw(arena @slots[1])
+            @lmx: outer_name Names\arena_slot\raw(arena @outer[0])
+            if: P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[0] "ii") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @slots[1] "]field") = 0
+                return: 59
+            size_t: end 99U
+            @lmx: base 0
+            if: SquareParts\arena_square_end_to_int\view(arena square @end) != SquareParts\status\present || end != 1U || SquareParts\arena_square_to_ref_slot\terminal(arena square) != @slots[1] || SquareParts\arena_square_to_size_t\index_count(arena square) != 1U
+                return: 60
+            if: SquareParts\arena_square_output_to_int\base(arena square @base) != 0 || Printer\arena_name_word\equals(arena base "field") = 0
+                return: 61
+            if: outer[0] != square || Names\arena_slot\raw(arena @outer[0]) != outer_name || parent(square) != graph || square\storage != (cast: (@) slots) || length(square) != 2U || slots[0] != first || slots[1] != last || Names\arena_slot\raw(arena @slots[0]) != first_name || Names\arena_slot\raw(arena @slots[1]) != last_name
+                return: 62
+            return: 0
+    ---
+    arena_to_int_nested_pointer:
+        @KernelArena: arena
+        return: int
+        test:
+            @char: source "[2]@[3]int: v\n"
+            @P0Document: document Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: document = 0
+                Platform\text\line("[2]@[3]int: P0 allocation failed")
+                return: 63
+            int: result 64
+            if: document\code = 0 && document\root != 0
+                result := P0SquareTerminalCheck\arena_graph_to_int_nested_pointer\p0(arena document\root)
+                if: result = 0
+                    if: Builder\arena_root\graph(arena document\root) != 0
+                        result := 65
+                    else:
+                        result := P0SquareTerminalCheck\arena_graph_to_int_nested_pointer\built(arena document\root)
+                if: result != 0
+                    Platform\text_code\line("[2]@[3]int: P0/Builder mismatch" result)
+                    @char: dump GraphDump\arena_structure\print(arena document\root)
+                    if: dump != 0
+                        Platform\text\line(dump)
+                        Memory\address\free(dump)
+            else:
+                Platform\text_code\line("[2]@[3]int: P0 refusal" (cast: (int) document\code))
+            Parser\document\close(document)
+            return: result
+    ---
+    arena_graph_to_int_nested_pointer:
+        @KernelArena: arena
+        @lmx: graph
+        return: int
+        p0:
+            if: graph = 0 || length(graph) != 1U || graph\storage = 0 || parent(graph) != 0
+                return: 66
+            @@: outer (cast: (@@) graph\storage)
+            @lmx: head Names\arena_slot\lookup(arena @outer[0])
+            if: head = 0 || Records\value\type_of((cast: (@byte) head)) != Types\arena_to_ref_lmx\structure(arena) || length(head) != 2U || head\storage = 0
+                return: 67
+            @@: parts (cast: (@@) head\storage)
+            if: parts[0] = 0 || parts[1] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) parts[1])) != Types\arena_to_ref_lmx\structure(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "[") = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[1]) "@[") = 0
+                return: 68
+            @lmx: first (cast: (@lmx) parts[0])
+            @lmx: second (cast: (@lmx) parts[1])
+            if: parent(first) != head || parent(second) != head || length(first) != 1U || length(second) != 2U || first\storage = 0 || second\storage = 0
+                return: 69
+            @@: before (cast: (@@) first\storage)
+            @@: after (cast: (@@) second\storage)
+            @: first_value before[0]
+            @: second_value after[0]
+            @: terminal_value after[1]
+            @lmx: first_name Names\arena_slot\raw(arena @parts[0])
+            @lmx: second_name Names\arena_slot\raw(arena @parts[1])
+            @lmx: terminal_name Names\arena_slot\raw(arena @after[1])
+            if: P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @before[0] "2") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\literal(arena @after[0] "3") = 0 || P0SquareTerminalCheck\arena_slot_text_to_int\atom(arena @after[1] "]int") = 0
+                return: 70
+            if: SquareParts\arena_square_to_ref_slot\terminal(arena first) != 0 || SquareParts\arena_square_to_size_t\index_count(arena first) != 1U || SquareParts\arena_square_to_ref_slot\terminal(arena second) != @after[1] || SquareParts\arena_square_to_size_t\index_count(arena second) != 1U || Printer\arena_name_word\equals(arena SquareParts\arena_square_to_ref_lmx\base(arena second) "int") = 0
+                return: 71
+            if: first\storage != (cast: (@) before) || second\storage != (cast: (@) after) || before[0] != first_value || after[0] != second_value || after[1] != terminal_value || Names\arena_slot\raw(arena @parts[0]) != first_name || Names\arena_slot\raw(arena @parts[1]) != second_name || Names\arena_slot\raw(arena @after[1]) != terminal_name || parent(first) != head || parent(second) != head
+                return: 72
+            return: 0
+        built:
+            if: graph = 0 || length(graph) != 1U || graph\storage = 0
+                return: 73
+            @@: slots (cast: (@@) graph\storage)
+            if: slots[0] = 0 || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "v") = 0
+                return: 74
+            @lmx: outer_type Records\value\type_of((cast: (@byte) slots[0]))
+            @lmx: pointer Arrays\arena_description\dense(arena outer_type)
+            if: pointer = 0
+                return: 75
+            @KernelTypeFields: pointer_fields (cast: (@KernelTypeFields) pointer\storage)
+            if: pointer_fields\family != Types\arena_to_ref_lmx\pointer(arena)
+                return: 76
+            @lmx: inner_type (cast: (@lmx) \pointer_fields\target)
+            if: inner_type = 0 || Arrays\arena_description\dense(arena inner_type) != Types\arena_to_ref_lmx\integer(arena)
+                return: 77
+            if: P0SquareTerminalCheck\arena_type_extent_to_int\one_axis(arena outer_type 2U) = 0 || P0SquareTerminalCheck\arena_type_extent_to_int\one_axis(arena inner_type 3U) = 0
+                return: 78
+            @lmx: value (cast: (@lmx) slots[0])
+            if: parent(value) != graph || length(value) != 2U
+                return: 79
+            return: 0
+    ---
+    arena_type_extent_to_int:
+        @KernelArena: arena
+        @lmx: type
+        size_t: extent
+        return: int
+        one_axis:
+            @KernelTypeFields: fields (cast: (@KernelTypeFields) type\storage)
+            if: fields\family != Types\arena_to_ref_lmx\characters(arena)
+                return: 0
+            @lmx: axes (cast: (@lmx) \fields\axes)
+            if: axes = 0 || length(axes) != 1U || axes\storage = 0
+                return: 0
+            @@: values (cast: (@@) axes\storage)
+            return: values[0] != 0 && Records\value\type_of((cast: (@byte) values[0])) = Types\arena_to_ref_lmx\size(arena) && \(cast: (@size_t) values[0]) = extent

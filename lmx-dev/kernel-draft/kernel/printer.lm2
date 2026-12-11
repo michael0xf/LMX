@@ -14,9 +14,13 @@ Printer:
         int: text 3
         # the line is taken: the next field of its list starts a line of its own
         int: closed 4
+        # The final ]field atom of a square, after its index has printed.
+        int: square_terminal 5
     flag:
         # the first field of the list stands after a space, as after the : of a short form
         int: led 1
+        # The final terminal NAME is emitted separately after the index.
+        int: square_index 2
     # what a field is
     field:
         int: atom 0
@@ -74,6 +78,24 @@ Printer:
                     state\count := state\count - 1U
                     state\closed := 1
                     continue
+                if: job\kind = Printer\job\square_terminal
+                    @lmx: square job\list
+                    size_t: column job\column
+                    state\count := state\count - 1U
+                    @@: terminal SquareParts\arena_square_to_ref_slot\terminal(state\arena square)
+                    if: terminal = 0
+                        state\failed := 1
+                    else:
+                        Printer\state_name_column\written(state Names\arena_slot\lookup(state\arena terminal) column)
+                    continue
+                if: job\kind = Printer\job\inline && (job\flags & Printer\flag\square_index) != 0
+                    size_t: end 0U
+                    if: SquareParts\arena_square_end_to_int\view(state\arena job\list @end) != SquareParts\status\present
+                        state\failed := 1
+                        continue
+                    if: job\at >= end
+                        state\count := state\count - 1U
+                        continue
                 if: job\at >= length(job\list)
                     state\count := state\count - 1U
                     continue
@@ -201,14 +223,21 @@ Printer:
             if: kind = Printer\field\string_mark
                 return
             size_t: before Printer\arena_list_at\previous(arena list at)
+            int: joined Names\arena_slot_to_int\joined(arena slots + at)
+            if: joined != 0 && (before = at || state\closed != 0)
+                state\failed := 1
+                return
             int: glued 0
             if: before != at && state\closed = 0 && kind != Printer\field\comment
                 glued := kind = Printer\field\mark || kind = Printer\field\disabled_mark || Printer\arena_place\operator(arena slots + at) != 0 || Printer\arena_place\operator(arena slots + before) != 0
             ---
-            if: glued != 0
-                Printer\state\space(state)
+            if: joined != 0
+                state\closed := 0
             else:
-                Printer\state_column\newline(state column)
+                if: glued != 0
+                    Printer\state\space(state)
+                else:
+                    Printer\state_column\newline(state column)
             state\closed := 0
             if: kind = Printer\field\frame || kind = Printer\field\record
                 ending()
@@ -224,13 +253,18 @@ Printer:
             size_t: next Printer\arena_list_at\following(arena list at)
             int: mark 0
             int: glued 0
+            int: joined 0
             if: next < length(list)
                 int: after Printer\arena_place\field(arena slots + next)
                 mark := after = Printer\field\mark || after = Printer\field\disabled_mark
-                glued := mark != 0 || Printer\arena_place\operator(arena slots + next) != 0
+                joined := Names\arena_slot_to_int\joined(arena slots + next)
+                glued := mark != 0 || joined != 0 || Printer\arena_place\operator(arena slots + next) != 0
             ---
             if: glued != 0 && Printer\arena_place\callable(arena slots + at) != 0
                 Printer\state_list_at_column_flags\field(state list at column 0)
+                return
+            if: joined != 0
+                state\failed := 1
                 return
             int: kind Printer\arena_place\field(arena slots + at)
             if: kind = Printer\field\record
@@ -268,8 +302,12 @@ Printer:
             if: kind = Printer\field\string_mark
                 return
             size_t: before Printer\arena_list_at\previous(arena list at)
+            int: joined Names\arena_slot_to_int\joined(arena slots + at)
+            if: joined != 0 && before = at
+                state\failed := 1
+                return
             if: before != at || (flags & Printer\flag\led) != 0
-                if: kind != Printer\field\skip || before = at
+                if: joined = 0 && (kind != Printer\field\skip || before = at)
                     Printer\state\space(state)
                 ---
             if: kind != Printer\field\skip
@@ -322,8 +360,17 @@ Printer:
                 return
             # a square is written by its name, which ends with its [
             if: kind = Printer\field\square || kind = Printer\field\disabled_square
-                Printer\state_text\push(state "]")
-                Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
+                size_t: end 0U
+                int: view SquareParts\arena_square_end_to_int\view(arena body @end)
+                if: view = SquareParts\status\invalid
+                    state\failed := 1
+                    return
+                if: view = SquareParts\status\present
+                    Printer\state_kind_list_column_flags\push(state Printer\job\square_terminal body inner 0)
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner Printer\flag\square_index)
+                else:
+                    Printer\state_text\push(state "]")
+                    Printer\state_kind_list_column_flags\push(state Printer\job\inline body inner 0)
                 Printer\state_name_column\written(state name column)
                 return
             @char: opening "("

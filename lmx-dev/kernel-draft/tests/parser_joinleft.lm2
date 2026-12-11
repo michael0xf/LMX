@@ -1,0 +1,242 @@
+include: "<stddef.h>"
+
+# Source-only fixture for the proposed occurrence-owned joinleft profile.
+# No hand-built graph or mocked printer is used. A shape refusal prints the
+# actual graph, rather than treating the assumed two slots as established.
+ParserJoinLeftCheck:
+    return: int
+    run:
+        @KernelArena: arena Arena\chunk_size\create(4096U)
+        if: arena = 0
+            return: 1
+        int: result 2
+        if: Types\arena_to_int\start(arena) = 0
+            result := ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "f()[i]\n" "f()[i]" 0 1)
+            int: spaced_call ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "f() [i]\n" "f() [i]" 0 0)
+            int: tight_square ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "[][i]\n" "[][i]" 1 1)
+            int: spaced_square ParserJoinLeftCheck\arena_source_label_kind_joined_to_int\trip(arena "[] [i]\n" "[] [i]" 1 0)
+            int: path_result ParserJoinLeftCheck\arena_to_int\path_trip(arena)
+            if: result = 0 && spaced_call != 0
+                result := spaced_call
+            if: result = 0 && tight_square != 0
+                result := tight_square
+            if: result = 0 && spaced_square != 0
+                result := spaced_square
+            if: result = 0 && path_result != 0
+                result := path_result
+        Arena\arena\release(arena)
+        if: result = 0
+            Platform\text\line("parser joinleft: PASS")
+        return: result
+    ---
+    arena_source_label_kind_joined_to_int:
+        @KernelArena: arena
+        @char: source
+        @char: label
+        int: kind
+        int: joined
+        return: int
+        trip:
+            @P0Document: first Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: first = 0
+                return: 3
+            int: result 4
+            @lmx: original first\root
+            if: first\code = 0 && original != 0 && Builder\arena_root\graph(arena original) = 0
+                result := ParserJoinLeftCheck\arena_graph_kind_joined_to_int\shape(arena original kind joined)
+                if: result != 0
+                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label result)
+                else:
+                    @lmx: text Printer\arena_structure\text(arena original)
+                    if: text = 0
+                        result := 5
+                    else:
+                        ParserJoinLeftCheck\text_label\printed(text label)
+                        @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+                        if: second = 0
+                            result := 6
+                        else:
+                            result := 7
+                            if: second\code = 0 && second\root != 0 && Builder\arena_root\graph(arena second\root) = 0
+                                result := ParserJoinLeftCheck\arena_graph_kind_joined_to_int\shape(arena second\root kind joined)
+                                if: result = 0
+                                    result := ParserJoinLeftCheck\arena_left_right_to_int\profile(arena original second\root)
+                                if: result != 0
+                                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena second\root label result)
+                            else:
+                                Platform\text_code\line("reparse error" (cast: (int) second\code))
+                            Parser\document\close(second)
+            else:
+                Platform\text\line(label)
+                Platform\text_code\line("parse error" (cast: (int) first\code))
+            Parser\document\close(first)
+            return: result
+    ---
+    arena_graph_kind_joined_to_int:
+        @KernelArena: arena
+        @lmx: graph
+        int: kind
+        int: joined
+        return: int
+        shape:
+            if: graph = 0 || Records\value\type_of((cast: (@byte) graph)) != Types\arena_to_ref_lmx\structure(arena) || length(graph) != 2U || parent(graph) != 0 || graph\storage = 0
+                return: 10
+            @@: slots (cast: (@@) graph\storage)
+            if: slots[0] = 0 || slots[1] = 0 || Records\value\type_of((cast: (@byte) slots[0])) != Types\arena_to_ref_lmx\structure(arena) || Records\value\type_of((cast: (@byte) slots[1])) != Types\arena_to_ref_lmx\structure(arena)
+                return: 11
+            @lmx: left (cast: (@lmx) slots[0])
+            @lmx: square (cast: (@lmx) slots[1])
+            if: parent(left) != graph || parent(square) != graph || length(left) != 0U || length(square) != 1U || square\storage = 0
+                return: 12
+            if: kind = 0
+                if: Printer\arena_place\field(arena @slots[0]) != Printer\field\frame || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "f") = 0
+                    return: 13
+            else:
+                if: Printer\arena_place\field(arena @slots[0]) != Printer\field\square || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[0]) "[") = 0
+                    return: 14
+            if: Printer\arena_place\field(arena @slots[1]) != Printer\field\square || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @slots[1]) "[") = 0
+                return: 15
+            int: actual Names\arena_slot_to_int\joined(arena @slots[1])
+            if: (joined != 0 && actual = 0) || (joined = 0 && actual != 0)
+                return: 16
+            @lmx: raw Names\arena_slot\raw(arena @slots[1])
+            @lmx: base Names\arena_slot\lookup(arena @slots[1])
+            if: raw = 0 || base = 0 || (joined != 0 && raw = base) || (joined = 0 && raw != base)
+                return: 17
+            @@: parts (cast: (@@) square\storage)
+            if: parts[0] = 0 || Records\value\type_of((cast: (@byte) parts[0])) != Types\arena_to_ref_lmx\name(arena) || Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena @parts[0]) "i") = 0
+                return: 18
+            return: 0
+    ---
+    arena_to_int:
+        @KernelArena: arena
+        return: int
+        # No guessed root or slot count. Compare the real parsed graph and
+        # its occurrence profiles after print and reparse, including a path
+        # whose backslashes are followed by spaces.
+        path_trip:
+            @char: source "struct[ii] \\ [i] \\ [j] \\ [k]\n"
+            @char: label "struct[ii] \\ [i] \\ [j] \\ [k]"
+            @P0Document: first Parser\arena_source_count\parse(arena source Memory\text\measure(source))
+            if: first = 0
+                Platform\text\line("path: initial parser allocation failed")
+                return: 21
+            @lmx: original first\root
+            int: result 22
+            if: first\code = 0 && original != 0 && Builder\arena_root\graph(arena original) = 0
+                @lmx: text Printer\arena_structure\text(arena original)
+                if: text = 0
+                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 23)
+                    result := 23
+                else:
+                    ParserJoinLeftCheck\text_label\printed(text label)
+                    @P0Document: second Parser\arena_source_count\parse(arena, (cast: (@char) text\storage), length(text))
+                    if: second = 0
+                        ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 24)
+                        result := 24
+                    else:
+                        if: second\code = 0 && second\root != 0 && Builder\arena_root\graph(arena second\root) = 0
+                            result := ParserJoinLeftCheck\arena_left_right_to_int\all_profiles(arena original second\root)
+                            if: result != 0
+                                ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original "path: original graph" result)
+                                ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena second\root "path: reparsed graph" result)
+                        else:
+                            Platform\text_code\line("path: reparse error" (cast: (int) second\code))
+                            ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 25)
+                            result := 25
+                        Parser\document\close(second)
+            else:
+                Platform\text\line(label)
+                Platform\text_code\line("path: parse or build error" (cast: (int) first\code))
+                if: original != 0 && first\code = 0
+                    ParserJoinLeftCheck\arena_graph_label_code\diagnostic(arena original label 22)
+            Parser\document\close(first)
+            return: result
+    ---
+    arena_left_right_to_int:
+        @KernelArena: arena
+        @lmx: left
+        @lmx: right
+        return: int
+        profile:
+            if: PrinterCheck\arena_left_right\equal(arena left right) = 0
+                return: 19
+            @@: before (cast: (@@) left\storage)
+            @@: after (cast: (@@) right\storage)
+            @lmx: before_raw Names\arena_slot\raw(arena @before[1])
+            @lmx: after_raw Names\arena_slot\raw(arena @after[1])
+            if: before_raw = 0 || after_raw = 0 || Records\value\type_of((cast: (@byte) before_raw)) != Records\value\type_of((cast: (@byte) after_raw)) || Names\arena_slot\lookup(arena @before[1]) != Names\arena_slot\lookup(arena @after[1]) || Names\arena_slot_to_int\joined(arena @before[1]) != Names\arena_slot_to_int\joined(arena @after[1])
+                return: 20
+            return: 0
+        # PrinterCheck compares the ordinary graph including names and TYPEs.
+        # Its ordinary name equality does not by itself compare raw profiles.
+        # This bounded iterative pass checks each graph slot's raw record TYPE
+        # and joined flag without assuming a particular path representation.
+        all_profiles:
+            if: PrinterCheck\arena_left_right\equal(arena left right) = 0
+                return: 26
+            size_t: room 256U
+            @@lmx: lefts (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+            @@lmx: rights (cast: (@@lmx) Memory\count_size\allocate(room sizeof(@)))
+            if: lefts = 0 || rights = 0
+                Memory\address\free(lefts)
+                Memory\address\free(rights)
+                return: 27
+            lefts[0] := left,
+            rights[0] := right
+            size_t: open 1U
+            int: outcome 0
+            while: open != 0U && outcome = 0
+                open := open - 1U
+                @lmx: x lefts[open]
+                @lmx: y rights[open]
+                if: x = 0 || y = 0 || length(x) != length(y)
+                    outcome := 28
+                    break
+                @@: xs (cast: (@@) x\storage)
+                @@: ys (cast: (@@) y\storage)
+                size_t: i 0U
+                while: i < length(x)
+                    @lmx: a Names\arena_slot\raw(arena @xs[i])
+                    @lmx: b Names\arena_slot\raw(arena @ys[i])
+                    if: (a = 0 && b != 0) || (a != 0 && b = 0) || Names\arena_slot_to_int\joined(arena @xs[i]) != Names\arena_slot_to_int\joined(arena @ys[i])
+                        outcome := 29
+                        break
+                    if: a != 0 && Records\value\type_of((cast: (@byte) a)) != Records\value\type_of((cast: (@byte) b))
+                        outcome := 30
+                        break
+                    if: xs[i] != 0 && Records\value\type_of((cast: (@byte) xs[i])) = Types\arena_to_ref_lmx\structure(arena)
+                        if: open >= room
+                            outcome := 31
+                            break
+                        lefts[open] := (cast: (@lmx) xs[i]),
+                        rights[open] := (cast: (@lmx) ys[i]),
+                        open := open + 1U
+                    i := i + 1U
+            Memory\address\free(lefts)
+            Memory\address\free(rights)
+            return: outcome
+    ---
+    arena_graph_label_code:
+        @KernelArena: arena
+        @lmx: graph
+        @char: label
+        int: code
+        diagnostic:
+            Platform\text\line(label)
+            Platform\text_code\line("graph shape/profile refusal" code)
+            @char: dump GraphDump\arena_structure\print(arena graph)
+            if: dump != 0
+                Platform\text\line(dump)
+                Memory\address\free(dump)
+    ---
+    text_label:
+        @lmx: text
+        @char: label
+        printed:
+            @char: bytes (cast: (@char) Memory\count_size\allocate(length(text) + 1U 1U))
+            if: bytes != 0
+                Memory\destination_source_count\copy(bytes text\storage length(text))
+                Platform\text\line(label)
+                Platform\text\line(bytes)
+                Memory\address\free(bytes)

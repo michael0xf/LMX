@@ -614,7 +614,14 @@ Typing:
             @lmx: head Names\arena_slot\lookup(arena slot)
             if: head = 0
                 return: 0
-            made\type := Builder\arena_head\type(arena head)
+            int: type_status 0
+            made\type := Builder\arena_head_status_to_ref_lmx\classify(arena head @type_status)
+            if: type_status != 0
+                walk\refusal\rule := "square_invalid"
+                if: type_status = SquareParts\status\allocation
+                    walk\refusal\rule := "square_base_allocation"
+                walk\refusal\slot := slot
+                return: -1
             if: made\type != 0
                 return: 0
             binding\container := container
@@ -638,7 +645,14 @@ Typing:
             @@: described Binding\walk_result_to_ref\returned(binding result)
             if: described = 0
                 return: 0
-            made\type := Builder\arena_head\type(arena (cast: (@lmx) \described))
+            int: type_status 0
+            made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) \described), @type_status)
+            if: type_status != 0
+                walk\refusal\rule := "square_invalid"
+                if: type_status = SquareParts\status\allocation
+                    walk\refusal\rule := "square_base_allocation"
+                walk\refusal\slot := described
+                return: -1
             return: 0
     ---
     made_other_to_int:
@@ -805,10 +819,10 @@ Typing:
             @@: parts (cast: (@@) head\storage)
             size_t: i 0U
             while: i < length(head)
-                if: Admission\arena_value_name\square(arena, (cast: (@byte) parts[i]), Names\arena_slot\lookup(arena parts + i)) != 0
+                if: Builder\arena_slot_to_size_t\type_square(arena parts + i) != 0U
                     @lmx: square (cast: (@lmx) parts[i])
                     found\rule := 0
-                    if: length(square) = 1U
+                    if: SquareParts\arena_square_to_size_t\index_count(arena square) = 1U
                         @byte: only (cast: (@byte) (cast: (@@) square\storage)[0])
                         if: Admission\arena_value\number(arena only) != 0 && Types\item_to_ref_lmx\numeric(Types\arena_record_to_ref_lmx\numeric(arena only)) = Types\arena_to_ref_lmx\floating_class(arena)
                             found\rule := "E20"
@@ -991,7 +1005,14 @@ Typing:
             size_t: i 0U
             while: i < length(data)
                 if: Printer\arena_place\field(arena slots + i) = Printer\field\frame && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slots + i) "return") != 0
-                    made\type := Builder\arena_head\type(arena (cast: (@lmx) slots[i]))
+                    int: type_status 0
+                    made\type := Builder\arena_head_status_to_ref_lmx\classify(arena, (cast: (@lmx) slots[i]), @type_status)
+                    if: type_status != 0
+                        walk\refusal\rule := "square_invalid"
+                        if: type_status = SquareParts\status\allocation
+                            walk\refusal\rule := "square_base_allocation"
+                        walk\refusal\slot := @slots[i]
+                        return: -1
                     return: 0
                 i := i + 1U
             return: 0

@@ -40,6 +40,8 @@ Fields:
         int: comma 128
         # a Frame written with a colon: it holds the rest of its item, so that no sign continues it
         int: colon 256
+        # Source adjacency of an independent square, not the word suffix.
+        int: joinleft 512
     document_body_level_text_count_line_column_to_int:
         @P0Document: document
         @P0Body: body
@@ -347,7 +349,13 @@ Fields:
             size_t: close 0U
             if: Scan\document_slice_end_open_out_close_to_int\bracket(document, context\slice, context\end, context\at, @close) = 0
                 return: 1
-            return: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, context\at, close, Fields\then\field)
+            size_t: opening context\at
+            if: Fields\document_context_kind_open_close_then_to_int\bounded(document, context, Fields\kind\square, opening, close, Fields\then\field) != 0
+                return: 1
+            @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
+            if: opening != 0U && (context\slice\text[opening - 1U] = ')' || context\slice\text[opening - 1U] = ']')
+                made\joinleft := 1
+            return: 0
         # a head span and what follows it: a colon Frame, a call, a mark of the reader, or atoms
         head:
             @char: text context\slice\text
@@ -481,6 +489,10 @@ Fields:
                 suffix := Fields\document_field_to_int\word(document before)
                 if: suffix = 0 && Fields\document_field_to_int\ats(document before) != 0
                     suffix := Fields\document_context_at_to_int\based(document context after) = 0
+                    # The confirmed @[m]T form keeps this one @ with the
+                    # square. Other completed prefix forms keep their old path.
+                    if: suffix = 0 && length(before\name) = 1U
+                        suffix := 1
                 ---
             int: prefixing suffix = 0 && Fields\document_context_at_to_int\based(document context after) != 0
             if: context\prefix_chain != 0 && i = context\prefix_end && (context\implicit != 0 || prefixing != 0)
@@ -493,6 +505,8 @@ Fields:
             @P0Context: made document\stream\contexts[document\stream\context_count - 1U]
             made\suffix := suffix
             made\prefixing := prefixing
+            if: suffix = 0 && prefixing = 0 && i != 0U && (text[i - 1U] = ')' || text[i - 1U] = ']')
+                made\joinleft := 1
             return: 0
         # a context ends: what it built goes to the one under it
         ended:
@@ -849,12 +863,39 @@ Fields:
                 if: name = 0
                     return: Parser\document_to_int\out_of_memory(document)
                 ---
-            @lmx: made Parser\document_body_to_ref_lmx\close(document child\body)
+            # Segment the index first: [a;b]field keeps ]field as a final
+            # physical field of the square, outside the nested segment.
+            @P0Body: grouped Fields\document_body_to_ref_P0Body\segmented(document child\body)
+            if: grouped = 0
+                return: Parser\document_to_int\out_of_memory(document)
+            if: child\kind = Fields\kind\square && close + 1U < below\end
+                @char: text below\slice\text
+                size_t: start close + 1U
+                if: text[start] = '`' || Scan\character\is_word_start_byte(text[start]) != 0
+                    size_t: stop start
+                    if: Scan\document_slice_end_start_out_end_to_int\compact_piece(document below\slice below\end start @stop) = 0
+                        return: 1
+                    if: stop <= start
+                        return: 1
+                    # A bare @ run before another bounded part is not the
+                    # final NAME; the complete attached part remains a unit.
+                    size_t: ats start
+                    while: ats < stop && text[ats] = '@'
+                        ats := ats + 1U
+                    int: pending_prefix ats = stop && stop < below\end && (text[stop] = '(' || text[stop] = '[')
+                    if: pending_prefix = 0
+                        if: Parser\document_body_text_count\atom(document, grouped, text + close, stop - close) != 0
+                            return: Parser\document_to_int\out_of_memory(document)
+                        below\at := stop
+                        child\prefixing := 0
+            @lmx: made Parser\document_body_to_ref_lmx\made(document grouped)
             if: made = 0 || Parser\document_body_value_name\field(document, below\body, (cast: (@byte) made), name) != 0
                 return: Parser\document_to_int\out_of_memory(document)
             @P0Field: part below\body\fields + (below\body\count - 1U)
             if: child\prefixing != 0
                 part\flags := Fields\flag\prefix
+            if: child\joinleft != 0 && off = 0
+                part\flags := part\flags | Fields\flag\joinleft
             if: off != 0
                 part\flags := Fields\flag\inactive
             if: child\then = Fields\then\field

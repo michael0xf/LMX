@@ -71,6 +71,13 @@ Names:
         @@: slot
         return: @lmx
         lookup:
+            @lmx: named raw()
+            if: Names\arena_name_to_int\joined(arena named) != 0
+                @@: parts (cast: (@@) named\storage)
+                return: (cast: (@lmx) parts[1])
+            return: named
+        # The NAME row itself, including its private occurrence profile.
+        raw:
             if: arena = 0 || arena\root = 0 || slot = 0
                 return: 0
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
@@ -130,7 +137,7 @@ Names:
                 return: 1
             if: Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
                 return: 1
-            @lmx: existing Names\arena_slot\lookup(arena slot)
+            @lmx: existing Names\arena_slot\raw(arena slot)
             if: existing != 0
                 return: (cast: (int) (existing != record))
             @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
@@ -151,6 +158,81 @@ Names:
             @KernelNameRowFields: fields (cast: (@KernelNameRowFields) row\storage)
             fields\value := record
             return: 0
+    ---
+    arena_name_to_int:
+        @KernelArena: arena
+        @lmx: name
+        return: int
+        # Only the kernel's nominal marker distinguishes this from an ordinary
+        # composite NAME. No part refers to the predecessor or its owner.
+        joined:
+            if: arena = 0 || arena\root = 0 || name = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: roots\name_joinleft = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) name)) != Types\arena_to_ref_lmx\structure(arena) || length(name) != 2U || name\storage = 0
+                return: 0
+            @@: parts (cast: (@@) name\storage)
+            if: parts[0] = 0 || parts[1] = 0
+                return: 0
+            if: Records\value\type_of((cast: (@byte) parts[0])) != roots\name_joinleft
+                return: 0
+            @lmx: base (cast: (@lmx) parts[1])
+            return: Printer\arena_name_word\equals(arena base "[")
+    ---
+    arena_slot_to_int:
+        @KernelArena: arena
+        @@: slot
+        return: int
+        joined:
+            return: Names\arena_name_to_int\joined(arena Names\arena_slot\raw(arena slot))
+    ---
+    arena_slot_joined_to_int:
+        @KernelArena: arena
+        @@: slot
+        int: joined
+        return: int
+        # An explicit owner operation on an existing bare-square NAME. Allocate
+        # the complete profile before changing the row. Checkpoint rollback of
+        # a previously existing name row is not provided by this operation.
+        set:
+            if: arena = 0 || arena\root = 0 || slot = 0 || Arena\arena_address\held_address(arena, (cast: (@byte) slot)) = 0
+                return: 1
+            if: \slot = 0 || Records\value\type_of((cast: (@byte) \slot)) != Types\arena_to_ref_lmx\structure(arena)
+                return: 1
+            @lmx: base Names\arena_slot\lookup(arena slot)
+            if: Printer\arena_name_word\equals(arena base "[") = 0
+                return: 1
+            int: was Names\arena_slot_to_int\joined(arena slot)
+            if: (joined != 0) = (was != 0)
+                return: 0
+            if: joined = 0
+                return: Names\arena_slot_record\rename(arena slot base)
+            @lmx: profile Names\arena_base_to_ref_lmx\joinleft(arena base)
+            if: profile = 0
+                return: 1
+            return: Names\arena_slot_record\rename(arena slot profile)
+    ---
+    arena_base_to_ref_lmx:
+        @KernelArena: arena
+        @lmx: base
+        return: @lmx
+        # The complete profile is made before a name row can publish it.
+        joinleft:
+            if: arena = 0 || arena\root = 0 || Printer\arena_name_word\equals(arena base "[") = 0
+                return: 0
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: roots\name_joinleft = 0
+                return: 0
+            @byte: marker Records\arena_description\intern(arena roots\name_joinleft)
+            @lmx: profile Graph\arena_parent_count\create(arena 0 2U)
+            if: marker = 0 || profile = 0
+                return: 0
+            @@: parts (cast: (@@) profile\storage)
+            parts[0] := marker,
+            parts[1] := base
+            return: profile
     ---
     arena_structure:
         @KernelArena: arena

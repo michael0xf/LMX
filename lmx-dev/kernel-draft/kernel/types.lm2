@@ -305,7 +305,8 @@ Types:
             roots\hex := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\octal := Types\arena_bytes_alignment\primary(arena 0U 1U)
             roots\quoted := Types\arena_bytes_alignment\primary(arena 0U 1U)
-            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0
+            roots\name_joinleft := Types\arena_bytes_alignment\primary(arena 0U 1U)
+            if: roots\name = 0 || roots\decimal = 0 || roots\hex = 0 || roots\octal = 0 || roots\quoted = 0 || roots\name_joinleft = 0
                 return: 1
             roots\types := Graph\arena_parent_count\create(arena arena\root 33U)
             if: roots\types = 0

@@ -342,7 +342,17 @@ Binding:
                     if: Binding\walk_row_to_int\reserved(walk top) != 0
                         return: -1
                 @lmx: here top\list
-                if: top\next >= length(here)
+                size_t: limit length(here)
+                if: top\squared != 0
+                    int: view SquareParts\arena_square_end_to_int\view(arena here @limit)
+                    if: view = SquareParts\status\invalid
+                        @@: where top\opener
+                        if: here\storage != 0 && length(here) != 0U && length(here) <= (cast: (size_t) -1) / sizeof(@)
+                            where := (cast: (@@) here\storage) + (length(here) - 1U)
+                        walk\refusal\rule := "square_invalid",
+                        walk\refusal\slot := where
+                        return: 1
+                if: top\next >= limit
                     if: walk\depth = 0U
                         break
                     walk\depth := walk\depth - 1U
@@ -962,6 +972,13 @@ Binding:
             @KernelArena: arena walk\arena
             @lmx: word Names\arena_slot\lookup(arena slot)
             int: outcome 0
+            # A selected occurrence after a known path needs its own ROLE and
+            # source-slot provider. Do not treat it as a free square while that
+            # provider is unavailable.
+            if: top\step != 0 && top\before_slot != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \slot)) != 0
+                walk\refusal\rule := "occurrence_role_unsupported",
+                walk\refusal\slot := slot
+                return: 1
             if: word != 0 && length(word) > 1U
                 if: top\step != 0
                     outcome := member()
@@ -1033,6 +1050,15 @@ Binding:
         stepping:
             @KernelArena: arena walk\arena
             @lmx: body (cast: (@lmx) \slot)
+            # The same selected occurrence can be the sole part of a call's
+            # composite head. Keep unknown/sys paths on their existing route.
+            @lmx: head Names\arena_slot\lookup(arena slot)
+            if: top\before_slot != 0 && head != 0 && Printer\arena_name\composite(arena head) != 0 && length(head) = 1U
+                @@: parts (cast: (@@) head\storage)
+                if: Printer\arena_place_square\square(arena parts) != 0 && SquareParts\arena_square_to_ref_slot\terminal(arena, (cast: (@lmx) \parts)) != 0
+                    walk\refusal\rule := "occurrence_role_unsupported",
+                    walk\refusal\slot := slot
+                    return: 1
             if: top\pathats != 0
                 size_t: first Binding\arena_list_at_to_size_t\after(arena body 0U)
                 if: first < length(body)

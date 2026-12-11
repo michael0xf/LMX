@@ -1,0 +1,154 @@
+include: "<stddef.h>"
+
+# The join profile belongs to an occurrence, not to the Structure held in it.
+# This source-only fixture depends on the proposed Names joinleft API.
+NamesJoinLeftCheck:
+    return: int
+    run:
+        @KernelArena: canonical Arena\chunk_size\create(4096U)
+        @KernelArena: source Arena\chunk_size\create(4096U)
+        @KernelArena: destination Arena\chunk_size\create(4096U)
+        int: result 1
+        if: canonical != 0 && source != 0 && destination != 0
+            if: Types\arena_to_int\start(canonical) = 0 && Types\arena_canonical\start(source canonical) = 0 && Types\arena_canonical\start(destination canonical) = 0
+                result := NamesJoinLeftCheck\canonical_source_destination_to_int\type_identity(canonical source destination)
+                if: result = 0
+                    result := NamesJoinLeftCheck\source_to_int\foreign_context(source)
+                if: result = 0
+                    int: prepared 0
+                    @lmx: copied NamesJoinLeftCheck\source_destination_status_to_ref_lmx\prepare(source destination @prepared)
+                    result := prepared
+                    # Inspect the destination only after the source is gone. The
+                    # separate canonical arena stays live for both arenas' TYPEs.
+                    Arena\arena\release(source)
+                    source := 0
+                    if: result = 0
+                        result := NamesJoinLeftCheck\arena_graph_to_int\moved(destination copied)
+        Arena\arena\release(destination)
+        Arena\arena\release(source)
+        Arena\arena\release(canonical)
+        if: result = 0
+            Platform\text\line("names joinleft: PASS")
+        return: result
+    ---
+    canonical_source_destination_to_int:
+        @KernelArena: canonical
+        @KernelArena: source
+        @KernelArena: destination
+        return: int
+        type_identity:
+            if: source\root = 0 || destination\root = 0 || canonical\root = 0 || source\root = destination\root || source\root = canonical\root || destination\root = canonical\root
+                return: 18
+            if: Types\arena_to_ref_KernelArena\canonical(source) != canonical || Types\arena_to_ref_KernelArena\canonical(destination) != canonical
+                return: 19
+            @KernelRootFields: original (cast: (@KernelRootFields) canonical\root\storage)
+            @KernelRootFields: from (cast: (@KernelRootFields) source\root\storage)
+            @KernelRootFields: into (cast: (@KernelRootFields) destination\root\storage)
+            if: original\name_joinleft = 0 || from\name_joinleft != original\name_joinleft || into\name_joinleft != original\name_joinleft
+                return: 20
+            if: Arena\arena_address\owns_value(canonical, (cast: (@byte) original\name_joinleft)) = 0 || Types\item\bytes(original\name_joinleft) != 0U
+                return: 21
+            return: 0
+    ---
+    source_to_int:
+        @KernelArena: source
+        return: int
+        # GraphTransfer does not map TYPEs between unrelated canonical roots.
+        foreign_context:
+            @KernelArena: other Arena\chunk_size\create(4096U)
+            @KernelArena: destination Arena\chunk_size\create(4096U)
+            int: result 22
+            if: other != 0 && destination != 0 && Types\arena_to_int\start(other) = 0 && Types\arena_canonical\start(destination other) = 0
+                @lmx: graph Graph\arena_parent_count\create(source 0 0U)
+                if: graph != 0 && GraphTransfer\source_destination_graph_eternal_roots\copy(source destination graph 0) = 0
+                    result := 0
+            Arena\arena\release(destination)
+            Arena\arena\release(other)
+            return: result
+    ---
+    source_destination_status_to_ref_lmx:
+        @KernelArena: source
+        @KernelArena: destination
+        @int: status
+        return: @lmx
+        prepare:
+            \status := 2
+            @lmx: graph Graph\arena_parent_count\create(source 0 3U)
+            if: graph = 0
+                return: 0
+            @lmx: predecessor Graph\arena_parent_count\create(source graph 0U)
+            @lmx: target Graph\arena_parent_count\create(source graph 0U)
+            if: predecessor = 0 || target = 0
+                return: 0
+            @@: slots (cast: (@@) graph\storage)
+            slots[0] := predecessor,
+            slots[1] := target,
+            slots[2] := target
+            if: Names\arena_slot_bytes_count\bind(source @slots[1] "[" 1U) != 0 || Names\arena_slot_bytes_count\bind(source @slots[2] "[" 1U) != 0
+                return: 0
+            @lmx: base Names\arena_slot\lookup(source @slots[1])
+            if: base = 0 || Names\arena_slot\lookup(source @slots[2]) != base || Names\arena_slot\raw(source @slots[1]) != base || Names\arena_slot\raw(source @slots[2]) != base
+                \status := 3
+                return: 0
+            if: Names\arena_slot_to_int\joined(source @slots[1]) != 0 || Names\arena_slot_to_int\joined(source @slots[2]) != 0
+                \status := 4
+                return: 0
+            if: Names\arena_slot_joined_to_int\set(source @slots[1] 1) != 0
+                \status := 5
+                return: 0
+            @lmx: decorated Names\arena_slot\raw(source @slots[1])
+            if: decorated = 0 || decorated = base || Names\arena_slot\lookup(source @slots[1]) != base || Names\arena_slot_to_int\joined(source @slots[1]) = 0 || Names\arena_slot_to_int\joined(source @slots[2]) != 0
+                \status := 6
+                return: 0
+            # A vanished predecessor does not change the occurrence profile.
+            slots[0] := 0
+            if: slots[1] != target || slots[2] != target || parent(target) != graph || Names\arena_slot\raw(source @slots[1]) != decorated || Names\arena_slot\lookup(source @slots[2]) != base
+                \status := 7
+                return: 0
+            # Value copy leaves each destination slot's own name and profile.
+            if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(source graph 1U graph 2U 1U) != 0 || Names\arena_slot\raw(source @slots[2]) != base || Names\arena_slot_to_int\joined(source @slots[2]) != 0
+                \status := 8
+                return: 0
+            if: Graph\arena_source_source_index_destination_destination_index_count\copy_slots(source graph 2U graph 1U 1U) != 0 || Names\arena_slot\raw(source @slots[1]) != decorated || Names\arena_slot_to_int\joined(source @slots[1]) = 0 || slots[1] != target || slots[2] != target
+                \status := 9
+                return: 0
+            @lmx: copied GraphTransfer\source_destination_graph_eternal_roots\copy(source destination graph 0)
+            if: copied = 0
+                \status := 10
+                return: 0
+            \status := 0
+            return: copied
+    ---
+    arena_graph_to_int:
+        @KernelArena: arena
+        @lmx: graph
+        return: int
+        moved:
+            if: graph = 0 || length(graph) != 3U || parent(graph) != 0
+                return: 11
+            @@: slots (cast: (@@) graph\storage)
+            if: slots[0] != 0 || slots[1] = 0 || slots[1] != slots[2]
+                return: 12
+            @lmx: target (cast: (@lmx) slots[1])
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) target)) = 0 || parent(target) != graph
+                return: 13
+            @lmx: base Names\arena_slot\lookup(arena @slots[1])
+            @lmx: decorated Names\arena_slot\raw(arena @slots[1])
+            if: base = 0 || length(base) != 1U || \(cast: (@char) base\storage) != '[' || Names\arena_slot\lookup(arena @slots[2]) != base || decorated = 0 || decorated = base || Names\arena_slot\raw(arena @slots[2]) != base
+                return: 14
+            if: Names\arena_slot_to_int\joined(arena @slots[1]) = 0 || Names\arena_slot_to_int\joined(arena @slots[2]) != 0
+                return: 15
+            # After source release, both the profile and the interned marker
+            # must be destination-owned; its TYPE is the live canonical TYPE.
+            if: Arena\arena_address\owns_value(arena, (cast: (@byte) decorated)) = 0 || length(decorated) != 2U || decorated\storage = 0
+                return: 23
+            @@: parts (cast: (@@) decorated\storage)
+            @KernelRootFields: roots (cast: (@KernelRootFields) arena\root\storage)
+            if: parts[0] = 0 || Arena\arena_address\owns_value(arena, (cast: (@byte) parts[0])) = 0 || Records\value\type_of((cast: (@byte) parts[0])) != roots\name_joinleft
+                return: 24
+            # Clearing and restoring affects only this slot, not the shared target.
+            if: Names\arena_slot_joined_to_int\set(arena @slots[1] 0) != 0 || Names\arena_slot_to_int\joined(arena @slots[1]) != 0 || Names\arena_slot\lookup(arena @slots[1]) != base || slots[1] != slots[2] || parent(target) != graph
+                return: 16
+            if: Names\arena_slot_joined_to_int\set(arena @slots[1] 1) != 0 || Names\arena_slot_to_int\joined(arena @slots[1]) = 0 || Names\arena_slot_to_int\joined(arena @slots[2]) != 0 || slots[1] != target || slots[2] != target
+                return: 17
+            return: 0

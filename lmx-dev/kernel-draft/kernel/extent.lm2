@@ -64,11 +64,26 @@ Extent:
             result\slot := 0
             @BindingWalk: context Binding\arena_roots_target_to_ref_walk\make(arena 0 0)
             if: context = 0
+                result\state := Static\states\undefined,
+                result\rule := "extent_allocation"
                 return: result\state
             @BindingRefusal: refusal (cast: (@BindingRefusal) Memory\count_size\allocate(1U sizeof(BindingRefusal)))
             @ExpressionWalk: grouping 0
-            if: refusal != 0 && Extent\walk_square_size_t_to_int\read(context square first) = 0
-                grouping := Expression\binding_to_ref_walk\make(context)
+            int: read_status -1
+            if: refusal != 0
+                read_status := Extent\walk_square_size_t_to_int\read(context square first)
+                if: read_status = 0
+                    grouping := Expression\binding_to_ref_walk\make(context)
+                    if: grouping = 0
+                        read_status := -1
+            if: read_status < 0
+                result\state := Static\states\undefined,
+                result\rule := "extent_allocation"
+            if: read_status = 2
+                result\state := Static\states\undefined,
+                result\rule := "square_invalid"
+                if: square != 0 && Records\value\type_of((cast: (@byte) square)) = Types\arena_to_ref_lmx\structure(arena) && square\storage != 0 && length(square) != 0U && length(square) <= (cast: (size_t) -1) / sizeof(@)
+                    result\slot := (cast: (@@) square\storage) + (length(square) - 1U)
             if: grouping != 0
                 # a name that sys\priority is asked for and that is no sign is B10, which the value carries as the refusal that made it undefined
                 int: asked Expression\walk_queries_to_int\queried(grouping refusal)
@@ -76,10 +91,18 @@ Extent:
                     result\state := Static\states\undefined
                     result\rule := refusal\rule
                     result\slot := refusal\slot
-                if: asked = 0 && Expression\walk_refusal_to_int\group(grouping refusal) = 0 && grouping\lists[0]\count = 1U
-                    size_t: root grouping\roots[grouping\lists[0]\first]
-                    if: Extent\walk_size_t_to_int\tree(grouping root) = 0
-                        Memory\destination_source_count\copy(result grouping\values + (root - 1U) sizeof(StaticValue))
+                if: asked = 0
+                    int: grouped Expression\walk_refusal_to_int\group(grouping refusal)
+                    if: grouped < 0
+                        result\state := Static\states\undefined,
+                        result\rule := "extent_allocation"
+                    if: grouped = 0 && grouping\lists[0]\count = 1U
+                        size_t: root grouping\roots[grouping\lists[0]\first]
+                        if: Extent\walk_size_t_to_int\tree(grouping root) = 0
+                            Memory\destination_source_count\copy(result grouping\values + (root - 1U) sizeof(StaticValue))
+                        else:
+                            result\state := Static\states\undefined,
+                            result\rule := "extent_allocation"
                 Expression\walk_to_int\release(grouping)
             Memory\address\free(refusal)
             Binding\walk_to_int\release(context)
@@ -121,13 +144,18 @@ Extent:
         return: int
         # the log of the lists of an expression of records alone, as Binding writes it for a method: the list the square is, then the list
         # of each group and of each sizeof, in the order they are opened, with the class of each field; the walk of a stack, so that no
-        # depth of the expression overflows. 0 where it is written, 1 where a field is none that such an expression has, or memory is short
+        # depth of the expression overflows. 0 written, 1 non-static, 2 invalid
+        # square view, -1 where allocation fails.
         read:
             @KernelArena: arena walk\arena
+            size_t: end 0U
+            int: view SquareParts\arena_square_end_to_int\view(arena square @end)
+            if: view = SquareParts\status\invalid || first > end
+                return: 2
             size_t: room 8U
             @BindingFrame: frames (cast: (@BindingFrame) Memory\count_size\allocate(room sizeof(BindingFrame)))
             if: frames = 0
-                return: 1
+                return: -1
             frames\list := square
             frames\next := first
             frames\class := Binding\classes\plain
@@ -135,11 +163,14 @@ Extent:
             frames\squared := 1
             if: Binding\walk_row_to_int\reserved(walk frames) != 0
                 Memory\address\free(frames)
-                return: 1
+                return: -1
             size_t: depth 1U
             while: depth != 0U
                 @BindingFrame: top frames + (depth - 1U)
-                if: top\next >= length(top\list)
+                size_t: limit length(top\list)
+                if: depth = 1U
+                    limit := end
+                if: top\next >= limit
                     depth := depth - 1U
                     continue
                 size_t: at top\next
@@ -160,7 +191,7 @@ Extent:
                     @BindingFrame: grown (cast: (@BindingFrame) Memory\count_size\allocate(2U * room sizeof(BindingFrame)))
                     if: grown = 0
                         Memory\address\free(frames)
-                        return: 1
+                        return: -1
                     Memory\destination_source_count\copy(grown frames room * sizeof(BindingFrame))
                     Memory\address\free(frames)
                     frames := grown
@@ -180,7 +211,7 @@ Extent:
                     inner\opening := Binding\openings\frame
                 if: Binding\walk_row_to_int\reserved(walk inner) != 0
                     Memory\address\free(frames)
-                    return: 1
+                    return: -1
                 # the table of fields may have moved when the rows were reserved: the field that opens the list is found again
                 walk\fields[top\first + at]\opens := inner\row + 1U
                 depth := depth + 1U

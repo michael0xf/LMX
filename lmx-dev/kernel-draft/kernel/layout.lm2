@@ -46,6 +46,8 @@ layout:
         @lmx: hex
         @lmx: octal
         @lmx: quoted
+        # Private nominal tag for an occurrence's joined-left square NAME.
+        @lmx: name_joinleft
         # the TYPE of a literal left as written: a pointer of its own to the characters of its spelling
         @lmx: literal_spelling
         @lmx: signed_class
@@ -167,6 +169,8 @@ layout:
         # a [...] of a run glued after a word, which belongs to it, and a part of a run that is a prefix of the next one
         int: suffix
         int: prefixing
+        # A square immediately following a completed parenthesized/square value.
+        int: joinleft
         # the Structure a % precedes, which takes the % into its name
         int: disabled
     # an open level of a stream: its body, the head of a Frame (0 for an anonymous Structure), and the slot of the owner

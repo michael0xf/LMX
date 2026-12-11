@@ -10,6 +10,17 @@ import sample_memory as sampler
 
 
 class SamplerTest(unittest.TestCase):
+    def make_process(self, proc, pid, parent, args, *, pss=9, start=123, state="S"):
+        path = proc / str(pid)
+        path.mkdir()
+        fields = [state, str(parent), *["0"] * 17, str(start)]
+        (path / "stat").write_text(f"{pid} (name with spaces) {' '.join(fields)}")
+        if args is not None:
+            (path / "cmdline").write_bytes(b"\0".join(a.encode() for a in args) + b"\0")
+        (path / "status").write_text("VmHWM: 20 kB\nVmRSS: 10 kB\nThreads: 1\n")
+        if pss is not None:
+            (path / "smaps_rollup").write_text(f"Rss: 10 kB\nPss: {pss} kB\nAnonymous: 8 kB\n")
+
     def test_numeric_fields_do_not_treat_non_numeric_values_as_memory(self):
         value = sampler.numeric_fields(
             "Rss: 1024 kB\nPss: 512 kB\nName: sample\nSwap: unknown\n",
@@ -32,27 +43,75 @@ class SamplerTest(unittest.TestCase):
             (case / "translated.c").write_bytes(b"abc")
             log = root / "check.log"
             log.write_text(f"Report: {run / 'report.json'}\n")
-            processes = [
-                (10, 1, ["/bin/python", "check_kernel_draft.py"]),
-                (11, 10, ["/usr/bin/gcc", str(case / "translated.c")]),
-                (12, 11, ["/usr/lib/gcc/cc1", str(case / "translated.c")]),
-                (13, 1, ["/usr/lib/gcc/cc1", str(case / "translated.c")]),
-            ]
-            for pid, parent, args in processes:
-                path = proc / str(pid)
-                path.mkdir()
-                (path / "stat").write_text(f"{pid} (name with spaces) S {parent} 0 0")
-                (path / "cmdline").write_bytes(b"\0".join(a.encode() for a in args) + b"\0")
-                (path / "status").write_text("VmHWM: 20 kB\nVmRSS: 10 kB\nThreads: 1\n")
-                (path / "smaps_rollup").write_text("Rss: 10 kB\nPss: 9 kB\nAnonymous: 8 kB\n")
+            self.make_process(proc, 10, 1, ["/bin/python", "check_kernel_draft.py"])
+            self.make_process(proc, 11, 10, ["/usr/bin/tcc", str(case / "translated.c")])
+            self.make_process(proc, 12, 11, ["/usr/bin/ld", str(case / "program")])
+            self.make_process(proc, 13, 1, ["/usr/bin/tcc", str(case / "translated.c")], pss=90)
+            self.make_process(proc, 14, 10, ["/opt/adapter/loader-check"])
+            self.make_process(proc, 15, 10, None, pss=90, state="Z")
             row = sampler.sample(proc, 10, root, log)
             self.assertTrue(row["checkerAlive"])
-            self.assertEqual([p["pid"] for p in row["processes"]], [10, 11, 12])
+            self.assertEqual(row["checkerStartTicks"], 123)
+            self.assertEqual([p["pid"] for p in row["processes"]], [10, 11, 12, 14])
+            self.assertEqual(row["processes"][1]["role"], "tcc")
             self.assertEqual(row["processes"][2]["case"], "lower_draft")
             self.assertEqual(row["processes"][2]["cBytes"], 3)
-            self.assertEqual(row["processes"][2]["Pss"], 9)
-            (proc / "10/stat").write_text("10 (checker) Z 1 0 0")
-            self.assertFalse(sampler.sample(proc, 10, root, log)["checkerAlive"])
+            self.assertTrue(row["processes"][2]["compilerTree"])
+            self.assertEqual(row["processes"][3]["role"], "other")
+            self.assertEqual(row["treePssBytes"], 36 * 1024)
+            self.assertEqual(row["compilerTreePssBytes"], 18 * 1024)
+            self.assertEqual(row["missingPssPids"], [])
+            self.assertFalse(sampler.sample(proc, 10, root, log, checker_start=124)["checkerAlive"])
+
+    def test_captures_tree_before_report_is_announced_and_exposes_missing_pss(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proc = root / "proc"
+            proc.mkdir()
+            (proc / "meminfo").write_text("")
+            self.make_process(proc, 10, 1, ["/bin/python", "check_kernel_draft.py"])
+            compiler = Path("/opt/compiler/custom-name")
+            self.make_process(proc, 11, 10, [str(compiler)], pss=None)
+            self.make_process(proc, 12, 10, None, pss=5)
+            log = root / "not-written-yet"
+            row = sampler.sample(proc, 10, root, log, compiler)
+            self.assertIsNone(row["runDirectory"])
+            self.assertEqual(row["treePssBytes"], 14 * 1024)
+            self.assertEqual(row["processes"][1]["role"], "compiler")
+            self.assertEqual(row["missingPssPids"], [11])
+            self.assertEqual(row["processes"][2]["Pss"], 5)
+
+            summary = sampler.new_summary(0.5, root / "samples.jsonl", 10, compiler)
+            sampler.record_sample(summary, row)
+            sampler.record_sample(summary, {**row, "treePssBytes": 11 * 1024, "missingPssPids": [],
+                                            "compilerTreePssBytes": 3 * 1024})
+            sampler.record_sample(summary, {"checkerAlive": False})
+            self.assertEqual(summary["treePeakPss"]["bytes"], 14 * 1024)
+            self.assertEqual(summary["treePeakPss"]["missingPssPids"], [11])
+            self.assertEqual(summary["compilerTreePeakPss"]["bytes"], 3 * 1024)
+            self.assertEqual(summary["processPeakRssBytes"]["compiler"], 20 * 1024)
+            self.assertEqual((summary["samples"], summary["incompleteSamples"]), (2, 1))
+            self.assertTrue(summary["checkerExitObserved"])
+
+    def test_distinguishes_p5_from_normal_execution(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            proc = root / "proc"
+            proc.mkdir()
+            (proc / "meminfo").write_text("")
+            run = root / "build/kernel-draft/verification-p5"
+            log = root / "check.log"
+            log.write_text(f"Report: {run / 'report.json'}\n")
+            self.make_process(proc, 10, 1, ["/bin/python", "check_kernel_draft.py"])
+            self.make_process(proc, 11, 10, [str(run / "lower_case/program")])
+            self.make_process(proc, 12, 10, [str(run / "lower_case/program")])
+            (proc / "12/environ").write_bytes(b"LMX_LOWER_OUT=program.c\0")
+            row = sampler.sample(proc, 10, root, log)
+            self.assertEqual([p["role"] for p in row["processes"]], ["checker", "test", "p5"])
+            summary = sampler.new_summary(1, root / "samples.jsonl", 10, None)
+            sampler.record_sample(summary, row)
+            self.assertEqual(summary["processPeakRssBytes"]["p5"], 20 * 1024)
+            self.assertEqual(summary["processPeakRssBytes"]["test"], 20 * 1024)
 
     def test_rejects_report_outside_checkout_build(self):
         with tempfile.TemporaryDirectory() as tmp:

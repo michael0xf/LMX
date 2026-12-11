@@ -1,9 +1,17 @@
-Observed:
-    int: seen 6
-end: Observed
-D:
-    int: x 5
-    int: y 6
-    f: (:= (data \ y) (x + 1))
-end: D
-Main: D\f() (:= (Observed \ seen) (D \ y))
+sub: f () (
+    int: y 0
+)
+    :=: y (x + 1)
+end: f
+sub: main () (
+    D:
+        int: x 5
+        int: y 0
+    end: D
+)
+    call: D f
+end: main
+main:
+int: seen 6
+int: d_x 5
+int: d_y 6

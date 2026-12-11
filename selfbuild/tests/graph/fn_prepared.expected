@@ -9,10 +9,12 @@ sub: main () (
         data:
             int: calls 0
         end: data
-        code: ((:= calls (calls + 1)) (int last a) (return ((last * 3) + k)))
+        code:
+            :=: calls (calls + 1)
+            int: last a
+            return: ((last * 3) + k)
+        end: code
     end: prepared
-    fn: prepared
-    fn: other prepared
     int: r1 0
     int: r2 0
     int: c1 0
@@ -21,14 +23,17 @@ sub: main () (
     int: c3 0
     int: c4 0
 )
-    :=: r1 (triple 5)
-    :=: r2 (triple 2)
+    :=: r1 ((triple 5))
+    :=: r2 ((triple 2))
     :=: c1 ((triple \ data) \ calls)
     :=: c2 ((triple \ data) \ last)
-    :=: r3 (other 3)
+    :=: r3 ((other 3))
     :=: c3 ((other \ data) \ calls)
     :=: c4 ((other \ data) \ last)
 end: main
+@: prepared prepared
+fn: prepared
+fn: other prepared
 :=: k 4
 main:
 int: r1 19

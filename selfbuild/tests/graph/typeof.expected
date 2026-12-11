@@ -5,10 +5,9 @@ sub: main () (
     Box:
         int: value 1
     end: Box
-    @: h Box
 )
 end: main
-main:
+@: h Box
 int: t_cell 2
 int: t_ref 2
 int: t_uninit 2
@@ -21,4 +20,3 @@ fn: inside (int: a) int
     return: (typeof (@ a))
 end: inside
 int: t_formal 2
-@: observed_h Box

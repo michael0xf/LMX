@@ -1,31 +1,17 @@
----
-    Observed:
-        int: first 6
-        int: second 7
-        int: self_x 7
-    end: Observed
----
 sub: main () (
     Self:
         int: x 5
-        :=: (data \ x) ((data \ x) + 1)
+        :=: x (x + 1)
     end: Self
     int: first 0
     int: second 0
 )
     call: Self
-    :=: (data \ first) (Self \ x)
+    :=: first (Self \ x)
     call: Self
-    :=: (data \ second) (Self \ x)
+    :=: second (Self \ x)
 end: main
 main:
-int: first ((main \ data) \ first)
-int: second ((main \ data) \ second)
-int: self_x (((main \ data) \ Self) \ x)
-sub: observe ()
-    @: shared (node [] 0)
-    :=: ((shared \ Observed) \ first) first
-    :=: ((shared \ Observed) \ second) second
-    :=: ((shared \ Observed) \ self_x) self_x
-end: observe
-observe:
+int: first 6
+int: second 7
+int: self_x 7

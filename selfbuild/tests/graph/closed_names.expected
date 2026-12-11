@@ -1,16 +1,6 @@
----
-    Observed:
-        int: seen 1
-    end: Observed
----
 sub: main () (
     A: B
     B: A
 )
 end: main
-int: seen (length ((main \ data) \ A))
-sub: observe ()
-    @: shared (node [] 0)
-    :=: ((shared \ Observed) \ seen) seen
-end: observe
-observe:
+int: seen 1

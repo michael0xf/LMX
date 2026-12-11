@@ -1,0 +1,82 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+# The old RepeatOwn carried a child block `data:`; the pair is written apart (RepeatOwnData, RepeatOwn). Inside the
+# brackets a post-loop is written on one line, `until: cond (body)`: the bracket parser does not read the trailer yet.
+fn: repeat () int
+    int: i 0
+    ---
+        i := i + 1
+    until: i = 3
+    return: i
+# The declaration line of an own place runs at every reach, each pass of the post-loop body too (the author 2026-11-11,
+# R12; plan M11 5a, B10): it writes x what stands in its slot, so the body reaches the condition in one pass (Self in
+# main). A counter of several passes lives in data given separately (Repeat over Data in main).
+sub: main () (
+    Repeat:
+        until: x = 2 (x := x + 1)
+    Data:
+        int: x 0
+    RepeatOwnData:
+        int: x 0
+    RepeatOwn:
+        until: x = 2 (x := x + 1)
+    Self:
+        int: x 0
+        until: x = 2 (int: x 0; x := x + 2)
+)
+    call: Data Repeat
+    call: RepeatOwnData RepeatOwn
+    call: Self Self
+int: result repeat()
+int: before_call main\data\Data\x
+int: own_before main\data\RepeatOwnData\x
+main()
+int: after_call main\data\Data\x
+int: own_after main\data\RepeatOwnData\x
+int: same_data main\data\Self\x
+fn: condition () int (int: calls 0)
+    calls := calls + 1
+    return: calls >= 2
+fn: transitions () int
+    int: attempt 0
+    ---
+        attempt := attempt + 1
+        if: attempt = 1
+            redo()
+        if: attempt = 2
+            continue()
+    until: condition()
+    return: attempt
+fn: leave () int
+    int: n 0
+    ---
+        n := n + 1
+        break()
+    until: condition()
+    return: n
+fn: early () int
+    ---
+        return: 9
+    until: condition()
+fn: body_fields () int
+    late := 4
+    ---
+        int: late
+    until: late = 4
+    return: late
+int: transitioned transitions()
+int: left leave()
+int: early_result early()
+int: from_body body_fields()
+int: condition_calls condition\data\calls
+int: root_value 0
+---
+    root_value := root_value + 1
+    continue()
+until: root_value = 2
+fn: bare_body () int
+    int: i 1
+    ---
+        i
+    until: 1
+    return: i
+int: bare_result bare_body()

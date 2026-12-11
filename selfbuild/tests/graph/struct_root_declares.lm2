@@ -1,0 +1,14 @@
+# In the data part of a callable a record whose head is an ordinary Structure is a declaration (the role data, R22,
+# item 1): `S()` declares one more, empty occurrence of S and calls nothing, so the bare name S answers nothing (3).
+# Until plan M11 5g the root of a unit read such a record as a declaration only, as the data part does; the root
+# variant of this fixture is gone, because the root declares no ordinary Structure after plan M11 5v.
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the
+# call main().
+sub: main () (
+    S: (int: k 1)
+    S()
+    int: seen 0
+)
+    seen := S\k
+main()
+int: seen main\data\seen

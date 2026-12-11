@@ -1,17 +1,11 @@
----
-    Observed:
-        int: seen 1
-    end: Observed
----
-graph:
-    A: (B A)
-    B: (A B)
-end: graph
-:=: ((graph \ A) [] 0) (graph \ B)
-:=: ((graph \ B) [] 0) (graph \ A)
-int: seen (length ((graph \ A) [] 0))
-sub: main ()
-    @: shared (node [] 0)
-    :=: ((shared \ Observed) \ seen) seen
+sub: main () (
+    A: (Inner)
+    B: (Inner)
+)
+    :=: (A [] 0) B
+    :=: (B [] 0) A
 end: main
 main:
+int: seen 1
+int: back 1
+int: deep 1

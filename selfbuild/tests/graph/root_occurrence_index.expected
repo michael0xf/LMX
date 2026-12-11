@@ -1,13 +1,3 @@
----
-    Observed:
-        int: seen 3
-    end: Observed
----
-@: shared (data [] 0)
 int: x 2
 int: x 3
-int: seen (data \ [1]x)
-sub: main ()
-    :=: ((shared \ Observed) \ seen) seen
-end: main
-main:
+int: seen 3

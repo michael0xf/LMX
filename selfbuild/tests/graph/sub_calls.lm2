@@ -1,0 +1,63 @@
+# Plan M11 5v: the declarations of ordinary Structures live in the data part of main; the root holds places and the call main().
+sub: add (int: delta 2) (int: sum 0)
+    finally:
+        sum := sum + 10
+    end: finally
+    sum := sum + delta
+end: add
+add()
+add
+int: first add\data\sum
+add: 3
+int: second add\data\sum
+call: add
+int: third add\data\sum
+sub: main () (
+    Other:
+        int: sum 100
+)
+    call: Other add
+main()
+int: other_sum main\data\Other\sum
+int: own_sum add\data\sum
+sub: early (int: x) (int: value 0)
+    finally:
+        value := value + 10
+    end: finally
+    value := x
+    if: x > 0
+        return
+    end: if
+    value := 99
+end: early
+early(5)
+int: early_value early\data\value
+sub: normal ()
+    late := 7
+    int: late
+    finally:
+        late := late + 1
+    end: finally
+end: normal
+normal()
+int: normal_value normal\data\late
+fn: wrapper () int (int: total 4)
+    capture()
+    sub: capture () (int: seen 0)
+        seen := total
+        total := total + 1
+    end: capture
+    return: capture\data\seen * 10 + total
+end: wrapper
+int: nested_value wrapper()
+sub: outer () (int: trace 0)
+    finally:
+        trace := trace + 1
+    end: finally
+    finally:
+        return()
+    end: finally
+    trace := 2
+end: outer
+outer()
+int: outer_trace outer\data\trace

@@ -1,8 +1,3 @@
----
-    Observed:
-        int: seen 3
-    end: Observed
----
 sub: main () (
     Point: a b
     int: seen 0
@@ -15,12 +10,7 @@ sub: main () (
     )
         return: (inner)
     end: outer
-    :=: (data \ seen) (outer)
+    :=: seen ((outer))
 end: main
 main:
-int: seen ((main \ data) \ seen)
-sub: observe ()
-    @: shared (node [] 0)
-    :=: ((shared \ Observed) \ seen) seen
-end: observe
-observe:
+int: seen 3

@@ -277,7 +277,10 @@ LowerPlan:
             int: grouped LowerPlan\unit_arena_to_int\tree(unit arena)
             if: grouped != 0
                 return: grouped
-            return: LowerPlan\unit_arena_to_int\references(unit arena)
+            int: referenced LowerPlan\unit_arena_to_int\references(unit arena)
+            if: referenced != 0
+                return: referenced
+            return: LowerCallback\unit_to_int\context(unit)
         # the groups the references of the unit write at no node of the source, a bridge and a row for each, and the installer that calls the rows: LmInstall\run(e, arena), which
         # sys\bindNatives(arena) is lowered to; 0 written, 1 where memory is short
         references:
@@ -332,7 +335,7 @@ LowerPlan:
                     if: LowerOut\text_char_to_int\put(out '\n') != 0
                         return: 1
                 at := at + 1U
-            return: 0
+            return: LowerCallback\unit_to_int\declarations(unit)
         # the functions that give a frame its defaults: zero bytes, then the literal each place was written with
         inits:
             @LowerText: out unit\methods_text

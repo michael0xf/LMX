@@ -184,3 +184,23 @@ stdio проверки — в [документации службы](../../tool
 [её отчёте](../../tools/lmx_dev/VERIFICATION.md). Legacy implementation сохранена в
 `tools/lmx_dev/previous-lmx-implementation/`; её permit/window и прикладной slot не подменяют
 проверки новой линии.
+
+## Продолжение носителя callback в P5
+
+`sys\c\callback(ref payload)` принимает два операнда, а `Callback\maker\make`
+получает также арену для записи LMX-пакета. Проект пока оставляет открытым,
+откуда ресивер берёт эту арену. Синхронный вход в Thread и вход из ОС
+предъявляют разные требования к моменту установки текущего Thread. Поиск
+моста через `Lowered\reference_to_ref\bridge` выполняется до входа в метод,
+который мог бы установить текущий Thread. [P5 §7.4](../../design/stage-3-translator/P5-LOWERING.md) · [Поиск моста](kernel/lowered.lm2)
+
+| Место создания | Какая арена доступна и до какого момента |
+| --- | --- |
+| `Thread\arena_item\open_context` | Арена целевого Thread передана в метод. `turn` и `step` создают пакет до установки этого Thread как текущего. `Arena\arena\release_attached` освобождает пакет до освобождения чанков. [Thread](kernel/thread.lm2) · [Arena](kernel/arena.lm2) |
+| `RunningWork\arena_entry_argument\prepare` | Запись работы сначала принадлежит донору. `Post` при приёме прикрепляет чанки и таблицу native к ребёнку и освобождает объект `KernelArena` донора. `launch` запускает носитель после передачи, `join` освобождает его до закрытия арены ребёнка. `RunningLane` также вызывает `prepare` с явной ареной. [RunningWork](kernel/running_work.lm2) · [RunningLane](kernel/running_lane.lm2) · [Post](kernel/post.lm2) · [Ownership](kernel/ownership.lm2) |
+| `ProcessDeadline\arena_deadline\arm` | Арена исполнителя передана явно. Поток ОС начинает с пустым TLS. `disarm` дожидается потока и освобождает пакет до закрытия арены. [ProcessDeadline](kernel/process_deadline.lm2) · [Executor](kernel/executor.lm2) |
+
+Следующий срез должен связать нативный вход с таблицей живой арены. Для
+`RunningWork` можно проверить создание пакета при `launch` после присоединения
+донора. Нужны проверки повторного синхронного входа и запуска из нового потока
+ОС с подтверждением результата и освобождения.

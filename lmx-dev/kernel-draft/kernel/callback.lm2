@@ -49,7 +49,7 @@ Callback:
             if: packet = 0 || packet\storage = 0 || length(packet) != sizeof(CallbackFields) / sizeof(@)
                 return: 1
             @CallbackFields: fields (cast: (@CallbackFields) packet\storage)
-            \fields\entry := 0
+            \fields\entry := 0,
             \fields\argument := 0
             return: 0
         ---

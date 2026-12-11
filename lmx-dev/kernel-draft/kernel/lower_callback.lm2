@@ -1,0 +1,55 @@
+include: "<stddef.h>"
+
+# Native callback doors used by the translated unit. The exported L1 methods
+# use the same call frames as its other methods.
+LowerCallback:
+    release_state:
+        int: needed 1
+        int: written 2
+    ---
+    job_to_int:
+        @LowerJob: job
+        return: int
+        release:
+            @LowerUnit: unit job\unit
+            if: unit\callback_release != LowerCallback\release_state\needed
+                return: 0
+            @BindingWalk: binding job\grouping\binding
+            @lmx: callee LowerSynth\arena_roots_text_to_ref_lmx\found(binding\arena binding\roots "Callback\\packet\\release")
+            if: callee = 0
+                return: Lower\job_slot_rule_to_int\refuse(job 0 "callback_library")
+            if: Binding\work_method\add(binding\work callee) < 0
+                return: 2
+            @LowerJob: made LowerRef\job_to_ref_job\clone(job)
+            @@char: actuals (cast: (@@char) Memory\count_size\allocate(1U sizeof(@)))
+            if: made = 0 || actuals = 0
+                LowerRef\job_to_int\release(made)
+                Memory\address\free(actuals)
+                return: 2
+            actuals[0] := "carrier\\packet"
+            int: status LowerSynth\job_callee_site_indent_to_int\call(made callee 1U 8U actuals 1U)
+            Memory\address\free(actuals)
+            if: status = 0
+                @LowerText: out unit\synthetic
+                if: LowerOut\text_word_to_int\add(out "external:\n    @LmxCallback: carrier\n    lmx_callback_release:\n        if: carrier = 0\n            return\n        @Ctx: e carrier\\context\n") != 0 || LowerOut\text_text_start_bytes_indent_to_int\indented(out made\prefix 0U made\prefix\used 4U) != 0 || LowerOut\text_bytes_count_to_int\add(out made\body\bytes made\body\used) != 0 || LowerOut\text_word_to_int\add(out "        c.lm_ctx_free(e)\n        c.free(carrier)\n") != 0
+                    status := 2
+            LowerRef\job_to_int\release(made)
+            if: status = 0
+                unit\callback_release := LowerCallback\release_state\written
+            return: status
+    ---
+    unit_to_int:
+        @LowerUnit: unit
+        return: int
+        declarations:
+            if: unit\callback_release = 0
+                return: 0
+            @LowerText: out unit\declarations
+            if: LowerOut\text_word_word_to_int\once(out "include: " "\"<stdlib.h>\"") != 0
+                return: 1
+            return: LowerOut\text_word_to_int\add(out "struct: LmxCallback\n    @Ctx: context 0\n    @lmx: packet 0\n")
+        context:
+            if: unit\callback_release = 0
+                return: 0
+            return: LowerOut\text_word_to_int\add(unit\methods_text "external:\n    @Ctx: ctx\n    return: @Ctx\n    lm_ctx_free:\n        if: ctx != 0\n            c.free(ctx\\cells)\n            c.free(ctx)\n        return: 0\n")
+    ---

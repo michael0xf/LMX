@@ -207,7 +207,7 @@ LowerCheck:
             # the records of the frames and of the context are the `struct:` items of the declarations: the walk is told which root holds them
             walk\declarations := declarations_graph
             L1EmitFn\unit_begin()
-            if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0
+            if: BindingDraftCheck\arena_root_work\entries(arena methods_graph work) != 0 || L1Unit\arena_methods_work_to_int\exports(arena methods_graph work) != 0
                 return: 0
             size_t: at 0U
             while: at < work\count

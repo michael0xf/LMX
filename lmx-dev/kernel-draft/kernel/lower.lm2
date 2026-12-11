@@ -434,7 +434,7 @@ Lower:
             int: grouped LowerRef\job_to_int_pending\written(job)
             if: grouped != 0
                 return: grouped
-            return: 0
+            return: LowerCallback\job_to_int\release(job)
         # the header of a group, the parameters its methods take and the result they give, once for the group: the context, the frame
         # where the group has places, then the TYPE of the result written after return
         header:
@@ -866,6 +866,8 @@ Lower:
             size_t: list opened - 1U
             size_t: count Expression\walk_index_to_size_t\roots(grouping list)
             @lmx: head Names\arena_slot\lookup(arena slot)
+            if: result != 0 && result\kind = Binding\denotes\door && Printer\arena_name_word\equals(arena head "c.lmx_callback_release") != 0 && job\unit\callback_release = 0
+                job\unit\callback_release := LowerCallback\release_state\needed
             # length(x) and parent(x) are the steps x\length and x\parent of the record of a Structure
             if: result != 0 && result\kind = Binding\denotes\system && count = 1U && (Printer\arena_name_word\equals(arena head "length") != 0 || Printer\arena_name_word\equals(arena head "parent") != 0)
                 size_t: under Expression\walk_index_number_to_size_t\root(grouping list 0U)
@@ -913,14 +915,15 @@ Lower:
             # a call that is the statement is written out as it is, its result given away
             if: LowerCall\grouping_node_to_size_t\frame(grouping item) != 0U
                 return: LowerCall\job_root_indent_discard_to_int\prelude(job item indent 1)
-            # sys\changeParent(s p) is the assignment to the parent of s
             if: form = Expression\forms\infix && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena slot) "\\") != 0
-                size_t: changed Expression\walk_node_to_size_t\right(grouping item)
-                if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "changeParent") != 0 && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping Expression\walk_node_to_size_t\left(grouping item))) "sys") != 0
-                    return: Lower\job_root_indent_to_int\parent(job item indent)
-                # sys\bindNatives(arena) is the call of the installer of the unit (section 7.1)
-                if: Expression\walk_node_to_int\form(grouping changed) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping changed)) "bindNatives") != 0
-                    return: LowerRef\job_root_indent_to_int\natives(job item indent)
+                size_t: scope Expression\walk_node_to_size_t\left(grouping item)
+                size_t: target Expression\walk_node_to_size_t\right(grouping item)
+                if: Expression\walk_node_to_int\form(grouping scope) = Expression\forms\operand && Expression\walk_node_to_int\form(grouping target) = Expression\forms\operand && Printer\arena_name_word\equals(arena Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping scope)) "sys") != 0
+                    @lmx: receiver Names\arena_slot\lookup(arena Expression\walk_node_to_ref\slot(grouping target))
+                    if: Printer\arena_name_word\equals(arena receiver "changeParent") != 0
+                        return: Lower\job_root_indent_to_int\parent(job item indent)
+                    if: Printer\arena_name_word\equals(arena receiver "bindNatives") != 0
+                        return: LowerRef\job_root_indent_to_int\natives(job item indent)
             if: form = Expression\forms\infix
                 size_t: compound Lower\arena_lmx_to_int\compound_priority(arena Names\arena_slot\lookup(arena slot))
                 if: compound != 0U

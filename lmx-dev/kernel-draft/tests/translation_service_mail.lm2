@@ -1,0 +1,95 @@
+include: "<stddef.h>"
+
+TranslationServiceMailCheck:
+    arena_service_asker_number:
+        @KernelArena: arena
+        @lmx: service
+        @lmx: asker
+        size_t: number
+        return: @lmx
+        letter:
+            @lmx: payload Graph\arena_parent_count\create(arena 0 TranslationService\reply_fields\count)
+            @lmx: result Graph\arena_parent_count\create(arena 0 0U)
+            if: payload = 0 || result = 0
+                return: 0
+            @@: slots (cast: (@@) payload\storage)
+            slots[TranslationService\reply_fields\service] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\thread_pointer(arena) @service)
+            slots[TranslationService\reply_fields\number] := Records\arena_description_source\write(arena Types\arena_to_ref_lmx\size(arena) @number)
+            slots[TranslationService\reply_fields\result] := result
+            if: slots[TranslationService\reply_fields\service] = 0 || slots[TranslationService\reply_fields\number] = 0
+                return: 0
+            return: Deliver\arena_destination_payload\create(arena asker payload)
+        ---
+    arena_box_letters_donors:
+        @KernelArena: arena
+        @lmx: box
+        @@: letters
+        @@: donors
+        return: int
+        intact:
+            @PostFields: fields Post\box_to_ref_PostFields\fields(box)
+            if: fields = 0 || \fields\inbox_count != 3U
+                return: 0
+            @lmx: inbox (cast: (@lmx) \fields\inbox)
+            @@: slots (cast: (@@) inbox\storage)
+            size_t: i 0U
+            while: i < 3U
+                size_t: at (\fields\inbox_head + i) % length(inbox)
+                @lmx: row (cast: (@lmx) slots[at])
+                @PostInboxSlotFields: slot (cast: (@PostInboxSlotFields) row\storage)
+                if: \slot\target != letters[i] || \slot\source_arena != donors[i]
+                    return: 0
+                i += 1U
+            return: 1
+        ---
+    arena_asker_service:
+        @KernelArena: arena
+        @lmx: asker
+        @lmx: service
+        return: int
+        check:
+            @ThreadFields: fields Thread\item_to_ref_ThreadFields\fields(asker)
+            if: fields = 0 || \fields\mail = 0
+                return: 1
+            @lmx: box (cast: (@lmx) \fields\mail)
+            []@: letters [0 0 0]
+            []@: donors [0 0 0]
+            size_t: i 0U
+            while: i < 3U
+                @KernelArena: donor Message\canonical_chunk_size\open(Types\arena_to_ref_KernelArena\canonical(arena) arena\chunk_size)
+                if: donor = 0
+                    return: 1
+                @lmx: letter TranslationServiceMailCheck\arena_service_asker_number\letter(donor service asker 16U + i)
+                if: letter = 0 || ThreadMail\arena_item_target_donor_queue\accept(arena asker letter donor Post\lane\inbox) != Post\status\ok
+                    Ownership\arena\release(donor)
+                    return: 1
+                letters[i] := letter,
+                donors[i] := donor
+                i += 1U
+            @lmx: model TranslationService\arena_asker_service_number\model(arena asker service 17U)
+            @lmx: wrong_service TranslationService\arena_asker_service_number\model(arena asker asker 17U)
+            @lmx: wrong_number TranslationService\arena_asker_service_number\model(arena asker service 99U)
+            if: model = 0 || wrong_service = 0 || wrong_number = 0
+                return: 1
+            @lmx: selected 0
+            int: wrong_service_status Post\arena_box_model_match_result\select_owned(arena, box, wrong_service, @TranslationService\owned_reply\match, (cast: (@@) @selected))
+            if: wrong_service_status != Post\status\empty || selected != 0
+                return: 1
+            int: wrong_number_status Post\arena_box_model_match_result\select_owned(arena, box, wrong_number, @TranslationService\owned_reply\match, (cast: (@@) @selected))
+            if: wrong_number_status != Post\status\empty || selected != 0 || TranslationServiceMailCheck\arena_box_letters_donors\intact(arena, box, @letters[0], @donors[0]) = 0
+                return: 1
+            @KernelArena: middle (cast: (@KernelArena) donors[1])
+            @lmx: hold ExecutionRoots\arena_value\retain(middle (cast: (@byte) letters[1]))
+            if: hold = 0
+                return: 1
+            int: refused Post\arena_box_model_match_result\select_owned(arena, box, model, @TranslationService\owned_reply\match, (cast: (@@) @selected))
+            int: intact TranslationServiceMailCheck\arena_box_letters_donors\intact(arena, box, @letters[0], @donors[0])
+            int: released ExecutionRoots\arena_token\release(middle hold)
+            if: refused != Post\status\refused || selected != 0 || intact = 0 || released != 0
+                return: 1
+            if: Post\arena_box_model_match_result\select_owned(arena, box, model, @TranslationService\owned_reply\match, (cast: (@@) @selected)) != Post\status\ok || selected != letters[1] || Arena\arena_address\held_value(arena (cast: (@byte) selected)) = 0 || Post\box_to_size_t\inbox(box) != 2U
+                return: 1
+            if: ThreadMail\item_queue_to_ref_lmx\take(asker Post\lane\inbox) != letters[0] || ThreadMail\item_queue_to_ref_lmx\take(asker Post\lane\inbox) != letters[2] || Post\box_to_size_t\inbox(box) != 0U
+                return: 1
+            return: 0
+        ---

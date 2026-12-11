@@ -17,6 +17,15 @@ Post:
     Take :: @Post\box_queue_to_ref_lmx
     Count :: @Post\box_queue_to_size_t
     Close :: @Post\arena_box_to_int
+    # Internal mailbox predicate. It may only inspect the mailbox-owned letter under the box guard; it must not retain
+    # pointers, call user CODE, re-enter the box, or block. This is not the public receive admission.
+    OwnedMatch :: @Post\owned_match
+    owned_match:
+        @KernelArena: home
+        @lmx: letter
+        @KernelArena: receiver
+        @lmx: model
+        return: int
     API:
         @Accept: accept @Post\arena_box_target_queue\call
         @Take: take @Post\box_queue_to_ref_lmx\call
@@ -568,19 +577,35 @@ Post:
                 \current\has_current := 0
                 box_to_int\leave(box)
                 return: 0
-            size_t: at (\fields\inbox_head + \current\index) % length(inbox)
+            @lmx: result Post\arena_fields_index_to_ref_lmx\take_locked(arena, fields, \current\index)
+            if: result = 0
+                box_to_int\leave(box)
+                return: 0
+            \current\has_current := 0
+            box_to_int\leave(box)
+            return: result
+        ---
+    arena_fields_index_to_ref_lmx:
+        @KernelArena: arena
+        @PostFields: fields
+        size_t: index
+        return: @lmx
+        # The caller owns the box guard. Failure to attach changes neither this slot nor the queue.
+        take_locked:
+            @lmx: inbox (cast: (@lmx) \fields\inbox)
+            if: inbox = 0 || length(inbox) = 0U || index >= \fields\inbox_count
+                return: 0
+            size_t: at (\fields\inbox_head + index) % length(inbox)
             @@: slots (cast: (@@) inbox\storage)
             @lmx: row (cast: (@lmx) slots[at])
             @PostInboxSlotFields: slot (cast: (@PostInboxSlotFields) row\storage)
             @KernelArena: donor (cast: (@KernelArena) \slot\source_arena)
             if: donor != 0
                 if: arena = 0 || Ownership\destination_source_to_int\attach(arena donor) != 0
-                    box_to_int\leave(box)
                     return: 0
                 Ownership\arena\release(donor),
                 \slot\source_arena := 0
-            @lmx: result (cast: (@lmx) \slot\target)
-            size_t: index \current\index
+            @lmx: letter (cast: (@lmx) \slot\target)
             while: index + 1U < \fields\inbox_count
                 size_t: to (\fields\inbox_head + index) % length(inbox)
                 size_t: from (\fields\inbox_head + index + 1U) % length(inbox)
@@ -602,10 +627,56 @@ Post:
                 \fields\inbox_tail := 0U
             else:
                 \fields\inbox_tail := (\fields\inbox_head + \fields\inbox_count) % length(inbox)
-            \current\has_current := 0
+            arena_target\received(arena letter)
+            return: letter
+        ---
+    arena_box_model_match_result:
+        @KernelArena: arena
+        @lmx: box
+        @lmx: model
+        @OwnedMatch: match
+        @@: result
+        return: int
+        # Select and attach a mailbox-owned donor under one guard. Nonmatching letters remain in FIFO order. A refused
+        # attach leaves the entire queue unchanged. The matcher sees a borrowed view only during this call.
+        select_owned:
+            if: result = 0
+                return: status\invalid
+            \result := 0
+            if: arena = 0 || box = 0 || match = 0
+                return: status\invalid
+            if: box_to_int\enter(box) != status\ok
+                return: status\invalid
+            @PostFields: fields box_to_ref_PostFields\fields(box)
+            if: fields = 0
+                box_to_int\leave(box)
+                return: status\invalid
+            @lmx: inbox (cast: (@lmx) \fields\inbox)
+            if: inbox = 0 || length(inbox) = 0U || inbox\storage = 0
+                box_to_int\leave(box)
+                return: status\invalid
+            @@: slots (cast: (@@) inbox\storage)
+            size_t: index 0U
+            while: index < \fields\inbox_count
+                size_t: at (\fields\inbox_head + index) % length(inbox)
+                @lmx: row (cast: (@lmx) slots[at])
+                @PostInboxSlotFields: slot (cast: (@PostInboxSlotFields) row\storage)
+                @KernelArena: donor (cast: (@KernelArena) \slot\source_arena)
+                @KernelArena: home arena
+                if: donor != 0
+                    home := donor
+                @lmx: letter (cast: (@lmx) \slot\target)
+                if: match(home letter arena model) != 0
+                    @lmx: taken Post\arena_fields_index_to_ref_lmx\take_locked(arena, fields, index)
+                    if: taken = 0
+                        box_to_int\leave(box)
+                        return: status\refused
+                    \result := taken
+                    box_to_int\leave(box)
+                    return: status\ok
+                index += 1U
             box_to_int\leave(box)
-            arena_target\received(arena result)
-            return: result
+            return: status\empty
         ---
     cursor_to_int:
         @lmx: cursor

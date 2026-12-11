@@ -26,6 +26,8 @@ TranslationServiceCheck:
             int: result 1
             if: service != 0 && asker != 0
                 result := TranslationServiceCheck\arena_output_roots_keep_value_service_asker_to_int\replies(arena output roots keep value service asker)
+                if: result = 0
+                    result := TranslationServiceMailCheck\arena_asker_service\check(asker_arena asker service)
             if: service != 0
                 if: ThreadMail\arena_item\close(service_arena service) != Post\status\ok
                     result := 1
